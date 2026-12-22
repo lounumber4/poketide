@@ -80,9 +80,9 @@ G.SPRITE_META = {
       }
     },
     "sh": false,
-    "paletteSize": 24,
+    "paletteSize": 30,
     "bodySize": 32,
-    "bodyHeight": 32
+    "bodyHeight": 37
   },
   "2": {
     "s": 2,
@@ -240,9 +240,9 @@ G.SPRITE_META = {
       }
     },
     "sh": false,
-    "paletteSize": 24,
+    "paletteSize": 32,
     "bodySize": 32,
-    "bodyHeight": 37
+    "bodyHeight": 38
   },
   "4": {
     "s": 2,
@@ -400,9 +400,9 @@ G.SPRITE_META = {
       }
     },
     "sh": false,
-    "paletteSize": 24,
+    "paletteSize": 32,
     "bodySize": 32,
-    "bodyHeight": 35
+    "bodyHeight": 39
   },
   "6": {
     "s": 2,
@@ -560,9 +560,9 @@ G.SPRITE_META = {
       }
     },
     "sh": false,
-    "paletteSize": 24,
+    "paletteSize": 32,
     "bodySize": 32,
-    "bodyHeight": 34
+    "bodyHeight": 28
   },
   "8": {
     "s": 2,
@@ -720,9 +720,9 @@ G.SPRITE_META = {
       }
     },
     "sh": false,
-    "paletteSize": 24,
+    "paletteSize": 28,
     "bodySize": 32,
-    "bodyHeight": 32
+    "bodyHeight": 31
   },
   "10": {
     "s": 2,

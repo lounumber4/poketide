@@ -372,7 +372,8 @@ G.Sprites = (() => {
         for (const previous of this.borrowedSheets) if (!requested.has(previous)) this.scope.release(previous);
         this.borrowedSheets = requested;
       }
-      const frame = s === current ? this.frame : 0;
+      const skipFlash = s?.name === 'Hurt' && this.frame === 0 && G.Settings.get('reduceMotion');
+      const frame = s === current ? (skipFlash ? 1 : this.frame) : 0;
       if (!m || !s || !s.ready) {
         // Fallback sphere when an asset is missing.
         ctx.fillStyle = opts.silhouette ? '#000000' : (opts.color || '#6b7a94');
@@ -396,8 +397,9 @@ G.Sprites = (() => {
       if (opts.silhouette) {
         ctx.drawImage(black(s.img), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
       } else {
-        // Hit flash: solid white for enemies or a translucent white overlay for the player.
-        const flash = opts.flash && !G.Settings.get('reduceMotion');
+        // Show the authored recoil or collapse. Only overlay a flash on a
+        // fallback pose while an action is loading or has been interrupted.
+        const flash = opts.flash && s.name !== 'Hurt' && s.name !== 'Faint' && !G.Settings.get('reduceMotion');
         if (!flash || opts.softFlash) ctx.drawImage(s.img, sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
         if (flash) {
           if (opts.softFlash) ctx.globalAlpha = prev * alpha * 0.55;

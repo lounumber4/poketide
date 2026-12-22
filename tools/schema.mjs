@@ -142,7 +142,15 @@ export function load(){
     } else {
       const {sheets,options:o}=c.art
       check(['small','large'].includes(c.art.size),'art.size')
-      check(int(o?.paletteSize,8,64)&&int(o.frame,24,128)&&o.frame%8===0,'art.options paletteSize / frame')
+      check(int(o?.paletteSize,8,32)&&int(o.frame,24,128)&&o.frame%8===0,'art.options paletteSize / frame')
+      check(o.subjectSize==null||int(o.subjectSize,12,o.frame),'art.options.subjectSize')
+      check(o.bodyHeight==null||int(o.bodyHeight,1,o.frame+2),'art.options.bodyHeight')
+      if(o.details) for(const [part,marks] of Object.entries(o.details)){
+        const max=part==='body'?o.frame+2:38
+        check(['body','portrait'].includes(part)&&list(marks,m=>Array.isArray(m)&&m.length===3&&
+          int(m[0],0,max-1)&&int(m[1],0,max-1)&&list(m[2],line=>/^[.#*+!-]+$/.test(line)&&
+          line.length+m[0]<=max)&&m[2].length+m[1]<=max),'art.options.details.'+part)
+      }
       check(int(o.minPixels,1,1e8)&&typeof o.flip==='boolean'&&typeof o.outline==='boolean','art.options minPixels / flip / outline')
       check(o.key===null||hex(o.key),'art.options.key')
       check(o.portraitBox===null||(list(o.portraitBox,x=>range(x,0,1))&&o.portraitBox.length===4&&

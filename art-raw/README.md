@@ -2,16 +2,30 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
-## Five-starter pilot
+## Gothic pilot
 
-Generated separately with the built-in image_gen tool on December 21, 2026 Eastern time. Each file is the unedited 1254 × 1254 PNG from one original text request, with an opaque magenta background. No API, CLI, external art or reference images were used. All five faced right and had complete silhouettes, no text, no ground shadows and one subject. No image retries were needed. Source, prompt and output SHA-256 values are in [the asset inventory](../assets/provenance-bespoke.json).
+Six separate text requests through the built-in image_gen tool on 21 December 2026. No reference images, command-line generation or external services. I inspected each return at full resolution. Every selected source is an unmodified 1254 × 1254 PNG with one complete right-facing figure on a magenta key. The designs use small eyes or covered faces, angular masses and hard lighting. No lettering, ground plane or cast shadows appeared. Only accepted images and their exact prompts are stored here. The previous five pairs remain in [archive-cute](archive-cute/).
+
+|Dex|Accepted source and request|Attempts|Subject limit|Opaque colours used / limit|Review|
+|---:|---|---:|---:|---:|---|
+|1|[Cathedral Paladin](cathedral-paladin.png) · [prompt](cathedral-paladin.prompt.txt)|1|36 px|30 / 30|Plate, visor and halberd stand clear of the torn cloak. The raw framing is tight but intact. Keep a wider margin next time. The gauntlet meets the haft at native size.|
+|3|[Moonlit Gargoyle](moonlit-gargoyle.png) · [prompt](moonlit-gargoyle.prompt.txt)|1|34 px|32 / 32|Arched wings and a cold cyan claw give the flyer a clear profile. The tome survives as a bright rune cluster at play scale. Its pages are easiest to see in the raw.|
+|5|[Crypt Lich](crypt-lich.png) · [prompt](crypt-lich.prompt.txt)|2|37 px|32 / 32|The first request left eight dark hem pixels against the bottom edge. The only retry pulled the figure back and reserved a border on every side. The approved scythe, skull and robes fit. The fine crown points reduce to a few spikes.|
+|7|[Obsidian Dragon](obsidian-dragon.png) · [prompt](obsidian-dragon.prompt.txt)|1|36 px|32 / 32|The broad red wing, long tail and hot jaw survive reduction. The low body uses a shallower fall. The paired legs move together during the stride.|
+|9|[Rotwood Treant](rotwood-treant.png) · [prompt](rotwood-treant.prompt.txt)|1|35 px|27 / 28|The forked crown and hooked fists separate from the trunk. Amber and lime marks restore the eye and breast rune. Fine twigs and finger gaps close at 48 px.|
+
+All five share a 48 px cell and (24, 45) foot anchor. Each has an individual bust crop and small native pixel adjustments in `art.options.details`. See the [processor recipe](../docs/ART-PIPELINE.md), [source and output hashes](../assets/provenance-bespoke.json), [showcase](../docs/art/m2-gothic-showcase.png) and [battle](../docs/art/m2-gothic-ingame.png).
+
+## Archived first pilot
+
+Generated separately with the built-in image_gen tool on December 21, 2026 Eastern time. Each file is the unedited 1254 × 1254 PNG from one original text request, with an opaque magenta background. No API, CLI, external art or reference images were used. All five faced right and had complete silhouettes, no text, no ground shadows and one subject. No image retries were needed. The original asset inventory is available at commit `2761f5e4`.
 
 |Dex|Source and request|Attempts|Review and processing|
 |---:|---|---:|---|
-|1|[Aurellin](aurellin.png) · [prompt](aurellin.prompt.txt)|1|Bell and curled tail read clearly. A tighter portrait removes a sliver of tail. Maximum coverage retains the teal iris lost by median cut.|
-|3|[Skelune](skelune.png) · [prompt](skelune.prompt.txt)|1|Narrow side margins, intact tail. Extra outline separates the ice edges from pale terrain. Use a right-biased crop for the eye.|
-|5|[Vesperlit](vesperlit.png) · [prompt](vesperlit.prompt.txt)|1|Bright eyes and flame, open brass ring. Preserve the entire flame in the portrait. The hood is darkest against night terrain.|
-|7|[Kivrax](kivrax.png) · [prompt](kivrax.prompt.txt)|1|Boots and three-prong crest separate well. Extra outline helps the crest. The tiny grin is clearer in the portrait.|
-|9|[Mossprig](mossprig.png) · [prompt](mossprig.prompt.txt)|1|Leaves and acorn survived. Splitting the legs at a low-coverage column keeps a hoof together. The leg pairs still move as groups.|
+|1|[Aurellin](archive-cute/aurellin.png) · [prompt](archive-cute/aurellin.prompt.txt)|1|Bell and curled tail read clearly. A tighter portrait removes a sliver of tail. Maximum coverage retains the teal iris lost by median cut.|
+|3|[Skelune](archive-cute/skelune.png) · [prompt](archive-cute/skelune.prompt.txt)|1|Narrow side margins, intact tail. Extra outline separates the ice edges from pale terrain. Use a right-biased crop for the eye.|
+|5|[Vesperlit](archive-cute/vesperlit.png) · [prompt](archive-cute/vesperlit.prompt.txt)|1|Bright eyes and flame, open brass ring. Preserve the entire flame in the portrait. The hood is darkest against night terrain.|
+|7|[Kivrax](archive-cute/kivrax.png) · [prompt](archive-cute/kivrax.prompt.txt)|1|Boots and three-prong crest separate well. Extra outline helps the crest. The tiny grin is clearer in the portrait.|
+|9|[Mossprig](archive-cute/mossprig.png) · [prompt](archive-cute/mossprig.prompt.txt)|1|Leaves and acorn survived. Splitting the legs at a low-coverage column keeps a hoof together. The leg pairs still move as groups.|
 
 Processed with Python 3.12.10 and Pillow 13.0.0. All five request 40 px, use 24 opaque colours and pad to 48 px with anchor (24, 45). The game retains small-body collision sizing. Inspect the [showcase](../docs/art/m2-pilot-showcase.png) and [live encounter](../docs/art/m2-pilot-ingame.png).

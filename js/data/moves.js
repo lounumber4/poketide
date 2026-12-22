@@ -1777,7 +1777,7 @@ G.Spells = [
   },
   {
     "id": "pack-chorus",
-    "name": G.L('text.008f4de174'),
+    "name": G.L('text.96bf340100'),
     "color": "G",
     "colors": [
       "G"

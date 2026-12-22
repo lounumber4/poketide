@@ -2,7 +2,7 @@
   {
     "dex": 1,
     "name": "Cathedral Paladin",
-    "slug": "aurellin",
+    "slug": "cathedral-paladin",
     "title": "Warden of the Nave",
     "archetype": "armoured cathedral knight",
     "colors": [
@@ -44,18 +44,55 @@
       "silhouette": "knight",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 30,
         "minPixels": 64,
         "key": null,
         "flip": false,
-        "outline": false,
+        "outline": true,
         "portraitBox": [
-          0.465,
-          0,
-          1,
-          0.64
-        ]
+          0.29,
+          0.035,
+          0.705,
+          0.46
+        ],
+        "subjectSize": 36,
+        "details": {
+          "body": [
+            [
+              19,
+              5,
+              [
+                ".###",
+                "#+*+",
+                "###-",
+                ".###"
+              ]
+            ],
+            [
+              23,
+              21,
+              [
+                ".+.",
+                "+++",
+                ".+.",
+                ".+."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              19,
+              12,
+              [
+                ".######",
+                "##++**+",
+                "..####."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
       },
       "sheets": {
         "Idle": {
@@ -189,7 +226,7 @@
   {
     "dex": 3,
     "name": "Moonlit Gargoyle",
-    "slug": "skelune",
+    "slug": "moonlit-gargoyle",
     "title": "Watcher of the Drowned Spire",
     "archetype": "winged arcane gargoyle",
     "colors": [
@@ -230,18 +267,61 @@
       "silhouette": "gargoyle",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.39,
-          0.15,
-          1,
-          0.84
-        ]
+          0.445,
+          0.17,
+          0.86,
+          0.6
+        ],
+        "subjectSize": 34,
+        "details": {
+          "body": [
+            [
+              24,
+              12,
+              [
+                "###.",
+                "#+*#",
+                ".###"
+              ]
+            ],
+            [
+              11,
+              18,
+              [
+                ".+.",
+                "+.#",
+                ".++"
+              ]
+            ],
+            [
+              18,
+              17,
+              [
+                ".++",
+                "++"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              22,
+              16,
+              [
+                "####.",
+                ".#++*",
+                "..###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 35
       },
       "sheets": {
         "Idle": {
@@ -374,7 +454,7 @@
   {
     "dex": 5,
     "name": "Crypt Lich",
-    "slug": "vesperlit",
+    "slug": "crypt-lich",
     "title": "Bearer of the Last Soul",
     "archetype": "skeletal ossuary lich",
     "colors": [
@@ -416,18 +496,62 @@
       "silhouette": "lich",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
-        "outline": false,
+        "outline": true,
         "portraitBox": [
+          0.235,
           0,
-          0,
-          1,
-          0.74
-        ]
+          0.6,
+          0.355
+        ],
+        "subjectSize": 37,
+        "details": {
+          "body": [
+            [
+              13,
+              4,
+              [
+                ".***",
+                "#++#",
+                ".#**",
+                "..#*"
+              ]
+            ],
+            [
+              14,
+              10,
+              [
+                "..+",
+                ".+*",
+                ".+*",
+                ".+."
+              ]
+            ],
+            [
+              23,
+              4,
+              [
+                "+"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              23,
+              14,
+              [
+                "##..",
+                "#+*.",
+                "###."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
       },
       "sheets": {
         "Idle": {
@@ -561,7 +685,7 @@
   {
     "dex": 7,
     "name": "Obsidian Dragon",
-    "slug": "kivrax",
+    "slug": "obsidian-dragon",
     "title": "Fang of the Furnace",
     "archetype": "obsidian ash dragon",
     "colors": [
@@ -602,18 +726,51 @@
       "silhouette": "dragon",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.28,
-          0,
+          0.53,
+          0.15,
           1,
-          0.66
-        ]
+          0.8
+        ],
+        "subjectSize": 36,
+        "details": {
+          "body": [
+            [
+              30,
+              11,
+              [
+                "###.",
+                "#+*#",
+                ".###"
+              ]
+            ],
+            [
+              33,
+              14,
+              [
+                "*.*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              26,
+              17,
+              [
+                "###.",
+                "#+*#",
+                ".###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 28
       },
       "sheets": {
         "Idle": {
@@ -747,7 +904,7 @@
   {
     "dex": 9,
     "name": "Rotwood Treant",
-    "slug": "mossprig",
+    "slug": "rotwood-treant",
     "title": "Warden of the Thorn Gate",
     "archetype": "briar-crowned elderwood warden",
     "colors": [
@@ -789,18 +946,53 @@
       "silhouette": "ancient",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 28,
         "minPixels": 64,
         "key": null,
         "flip": false,
-        "outline": false,
+        "outline": true,
         "portraitBox": [
-          0.37,
+          0.295,
           0,
-          1,
-          0.68
-        ]
+          0.81,
+          0.62
+        ],
+        "subjectSize": 35,
+        "details": {
+          "body": [
+            [
+              19,
+              8,
+              [
+                "###.",
+                "#!*#",
+                ".###"
+              ]
+            ],
+            [
+              20,
+              14,
+              [
+                ".+.",
+                "+*+",
+                ".+."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              19,
+              15,
+              [
+                "###..",
+                ".#!*#",
+                "..###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 31
       },
       "sheets": {
         "Idle": {

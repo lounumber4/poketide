@@ -23,6 +23,8 @@ One folder per permanent numeric dex. Use the spelling and case below. The folde
 
 Use [the processor](ART-PIPELINE.md) for a complete set. It stores a reproducible recipe in `art.options` and all five action records in `art.sheets`. Each record supplies w, h, n, r, ax, ay and d. Use single-row RGBA8 images with binary alpha and identical cell dimensions and anchors across the set. An optional `art.foil` map has the same structure and uses a separate portrait. The five main actions are required for processed creatures. Optional Shoot and Charge fall back to Idle at runtime.
 
+Aim for 24–32 opaque colours across the complete set, including the portrait and attack effects. Reserve the darkest ink for edges, separate two or three shadow values and light the upper and rear edges of dark cloth. The first Hurt cell carries its own flash. Keep the ink visible there and the body readable through the held Faint pose. The renderer skips the first Hurt cell with reduced motion enabled.
+
 |Action|Frames|Holds at 60 ticks/s|
 |---|---:|---|
 |Idle|4|13, 8, 12, 9|

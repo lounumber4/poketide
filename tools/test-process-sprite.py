@@ -109,6 +109,48 @@ class Processor(unittest.TestCase):
         self.run_cli("--dex", "17", "--frame", "48", "--key", "#00ff00", "--min-pixels", "40")
         self.validate()
 
+    def test_dark_bands_rim_peak_and_flash(self):
+        img = Image.new("RGB", (320, 320), "#ff00ff")
+        draw = ImageDraw.Draw(img)
+        for j, shade in enumerate(["#070813", "#1b1d2f", "#333647"]):
+            draw.rectangle((40+j*80, 40, 119+j*80, 279), shade)
+        draw.rectangle((150, 60, 169, 79), "#fffbe4")
+        img.save(self.source)
+        self.run_cli("--dex", "17", "--frame", "48", "--subject-size", "32")
+        options = json.loads(self.catalog.read_text())[0]["art"]["options"]
+        self.assertEqual(options["paletteSize"], 28)
+        self.validate()
+        ink = (8, 8, 16, 255)
+        with Image.open(self.dest/"Idle.png") as sheet:
+            cell = sheet.crop((0, 0, 48, 48))
+            l, t, r, b = cell.getbbox()
+            self.assertEqual(cell.getpixel((r-1, t+10)), ink)
+            self.assertGreater(cell.getpixel((r-2, t+10))[1], 90)
+            tones = [cell.getpixel((l+x, t+15))[1] for x in [5, 16, 28]]
+            self.assertTrue(ink[1]+8 <= tones[0] < tones[1]-8 < tones[2]-16)
+            self.assertGreater(max(rgb[1] for _, rgb in cell.getcolors()), 240)
+        with Image.open(self.dest/"Hurt.png") as sheet:
+            flash = dict((p, n) for n, p in sheet.crop((0, 0, 48, 48)).getcolors())
+            self.assertGreater(flash[ink], 100)
+            self.assertEqual(len(flash), 4)
+        self.run_cli("--dex", "17", "--palette-size", "32")
+        self.validate()
+        self.run_cli("--dex", "17", "--palette-size", "33", success=False)
+        self.run_cli("--dex", "17", "--subject-size", "0", success=False)
+
+        cast = json.loads(self.catalog.read_text())
+        marks = {"body": [[4, 4, ["#*"]]]}
+        cast[0]["art"]["options"]["details"] = marks
+        self.catalog.write_text(json.dumps(cast), encoding="utf8")
+        self.run_cli("--all-bespoke")
+        with Image.open(self.dest/"Idle.png") as sheet:
+            self.assertEqual(sheet.getpixel((l+4, t+4)), ink)
+            self.assertGreater(sheet.getpixel((l+5, t+4))[1], 230)
+        self.run_cli("--dex", "17", "--subject-size", "12", success=True)
+        marks["body"][0][0] = 35
+        self.catalog.write_text(json.dumps(cast), encoding="utf8")
+        self.run_cli("--all-bespoke", success=False)
+
     def test_reject_blank_and_invalid_size(self):
         Image.new("RGB", (40, 40), "magenta").save(self.source)
         self.run_cli("--dex", "17", success=False)

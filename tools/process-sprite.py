@@ -11,9 +11,10 @@ from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageOps
 
 BOX = Image.Resampling.BOX
 PIXEL = Image.Resampling.NEAREST
-INK = (20, 17, 39, 255)
+INK = (8, 8, 16, 255)
 LIGHT = (255, 252, 227, 255)
-ICE = (192, 213, 251, 255)
+# Reserve a spell colour and a dimmer inner edge per identity.
+ENERGY = dict(W="#ffd479", U="#65efff", B="#bd85ff", R="#ff662d", G="#bbf851", C="#cad8ff")
 TIMES = {
     "Idle": [13, 8, 12, 9],
     "Walk": [5, 5, 6, 5, 5, 6],
@@ -79,7 +80,7 @@ def cutout(raw, key, minimum):
         # Weight green most, then red, then blue. Reject compressed near-key noise.
         diff = ImageChops.difference(rgba.convert("RGB"), Image.new("RGB", rgba.size, rgb))
         dist = diff.convert("L", (.30, .48, .22, 0))
-        alpha = ImageChops.darker(alpha, dist.point(lambda v: 255 if v > 54 else 0))
+        alpha = ImageChops.darker(alpha, dist.point(lambda v: 255 if v > 30 else 0))
         # Mixed key pixels occur only at the edge. Borrow the nearest interior
         # pigment there, leaving violet details in the body untouched.
         core = alpha.filter(ImageFilter.MinFilter(5))
@@ -88,7 +89,7 @@ def cutout(raw, key, minimum):
         for pos in re.finditer(b"\xff", rim.tobytes()):
             x, y = pos.start() % w, pos.start() // w
             col = data[x, y]
-            if dist.getpixel((x, y)) > 115:
+            if dist.getpixel((x, y)) > 115 or (col[2]-col[0] > 54 and col[2] > 150):
                 continue
             for dx, dy in ((2, 0), (-2, 0), (0, 2), (0, -2), (2, 2), (-2, -2), (2, -2), (-2, 2)):
                 u, v = x + dx, y + dy
@@ -103,17 +104,32 @@ def cutout(raw, key, minimum):
     return rgba.crop(alpha.getbbox())
 
 
-def downsample(src, limit):
+def downsample(src, limit, exposure=1.22):
     scale = limit / max(src.size)
     size = tuple(max(1, round(v * scale)) for v in src.size)
     # Premultiply so the transparent background never bleeds into a dark outline.
     img = src.convert("RGBa").resize(size, BOX if scale < 1 else PIXEL).convert("RGBA")
     a = img.getchannel("A").point(lambda v: 255 if v >= 128 else 0)
     if scale < .33:
-        # Preserve a bright eye or a thin dark seam at the centre of an area
-        # sample. Keep the full-box coverage mask for the outer silhouette.
-        detail = src.resize(tuple(3*v for v in size), BOX).resize(size, PIXEL)
-        img = Image.composite(Image.blend(img, detail, .65), img, detail.getchannel("A"))
+        # Preserve the hue of fine highlights. A 5x5 subgrid lets a bright
+        # metal edge win a pixel without independently maximising RGB channels.
+        detail = src.resize(tuple(5*v for v in size), BOX).load()
+        for y in range(size[1]):
+            for x in range(size[0]):
+                if not a.getpixel((x, y)):
+                    continue
+                block = [detail[5*x+i, 5*y+j] for i in range(5) for j in range(5)]
+                solid = sorted((p for p in block if p[3] > 220), key=value)
+                if len(solid) < 5:
+                    continue
+                center = block[12] if block[12][3] > 220 else solid[len(solid)//2]
+                high = solid[round(.82*(len(solid)-1))]
+                # Retain hard shadow seams between adjoining bright plates.
+                weight = .25 if value(center) < 40 and value(high) < 140 else .7
+                rgb = [round(v*(1-weight)+h*weight) for v, h in zip(center[:3], high[:3])]
+                if value(rgb) > 60:
+                    rgb = [min(255, round(v*exposure)) for v in rgb]
+                img.putpixel((x, y), (*rgb, 255))
     # Trim isolated steps and fill single-pixel holes without blunting diagonal tips.
     padded = ImageOps.expand(a, 1)
     for y in range(a.height):
@@ -132,38 +148,60 @@ def samples(img):
     return img.get_flattened_data() if hasattr(img, "get_flattened_data") else img.getdata()
 
 
+def value(rgb):
+    return (rgb[0]*3 + rgb[1]*6 + rgb[2]) // 10
+
+
 def palette_for(images, size):
+    # Keep ink exclusive to linework. Spread near-black cloth into distinct
+    # bands, preserving hue. Protect small metallic highlights from averaging.
     pigments = [p[:3] for im in images for p in samples(im) if p[3]]
-    strip = Image.new("RGB", (len(pigments), 1))
-    strip.putdata(pigments)
-    # Reserve ink and two flash tones in the same budget as the body and bust.
-    # Max coverage retains tiny, highly saturated accents that median cut loses.
-    reduced = strip.quantize(colors=size - 3, method=Image.Quantize.MAXCOVERAGE, kmeans=2,
-                             dither=Image.Dither.NONE)
-    colors = [c for _, c in reduced.convert("RGB").getcolors(256)]
-    colors.sort()
+    shadows = []
+    for low, high in [(0, 22), (22, 41), (41, 60)]:
+        group = [p for p in pigments if low <= value(p) < high]
+        if group:
+            base = tuple(round(median(v)) for v in zip(*group))
+            shadows.append(tuple(max(0, min(255, v+low+21-value(base))) for v in base))
+    lit = [p for p in pigments if value(p) >= 60]
+    colors = shadows
+    if lit:
+        peak = max(lit, key=value)
+        colors.append(peak)
+        budget = size - 4 - len(colors)
+        if budget > 0:
+            strip = Image.new("RGB", (len(lit), 1))
+            strip.putdata(lit)
+            reduced = strip.quantize(colors=budget, method=Image.Quantize.MAXCOVERAGE,
+                                     kmeans=2, dither=Image.Dither.NONE)
+            colors.extend(sorted(c for _, c in reduced.convert("RGB").getcolors(256)))
     return colors
 
 
-def paint(img, colors, outline):
+def paint(img, colors, outline, rim):
     def match(p):
         if not p[3]:
             return (0, 0, 0, 0)
-        return (*min(colors, key=lambda q: sum((p[i] - q[i])**2 for i in range(3))), 255)
+        rgb = p[:3]
+        v = value(rgb)
+        if v < 60:
+            target = 21 if v < 22 else 43 if v < 41 else 62
+            rgb = tuple(z+target-v for z in rgb)
+        return (*min(colors, key=lambda q: sum((rgb[i]-q[i])**2 for i in range(3))), 255)
     result = Image.new("RGBA", img.size)
     result.putdata([match(p) for p in samples(img)])
     if outline:
         result = ImageOps.expand(result, 1)
         mask = result.getchannel("A")
-        for y in range(result.height):
-            for x in range(result.width):
-                if mask.getpixel((x, y)):
+        data = result.load()
+        for y in range(1, result.height-1):
+            for x in range(1, result.width-1):
+                if not mask.getpixel((x, y)):
                     continue
                 for u, v in ((x-1, y), (x+1, y), (x, y-1), (x, y+1)):
-                    if 0 <= u < result.width and 0 <= v < result.height and mask.getpixel((u, v)):
-                        if sum(result.getpixel((u, v))[:3]) > 155:
-                            result.putpixel((x, y), INK)
-                        break
+                    if not mask.getpixel((u, v)):
+                        data[u, v] = INK
+                        if (u > x or v < y) and value(data[x, y]) < 65:
+                            data[x, y] = rim
     return result
 
 
@@ -179,11 +217,23 @@ def bust(src, box):
         center = (x + right) // 2
         radius = min(src.width, math.ceil(src.height*.68)) // 2
         crop = src.crop((max(0, center-radius), 0, min(src.width, center+radius), top.height))
-    return downsample(crop, 36)
+    return downsample(crop, 36, 1.06)
+
+
+def accents(img, marks, energy, rim, amber):
+    """Native touch-ups measured from the outlined pose's top-left corner."""
+    pigments = {"#": INK, "+": energy, "*": LIGHT, "-": rim, "!": amber}
+    for x, y, rows in marks:
+        for j, row in enumerate(rows):
+            for i, mark in enumerate(row):
+                if mark != ".":
+                    if not (0 <= x+i < img.width and 0 <= y+j < img.height and img.getpixel((x+i, y+j))[3]):
+                        raise ValueError("Detail outside silhouette. Review art.options.details.")
+                    img.putpixel((x+i, y+j), pigments[mark])
 
 
 def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1,
-         flash=0, erode=0, smear=False):
+         flash=0, erode=0, energy=LIGHT):
     """Work in foot-relative coordinates before choosing a common cell."""
     src = base
     if tilt:
@@ -205,7 +255,7 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
             color = src.getpixel((x, y))
             if color[3] == 0:
                 continue
-            if erode and (x*37 + y*71 + x*y*17) % 101 < erode * (1.25 - .7*y/h):
+            if erode and color != INK and (x*37 + y*71 + x*y*17) % 101 < erode * (1.25 - .7*y/h):
                 continue
             u, v = x - w//2 + offset, y - h - lift
             # Separate the two lower weight-bearing groups at the centreline.
@@ -214,39 +264,61 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
                 u += round(step*(y/h-.78)*5)
                 if step < 0 and y >= h*.88:
                     v -= 1
-            if flash and (flash == 2 or sum(color[:3]) > 470):
-                color = LIGHT if sum(color[:3]) > 210 else ICE
+            if color != INK and (flash == 2 or flash == 1 and value(color) > 170):
+                color = LIGHT if value(color) > 90 else energy
             pixels[u, v] = color
-    if smear:
-        for y in (-h//3, -h//2, -2*h//3):
-            xs = [x for x, v in pixels if v == y]
-            if xs:
-                for i in range(1, 5):
-                    pixels[min(xs)-i, y] = ICE if i < 3 else LIGHT
+    if erode:
+        # Follow the shrinking top edge with a few rising sparks. Keep the
+        # bottom contiguous so the final held frame has visible weight.
+        for j in range(erode):
+            x = (j*13+erode) % w - w//2
+            top = min((v for u, v in pixels if u == x), default=-2)
+            y = top-1-(j*7+erode) % 9
+            pixels[x, y] = energy if j % 4 else LIGHT
     if not pixels:
         raise ValueError("Empty animation frame")
     return pixels
 
 
-def animate(base, hovering):
+def slash(pixels, phase, energy, extent, height):
+    # A crescent grows past the leading edge then falls away under the weapon.
+    start, end = [(-1.5, -.18), (-1.24, .95), (.22, 1.35)][phase]
+    radius = min(21, extent+4)
+    for i in range(49):
+        t = i/48
+        angle = start + (end-start)*t
+        width = round((3 if phase == 1 else 2)*math.sin(math.pi*t))
+        for j in range(width+1):
+            x = round(1+(radius-j)*math.cos(angle))
+            y = round(-height*.55+min(height*.45, radius-j)*math.sin(angle))
+            if y < 0:
+                pixels[x, y] = LIGHT if j == 1 and phase == 1 else energy
+    return pixels
+
+
+def animate(base, hovering, energy):
     air = 3 if hovering else 0
-    return {
+    fall = .32 if base.width > 1.15*base.height else 1
+    actions = {
         "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean)
                  for bob, stretch, lean in [(0, 0, 0), (0, 1, 0), (1, 1, 1), (0, 0, 1)]],
         "Walk": [pose(base, lift=air+bob, shift=dx, lean=lean, stride=0 if hovering else step,
                       stretch=-1 if not bob else 0)
                  for bob, dx, lean, step in [(0, 0, 2, 2), (1, 1, 1, 1), (2, 1, -1, 0),
                                              (0, 0, -2, -2), (1, -1, -1, -1), (2, 0, 1, 0)]],
-        "Attack": [pose(base, lift=air+dy, shift=dx, stretch=dh, lean=lean, flash=lit, smear=lit == 1)
+        "Attack": [pose(base, lift=air+dy, shift=dx, stretch=dh, lean=lean, flash=lit, energy=energy)
                    for dx, dy, dh, lean, lit in [(-1, 0, -2, -1, 0), (-2, 0, -3, -2, 0),
-                                                 (3, 1, 0, 2, 0), (4, 1, 1, 2, 1),
+                                                 (2, 1, 0, 2, 0), (3, 1, 1, 1, 1),
                                                  (2, 0, -1, 1, 0), (0, 0, 0, 0, 0)]],
-        "Hurt": [pose(base, lift=air+1, shift=-2, lean=-2, flash=2),
+        "Hurt": [pose(base, lift=air+1, shift=-2, lean=-2, flash=2, energy=energy),
                  pose(base, lift=air, shift=-2, lean=-2, stretch=-2), pose(base, lift=air, lean=-1)],
-        "Faint": [pose(base, lift=dy, tilt=tilt, height=scale, erode=fade)
-                  for dy, tilt, scale, fade in [(air, 0, .93, 0), (air//2, 18, .84, 0), (0, 43, .65, 0),
-                                                (0, 69, .52, 7), (0, 75, .5, 21)]],
+        "Faint": [pose(base, lift=dy, tilt=round(tilt*fall), height=scale, erode=fade, energy=energy)
+                  for dy, tilt, scale, fade in [(air, 0, .93, 0), (air//2, 12, .72, 0), (0, 41, .61, 0),
+                                                (0, 67, .52, 7), (0, 79, .48, 15)]],
     }
+    for phase in range(3):
+        slash(actions["Attack"][phase+2], phase, energy, base.width//2, base.height)
+    return actions
 
 
 def bake(actions, frame):
@@ -295,10 +367,11 @@ def contact(slug, sheets, portrait, meta):
 
 def process(c, args):
     previous = c["art"]
-    frame = 48 if previous["size"] == "large" else 32
-    options = dict(frame=frame, paletteSize=24, minPixels=64, key=None, flip=False,
-                   outline=False, portraitBox=None)
+    options = dict(frame=48, paletteSize=28, minPixels=64, key=None, flip=False,
+                   outline=True, portraitBox=None, subjectSize=None)
     options.update(previous.get("options", {}))
+    options.pop("bodyHeight", None)
+    details = options.pop("details", {})
     for key in options:
         value = getattr(args, key)
         if value is not None:
@@ -306,8 +379,8 @@ def process(c, args):
     frame = options["frame"]
     if not 24 <= frame <= 128 or frame % 8:
         raise ValueError("--frame must be a multiple of 8 from 24 to 128")
-    if not 8 <= options["paletteSize"] <= 64 or options["minPixels"] < 1:
-        raise ValueError("--palette-size must be 8..64 and --min-pixels positive")
+    if not 8 <= options["paletteSize"] <= 32 or options["minPixels"] < 1:
+        raise ValueError("--palette-size must be 8..32 and --min-pixels positive")
     if options["key"] and not re.fullmatch("#[a-fA-F0-9]{6}", options["key"]):
         raise ValueError("Use a six-digit --key such as #FF00FF")
     source = args.input or Path("art-raw")/(c["slug"]+".png")
@@ -315,14 +388,25 @@ def process(c, args):
         src = cutout(raw, options["key"], options["minPixels"])
     if options["flip"]:
         src = ImageOps.mirror(src)
-    body = downsample(src, frame-8)
+    limit = frame-8 if options["subjectSize"] is None else options["subjectSize"]
+    if not 12 <= limit <= frame:
+        raise ValueError("--subject-size needs 12..frame")
+    body = downsample(src, limit)
+    energy = (*ImageColor.getrgb(ENERGY[previous.get("palette", "C")]), 255)
+    rim = (*(round(v*.59+35) for v in energy[:3]), 255)
     head = bust(src, options["portraitBox"])
     colors = palette_for([body, head], options["paletteSize"])
-    base, face = [paint(img, colors, options["outline"]) for img in [body, head]]
+    base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
+    if details:
+        options["details"] = details
+        amber = min(colors, key=lambda p: abs(255-p[0])+abs(164-p[1])+p[2])
+        accents(base, details.get("body", []), energy, rim, (*amber, 255))
+        accents(face, details.get("portrait", []), energy, rim, (*amber, 255))
     portrait = Image.new("RGBA", (40, 40))
     portrait.paste(face, ((40-face.width)//2, (40-face.height)//2))
     ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
-    sheets, meta = bake(animate(base, c["hovering"]), frame)
+    sheets, meta = bake(animate(base, c["hovering"], energy), frame)
+    options["bodyHeight"] = base.height
     dest = Path("assets/creatures")/str(c["dex"])
     dest.mkdir(parents=True, exist_ok=True)
     used = set()
@@ -350,6 +434,7 @@ def main():
     group.add_argument("--all-bespoke", action="store_true")
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
     parser.add_argument("--frame", type=int)
+    parser.add_argument("--subject-size", dest="subjectSize", type=int)
     parser.add_argument("--palette-size", dest="paletteSize", type=int)
     parser.add_argument("--min-pixels", dest="minPixels", type=int)
     parser.add_argument("--portrait-box", dest="portraitBox", nargs=4, type=float,

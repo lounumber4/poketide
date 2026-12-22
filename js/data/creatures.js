@@ -3,7 +3,7 @@ G.Creatures = [
   {
     "dex": 1,
     "name": G.L('text.7a13f0389a'),
-    "slug": "aurellin",
+    "slug": "cathedral-paladin",
     "title": G.L('text.f77b75aee1'),
     "archetype": G.L('text.41c9a93286'),
     "colors": [
@@ -45,18 +45,55 @@ G.Creatures = [
       "silhouette": "knight",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 30,
         "minPixels": 64,
         "key": null,
         "flip": false,
-        "outline": false,
+        "outline": true,
         "portraitBox": [
-          0.465,
-          0,
-          1,
-          0.64
-        ]
+          0.29,
+          0.035,
+          0.705,
+          0.46
+        ],
+        "subjectSize": 36,
+        "details": {
+          "body": [
+            [
+              19,
+              5,
+              [
+                ".###",
+                "#+*+",
+                "###-",
+                ".###"
+              ]
+            ],
+            [
+              23,
+              21,
+              [
+                ".+.",
+                "+++",
+                ".+.",
+                ".+."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              19,
+              12,
+              [
+                ".######",
+                "##++**+",
+                "..####."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
       },
       "sheets": {
         "Idle": {
@@ -190,7 +227,7 @@ G.Creatures = [
   {
     "dex": 3,
     "name": G.L('text.63919e42f6'),
-    "slug": "skelune",
+    "slug": "moonlit-gargoyle",
     "title": G.L('text.18f844b8f4'),
     "archetype": G.L('text.540ed25ffc'),
     "colors": [
@@ -231,18 +268,61 @@ G.Creatures = [
       "silhouette": "gargoyle",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.39,
-          0.15,
-          1,
-          0.84
-        ]
+          0.445,
+          0.17,
+          0.86,
+          0.6
+        ],
+        "subjectSize": 34,
+        "details": {
+          "body": [
+            [
+              24,
+              12,
+              [
+                "###.",
+                "#+*#",
+                ".###"
+              ]
+            ],
+            [
+              11,
+              18,
+              [
+                ".+.",
+                "+.#",
+                ".++"
+              ]
+            ],
+            [
+              18,
+              17,
+              [
+                ".++",
+                "++"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              22,
+              16,
+              [
+                "####.",
+                ".#++*",
+                "..###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 35
       },
       "sheets": {
         "Idle": {
@@ -375,7 +455,7 @@ G.Creatures = [
   {
     "dex": 5,
     "name": G.L('text.8835eadda3'),
-    "slug": "vesperlit",
+    "slug": "crypt-lich",
     "title": G.L('text.d80173c604'),
     "archetype": G.L('text.3dc9338a02'),
     "colors": [
@@ -417,18 +497,62 @@ G.Creatures = [
       "silhouette": "lich",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
-        "outline": false,
+        "outline": true,
         "portraitBox": [
+          0.235,
           0,
-          0,
-          1,
-          0.74
-        ]
+          0.6,
+          0.355
+        ],
+        "subjectSize": 37,
+        "details": {
+          "body": [
+            [
+              13,
+              4,
+              [
+                ".***",
+                "#++#",
+                ".#**",
+                "..#*"
+              ]
+            ],
+            [
+              14,
+              10,
+              [
+                "..+",
+                ".+*",
+                ".+*",
+                ".+."
+              ]
+            ],
+            [
+              23,
+              4,
+              [
+                "+"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              23,
+              14,
+              [
+                "##..",
+                "#+*.",
+                "###."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
       },
       "sheets": {
         "Idle": {
@@ -562,7 +686,7 @@ G.Creatures = [
   {
     "dex": 7,
     "name": G.L('text.cb5b57c5bf'),
-    "slug": "kivrax",
+    "slug": "obsidian-dragon",
     "title": G.L('text.80da271541'),
     "archetype": G.L('text.c2041c5078'),
     "colors": [
@@ -603,18 +727,51 @@ G.Creatures = [
       "silhouette": "dragon",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.28,
-          0,
+          0.53,
+          0.15,
           1,
-          0.66
-        ]
+          0.8
+        ],
+        "subjectSize": 36,
+        "details": {
+          "body": [
+            [
+              30,
+              11,
+              [
+                "###.",
+                "#+*#",
+                ".###"
+              ]
+            ],
+            [
+              33,
+              14,
+              [
+                "*.*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              26,
+              17,
+              [
+                "###.",
+                "#+*#",
+                ".###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 28
       },
       "sheets": {
         "Idle": {
@@ -748,7 +905,7 @@ G.Creatures = [
   {
     "dex": 9,
     "name": G.L('text.a4fc875102'),
-    "slug": "mossprig",
+    "slug": "rotwood-treant",
     "title": G.L('text.340d24a130'),
     "archetype": G.L('text.b5b1ed6152'),
     "colors": [
@@ -790,18 +947,53 @@ G.Creatures = [
       "silhouette": "ancient",
       "size": "small",
       "options": {
-        "frame": 40,
-        "paletteSize": 24,
+        "frame": 48,
+        "paletteSize": 28,
         "minPixels": 64,
         "key": null,
         "flip": false,
-        "outline": false,
+        "outline": true,
         "portraitBox": [
-          0.37,
+          0.295,
           0,
-          1,
-          0.68
-        ]
+          0.81,
+          0.62
+        ],
+        "subjectSize": 35,
+        "details": {
+          "body": [
+            [
+              19,
+              8,
+              [
+                "###.",
+                "#!*#",
+                ".###"
+              ]
+            ],
+            [
+              20,
+              14,
+              [
+                ".+.",
+                "+*+",
+                ".+."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              19,
+              15,
+              [
+                "###..",
+                ".#!*#",
+                "..###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 31
       },
       "sheets": {
         "Idle": {

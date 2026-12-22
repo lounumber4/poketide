@@ -499,6 +499,7 @@ Torbran
 Ayara
 Emry
 # Exact names
+Howl of the Hunt
 Black Lotus
 Ancestral Recall
 Time Walk

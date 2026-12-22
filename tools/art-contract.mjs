@@ -24,7 +24,7 @@ export function metadata(c) {
     if(c.art.source==='bespoke'){
       meta.paletteSize=c.art.options.paletteSize
       meta.bodySize=c.art.size==='large'?48:32
-      meta.bodyHeight=c.art.options.frame-8+(c.hovering?3:0)+(c.art.options.outline?2:0)
+      meta.bodyHeight=(c.art.options.bodyHeight??c.art.options.frame-8+(c.art.options.outline?2:0))+(c.hovering?3:0)
     }
     if(meta.sh){
       meta.sa=measure(c.art.foil,'s/')

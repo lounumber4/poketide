@@ -422,7 +422,7 @@ G.I18n.register('en', {
   "text.26dfe8116b": "Horse",
   "text.51b7783f7c": "Hot blood rises in a veil beneath her wings.",
   "text.41a8eeae1c": "Hound of the Inquest",
-  "text.008f4de174": "Howl of the Hunt",
+  "text.96bf340100": "Howl Beneath the Briars",
   "text.e31663b107": "Human",
   "text.28581c0866": "Hundred Throats",
   "text.766fcc45ae": "Hunger in the Smoke",

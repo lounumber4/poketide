@@ -8,11 +8,11 @@ Check the [style guide](ART-STYLE.md) and inspect the returned PNG at full resol
 
 ## Process and repeat
 
-Use Python 3.12 with Pillow and Node 24. Run from the repo root. The first command opts dex 1 into the pipeline and overwrites that creature's six runtime PNGs. Batch processing visits only records already opted in.
+Use Python 3.12 with Pillow and Node 24. Run from the repo root. Single-dex mode writes all six runtime PNGs and opts that creature into the pipeline. Dex 1 already has a complete recipe. Batch processing visits only records already opted in.
 
 ```sh
 python tools/process-sprite.py --dex 1 --preview
-python tools/process-sprite.py --dex 1 --frame 40 --palette-size 24 --outline --portrait-box 0.30 0 1 0.72 --preview
+python tools/process-sprite.py --dex 1 --frame 48 --subject-size 36 --palette-size 30 --outline --portrait-box 0.29 0.035 0.705 0.46 --preview
 python tools/process-sprite.py --all-bespoke --preview
 npm run build
 npm run test
@@ -22,9 +22,13 @@ The optional positional input overrides the usual raw path for trials. Copy an a
 
 The processor estimates the key from four corner patches or accepts `--key "#FF00FF"`. Transparent corners allow alpha input. A green-weighted colour distance, edge pigment replacement and eight-connected components remove background noise. The default component floor is 64 source pixels, adjustable with `--min-pixels`. Up to eight large pieces survive. Inspect narrow bridges and holes near colours similar to the key.
 
-A premultiplied box reduction targets the requested cell minus eight pixels. The alpha cutoff is 128. The body and portrait share an adaptive, undithered palette of 24 opaque colours by default, including ink and two strike tones. The optional outline adds ink along exposed light edges. Cells start at 32 or 48 by size class. Try 40 or 56 for complex silhouettes. The processor expands all cells together by multiples of eight for the widest lunge or collapse. The recorded frame request remains the starting size for subsequent builds.
+Cells default to 48 px. Set `--frame` to a multiple of eight from 24 to 128. The processor enlarges the common cell in eight-pixel steps when a lunge or collapse needs extra room. Use `--subject-size` to set the longest side before outline, between 12 px and the requested cell size. The default leaves eight pixels for motion. A premultiplied box reduction with alpha cutoff 128 preserves coverage. A 5 × 5 sample grid inside each strongly reduced pixel favours bright metal and retains dark seams.
 
-The five single-row actions use relative foot coordinates and nearest-neighbour pose changes. Ground stride offsets alternate between lower body halves. Flying bodies bob and lean. Attack has two wind-up beats, a lunge, a streak and a recovery. Hurt starts with a silhouette flash. Faint rotates and compresses before controlled pixel loss. The final pose stays visible. These are motions from one pose. Articulated hands, wing joints and changes of perspective need authored poses.
+Use `--palette-size` to cap opaque colours across all actions and the portrait. The default is 28 and the processor accepts 8–32. Aim for 24–32. Ink, light, rim and spell energy have reserved slots. The remaining budget covers up to three shadow bands, a protected peak and an undithered maximum-coverage palette refined twice. The default one-pixel outline has an inner rim where a dark edge faces up or right. The bust fits a 36 px box before outline and sits in a 40 px portrait.
+
+For fine adjustments, add `art.options.details.body` or `art.options.details.portrait` as a list of `[x, y, ["row", "row"]]` marks. Start from the outlined pose's upper left before placement in the cell. A dot leaves the pixel alone. Use `#` for ink, `+` for energy, `*` for light, `-` for rim and `!` for the nearest existing amber. Marks must lie on the figure. Clear and recheck them after changing size, flip, outline or crop. The recipe stores the rendered height separately from the collision size.
+
+The five single-row actions use foot-relative coordinates. Ground stride alternates the lower halves. Flying bodies bob and lean. Two wind-up beats lead into a lunge and a three-frame coloured crescent. Hurt lights the fill and leaves the ink intact. Faint slumps, tips and sheds sparks above a held body. Broad beasts tip less to keep the head above the ground. The game uses the authored Hurt and Faint cells without a second white overlay.
 
 ## Review before commit
 
@@ -39,6 +43,8 @@ Review 10 remaining starter families in colour groups, 30 creatures. Extend the 
 
 ## Pilot findings and evidence
 
-The final reduction combines box coverage with a smaller centre sample for seams and eye highlights. Maximum coverage with two clustering passes keeps rare colours. The 40 px request yields a 32 px subject before outline and padding. Separate body metrics preserve the original small collision radius. Check the recorded crop per creature in content/creatures.json. Ask for a wider plain margin on long tails and one enlarged eye highlight on profiles in the next batch. Consider separate poses for wing flex and quadruped footfalls before extending the largest lines.
+Review the [five source decisions](../art-raw/README.md), [action strips](art/m2-gothic-showcase.png) and [battle](art/m2-gothic-ingame.png). Keep empty space around every extremity. Separate weapons, books and fingers from the body with gaps wide enough to survive a 34–37 px reduction. Budget distinct drawings for wing joints, a changing weapon angle and independent footfalls. One source pose limits all three.
 
-Run `node tools/pilot-captures.mjs` with local headless Chrome available. It verifies actual canvas pixels for the five facings, takes a battle capture, then renders the strip layout in Chrome. It uses device scale 2 and saves both PNGs under artifacts and docs/art. The battle uses the real game loop, two level rewards, an advanced clock, a mixed crowd and two dex 3 enemies from the cathedral pool. Enemy selection and damage vary on each run. The captured screen is a staged gameplay test. It does not measure a full run's balance. The showcase assumes the five pilot sheets have 48 px cells.
+Run `node tools/pilot-captures.mjs` with local headless Chrome. It checks mirrored pixels and vertical facing, then captures one live encounter per plane and a 48 px strip layout. The harness seeds enemy selection, applies two rewards through the level-up system, advances the clock to 164 seconds, spawns ranks and steps the game at 60 ticks per second. The game supplies the casts, hits, drops, numbers and HUD. The encounter is staged for legibility and cannot establish full-run balance.
+
+Device scale 2 yields a 3648 × 3616 showcase and 2880 × 1824 battles. The primary pair is saved in both `artifacts/` and `docs/art/`. Additional planes and scale-1 review copies stay in `artifacts/`. The build checks all idle sheets and primary colours against the brightest floor, path and water base in each plane. Review props and overlapping effects in the captures as well.

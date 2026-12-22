@@ -18,7 +18,7 @@ Edit the six files under [content](content/). Run `npm run build` to refresh art
 
 For custom creature art, see the [processing guide](docs/ART-PIPELINE.md) and [style guide](docs/ART-STYLE.md). Processing and the synthetic tests use Python 3.12 with Pillow. Playing and rebuilding checked-in assets only require Node.
 
-The five original starters have custom sprites. See the [pilot showcase](docs/art/m2-pilot-showcase.png), [battle capture](docs/art/m2-pilot-ingame.png) and [source log](art-raw/README.md). The other 109 creatures use generated placeholders.
+The five opening champions are Cathedral Paladin, Moonlit Gargoyle, Crypt Lich, Obsidian Dragon and Rotwood Treant. See the [gothic sprite showcase](docs/art/m2-gothic-showcase.png), [Cathedral Close battle](docs/art/m2-gothic-ingame.png) and [source log](art-raw/README.md). The other 109 creatures use generated placeholders.
 
 ## Licensing
 
