@@ -1239,5 +1239,1185 @@
       "minMarginPx": 29,
       "notes": "The pennant lifts as he points. The beard reads best in the bust. The rear boot stays with the pole while the other steps."
     }
+  },
+  {
+    "dex": 4,
+    "slug": "azure-crown-sphinx",
+    "name": "Azure Crown Sphinx",
+    "sourceFile": "art-raw/azure-crown-sphinx.png",
+    "promptFile": "art-raw/azure-crown-sphinx.prompt.txt",
+    "attempts": 1,
+    "sha256": "ede580a0ec8e0d89139bb4b68f765ee284df95b442f3dcd5a4c2a48a6aca9192",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.619,
+        0.167,
+        0.876,
+        0.479
+      ],
+      "subjectSize": 36,
+      "motion": "flight",
+      "exposure": 1.08,
+      "details": {
+        "body": [
+          [
+            24,
+            13,
+            [
+              "####",
+              "#*+#",
+              "..#"
+            ]
+          ],
+          [
+            26,
+            19,
+            [
+              ".+.",
+              "+*+",
+              ".+."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            17,
+            22,
+            [
+              ".###..",
+              "..####",
+              "...+*#",
+              ".....#"
+            ]
+          ],
+          [
+            22,
+            28,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 66,
+      "notes": "The lifted paw and tall crown distinguish her from the crouching pilot. A tighter crop cleared a fleck of wing from the portrait."
+    }
+  },
+  {
+    "dex": 24,
+    "slug": "azure-sphinx-sovereign",
+    "name": "Azure Sphinx Sovereign",
+    "sourceFile": "art-raw/azure-sphinx-sovereign.png",
+    "promptFile": "art-raw/azure-sphinx-sovereign.prompt.txt",
+    "attempts": 1,
+    "sha256": "05df66842aa7bc033ed8327d817e4d89c06d68eff234b59b437615619d3b1a35",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.394,
+        0.047,
+        0.715,
+        0.395
+      ],
+      "subjectSize": 36,
+      "motion": "spread",
+      "exposure": 1.01,
+      "details": {
+        "body": [
+          [
+            20,
+            9,
+            [
+              "..+",
+              "..*",
+              "####",
+              ".#+*"
+            ]
+          ],
+          [
+            21,
+            17,
+            [
+              "..+#",
+              ".+*+#",
+              "..+#",
+              "..#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            19,
+            26,
+            [
+              "###",
+              "..####",
+              "..#+*#",
+              "....##"
+            ]
+          ],
+          [
+            23,
+            31,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 64,
+      "notes": "Paired pearl wings frame the five rays. The narrow face sits close to the far wing. Cyan accents restore the crown and collar stones."
+    }
+  },
+  {
+    "dex": 25,
+    "slug": "tide-merfolk",
+    "name": "Tide Merfolk",
+    "sourceFile": "art-raw/tide-merfolk.png",
+    "promptFile": "art-raw/tide-merfolk.prompt.txt",
+    "attempts": 1,
+    "sha256": "698f6d0f654bccb3132bb8426835736a1ae8d99dc6d9105b66219a3b6783dba4",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.438,
+        0.024,
+        0.714,
+        0.339
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.1,
+      "details": {
+        "body": [
+          [
+            22,
+            5,
+            [
+              "###",
+              "#*#",
+              "..#"
+            ]
+          ],
+          [
+            13,
+            10,
+            [
+              "..........###",
+              ".......###!**",
+              "....###!!!###",
+              ".###!!*###",
+              "!!!###"
+            ]
+          ],
+          [
+            31,
+            7,
+            [
+              ".**"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            18,
+            [
+              "###",
+              "..####",
+              "..#+*#",
+              "....##"
+            ]
+          ],
+          [
+            28,
+            24,
+            [
+              ".##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 29
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 57,
+      "notes": "The pale fluke and single silver point stay clear. A gold line picks out the shaft where it crosses the armour."
+    }
+  },
+  {
+    "dex": 26,
+    "slug": "riptide-triton",
+    "name": "Riptide Triton",
+    "sourceFile": "art-raw/riptide-triton.png",
+    "promptFile": "art-raw/riptide-triton.prompt.txt",
+    "attempts": 1,
+    "sha256": "44b20d1fa2ec1cf83be366b96fc51740615736eb87447fb9553377acded0cfe0",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.536,
+        0.19,
+        0.779,
+        0.424
+      ],
+      "subjectSize": 37,
+      "exposure": 1.03,
+      "motion": "fin-left",
+      "details": {
+        "body": [
+          [
+            24,
+            11,
+            [
+              "###",
+              ".#*#",
+              "..#"
+            ]
+          ],
+          [
+            30,
+            9,
+            [
+              "+*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            26,
+            18,
+            [
+              "##",
+              "..###",
+              "..#####",
+              "...#*+#",
+              ".....#"
+            ]
+          ],
+          [
+            31,
+            25,
+            [
+              ".##",
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 31,
+      "notes": "The low forked tail beats independently of the tall trident. Its inside tine nearly meets the hair in the wind-up."
+    }
+  },
+  {
+    "dex": 27,
+    "slug": "triton-high-admiral",
+    "name": "Triton High Admiral",
+    "sourceFile": "art-raw/triton-high-admiral.png",
+    "promptFile": "art-raw/triton-high-admiral.prompt.txt",
+    "attempts": 1,
+    "sha256": "a76a6e67ba19cb7e43025d9b9744bec2e476b11713fa8d65f8c1267a4ba1fc28",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.322,
+        0.042,
+        0.624,
+        0.346
+      ],
+      "subjectSize": 36,
+      "exposure": 1.03,
+      "motion": "fin-right",
+      "details": {
+        "body": [
+          [
+            19,
+            7,
+            [
+              "###",
+              "#*#",
+              "..#"
+            ]
+          ],
+          [
+            4,
+            4,
+            [
+              "#.+",
+              "#.*",
+              "#..",
+              "#.."
+            ]
+          ],
+          [
+            5,
+            19,
+            [
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#",
+              "#+#"
+            ]
+          ],
+          [
+            21,
+            13,
+            [
+              ".+.",
+              "+*+",
+              ".+."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            26,
+            18,
+            [
+              "###",
+              "..####",
+              "..#+*#",
+              "....##"
+            ]
+          ],
+          [
+            31,
+            24,
+            [
+              ".##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 57,
+      "notes": "The pointing arm clears the forward fin. A cyan edge separates the trident from her cloak. The pearl trim compresses into a light band."
+    }
+  },
+  {
+    "dex": 28,
+    "slug": "cloudwake-wizard",
+    "name": "Cloudwake Wizard",
+    "sourceFile": "art-raw/cloudwake-wizard.png",
+    "promptFile": "art-raw/cloudwake-wizard.prompt.txt",
+    "attempts": 1,
+    "sha256": "5e42f90419c7af4784e7a46cfd74ae4647761fa2aedca21601e4f5614acde7cd",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.394,
+        0.001,
+        0.718,
+        0.375
+      ],
+      "subjectSize": 36,
+      "motion": "feathers",
+      "exposure": 1.07,
+      "details": {
+        "body": [
+          [
+            21,
+            7,
+            [
+              "####",
+              ".#*#",
+              "..#",
+              ".**"
+            ]
+          ],
+          [
+            32,
+            6,
+            [
+              ".+.",
+              "+*+",
+              ".+."
+            ]
+          ],
+          [
+            24,
+            15,
+            [
+              ".#",
+              "#."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            19,
+            [
+              "###",
+              ".###",
+              ".#*#"
+            ]
+          ],
+          [
+            27,
+            23,
+            [
+              "##"
+            ]
+          ],
+          [
+            20,
+            29,
+            [
+              "+*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 47,
+      "notes": "The long diagonal, hat and flying scarf read well. The staff disappears behind his raised knee. A glint picks out the diamond."
+    }
+  },
+  {
+    "dex": 29,
+    "slug": "cloudwake-illusionist",
+    "name": "Cloudwake Illusionist",
+    "sourceFile": "art-raw/cloudwake-illusionist.png",
+    "promptFile": "art-raw/cloudwake-illusionist.prompt.txt",
+    "attempts": 1,
+    "sha256": "95aea6f77a393ff21b574285ba6f1da3c5184ac1fa7c59c05e9f77952261efa9",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.277,
+        0.003,
+        0.608,
+        0.317
+      ],
+      "subjectSize": 36,
+      "motion": "feathers",
+      "exposure": 1.01,
+      "details": {
+        "body": [
+          [
+            17,
+            7,
+            [
+              "###",
+              "#*#",
+              ".#*",
+              "..*"
+            ]
+          ],
+          [
+            3,
+            10,
+            [
+              ".!#",
+              ".#+",
+              "..#"
+            ]
+          ],
+          [
+            29,
+            5,
+            [
+              "..**",
+              ".**",
+              "**"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            23,
+            [
+              "##",
+              "..####",
+              "...#*#"
+            ]
+          ],
+          [
+            29,
+            28,
+            [
+              ".##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 96,
+      "notes": "The wide sleeves, white plume and raised mirror mark the change of rank. The small crescent in his other hand closes up at native size."
+    }
+  },
+  {
+    "dex": 30,
+    "slug": "cloudwake-djinn",
+    "name": "Cloudwake Djinn",
+    "sourceFile": "art-raw/cloudwake-djinn.png",
+    "promptFile": "art-raw/cloudwake-djinn.prompt.txt",
+    "attempts": 2,
+    "sha256": "c5beaf4961cc0d4f316e51bb4e7f43eb6827881452e3d2523b9f5476c40cb139",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.338,
+        0.013,
+        0.645,
+        0.316
+      ],
+      "subjectSize": 36,
+      "motion": "feathers",
+      "exposure": 1.04,
+      "details": {
+        "body": [
+          [
+            20,
+            6,
+            [
+              "###",
+              "#*+#",
+              "..#"
+            ]
+          ],
+          [
+            30,
+            12,
+            [
+              ".+.",
+              "+*+",
+              ".+."
+            ]
+          ],
+          [
+            21,
+            19,
+            [
+              ".+.",
+              "+*+",
+              ".+."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            18,
+            [
+              ".**",
+              "####",
+              "..#+*#",
+              "....##"
+            ]
+          ],
+          [
+            29,
+            23,
+            [
+              ".##",
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 25,
+      "notes": "The open palm and white spiral read clearly on the second attempt. His other fist nearly meets the rising wind. A 36 px limit keeps the reach in frame."
+    }
+  },
+  {
+    "dex": 31,
+    "slug": "reefcrest-elemental",
+    "name": "Reefcrest Elemental",
+    "sourceFile": "art-raw/reefcrest-elemental.png",
+    "promptFile": "art-raw/reefcrest-elemental.prompt.txt",
+    "attempts": 1,
+    "sha256": "cfca0103756d72ed7854d318bd3534663bd7bb58a3ac4fb9641cf24da7bdeb0d",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.47,
+        0.133,
+        1.0,
+        0.783
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.01,
+      "details": {
+        "body": [
+          [
+            29,
+            12,
+            [
+              "##",
+              ".###",
+              "..#!#",
+              "...##"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            18,
+            [
+              "###",
+              "..####",
+              "...#!*#",
+              "...##!!#",
+              ".....###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 31
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 93,
+      "notes": "The hollow curl survives the lunge. Ink and amber restore the eye against the foam. The crest can suggest a beak at a glance."
+    }
+  },
+  {
+    "dex": 32,
+    "slug": "brassback-kraken",
+    "name": "Brassback Kraken",
+    "sourceFile": "art-raw/brassback-kraken.png",
+    "promptFile": "art-raw/brassback-kraken.prompt.txt",
+    "attempts": 1,
+    "sha256": "dc290a6f735f590bbfb9dc3b7ac4adafb37ac34663c1b220b1a00a1b8ac1c8a5",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.244,
+        0.113,
+        0.76,
+        0.714
+      ],
+      "subjectSize": 36,
+      "motion": "spread",
+      "exposure": 1.09,
+      "strideRange": [
+        1,
+        16
+      ],
+      "details": {
+        "body": [
+          [
+            21,
+            14,
+            [
+              "###",
+              ".####",
+              "..#!*#",
+              "...###"
+            ]
+          ],
+          [
+            23,
+            24,
+            [
+              "#*#...###",
+              "..*..#*#...*.",
+              ".#.*.#*#..*..",
+              "..#.*.*..*...",
+              ".....***."
+            ]
+          ],
+          [
+            23,
+            10,
+            [
+              ".+",
+              "+*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            21,
+            [
+              "###",
+              ".####",
+              "..#!*##",
+              "..##!!#",
+              "....###"
+            ]
+          ],
+          [
+            29,
+            15,
+            [
+              "+*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 33
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 75,
+      "notes": "Brass plates and two hooked arms frame the head. Bright flukes help the anchor stand out, though its ring merges with the suckers."
+    }
+  },
+  {
+    "dex": 33,
+    "slug": "squallfin-drake",
+    "name": "Squallfin Drake",
+    "sourceFile": "art-raw/squallfin-drake.png",
+    "promptFile": "art-raw/squallfin-drake.prompt.txt",
+    "attempts": 1,
+    "sha256": "229395293f684a188d5c1244b49725abbf970b3ef93772ea9d488b38512db800",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.768,
+        0.518,
+        1.0,
+        0.842
+      ],
+      "subjectSize": 36,
+      "motion": "spread",
+      "exposure": 1.08,
+      "details": {
+        "body": [
+          [
+            31,
+            20,
+            [
+              "###",
+              ".#!#",
+              "..##"
+            ]
+          ],
+          [
+            34,
+            23,
+            [
+              "#*"
+            ]
+          ],
+          [
+            18,
+            27,
+            [
+              ".!*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            15,
+            17,
+            [
+              "##",
+              "..###",
+              "..#!*##",
+              "...#!!#",
+              "....###"
+            ]
+          ],
+          [
+            17,
+            23,
+            [
+              "#######",
+              "......#**"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 33
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 59,
+      "notes": "Two membrane wings and a loop of tail distinguish the dive. A close crop removes a stray talon from the portrait. The jaw narrows in motion."
+    }
+  },
+  {
+    "dex": 34,
+    "slug": "pearlcrest-siren",
+    "name": "Pearlcrest Siren",
+    "sourceFile": "art-raw/pearlcrest-siren.png",
+    "promptFile": "art-raw/pearlcrest-siren.prompt.txt",
+    "attempts": 1,
+    "sha256": "48464bbdcd9df99ef1d77d52d27c0a0d7e0f2c81a1b962380eb5edd14cd0069b",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.47,
+        0.043,
+        0.699,
+        0.276
+      ],
+      "subjectSize": 36,
+      "motion": "feathers",
+      "exposure": 1.04,
+      "details": {
+        "body": [
+          [
+            21,
+            5,
+            [
+              "###",
+              ".#*",
+              "..#"
+            ]
+          ],
+          [
+            28,
+            10,
+            [
+              "+..+",
+              "+..+",
+              "..+",
+              "..+",
+              ".+",
+              ".+"
+            ]
+          ],
+          [
+            19,
+            4,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            14,
+            [
+              "...##",
+              "..###",
+              ".#+*#"
+            ]
+          ],
+          [
+            29,
+            21,
+            [
+              "..##",
+              ".###"
+            ]
+          ],
+          [
+            24,
+            7,
+            [
+              ".*.",
+              "*+*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 55,
+      "notes": "The lifted chin, dark wing and gold harp read together. Two cyan strokes suggest three strings after reduction."
+    }
+  },
+  {
+    "dex": 35,
+    "slug": "frostwind-elemental",
+    "name": "Frostwind Elemental",
+    "sourceFile": "art-raw/frostwind-elemental.png",
+    "promptFile": "art-raw/frostwind-elemental.prompt.txt",
+    "attempts": 1,
+    "sha256": "a6ac5d8d99f99eb731b3fa150cc606a51fd2f797c7a53dd5f6485fe0c91356fc",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.335,
+        0.064,
+        0.62,
+        0.356
+      ],
+      "subjectSize": 36,
+      "motion": "feathers",
+      "exposure": 0.98,
+      "details": {
+        "body": [
+          [
+            18,
+            8,
+            [
+              "###",
+              ".#*#"
+            ]
+          ],
+          [
+            18,
+            11,
+            [
+              "+++++++++++++++**",
+              "...###########"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            19,
+            [
+              "##",
+              ".####",
+              "..#+*#",
+              "...#++#",
+              ".....##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 47,
+      "notes": "The arc of the bow stays open. A dark line separates the arrow from the forearm. The ice bow has no visible string."
+    }
+  },
+  {
+    "dex": 36,
+    "slug": "shoalbreaker-leviathan",
+    "name": "Shoalbreaker Leviathan",
+    "sourceFile": "art-raw/shoalbreaker-leviathan.png",
+    "promptFile": "art-raw/shoalbreaker-leviathan.prompt.txt",
+    "attempts": 1,
+    "sha256": "e73f399c66f82f59ff5fe561722c912dc507bcb9fdb93a53353ce527363d3b23",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.508,
+        0.0,
+        1.0,
+        0.439
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.07,
+      "details": {
+        "body": [
+          [
+            29,
+            4,
+            [
+              "###",
+              ".#!*#",
+              "..##"
+            ]
+          ],
+          [
+            34,
+            6,
+            [
+              "*",
+              "*"
+            ]
+          ],
+          [
+            30,
+            9,
+            [
+              "+*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            8,
+            [
+              "####",
+              "..####",
+              "..#!*##",
+              "..##!!#",
+              "....###"
+            ]
+          ],
+          [
+            30,
+            12,
+            [
+              ".*..*",
+              ".*..*",
+              ".*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 62,
+      "notes": "The heavy coil, pale belly and bright open throat carry the pose. The fluke approaches the neck on the upstroke and the tusks simplify."
+    }
   }
 ]

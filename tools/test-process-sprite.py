@@ -179,6 +179,31 @@ class Processor(unittest.TestCase):
         self.run_cli("--dex", "17", "--exposure", "0", success=False)
         self.run_cli("--dex", "17", "--motion", "typo", success=False)
 
+    def test_fin_stroke_keeps_opposite_staff_and_centre_intact(self):
+        for side in ("left", "right"):
+            img = Image.new("RGB", (320, 320), "magenta")
+            draw = ImageDraw.Draw(img)
+            draw.rectangle((10, 170, 309, 200), "blue")
+            draw.rectangle((10, 150, 80, 269), "cyan")
+            draw.rectangle((150, 10, 170, 309), "blue")
+            draw.rectangle((290, 10, 309, 309), "gold")
+            if side == "right":
+                img = img.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+            img.save(self.source)
+            self.run_cli("--dex", "17", "--subject-size", "30", "--motion", "fin-"+side)
+            self.validate()
+            with Image.open(self.dest/"Walk.png") as sheet:
+                # Opposite lean beats with the same lift and zero horizontal shift.
+                frames = [sheet.crop((i*48, 0, (i+1)*48, 48)) for i in (0, 3)]
+                if side == "right":
+                    frames = [f.transpose(Image.Transpose.FLIP_LEFT_RIGHT) for f in frames]
+                for box in [(18, 39, 30, 48), (33, 39, 44, 48)]:
+                    a, b = [f.crop(box) for f in frames]
+                    self.assertTrue(a.getbbox())
+                    self.assertEqual(a.tobytes(), b.tobytes())
+                tips = [f.crop((5, 20, 16, 48)).getbbox() for f in frames]
+                self.assertLess(tips[0][3], tips[1][3])
+
     def test_stride_leaves_staff_straight(self):
         img = Image.new("RGB", (320, 320), "magenta")
         draw = ImageDraw.Draw(img)

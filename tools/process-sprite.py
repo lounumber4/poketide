@@ -11,6 +11,7 @@ from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageOps
 
 BOX = Image.Resampling.BOX
 PIXEL = Image.Resampling.NEAREST
+FINS = ("fin-left", "fin-right")
 INK = (8, 8, 16, 255)
 LIGHT = (255, 252, 227, 255)
 # Reserve a spell colour and a dimmer inner edge per identity.
@@ -233,8 +234,14 @@ def accents(img, marks, energy, rim, amber):
 
 
 def joint_offset(motion, beat, x, y, w, h):
-    """Pixel steps relative to the wing root or the three necks. Keep the feet fixed."""
+    """Pixel steps relative to the wing, neck or fin root. Keep the feet fixed."""
     u, v = x/w, y/h
+    if motion in FINS:
+        # Lift the fluke as a unit, tapering to the tail root. A forward
+        # fluke lies below the outstretched arm on the right.
+        reach = (x if motion == "fin-left" else w-1-x)/w
+        if reach < .34 and (motion == "fin-left" or v >= .42):
+            return 0, round(beat*(1-reach/.34)*.8)
     if motion == "spread":
         # A forward-facing wing span. Keep the helm, lower wings and blade still.
         reach = min(x, w-1-x)/w
@@ -329,11 +336,12 @@ def animate(base, hovering, energy, motion=None, stride_range=None):
     if stride_range and not 0 <= stride_range[0] < stride_range[1] <= base.width:
         raise ValueError("--stride-range needs start and stop columns within the outlined pose")
     air = 3 if hovering else 0
+    stride = not hovering and motion not in FINS
     fall = .32 if motion == "flight" or base.width > 1.15*base.height else 1
     actions = {
         "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean, motion=motion, beat=beat)
                  for bob, stretch, lean, beat in [(0, 0, 0, 0), (0, 1, 0, -2), (1, 1, 1, 0), (0, 0, 1, 2)]],
-        "Walk": [pose(base, lift=air+bob, shift=dx, lean=lean, stride=0 if hovering else step,
+        "Walk": [pose(base, lift=air+bob, shift=dx, lean=lean, stride=step if stride else 0,
                       stretch=-1 if not bob else 0, motion=motion, beat=beat, stride_range=stride_range)
                  for bob, dx, lean, step, beat in [(0, 0, 2, 2, -3), (1, 1, 1, 1, -2), (2, 1, -1, 0, 1),
                                                    (0, 0, -2, -2, 3), (1, -1, -1, -1, 2), (2, 0, 1, 0, -1)]],
@@ -473,7 +481,7 @@ def main():
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
     parser.add_argument("--frame", type=int)
     parser.add_argument("--subject-size", dest="subjectSize", type=int)
-    parser.add_argument("--motion", choices=["feathers", "flight", "spread", "necks", "standard"])
+    parser.add_argument("--motion", choices=["feathers", "flight", "spread", "necks", *FINS, "standard"])
     parser.add_argument("--exposure", type=float)
     parser.add_argument("--stride-range", dest="strideRange", nargs=2, type=int, metavar=("START", "STOP"))
     parser.add_argument("--palette-size", dest="paletteSize", type=int)

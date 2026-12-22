@@ -145,7 +145,7 @@ export function load(){
       check(['small','large'].includes(c.art.size),'art.size')
       check(int(o?.paletteSize,8,32)&&int(o.frame,24,128)&&o.frame%8===0,'art.options paletteSize / frame')
       check(o.subjectSize==null||int(o.subjectSize,12,o.frame),'art.options.subjectSize')
-      check(o.motion==null||['standard','flight','feathers','spread','necks'].includes(o.motion),'art.options.motion')
+      check(o.motion==null||['standard','flight','feathers','spread','necks','fin-left','fin-right'].includes(o.motion),'art.options.motion')
       check(o.strideRange==null||(list(o.strideRange,x=>int(x,0,o.frame+2))&&o.strideRange.length===2&&
         o.strideRange[0]<o.strideRange[1]),'art.options.strideRange')
       check(o.exposure==null||range(o.exposure,.75,1.5),'art.options.exposure')

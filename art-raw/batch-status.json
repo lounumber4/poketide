@@ -41,6 +41,47 @@
       "imagesGenerated": 15,
       "retries": 1,
       "quotaError": null
+    },
+    {
+      "wave": 2,
+      "group": "mono-Blue",
+      "status": "complete",
+      "target": [
+        4,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "done": [
+        4,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36
+      ],
+      "remaining": [],
+      "imagesGenerated": 15,
+      "retries": 1,
+      "quotaError": null
     }
   ],
   "creatures": [
@@ -91,8 +132,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Reader of the Winds",
+      "archetype": "sphinx",
+      "ascension": [
+        3,
+        4,
+        24
+      ],
+      "stage": 2,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 5,
@@ -409,8 +460,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Mistress of the Upper Sea",
+      "archetype": "sphinx",
+      "ascension": [
+        3,
+        4,
+        24
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 25,
@@ -419,8 +480,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Spear of the Coral Banks",
+      "archetype": "merfolk",
+      "ascension": [
+        25,
+        26,
+        27
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "ranged"
     },
     {
       "dex": 26,
@@ -429,8 +500,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Hunter of the Strait",
+      "archetype": "merfolk",
+      "ascension": [
+        25,
+        26,
+        27
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "jumper"
     },
     {
       "dex": 27,
@@ -439,8 +520,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Master of Nine Fleets",
+      "archetype": "merfolk",
+      "ascension": [
+        25,
+        26,
+        27
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "fan"
     },
     {
       "dex": 28,
@@ -449,8 +540,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Rider of the West Wind",
+      "archetype": "wizard",
+      "ascension": [
+        28,
+        29,
+        30
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 29,
@@ -459,8 +560,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Binder of Reflections",
+      "archetype": "illusionist",
+      "ascension": [
+        28,
+        29,
+        30
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "summoner"
     },
     {
       "dex": 30,
@@ -469,8 +580,18 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Prince of the Jetstream",
+      "archetype": "djinn",
+      "ascension": [
+        28,
+        29,
+        30
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "zoner"
     },
     {
       "dex": 31,
@@ -479,8 +600,16 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Fin of the Shallows",
+      "archetype": "water elemental",
+      "ascension": [
+        31
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 32,
@@ -489,8 +618,16 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Anchor of the Strait",
+      "archetype": "kraken",
+      "ascension": [
+        32
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "tank"
     },
     {
       "dex": 33,
@@ -499,8 +636,16 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Talon of the Trade Winds",
+      "archetype": "drake",
+      "ascension": [
+        33
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "charger"
     },
     {
       "dex": 34,
@@ -509,8 +654,16 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Voice of the Breakwater",
+      "archetype": "siren",
+      "ascension": [
+        34
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "shielder"
     },
     {
       "dex": 35,
@@ -519,8 +672,16 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "Archer of the North Wind",
+      "archetype": "elemental",
+      "ascension": [
+        35
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "ranged"
     },
     {
       "dex": 36,
@@ -529,8 +690,16 @@
       "colors": [
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 2,
+      "title": "The Seventh Wave",
+      "archetype": "leviathan",
+      "ascension": [
+        36
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "bomber"
     },
     {
       "dex": 37,
@@ -1348,7 +1517,7 @@
     }
   ],
   "totals": {
-    "bespoke": 19,
-    "placeholder": 95
+    "bespoke": 33,
+    "placeholder": 81
   }
 }

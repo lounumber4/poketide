@@ -2,6 +2,37 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 2 · Mono-Blue
+
+On 22 December 2026 I used the built-in image_gen tool for 15 individual images. I accepted 14 sources and hit no quota or rate limit. I checked the five pilots and the White sheet first, then reviewed each earlier form at full and play size before requesting its successor. Azure Sphinx keeps the original pilot pose. The [Blue roster](../docs/art/m2-wave2-blue.png) includes all 15 forms.
+
+The [tracker](batch-status.json) now lists 33 bespoke and 81 placeholder creatures. The [manifest](manifest.json) records the source hashes, settings and review for both waves. Each name below links to the unedited source and each title to its exact prompt.
+
+|Dex|Name · title|Archetype|Line · stage|Size|Role|Attempts|Subject limit|Review|
+|---:|---|---|---|---|---|---:|---:|---|
+|4|[Azure Crown Sphinx](azure-crown-sphinx.png) · [Reader of the Winds](azure-crown-sphinx.prompt.txt)|sphinx|3 → 4 → 24 · 2/3|large|beamer|1|36 px|The lifted paw and tall crown distinguish her from the crouching pilot. A tighter crop cleared a fleck of wing from the portrait.|
+|24|[Azure Sphinx Sovereign](azure-sphinx-sovereign.png) · [Mistress of the Upper Sea](azure-sphinx-sovereign.prompt.txt)|sphinx|3 → 4 → 24 · 3/3|large|beamer|1|36 px|Paired pearl wings frame the five rays. The narrow face sits close to the far wing. Cyan accents restore the crown and collar stones.|
+|25|[Tide Merfolk](tide-merfolk.png) · [Spear of the Coral Banks](tide-merfolk.prompt.txt)|merfolk|25 → 26 → 27 · 1/3|small|ranged|1|36 px|The pale fluke and single silver point stay clear. A gold line picks out the shaft where it crosses the armour.|
+|26|[Riptide Triton](riptide-triton.png) · [Hunter of the Strait](riptide-triton.prompt.txt)|merfolk|25 → 26 → 27 · 2/3|small|jumper|1|37 px|The low forked tail beats independently of the tall trident. Its inside tine nearly meets the hair in the wind-up.|
+|27|[Triton High Admiral](triton-high-admiral.png) · [Master of Nine Fleets](triton-high-admiral.prompt.txt)|merfolk|25 → 26 → 27 · 3/3|large|fan|1|36 px|The pointing arm clears the forward fin. A cyan edge separates the trident from her cloak. The pearl trim compresses into a light band.|
+|28|[Cloudwake Wizard](cloudwake-wizard.png) · [Rider of the West Wind](cloudwake-wizard.prompt.txt)|wizard|28 → 29 → 30 · 1/3|small|chase|1|36 px|The long diagonal, hat and flying scarf read well. The staff disappears behind his raised knee. A glint picks out the diamond.|
+|29|[Cloudwake Illusionist](cloudwake-illusionist.png) · [Binder of Reflections](cloudwake-illusionist.prompt.txt)|illusionist|28 → 29 → 30 · 2/3|small|summoner|1|36 px|The wide sleeves, white plume and raised mirror mark the change of rank. The small crescent in his other hand closes up at native size.|
+|30|[Cloudwake Djinn](cloudwake-djinn.png) · [Prince of the Jetstream](cloudwake-djinn.prompt.txt)|djinn|28 → 29 → 30 · 3/3|large|zoner|2|36 px|The open palm and white spiral read clearly on the second attempt. His other fist nearly meets the rising wind. A 36 px limit keeps the reach in frame.|
+|31|[Reefcrest Elemental](reefcrest-elemental.png) · [Fin of the Shallows](reefcrest-elemental.prompt.txt)|water elemental|Solo · 1/1|small|chase|1|36 px|The hollow curl survives the lunge. Ink and amber restore the eye against the foam. The crest can suggest a beak at a glance.|
+|32|[Brassback Kraken](brassback-kraken.png) · [Anchor of the Strait](brassback-kraken.prompt.txt)|kraken|Solo · 1/1|small|tank|1|36 px|Brass plates and two hooked arms frame the head. Bright flukes help the anchor stand out, though its ring merges with the suckers.|
+|33|[Squallfin Drake](squallfin-drake.png) · [Talon of the Trade Winds](squallfin-drake.prompt.txt)|drake|Solo · 1/1|small|charger|1|36 px|Two membrane wings and a loop of tail distinguish the dive. A close crop removes a stray talon from the portrait. The jaw narrows in motion.|
+|34|[Pearlcrest Siren](pearlcrest-siren.png) · [Voice of the Breakwater](pearlcrest-siren.prompt.txt)|siren|Solo · 1/1|large|shielder|1|36 px|The lifted chin, dark wing and gold harp read together. Two cyan strokes suggest three strings after reduction.|
+|35|[Frostwind Elemental](frostwind-elemental.png) · [Archer of the North Wind](frostwind-elemental.prompt.txt)|elemental|Solo · 1/1|large|ranged|1|36 px|The arc of the bow stays open. A dark line separates the arrow from the forearm. The ice bow has no visible string.|
+|36|[Shoalbreaker Leviathan](shoalbreaker-leviathan.png) · [The Seventh Wave](shoalbreaker-leviathan.prompt.txt)|leviathan|Solo · 1/1|large|bomber|1|36 px|The heavy coil, pale belly and bright open throat carry the pose. The fluke approaches the neck on the upstroke and the tusks simplify.|
+
+**One retry.** In the first Cloudwake Djinn the bracers ran together and the hands were lost. I asked for separated arms with an open palm and a clenched fist. The second image leaves air around the palm and keeps the spiral of wind visible below the belt.
+
+**Source review.** Each 1254 × 1254 PNG shows one complete right-facing subject without scenery, lettering, ground or cast shadow. The magenta fields vary slightly from #FF00FF. Corner sampling keyed them cleanly. The closest edges were the Djinn's left margin (25 px) and the top of Riptide Triton (31 px).
+
+**Play review.** I checked the portraits, native strips and 4× previews. The two new sphinxes cleared 7.63:1 on Sapphire Shoals in the first contrast check. The final Blue minimum there was 6.01:1 for Cloudwake Wizard. The gold player ring and arrow remained clear in staged Chrome fights with all 15 forms on each plane. A white cast can briefly cover a face or weapon, and a cyan shard can overlap the Admiral's pearl armour. The new fin motions keep the tail together during Walk. All five actions still draw on one pose per creature.
+
+**Integration.** The catalog requires the 33 approved IDs. The originality scan excludes the untracked Wave 2 brief alongside the older instructions. All accepted prompts and game content remain in scope. The creature records changed only in their art fields.
+
 ## Wave 1 · Mono-White
 
 On 22 December 2026 I made 15 separate text requests through the built-in image_gen tool for 14 creatures. I used the five approved pilots as visual references and checked each earlier form at full and play size before generating its successor. No quota or rate limit interrupted the wave. Radiant Seraph anchors the first line and retains its pilot art.

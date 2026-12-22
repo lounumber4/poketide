@@ -34,6 +34,8 @@ For sunlit art, `--exposure` (0.75–1.5) gives the centre of each sampled pixel
 
 Choose `--motion feathers` for wings trailing left, `spread` for high wings on both sides of a central head, `flight` for a low winged quadruped with a tail, or `necks` for three staggered heads with the tallest at centre. The wing offset diminishes at the shoulder. The outside heads lean against the middle head. Use `--motion standard` for a neutral pose.
 
+For swimmers, choose `--motion fin-left` for a fluke trailing on the left of the source pose or `--motion fin-right` for one below an extended arm on the right. The outer third of the tail rises and falls while the centre stays together. Both modes disable the alternating ground step. Check that the fluke clears the body at both extremes.
+
 For a planted staff, shield or spear, use `--stride-range START STOP` to limit the ground step to the columns containing the feet. Count from zero at the left of the outlined pose and exclude the stop column. The default covers the full width. Check every Idle, Walk and Attack frame for seams after changing the framing.
 
 ## Review before commit
@@ -47,9 +49,9 @@ For a planted staff, shield or spear, use `--stride-range START STOP` to limit t
 
 Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count successful images including retries. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
 
-On a quota error, stop generating, finish processing saved sources, record `quota-stopped` and the exact message in `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. On resumption, verify the hashes and flags, reuse any pending source and skip every approved creature. Continue the same wave and cumulative counts. Mark it `complete` when nothing remains. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
+On a quota error, stop generating, finish processing saved sources, record `quota-stopped` and the exact message in `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. To resume, open the last unfinished wave and compare its `remaining` list with the live art flags. Verify completed hashes against the manifest, process any pending source first and skip every approved creature. Continue the same wave in ascension order, preserving its original target, attempt counts and retry history. Mark it `complete` when nothing remains. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
 
-Run `node tools/white-roster.mjs` after building to reproduce the [White sheet](art/m2-wave1-white.png) in local Chrome. Review each colour together on all five planes. Continue with Blue, Black, Red and Green, followed by guilds and Colorless.
+After building, run `node tools/white-roster.mjs` for the [White sheet](art/m2-wave1-white.png) or `node tools/blue-roster.mjs` for the [Blue sheet](art/m2-wave2-blue.png) in local Chrome. Review each colour together on all five planes. After Wave 2 the catalog has 33 bespoke creatures and 81 placeholders. Continue with Black (6 and 37–49), Red and Green, followed by guilds and Colorless.
 
 ## Pilot findings and evidence
 
