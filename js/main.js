@@ -51,7 +51,7 @@ G.UI = (() => {
   function menu() {
     $('#field').hidden=true
     const p=page('menu',null,null)
-    element('small',p,'✦   FIVE COLOURS   ·   ONE TIDE   ✦')
+    element('small',p,'✦   FIVE COLOURS   ·   ONE RECKONING   ✦')
     element('h1',p,'ManaTide')
     const cast=element('div',p,null,'cast')
     for(const id of G.FIRST_PARTNER) portrait(cast,G.getCreature(id))
@@ -61,7 +61,7 @@ G.UI = (() => {
       button(nav,G.L(id),fn,id)
     balance(p)
   }
-  function familiar(parent,c,fn,still=false) {
+  function champion(parent,c,fn,still=false) {
     const b=element(fn?'button':'article',parent)
     if(fn) b.onclick=fn
     b.dataset.dex=c.dex
@@ -84,13 +84,13 @@ G.UI = (() => {
     button(p,'Cycle starters',()=>pick(offsets.map(i=>i+1)),'cycle')
     const grid=element('div',p,null,'grid')
     const ids=G.STARTER_POOLS.map((pool,i)=>pool[offsets[i]%pool.length])
-    for(const id of ids) familiar(grid,G.getCreature(id),()=>planes(id))
-    button(grid,'✦ Surprise me',()=>planes(G.U.pick(G.STARTERS.filter(c=>!ids.includes(c.dex))).dex),'random')
+    for(const id of ids) champion(grid,G.getCreature(id),()=>planes(id))
+    button(grid,'✦ Draw lots',()=>planes(G.U.pick(G.STARTERS.filter(c=>!ids.includes(c.dex))).dex),'random')
     const owned=save.owned.filter(id=>!ids.includes(id)&&G.getCreature(id))
     if(owned.length){
-      element('h3',p,'Your collection')
+      element('h3',p,'Bound champions')
       const extra=element('div',p,null,'grid')
-      for(const id of owned) familiar(extra,G.getCreature(id),()=>planes(id),true)
+      for(const id of owned) champion(extra,G.getCreature(id),()=>planes(id),true)
     }
     element('p',p,G.L('hint'))
   }
@@ -128,14 +128,15 @@ G.UI = (() => {
       const id=select.value,guild=G.GUILD_BY[id]
       const rows=G.DEX.filter(c=>!id||c.colors.includes(id)||c.guild===id)
       tally.textContent=rows.filter(c=>save.owned.includes(c.dex)).length+' / '+rows.length+' unlocked'
-      note.textContent=guild?'“'+guild.motto+'” '+guild.mechanic:'Choose a starter, ascend or summon to unlock a familiar.'
+      note.textContent=guild?'“'+guild.motto+'” '+guild.mechanic:'Bind a champion through battle, ascension or summoning.'
       const frag=document.createDocumentFragment()
       for(const c of rows){
         const unlocked=save.owned.includes(c.dex)
-        const b=familiar(frag,c,null,true)
+        const b=champion(frag,c,null,true)
         b.className=unlocked?'owned':'locked'
         b.prepend(element('small',b,'#'+String(c.dex).padStart(3,'0')+' · '+(unlocked?'Unlocked':'Locked')))
         b.title=c.creatureTypes.join(' / ')+' · '+c.hp+' HP · '+c.spd+' speed · '+c.atk+' power'
+        element('span',b,c.creatureTypes.join(' · '))
         element('span',b,c.keywords.join(' · '))
         if(c.guild) element('small',b,G.GUILD_BY[c.guild].name)
         element('em',b,c.flavor)
@@ -156,9 +157,9 @@ G.UI = (() => {
       button(p,plane.name+' · '+(G.Summon.guarantee-(save.pity[plane.id]||0))+' to guarantee',()=>{
         const r=G.Summon.pull(plane)
         if(!r) return
-        const view=page('reveal',r.foil?'Foil familiar':r.duplicate?'Familiar echo · +25':'New familiar',summon)
-        familiar(view,r.creature,()=>planes(r.creature.dex))
-        element('p',view,'Select your familiar to play.')
+        const view=page('reveal',r.foil?'Foil champion':r.duplicate?'Champion echo · +25':'New champion',summon)
+        champion(view,r.creature,()=>planes(r.creature.dex))
+        element('p',view,'Choose this champion to enter a plane.')
         balance(view)
       },'summon-'+plane.id).disabled=save.shards<G.Summon.price
     }

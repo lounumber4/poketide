@@ -2,43 +2,18 @@
 G.Tiles = (() => {
   const T = 16;                       // Art pixels per tile.
 
-  const BIOMES = [
-    { liquid: 'water',
-      floor: ['#3e7a39', '#44813d', '#397134'], dirt: ['#7d6742', '#735e3b', '#86704a'],
-      speck: '#2f5f2b', light: '#5f9d50', flowers: ['#f4d65c', '#f39ac0', '#eef2ff'],
-      wallTop: ['#5d6e49', '#677a50', '#566544'], wallLight: '#88a06e', wallEdge: '#26301f',
-      wallFace: ['#3e4934', '#363f2d'], wallFaceDark: '#232a1d',
-      liq: '#3b7fc6', liqDeep: '#2c64a6', foam: '#b3defa', shore: '#2b5b2a',
-      prop: 'tree', leaf: ['#235a2b', '#2f7535', '#45943f', '#64b252'], trunk: ['#5b3b22', '#7a5130'],
-      rock: ['#5e6670', '#7f8893', '#a1aab4'], grass: ['#2f6b2c', '#4c9a3f', '#7cc45a'] },
-    { liquid: 'water',
-      floor: ['#4d5778', '#535e81', '#47506f'], dirt: ['#3c4462', '#424a69', '#37405b'],
-      speck: '#3b4363', light: '#6a78a4', flowers: ['#8fe3ff', '#c9a6ff', '#7ef0d0'],
-      wallTop: ['#5f5089', '#695996', '#56497d'], wallLight: '#a08ddc', wallEdge: '#1f1934',
-      wallFace: ['#3f3463', '#382e59'], wallFaceDark: '#221c3a',
-      liq: '#2a9cab', liqDeep: '#1d7c8a', foam: '#aaf4f7', shore: '#33405e',
-      prop: 'crystal', leaf: ['#5ad1e8', '#8fe7f5', '#c8f7ff', '#ffffff'], trunk: ['#3a4a78', '#4e64a0'],
-      rock: ['#555d79', '#737c9c', '#959fc0'], grass: ['#3d5c8a', '#5a86c0', '#8ab8ee'] },
-    { liquid: 'lava',
-      floor: ['#5b4537', '#644c3c', '#533f32'], dirt: ['#403530', '#473b34', '#392f2b'],
-      speck: '#47362b', light: '#806452', flowers: ['#ff8d3d', '#ffc45e', '#e06a4a'],
-      wallTop: ['#3c3634', '#443d3a', '#35302e'], wallLight: '#625752', wallEdge: '#141110',
-      wallFace: ['#2b2624', '#25201f'], wallFaceDark: '#151211',
-      liq: '#e45a1f', liqDeep: '#b9401a', foam: '#ffd46a', shore: '#3a2a22',
-      prop: 'dead', leaf: ['#4a3a30', '#5e4a3c', '#6f5a49', '#806a58'], trunk: ['#3a2e27', '#52423a'],
-      rock: ['#4e4642', '#6a605b', '#877c76'], grass: ['#6b4a2a', '#94693a', '#c4914e'] },
-  ];
-  const REGION_BIOMES={};
-  for(const r of G.Regions?.ALL||[]){
-    REGION_BIOMES[r.id]=BIOMES.length;
-    BIOMES.push({...BIOMES[r.shape==='rivers'?1:r.shape==='crater'?2:0],name:r.name,liquid:'water',floor:r.floor,dirt:r.dirt,prop:r.prop,speck:r.floor[2],light:r.floor[1],shore:r.floor[2],
-      ...(r.shape==='snow'?{leaf:['#284f4b','#3c7167','#6c9b8e','#e2f0f2'],grass:['#899fae','#b5cad6','#e2edf4'],wallTop:['#a1b2c0','#bacbd7','#90a4b5'],wallFace:['#718698','#63798d']}:{}),
-      ...(['ruins','streets','courts'].includes(r.shape)?{wallTop:['#8c9090','#a3a49c','#7c8082'],wallFace:['#656e73','#576169'],rock:['#737b80','#919a9e','#b7c2c5']}:{}),
-      ...(r.shape==='garden'?{wallTop:['#376d36','#45813c','#2d5f2c'],wallFace:['#2b512c','#244729'],flowers:['#ff8abd','#fff1a6','#b8a1ff']}:{}),
-      ...(r.shape==='coast'?{liq:'#29a7bb',liqDeep:'#188498',foam:'#d3f7ed',leaf:['#23734b','#2c9453','#50b861','#88d97a']}:{}),
-      ...(r.shape==='crater'?{leaf:['#a0c8de','#c4dfee','#e2f2ff','#ffffff'],wallTop:['#aa9f9b','#c4b5ac','#9c8f89'],wallFace:['#8c7f7b','#786f6d']}:{}),
-      ...(r.shape==='streets'?{liq:'#426986',liqDeep:'#335570',foam:'#a1bfd0'}:{})});
-  }
+  // All ground and scenery colours are compiled from the plane contract.
+  const REGION_BIOMES = {};
+  const BIOMES = G.Regions.ALL.map((r, index) => {
+    REGION_BIOMES[r.id] = index;
+    const {stone, grass, water, detail} = r.terrain;
+    return {
+      id:r.id, floor:r.floor, dirt:r.dirt, prop:r.prop, grass, stone, detail,
+      speck:detail[0], light:detail[1], wallTop:[stone[1], r.dirt[1], stone[2]],
+      wallLight:detail[2], wallEdge:stone[0], wallFace:[r.floor[2], stone[1]],
+      wallFaceDark:detail[0], liq:water[1], liqDeep:water[0], foam:water[2], shore:stone[0]
+    };
+  });
 
   // Color and pixel helpers.
 
@@ -115,8 +90,8 @@ G.Tiles = (() => {
   function* paintChunkSteps(cx, cy, n, at, dirtField, bi, seed = 0) {
     const B = BIOMES[bi];
     const P = Pix(n * T, n * T);
-    const C = {};
-    for (const k of ['floor', 'dirt', 'wallTop', 'wallFace', 'flowers', 'grass'])
+    const C = {id:B.id};
+    for (const k of ['floor', 'dirt', 'wallTop', 'wallFace', 'detail', 'grass'])
       C[k] = B[k].map(h => pack(h));
     for (const k of ['speck', 'light', 'wallLight', 'wallEdge', 'wallFaceDark', 'liq', 'liqDeep', 'foam', 'shore'])
       C[k] = pack(B[k]);
@@ -152,11 +127,22 @@ G.Tiles = (() => {
         if (dirt) dirtCount++;
         const pal = dirt ? C.dirt : C.floor;
         // Smooth noise shading with per-pixel dithering.
-        const band = H(gx >> 3, gy >> 3, 11) * 0.7 + H(gx, gy, 12) * 0.5;
+        const band = H(gx >> 3, gy >> 3, 11) * 0.98 + H(gx, gy, 12) * 0.22;
         let col = pal[Math.min(pal.length - 1, Math.floor(band * pal.length / 1.2))];
         const r = H(gx, gy, 13);
         if (r < 0.035) col = C.speck;
         else if (r > 0.985) col = C.light;
+        // Staggered masonry, and veins of heat split by basalt.
+        if (C.id==='plains' && dirt) {
+          const joint=(gx+((gy>>3)&1)*7)&15;
+          if (!(gy&7) || joint===0) col=C.floor[2];
+          else if ((gy&7)===1 || joint===1) col=C.light;
+        }
+        if (C.id==='peaks' && H(tx,ty,19)<.17) {
+          const gap=x-((y>>1)+Math.floor(H(tx,gy>>1,28)*3)+2);
+          if (gap===0) col=r<.45?C.detail[2]:C.light;
+          else if (Math.abs(gap)===1) col=C.speck;
+        }
         // Dirt edge: dark upper lip and grass overlap below.
         if (dirt && !dirtAt(lx, ly - 1)) col = C.speck;
         else if (!dirt && dirtAt(lx, ly - 1) && r < 0.5) col = C.light;
@@ -169,22 +155,25 @@ G.Tiles = (() => {
       for (let x = 0; x < T; x++) { P.set(ox + x, oy, C.wallFaceDark); if ((x + ty) % 2) P.set(ox + x, oy + 1, C.speck); }
     }
 
-    // Small details: bush, pebble or flower.
-    const d = H(tx, ty, 14);
-    const dx = ox + 3 + Math.floor(H(tx, ty, 15) * 10), dy = oy + 4 + Math.floor(H(tx, ty, 16) * 9);
-    if (dirt) {
-      if (d < 0.22) { P.set(dx, dy, C.light); P.set(dx + 1, dy, C.light); P.set(dx, dy + 1, C.speck); P.set(dx + 1, dy + 1, C.speck); }
-      return;
-    }
-    if (d < 0.18) {                         // Bush.
-      P.set(dx, dy, C.light); P.set(dx - 1, dy - 1, C.light); P.set(dx + 1, dy - 1, C.light);
-      P.set(dx, dy - 2, C.light); P.set(dx, dy + 1, C.speck);
-    } else if (d < 0.26) {                  // Flower.
-      const fc = C.flowers[Math.floor(H(tx, ty, 17) * C.flowers.length)];
-      P.set(dx, dy - 1, fc); P.set(dx - 1, dy, fc); P.set(dx + 1, dy, fc); P.set(dx, dy + 1, fc);
-      P.set(dx, dy, C.light);
-    } else if (d < 0.32) {                  // Pebble.
-      P.set(dx, dy, C.light); P.set(dx + 1, dy, C.light); P.set(dx, dy + 1, C.speck); P.set(dx + 1, dy + 1, C.speck);
+    const d=H(tx,ty,14);
+    const dx=ox+4+Math.floor(H(tx,ty,15)*8), dy=oy+4+Math.floor(H(tx,ty,16)*8);
+    if (d<.18 && (C.id==='tides'||C.id==='bog')) {
+      // Wet rock reflects horizontal streaks of sky. Mist lies lower over mud.
+      const length=C.id==='bog'?8:5;
+      for(let i=0;i<length;i++) P.set(dx-4+i,dy,C.light);
+      P.set(dx-1,dy-2,C.dirt[1]);
+      P.set(dx,dy-2,C.dirt[1]);
+    } else if(d<.2 && !dirt && C.id==='wilds') {
+      for(let i=-4;i<5;i++) {
+        const v=dy+Math.round(2*Math.sin(i*.6));
+        P.set(dx+i,v,C.speck);
+        P.set(dx+i,v-1,C.grass[1]);
+      }
+      P.set(dx,dy-2,C.grass[2]);
+    } else if (d<.16) {
+      P.set(dx,dy,C.light);
+      P.set(dx+1,dy,C.light);
+      P.set(dx,dy+1,C.speck);
     }
   }
 
@@ -298,102 +287,62 @@ G.Tiles = (() => {
   }
 
   const PAINT = {
-    tree(B) {
-      const P = Pix(30, 40);
-      const L = B.leaf.map(h => pack(h)), Tr = B.trunk.map(h => pack(h));
-      const edge = pack('#14200f');
-      if (B.prop === 'crystal') return PAINT.crystal(B);
-      if (B.prop === 'dead') return PAINT.deadtree(B);
-      if(['pine','palm','ruin','lamp','topiary'].includes(B.prop))return PAINT.regional(B);
-      for (let y = 26; y < 38; y++) for (let x = 13; x < 18; x++) P.set(x, y, Tr[x === 13 || x === 17 ? 0 : 1]);
-      P.set(12, 37, Tr[0]); P.set(18, 37, Tr[0]); P.set(11, 38, Tr[0]); P.set(19, 38, Tr[0]);
-      const blobs = [[15, 20, 10], [9, 16, 7], [21, 16, 7], [15, 10, 8], [10, 23, 6], [20, 23, 6]];
-      for (const [bx, by, br] of blobs) {
-        disc(P, bx, by, br, (x, y, d) => {
-          // Upper-left lighting.
-          const lit = ((x - bx) * -0.6 + (y - by) * -0.8) / br;
-          const idx = lit > 0.45 ? 3 : lit > 0.05 ? 2 : lit > -0.45 ? 1 : 0;
-          return (H(x, y, 41) < 0.12 && idx > 0) ? L[idx - 1] : L[idx];
-        });
-      }
-      outline(P, edge);
-      return P.canvas();
-    },
-
-    regional(B){
-      const P=Pix(30,40),L=B.leaf.map(h=>pack(h)),D=B.trunk.map(h=>pack(h)),stone=B.rock.map(h=>pack(h));
-      for(let y=22;y<38;y++)for(let x=13;x<17;x++)P.set(x,y,D[x%2]);
-      if(B.prop==='pine'){
-        for(let tier=0;tier<3;tier++)for(let y=0;y<13;y++)for(let x=-y/1.7;x<=y/1.7;x++)P.set(Math.round(15+x),3+tier*8+y,L[y<3?3:x<0?2:0]);
-      }else if(B.prop==='palm'){
-        for(let y=9;y<37;y++)for(let x=13;x<17;x++)P.set(x+Math.floor((37-y)/10),y,D[x%2]);
-        for(let a=0;a<6;a++)for(let d=0;d<14;d++)for(let w=-1;w<=1;w++)P.set(Math.round(16+Math.cos(a*Math.PI/3)*d),Math.round(10+Math.sin(a*Math.PI/3)*d*.45+d*d*.025+w),L[a%3+1]);
-      }else if(B.prop==='topiary'){
-        for(let y=7;y<27;y++)for(let x=5;x<25;x++)if(Math.abs(x-15)+Math.abs(y-17)<17)P.set(x,y,L[x<12?2:y<12?3:0]);
-      }else if(B.prop==='lamp'){
-        for(let y=10;y<36;y++)for(let x=14;x<17;x++)P.set(x,y,stone[0]);
-        for(let y=4;y<12;y++)for(let x=10;x<21;x++)P.set(x,y,pack(y===4||x===10||x===20?'#334052':'#f8e5a5'));
-      }else{
-        for(let y=8;y<37;y++)for(let x=7;x<23;x++)P.set(x,y,stone[(x%5===0||y%8===0)?0:1]);
-        for(let y=7;y<11;y++)for(let x=4;x<26;x++)P.set(x,y,stone[2]);
-        for(let x=5;x<25;x++)P.set(x,37,stone[0]);
-      }
-      outline(P,pack('#27383d'));return P.canvas();
-    },
-    crystal(B) {
-      const P = Pix(26, 40);
-      const L = B.leaf.map(h => pack(h)), D = B.trunk.map(h => pack(h));
-      const spires = [[13, 2, 5, 38], [7, 14, 4, 38], [19, 12, 4, 38]];
-      for (const [cx, top, half, bot] of spires) {
-        for (let y = top; y <= bot; y++) {
-          const t = Math.min(1, (y - top) / 8);
-          const hw = Math.round(half * t);
-          for (let x = cx - hw; x <= cx + hw; x++) {
-            const side = x < cx ? (x === cx - hw ? 3 : 2) : x === cx ? 1 : 0;
-            P.set(x, y, side >= 2 ? L[side] : y > bot - 4 ? D[1] : L[side]);
+    tree(B, variant) {
+      const P=Pix(32,40), stone=B.stone.map(c=>pack(c)), moss=B.grass.map(c=>pack(c));
+      const edge=pack(B.detail[0]), glint=pack(B.detail[2]);
+      if (B.prop==='ruin') {
+        // Broken fluted pillar, angled fracture, stepped plinth.
+        for(let x=8;x<24;x++){
+          const top=5+variant*8+Math.floor((x-8)/2)+Math.floor(H(x,0,1)*4);
+          for(let y=top;y<34;y++) {
+            const shade=x>19?0:x%4===1?2:x%4===0?0:1;
+            P.set(x,y,y===top?glint:stone[shade]);
           }
         }
+        for(let y=32;y<38;y++) for(let x=6-(y>>2)+8;x<26+(y>>2)-8;x++)
+          P.set(x,y,stone[y%3===2?2:y%3===1?0:1]);
+        for(let i=0;i<9;i++) P.set(16+(i>>1)+i%2,13+i,edge);
+      } else if (B.prop==='reef'||B.prop==='basalt') {
+        const hot=B.prop==='basalt';
+        for(const [start,h,w] of [[7,17,5],[16,hot?34:24,6],[24,13,5]]){
+          for(let y=0;y<h;y++){
+            const centre=start+Math.floor((variant?1:-1)*y/7);
+            const width=Math.min(w,Math.floor((h-y)*.7));
+            for(let x=-width;x<=width;x++) {
+              const seam=hot&&x===1+Math.round(Math.sin(y*.7))&&y<h*.7;
+              P.set(centre+x,37-y,seam?glint:stone[x===-width?2:x<0?1:0]);
+            }
+          }
+        }
+        if(!hot) for(let x=2;x<30;x++) if(x%7) P.set(x,36-(x%3===0?0:2),glint);
+      } else {
+        const roots=B.prop==='briar';
+        function branch(x,y,u,v,width) {
+          const n=Math.max(Math.abs(u-x),Math.abs(v-y));
+          for(let i=0;i<=n;i++){
+            const t=i/n, k=Math.floor(width*(1-t*.7));
+            disc(P,Math.round(x+t*(u-x)),Math.round(y+t*(v-y)),k+.25,
+              (a,b)=>stone[a<x+t*(u-x)?2:(a+b)%3?1:0]);
+          }
+        }
+        branch(16,32,variant?18:12,9,5);
+        for(const sign of [-1,1]){
+          branch(16,29,16+sign*13,37,3);
+          const h=sign===1?13:18;
+          branch(15,23,16+sign*10,h,3);
+          branch(16+sign*10,h,16+sign*8,h-9,2);
+          branch(16+sign*9,h,16+sign*14,h-5,1);
+          branch(15,13,16+sign*4,3,2);
+          if(roots) for(let i=0;i<4;i++)
+            disc(P,16+sign*(3+i*2),7+i*3,5,(x,y)=>moss[H(x,y,4)<.28?2:x%4?1:0]);
+        }
+        if(!roots) {
+          for(let y=27;y<38;y++) for(let x=4;x<12;x++)
+            if(y>29||Math.abs(x-8)<3) P.set(x,y,stone[x===4||y===27?2:1]);
+          for(let i=-2;i<=2;i++) {P.set(8+i,31,edge);P.set(8,32+i,edge);}
+        }
       }
-      outline(P, D[0]);
-      return P.canvas();
-    },
-
-    deadtree(B) {
-      const P = Pix(28, 40);
-      const Tr = B.trunk.map(h => pack(h)), L = B.leaf.map(h => pack(h));
-      for (let y = 12; y < 38; y++) for (let x = 12; x < 16; x++) P.set(x, y, Tr[x < 14 ? 0 : 1]);
-      const branch = (x0, y0, dx, len) => {
-        for (let i = 0; i < len; i++) { P.set(x0 + dx * i, y0 - i, L[1]); P.set(x0 + dx * i, y0 - i + 1, L[0]); }
-      };
-      branch(12, 20, -1, 9); branch(15, 17, 1, 10); branch(13, 13, -1, 7); branch(14, 12, 1, 6);
-      outline(P, pack('#0f0b09'));
-      return P.canvas();
-    },
-
-    goldrock(B, variant) { return PAINT.rock(Object.assign({}, B, { rock: ['#8a6416', '#d1a224', '#ffe27a'] }), variant); },
-    rock(B, variant) {
-      const P = Pix(22, 17);
-      const R = B.rock.map(h => pack(h));
-      const shine = pack('#ffffff');
-      // Flattened boulder: wide ellipse with a flat base.
-      for (let y = 2; y <= 15; y++) for (let x = 1; x <= 20; x++) {
-        const nx = (x - 10.5) / 9.5, ny = (y - 9.5) / 7;
-        const d = nx * nx + ny * ny + (H(x, y, 61) - 0.5) * 0.08;
-        if (d > 1) continue;
-        const lit = -nx * 0.55 - ny * 0.85 + (H(x, y, 62) - 0.5) * 0.25;
-        let c = R[lit > 0.4 ? 2 : lit > -0.15 ? 1 : 0];
-        if (y >= 14) c = R[0];
-        P.set(x, y, c);
-      }
-      // Highlights and texture.
-      [[6, 5], [7, 5], [6, 6], [8, 4]].forEach(([x, y]) => P.set(x, y, shine));
-      [[13, 8], [14, 9], [9, 11], [16, 11], [11, 7]].forEach(([x, y]) => P.set(x, y, R[0]));
-      // Cracks on the damaged variant.
-      if (variant === 1) {
-        const dark = pack('#1b1d22');
-        [[9, 4], [10, 5], [10, 6], [11, 7], [10, 8], [12, 8], [13, 9], [8, 9], [7, 10]].forEach(([x, y]) => P.set(x, y, dark));
-      }
-      outline(P, pack('#17191d'));
+      outline(P,edge);
       return P.canvas();
     },
 
@@ -424,13 +373,10 @@ G.Tiles = (() => {
           }
         }
       }
-      outline(P, pack('#0e1d0c'));
+      outline(P, dark);
       return P.canvas();
     },
 
-    // Interactive props.
-
-    /* Power altar; variant is effect*2 plus one when used. */
   };
   return { T, REGION_BIOMES, paintChunk, propSprite };
 })();

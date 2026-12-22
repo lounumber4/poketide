@@ -2,15 +2,16 @@
 G.Creatures = [
   {
     "dex": 1,
-    "name": G.L('text.d2e68d4073'),
+    "name": G.L('text.7a13f0389a'),
     "slug": "aurellin",
-    "title": G.L('text.1888f12e57'),
-    "archetype": G.L('text.8060afda51'),
+    "title": G.L('text.f77b75aee1'),
+    "archetype": G.L('text.41c9a93286'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.098aa9ff70')
+      G.L('text.e31663b107'),
+      G.L('text.1ac85b7c33')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -37,11 +38,11 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.4df139aee0'),
+    "flavor": G.L('text.08e58add1b'),
     "art": {
       "source": "bespoke",
       "palette": "W",
-      "silhouette": "fox",
+      "silhouette": "knight",
       "size": "small",
       "options": {
         "frame": 40,
@@ -139,15 +140,16 @@ G.Creatures = [
   },
   {
     "dex": 2,
-    "name": G.L('text.50ec861dc8'),
-    "slug": "solvayne",
-    "title": G.L('text.5ea00dd930'),
-    "archetype": G.L('text.404bc22088'),
+    "name": G.L('text.2ef6c7f3f4'),
+    "slug": "cathedral-high-templar",
+    "title": G.L('text.d9b72ba1fa'),
+    "archetype": G.L('text.f24d52b24b'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.098aa9ff70')
+      G.L('text.e31663b107'),
+      G.L('text.fe3efdf1ca')
     ],
     "keywords": [
       G.L('text.31d20079cb'),
@@ -174,11 +176,11 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.2d6647f75d'),
+    "flavor": G.L('text.6b356b01cb'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "sentinel",
+      "silhouette": "knight",
       "size": "large"
     },
     "tier": 3,
@@ -187,15 +189,15 @@ G.Creatures = [
   },
   {
     "dex": 3,
-    "name": G.L('text.3e587e0203'),
+    "name": G.L('text.63919e42f6'),
     "slug": "skelune",
-    "title": G.L('text.8059e3ce4c'),
-    "archetype": G.L('text.9d6bdd3eb7'),
+    "title": G.L('text.18f844b8f4'),
+    "archetype": G.L('text.540ed25ffc'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.5c105c6ec6')
+      G.L('text.96e0accc6e')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -222,11 +224,11 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.32f836d5f5'),
+    "flavor": G.L('text.ffb6bf278b'),
     "art": {
       "source": "bespoke",
       "palette": "U",
-      "silhouette": "ray",
+      "silhouette": "gargoyle",
       "size": "small",
       "options": {
         "frame": 40,
@@ -324,15 +326,15 @@ G.Creatures = [
   },
   {
     "dex": 4,
-    "name": G.L('text.8fae416480'),
-    "slug": "orivelle",
-    "title": G.L('text.6465da0139'),
-    "archetype": G.L('text.bf3a657021'),
+    "name": G.L('text.4b0c038e32'),
+    "slug": "tempest-gargoyle",
+    "title": G.L('text.07a5d8525a'),
+    "archetype": G.L('text.23714d5cdd'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.5c105c6ec6')
+      G.L('text.96e0accc6e')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -359,11 +361,11 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.4f4c33e45a'),
+    "flavor": G.L('text.fe5a8ca30a'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "drake",
+      "silhouette": "gargoyle",
       "size": "large"
     },
     "tier": 4,
@@ -372,15 +374,16 @@ G.Creatures = [
   },
   {
     "dex": 5,
-    "name": G.L('text.a4f63ba1e7'),
+    "name": G.L('text.8835eadda3'),
     "slug": "vesperlit",
-    "title": G.L('text.4f274d2cc8'),
-    "archetype": G.L('text.416ae21a27'),
+    "title": G.L('text.d80173c604'),
+    "archetype": G.L('text.3dc9338a02'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.158303ef19')
+      G.L('text.a53cc9c68e'),
+      G.L('text.e3596dcb95')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -407,11 +410,11 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.167e87594d'),
+    "flavor": G.L('text.fdf75b42ec'),
     "art": {
       "source": "bespoke",
       "palette": "B",
-      "silhouette": "wisp",
+      "silhouette": "lich",
       "size": "small",
       "options": {
         "frame": 40,
@@ -509,15 +512,16 @@ G.Creatures = [
   },
   {
     "dex": 6,
-    "name": G.L('text.340b1e806a'),
-    "slug": "nocturnil",
-    "title": G.L('text.69a3a96c12'),
-    "archetype": G.L('text.431364b645'),
+    "name": G.L('text.e306543204'),
+    "slug": "crypt-hierophant",
+    "title": G.L('text.224479c7ee'),
+    "archetype": G.L('text.ed9a4b3034'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.158303ef19')
+      G.L('text.a53cc9c68e'),
+      G.L('text.e3596dcb95')
     ],
     "keywords": [
       G.L('text.d5f383ef18'),
@@ -544,11 +548,11 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.c9329a3beb'),
+    "flavor": G.L('text.f686850109'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "oracle",
+      "silhouette": "lich",
       "size": "large"
     },
     "tier": 4,
@@ -557,15 +561,15 @@ G.Creatures = [
   },
   {
     "dex": 7,
-    "name": G.L('text.8e558f5115'),
+    "name": G.L('text.cb5b57c5bf'),
     "slug": "kivrax",
-    "title": G.L('text.16ee34e007'),
-    "archetype": G.L('text.63a5fd3bc5'),
+    "title": G.L('text.80da271541'),
+    "archetype": G.L('text.c2041c5078'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.c0d388da80')
+      G.L('text.eb22c5e28a')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -592,11 +596,11 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.521379fe95'),
+    "flavor": G.L('text.9551510409'),
     "art": {
       "source": "bespoke",
       "palette": "R",
-      "silhouette": "raptor",
+      "silhouette": "dragon",
       "size": "small",
       "options": {
         "frame": 40,
@@ -694,15 +698,16 @@ G.Creatures = [
   },
   {
     "dex": 8,
-    "name": G.L('text.816d79f230'),
-    "slug": "vorrusk",
-    "title": G.L('text.480433cc69'),
-    "archetype": G.L('text.48a111b581'),
+    "name": G.L('text.26c84fa3b8'),
+    "slug": "obsidian-hellkite",
+    "title": G.L('text.b8a766a9e1'),
+    "archetype": G.L('text.473a0122cc'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.c0d388da80')
+      G.L('text.eb22c5e28a'),
+      G.L('text.d590b818e6')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -729,11 +734,11 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.f595f8a7c1'),
+    "flavor": G.L('text.077be87c9e'),
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "brute",
+      "silhouette": "dragon",
       "size": "large"
     },
     "tier": 5,
@@ -742,15 +747,16 @@ G.Creatures = [
   },
   {
     "dex": 9,
-    "name": G.L('text.32d50a2b36'),
+    "name": G.L('text.a4fc875102'),
     "slug": "mossprig",
-    "title": G.L('text.1ffbad4f38'),
-    "archetype": G.L('text.b8d1841667'),
+    "title": G.L('text.340d24a130'),
+    "archetype": G.L('text.b5b1ed6152'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.46ecac019a')
+      G.L('text.99f5ff6378'),
+      G.L('text.bf91a4c0b6')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -777,11 +783,11 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.497de75fe8'),
+    "flavor": G.L('text.1ef14bbf55'),
     "art": {
       "source": "bespoke",
       "palette": "G",
-      "silhouette": "stag",
+      "silhouette": "ancient",
       "size": "small",
       "options": {
         "frame": 40,
@@ -879,15 +885,16 @@ G.Creatures = [
   },
   {
     "dex": 10,
-    "name": G.L('text.5e4d41c83c'),
-    "slug": "bramblehold",
-    "title": G.L('text.3bd28cfa71'),
-    "archetype": G.L('text.ce477d4fb1'),
+    "name": G.L('text.fde5c9b3f9'),
+    "slug": "rotwood-elder",
+    "title": G.L('text.27078b893b'),
+    "archetype": G.L('text.562f9fbcf8'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.46ecac019a')
+      G.L('text.99f5ff6378'),
+      G.L('text.bf91a4c0b6')
     ],
     "keywords": [
       G.L('text.506eb98f49'),
@@ -914,7 +921,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.129c7f1b0d'),
+    "flavor": G.L('text.790cb8e6bc'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -927,16 +934,16 @@ G.Creatures = [
   },
   {
     "dex": 11,
-    "name": G.L('text.89195f60fb'),
-    "slug": "campanora",
-    "title": G.L('text.6b50fec500'),
-    "archetype": G.L('text.e8267b8eaf'),
+    "name": G.L('text.31c83bf6dc'),
+    "slug": "cathedral-archangel",
+    "title": G.L('text.98d2ccf4be'),
+    "archetype": G.L('text.602d4cb4a2'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.098aa9ff70'),
-      G.L('text.2e1a5c49dc')
+      G.L('text.17e7aa702e'),
+      G.L('text.1ac85b7c33')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -965,24 +972,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.a219b1c171'),
+    "flavor": G.L('text.a66e6ca05b'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "sentinel",
+      "silhouette": "angel",
       "size": "large"
     }
   },
   {
     "dex": 12,
-    "name": G.L('text.47bc58f01b'),
-    "slug": "pellwick",
-    "title": G.L('text.ac5a451997'),
-    "archetype": G.L('text.79ab904634'),
+    "name": G.L('text.37f1fdb542'),
+    "slug": "gilded-squire",
+    "title": G.L('text.c340373cfb'),
+    "archetype": G.L('text.37e3b5de77'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
+      G.L('text.e31663b107'),
       G.L('text.fe6a14def2')
     ],
     "keywords": [
@@ -1012,7 +1020,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.08d676c373'),
+    "flavor": G.L('text.f625814d72'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1022,15 +1030,16 @@ G.Creatures = [
   },
   {
     "dex": 13,
-    "name": G.L('text.e3fd442ff7'),
-    "slug": "halberin",
-    "title": G.L('text.c95054ea14'),
-    "archetype": G.L('text.8f2174c83b'),
+    "name": G.L('text.2d35f984e1'),
+    "slug": "lancer-of-the-vigil",
+    "title": G.L('text.932bc9f8e4'),
+    "archetype": G.L('text.ce193c1bd4'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.2352a22b9f')
+      G.L('text.e31663b107'),
+      G.L('text.6a009498bf')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -1059,7 +1068,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.e9548452bb'),
+    "flavor": G.L('text.3b41b5e801'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1069,15 +1078,16 @@ G.Creatures = [
   },
   {
     "dex": 14,
-    "name": G.L('text.4e801845bf'),
-    "slug": "vowspire",
-    "title": G.L('text.1e2199b998'),
-    "archetype": G.L('text.404bc22088'),
+    "name": G.L('text.69a2760c78'),
+    "slug": "ironbound-castellan",
+    "title": G.L('text.28367ccdf7'),
+    "archetype": G.L('text.e3de07f626'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.1ac85b7c33')
+      G.L('text.e31663b107'),
+      G.L('text.2352a22b9f')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -1106,19 +1116,19 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.755df19f08'),
+    "flavor": G.L('text.82524a8dae'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "sentinel",
+      "silhouette": "knight",
       "size": "large"
     }
   },
   {
     "dex": 15,
-    "name": G.L('text.9840bb47c6'),
-    "slug": "quillop",
-    "title": G.L('text.16c7b11006'),
+    "name": G.L('text.e9bf78fbd7'),
+    "slug": "vesper-griffin",
+    "title": G.L('text.adb57ae3cd'),
     "archetype": G.L('text.38d889b4f1'),
     "colors": [
       "W"
@@ -1153,7 +1163,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.30d1169e11'),
+    "flavor": G.L('text.17f449e168'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1163,9 +1173,9 @@ G.Creatures = [
   },
   {
     "dex": 16,
-    "name": G.L('text.3df933755f'),
-    "slug": "talavane",
-    "title": G.L('text.608308489e'),
+    "name": G.L('text.d8e1428f91'),
+    "slug": "griffin-of-the-spire",
+    "title": G.L('text.4814955192'),
     "archetype": G.L('text.38d889b4f1'),
     "colors": [
       "W"
@@ -1200,7 +1210,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.cad815d3ee'),
+    "flavor": G.L('text.a367afd68d'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1210,9 +1220,9 @@ G.Creatures = [
   },
   {
     "dex": 17,
-    "name": G.L('text.3019c4a9db'),
-    "slug": "eyranth",
-    "title": G.L('text.720ad4dbd1'),
+    "name": G.L('text.554148e9fb'),
+    "slug": "crowned-archgriffin",
+    "title": G.L('text.cc4b846975'),
     "archetype": G.L('text.38d889b4f1'),
     "colors": [
       "W"
@@ -1247,26 +1257,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.27bb7e098e'),
+    "flavor": G.L('text.935c2d3447'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "drake",
+      "silhouette": "bird",
       "size": "large"
     }
   },
   {
     "dex": 18,
-    "name": G.L('text.ffbf03c054'),
-    "slug": "milkburr",
-    "title": G.L('text.fe2ff17fc5'),
-    "archetype": G.L('text.bb3b010cf5'),
+    "name": G.L('text.5925625a65'),
+    "slug": "sepulchral-warhorse",
+    "title": G.L('text.dd658ad599'),
+    "archetype": G.L('text.091b503588'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.9785654652'),
-      G.L('text.449be36f4c')
+      G.L('text.26dfe8116b')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -1293,7 +1302,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.7617c6b509'),
+    "flavor": G.L('text.c40f931ef0'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1303,14 +1312,15 @@ G.Creatures = [
   },
   {
     "dex": 19,
-    "name": G.L('text.852eb562d0'),
-    "slug": "lumenna",
-    "title": G.L('text.fe7363b5d5'),
-    "archetype": G.L('text.c244328b71'),
+    "name": G.L('text.c48c4f13c5'),
+    "slug": "penitent-cleric",
+    "title": G.L('text.6dc7bb231f'),
+    "archetype": G.L('text.78c30bfda5'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
+      G.L('text.e31663b107'),
       G.L('text.37bbfff916')
     ],
     "keywords": [
@@ -1338,7 +1348,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.a4db800d71'),
+    "flavor": G.L('text.b1950e38f6'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1348,15 +1358,15 @@ G.Creatures = [
   },
   {
     "dex": 20,
-    "name": G.L('text.0545fe5f41'),
-    "slug": "brixel",
-    "title": G.L('text.c10249bb9f'),
-    "archetype": G.L('text.32b78f5244'),
+    "name": G.L('text.8f17733982'),
+    "slug": "ivory-dire-wolf",
+    "title": G.L('text.41a8eeae1c'),
+    "archetype": G.L('text.a3cb738850'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.11843e4d40')
+      G.L('text.5b7c6cb414')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -1383,25 +1393,26 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.f5f5a136c9'),
+    "flavor": G.L('text.ac9e1116be'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "fox",
+      "silhouette": "beast",
       "size": "small"
     }
   },
   {
     "dex": 21,
-    "name": G.L('text.c9eb278110'),
-    "slug": "censeroot",
-    "title": G.L('text.c9cde9eaa5'),
-    "archetype": G.L('text.d08e1391c6'),
+    "name": G.L('text.d98927c3de'),
+    "slug": "censer-inquisitor",
+    "title": G.L('text.e8031b4913'),
+    "archetype": G.L('text.0d99c1ee9c'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.fa90e82f42')
+      G.L('text.e31663b107'),
+      G.L('text.bb0b06f15f')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -1428,7 +1439,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.201f62b255'),
+    "flavor": G.L('text.b3bd116063'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1438,9 +1449,9 @@ G.Creatures = [
   },
   {
     "dex": 22,
-    "name": G.L('text.6d3f8312bc'),
-    "slug": "sablisse",
-    "title": G.L('text.264a99b97c'),
+    "name": G.L('text.c0156c1b46'),
+    "slug": "unicorn-of-the-veil",
+    "title": G.L('text.0f4197b266'),
     "archetype": G.L('text.84de6753b2'),
     "colors": [
       "W"
@@ -1473,7 +1484,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.3ff25cf111'),
+    "flavor": G.L('text.7ed82e2c08'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1483,15 +1494,16 @@ G.Creatures = [
   },
   {
     "dex": 23,
-    "name": G.L('text.ea0080c290'),
-    "slug": "rookmantle",
-    "title": G.L('text.7d70dc5e49'),
-    "archetype": G.L('text.dff2bb5279'),
+    "name": G.L('text.00559a0485'),
+    "slug": "belfry-colossus",
+    "title": G.L('text.b9fb7e7235'),
+    "archetype": G.L('text.8f7f292023'),
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      G.L('text.1b723f9a07')
+      G.L('text.f3dbbafc2b'),
+      G.L('text.ce1c631db4')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -1518,7 +1530,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.906720a601'),
+    "flavor": G.L('text.fe3103e0a9'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1528,9 +1540,9 @@ G.Creatures = [
   },
   {
     "dex": 24,
-    "name": G.L('text.772f4f07aa'),
-    "slug": "pelagorith",
-    "title": G.L('text.73f1c2fd2c'),
+    "name": G.L('text.f1092fefed'),
+    "slug": "leviathan-of-the-spires",
+    "title": G.L('text.156353f117'),
     "archetype": G.L('text.2e40a123ef'),
     "colors": [
       "U"
@@ -1565,7 +1577,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.31acbaccdf'),
+    "flavor": G.L('text.265080e59e'),
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -1575,9 +1587,9 @@ G.Creatures = [
   },
   {
     "dex": 25,
-    "name": G.L('text.107521ab73'),
-    "slug": "nimbril",
-    "title": G.L('text.9e779ab051'),
+    "name": G.L('text.295f5f82d7'),
+    "slug": "tide-merfolk",
+    "title": G.L('text.db33336499'),
     "archetype": G.L('text.e98ab4e270'),
     "colors": [
       "U"
@@ -1612,7 +1624,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.a8403c5809'),
+    "flavor": G.L('text.75449d79d2'),
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -1622,16 +1634,15 @@ G.Creatures = [
   },
   {
     "dex": 26,
-    "name": G.L('text.516b8b1253'),
-    "slug": "oarwyn",
-    "title": G.L('text.aa0acb76e3'),
-    "archetype": G.L('text.982621b43f'),
+    "name": G.L('text.5917474ceb'),
+    "slug": "riptide-triton",
+    "title": G.L('text.2eff64c0ef'),
+    "archetype": G.L('text.1f86e515aa'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.5e0df716b3'),
-      G.L('text.56be36a0f8')
+      G.L('text.63e1091761')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -1660,7 +1671,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.496c29e536'),
+    "flavor": G.L('text.99a938d04e'),
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -1670,16 +1681,15 @@ G.Creatures = [
   },
   {
     "dex": 27,
-    "name": G.L('text.1f5c1ab08a'),
-    "slug": "velisar",
-    "title": G.L('text.974c674aec'),
-    "archetype": G.L('text.3a329cccab'),
+    "name": G.L('text.808065eec5'),
+    "slug": "triton-high-admiral",
+    "title": G.L('text.215ca8e80b'),
+    "archetype": G.L('text.1f86e515aa'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.5e0df716b3'),
-      G.L('text.c3bd776c44')
+      G.L('text.63e1091761')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -1708,7 +1718,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.a0bad8ee64'),
+    "flavor": G.L('text.9b8431d307'),
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -1718,16 +1728,15 @@ G.Creatures = [
   },
   {
     "dex": 28,
-    "name": G.L('text.02c807c94e'),
-    "slug": "drizlet",
-    "title": G.L('text.578f90bf92'),
-    "archetype": G.L('text.924b88ebf7'),
+    "name": G.L('text.1737d0eb9f'),
+    "slug": "mist-specter",
+    "title": G.L('text.35bed24612'),
+    "archetype": G.L('text.5df4d31d53'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.48591bc083'),
-      G.L('text.fe1e1fc935')
+      G.L('text.e0ad3ab875')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -1756,24 +1765,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.6d899cc063'),
+    "flavor": G.L('text.dcf279104d'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "wisp",
+      "silhouette": "wraith",
       "size": "small"
     }
   },
   {
     "dex": 29,
-    "name": G.L('text.0626917a54'),
-    "slug": "mirravel",
-    "title": G.L('text.8dd8b60e79'),
-    "archetype": G.L('text.e7f74fadce'),
+    "name": G.L('text.67b16b4ffd'),
+    "slug": "veiled-illusionist",
+    "title": G.L('text.b58212f2a5'),
+    "archetype": G.L('text.66f0f55337'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
+      G.L('text.e0ad3ab875'),
       G.L('text.aba6b498bf')
     ],
     "keywords": [
@@ -1803,7 +1813,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.6c65bfde57'),
+    "flavor": G.L('text.95af905243'),
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -1813,9 +1823,9 @@ G.Creatures = [
   },
   {
     "dex": 30,
-    "name": G.L('text.3398ca1128'),
-    "slug": "isothene",
-    "title": G.L('text.d6badad942'),
+    "name": G.L('text.3c2c168a77'),
+    "slug": "abyssal-sphinx",
+    "title": G.L('text.a3f414a5cc'),
     "archetype": G.L('text.b9aaf35e80'),
     "colors": [
       "U"
@@ -1850,26 +1860,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.41ef84fb92'),
+    "flavor": G.L('text.170d17ffe0'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "lion",
+      "silhouette": "sphinx",
       "size": "large"
     }
   },
   {
     "dex": 31,
-    "name": G.L('text.f3f99abdc0'),
-    "slug": "brinickle",
-    "title": G.L('text.f76fc44c33'),
-    "archetype": G.L('text.fed92ff3d4'),
+    "name": G.L('text.4f9a282f82'),
+    "slug": "reef-ghoul",
+    "title": G.L('text.4896f2a638'),
+    "archetype": G.L('text.894156834d'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.0b7eaa708b'),
-      G.L('text.186a5f6d3d')
+      G.L('text.24caf6ba79')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -1896,26 +1905,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.46cecd5052'),
+    "flavor": G.L('text.21d2eb10b8'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "spider",
+      "silhouette": "claw",
       "size": "small"
     }
   },
   {
     "dex": 32,
-    "name": G.L('text.ffa8ccbe9c'),
-    "slug": "tollusk",
-    "title": G.L('text.860c078089'),
-    "archetype": G.L('text.c2d8ec9cc1'),
+    "name": G.L('text.8ae067017b'),
+    "slug": "barnacled-kraken",
+    "title": G.L('text.6472f13bdf'),
+    "archetype": G.L('text.e68e2dd86f'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.bdc1fd5d3c'),
-      G.L('text.10c4f2dbd6')
+      G.L('text.3515dc3dfe')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -1942,26 +1950,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.3544795b1c'),
+    "flavor": G.L('text.5516dd5fc3'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "shell",
+      "silhouette": "spider",
       "size": "small"
     }
   },
   {
     "dex": 33,
-    "name": G.L('text.f124c46f05'),
-    "slug": "glissail",
-    "title": G.L('text.50b4613c65'),
-    "archetype": G.L('text.3ce9ca894a'),
+    "name": G.L('text.51f7332cb7'),
+    "slug": "gale-harpy",
+    "title": G.L('text.7b2a5a186b'),
+    "archetype": G.L('text.29e2ef5cce'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.0a26857bc1'),
-      G.L('text.eb23efbb26')
+      G.L('text.80c6952b11')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -1988,26 +1995,26 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.468fe4f28b'),
+    "flavor": G.L('text.5f20ceb981'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "ray",
+      "silhouette": "bird",
       "size": "small"
     }
   },
   {
     "dex": 34,
-    "name": G.L('text.8a379c79da'),
-    "slug": "vaporiel",
-    "title": G.L('text.85a688078a'),
-    "archetype": G.L('text.43acffd50f'),
+    "name": G.L('text.4b0164e0b1'),
+    "slug": "oracle-of-the-maelstrom",
+    "title": G.L('text.b621179471'),
+    "archetype": G.L('text.4c7ce0261b'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.609d729838'),
-      G.L('text.c3bd776c44')
+      G.L('text.e31663b107'),
+      G.L('text.8a1681e612')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -2034,26 +2041,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.f2b2b21942'),
+    "flavor": G.L('text.5bd6c78ee4'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "oracle",
+      "silhouette": "mage",
       "size": "large"
     }
   },
   {
     "dex": 35,
-    "name": G.L('text.384c20e670'),
-    "slug": "velafoam",
-    "title": G.L('text.76b9102e5c'),
-    "archetype": G.L('text.c01e630093'),
+    "name": G.L('text.a07c5419c6'),
+    "slug": "sleet-wyvern",
+    "title": G.L('text.1a943ee3b8'),
+    "archetype": G.L('text.7c8c579f38'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.58c23f670b'),
-      G.L('text.d6b1aa04a9')
+      G.L('text.39e8da01e0')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -2080,25 +2086,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.7e801afc74'),
+    "flavor": G.L('text.e3afc1bddc'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "drake",
+      "silhouette": "dragon",
       "size": "large"
     }
   },
   {
     "dex": 36,
-    "name": G.L('text.ff5e735ebe'),
-    "slug": "rillquake",
-    "title": G.L('text.361da56679'),
-    "archetype": G.L('text.ec6232e9b3'),
+    "name": G.L('text.ad57f86eae'),
+    "slug": "undertow-elemental",
+    "title": G.L('text.2990b6db48'),
+    "archetype": G.L('text.fc3d13e2ee'),
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      G.L('text.39cacc0494'),
+      G.L('text.de9b1be49d'),
       G.L('text.5871bb3619')
     ],
     "keywords": [
@@ -2126,26 +2132,26 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.1f4c77a5c6'),
+    "flavor": G.L('text.46a0df4eff'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "serpent",
+      "silhouette": "titan",
       "size": "large"
     }
   },
   {
     "dex": 37,
-    "name": G.L('text.55b204e2fb'),
-    "slug": "candelorn",
-    "title": G.L('text.08bdb509bf'),
-    "archetype": G.L('text.fcd399bc94'),
+    "name": G.L('text.9fc66e9ffa'),
+    "slug": "lich-sovereign",
+    "title": G.L('text.5f0d818743'),
+    "archetype": G.L('text.ed9a4b3034'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.158303ef19'),
-      G.L('text.7f9ec0ed23')
+      G.L('text.a53cc9c68e'),
+      G.L('text.e3596dcb95')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -2174,24 +2180,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.f8349b3757'),
+    "flavor": G.L('text.cf42ee0605'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "oracle",
+      "silhouette": "lich",
       "size": "large"
     }
   },
   {
     "dex": 38,
-    "name": G.L('text.e9ff9de807'),
-    "slug": "clatterpip",
-    "title": G.L('text.4dc28b7bc4'),
-    "archetype": G.L('text.260916a2dc'),
+    "name": G.L('text.d065cc625c'),
+    "slug": "barrow-skeleton",
+    "title": G.L('text.0baeb98629'),
+    "archetype": G.L('text.a06b781e9b'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
+      G.L('text.a53cc9c68e'),
       G.L('text.4337ef337e')
     ],
     "keywords": [
@@ -2221,7 +2228,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.25677756b2'),
+    "flavor": G.L('text.b642c4f8c6'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -2231,16 +2238,16 @@ G.Creatures = [
   },
   {
     "dex": 39,
-    "name": G.L('text.29f2482149'),
-    "slug": "marrotin",
-    "title": G.L('text.2d09752680'),
-    "archetype": G.L('text.d556b87fad'),
+    "name": G.L('text.e75cdaa4c5'),
+    "slug": "barrow-skeleton-archer",
+    "title": G.L('text.103f301734'),
+    "archetype": G.L('text.a06b781e9b'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.4337ef337e'),
-      G.L('text.fa4fe5be9e')
+      G.L('text.a53cc9c68e'),
+      G.L('text.4337ef337e')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -2269,26 +2276,26 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.38001d8a06'),
+    "flavor": G.L('text.52ad8aff0e'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "skull",
+      "silhouette": "archer",
       "size": "small"
     }
   },
   {
     "dex": 40,
-    "name": G.L('text.6812722d08'),
-    "slug": "ossuvel",
-    "title": G.L('text.78135dc824'),
-    "archetype": G.L('text.0198e38cba'),
+    "name": G.L('text.75608af8d0'),
+    "slug": "marrow-death-knight",
+    "title": G.L('text.cadcf996f2'),
+    "archetype": G.L('text.e60e7c894d'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.bcf605d6bb'),
-      G.L('text.46b4a42ed2')
+      G.L('text.a53cc9c68e'),
+      G.L('text.2352a22b9f')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -2317,7 +2324,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.2a6ebbd02b'),
+    "flavor": G.L('text.34e1f96814'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -2327,15 +2334,16 @@ G.Creatures = [
   },
   {
     "dex": 41,
-    "name": G.L('text.d937b01046'),
-    "slug": "veilbat",
-    "title": G.L('text.dfe8c2d0fd'),
-    "archetype": G.L('text.9b64d4ad2e'),
+    "name": G.L('text.e160f04edf'),
+    "slug": "crimson-thrall",
+    "title": G.L('text.aa08ed4714'),
+    "archetype": G.L('text.3a00a5e05b'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.acdf41b2a8')
+      G.L('text.a53cc9c68e'),
+      G.L('text.729c85d6be')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -2364,7 +2372,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.b3a742e875'),
+    "flavor": G.L('text.715fed15ec'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -2374,14 +2382,15 @@ G.Creatures = [
   },
   {
     "dex": 42,
-    "name": G.L('text.26220c43ba'),
-    "slug": "redsilk",
-    "title": G.L('text.b45c8b3132'),
-    "archetype": G.L('text.d30d77bc84'),
+    "name": G.L('text.b07c2527ae'),
+    "slug": "blood-vampire",
+    "title": G.L('text.a1b388352d'),
+    "archetype": G.L('text.3a00a5e05b'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
+      G.L('text.a53cc9c68e'),
       G.L('text.729c85d6be')
     ],
     "keywords": [
@@ -2411,7 +2420,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.608fe540e2'),
+    "flavor": G.L('text.ebee55550c'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -2421,16 +2430,16 @@ G.Creatures = [
   },
   {
     "dex": 43,
-    "name": G.L('text.c9975e29dd'),
-    "slug": "vathrienne",
-    "title": G.L('text.b3ab12ae21'),
-    "archetype": G.L('text.e7336c4ca4'),
+    "name": G.L('text.4f25aac34a'),
+    "slug": "vampire-matriarch",
+    "title": G.L('text.439260c5b6'),
+    "archetype": G.L('text.3a00a5e05b'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.729c85d6be'),
-      G.L('text.6911adcc6c')
+      G.L('text.a53cc9c68e'),
+      G.L('text.729c85d6be')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -2459,24 +2468,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.ceacc78490'),
+    "flavor": G.L('text.7f51e2ac24'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "bat",
+      "silhouette": "angel",
       "size": "large"
     }
   },
   {
     "dex": 44,
-    "name": G.L('text.b5b7bcb14b'),
-    "slug": "loamjaw",
-    "title": G.L('text.61c7aeeca2'),
-    "archetype": G.L('text.894156834d'),
+    "name": G.L('text.badfa269ce'),
+    "slug": "plague-ghoul",
+    "title": G.L('text.c0b5e58585'),
+    "archetype": G.L('text.1d622b5221'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
+      G.L('text.a53cc9c68e'),
       G.L('text.24caf6ba79')
     ],
     "keywords": [
@@ -2504,24 +2514,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.dc9d9caef1'),
+    "flavor": G.L('text.d55630a8a1'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "raptor",
+      "silhouette": "claw",
       "size": "small"
     }
   },
   {
     "dex": 45,
-    "name": G.L('text.43778448c5'),
-    "slug": "nettleye",
-    "title": G.L('text.fed8d0b06f'),
-    "archetype": G.L('text.25846fff73'),
+    "name": G.L('text.743acda718'),
+    "slug": "tallow-wraith",
+    "title": G.L('text.384bd7698a'),
+    "archetype": G.L('text.9771151f62'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
+      G.L('text.a53cc9c68e'),
       G.L('text.96433896e4')
     ],
     "keywords": [
@@ -2549,24 +2560,25 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.87796adc3b'),
+    "flavor": G.L('text.d3cdf03ad2'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "wisp",
+      "silhouette": "wraith",
       "size": "small"
     }
   },
   {
     "dex": 46,
-    "name": G.L('text.d5bf053c7b'),
-    "slug": "grimblet",
-    "title": G.L('text.d65c63f9ad'),
-    "archetype": G.L('text.7ebbccbf2a'),
+    "name": G.L('text.7a3be5bda3'),
+    "slug": "gallows-imp",
+    "title": G.L('text.86a1a4ff4e'),
+    "archetype": G.L('text.f94a757c88'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
+      G.L('text.7f9ec0ed23'),
       G.L('text.5a205de467')
     ],
     "keywords": [
@@ -2594,24 +2606,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.b533aae926'),
+    "flavor": G.L('text.177167908a'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "bat",
+      "silhouette": "imp",
       "size": "small"
     }
   },
   {
     "dex": 47,
-    "name": G.L('text.161cf5b5b4'),
-    "slug": "threnovar",
-    "title": G.L('text.f6417d0806'),
-    "archetype": G.L('text.73a3107d6a'),
+    "name": G.L('text.23c5987165'),
+    "slug": "charnel-necromancer",
+    "title": G.L('text.f46c4297ee'),
+    "archetype": G.L('text.a0b116fb12'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
+      G.L('text.e31663b107'),
       G.L('text.86a6cd1d65')
     ],
     "keywords": [
@@ -2639,25 +2652,26 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.70161d1765'),
+    "flavor": G.L('text.d107d1785b'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "oracle",
+      "silhouette": "lich",
       "size": "large"
     }
   },
   {
     "dex": 48,
-    "name": G.L('text.0856035210'),
-    "slug": "dregveil",
+    "name": G.L('text.853ec2bee1'),
+    "slug": "banshee-of-the-fen",
     "title": G.L('text.b72d74884d'),
-    "archetype": G.L('text.25846fff73'),
+    "archetype": G.L('text.fcc9d129b1'),
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      G.L('text.96433896e4')
+      G.L('text.a53cc9c68e'),
+      G.L('text.e8db8ae1cb')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -2684,18 +2698,18 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.2f01c3dab2'),
+    "flavor": G.L('text.36b28ae995'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "serpent",
+      "silhouette": "wraith",
       "size": "large"
     }
   },
   {
     "dex": 49,
-    "name": G.L('text.726c9e2c41'),
-    "slug": "gorveth",
+    "name": G.L('text.6aaabfd32f'),
+    "slug": "ossuary-demon",
     "title": G.L('text.d7cec4665b'),
     "archetype": G.L('text.79637a0f6e'),
     "colors": [
@@ -2729,7 +2743,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.78d841e6d2'),
+    "flavor": G.L('text.2c6c672592'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -2739,15 +2753,14 @@ G.Creatures = [
   },
   {
     "dex": 50,
-    "name": G.L('text.af6ef184dd'),
-    "slug": "kragmirth",
+    "name": G.L('text.87f0594c9b'),
+    "slug": "caldera-archdragon",
     "title": G.L('text.c2c44b50cf'),
-    "archetype": G.L('text.21bb2a2d5e'),
+    "archetype": G.L('text.af8978b179'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.c0d388da80'),
       G.L('text.eb22c5e28a')
     ],
     "keywords": [
@@ -2777,19 +2790,19 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.b9a7ab6810'),
+    "flavor": G.L('text.76ab17d9a7'),
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "drake",
+      "silhouette": "dragon",
       "size": "large"
     }
   },
   {
     "dex": 51,
-    "name": G.L('text.5cd9ea10ca'),
-    "slug": "tinksnap",
-    "title": G.L('text.ff1654f15e'),
+    "name": G.L('text.6368daaa7d'),
+    "slug": "cinder-goblin",
+    "title": G.L('text.7438407fa0'),
     "archetype": G.L('text.13468a7fc8'),
     "colors": [
       "R"
@@ -2824,7 +2837,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.ce826a6752'),
+    "flavor": G.L('text.1ffd6b3219'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -2834,9 +2847,9 @@ G.Creatures = [
   },
   {
     "dex": 52,
-    "name": G.L('text.be72687a99'),
-    "slug": "popgrin",
-    "title": G.L('text.fd9704a53e'),
+    "name": G.L('text.97a463ea72'),
+    "slug": "goblin-siege-sapper",
+    "title": G.L('text.2771281972'),
     "archetype": G.L('text.9c8084e672'),
     "colors": [
       "R"
@@ -2872,7 +2885,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.f801df1e4d'),
+    "flavor": G.L('text.a9a1be32dd'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -2882,16 +2895,16 @@ G.Creatures = [
   },
   {
     "dex": 53,
-    "name": G.L('text.64a97b1aa7'),
-    "slug": "rackaboom",
-    "title": G.L('text.79c0b475bf'),
-    "archetype": G.L('text.0ce6f21c6f'),
+    "name": G.L('text.34cb97988f'),
+    "slug": "goblin-war-tyrant",
+    "title": G.L('text.d2916fe634'),
+    "archetype": G.L('text.9d800acbe2'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
       G.L('text.42a2711c82'),
-      G.L('text.05fc94b014')
+      G.L('text.545009b3d8')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -2920,19 +2933,19 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.f3f35be78b'),
+    "flavor": G.L('text.9329b60c12'),
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "colossus",
+      "silhouette": "brute",
       "size": "large"
     }
   },
   {
     "dex": 54,
-    "name": G.L('text.12c314c015'),
-    "slug": "ashpeep",
-    "title": G.L('text.4c9eff6c90'),
+    "name": G.L('text.314941748e'),
+    "slug": "ashen-firebird",
+    "title": G.L('text.766fcc45ae'),
     "archetype": G.L('text.7891b121ad'),
     "colors": [
       "R"
@@ -2967,7 +2980,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.e6369237cf'),
+    "flavor": G.L('text.f092184f63'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -2977,15 +2990,15 @@ G.Creatures = [
   },
   {
     "dex": 55,
-    "name": G.L('text.8a1790bf0d'),
-    "slug": "flaroque",
-    "title": G.L('text.b58eacd759'),
-    "archetype": G.L('text.7891b121ad'),
+    "name": G.L('text.573bf3c2d2'),
+    "slug": "pyre-phoenix",
+    "title": G.L('text.cd7525275e'),
+    "archetype": G.L('text.41880ee343'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.e427d7820c')
+      G.L('text.3e978fbf8a')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -3014,7 +3027,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.008adfcffa'),
+    "flavor": G.L('text.2b8cf022d6'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3024,15 +3037,15 @@ G.Creatures = [
   },
   {
     "dex": 56,
-    "name": G.L('text.7189670a77'),
-    "slug": "oriferno",
-    "title": G.L('text.d0ebecdd31'),
-    "archetype": G.L('text.7891b121ad'),
+    "name": G.L('text.6e38df2555'),
+    "slug": "phoenix-of-the-eclipse",
+    "title": G.L('text.9e5404bc5a'),
+    "archetype": G.L('text.41880ee343'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.e427d7820c')
+      G.L('text.3e978fbf8a')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -3061,7 +3074,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.3b0927086d'),
+    "flavor": G.L('text.0d2873b362'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3071,14 +3084,15 @@ G.Creatures = [
   },
   {
     "dex": 57,
-    "name": G.L('text.e24a271ca9'),
-    "slug": "scampcoal",
-    "title": G.L('text.c4e347ad84'),
-    "archetype": G.L('text.7ebbccbf2a'),
+    "name": G.L('text.9975809566'),
+    "slug": "slag-imp",
+    "title": G.L('text.b1a1c59021'),
+    "archetype": G.L('text.f94a757c88'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
+      G.L('text.7f9ec0ed23'),
       G.L('text.5a205de467')
     ],
     "keywords": [
@@ -3106,7 +3120,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.2286ba4c17'),
+    "flavor": G.L('text.e79d2c86b4'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3116,15 +3130,15 @@ G.Creatures = [
   },
   {
     "dex": 58,
-    "name": G.L('text.7fa13203d5'),
-    "slug": "brashorn",
-    "title": G.L('text.ada50f04db'),
-    "archetype": G.L('text.77c7960e89'),
+    "name": G.L('text.8156c410a9'),
+    "slug": "basalt-minotaur",
+    "title": G.L('text.d9ca4bfc19'),
+    "archetype": G.L('text.dcb5612966'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.c06b087876')
+      G.L('text.25ea2b23d5')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -3151,25 +3165,26 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.2b217c8848'),
+    "flavor": G.L('text.dfb95c0b86'),
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "horse",
+      "silhouette": "brute",
       "size": "small"
     }
   },
   {
     "dex": 59,
-    "name": G.L('text.45662be780'),
-    "slug": "dumvolt",
-    "title": G.L('text.369e21dcc1'),
-    "archetype": G.L('text.94cea25a58'),
+    "name": G.L('text.58c41522a9'),
+    "slug": "forge-cyclops",
+    "title": G.L('text.4a8273cfb8'),
+    "archetype": G.L('text.51cfe279f0'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.105bd2ca28')
+      G.L('text.7d5ea7ddb5'),
+      G.L('text.bbe2dea96a')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -3196,7 +3211,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.18798b332b'),
+    "flavor": G.L('text.b35398ad93'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3206,14 +3221,15 @@ G.Creatures = [
   },
   {
     "dex": 60,
-    "name": G.L('text.7cee3ec11d'),
-    "slug": "razecap",
-    "title": G.L('text.1361b48125'),
-    "archetype": G.L('text.c2923a9dc1'),
+    "name": G.L('text.b52fcb0d56'),
+    "slug": "cinder-berserker",
+    "title": G.L('text.fb458e1632'),
+    "archetype": G.L('text.35029d8878'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
+      G.L('text.e31663b107'),
       G.L('text.7d812b6c0c')
     ],
     "keywords": [
@@ -3241,7 +3257,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.62544558e6'),
+    "flavor": G.L('text.893daaab69'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3251,16 +3267,15 @@ G.Creatures = [
   },
   {
     "dex": 61,
-    "name": G.L('text.3e77ae1f50'),
-    "slug": "pyrolisk",
-    "title": G.L('text.138eb8bb28'),
-    "archetype": G.L('text.c1f89dc2c6'),
+    "name": G.L('text.b51eb8f4f4'),
+    "slug": "magma-basilisk",
+    "title": G.L('text.7acd031c0f'),
+    "archetype": G.L('text.4bde28c14f'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.b9a3fb9ac6'),
-      G.L('text.2602590405')
+      G.L('text.129c481ae1')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -3287,7 +3302,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.f2974ea287'),
+    "flavor": G.L('text.6ccf7738aa'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3297,16 +3312,15 @@ G.Creatures = [
   },
   {
     "dex": 62,
-    "name": G.L('text.0d29fc7a22'),
-    "slug": "fulgrit",
-    "title": G.L('text.29919fdca4'),
-    "archetype": G.L('text.65071c4638'),
+    "name": G.L('text.384f854b89'),
+    "slug": "tempest-efreet",
+    "title": G.L('text.dc6aaa8c37'),
+    "archetype": G.L('text.3a6cf1cf80'),
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      G.L('text.3749c8439c'),
-      G.L('text.5871bb3619')
+      G.L('text.26de5f725a')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -3333,7 +3347,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.64bf4d9bba'),
+    "flavor": G.L('text.c50e4623b1'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3343,16 +3357,16 @@ G.Creatures = [
   },
   {
     "dex": 63,
-    "name": G.L('text.cb3321cedf'),
-    "slug": "sylvarbor",
-    "title": G.L('text.c167098491'),
-    "archetype": G.L('text.42680e182b'),
+    "name": G.L('text.a7e4727715'),
+    "slug": "rotwood-treant-king",
+    "title": G.L('text.9851911197'),
+    "archetype": G.L('text.562f9fbcf8'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.46ecac019a'),
-      G.L('text.71cc6a267b')
+      G.L('text.99f5ff6378'),
+      G.L('text.bf91a4c0b6')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3381,7 +3395,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.7f37c93ab4'),
+    "flavor": G.L('text.6c58fa4c5a'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -3391,9 +3405,9 @@ G.Creatures = [
   },
   {
     "dex": 64,
-    "name": G.L('text.0b938e9b7a'),
-    "slug": "pipfern",
-    "title": G.L('text.097cec12f3'),
+    "name": G.L('text.3e49011394'),
+    "slug": "briar-elf",
+    "title": G.L('text.17cdd74d81'),
     "archetype": G.L('text.36ae9bb270'),
     "colors": [
       "G"
@@ -3429,26 +3443,26 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.fc20f6018a'),
+    "flavor": G.L('text.5f4eabf2c1'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "mage",
+      "silhouette": "imp",
       "size": "small"
     }
   },
   {
     "dex": 65,
-    "name": G.L('text.58746ca596'),
-    "slug": "hazelkith",
-    "title": G.L('text.a035345a48'),
-    "archetype": G.L('text.aa02eb34b1'),
+    "name": G.L('text.3d2dc01188'),
+    "slug": "briar-longbowman",
+    "title": G.L('text.0c1ecaa1a1'),
+    "archetype": G.L('text.8ad224296c'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
       G.L('text.234ac699c9'),
-      G.L('text.6eb9532f38')
+      G.L('text.f75aedc160')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3477,19 +3491,19 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.629b86b32b'),
+    "flavor": G.L('text.024c35ef96'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "mage",
+      "silhouette": "archer",
       "size": "small"
     }
   },
   {
     "dex": 66,
-    "name": G.L('text.c770eec093'),
-    "slug": "verdalune",
-    "title": G.L('text.4588ca69a7'),
+    "name": G.L('text.8b8be9e172'),
+    "slug": "archdruid-of-the-briars",
+    "title": G.L('text.dd38ce6e0b'),
     "archetype": G.L('text.fb41b7c917'),
     "colors": [
       "G"
@@ -3525,25 +3539,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.68c9606e0e'),
+    "flavor": G.L('text.1b71b96abd'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "oracle",
+      "silhouette": "mage",
       "size": "large"
     }
   },
   {
     "dex": 67,
-    "name": G.L('text.b9f7a6065a'),
-    "slug": "tuftusk",
-    "title": G.L('text.d25211267b'),
-    "archetype": G.L('text.957f554c34'),
+    "name": G.L('text.a922ed336f'),
+    "slug": "mire-naga",
+    "title": G.L('text.f6011de3de'),
+    "archetype": G.L('text.331db18887'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.30efd20f54')
+      G.L('text.5e466f4ca8')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3572,25 +3586,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.0907d9a795'),
+    "flavor": G.L('text.7cb9f8760d'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "lion",
+      "silhouette": "serpent",
       "size": "small"
     }
   },
   {
     "dex": 68,
-    "name": G.L('text.324a78fc72'),
-    "slug": "boulderbrist",
-    "title": G.L('text.2da59ff9a2'),
-    "archetype": G.L('text.957f554c34'),
+    "name": G.L('text.a6741d08d2'),
+    "slug": "forked-mire-serpent",
+    "title": G.L('text.cfaef13adf'),
+    "archetype": G.L('text.60a316299d'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.30efd20f54')
+      G.L('text.2602590405')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3619,19 +3633,19 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.aa58928ce0'),
+    "flavor": G.L('text.a1271ec963'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "lion",
+      "silhouette": "hydra",
       "size": "small"
     }
   },
   {
     "dex": 69,
-    "name": G.L('text.1a8954d9f8'),
-    "slug": "tarnmaw",
-    "title": G.L('text.c180d7dc22'),
+    "name": G.L('text.053de4ba33'),
+    "slug": "briar-hydra",
+    "title": G.L('text.5ace67653e'),
     "archetype": G.L('text.a9bb669e86'),
     "colors": [
       "G"
@@ -3666,7 +3680,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.6521af3ce1'),
+    "flavor": G.L('text.a5f0ee699e'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -3676,15 +3690,15 @@ G.Creatures = [
   },
   {
     "dex": 70,
-    "name": G.L('text.b2775d1803'),
-    "slug": "hopthorn",
-    "title": G.L('text.ae4f030c80'),
-    "archetype": G.L('text.b0d1e9e4a4'),
+    "name": G.L('text.5d0e636a8d'),
+    "slug": "moonlit-werewolf",
+    "title": G.L('text.97fecaf692'),
+    "archetype": G.L('text.a9c3a6bb9c'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.b8c91126e2')
+      G.L('text.e5ecb82817')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3711,25 +3725,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.d7cc119751'),
+    "flavor": G.L('text.b8b78fd241'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "fox",
+      "silhouette": "claw",
       "size": "small"
     }
   },
   {
     "dex": 71,
-    "name": G.L('text.bb69d82b8d'),
-    "slug": "rindle",
-    "title": G.L('text.0861adc1e8'),
-    "archetype": G.L('text.23668cd2cd'),
+    "name": G.L('text.113b401c4a'),
+    "slug": "ironbark-troll",
+    "title": G.L('text.91be15a02d'),
+    "archetype": G.L('text.24b86618cf'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.380e170e9c')
+      G.L('text.a21d79cdae')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3756,19 +3770,19 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.6dc101959c'),
+    "flavor": G.L('text.2f3d5b3ff1'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "shell",
+      "silhouette": "brute",
       "size": "small"
     }
   },
   {
     "dex": 72,
-    "name": G.L('text.65ca3962b2'),
-    "slug": "webwhorl",
-    "title": G.L('text.46a25c9246'),
+    "name": G.L('text.f278b9679f'),
+    "slug": "catacomb-spider",
+    "title": G.L('text.a1d222e16c'),
     "archetype": G.L('text.640fb06193'),
     "colors": [
       "G"
@@ -3801,7 +3815,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.40a459d4ef'),
+    "flavor": G.L('text.5386e2904d'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -3811,14 +3825,15 @@ G.Creatures = [
   },
   {
     "dex": 73,
-    "name": G.L('text.23efc8dbc2'),
-    "slug": "sorrelkin",
-    "title": G.L('text.e5e96aa93b'),
-    "archetype": G.L('text.54adbfe93f'),
+    "name": G.L('text.ce351fa91d'),
+    "slug": "druid-of-the-dire-hunt",
+    "title": G.L('text.8d2c8d249c'),
+    "archetype": G.L('text.a75fce8211'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
+      G.L('text.e31663b107'),
       G.L('text.cd770cb0f1')
     ],
     "keywords": [
@@ -3846,7 +3861,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.5339261e81'),
+    "flavor": G.L('text.4fb046c4bf'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -3856,15 +3871,15 @@ G.Creatures = [
   },
   {
     "dex": 74,
-    "name": G.L('text.e9a72d958f'),
-    "slug": "coilgrove",
-    "title": G.L('text.420d530cf3'),
-    "archetype": G.L('text.db4bc08e68'),
+    "name": G.L('text.df64819244'),
+    "slug": "rootbound-behemoth",
+    "title": G.L('text.e1efd2398f'),
+    "archetype": G.L('text.1173cbc93f'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.9a1ad30301')
+      G.L('text.10c4f2dbd6')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3891,25 +3906,25 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.76de6cd538'),
+    "flavor": G.L('text.5289e1d4d2'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "serpent",
+      "silhouette": "beast",
       "size": "large"
     }
   },
   {
     "dex": 75,
-    "name": G.L('text.5402093dfb'),
-    "slug": "rainmender",
-    "title": G.L('text.b03aae1dee'),
-    "archetype": G.L('text.9c0f43c284'),
+    "name": G.L('text.246b32cf6b'),
+    "slug": "thornveil-dryad",
+    "title": G.L('text.81bd7a3b10'),
+    "archetype": G.L('text.4b7561e8f7'),
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      G.L('text.e801dc9e2c')
+      G.L('text.42c69a6b90')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -3936,7 +3951,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.caf00bf8d9'),
+    "flavor": G.L('text.c2179aa71b'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -3946,18 +3961,18 @@ G.Creatures = [
   },
   {
     "dex": 76,
-    "name": G.L('text.79080a1095'),
-    "slug": "mistwarden",
-    "title": G.L('text.952a01a19a'),
-    "archetype": G.L('text.ecdedb8538'),
+    "name": G.L('text.08c3add6e5'),
+    "slug": "frostbound-templar",
+    "title": G.L('text.1f6f83c0c7'),
+    "archetype": G.L('text.f24d52b24b'),
     "colors": [
       "W",
       "U"
     ],
     "guild": "WU",
     "creatureTypes": [
-      G.L('text.1f5afebf8f'),
-      G.L('text.2352a22b9f')
+      G.L('text.e31663b107'),
+      G.L('text.fe3efdf1ca')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -3984,7 +3999,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.39b1ef1b2f'),
+    "flavor": G.L('text.f6f6295464'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -3994,17 +4009,16 @@ G.Creatures = [
   },
   {
     "dex": 77,
-    "name": G.L('text.233247a929'),
-    "slug": "frostell",
-    "title": G.L('text.f3f8efbd8f'),
-    "archetype": G.L('text.a00dba1279'),
+    "name": G.L('text.290ebc5478'),
+    "slug": "angel-of-the-cold-dawn",
+    "title": G.L('text.42059f8084'),
+    "archetype": G.L('text.c8a50f632c'),
     "colors": [
       "W",
       "U"
     ],
     "guild": "WU",
     "creatureTypes": [
-      G.L('text.58c23f670b'),
       G.L('text.17e7aa702e')
     ],
     "keywords": [
@@ -4032,27 +4046,26 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.aeb95df277'),
+    "flavor": G.L('text.d95c5f8ccb'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "bird",
+      "silhouette": "angel",
       "size": "small"
     }
   },
   {
     "dex": 78,
-    "name": G.L('text.1b49029371'),
-    "slug": "argosail",
-    "title": G.L('text.7425b0f469'),
-    "archetype": G.L('text.7ed0fb7ada'),
+    "name": G.L('text.93f5af28d7'),
+    "slug": "glacial-sphinx",
+    "title": G.L('text.87a730253e'),
+    "archetype": G.L('text.b9aaf35e80'),
     "colors": [
       "W",
       "U"
     ],
     "guild": "WU",
     "creatureTypes": [
-      G.L('text.4d67d97c3e'),
       G.L('text.a8bbd38a4f')
     ],
     "keywords": [
@@ -4080,28 +4093,27 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.433c5e2b15'),
+    "flavor": G.L('text.e6b8482291'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "lion",
+      "silhouette": "sphinx",
       "size": "large"
     }
   },
   {
     "dex": 79,
-    "name": G.L('text.b7858db7ed'),
-    "slug": "moondavit",
-    "title": G.L('text.d73141afa2'),
-    "archetype": G.L('text.93e68087d0'),
+    "name": G.L('text.60439abfe1'),
+    "slug": "breakwater-sentinel",
+    "title": G.L('text.dd81bf9943'),
+    "archetype": G.L('text.b012113a2e'),
     "colors": [
       "W",
       "U"
     ],
     "guild": "WU",
     "creatureTypes": [
-      G.L('text.e8b5cbf904'),
-      G.L('text.1b723f9a07')
+      G.L('text.f3dbbafc2b')
     ],
     "keywords": [
       G.L('text.31d20079cb'),
@@ -4128,7 +4140,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.4a85fac107'),
+    "flavor": G.L('text.302b35f73a'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -4138,17 +4150,18 @@ G.Creatures = [
   },
   {
     "dex": 80,
-    "name": G.L('text.15a80eb68d'),
-    "slug": "eelquill",
-    "title": G.L('text.006d32f97e'),
-    "archetype": G.L('text.78b5c215e7'),
+    "name": G.L('text.27f371fc75'),
+    "slug": "drowned-revenant",
+    "title": G.L('text.359d8e216c'),
+    "archetype": G.L('text.164862a9f5'),
     "colors": [
       "U",
       "B"
     ],
     "guild": "UB",
     "creatureTypes": [
-      G.L('text.c53504ed5e')
+      G.L('text.a53cc9c68e'),
+      G.L('text.e2cc060397')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -4175,20 +4188,20 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.193f6ed58d'),
+    "flavor": G.L('text.9726a2f4d2'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "serpent",
+      "silhouette": "skull",
       "size": "small"
     }
   },
   {
     "dex": 81,
-    "name": G.L('text.a3df1df628'),
-    "slug": "nacreve",
-    "title": G.L('text.5547b2cd2e'),
-    "archetype": G.L('text.1d56e220b6'),
+    "name": G.L('text.56a97c410f'),
+    "slug": "merfolk-death-priest",
+    "title": G.L('text.4d9ccecbdf'),
+    "archetype": G.L('text.03bf6e8d57'),
     "colors": [
       "U",
       "B"
@@ -4196,7 +4209,7 @@ G.Creatures = [
     "guild": "UB",
     "creatureTypes": [
       G.L('text.5e0df716b3'),
-      G.L('text.97389d1a0f')
+      G.L('text.b45c5249d5')
     ],
     "keywords": [
       G.L('text.6032a672e3'),
@@ -4223,7 +4236,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.20c3a6d42d'),
+    "flavor": G.L('text.62f9f4b42b'),
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -4233,17 +4246,17 @@ G.Creatures = [
   },
   {
     "dex": 82,
-    "name": G.L('text.efee4be729'),
-    "slug": "siltcipher",
-    "title": G.L('text.e3a303c847'),
-    "archetype": G.L('text.15c30bdea5'),
+    "name": G.L('text.5908b9b383'),
+    "slug": "oracle-of-black-ice",
+    "title": G.L('text.d7e999ba4e'),
+    "archetype": G.L('text.9efdeb44c8'),
     "colors": [
       "U",
       "B"
     ],
     "guild": "UB",
     "creatureTypes": [
-      G.L('text.030d9312f3'),
+      G.L('text.a53cc9c68e'),
       G.L('text.8a1681e612')
     ],
     "keywords": [
@@ -4271,28 +4284,27 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.b2757d97e6'),
+    "flavor": G.L('text.076467f35e'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "oracle",
+      "silhouette": "lich",
       "size": "large"
     }
   },
   {
     "dex": 83,
-    "name": G.L('text.eb4bff98d1'),
-    "slug": "vaultangler",
-    "title": G.L('text.9e82f06d4f'),
-    "archetype": G.L('text.d2db5c6246'),
+    "name": G.L('text.c64b5dee26'),
+    "slug": "siren-of-the-trench",
+    "title": G.L('text.66745097b1'),
+    "archetype": G.L('text.dcb01c3c1f'),
     "colors": [
       "U",
       "B"
     ],
     "guild": "UB",
     "creatureTypes": [
-      G.L('text.93e720cf54'),
-      G.L('text.3030e8ec76')
+      G.L('text.12fd9f3e2e')
     ],
     "keywords": [
       G.L('text.6032a672e3'),
@@ -4319,28 +4331,27 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.c29fac5484'),
+    "flavor": G.L('text.feeb066183'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "ray",
+      "silhouette": "bird",
       "size": "large"
     }
   },
   {
     "dex": 84,
-    "name": G.L('text.532b599ace'),
-    "slug": "sootleap",
-    "title": G.L('text.2be52bc65a'),
-    "archetype": G.L('text.4ba094232e'),
+    "name": G.L('text.15382faa70'),
+    "slug": "pyre-gremlin",
+    "title": G.L('text.e097eabd2a'),
+    "archetype": G.L('text.7ae731eb89'),
     "colors": [
       "B",
       "R"
     ],
     "guild": "BR",
     "creatureTypes": [
-      G.L('text.42a2711c82'),
-      G.L('text.5a205de467')
+      G.L('text.a4ffb66735')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -4367,7 +4378,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.a6b6b27239'),
+    "flavor": G.L('text.951c1accda'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -4377,17 +4388,17 @@ G.Creatures = [
   },
   {
     "dex": 85,
-    "name": G.L('text.31b84746f3'),
-    "slug": "velvetmaw",
-    "title": G.L('text.71079d05ee'),
-    "archetype": G.L('text.d30d77bc84'),
+    "name": G.L('text.f4bd9c2597'),
+    "slug": "sanguine-harpy",
+    "title": G.L('text.f8f889cb45'),
+    "archetype": G.L('text.29e2ef5cce'),
     "colors": [
       "B",
       "R"
     ],
     "guild": "BR",
     "creatureTypes": [
-      G.L('text.729c85d6be')
+      G.L('text.80c6952b11')
     ],
     "keywords": [
       G.L('text.d5f383ef18'),
@@ -4414,27 +4425,26 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.bff5272403'),
+    "flavor": G.L('text.51b7783f7c'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "bat",
+      "silhouette": "bird",
       "size": "small"
     }
   },
   {
     "dex": 86,
-    "name": G.L('text.b947502ef5'),
-    "slug": "cacklevat",
-    "title": G.L('text.339d9599c2'),
-    "archetype": G.L('text.286b4ae37d'),
+    "name": G.L('text.389bfc60f8'),
+    "slug": "crematory-demon",
+    "title": G.L('text.2ce288966c'),
+    "archetype": G.L('text.79637a0f6e'),
     "colors": [
       "B",
       "R"
     ],
     "guild": "BR",
     "creatureTypes": [
-      G.L('text.1273827574'),
       G.L('text.7f9ec0ed23')
     ],
     "keywords": [
@@ -4462,7 +4472,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.1a82f86a0b'),
+    "flavor": G.L('text.05f1b7c0e6'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -4472,17 +4482,17 @@ G.Creatures = [
   },
   {
     "dex": 87,
-    "name": G.L('text.87f5e68fc1'),
-    "slug": "griefbrand",
-    "title": G.L('text.f1922e6daa'),
-    "archetype": G.L('text.fb517e4b84'),
+    "name": G.L('text.cd84046d2a'),
+    "slug": "cinder-wraith",
+    "title": G.L('text.1dce3e754e'),
+    "archetype": G.L('text.9771151f62'),
     "colors": [
       "B",
       "R"
     ],
     "guild": "BR",
     "creatureTypes": [
-      G.L('text.78baebfcb4'),
+      G.L('text.a53cc9c68e'),
       G.L('text.96433896e4')
     ],
     "keywords": [
@@ -4510,28 +4520,27 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.123f241fdc'),
+    "flavor": G.L('text.53cee6ed2d'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "wisp",
+      "silhouette": "wraith",
       "size": "large"
     }
   },
   {
     "dex": 88,
-    "name": G.L('text.1ae512ddf1'),
-    "slug": "gritbelly",
-    "title": G.L('text.4cdc8d4241'),
-    "archetype": G.L('text.a812aec940'),
+    "name": G.L('text.7bdc8ba110'),
+    "slug": "crater-manticore",
+    "title": G.L('text.b847b4bafc'),
+    "archetype": G.L('text.a191b3f6e4'),
     "colors": [
       "R",
       "G"
     ],
     "guild": "RG",
     "creatureTypes": [
-      G.L('text.b9a3fb9ac6'),
-      G.L('text.faebaced92')
+      G.L('text.9a51049586')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -4558,28 +4567,27 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.972b047697'),
+    "flavor": G.L('text.a5280a695c'),
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "shell",
+      "silhouette": "beast",
       "size": "small"
     }
   },
   {
     "dex": 89,
-    "name": G.L('text.9991340c33'),
-    "slug": "craghoof",
-    "title": G.L('text.d6541b98b7'),
-    "archetype": G.L('text.50aa823b20'),
+    "name": G.L('text.8754d5b091'),
+    "slug": "scoria-war-boar",
+    "title": G.L('text.981286cca3'),
+    "archetype": G.L('text.957f554c34'),
     "colors": [
       "R",
       "G"
     ],
     "guild": "RG",
     "creatureTypes": [
-      G.L('text.9785654652'),
-      G.L('text.10c4f2dbd6')
+      G.L('text.30efd20f54')
     ],
     "keywords": [
       G.L('text.b96d6af117'),
@@ -4606,28 +4614,28 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.8f2c2de079'),
+    "flavor": G.L('text.78098a00aa'),
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "horse",
+      "silhouette": "beast",
       "size": "small"
     }
   },
   {
     "dex": 90,
-    "name": G.L('text.78051fc619'),
-    "slug": "furnoak",
-    "title": G.L('text.e13d102790'),
-    "archetype": G.L('text.96a24de15e'),
+    "name": G.L('text.c15a007183'),
+    "slug": "charred-treant",
+    "title": G.L('text.9f0a8d6d58'),
+    "archetype": G.L('text.562f9fbcf8'),
     "colors": [
       "R",
       "G"
     ],
     "guild": "RG",
     "creatureTypes": [
-      G.L('text.929bb3a1ab'),
-      G.L('text.e801dc9e2c')
+      G.L('text.99f5ff6378'),
+      G.L('text.bf91a4c0b6')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -4654,7 +4662,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.9ae0b40605'),
+    "flavor": G.L('text.8bd0862827'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -4664,17 +4672,17 @@ G.Creatures = [
   },
   {
     "dex": 91,
-    "name": G.L('text.ca9b734f7e'),
-    "slug": "rumblescale",
-    "title": G.L('text.788c8779f2'),
-    "archetype": G.L('text.db4bc08e68'),
+    "name": G.L('text.94fd4fac6a'),
+    "slug": "serpent-of-the-fault",
+    "title": G.L('text.23b2abdda5'),
+    "archetype": G.L('text.60a316299d'),
     "colors": [
       "R",
       "G"
     ],
     "guild": "RG",
     "creatureTypes": [
-      G.L('text.9a1ad30301')
+      G.L('text.2602590405')
     ],
     "keywords": [
       G.L('text.b96d6af117'),
@@ -4701,7 +4709,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.9cf378134f'),
+    "flavor": G.L('text.b7fcc97ced'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -4711,18 +4719,17 @@ G.Creatures = [
   },
   {
     "dex": 92,
-    "name": G.L('text.b60ab8b502'),
-    "slug": "bowerlyn",
-    "title": G.L('text.a19bca6b48'),
-    "archetype": G.L('text.adc9d4a0fc'),
+    "name": G.L('text.2eda7a344b'),
+    "slug": "abbey-dire-stag",
+    "title": G.L('text.88957e52be'),
+    "archetype": G.L('text.f85d0bbc04'),
     "colors": [
       "G",
       "W"
     ],
     "guild": "GW",
     "creatureTypes": [
-      G.L('text.714d913bba'),
-      G.L('text.b8c91126e2')
+      G.L('text.23e80ac801')
     ],
     "keywords": [
       G.L('text.665c6db821'),
@@ -4749,28 +4756,28 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.0b3fc06419'),
+    "flavor": G.L('text.4e0d073785'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "fox",
+      "silhouette": "stag",
       "size": "small"
     }
   },
   {
     "dex": 93,
-    "name": G.L('text.d0e994abc2'),
-    "slug": "honeyvow",
-    "title": G.L('text.e9c18fee1d'),
-    "archetype": G.L('text.ddedffbe3f'),
+    "name": G.L('text.64263e4942'),
+    "slug": "verdant-seraph",
+    "title": G.L('text.8bc31c87c4'),
+    "archetype": G.L('text.8380b5864b'),
     "colors": [
       "G",
       "W"
     ],
     "guild": "GW",
     "creatureTypes": [
-      G.L('text.6304f0d269'),
-      G.L('text.37bbfff916')
+      G.L('text.17e7aa702e'),
+      G.L('text.e86ed9750f')
     ],
     "keywords": [
       G.L('text.506eb98f49'),
@@ -4797,27 +4804,26 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.1adc7c2f76'),
+    "flavor": G.L('text.2323ead911'),
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "bird",
+      "silhouette": "angel",
       "size": "large"
     }
   },
   {
     "dex": 94,
-    "name": G.L('text.4ba0789c1f'),
-    "slug": "orchardail",
-    "title": G.L('text.87ef1012b7'),
-    "archetype": G.L('text.644ff82f22'),
+    "name": G.L('text.283a4a06dd'),
+    "slug": "stag-of-the-reliquary",
+    "title": G.L('text.05836c9499'),
+    "archetype": G.L('text.f85d0bbc04'),
     "colors": [
       "G",
       "W"
     ],
     "guild": "GW",
     "creatureTypes": [
-      G.L('text.611ce88855'),
       G.L('text.23e80ac801')
     ],
     "keywords": [
@@ -4845,7 +4851,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.6f525b73a5'),
+    "flavor": G.L('text.7cb3973a42'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -4855,18 +4861,18 @@ G.Creatures = [
   },
   {
     "dex": 95,
-    "name": G.L('text.8e096d9a90'),
-    "slug": "farthin",
-    "title": G.L('text.2c772f5ed5'),
-    "archetype": G.L('text.4d74879ef2'),
+    "name": G.L('text.5813e43716'),
+    "slug": "pale-inquisitor",
+    "title": G.L('text.558eb3ee5d'),
+    "archetype": G.L('text.bcabde26ee'),
     "colors": [
       "W",
       "B"
     ],
     "guild": "WB",
     "creatureTypes": [
-      G.L('text.bcf605d6bb'),
-      G.L('text.89747fe070')
+      G.L('text.a53cc9c68e'),
+      G.L('text.bb0b06f15f')
     ],
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -4893,7 +4899,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.0645f2dca6'),
+    "flavor": G.L('text.0942d72252'),
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -4903,18 +4909,17 @@ G.Creatures = [
   },
   {
     "dex": 96,
-    "name": G.L('text.8d05c3c0e6'),
-    "slug": "widowscale",
-    "title": G.L('text.4b1c984a11'),
-    "archetype": G.L('text.4215ae52fa'),
+    "name": G.L('text.209b91d21f'),
+    "slug": "angel-of-the-scales",
+    "title": G.L('text.62a7328eee'),
+    "archetype": G.L('text.c8a50f632c'),
     "colors": [
       "W",
       "B"
     ],
     "guild": "WB",
     "creatureTypes": [
-      G.L('text.17e7aa702e'),
-      G.L('text.90f3c4a018')
+      G.L('text.17e7aa702e')
     ],
     "keywords": [
       G.L('text.31d20079cb'),
@@ -4945,23 +4950,22 @@ G.Creatures = [
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "bird",
+      "silhouette": "angel",
       "size": "large"
     }
   },
   {
     "dex": 97,
-    "name": G.L('text.415b65166d'),
-    "slug": "tollgrave",
-    "title": G.L('text.631fa4ac65'),
-    "archetype": G.L('text.656a929c80'),
+    "name": G.L('text.a9c7cd60be'),
+    "slug": "mortuary-gargoyle",
+    "title": G.L('text.c4076b1743'),
+    "archetype": G.L('text.23714d5cdd'),
     "colors": [
       "W",
       "B"
     ],
     "guild": "WB",
     "creatureTypes": [
-      G.L('text.029690b00b'),
       G.L('text.96e0accc6e')
     ],
     "keywords": [
@@ -4989,28 +4993,27 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.0a594a16f0'),
+    "flavor": G.L('text.a05ca1f3d8'),
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "colossus",
+      "silhouette": "gargoyle",
       "size": "large"
     }
   },
   {
     "dex": 98,
-    "name": G.L('text.4bb8a4462a'),
-    "slug": "whistcoil",
-    "title": G.L('text.4db2422051'),
-    "archetype": G.L('text.71aade8158'),
+    "name": G.L('text.18c7e7be35'),
+    "slug": "boiler-djinn",
+    "title": G.L('text.568d9b3fab'),
+    "archetype": G.L('text.33b9b2b755'),
     "colors": [
       "U",
       "R"
     ],
     "guild": "UR",
     "creatureTypes": [
-      G.L('text.4ebc18247e'),
-      G.L('text.fe1e1fc935')
+      G.L('text.ed2ad8d3c1')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -5037,27 +5040,26 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": G.L('text.23c8566430'),
+    "flavor": G.L('text.0013cafa8c'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "wisp",
+      "silhouette": "wraith",
       "size": "small"
     }
   },
   {
     "dex": 99,
-    "name": G.L('text.07bfbbee98'),
-    "slug": "blazefin",
-    "title": G.L('text.c4d25ca044'),
-    "archetype": G.L('text.06a60dd4da'),
+    "name": G.L('text.0084c49173'),
+    "slug": "fulgurite-drake",
+    "title": G.L('text.b2401694ac'),
+    "archetype": G.L('text.b3c7ac1f4c'),
     "colors": [
       "U",
       "R"
     ],
     "guild": "UR",
     "creatureTypes": [
-      G.L('text.745b5a4818'),
       G.L('text.d6b1aa04a9')
     ],
     "keywords": [
@@ -5085,28 +5087,28 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.9dec19a5fb'),
+    "flavor": G.L('text.bde697cc0e'),
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "drake",
+      "silhouette": "dragon",
       "size": "large"
     }
   },
   {
     "dex": 100,
-    "name": G.L('text.bb3a15f0da'),
-    "slug": "vitrossa",
-    "title": G.L('text.7c288979dd'),
-    "archetype": G.L('text.4c02cab827'),
+    "name": G.L('text.c7deb6bb2f'),
+    "slug": "sorceress-of-the-storm",
+    "title": G.L('text.4e82ef7ac0'),
+    "archetype": G.L('text.41d7a4f3b6'),
     "colors": [
       "U",
       "R"
     ],
     "guild": "UR",
     "creatureTypes": [
-      G.L('text.3749c8439c'),
-      G.L('text.d14e0b7b71')
+      G.L('text.e31663b107'),
+      G.L('text.bc2e576284')
     ],
     "keywords": [
       G.L('text.03f0feecec'),
@@ -5133,7 +5135,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.f6e5e86c4f'),
+    "flavor": G.L('text.de763f8fbe'),
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -5143,18 +5145,17 @@ G.Creatures = [
   },
   {
     "dex": 101,
-    "name": G.L('text.c8ba937511'),
-    "slug": "trufflejaw",
-    "title": G.L('text.b0efcc2e3b'),
-    "archetype": G.L('text.8ddb937aa9'),
+    "name": G.L('text.b0a6fc7091'),
+    "slug": "carrion-werewolf",
+    "title": G.L('text.a8b2f16a31'),
+    "archetype": G.L('text.a9c3a6bb9c'),
     "colors": [
       "B",
       "G"
     ],
     "guild": "BG",
     "creatureTypes": [
-      G.L('text.452bc2555f'),
-      G.L('text.11843e4d40')
+      G.L('text.e5ecb82817')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -5181,27 +5182,26 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.245f6ed4b4'),
+    "flavor": G.L('text.c5037d52ea'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "lion",
+      "silhouette": "claw",
       "size": "small"
     }
   },
   {
     "dex": 102,
-    "name": G.L('text.fcc623e8b2'),
-    "slug": "mouldlace",
-    "title": G.L('text.7c3ea4950e'),
-    "archetype": G.L('text.9299f4a667'),
+    "name": G.L('text.3712c1a581'),
+    "slug": "blight-widow",
+    "title": G.L('text.89325adcc7'),
+    "archetype": G.L('text.640fb06193'),
     "colors": [
       "B",
       "G"
     ],
     "guild": "BG",
     "creatureTypes": [
-      G.L('text.67b782e4b8'),
       G.L('text.7d09d488b5')
     ],
     "keywords": [
@@ -5229,7 +5229,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.56ceeedfa0'),
+    "flavor": G.L('text.2e33fee880'),
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -5239,18 +5239,18 @@ G.Creatures = [
   },
   {
     "dex": 103,
-    "name": G.L('text.c75322099e'),
-    "slug": "fellmorrow",
-    "title": G.L('text.bc70a80ee0'),
-    "archetype": G.L('text.0f3c3f6a9f'),
+    "name": G.L('text.7768335cc3'),
+    "slug": "fungal-warlock",
+    "title": G.L('text.0a782640c4'),
+    "archetype": G.L('text.bd2e71a510'),
     "colors": [
       "B",
       "G"
     ],
     "guild": "BG",
     "creatureTypes": [
-      G.L('text.aa146572ca'),
-      G.L('text.cd770cb0f1')
+      G.L('text.e31663b107'),
+      G.L('text.063f342393')
     ],
     "keywords": [
       G.L('text.21e5265443'),
@@ -5277,28 +5277,27 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.d9bbe2cebd'),
+    "flavor": G.L('text.b244d3a0db'),
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "oracle",
+      "silhouette": "lich",
       "size": "large"
     }
   },
   {
     "dex": 104,
-    "name": G.L('text.a066dadd05'),
-    "slug": "pennabuck",
-    "title": G.L('text.dbf7dfd093'),
-    "archetype": G.L('text.cfb2d3b342'),
+    "name": G.L('text.ba7046f885'),
+    "slug": "siege-minotaur",
+    "title": G.L('text.9e37e42e19'),
+    "archetype": G.L('text.dcb5612966'),
     "colors": [
       "R",
       "W"
     ],
     "guild": "RW",
     "creatureTypes": [
-      G.L('text.c8af83fb4c'),
-      G.L('text.0e3f5fc258')
+      G.L('text.25ea2b23d5')
     ],
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -5325,28 +5324,27 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.bd7bdb3601'),
+    "flavor": G.L('text.44b0930eb5'),
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "horse",
+      "silhouette": "brute",
       "size": "small"
     }
   },
   {
     "dex": 105,
-    "name": G.L('text.96bbe4db2c'),
-    "slug": "torchmarshal",
-    "title": G.L('text.5284895112'),
-    "archetype": G.L('text.38f5eeb99d'),
+    "name": G.L('text.e6d3251498'),
+    "slug": "pyre-cavalry-griffin",
+    "title": G.L('text.954f4633ee'),
+    "archetype": G.L('text.38d889b4f1'),
     "colors": [
       "R",
       "W"
     ],
     "guild": "RW",
     "creatureTypes": [
-      G.L('text.d3cb68d356'),
-      G.L('text.2352a22b9f')
+      G.L('text.d3cb68d356')
     ],
     "keywords": [
       G.L('text.b96d6af117'),
@@ -5373,7 +5371,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.353206e76e'),
+    "flavor": G.L('text.d3a386f51f'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -5383,17 +5381,16 @@ G.Creatures = [
   },
   {
     "dex": 106,
-    "name": G.L('text.bd4c24787f'),
-    "slug": "oathforge",
+    "name": G.L('text.73bac1f488'),
+    "slug": "ogre-high-marshal",
     "title": G.L('text.8e941508f1'),
-    "archetype": G.L('text.7d871dd6e9'),
+    "archetype": G.L('text.94cea25a58'),
     "colors": [
       "R",
       "W"
     ],
     "guild": "RW",
     "creatureTypes": [
-      G.L('text.80c6700e9f'),
       G.L('text.105bd2ca28')
     ],
     "keywords": [
@@ -5421,7 +5418,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.d0ba0c3255'),
+    "flavor": G.L('text.39c2dded55'),
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -5431,17 +5428,16 @@ G.Creatures = [
   },
   {
     "dex": 107,
-    "name": G.L('text.bd8c7106f9'),
-    "slug": "pondweft",
-    "title": G.L('text.af56517e44'),
-    "archetype": G.L('text.3226f6fedd'),
+    "name": G.L('text.0413a8ab22'),
+    "slug": "reef-arachnid",
+    "title": G.L('text.11cd358568'),
+    "archetype": G.L('text.640fb06193'),
     "colors": [
       "G",
       "U"
     ],
     "guild": "GU",
     "creatureTypes": [
-      G.L('text.59ff3b42cd'),
       G.L('text.7d09d488b5')
     ],
     "keywords": [
@@ -5469,7 +5465,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.09507dedb1'),
+    "flavor": G.L('text.75126cd420'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -5479,18 +5475,17 @@ G.Creatures = [
   },
   {
     "dex": 108,
-    "name": G.L('text.c6d45b860b'),
-    "slug": "finsage",
-    "title": G.L('text.21bde32b57'),
-    "archetype": G.L('text.9f98295469'),
+    "name": G.L('text.66009ac97e'),
+    "slug": "marsh-triton",
+    "title": G.L('text.6de3c0c328'),
+    "archetype": G.L('text.1f86e515aa'),
     "colors": [
       "G",
       "U"
     ],
     "guild": "GU",
     "creatureTypes": [
-      G.L('text.de019a901d'),
-      G.L('text.d14e0b7b71')
+      G.L('text.63e1091761')
     ],
     "keywords": [
       G.L('text.506eb98f49'),
@@ -5517,7 +5512,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": G.L('text.73f2781ac2'),
+    "flavor": G.L('text.d458de56fa'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -5527,17 +5522,16 @@ G.Creatures = [
   },
   {
     "dex": 109,
-    "name": G.L('text.6f4dd887c6'),
-    "slug": "estuarok",
-    "title": G.L('text.9a10172ed1'),
-    "archetype": G.L('text.ef1db40f4a'),
+    "name": G.L('text.b5523d3aba'),
+    "slug": "kelp-hydra",
+    "title": G.L('text.2b57af285e'),
+    "archetype": G.L('text.a9bb669e86'),
     "colors": [
       "G",
       "U"
     ],
     "guild": "GU",
     "creatureTypes": [
-      G.L('text.bad60f659c'),
       G.L('text.f291f63813')
     ],
     "keywords": [
@@ -5565,7 +5559,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.e34d92d8dd'),
+    "flavor": G.L('text.c30b449ab9'),
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -5575,16 +5569,16 @@ G.Creatures = [
   },
   {
     "dex": 110,
-    "name": G.L('text.28f8db1589'),
-    "slug": "cogrook",
+    "name": G.L('text.7a83b79a28'),
+    "slug": "stone-automaton",
     "title": G.L('text.774b1a9a7d'),
-    "archetype": G.L('text.ef9a49d27e'),
+    "archetype": G.L('text.6278a6e721'),
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      G.L('text.4a752f6bc8'),
-      G.L('text.f3dbbafc2b')
+      G.L('text.f3dbbafc2b'),
+      G.L('text.44ba7c9100')
     ],
     "keywords": [
       G.L('text.1b02fc48cb')
@@ -5610,7 +5604,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.a9fdea1c07'),
+    "flavor": G.L('text.149fa12bd8'),
     "art": {
       "source": "placeholder",
       "palette": "C",
@@ -5620,15 +5614,14 @@ G.Creatures = [
   },
   {
     "dex": 111,
-    "name": G.L('text.22bd2752f4'),
-    "slug": "spindlevoid",
-    "title": G.L('text.1bd20a87da'),
-    "archetype": G.L('text.e4fd413a63'),
+    "name": G.L('text.00422ab94d'),
+    "slug": "astral-watcher",
+    "title": G.L('text.ea2868022b'),
+    "archetype": G.L('text.b012113a2e'),
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      G.L('text.2629d0856e'),
       G.L('text.f3dbbafc2b')
     ],
     "keywords": [
@@ -5655,7 +5648,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.30a38988c7'),
+    "flavor": G.L('text.4fd5f5c4c2'),
     "art": {
       "source": "placeholder",
       "palette": "C",
@@ -5665,15 +5658,15 @@ G.Creatures = [
   },
   {
     "dex": 112,
-    "name": G.L('text.e35ba32544'),
-    "slug": "saltbasalt",
+    "name": G.L('text.e364b4318d'),
+    "slug": "clay-colossus",
     "title": G.L('text.a1c52a383c'),
-    "archetype": G.L('text.5e5517aaca'),
+    "archetype": G.L('text.8f7f292023'),
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      G.L('text.029690b00b'),
+      G.L('text.f3dbbafc2b'),
       G.L('text.ce1c631db4')
     ],
     "keywords": [
@@ -5700,7 +5693,7 @@ G.Creatures = [
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": G.L('text.56bb4f3cb1'),
+    "flavor": G.L('text.331c67ff4c'),
     "art": {
       "source": "placeholder",
       "palette": "C",
@@ -5710,8 +5703,8 @@ G.Creatures = [
   },
   {
     "dex": 113,
-    "name": G.L('text.d3479d3202'),
-    "slug": "asterhusk",
+    "name": G.L('text.29521cbf88'),
+    "slug": "sidereal-titan",
     "title": G.L('text.87d2724859'),
     "archetype": G.L('text.1c3015e854'),
     "colors": [
@@ -5748,7 +5741,7 @@ G.Creatures = [
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": G.L('text.3303c4edea'),
+    "flavor": G.L('text.3611cab907'),
     "art": {
       "source": "placeholder",
       "palette": "C",
@@ -5758,16 +5751,16 @@ G.Creatures = [
   },
   {
     "dex": 114,
-    "name": G.L('text.e6d0484282'),
-    "slug": "nullwhale",
+    "name": G.L('text.df029f831c'),
+    "slug": "void-leviathan",
     "title": G.L('text.b9ce3ac8e4'),
-    "archetype": G.L('text.1c3015e854'),
+    "archetype": G.L('text.e80a2df41a'),
     "colors": [
       "C"
     ],
     "creatureTypes": [
       G.L('text.2629d0856e'),
-      G.L('text.0ce8e5dac8')
+      G.L('text.d5f1a12456')
     ],
     "keywords": [
       G.L('text.1b02fc48cb')

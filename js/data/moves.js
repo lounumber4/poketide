@@ -2,7 +2,7 @@
 G.Spells = [
   {
     "id": "helio-thread",
-    "name": G.L('text.8fc73a9e61'),
+    "name": G.L('text.451001fa3e'),
     "color": "W",
     "learn": [
       "W"
@@ -50,7 +50,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.b3f02fb60a'),
+      "name": G.L('text.5b882eeb7e'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -65,7 +65,7 @@ G.Spells = [
   },
   {
     "id": "chapel-oath",
-    "name": G.L('text.d3f0da90f1'),
+    "name": G.L('text.6465db9059'),
     "color": "W",
     "learn": [
       "W"
@@ -107,7 +107,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.bb6b2b58b7'),
+      "name": G.L('text.2eeaabe757'),
       "mods": {
         "amount": 1.5,
         "stacks": 2
@@ -119,7 +119,7 @@ G.Spells = [
   },
   {
     "id": "bell-relay",
-    "name": G.L('text.6b8d252a9a'),
+    "name": G.L('text.5988a19e73'),
     "color": "W",
     "learn": [
       "W"
@@ -160,7 +160,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.a155d2486b'),
+      "name": G.L('text.145de28043'),
       "mods": {
         "dmg": 1.7,
         "count": 3,
@@ -173,7 +173,7 @@ G.Spells = [
   },
   {
     "id": "rimewake",
-    "name": G.L('text.77aef07440'),
+    "name": G.L('text.169568e6c6'),
     "color": "U",
     "learn": [
       "U"
@@ -215,7 +215,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.44cb72e584'),
+      "name": G.L('text.e8c8adac57'),
       "mods": {
         "dmg": 1.8,
         "width": 1.5,
@@ -229,7 +229,7 @@ G.Spells = [
   },
   {
     "id": "foam-spiral",
-    "name": G.L('text.95155bdba9'),
+    "name": G.L('text.c7ccda2b47'),
     "color": "U",
     "learn": [
       "U"
@@ -274,7 +274,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.05eeb7cf3f'),
+      "name": G.L('text.7e5d1b392a'),
       "mods": {
         "count": 6,
         "dmg": 1.6,
@@ -287,13 +287,13 @@ G.Spells = [
   },
   {
     "id": "skyshells",
-    "name": G.L('text.dfa47a0ea3'),
+    "name": G.L('text.9ef9ab90bd'),
     "color": "U",
     "learn": [
       "U"
     ],
     "kind": "orbit",
-    "desc": G.L('text.607a582b6d'),
+    "desc": G.L('text.603a21b347'),
     "params": {
       "cd": 0.26,
       "dmg": 14,
@@ -331,7 +331,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.16ddf7f006'),
+      "name": G.L('text.11c78bc3ad'),
       "mods": {
         "count": 2,
         "dmg": 1.7,
@@ -344,7 +344,7 @@ G.Spells = [
   },
   {
     "id": "murk-siphon",
-    "name": G.L('text.1b20be2919'),
+    "name": G.L('text.55f7fbbf82'),
     "color": "B",
     "learn": [
       "B"
@@ -388,7 +388,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.c4eb696451'),
+      "name": G.L('text.4ff81567da'),
       "mods": {
         "dmg": 1.7,
         "count": 3,
@@ -401,7 +401,7 @@ G.Spells = [
   },
   {
     "id": "mire-choir",
-    "name": G.L('text.9ad223a8c7'),
+    "name": G.L('text.4c0e7b9e66'),
     "color": "B",
     "learn": [
       "B"
@@ -442,7 +442,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.032f7c0ae0'),
+      "name": G.L('text.efb1089873'),
       "mods": {
         "dmg": 1.8,
         "radius": 1.35
@@ -454,13 +454,13 @@ G.Spells = [
   },
   {
     "id": "inkfoot",
-    "name": G.L('text.8720d4ac16'),
+    "name": G.L('text.7609c81096'),
     "color": "B",
     "learn": [
       "B"
     ],
     "kind": "trail",
-    "desc": G.L('text.15b68a1d53'),
+    "desc": G.L('text.72954b9b37'),
     "params": {
       "cd": 0.3,
       "dmg": 6,
@@ -496,7 +496,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.13d6a291de'),
+      "name": G.L('text.503e252a5b'),
       "mods": {
         "dmg": 1.8,
         "radius": 1.25,
@@ -509,7 +509,7 @@ G.Spells = [
   },
   {
     "id": "kiln-spark",
-    "name": G.L('text.0eaf8baecc'),
+    "name": G.L('text.51bf19ca70'),
     "color": "R",
     "learn": [
       "R"
@@ -557,7 +557,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.b8aa102823'),
+      "name": G.L('text.e22e928aa3'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -572,7 +572,7 @@ G.Spells = [
   },
   {
     "id": "coal-fan",
-    "name": G.L('text.a00fb44d4a'),
+    "name": G.L('text.aa553801a6'),
     "color": "R",
     "learn": [
       "R"
@@ -618,7 +618,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.61b7d4d25f'),
+      "name": G.L('text.7e0fe23304'),
       "mods": {
         "dmg": 1.7,
         "count": 4,
@@ -631,7 +631,7 @@ G.Spells = [
   },
   {
     "id": "flashstride",
-    "name": G.L('text.608a3526c2'),
+    "name": G.L('text.ba216767ca'),
     "color": "R",
     "learn": [
       "R"
@@ -673,7 +673,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.3e3d9974c3'),
+      "name": G.L('text.5b4fd64df2'),
       "mods": {
         "dmg": 1.9,
         "radius": 1.25,
@@ -686,7 +686,7 @@ G.Spells = [
   },
   {
     "id": "briar-loop",
-    "name": G.L('text.232700454f'),
+    "name": G.L('text.54a8466655'),
     "color": "G",
     "learn": [
       "G"
@@ -730,7 +730,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.2633be6eb3'),
+      "name": G.L('text.5851c2004b'),
       "mods": {
         "dmg": 1.8,
         "count": 1,
@@ -744,13 +744,13 @@ G.Spells = [
   },
   {
     "id": "rootsnare",
-    "name": G.L('text.b2acfd557f'),
+    "name": G.L('text.f48f3f4479'),
     "color": "G",
     "learn": [
       "G"
     ],
     "kind": "mine",
-    "desc": G.L('text.42bbf1741b'),
+    "desc": G.L('text.8d6f94a1bc'),
     "params": {
       "cd": 1.2,
       "dmg": 18,
@@ -786,7 +786,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.63c30895ff'),
+      "name": G.L('text.e00c79acfe'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -799,13 +799,13 @@ G.Spells = [
   },
   {
     "id": "budwatch",
-    "name": G.L('text.ab3bd202e8'),
+    "name": G.L('text.44c274bdf9'),
     "color": "G",
     "learn": [
       "G"
     ],
     "kind": "turret",
-    "desc": G.L('text.fd4928764c'),
+    "desc": G.L('text.87cbd12be8'),
     "params": {
       "cd": 3.5,
       "dmg": 15,
@@ -844,7 +844,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.48361b8ebf'),
+      "name": G.L('text.486bd76ae8'),
       "mods": {
         "dmg": 1.8,
         "count": 1,
@@ -857,7 +857,7 @@ G.Spells = [
   },
   {
     "id": "flint-sweep",
-    "name": G.L('text.f0a4ed9ee3'),
+    "name": G.L('text.855c713de1'),
     "color": "C",
     "learn": [
       "C"
@@ -899,7 +899,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.29afd958cd'),
+      "name": G.L('text.7dc24ff65b'),
       "mods": {
         "dmg": 1.9,
         "radius": 1.3,
@@ -912,7 +912,7 @@ G.Spells = [
   },
   {
     "id": "vaultfall",
-    "name": G.L('text.a348e558b5'),
+    "name": G.L('text.52bdf0ed40'),
     "color": "C",
     "learn": [
       "C"
@@ -954,7 +954,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.7a053860a0'),
+      "name": G.L('text.8313dfce93'),
       "mods": {
         "dmg": 1.7,
         "count": 2,
@@ -967,7 +967,7 @@ G.Spells = [
   },
   {
     "id": "prism-post",
-    "name": G.L('text.addd522bb9'),
+    "name": G.L('text.846d642651'),
     "color": "C",
     "learn": [
       "C"
@@ -1013,7 +1013,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.34cd0b7a56'),
+      "name": G.L('text.85f711a9a5'),
       "mods": {
         "dmg": 1.8,
         "count": 1,
@@ -1026,7 +1026,7 @@ G.Spells = [
   },
   {
     "id": "vowcleaver",
-    "name": G.L('text.0571091d29'),
+    "name": G.L('text.1611308478'),
     "color": "W",
     "colors": [
       "W"
@@ -1082,7 +1082,7 @@ G.Spells = [
   },
   {
     "id": "chancel-keys",
-    "name": G.L('text.a051ba9ec5'),
+    "name": G.L('text.ff37ae97f3'),
     "color": "W",
     "colors": [
       "W"
@@ -1140,7 +1140,7 @@ G.Spells = [
   },
   {
     "id": "noon-stitch",
-    "name": G.L('text.fd0e466780'),
+    "name": G.L('text.df0c9427e4'),
     "color": "W",
     "colors": [
       "W"
@@ -1149,7 +1149,7 @@ G.Spells = [
       "W"
     ],
     "kind": "beam",
-    "desc": G.L('text.ec4233d727'),
+    "desc": G.L('text.f644cde60b'),
     "params": {
       "cd": 0.95,
       "dmg": 18,
@@ -1185,7 +1185,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.e4b2eaec33'),
+      "name": G.L('text.47d79974a0'),
       "mods": {
         "dmg": 1.8,
         "width": 1.5,
@@ -1196,7 +1196,7 @@ G.Spells = [
   },
   {
     "id": "sleet-shuttle",
-    "name": G.L('text.8067838ce7'),
+    "name": G.L('text.a4f4eff041'),
     "color": "U",
     "colors": [
       "U"
@@ -1205,7 +1205,7 @@ G.Spells = [
       "U"
     ],
     "kind": "projectile",
-    "desc": G.L('text.b78da9e213'),
+    "desc": G.L('text.a2a46b8955'),
     "params": {
       "cd": 0.44,
       "dmg": 13,
@@ -1247,7 +1247,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.bb8f13d018'),
+      "name": G.L('text.bf4727b298'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -1259,7 +1259,7 @@ G.Spells = [
   },
   {
     "id": "glass-shoal",
-    "name": G.L('text.2977ac494c'),
+    "name": G.L('text.c96fecc882'),
     "color": "U",
     "colors": [
       "U"
@@ -1268,7 +1268,7 @@ G.Spells = [
       "U"
     ],
     "kind": "cone",
-    "desc": G.L('text.4d29f5fe2a'),
+    "desc": G.L('text.4dd16b2613'),
     "params": {
       "cd": 0.7,
       "dmg": 6,
@@ -1318,7 +1318,7 @@ G.Spells = [
   },
   {
     "id": "fjord-knot",
-    "name": G.L('text.7e77472b67'),
+    "name": G.L('text.e9ca57e6d2'),
     "color": "U",
     "colors": [
       "U"
@@ -1327,7 +1327,7 @@ G.Spells = [
       "U"
     ],
     "kind": "mine",
-    "desc": G.L('text.d5caadacd3'),
+    "desc": G.L('text.29816cd3a3'),
     "params": {
       "cd": 1.1,
       "dmg": 15,
@@ -1364,7 +1364,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.8565dfef5a'),
+      "name": G.L('text.e01febc6d3'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -1374,7 +1374,7 @@ G.Spells = [
   },
   {
     "id": "ribwheel",
-    "name": G.L('text.8ebc052903'),
+    "name": G.L('text.e1560d45f0'),
     "color": "B",
     "colors": [
       "B"
@@ -1422,7 +1422,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.9b329a923d'),
+      "name": G.L('text.56a510f7ad'),
       "mods": {
         "count": 6,
         "dmg": 1.6,
@@ -1432,7 +1432,7 @@ G.Spells = [
   },
   {
     "id": "debt-needle",
-    "name": G.L('text.1c9bedb4a9'),
+    "name": G.L('text.98f82b5a12'),
     "color": "B",
     "colors": [
       "B"
@@ -1484,7 +1484,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.6e77781a24'),
+      "name": G.L('text.fbcc215fac'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -1496,7 +1496,7 @@ G.Spells = [
   },
   {
     "id": "widowglass",
-    "name": G.L('text.34f96cef96'),
+    "name": G.L('text.aaf3092ed7'),
     "color": "B",
     "colors": [
       "B"
@@ -1542,7 +1542,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.8c1d8cd385'),
+      "name": G.L('text.5514074530'),
       "mods": {
         "dmg": 1.8,
         "width": 1.5,
@@ -1553,7 +1553,7 @@ G.Spells = [
   },
   {
     "id": "cracklewire",
-    "name": G.L('text.8f84df22b4'),
+    "name": G.L('text.7ea8f02928'),
     "color": "R",
     "colors": [
       "R"
@@ -1598,7 +1598,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.f50e14291d'),
+      "name": G.L('text.8ca98b819e'),
       "mods": {
         "dmg": 1.7,
         "count": 3,
@@ -1608,7 +1608,7 @@ G.Spells = [
   },
   {
     "id": "slag-peal",
-    "name": G.L('text.1466c1ef82'),
+    "name": G.L('text.fd4b555b23'),
     "color": "R",
     "colors": [
       "R"
@@ -1664,7 +1664,7 @@ G.Spells = [
   },
   {
     "id": "caldera-skirt",
-    "name": G.L('text.9dbd1d3628'),
+    "name": G.L('text.9b27d57603'),
     "color": "R",
     "colors": [
       "R"
@@ -1722,7 +1722,7 @@ G.Spells = [
   },
   {
     "id": "ramroot",
-    "name": G.L('text.85461a0784'),
+    "name": G.L('text.02d075ad24'),
     "color": "G",
     "colors": [
       "G"
@@ -1767,7 +1767,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.fce6176eec'),
+      "name": G.L('text.d95a442cd6'),
       "mods": {
         "dmg": 1.9,
         "radius": 1.3,
@@ -1777,7 +1777,7 @@ G.Spells = [
   },
   {
     "id": "pack-chorus",
-    "name": G.L('text.8e6a699824'),
+    "name": G.L('text.008f4de174'),
     "color": "G",
     "colors": [
       "G"
@@ -1830,7 +1830,7 @@ G.Spells = [
   },
   {
     "id": "burr-lance",
-    "name": G.L('text.fa0324b4d7'),
+    "name": G.L('text.46305ab210'),
     "color": "G",
     "colors": [
       "G"
@@ -1881,7 +1881,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.fd2a4f0c25'),
+      "name": G.L('text.7b0852784a'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -1893,7 +1893,7 @@ G.Spells = [
   },
   {
     "id": "axis-chisel",
-    "name": G.L('text.3c146d3e92'),
+    "name": G.L('text.050dba91e2'),
     "color": "C",
     "colors": [
       "C"
@@ -1937,7 +1937,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.5366730530'),
+      "name": G.L('text.e220cbb4d4'),
       "mods": {
         "dmg": 1.8,
         "width": 1.5,
@@ -1957,7 +1957,7 @@ G.Spells = [
       "C"
     ],
     "kind": "orbit",
-    "desc": G.L('text.dc1f4b2e89'),
+    "desc": G.L('text.a156968369'),
     "params": {
       "cd": 0.26,
       "dmg": 16,
@@ -2005,7 +2005,7 @@ G.Spells = [
   },
   {
     "id": "harbour-sutra",
-    "name": G.L('text.7e6796661a'),
+    "name": G.L('text.d3a4ab60d8'),
     "color": "W",
     "colors": [
       "W",
@@ -2059,7 +2059,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.53893d5da5'),
+      "name": G.L('text.478e2ea2fb'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -2071,7 +2071,7 @@ G.Spells = [
   },
   {
     "id": "drowned-letters",
-    "name": G.L('text.1328e298fa'),
+    "name": G.L('text.abaaa72324'),
     "color": "U",
     "colors": [
       "U",
@@ -2119,7 +2119,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.f362951f18'),
+      "name": G.L('text.846af71350'),
       "mods": {
         "dmg": 1.7,
         "count": 3,
@@ -2129,7 +2129,7 @@ G.Spells = [
   },
   {
     "id": "pyre-grin",
-    "name": G.L('text.5f5db58e63'),
+    "name": G.L('text.9c2c4eee84'),
     "color": "B",
     "colors": [
       "B",
@@ -2181,7 +2181,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.0d9a954637'),
+      "name": G.L('text.c6566f2f09'),
       "mods": {
         "dmg": 1.7,
         "count": 4,
@@ -2191,7 +2191,7 @@ G.Spells = [
   },
   {
     "id": "flintstamp",
-    "name": G.L('text.bbd9a5b594'),
+    "name": G.L('text.f50a792d8e'),
     "color": "R",
     "colors": [
       "R",
@@ -2239,7 +2239,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.8306b17500'),
+      "name": G.L('text.2326865da4'),
       "mods": {
         "dmg": 1.7,
         "count": 2,
@@ -2249,7 +2249,7 @@ G.Spells = [
   },
   {
     "id": "clover-refuge",
-    "name": G.L('text.abc4d52fc2'),
+    "name": G.L('text.e4804597d9'),
     "color": "G",
     "colors": [
       "G",
@@ -2260,7 +2260,7 @@ G.Spells = [
       "W"
     ],
     "kind": "aura",
-    "desc": G.L('text.c06baa4d4e'),
+    "desc": G.L('text.3fb46fb141'),
     "params": {
       "cd": 0.55,
       "dmg": 9,
@@ -2296,7 +2296,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.49425ac77d'),
+      "name": G.L('text.eb2c6c9104'),
       "mods": {
         "dmg": 1.8,
         "radius": 1.35
@@ -2305,7 +2305,7 @@ G.Spells = [
   },
   {
     "id": "bone-tithe",
-    "name": G.L('text.269b8642ab'),
+    "name": G.L('text.9fc9a72cb1'),
     "color": "W",
     "colors": [
       "W",
@@ -2354,7 +2354,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.144cd6fc51'),
+      "name": G.L('text.65e3ef90b4'),
       "mods": {
         "dmg": 1.9,
         "radius": 1.3,
@@ -2364,7 +2364,7 @@ G.Spells = [
   },
   {
     "id": "quenchline",
-    "name": G.L('text.5997b66b3e'),
+    "name": G.L('text.6f0295392d'),
     "color": "U",
     "colors": [
       "U",
@@ -2412,7 +2412,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.c0b0e80853'),
+      "name": G.L('text.c2d142d518'),
       "mods": {
         "dmg": 1.8,
         "width": 1.5,
@@ -2423,7 +2423,7 @@ G.Spells = [
   },
   {
     "id": "mould-supper",
-    "name": G.L('text.2b2145f594'),
+    "name": G.L('text.f200baae01'),
     "color": "B",
     "colors": [
       "B",
@@ -2434,7 +2434,7 @@ G.Spells = [
       "G"
     ],
     "kind": "mine",
-    "desc": G.L('text.bd3a7b871c'),
+    "desc": G.L('text.cacc35926e'),
     "params": {
       "cd": 1.2,
       "dmg": 18,
@@ -2472,7 +2472,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.69cf02cf6a'),
+      "name": G.L('text.4c8e12a892'),
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -2482,7 +2482,7 @@ G.Spells = [
   },
   {
     "id": "pennon-rush",
-    "name": G.L('text.6a37023122'),
+    "name": G.L('text.b5c70e9d3d'),
     "color": "R",
     "colors": [
       "R",
@@ -2530,7 +2530,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.ee758cbe73'),
+      "name": G.L('text.3e5200a40f'),
       "mods": {
         "dmg": 1.9,
         "radius": 1.25,
@@ -2540,7 +2540,7 @@ G.Spells = [
   },
   {
     "id": "tanglefin",
-    "name": G.L('text.a4d15a8e8b'),
+    "name": G.L('text.8f8692a96a'),
     "color": "G",
     "colors": [
       "G",
@@ -2590,7 +2590,7 @@ G.Spells = [
       }
     ],
     "ascended": {
-      "name": G.L('text.da773f4df4'),
+      "name": G.L('text.b796529141'),
       "mods": {
         "dmg": 1.8,
         "count": 1,

@@ -125,10 +125,383 @@ Griselbrand
 Atraxa
 Progenitus
 Omnath
+Timetwister
+Ragavan
+Tarmogoyf
+Skullclamp
+Necropotence
+Urborg
+Yavimaya
+Boseiju
+Otawara
+Nykthos
+Valakut
+Krenko
+Thalia
+Kinnan
+Yuriko
+Edgar Markov
+Korvold
+Kaalia
+Meren of Clan Nel Toth
+Gishath
+Hinata
+Tymna the Weaver
+Ur-Dragon
+Sliver Overlord
+Nekusar
+Brago
+Muldrotha
+Zacama
+Kenrith
+Fblthp
+Lathril
+Yarok
+Raffine
+Rhonas
+Oketra
+Hazoret
+Kefnet
+Bontu
+Xenagos
+Purphoros
+Heliod
+Erebos
+Thassa
+Nylea
+Kroxa
+Uro
+Klothys
+Aurelia
+Lazav
+Trostani
+Vannifar
+Krenko, Mob Boss
+Mizzix
+Zegana
+Isperia
+Sliver
+Slivers
+Myr
+Lhurgoyf
+Lhurgoyfs
+Thopter
+Thopters
+Kavu
+Nephilim
+Aetherborn
+Kithkin
+Leonin
+Loxodon
+Vedalken
+Viashino
+Thrull
+Thrulls
+Ouphe
+Ouphes
+Cephalid
+Cephalids
+Thalakos
+Mogg
+Zubera
+Wurm
+Wurms
+Wyrm
+Wyrms
+Shivan
+Llanowar
+Bolas
+Argoth
+Argivian
+Argothian
+Terisiare
+Koilos
+Fallaji
+Tawnos
+Ashnod
+Gix
+Gixian
+Tocasia
+Hurkyl
+Mishran
+Urzan
+Yawgmothian
+Keld
+Keldon
+Jamuraa
+Jamuraan
+Benalia
+Benalish
+Sarpadia
+Sarpadian
+Icatia
+Icatian
+Homarid
+Homarids
+Fyndhorn
+Balduvia
+Kjeldor
+Kjeldoran
+Lim-Dûl
+Leshrac
+Freyalise
+Jodah
+Mangara
+Kaervek
+Suq'Ata
+Zhalfir
+Zhalfirin
+Radha
+Korlash
+Kamahl
+Jeska
+Akroma
+Chainer
+Laquatus
+Mirari
+Otaria
+Skirk
+Krosan
+Krosa
+Karona
+Ixidor
+Balthor
+Braids
+Gerrard
+Sisay
+Tahngarth
+Ertai
+Squee
+Hanna
+Orim
+Volrath
+Starke
+Greven
+Crovax
+Tsabo
+Rathi
+Mercadian
+Saproling
+Saprolings
+Metathran
+Kor
+Soltari
+Dauthi
+Memnarch
+Glissa
+Slobad
+Bosh
+Arcbound
+Mirran
+Auriok
+Moriok
+Neurok
+Sylvok
+Oxidda
+Mephidross
+Lumengrid
+Razorverge
+Tanglepan
+Spirebluff
+Blinkmoth
+Inkmoth
+Darksteel
+Akki
+Soratami
+Minamo
+Eiganjo
+Takenuma
+Sokenzan
+Konda
+Isamaru
+Umezawa
+Kiki-Jiki
+Azusa
+Meloku
+Hidetsugu
+Keiga
+Kokusho
+Yosei
+Jugan
+Ryusei
+Michiko
+Toshiro
+Kaito
+Shizuki
+Kotori
+Kyodai
+Guildpact
+Parhelion
+Sunhome
+Vitu-Ghazi
+Orzhova
+Nivix
+Duskmantle
+Skarrg
+Svogthos
+Prahv
+Novijen
+Kraj
+Razia
+Szadek
+Savra
+Teysa
+Jarad
+Dovin
+Lavinia
+Ral
+Domri
+Borborygmos
+Varolz
+Tajic
+Zarek
+Sangrophage
+Faeburrow
+Oona
+Sygg
+Gaddock
+Teeg
+Doran
+Rhys
+Ashling
+Noggle
+Noggles
+Scarecrone
+Wanderwine
+Mistbind
+Wildspeaker
+Vess
+Beleren
+Nalaar
+Goldmane
+Revane
+Tirel
+Markov
+Rafiq
+Sedris
+Sharuum
+Kresh
+Mayael
+Prossh
+Jeleva
+Derevi
+Oloro
+Marath
+Breya
+Yidris
+Saskia
+Tazeem
+Akoum
+Ondu
+Murasa
+Sejiri
+Makindi
+Khalni
+Halimar
+Hedron
+Hedrons
+Anowon
+Drana
+Kalitas
+Zada
+Akiri
+Tuktuk
+Linvala
+Emeria
+Jwari
+Hada
+Gisa
+Geralf
+Mikaeus
+Sigarda
+Bruna
+Gisela
+Liesa
+Avacynian
+Thraben
+Gavony
+Kessig
+Stensia
+Nephalia
+Voldaren
+Stromkirk
+Falkenrath
+Skirsdag
+Gravecrawler
+Innistradi
+Ulrich
+Odric
+Arlinn
+Nessian
+Nyxborn
+Kruphix
+Pharika
+Phenax
+Ephara
+Iroas
+Mogis
+Keranos
+Athreos
+Karametra
+Anax
+Cymede
+Daxos
+Pelakka
+Polukranos
+Ojutai
+Silumgar
+Atarka
+Dromoka
+Kolaghan
+Anafenza
+Zurgo
+Sidisi
+Surrak
+Tasigur
+Alesha
+Rashmi
+Baral
+Gonti
+Bomat
+Aetherworks
+Naktamun
+Aven
+Samut
+Hapatra
+Razaketh
+Neheb
+Vona
+Huatli
+Angrath
+Kumena
+Tishana
+Azor
+Etali
+Ghalta
+Zetalpa
+Nezahal
+Tetzimoc
+Orazca
+Riveteers
+Obscura
+Cabaretti
+Witherbloom
+Prismari
+Quandrix
+Silverquill
+Lorehold
+Velomachus
+Beledros
+Tanazir
+Shadrix
+Galazeth
+Torbran
+Ayara
+Emry
+# Exact names
 Black Lotus
 Ancestral Recall
 Time Walk
-Timetwister
 Mox Ruby
 Mox Jet
 Mox Pearl
@@ -160,9 +533,7 @@ Swords to Plowshares
 Path to Exile
 Doom Blade
 Terror of the Peaks
-Ragavan
 Snapcaster Mage
-Tarmogoyf
 Dark Confidant
 Delver of Secrets
 Stoneforge Mystic
@@ -181,13 +552,11 @@ Craterhoof Behemoth
 Doubling Season
 Parallel Lives
 Sword of Fire and Ice
-Skullclamp
 Umezawa's Jitte
 The One Ring
 Black Vise
 Aether Vial
 Blood Moon
-Necropotence
 Yawgmoth's Will
 Tolarian Academy
 Gaea's Cradle
@@ -249,12 +618,6 @@ Maze of Ith
 Mishra's Workshop
 Library of Alexandria
 Cabal Coffers
-Urborg
-Yavimaya
-Boseiju
-Otawara
-Nykthos
-Valakut
 Tabernacle at Pendrell Vale
 Lion's Eye Diamond
 Jeweled Lotus
@@ -286,7 +649,6 @@ Solemn Simulacrum
 Rishadan Port
 Goblin Guide
 Goblin Lackey
-Krenko
 Monastery Swiftspear
 Young Pyromancer
 Grim Lavamancer
@@ -312,7 +674,6 @@ Thassa's Oracle
 Vendilion Clique
 Faerie Mastermind
 Mother of Runes
-Thalia
 Esper Sentinel
 Baneslayer Angel
 Restoration Angel
@@ -373,45 +734,204 @@ Cryptic Command
 Mana Short
 Mind Sculptor
 Ragavan, Nimble Pilferer
-Kinnan
-Yuriko
-Edgar Markov
-Korvold
-Kaalia
-Meren of Clan Nel Toth
-Gishath
-Hinata
-Tymna the Weaver
-Ur-Dragon
-Sliver Overlord
-Nekusar
-Brago
-Muldrotha
-Zacama
-Kenrith
-Fblthp
-Lathril
-Yarok
-Raffine
-Rhonas
-Oketra
-Hazoret
-Kefnet
-Bontu
-Xenagos
-Purphoros
-Heliod
-Erebos
-Thassa
-Nylea
-Kroxa
-Uro
-Klothys
-Aurelia
-Lazav
-Trostani
-Vannifar
-Krenko, Mob Boss
-Mizzix
-Zegana
-Isperia
+Sunlance
+Skeleton Archer
+Second Sight
+Insight
+Rhythm of the Wild
+Terror
+Disenchant
+Divination
+Opt
+Cancel
+Shock
+Duress
+Doomsday
+Mind Twist
+Shatter
+Reanimate
+Exhume
+Diabolic Tutor
+Cultivate
+Rampant Growth
+Giant Spider
+Giant Strength
+Serra Ascendant
+Juggernaut
+Air Elemental
+Serendib Efreet
+Mahamoti Djinn
+Royal Assassin
+Hypnotic Specter
+Vampire Nighthawk
+Savannah Lions
+White Knight
+Black Knight
+Black Cat
+Ball Lightning
+Lava Axe
+Fork
+Fireball
+Fireblast
+Flame Slash
+Incinerate
+Goblin King
+Goblin Raider
+Goblin Warchief
+Goblin Chieftain
+Raging Goblin
+Mogg Fanatic
+Dragon Whelp
+Lord of Atlantis
+Merfolk Looter
+Merrow Reejerey
+Master of the Pearl Trident
+Elvish Champion
+Llanowar Visionary
+Fyndhorn Elves
+Elves of Deep Shadow
+Grizzly Bears
+Craw Wurm
+Shivan Wurm
+Erhnam Djinn
+Lord of the Pit
+Lantern of Insight
+Ancient Grudge
+Armageddon
+Balance
+Channel
+Fastbond
+Wheel of Misfortune
+Wheel of Fate
+Stasis
+Force Spike
+Spell Pierce
+Spell Snare
+Sleight of Hand
+Surgical Extraction
+Thought Scour
+Mental Misstep
+Treasure Cruise
+Dig Through Time
+Consider
+Daze
+Flusterstorm
+Mindbreak Trap
+Brain Freeze
+Windfall
+High Tide
+Turnabout
+Gifts Ungiven
+Intuition
+Fact or Fiction
+Time Stop
+Memory Jar
+Necrodominance
+Mana Flare
+Mana Geyser
+Mana Tithe
+Mana Severance
+Mox Tantalite
+Lotus Bloom
+Blacker Lotus
+Mana Echoes
+Grindstone
+Painter's Servant
+The Chain Veil
+Demonic Pact
+Demonic Bargain
+Underworld Breach
+Underworld Dreams
+Phyrexian Arena
+Phyrexian Dreadnought
+Dread Return
+Lightning Strike
+Lava Dart
+Wild Growth
+Rampaging Baloths
+Coat of Arms
+The Immortal Sun
+Sword of Feast and Famine
+Skull of Orm
+Bitterblossom
+Vengevine
+Bloodbraid Elf
+Kitchen Finks
+Rest in Peace
+Leyline of the Void
+Cabal Therapy
+The Rack
+Berserk
+Overrun
+Holy Day
+Holy Strength
+Wrath of the Skies
+Day of Judgment
+Terminus
+Farewell
+Exile
+Dispel
+Fog
+Island
+Swamp
+Forest
+Mountain
+Plains
+Wastes
+Evolving Wilds
+Terramorphic Expanse
+Fabled Passage
+Reliquary Tower
+Command Beacon
+Exotic Orchard
+Reflecting Pool
+Gemstone Mine
+Bojuka Bog
+Ghost Quarter
+Field of the Dead
+Tolarian Terror
+Questing Beast
+The Scarab God
+Geier Reach Sanitarium
+Glen Elendra Archmage
+Vedalken Shackles
+Ugin, the Spirit Dragon
+Jace, the Mind Sculptor
+Liliana of the Veil
+Teferi, Hero of Dominaria
+Oko, Thief of Crowns
+Gideon of the Trials
+Chandra, Torch of Defiance
+The Wandering Emperor
+Atraxa, Praetors' Voice
+Omnath, Locus of Creation
+Olivia Voldaren
+Massacre Girl
+The Ur-Dragon
+Nicol Bolas, Dragon-God
+Bala Ged
+Guul Draz
+Rix Maadi
+Agrus Kos
+Momir Vig
+Rowan Kenrith
+Will Kenrith
+Syr Gwyn
+Silas Renn
+Vial Smasher
+Magic Origins
+Rise of the Eldrazi
+Scars of Mirrodin
+Dark Ascension
+Avacyn Restored
+Return to Ravnica
+Dragon's Maze
+Khans of Tarkir
+Battle for Zendikar
+Shadows over Innistrad
+Eldritch Moon
+Hour of Devastation
+Guilds of Ravnica
+Core Set 2021
+The Brothers' War
+Lost Caverns of Ixalan

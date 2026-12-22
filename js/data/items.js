@@ -53,7 +53,7 @@ G.Artifacts = [
   },
   {
     "id": "racing-dial",
-    "name": G.L('text.dd9170ce59'),
+    "name": G.L('text.73a0457c63'),
     "type": "enchantment",
     "rarity": "epic",
     "max": 10,
@@ -61,7 +61,7 @@ G.Artifacts = [
       "atkSpd": 0.2
     },
     "desc": G.L('text.7132b0a2d9'),
-    "flavor": G.L('text.23be1ef8a3')
+    "flavor": G.L('text.e6ebcaaee3')
   },
   {
     "id": "dawn-aperture",
@@ -117,7 +117,7 @@ G.Artifacts = [
   },
   {
     "id": "runner-veil",
-    "name": G.L('text.1091f74875'),
+    "name": G.L('text.c329ccab10'),
     "type": "artifact",
     "rarity": "rare",
     "max": 5,
@@ -168,7 +168,7 @@ G.Artifacts = [
   },
   {
     "id": "fortune-kite",
-    "name": G.L('text.515c096e95'),
+    "name": G.L('text.93c0f555f1'),
     "type": "enchantment",
     "rarity": "rare",
     "max": 10,
@@ -176,7 +176,7 @@ G.Artifacts = [
       "luck": 20
     },
     "desc": G.L('text.e95c2c16e8'),
-    "flavor": G.L('text.f42af1880e')
+    "flavor": G.L('text.a35cb9ee14')
   },
   {
     "id": "quiet-pendulum",
@@ -254,7 +254,7 @@ G.Artifacts = [
   },
   {
     "id": "lesson-knot",
-    "name": G.L('text.b1205a7e71'),
+    "name": G.L('text.91f213dabe'),
     "type": "relic",
     "rarity": "uncommon",
     "max": 10,
@@ -262,7 +262,7 @@ G.Artifacts = [
       "xp": 0.15
     },
     "desc": G.L('text.2ce52f29e1'),
-    "flavor": G.L('text.c149a3fce1')
+    "flavor": G.L('text.88f88b1497')
   },
   {
     "id": "stone-tendon",
@@ -311,7 +311,7 @@ G.Artifacts = [
     "below": 0.3,
     "heal": 0.35,
     "every": 45,
-    "desc": G.L('text.82c0b02356'),
+    "desc": G.L('text.125f4d5856'),
     "flavor": G.L('text.6a5179aacd')
   },
   {
@@ -330,7 +330,7 @@ G.Artifacts = [
   },
   {
     "id": "kiln-bead",
-    "name": G.L('text.7fd959ef4f'),
+    "name": G.L('text.6b5a14c747'),
     "type": "relic",
     "rarity": "uncommon",
     "max": 10,
@@ -338,11 +338,11 @@ G.Artifacts = [
       "burn": 0.05
     },
     "desc": G.L('text.8e19aad0e4'),
-    "flavor": G.L('text.b95f1dfcdf')
+    "flavor": G.L('text.6ead157b34')
   },
   {
     "id": "mire-bead",
-    "name": G.L('text.a36fd18ff5'),
+    "name": G.L('text.832025b718'),
     "type": "artifact",
     "rarity": "uncommon",
     "max": 10,
@@ -354,7 +354,7 @@ G.Artifacts = [
   },
   {
     "id": "frost-bead",
-    "name": G.L('text.6ed072acc4'),
+    "name": G.L('text.8d72d7159c'),
     "type": "enchantment",
     "rarity": "uncommon",
     "max": 10,
@@ -362,7 +362,7 @@ G.Artifacts = [
       "slow": 0.06
     },
     "desc": G.L('text.dcfb0a7084'),
-    "flavor": G.L('text.a1660e1239')
+    "flavor": G.L('text.bc9cdaa651')
   },
   {
     "id": "mercy-cup",
@@ -449,7 +449,7 @@ G.Artifacts = [
       "dmg": 0.03
     },
     "desc": G.L('text.501fb2a325'),
-    "flavor": G.L('text.74c336af7c')
+    "flavor": G.L('text.68f22aef13')
   },
   {
     "id": "colorless-quill",
@@ -468,7 +468,7 @@ G.Artifacts = [
   },
   {
     "id": "white-seal",
-    "name": G.L('text.fb6c8a92d5'),
+    "name": G.L('text.37b91709d3'),
     "type": "artifact",
     "rarity": "common",
     "max": 10,
@@ -483,7 +483,7 @@ G.Artifacts = [
   },
   {
     "id": "blue-seal",
-    "name": G.L('text.1315cf514b'),
+    "name": G.L('text.85716d8f4a'),
     "type": "enchantment",
     "rarity": "common",
     "max": 10,
@@ -498,7 +498,7 @@ G.Artifacts = [
   },
   {
     "id": "black-seal",
-    "name": G.L('text.562f90a312'),
+    "name": G.L('text.9f62bd44bc'),
     "type": "relic",
     "rarity": "common",
     "max": 10,
@@ -513,7 +513,7 @@ G.Artifacts = [
   },
   {
     "id": "red-seal",
-    "name": G.L('text.aca7f5681c'),
+    "name": G.L('text.ded0e7c508'),
     "type": "artifact",
     "rarity": "common",
     "max": 10,
@@ -528,7 +528,7 @@ G.Artifacts = [
   },
   {
     "id": "green-seal",
-    "name": G.L('text.563ce44324'),
+    "name": G.L('text.606c886e41'),
     "type": "enchantment",
     "rarity": "common",
     "max": 10,
@@ -543,7 +543,7 @@ G.Artifacts = [
   },
   {
     "id": "colorless-seal",
-    "name": G.L('text.7330086d76'),
+    "name": G.L('text.7934dac24b'),
     "type": "relic",
     "rarity": "common",
     "max": 10,
@@ -660,7 +660,7 @@ G.Artifacts = [
   },
   {
     "id": "wind-bobbin",
-    "name": G.L('text.86de861143'),
+    "name": G.L('text.792f814828'),
     "type": "enchantment",
     "rarity": "common",
     "max": 10,
@@ -668,7 +668,7 @@ G.Artifacts = [
       "spd": 0.07
     },
     "desc": G.L('text.069c2162cb'),
-    "flavor": G.L('text.1ee3c399d3')
+    "flavor": G.L('text.e07261c515')
   },
   {
     "id": "mirage-thread",
@@ -744,7 +744,7 @@ G.Artifacts = [
   },
   {
     "id": "last-ribbon",
-    "name": G.L('text.5ebf3ca77f'),
+    "name": G.L('text.35b6d972e0'),
     "type": "relic",
     "rarity": "rare",
     "max": 1,
@@ -758,11 +758,11 @@ G.Artifacts = [
       "shards": 150
     },
     "desc": G.L('text.7b8248aba9'),
-    "flavor": G.L('text.e7f12e8d97')
+    "flavor": G.L('text.8a62c85b62')
   },
   {
     "id": "choice-comb",
-    "name": G.L('text.60149cbab0'),
+    "name": G.L('text.1060ac62dd'),
     "type": "artifact",
     "rarity": "epic",
     "max": 1,
@@ -775,7 +775,7 @@ G.Artifacts = [
       "shards": 450
     },
     "desc": G.L('text.2491705278'),
-    "flavor": G.L('text.96475c013f')
+    "flavor": G.L('text.17f8d50aae')
   },
   {
     "id": "still-hammer",
@@ -814,7 +814,7 @@ G.Artifacts = [
   },
   {
     "id": "mint-phial",
-    "name": G.L('text.da53000c75'),
+    "name": G.L('text.a95215d2de'),
     "type": "artifact",
     "rarity": "rare",
     "max": 3,
@@ -827,8 +827,8 @@ G.Artifacts = [
       "n": 25,
       "shards": 350
     },
-    "desc": G.L('text.818e4c6484'),
-    "flavor": G.L('text.539d6e99a3')
+    "desc": G.L('text.ab764e3fba'),
+    "flavor": G.L('text.bfc3bab5aa')
   },
   {
     "id": "uncut-shell",
@@ -845,7 +845,7 @@ G.Artifacts = [
       "n": 5,
       "shards": 600
     },
-    "desc": G.L('text.ff18675e8a'),
+    "desc": G.L('text.a29582b98e'),
     "flavor": G.L('text.bf9a6c86ec')
   },
   {
@@ -867,7 +867,7 @@ G.Artifacts = [
       "n": 600,
       "shards": 400
     },
-    "desc": G.L('text.322e3e999f'),
+    "desc": G.L('text.4dd4cf4645'),
     "flavor": G.L('text.b46409bb00')
   },
   {
@@ -889,12 +889,12 @@ G.Artifacts = [
       "n": 600,
       "shards": 400
     },
-    "desc": G.L('text.3f6910f705'),
+    "desc": G.L('text.686d03f75f'),
     "flavor": G.L('text.96980bc550')
   },
   {
     "id": "burr-cape",
-    "name": G.L('text.4ce9bfbea5'),
+    "name": G.L('text.ac710e0bf6'),
     "type": "enchantment",
     "rarity": "uncommon",
     "max": 5,
@@ -909,7 +909,7 @@ G.Artifacts = [
       "shards": 400
     },
     "desc": G.L('text.5a79673838'),
-    "flavor": G.L('text.6cf962dba9')
+    "flavor": G.L('text.5ebd15261b')
   },
   {
     "id": "second-wick",
@@ -967,7 +967,7 @@ G.Artifacts = [
   },
   {
     "id": "lucky-compass",
-    "name": G.L('text.2d238ddafd'),
+    "name": G.L('text.98e9b334cf'),
     "type": "relic",
     "rarity": "legendary",
     "max": 1,
@@ -981,7 +981,7 @@ G.Artifacts = [
       "shards": 1800
     },
     "desc": G.L('text.f49af5a218'),
-    "flavor": G.L('text.657b75df12')
+    "flavor": G.L('text.a73c662eac')
   },
   {
     "id": "split-halo",

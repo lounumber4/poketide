@@ -48,8 +48,10 @@ export function load(){
   rows('planes',planes,(p,check,i)=>{
     check(ids.includes(p.color),'color')
     check(['forest','coast','rivers','garden','crater','ruins','snow','streets','courts'].includes(p.shape),'shape')
-    check(['tree','ruin','pine','lamp','topiary','palm','crystal'].includes(p.prop),'prop')
+    check(['ruin','reef','dead','basalt','briar'].includes(p.prop),'prop')
     for(const k of ['floor','dirt']) check(list(p[k],hex)&&p[k].length===3,k)
+    for(const k of ['stone','grass','water','detail'])
+      check(list(p.terrain?.[k],hex)&&p.terrain[k].length===3,'terrain.'+k)
     for(const k of ['grass','tree']) check(range(p[k],0,1),k)
     check(hex(p.card?.sky)&&text(p.card?.feature),'card')
     check(int(unlockLevels?.[i],0,1000),'unlockLevels')

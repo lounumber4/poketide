@@ -1,19 +1,26 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 const read = path => readFileSync(path, 'utf8')
 const allow = JSON.parse(read('tools/originality-allowlist.json'))
-const names = readdirSync('tools').filter(f=>/^denylist-.*\.txt$/.test(f)).flatMap(f=>read('tools/'+f).trim().split(/\r?\n/))
+const [proper,titles]=read('tools/denylist-mtg.txt').trim().split(/^# Exact names\r?$/m)
+const lines=s=>s.trim().split(/\r?\n/)
+const names = readdirSync('tools').filter(f=>/^denylist-.*\.txt$/.test(f)&&f!=='denylist-mtg.txt')
+  .flatMap(f=>lines(read('tools/'+f))).concat(lines(proper))
+// Only full display names collide with ordinary dictionary words in card titles.
+// Coined words and species are forbidden even inside a longer name or in prose.
+const fold=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
+const exact=new Set(lines(titles).map(fold))
 const escape = s => s.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&')
 const match = new RegExp('(?<![\\p{L}\\p{N}])(?:' + names.map(escape).join('|') + ')(?![\\p{L}\\p{N}])', 'iu')
 let issues = 0
-function check(path, s) {
+function check(path, s, display=false) {
   const hit = match.exec(s.normalize('NFC'))
-  if (hit) {
-    console.error(path + ' contains ' + hit[0])
+  if (hit || display && exact.has(fold(s))) {
+    console.error(path + ' contains ' + (hit?.[0] ?? s))
     issues++
   }
 }
 function visit(path, x) {
-  if (typeof x === 'string') check(path, x)
+  if (typeof x === 'string') check(path, x, /\.(name|title)$/.test(path))
   else if (x && typeof x === 'object') {
     for (const [k, v] of Object.entries(x)) visit(path + '.' + k, v)
   }
@@ -49,4 +56,4 @@ function scan(dir='') {
 }
 scan()
 if (issues) process.exitCode = 1
-else console.log('Originality OK (' + names.length + ' terms'+(wide?', repository strings':'')+')')
+else console.log('Originality OK (' + (names.length+exact.size) + ' terms'+(wide?', repository strings':'')+')')

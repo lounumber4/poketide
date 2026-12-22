@@ -33,7 +33,7 @@ G.FX = (() => {
     add(x,y,.65,(c,k)=>{
       c.font='bold 18px Pixel'
       c.textAlign='center'
-      c.strokeStyle='#14122e'
+      c.strokeStyle='#090812'
       c.lineWidth=4
       c.strokeText(text,0,-k*38)
       c.fillStyle=color

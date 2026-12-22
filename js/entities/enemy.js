@@ -131,8 +131,8 @@ G.Enemy = class {
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
     if(this.hp<this.maxHp || this.boss) {
       const w=this.boss?90:30,y=this.y-this.bodyH-5
-      c.fillStyle='#301c35'
-      c.fillRect(this.x-w/2,y,w,5)
+      c.fillStyle='#0b0711'
+      c.fillRect(this.x-w/2-1,y-1,w+2,6)
       c.fillStyle=this.boss?'#ffd477':'#fc7384'
       c.fillRect(this.x-w/2,y,w*this.hp/this.maxHp,4)
     }

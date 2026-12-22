@@ -84,7 +84,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert.equal(await ev('document.querySelectorAll(".owned").length'),1)
   await click('#back')
   console.log('PASS menu | credit bytes + links, Esc + click, '+total+' portraits, filters, unlock, Sanctum, 70 icons, settings, missions, summon')
-  console.log('Colour | Starter    | Move/flip | Spawn/hit | XP/Faint | Choice | Pause | Timer/menu')
+  console.log('Colour | Starter           | Move/flip | Spawn/hit | XP/Faint | Choice | Pause | Timer/menu')
   for(const [index,id] of colors.entries()){
     current=id
     // A new local profile state for each first-partner flow.
@@ -122,6 +122,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     await screen('run')
     const [name,actual]=await ev('[G.Game.player.creature.name,G.Game.player.creature.colors[0]]')
     assert.equal(actual,id)
+    assert.equal(name,['Cathedral Paladin','Moonlit Gargoyle','Crypt Lich','Obsidian Dragon','Rotwood Treant'][index])
     await key('ArrowRight',true)
     await until('G.Game.player.x>2 && !G.Game.player.anim.lastFlip')
     await key('ArrowRight',false)
@@ -158,13 +159,14 @@ async function test({send,evaluate:ev,wait,origin}) {
     await screen('end')
     assert.equal(await ev('G.DB.save.stats.runs'),1)
     await click('#home'); await screen('menu')
-    console.log('  '+id+'    | '+name.padEnd(10)+' | PASS      | PASS      | PASS     | PASS   | PASS  | PASS')
+    console.log('  '+id+'    | '+name.padEnd(17)+' | PASS      | PASS      | PASS     | PASS   | PASS  | PASS')
   }
   current='additional runs'
   // Test every terrain painter, a full ascension and the shop UI in live Chrome.
   for(let i=1;i<5;i++){
     await ev('G.Game.start(G.FIRST_PARTNER['+i+'],G.Regions.ALL['+i+'])')
     await until('G.Game.st.time>.15 && G.EnemyMgr.list.length>0')
+    await shot('plane-'+i)
     await ev('G.Game.finish()')
     await click('#home')
   }
@@ -175,7 +177,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await click('.relics .grid button')
   assert.equal(await ev('Object.keys(G.Game.player.items).length'),1)
   await click('#pause'); await click('#retire'); await click('#home')
-  console.log('PASS extras | 5 planes, familiar ascension, Soul Orb purchase')
+  console.log('PASS extras | 5 planes, champion ascension, Soul Orb purchase')
   current='touch'
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
   await send('Emulation.setTouchEmulationEnabled',{enabled:true})
@@ -189,7 +191,23 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert(await ev('document.querySelector("dialog").scrollWidth<=document.querySelector("dialog").clientWidth'))
   await tap('dialog button')
   await until('!document.querySelector("dialog").open')
-  console.log('PASS touch | Credits open, fit and close at 390 x 844')
+  await shot('touch-menu')
+  await tap('#play')
+  await screen('pick')
+  assert(await ev('document.querySelector("main").scrollWidth<=innerWidth'))
+  await shot('touch-pick')
+  await tap('.pick [data-dex]')
+  await screen('planes')
+  assert(await ev('document.querySelector("main").scrollWidth<=innerWidth'))
+  await tap('#plains')
+  await screen('run')
+  await until('G.Game.st.time>.2')
+  assert(await ev('document.querySelector("#hud").scrollWidth<=innerWidth && [...document.querySelectorAll("#hud>*")].every(e=>e.scrollWidth<=e.clientWidth)'))
+  await shot('touch-hud')
+  await tap('#pause');await screen('paused')
+  await tap('#retire');await screen('end')
+  await tap('#home');await screen('menu')
+  console.log('PASS touch | Credits, menu, starter, planes and HUD fit at 390 x 844')
   current='offline reload'
   await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
   await send('Page.reload')

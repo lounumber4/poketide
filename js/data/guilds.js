@@ -2,62 +2,62 @@
 G.Guilds = [
   {
     "id": "WU",
-    "name": G.L('text.7f68a2b7d3'),
-    "motto": G.L('text.3753178dc9'),
+    "name": G.L('text.e925c7481f'),
+    "motto": G.L('text.9fc966f851'),
     "mechanic": G.L('text.8146077ba8')
   },
   {
     "id": "UB",
-    "name": G.L('text.a113cf5973'),
-    "motto": G.L('text.857c259ff7'),
+    "name": G.L('text.9baceed500'),
+    "motto": G.L('text.8ebd7abbb8'),
     "mechanic": G.L('text.cb160d1dec')
   },
   {
     "id": "BR",
-    "name": G.L('text.48f1d1749b'),
-    "motto": G.L('text.f24ba070ad'),
+    "name": G.L('text.38d2826bfd'),
+    "motto": G.L('text.eb3785f533'),
     "mechanic": G.L('text.7827a36e4c')
   },
   {
     "id": "RG",
-    "name": G.L('text.ee0e01c5e9'),
-    "motto": G.L('text.86be0441db'),
+    "name": G.L('text.5b4eb35233'),
+    "motto": G.L('text.183968026a'),
     "mechanic": G.L('text.c9a073289d')
   },
   {
     "id": "GW",
-    "name": G.L('text.b009e9d55a'),
-    "motto": G.L('text.ee5c6226fb'),
+    "name": G.L('text.90e2792da1'),
+    "motto": G.L('text.b818c0d691'),
     "mechanic": G.L('text.d4ed9aa723')
   },
   {
     "id": "WB",
-    "name": G.L('text.8191e0f288'),
-    "motto": G.L('text.7644945668'),
+    "name": G.L('text.b2109acbd8'),
+    "motto": G.L('text.42873d231e'),
     "mechanic": G.L('text.3c8c2226da')
   },
   {
     "id": "UR",
-    "name": G.L('text.80e6835fd8'),
-    "motto": G.L('text.bfde704ffe'),
+    "name": G.L('text.0c250a41ff'),
+    "motto": G.L('text.cdd342fc09'),
     "mechanic": G.L('text.73f432207e')
   },
   {
     "id": "BG",
-    "name": G.L('text.d9520fa2ef'),
-    "motto": G.L('text.f0a8c37c77'),
+    "name": G.L('text.5a8fd39e7d'),
+    "motto": G.L('text.ec72427e05'),
     "mechanic": G.L('text.6429d3c5d5')
   },
   {
     "id": "RW",
-    "name": G.L('text.136f8ee89d'),
-    "motto": G.L('text.7587f30b79'),
+    "name": G.L('text.4945b556a0'),
+    "motto": G.L('text.dce7cb5ffa'),
     "mechanic": G.L('text.bf076605b1')
   },
   {
     "id": "GU",
-    "name": G.L('text.6976286ed2'),
-    "motto": G.L('text.151be691c3'),
+    "name": G.L('text.c86acc2f41'),
+    "motto": G.L('text.7c66389741'),
     "mechanic": G.L('text.2fc1697704')
   }
 ];

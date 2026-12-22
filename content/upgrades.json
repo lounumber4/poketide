@@ -2,7 +2,7 @@
   {
     "id": "hp",
     "icon": "heart",
-    "name": "Deep Well",
+    "name": "Well of Martyrs",
     "unit": "+8 HP",
     "max": 10,
     "base": 60,
@@ -11,7 +11,7 @@
   {
     "id": "atk",
     "icon": "fist",
-    "name": "War Cant",
+    "name": "Cant of War",
     "unit": "+4% damage",
     "max": 10,
     "base": 80,
@@ -20,7 +20,7 @@
   {
     "id": "spd",
     "icon": "boot",
-    "name": "Wayfarer",
+    "name": "March of Exiles",
     "unit": "+3% speed",
     "max": 8,
     "base": 70,
@@ -29,7 +29,7 @@
   {
     "id": "cd",
     "icon": "clock",
-    "name": "Rhythm",
+    "name": "Cadence of Iron",
     "unit": "-3% cooldown",
     "max": 8,
     "base": 90,
@@ -38,7 +38,7 @@
   {
     "id": "def",
     "icon": "shield",
-    "name": "Citadel",
+    "name": "Walls of the Keep",
     "unit": "+2% defense",
     "max": 8,
     "base": 80,
@@ -47,7 +47,7 @@
   {
     "id": "regen",
     "icon": "sprout",
-    "name": "New Growth",
+    "name": "Undying Roots",
     "unit": "+0.2 HP/s",
     "max": 5,
     "base": 120,
@@ -56,7 +56,7 @@
   {
     "id": "magnet",
     "icon": "magnet",
-    "name": "Long Reach",
+    "name": "Grasp of the Deep",
     "unit": "+12% pickup",
     "max": 6,
     "base": 50,
@@ -65,7 +65,7 @@
   {
     "id": "xp",
     "icon": "book",
-    "name": "Insight",
+    "name": "Scripture of Ash",
     "unit": "+5% experience",
     "max": 8,
     "base": 100,
@@ -74,7 +74,7 @@
   {
     "id": "coins",
     "icon": "coin",
-    "name": "Trade Winds",
+    "name": "Tithe Road",
     "unit": "+8% gold",
     "max": 8,
     "base": 120,
@@ -83,7 +83,7 @@
   {
     "id": "moves",
     "icon": "cards",
-    "name": "Duet",
+    "name": "Twin Invocations",
     "unit": "Start with 2 spells",
     "max": 1,
     "base": 3000,
@@ -92,7 +92,7 @@
   {
     "id": "crit",
     "icon": "star",
-    "name": "True Aim",
+    "name": "Sight of the Inquest",
     "unit": "+3% critical chance (×1.75 damage)",
     "max": 10,
     "base": 90,
@@ -101,7 +101,7 @@
   {
     "id": "reroll",
     "icon": "up",
-    "name": "Second Sight",
+    "name": "Oracle’s Writ",
     "unit": "+1 level-up card reroll per run",
     "max": 5,
     "base": 150,
@@ -110,7 +110,7 @@
   {
     "id": "ban",
     "icon": "ban",
-    "name": "Exclusion",
+    "name": "Edict of Silence",
     "unit": "Ban 1 spell so it never shows up in your cards",
     "max": 3,
     "base": 300,
@@ -119,7 +119,7 @@
   {
     "id": "luck",
     "icon": "spark",
-    "name": "Favour",
+    "name": "Fortune of the Fallen",
     "unit": "+5 luck for rarer items",
     "max": 6,
     "base": 140,
@@ -128,7 +128,7 @@
   {
     "id": "skip",
     "icon": "flag",
-    "name": "Patience",
+    "name": "Vigil at Dusk",
     "unit": "+1 level-up skip per run",
     "max": 5,
     "base": 80,
@@ -137,7 +137,7 @@
   {
     "id": "choice4",
     "icon": "cards",
-    "name": "Fourth Path",
+    "name": "The Fourth Omen",
     "unit": "Level-up offers 4 cards",
     "max": 1,
     "base": 3000,
@@ -146,7 +146,7 @@
   {
     "id": "revive",
     "icon": "heart",
-    "name": "Rekindling",
+    "name": "Rite of Return",
     "unit": "Revive once per run at 50% HP",
     "max": 1,
     "base": 5000,
@@ -155,7 +155,7 @@
   {
     "id": "archive",
     "icon": "vault",
-    "name": "Vault",
+    "name": "Sepulchral Vault",
     "unit": "+1 archive slot so the item stops dropping",
     "max": 2,
     "base": 800,

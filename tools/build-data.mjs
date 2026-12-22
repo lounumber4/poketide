@@ -1,3 +1,4 @@
+import {contrast} from './check-contrast.mjs'
 import {readFileSync,writeFileSync,existsSync,readdirSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {runInNewContext} from 'node:vm'
@@ -74,6 +75,7 @@ export function build(check=false){
   const data=load()
   const outputs=tables(data)
   const meta=pairs(data.creatures,c=>[c.dex,metadata(c)])
+  contrast(data)
   const provenance=[]
   for(const c of data.creatures.filter(c=>c.art.source==='bespoke')){
     const raw='art-raw/'+c.slug

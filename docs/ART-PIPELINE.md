@@ -1,12 +1,8 @@
-# From a single pose to a playable familiar
+# From a single pose to a playable champion
 
 ## Generate
 
-Use the built-in Codex image_gen tool once per subject. Use this shared template and replace the second paragraph with the specific brief.
-
-> Create a single original creature sprite for ManaTide. Square image, ONE complete creature only. Retro 16-bit top-down fantasy RPG pixel art, slight view from above, three-quarter side view looking and pointing toward the RIGHT edge. The creature fills about 76% of the square, centred with generous plain margin on every side. Use the visual simplicity of a 32 by 32 pixel sprite enlarged by nearest neighbour: chunky square pixels, stepped edges, big expressive eyes, bold continuous very dark indigo outline, strong compact silhouette, three flat shades per material, clear lighting from top left. Large clean clusters of colour. Flat uniform pure magenta #FF00FF background all the way to the edges and between limbs. No magenta in the subject. No text, logo, UI, border, panels, shadows on the ground, floor, scenery, reflections, loose effects, aura, glow, antialiasing, gradients or photographic shading. Keep every limb and tip fully inside the canvas. A single readable resting pose.
->
-> [Name and title]. [Body shape, number of limbs, expression and resting gesture]. [Dominant ramp and accent]. [One physical feature that hints at the attack].
+Use the built-in Codex image_gen tool once per subject. Use the prompt prefix, colour sentence and negative list in ART-STYLE.md. Include the champion’s silhouette, weapon, pose and spell source.
 
 Check the [style guide](ART-STYLE.md) and inspect the returned PNG at full resolution. Record attempts and reasons in [the raw art log](../art-raw/README.md). Copy the chosen file, unedited, to `art-raw/<slug>.png` and save the exact request as `art-raw/<slug>.prompt.txt`. The raw directory stays out of the game distribution. The image generator is a creative step. Only processing from a saved input is reproducible.
 
@@ -45,4 +41,4 @@ Review 10 remaining starter families in colour groups, 30 creatures. Extend the 
 
 The final reduction combines box coverage with a smaller centre sample for seams and eye highlights. Maximum coverage with two clustering passes keeps rare colours. The 40 px request yields a 32 px subject before outline and padding. Separate body metrics preserve the original small collision radius. Check the recorded crop per creature in content/creatures.json. Ask for a wider plain margin on long tails and one enlarged eye highlight on profiles in the next batch. Consider separate poses for wing flex and quadruped footfalls before extending the largest lines.
 
-Run `node tools/pilot-captures.mjs` with local headless Chrome available. It verifies actual canvas pixels for the five facings, takes a battle capture, then renders the strip layout in Chrome. It uses device scale 2 and saves both PNGs under artifacts and docs/art. The battle uses the real game loop, two level rewards, an advanced clock, a mixed crowd and two Skelune enemies from the Plains pool. Enemy selection and damage vary on each run. The captured screen is a staged gameplay test. It does not measure a full run's balance. The showcase assumes the five pilot sheets have 48 px cells.
+Run `node tools/pilot-captures.mjs` with local headless Chrome available. It verifies actual canvas pixels for the five facings, takes a battle capture, then renders the strip layout in Chrome. It uses device scale 2 and saves both PNGs under artifacts and docs/art. The battle uses the real game loop, two level rewards, an advanced clock, a mixed crowd and two dex 3 enemies from the cathedral pool. Enemy selection and damage vary on each run. The captured screen is a staged gameplay test. It does not measure a full run's balance. The showcase assumes the five pilot sheets have 48 px cells.

@@ -9,7 +9,7 @@ function paeth(a,b,c){
   const p=a+b-c,x=Math.abs(p-a),y=Math.abs(p-b),z=Math.abs(p-c)
   return x<=y&&x<=z?a:y<=z?b:c
 }
-export function pixels(file,w,h,n,r,colors,limit){
+export function pixels(file,w,h,n,r,colors,limit,sample){
   const data=readFileSync(file), chunks=[]
   assert.deepEqual([...data.subarray(24,29)],[8,6,0,0,0],file+' needs RGBA8')
   for(let start=8;start<data.length;){
@@ -31,7 +31,9 @@ export function pixels(file,w,h,n,r,colors,limit){
       if(x%4!==3||raw[i]===0) continue
       if(raw[i]!==255) throw Error(file+' partial alpha at '+(x>>2)+','+y)
       counts[Math.floor(y/h)*n+Math.floor(x/(4*w))]++
-      colors.add(raw.readUInt32BE(i-3))
+      const rgba=raw.readUInt32BE(i-3)
+      colors.add(rgba)
+      sample?.(rgba)
     }
   }
   assert(!counts.includes(0),file+' empty frame '+counts.indexOf(0))

@@ -5,13 +5,13 @@ G.Colors = [
     "name": G.L('text.37619fc130'),
     "mana": "plains",
     "palette": {
-      "primary": "#ffdf83",
-      "secondary": "#c58245",
-      "accent": "#fffbd7",
-      "dark": "#65384b"
+      "primary": "#e3c88e",
+      "secondary": "#947347",
+      "accent": "#fff9df",
+      "dark": "#252438"
     },
     "glyph": "✦",
-    "tagline": G.L('text.63b2e87a10'),
+    "tagline": G.L('text.d2ffd29685'),
     "plane": "plains",
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -19,7 +19,7 @@ G.Colors = [
     ],
     "strong": {
       "U": "Breakwaters contain the tide",
-      "B": "Sunlight cleanses the bog"
+      "B": "Holy light sears the restless dead"
     }
   },
   {
@@ -27,13 +27,13 @@ G.Colors = [
     "name": G.L('text.7d44bc449c'),
     "mana": "islands",
     "palette": {
-      "primary": "#56ccff",
-      "secondary": "#4175cd",
-      "accent": "#c5ffff",
-      "dark": "#202955"
+      "primary": "#66c6eb",
+      "secondary": "#354675",
+      "accent": "#c2fbff",
+      "dark": "#14192f"
     },
     "glyph": "◈",
-    "tagline": G.L('text.ec41c0a2c3'),
+    "tagline": G.L('text.706014fab4'),
     "plane": "tides",
     "keywords": [
       G.L('text.03f0feecec'),
@@ -49,13 +49,13 @@ G.Colors = [
     "name": G.L('text.b406fb57b2'),
     "mana": "swamp",
     "palette": {
-      "primary": "#cd96ff",
-      "secondary": "#8654ae",
-      "accent": "#ffc4e7",
-      "dark": "#34224e"
+      "primary": "#c095ec",
+      "secondary": "#82263d",
+      "accent": "#fff0d0",
+      "dark": "#211426"
     },
     "glyph": "☾",
-    "tagline": G.L('text.542d71977f'),
+    "tagline": G.L('text.5559f2bcf6'),
     "plane": "bog",
     "keywords": [
       G.L('text.21e5265443'),
@@ -71,13 +71,13 @@ G.Colors = [
     "name": G.L('text.cc9db3a795'),
     "mana": "mountain",
     "palette": {
-      "primary": "#ff795c",
-      "secondary": "#cc3442",
-      "accent": "#ffdf67",
-      "dark": "#5e2038"
+      "primary": "#ff8356",
+      "secondary": "#a83327",
+      "accent": "#ffe394",
+      "dark": "#301420"
     },
     "glyph": "▲",
-    "tagline": G.L('text.ae8f0c7f39'),
+    "tagline": G.L('text.e3edb036da'),
     "plane": "peaks",
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -93,13 +93,13 @@ G.Colors = [
     "name": G.L('text.933bf21afd'),
     "mana": "forest",
     "palette": {
-      "primary": "#74df9f",
-      "secondary": "#2d946c",
-      "accent": "#e1ff89",
-      "dark": "#174452"
+      "primary": "#7ec77e",
+      "secondary": "#346447",
+      "accent": "#dcff81",
+      "dark": "#13241e"
     },
     "glyph": "♠",
-    "tagline": G.L('text.07bc8505a1'),
+    "tagline": G.L('text.fe82fe001a'),
     "plane": "wilds",
     "keywords": [
       G.L('text.665c6db821'),
@@ -115,13 +115,13 @@ G.Colors = [
     "name": G.L('text.6732136f4e'),
     "mana": "aether",
     "palette": {
-      "primary": "#cacbdc",
-      "secondary": "#8886ac",
-      "accent": "#ffffff",
-      "dark": "#36334a"
+      "primary": "#bfc6d9",
+      "secondary": "#56576e",
+      "accent": "#f4f6ff",
+      "dark": "#191922"
     },
     "glyph": "◇",
-    "tagline": G.L('text.dc29b43b4d'),
+    "tagline": G.L('text.8d8d723d3d'),
     "plane": null,
     "keywords": [
       G.L('text.1b02fc48cb')

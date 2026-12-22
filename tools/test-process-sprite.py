@@ -18,7 +18,9 @@ metadata(c)"""
 
 class Processor(unittest.TestCase):
     def setUp(self):
-        temp = tempfile.TemporaryDirectory()
+        scratch = TOOL.parent.parent/".tmp"
+        scratch.mkdir(exist_ok=True)
+        temp = tempfile.TemporaryDirectory(dir=scratch)
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         self.catalog = self.root/"content/creatures.json"

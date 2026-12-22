@@ -3,7 +3,7 @@ G.Improvements = [
   {
     "id": "hp",
     "icon": "heart",
-    "name": G.L('text.2887efd98b'),
+    "name": G.L('text.c50045d82c'),
     "unit": G.L('text.8d8a8d85c7'),
     "max": 10,
     "base": 60,
@@ -12,7 +12,7 @@ G.Improvements = [
   {
     "id": "atk",
     "icon": "fist",
-    "name": G.L('text.2618c2621e'),
+    "name": G.L('text.3247e7d458'),
     "unit": G.L('text.a7ca08e865'),
     "max": 10,
     "base": 80,
@@ -21,7 +21,7 @@ G.Improvements = [
   {
     "id": "spd",
     "icon": "boot",
-    "name": G.L('text.05bf0f2a83'),
+    "name": G.L('text.f8be294527'),
     "unit": G.L('text.b8e1f27973'),
     "max": 8,
     "base": 70,
@@ -30,7 +30,7 @@ G.Improvements = [
   {
     "id": "cd",
     "icon": "clock",
-    "name": G.L('text.c715bb2885'),
+    "name": G.L('text.3dccb72fd5'),
     "unit": G.L('text.58d101bfc0'),
     "max": 8,
     "base": 90,
@@ -39,7 +39,7 @@ G.Improvements = [
   {
     "id": "def",
     "icon": "shield",
-    "name": G.L('text.cb77ea243a'),
+    "name": G.L('text.4cd21d80de'),
     "unit": G.L('text.f4cd7bbb39'),
     "max": 8,
     "base": 80,
@@ -48,7 +48,7 @@ G.Improvements = [
   {
     "id": "regen",
     "icon": "sprout",
-    "name": G.L('text.b45c01c8ef'),
+    "name": G.L('text.fddf08f2fc'),
     "unit": G.L('text.a5ad4afdbf'),
     "max": 5,
     "base": 120,
@@ -57,7 +57,7 @@ G.Improvements = [
   {
     "id": "magnet",
     "icon": "magnet",
-    "name": G.L('text.d2709866f9'),
+    "name": G.L('text.d523248525'),
     "unit": G.L('text.8954ecb793'),
     "max": 6,
     "base": 50,
@@ -66,7 +66,7 @@ G.Improvements = [
   {
     "id": "xp",
     "icon": "book",
-    "name": G.L('text.1ed1264f96'),
+    "name": G.L('text.cd68b8f872'),
     "unit": G.L('text.f3b918fb3e'),
     "max": 8,
     "base": 100,
@@ -75,7 +75,7 @@ G.Improvements = [
   {
     "id": "coins",
     "icon": "coin",
-    "name": G.L('text.03187848cd'),
+    "name": G.L('text.692280b6c2'),
     "unit": G.L('text.52f1da0ad9'),
     "max": 8,
     "base": 120,
@@ -84,7 +84,7 @@ G.Improvements = [
   {
     "id": "moves",
     "icon": "cards",
-    "name": G.L('text.927dbbfa4f'),
+    "name": G.L('text.6c89f96c72'),
     "unit": G.L('text.1940b837b9'),
     "max": 1,
     "base": 3000,
@@ -93,7 +93,7 @@ G.Improvements = [
   {
     "id": "crit",
     "icon": "star",
-    "name": G.L('text.ba1838a4ef'),
+    "name": G.L('text.c88419a604'),
     "unit": G.L('text.15789ba304'),
     "max": 10,
     "base": 90,
@@ -102,7 +102,7 @@ G.Improvements = [
   {
     "id": "reroll",
     "icon": "up",
-    "name": G.L('text.fc873a76b6'),
+    "name": G.L('text.f6b59b0dd6'),
     "unit": G.L('text.d1ede13ceb'),
     "max": 5,
     "base": 150,
@@ -111,7 +111,7 @@ G.Improvements = [
   {
     "id": "ban",
     "icon": "ban",
-    "name": G.L('text.5f3e6fdaf6'),
+    "name": G.L('text.5c42c08a6f'),
     "unit": G.L('text.5c197f2df8'),
     "max": 3,
     "base": 300,
@@ -120,7 +120,7 @@ G.Improvements = [
   {
     "id": "luck",
     "icon": "spark",
-    "name": G.L('text.e6284a593d'),
+    "name": G.L('text.6e9fce6bb4'),
     "unit": G.L('text.744ac56e93'),
     "max": 6,
     "base": 140,
@@ -129,7 +129,7 @@ G.Improvements = [
   {
     "id": "skip",
     "icon": "flag",
-    "name": G.L('text.3200628166'),
+    "name": G.L('text.50ee1d21f2'),
     "unit": G.L('text.feb3889520'),
     "max": 5,
     "base": 80,
@@ -138,7 +138,7 @@ G.Improvements = [
   {
     "id": "choice4",
     "icon": "cards",
-    "name": G.L('text.589fce19e8'),
+    "name": G.L('text.7d3b0bc7d5'),
     "unit": G.L('text.7520a88b88'),
     "max": 1,
     "base": 3000,
@@ -147,7 +147,7 @@ G.Improvements = [
   {
     "id": "revive",
     "icon": "heart",
-    "name": G.L('text.6bd4c1af90'),
+    "name": G.L('text.e4b8e2b480'),
     "unit": G.L('text.de7a6ff622'),
     "max": 1,
     "base": 5000,
@@ -156,7 +156,7 @@ G.Improvements = [
   {
     "id": "archive",
     "icon": "vault",
-    "name": G.L('text.fb46e3745f'),
+    "name": G.L('text.a6a0ba03dc'),
     "unit": G.L('text.863b286195'),
     "max": 2,
     "base": 800,

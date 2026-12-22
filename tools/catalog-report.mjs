@@ -20,9 +20,22 @@ function distance(a,b) {
   }
   return row.at(-1)
 }
-range(cast.length,110,120,'catalog')
-const original='Aurellin Solvayne Skelune Orivelle Vesperlit Nocturnil Kivrax Vorrusk Mossprig Bramblehold'.split(' ')
-original.forEach((name,i)=>assert.equal(cast.find(c=>c.dex===i+1)?.name,name,'stable dex '+(i+1)))
+assert.deepEqual(cast.map(c=>c.dex),Array.from({length:114},(_,i)=>i+1))
+assert.deepEqual(cast.filter(c=>c.starter).map(c=>c.ascension),[
+  [1,2,11],[3,4,24],[5,6,37],[7,8,50],[9,10,63],[12,13,14],[15,16,17],[25,26,27],
+  [28,29,30],[38,39,40],[41,42,43],[51,52,53],[54,55,56],[64,65,66],[67,68,69]
+])
+assert.equal(spells.length,45)
+assert.equal(cast.filter(c=>c.boss).length,13)
+assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),[1,3,5,7,9])
+for(const [keys,field,totals] of [
+  [[1,2,3,4,5],'rarity',[18,22,27,34,13]],
+  [[0,1,2,3,4,5],'tier',[17,22,16,12,26,21]],
+  [roles,'role',[14,11,10,11,8,8,7,9,9,10,8,9]]
+]) assert.deepEqual(keys.map(k=>cast.filter(c=>c[field]===k).length),totals,field)
+const canonical=name=>name.toLowerCase().replace(/[^a-z]/g,'').replace(/ies$/,'y')
+  .replace(/(s|x|ch|sh)es$/,'$1').replace(/s$/,'')
+assert.equal(new Set(cast.map(c=>canonical(c.name))).size,cast.length,'spacing or plural duplicate')
 for(const [i,a] of cast.entries()) for(const b of cast.slice(i+1))
   assert(distance(a.name.toLowerCase(),b.name.toLowerCase())>2,a.name+' too close to '+b.name)
 console.log('Catalog | '+cast.length+' | '+byColor(cast,[...mono,'C']))

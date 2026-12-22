@@ -3,310 +3,251 @@ import {sheetsFor} from './art-contract.mjs'
 import {canvas,output,mix} from './pixel.mjs'
 const {creatures,colors}=load()
 const {save,finish}=output('gen-placeholder-sprites.mjs')
-const ink='#18132e',glint='#fffde4',gold='#ffcf5a'
+const ink='#080810',glint='#fff9e8',gold='#e2b968'
 
 function frame(c,size,action,i) {
   const palette=colors.find(x=>x.id===c.art.palette).palette
   const trim=colors.find(x=>x.id===c.colors[1])?.palette
-  const p=mix(palette.primary,palette.accent,(c.dex%5)*.085),s=trim?.secondary||palette.secondary
-  const a=trim?.primary||palette.accent,d=palette.dark
-  const kind=c.art.silhouette, large=size===48
-  const b=canvas(size,size),{oval:o,rect:r,line:l,dot,poly}=b
+  const {silhouette:kind}=c.art
+  const d=palette.dark,s=palette.secondary,a=trim?.primary||palette.accent
+  const p=mix(palette.primary,palette.secondary,(c.dex%5)*.06)
+  const metal=mix(p,s,.5), edge=palette.accent
   const step=action==='Walk'?[0,2,0,-2][i]:0
   const cast=action==='Attack', hurt=action==='Hurt'
-  const dx=cast?[-2,-1,3,2,0][i]:hurt?[-2,-1][i]:0
+  const dx=cast?[-1,-1,2,1,0][i]:hurt?-1:0
   const lift=action==='Idle'?[0,1,2,1][i]:cast?[0,-1,2,1,0][i]:Math.abs(step)/2
-  const x=size/2+dx,y=size-4-lift-(c.hovering?5:0)
-  function jewel(u,v,tone=a) {
-    poly([[u,v-3],[u+2,v],[u,v+3],[u-2,v]],d)
-    l(u,v-1,u,v+1,tone)
-    dot(u,v-1,glint)
+  // Model in local art pixels, measured up from the feet. Rasterize at cell scale.
+  const b=canvas(size,size),scale=size/32
+  const X=u=>Math.round(size/2+dx+u*scale)
+  const Y=v=>Math.round(size-4-(c.hovering?3:0)-v*scale-lift)
+  const point=(x,y,t)=>b.dot(X(x),Y(y),t)
+  const line=(x,y,u,v,t,w=0)=>b.line(X(x),Y(y),X(u),Y(v),t,Math.round(w*scale))
+  const shape=(t,...xy)=>b.poly(xy.map(([x,y])=>[X(x),Y(y)]),t)
+  function rune(x,y,t=a){
+    shape(t,[x,y+3],[x+2,y],[x,y-2],[x-2,y])
+    line(x,y,x,y+1,glint)
   }
-  function gem(u,v,rx,ry,base=p,shadow=s,light=a) {
-    o(u,v,rx,ry,shadow)
-    o(u-1,v-1,rx-1,ry-1,base)
-    l(u-rx+2,v-2,u-2,v-ry+1,light)
-  }
-  function eye(u,v,bright=false){
-    r(u-1,v-1,3,4,ink)
-    r(u,v,2,2,bright?gold:'#6ef4ef')
-    dot(u,v-1,glint)
-  }
-  function feet(u,v,spread,high) {
-    for(const sign of [-1,1]){
-      const start=u+sign*spread,end=start+step*sign
-      const base=v+lift-(sign*step<0?2:0)
-      l(start,v-high,end,base-1,d,large?3:2)
-      l(end-1,base,end+(large?4:2),base,s,1)
-      l(end,base-1,end+2,base-1,a)
+  function horns(x,y,w,h){
+    for(const k of [-1,1]){
+      shape(metal,[x+k,y],[x+k*w,y+h],[x+3*k,y-2])
+      line(x+2*k,y,x+w*k,y+h,a)
     }
   }
-  function plume(u,v,f,rise) {
-    poly([[u,v+3],[u-5*f,v],[u-7*f,v-rise],[u,v-6],[u+f,v+3]],s)
-    l(u-f,v,u-6*f,v-rise+2,p,1)
-    l(u-f,v,u-4*f,v-rise+5,a)
+  function face(x,y,skull=false){
+    shape(skull?edge:p,[x-3,y+1],[x-1,y+3],[x+2,y+2],[x+3,y],[x+2,y-3],[x,y-4],[x-2,y-2])
+    line(x-2,y+1,x,y+2,edge)
+    line(x-2,y,x+3,y,ink,1)
+    line(x,y,x+2,y+1,a)
+    point(x+2,y+1,glint)
+    line(x-2,y-1,x-1,y-3,s)
+    if(skull) for(const u of [0,2]) line(x+u,y-2,x+u,y-3,d)
   }
-  function leaf(u,v,side,len) {
-    poly([[u,v],[u+side*2,v-6],[u+len*side,v-9],[u+(len-2)*side,v-3]],'#208761')
-    l(u,v-1,u+side*(len-1),v-8,a)
-    l(u+side*2,v-5,u+side*(len-2),v-8,p)
+  function legs(x,w,h){
+    for(const k of [-1,1]){
+      const u=x+w*k+step*k, v=Math.max(0,-step*k/2)
+      line(x+2*k,h,u,v+1,d,1.5)
+      line(u,v,u+2,v,s,1)
+      line(u-1,v+1,u-1,h-2,metal)
+      line(u,v+1,u+2,v+1,p)
+    }
   }
-  switch(kind) {
-    case 'knight': case 'mage': case 'skull': case 'imp': case 'mer': {
-      const v=y-(large?21:13),k=large?9:6
+  function wings(y,membrane){
+    for(const k of [-1,1]){
+      const h=21+(step*k)/2
+      shape(d,[0,y-2],[k*7,h-4],[k*12,h],[k*10,y],[k*6,y-4])
+      for(let j=0;j<3;j++){
+        const u=k*(12-j*2),v=h-j*3
+        shape(j%2?s:metal,[k*2,y-2],[u,v],[u-k,y-2-j],[k*5,y+j])
+        line(k*2,y-1,u,v,j===0?edge:p)
+        if(membrane) line(u,v,u-k,y-2-j,p)
+      }
+    }
+  }
+  function jaws(x,y){
+    shape(s,[x-4,y+2],[x-2,y+5],[x+1,y+3],[x+5,y+1],[x+4,y-2],[x,y-2])
+    line(x-4,y+5,x,y+3,edge)
+    line(x,y+3,x+5,y+1,p)
+    line(x-1,y+1,x+2,y+2,ink)
+    point(x+1,y+1,a)
+    line(x+1,y,x+4,y,ink)
+    line(x+3,y,x+3,y-1,glint)
+  }
+  switch(kind){
+    case 'knight': case 'mage': case 'skull': case 'archer': case 'imp':
+    case 'lich': case 'angel': case 'mer': case 'wraith': {
+      const hood=['mage','wraith','lich'].includes(kind)
+      const undead=['lich','skull'].includes(kind)
+      if(kind==='angel') wings(12,false)
       if(kind==='mer'){
-        l(x,v+5,x-6,y-2,s,3)
-        plume(x-7,y-2,1,6+step)
-      } else feet(x,y,4,y-v-2)
-      poly([[x-k,v+1],[x+k-2,v+3],[x+k,y-2],[x-k-3,y-2]],s)
-      l(x,v+3,x-2,y-4,a,1)
-      if(kind==='imp'||kind==='mer') for(const sign of [-1,1]) plume(x+sign*4,v,-sign,k+3)
-      gem(x+1,v,k+1,k,kind==='skull'?glint:p)
-      if(kind==='mage'){
-        poly([[x-k-3,v-2],[x-4,v-k-4],[x+3,v-k-6],[x+k+3,v-2]],s)
-        l(x-k-3,v-2,x+k+2,v-2,a,1)
+        line(0,10,3,4,s,2)
+        line(3,4,-6,2,metal,2)
+        shape(p,[-5,2],[-10,7],[-10,1],[-7,3])
+        line(-5,2,3,5,a)
+      } else if(!hood) legs(0,3,9)
+      if(kind!=='mer'&&kind!=='angel'){
+        shape(d,[-4,15],[3,13],[6,2],[1,5],[-3,1],[-4,5],[-10,2])
+        for(let j=0;j<3;j++) line(-4+j*3,12,-9+j*5,3+j%2,j===0?p:s)
       }
-      if(kind==='knight'||kind==='skull'){
-        r(x-2,v-1,k+4,4,d)
-        if(kind==='knight') {
-          plume(x,v-k+1,1,k)
-          gem(x-6,v+7,k,k+1,s,d,p)
-          jewel(x-6,v+7)
-        } else for(let j=0;j<3;j++) l(x+j*2,v+4,x+j*2,v+5,d)
+      shape(s,[-6,14],[-2,16],[5,14],[3,7],[-3,7])
+      shape(metal,[-5,14],[0,15],[3,11],[1,8])
+      line(-5,14,2,11,p)
+      line(-3,8,3,8,a)
+      line(4,13,7,10,s,1)
+      const y=kind==='imp'?15:17
+      if(hood) {
+        shape(s,[-5,13],[-3,19],[1,22],[5,17],[4,13])
+        line(-4,17,1,22,p)
+        line(1,22,5,17,edge)
+        shape(ink,[-2,14],[1,20],[4,17],[3,14])
+        line(1,16,3,17,a)
       }
-      eye(x+4,v,true)
-      const u=x+k+4
-      l(u,v-4,u,y-2,d,1);l(u,v-4,u,y-2,gold)
-      jewel(u,v-4+step)
-      break
-    }
-    case 'bird': case 'bat': {
-      const v=y-(large?15:9),k=large?9:6
-      for(const sign of [1,-1]){
-        const u=x+sign*(k+5),top=v-k-2+step
-        poly([[x,v+3],[u,v],[u,top],[x,v-2]],kind==='bat'?d:s)
-        for(let j=0;j<3;j++){
-          l(x+sign*3,v+j,u-sign*j,top+j*3,j===0?a:p,1)
-          if(kind==='bat') l(u-sign*j,top+j*3,u-sign*j,v+1,s)
-        }
-      }
-      gem(x,v+2,k-1,k)
-      if(kind==='bat') for(const j of [-2,3]) plume(x+j,v-3,j<0?1:-1,k+2)
-      else plume(x+1,v-4,1,k+1)
-      gem(x+3,v-2,k,k-1)
-      poly([[x+6,v-3],[x+k+6,v],[x+6,v+2]],kind==='bat'?glint:gold)
-      eye(x+5,v-3)
-      jewel(x,v+k)
-      break
-    }
-    case 'horse': case 'lion': {
-      const k=large?10:7,v=y-k-3
-      feet(x,y,k-2,k+2)
-      plume(x-k,v,1,k+step)
-      gem(x-2,v+2,k+2,k-2)
-      if(kind==='lion') for(let j=0;j<5;j++)gem(x+1,v-8+j*3,k-2,4,s,d)
-      else l(x+3,v,x+4,v-k,p,3)
-      const top=v-k+2
-      gem(x+5,top,k-1,k-2)
-      o(x+k+2,top+2,3,2,a)
-      if(kind==='horse') l(x+6,top-3,x+k+4,top-k-2,gold,1)
-      eye(x+6,top)
-      break
-    }
-    case 'spider': case 'shell': {
-      const k=large?10:6,v=y-k-2
-      for(const sign of [-1,1]) for(let j=0;j<4;j++){
-        const u=x+sign*(k+j+2)
-        l(x,v,u,v-j*2,p,1)
-        l(u,v-j*2,u+sign,y-Math.max(0,sign*step),s,1)
-      }
-      gem(x-2,v-2,k+1,k+1)
-      if(kind==='shell') for(const j of [-4,0,4]) jewel(x+j-1,v-k)
-      else plume(x-2,v-6,1,k)
-      gem(x+5,v+1,k-1,k-2,s,d,p)
-      eye(x+7,v,true);eye(x+3,v,true)
-      break
-    }
-    case 'hydra': case 'serpent': {
-      const v=y-(large?10:6),k=large?6:4
-      for(let j=0;j<7;j++) gem(x+(j-4)*(k-1),v+Math.round(Math.sin(j+step*.4)*3),k,k)
-      for(const j of kind==='hydra'?[-1,0,1]:[1]){
-        const u=x+j*(k+3),top=v-2*k-(j===0?9:1)
-        l(x,v,u,top,s,k-2)
-        l(x+1,v,u+1,top,p,1)
-        plume(u,top,1,k+1)
-        gem(u,top,k,k-1)
-        eye(u+2,top-1)
-      }
-      break
-    }
-    case 'titan': case 'colossus': {
-      const k=large?10:6,v=y-k*2
-      if(!c.hovering) feet(x,y,k-1,k+3)
-      for(const sign of [-1,1]){
-        const u=x+sign*(k+3)
-        r(u-3,v+step*sign,7,k+4,d)
-        gem(u,v,k-2,k-2,s,d,p)
-        jewel(u,v+k+step*sign)
-      }
-      poly([[x-k,v-4],[x+k,v-4],[x+k-2,v+k],[x,v+k+4],[x-k+2,v+k]],s)
-      r(x-k+1,v-2,k*2-2,k,p)
-      jewel(x,v+3)
-      gem(x+1,v-k,k-1,k-2)
-      r(x-1,v-k-2,k+1,5,ink)
-      eye(x+4,v-k)
-      if(kind==='titan') for(const j of [-1,1])plume(x+5*j,v-k,-j,k-1)
-      break
-    }
-    case 'fox': {
-      plume(x-5,y-7,1,10)
-      o(x-10,y-16,2,2,a)
-      feet(x,y,4,6)
-      gem(x-2,y-6,7,5)
-      plume(x+2,y-14,1,10)
-      plume(x+6,y-14,-1,9)
-      gem(x+4,y-12,7,6)
-      o(x+8,y-10,4,2,a)
-      dot(x+11,y-11,d)
-      eye(x+7,y-13)
-      l(x-1,y-9,x+4,y-7,d,1)
-      jewel(x+4,y-6,gold)
-      break
-    }
-    case 'sentinel': {
-      for(const sign of [-1,1]) for(let n=0;n<3;n++)
-        plume(x+sign*(9+n*2),y-11-n*4,-sign,9-n)
-      feet(x,y,6,10)
-      gem(x,y-14,11,9,a,p,glint)
-      for(const side of [-1,1]) gem(x+side*10,y-16,5,5,p,d)
-      o(x,y-25,10,9,d)
-      o(x,y-26,9,8,p)
-      r(x-5,y-26,14,5,ink)
-      l(x-3,y-25,x-1,y-24,glint)
-      l(x+5,y-24,x+8,y-25,glint)
-      poly([[x-8,y-28],[x-11,y-37],[x-3,y-32],[x,y-41],[x+5,y-32],[x+12,y-37],[x+8,y-28]],gold)
-      jewel(x+2,y-30,'#55eada')
-      jewel(x+1,y-14,'#47aee4')
-      l(x+14,y-20,x+14,y-3,d,1)
-      l(x+14,y-24,x+14,y-4,gold)
-      jewel(x+14,y-22)
-      break
-    }
-    case 'ray':
-    case 'drake': {
-      const u=x+(large?5:3),v=y-(large?12:7)
-      for(let j=0;j<3;j++) l(u-3,v+j,u-(large?22:14),v+j-4+step,s,1)
-      for(const sign of [-1,1]){
-        const wing=sign<0?large?20:13:large?11:7
-        const top=v-(large?16:9)-lift
-        poly([[u,v+5],[u+sign*wing,v-1],[u+sign*wing,top],[u+sign*4,v-6]],s)
-        l(u+sign*3,v-3,u+sign*wing,top,p,1)
-        for(let n=0;n<3;n++) l(u+sign*4,v+n-1,u+sign*(wing-n),top+4+n*3,a)
-      }
-      if(large) {
-        for(let j=0;j<6;j++) gem(x-9+j*3,v+2-Math.round(Math.sin(j*1.1)*5),5,5)
-        plume(u+4,v-5,1,10)
-        l(x-10,v,x-15,v+8,a,1)
-      }
-      gem(u,v,large?10:7,large?8:5)
-      o(u+2,v+2,large?8:5,2,a)
-      eye(u+4,v-1)
-      jewel(u-2,v-3)
-      break
-    }
-    case 'wisp':
-    case 'oracle': {
-      const v=y-(large?19:10)
-      if(large){
-        poly([[x-6,v],[x+6,v],[x+15,y+2],[x,y-3],[x-15,y+2]],d)
-        for(const side of [-1,1]){
-          l(x+side*12,y-1,x+side*4,v+2,s,2)
-          gem(x+side*13,v+9-step*side,4,4)
-          jewel(x+side*16,v+2)
-        }
-        l(x-14,y-2,x-14,v-10,gold)
-        o(x-14,v-10,4,4,p)
-        o(x-12,v-11,3,3,ink)
+      if(!hood||undead)face(1,y,undead)
+      if(kind==='imp'||kind==='lich'||c.boss)horns(1,y+2,5,3)
+      if(kind==='knight'){
+        line(-1,20,-5,22,p,1)
+        shape(s,[-9,13],[-4,15],[0,12],[-1,7],[-5,4],[-9,7])
+        line(-9,12,-4,15,edge)
+        line(-9,12,-5,4,p)
+        rune(-5,10)
       } else {
-        l(x,v+3,x-6,y,s,2)
-        l(x-6,y,x-9,y-3,p,1)
-        jewel(x-10,v-4)
+        line(-4,14,-6,9,s,1)
+        line(-5,14,-7,10,p)
+        line(-7,9,-5,7,a)
       }
-      const radius=large?11:7
-      plume(x,v-2,1,large?14:10)
-      gem(x+1,v,radius,radius,p,s,a)
-      o(x+3,v+1,radius-2,radius-3,ink)
-      for(const j of [-2,3]) l(x+3+j,v,x+3+j,v+2,a,1)
-      jewel(x+2,v+radius,gold)
-      break
-    }
-    case 'raptor':
-    case 'brute': {
-      const v=y-(large?24:13)
-      l(x,y-6,x-(large?16:11),y-10,s,2)
-      l(x-(large?16:11),y-10,x-(large?17:11),y-15+step,a,1)
-      feet(x,y,large?8:4,large?9:5)
-      gem(x,y-(large?13:7),large?13:6,large?11:5)
-      if(large){
-        for(const side of [-1,1]){
-          gem(x+side*13,y-10,6,8,d,s,p)
-          for(let j=-1;j<2;j++) l(x+side*13+j*3,y-10,x+side*14+j*3,y-6,a)
+      if(kind==='archer'){
+        for(const k of [-1,1]){
+          line(10,10,6,10+k*8,p,1)
+          line(6,10+k*8,4,10,a)
         }
-        jewel(x,y-13,gold)
+        line(1,10,12,10,glint)
+      } else if(kind==='imp'||kind==='angel'||kind==='knight'){
+        line(7,8,10,18,d,1)
+        line(7,9,10,19,edge)
+        line(6,11,10,10,a)
+      } else {
+        line(8,2,8,17,metal,1)
+        line(9,2,9,17,p)
+        if(undead)shape(p,[8,17],[7,21],[2,22],[-3,20],[5,20])
+        if(kind==='mer')for(const k of [-2,2]) line(8+k,16,8+k,20,edge)
+        rune(8,17)
       }
-      for(let j=0;j<3;j++) plume(x-2+j*4,v,1,large?11+j*2:7+j)
-      gem(x+3,v,large?10:7,large?8:5)
-      o(x+(large?10:8),v+2,large?6:4,3,s)
-      l(x+6,v+2,x+(large?14:11),v+2,d)
-      l(x+8,v+2,x+8,v+4,glint)
-      eye(x+5,v-1,true)
-      l(x+2,v-5,x+7,v-3,a)
       break
     }
-    case 'stag':
-    case 'ancient': {
-      const v=y-(large?20:12)
-      feet(x,y,large?8:5,large?12:6)
-      gem(x-2,y-(large?12:7),large?12:8,large?10:6,'#a97652','#61405a',gold)
-      if(large) for(const side of [-1,1]){
-        l(x+side*8,v,x+side*15,y-8,'#624057',3)
-        o(x+side*15,y-8,4,4,'#a97652')
-        leaf(x+side*9,v,-side,8)
-        leaf(x+side*11,v,side,7)
+    case 'titan': case 'colossus': case 'ancient': case 'brute': {
+      const tree=kind==='ancient', construct=kind==='titan'||kind==='colossus'
+      if(!c.hovering)legs(0,5,9)
+      else shape(metal,[-4,9],[4,9],[0,1])
+      for(const k of [-1,1]){
+        line(6*k,14,9*k,5+step*k,d,2)
+        line(8*k,13,10*k,6+step*k,p)
+        line(8*k,5+step*k,11*k,4+step*k,metal,1)
+        shape(s,[3*k,11],[6*k,17],[10*k,18],[11*k,12],[7*k,10])
+        line(4*k,14,10*k,18,edge)
+        if(tree){
+          line(6*k,14,9*k,22,a)
+          line(8*k,18,11*k,20,p)
+          line(4*k,6,10*k,1,s)
+        }
       }
-      for(const side of [-1,1]){
-        const u=x+side*(large?9:5)
-        l(u,v-3,u+side*3,v-(large?15:9),'#d89650',1)
-        l(u+side*2,v-6,u+side*6,v-8,gold)
-        leaf(u,v-5,side,large?9:6)
+      shape(s,[-7,14],[7,14],[4,6],[0,4],[-5,7])
+      for(let j=0;j<3;j++)line(-6+j,14-2*j,0,11-j*2,metal)
+      if(!construct||c.boss) horns(0,17,5,5)
+      face(0,16,tree)
+      if(c.dex===59)point(0,16,glint)
+      if(construct||tree)rune(0,9)
+      else line(-4,8,4,12,a)
+      break
+    }
+    case 'bird': case 'bat': case 'dragon': case 'sphinx': case 'gargoyle': {
+      const scaled=['dragon','gargoyle','sphinx'].includes(kind)
+      wings(11,kind!=='bird'&&kind!=='sphinx')
+      if(scaled){
+        line(0,7,-8,4,s,2)
+        line(-7,4,-11,9,p,1)
+        line(-11,9,-10,11,a)
       }
-      gem(x-3,v,large?11:8,large?8:5)
-      gem(x+4,v+1,large?10:6,large?9:6)
-      o(x+5,v+3,large?7:5,large?6:4,d)
-      eye(x+3,v+2,true); eye(x+8,v+2,true)
-      jewel(x+5,v-3)
-      if(large) {leaf(x,v-5,-1,10);leaf(x,v-8,1,10);gem(x,v-14,4,4,'#ff9266','#ba4054',gold)}
+      legs(0,3,7)
+      shape(metal,[-5,11],[2,14],[6,9],[2,4],[-2,5])
+      line(-3,10,2,6,p)
+      if(scaled){
+        line(2,9,5,13,s,2)
+        if(kind==='sphinx')face(5,14)
+        else jaws(6,13)
+      } else {
+        face(2,13)
+        if(kind==='bird')shape(a,[4,13],[9,12],[7,9],[6,11],[4,11])
+        else horns(2,14,4,4)
+      }
+      break
+    }
+    case 'horse': case 'stag': case 'beast': case 'claw': {
+      for(const k of [-1,1]){
+        const u=k*5+k*step
+        line(k*4,8,u,1,d,1)
+        line(k*4-1,8,u-1,1,p)
+        line(u-1,1,u+2,1,s)
+      }
+      line(-6,10,-11,13+step,p,1)
+      shape(s,[-9,9],[-7,13],[3,12],[6,16],[7,7],[2,5],[-5,6])
+      for(let j=0;j<4;j++){
+        const x=-7+3*j
+        shape(metal,[x,11],[x-1,15-j%2],[x+4,9],[x+2,7])
+        line(x,13-j%2,x+3,10,p)
+      }
+      const y=kind==='beast'||kind==='claw'?11:14
+      if(kind==='stag')horns(5,17,6,5)
+      else if(c.dex===22) line(7,17,11,22,edge,1)
+      else line(4,y+3,1,y+6,a)
+      jaws(6,y)
+      if(kind==='claw') for(let j=0;j<3;j++)line(6+j,8,7+j,4,a)
+      break
+    }
+    case 'spider': {
+      for(const k of [-1,1]) for(let j=0;j<4;j++){
+        const u=k*(11-j*2),v=13-j
+        line(0,6,u,v,metal,1)
+        line(u,v,u+k,2+Math.max(k*step,0),s)
+        line(u,v,u-k,v-3,a)
+      }
+      shape(s,[-7,10],[-5,17],[-1,20],[4,14],[3,6])
+      line(-7,10,-1,20,p)
+      rune(-2,14)
+      face(3,8)
+      for(const x of [2,5])line(x,6,x+1,3,a)
+      break
+    }
+    case 'serpent': case 'hydra': {
+      for(let j=0;j<3;j++){
+        line(-7+j*3,3+j*2,6-j,2+j*2,d,2)
+        line(-7+j*3,4+j*2,6-j,3+j*2,p)
+      }
+      const necks=kind==='serpent'?[4]:c.dex===68?[-5,5]:[-7,0,6]
+      for(const u of necks){
+        const y=Math.abs(u)<5?17:12
+        line(0,5,u-2,10,s,2)
+        line(u-2,10,u,y,metal,1)
+        line(u-1,9,u+1,y,p)
+        jaws(u,y)
+      }
       break
     }
     default: throw Error('Unknown silhouette '+kind)
   }
-  if(c.dex>10){
-    const u=x-(large?10:6),v=y-(large?17:10)
-    if(c.guild) jewel(u,v,gold)
-    else if(c.art.palette==='G') leaf(u,v,-1,6)
-    else if(c.art.palette==='B') l(u,v,u-4,v+6,a,1)
-    else if(c.art.palette==='R') plume(u,v,1,8)
-    else if(c.art.palette==='U') o(u,v,2,2,a)
-    else jewel(u,v)
-  }
-  if(cast && i===2){
-    const u=size-4,v=y-12
-    l(u-3,v,u+2,v,glint)
-    l(u,v-4,u,v+4,glint)
+  // Colour the inner edge before closing the contour. Aged gold marks the guild.
+  if(c.guild)rune(-3,10,gold)
+  if(cast&&i===2) line(7,16,12,10,glint)
+  for(let y=1;y<size-1;y++)for(let x=1;x<size-1;x++){
+    const j=4*(x+y*size)
+    if(!b.data[j+3])continue
+    if(!b.data[j-4*size+3]||!b.data[j+7]&&x>size/2){
+      if(x>size/2||y<size/2)b.dot(x,y,(x+y+c.dex)%4?p:edge)
+    }
   }
   b.outline(ink)
-  if(hurt && i===0) for(let j=0;j<b.data.length;j+=4)
-    for(let k=0;k<3;k++) b.data[j+k]=(b.data[j+k]+255)>>1
+  if(hurt&&i===0)for(let j=0;j<b.data.length;j+=4){
+    if(!b.data[j+3]||b.data[j]===8)continue
+    for(let k=0;k<3;k++)b.data[j+k]=(b.data[j+k]+255)>>1
+  }
   return b
 }
 for(const c of creatures){
@@ -325,8 +266,8 @@ for(const c of creatures){
   const size=sheets.Idle.w,portrait=canvas(40,40)
   const {dark,secondary}=colors.find(x=>x.id===c.art.palette).palette
   for(let y=0;y<40;y++) portrait.rect(0,y,40,1,mix(dark,secondary,y/48))
-  const scale=size===32?1.75:1.25
-  portrait.blit(frame(c,size,'Idle',0),Math.floor((40-size*scale)/2)-3,c.hovering?0:-4,scale)
+  const scale=48/size
+  portrait.blit(frame(c,size,'Idle',0),-4,c.hovering?0:-3,scale)
   save(path+'portrait.png',portrait)
 }
 finish()

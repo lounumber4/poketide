@@ -14,7 +14,7 @@ One folder per permanent numeric dex. Use the spelling and case below. The folde
 ## Layout and rendering
 
 - Use RGBA PNG with a transparent background for sheets. Place one animation in each file. Frames run left to right without gutters, margins between cells, packing rotation or resampling. The portrait may have an opaque backdrop. Use integer pixels, a one-pixel dark outline and a small light source above the left shoulder. Keep the eyes legible at native size.
-- Use 32 × 32 cells for small art and 48 × 48 for large. For future hand-authored sheets, use multiples of eight and allow space for horns, wings and cast effects. The image is exactly w × n pixels wide and h × r high. The compiler divides the PNG header dimensions by the declared frame and row counts and checks optional explicit w and h.
+- Target 48 × 48 for bespoke poses. Placeholder cells use 32 × 32 for small bodies and 48 × 48 for large. For future hand-authored sheets, use multiples of eight and allow space for horns, wings and cast effects. The image is exactly w × n pixels wide and h × r high. The compiler divides the PNG header dimensions by the declared frame and row counts and checks optional explicit w and h.
 - Single-row art faces right. Direction indices 5, 6 and 7 mirror the frame about the foot anchor. Directions 1, 2 and 3 face right. Directions 0 and 4 retain the last horizontal facing. For symmetric or direction-independent artwork set `art.fl` to 0. Eight-row sheets never mirror. Row order is down, down-right, right, up-right, up, up-left, left, down-left. Other row counts are invalid.
 - Anchors ax and ay are measured from the top left inside the cell. Half pixels are valid. Generated anchors are (16, 29) and (24, 45). The world draws two units per art pixel before scaling. Align the weight-bearing foot to the same point across all frames. Preserve this point below a hovering body. Shadows are separate, controlled by shadow 0, 1 or 2. Set hovering for flight. Hit flashes and silhouettes use the same anchor.
 - Use the creature's palette from colors.json. Primary carries the silhouette, secondary shades it, accent picks out eyes or trim and dark separates overlapping limbs. Test on light and dark terrain. Avoid lettering, borrowed designs, watermarks and embedded UI.
@@ -31,7 +31,7 @@ Use [the processor](ART-PIPELINE.md) for a complete set. It stores a reproducibl
 |Hurt|3|4, 4, 4|
 |Faint|5|5, 5, 6, 6, 9|
 
-For generated art choose source `placeholder`, size `small` or `large`, the primary palette ID and a silhouette. Available shapes are fox, sentinel, ray, drake, wisp, oracle, raptor, brute, stag, ancient, knight, mage, skull, imp, mer, bird, bat, horse, lion, spider, shell, hydra, serpent, titan and colossus. The generator skips bespoke records entirely. Remove superseded files when changing sets. Document the creator, usage rights, edits and source of replacement assets separately.
+For generated art choose source `placeholder`, size `small` or `large`, the primary palette ID and a silhouette. Available shapes are knight, mage, skull, archer, imp, lich, angel, mer, wraith, titan, colossus, ancient, brute, bird, bat, dragon, sphinx, gargoyle, horse, stag, beast, claw, spider, serpent and hydra. The generator skips bespoke records entirely. Remove superseded files when changing sets. Document the creator, usage rights, edits and source of replacement assets separately.
 
 ## Review
 

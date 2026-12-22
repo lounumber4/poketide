@@ -2,7 +2,7 @@ import {load} from './schema.mjs'
 import {canvas,output,png,mix} from './pixel.mjs'
 const {colors,artifacts,world}=load()
 const {save,finish}=output('gen-placeholder-art.mjs')
-const ink='#10152f', white='#fff6d4',gold='#ffce6c'
+const ink='#090911', white='#fff3d2',gold='#c19454'
 function icon(i) {
   const b=canvas(32,32),{line:l,oval:o,poly,dot,rect:r}=b
   const {primary:p,secondary:s,accent:a,dark:d}=colors[i%6].palette
@@ -62,16 +62,16 @@ function landscape(plane,menu=false){
   const feature=plane.card.feature
   let state=3383+plane.id.length
   const random=n=>(state=state*16807%2147483647)%n
-  const sky=menu?'#f8a888':plane.card.sky
-  const deep=menu?'#171b4b':colors.find(c=>c.id===plane.color).palette.dark
+  const sky=menu?'#755070':plane.card.sky
+  const deep=menu?'#100d1e':mix(colors.find(c=>c.id===plane.color).palette.dark,ink,.55)
   for(let y=0;y<200;y++) r(0,y,360,1,mix(deep,sky,Math.min(1,Math.floor(y/4)*4/120)))
   for(let i=0;i<160;i++){
     const x=random(360),y=random(85)
     if(i%11===0){l(x-1,y,x+1,y,white);l(x,y-2,x,y+2,white)}
     else dot(x,y,mix(sky,white,random(10)/10))
   }
-  const sun=menu?230:265
-  for(const [radius,k] of [[34,.17],[29,.25],[24,.4],[20,.95]]) o(sun,79,radius,radius,mix(sky,white,k))
+  const sun=menu?245:242
+  for(const [radius,k] of [[34,.17],[29,.25],[24,.4],[20,.95]]) o(sun,66,radius,radius,mix(sky,white,k))
   for(let i=0;i<30;i++){
     const x=random(360),y=50+random(60),col=mix(sky,white,.19)
     r(x,y,8+random(32),2,col)
@@ -91,15 +91,27 @@ function landscape(plane,menu=false){
   function tower(x,y,w){
     r(x,y,w,135-y,stone)
     r(x+w-3,y,3,135-y,deep)
-    poly([[x-3,y],[x+w/2,y-22],[x+w+3,y]],ink)
-    for(let j=y+6;j<128;j+=10) r(x+3,j,2,4,gold)
+    poly([[x-3,y],[x+w/2,y-27],[x+w+3,y]],ink)
+    for(let j=y+6;j<128;j+=10) r(x+3,j,2,5,gold)
   }
   if(menu||feature==='arches'){
     for(const [x,y,w] of [[32,94,12],[48,81,14],[64,102,10],[81,92,8],[46,68,6],[284,97,10],[298,76,14],[315,88,8]]) tower(x,y,w)
+    // Rose window, nave and paired spires above the viaduct.
+    poly([[108,132],[108,80],[144,48],[180,80],[180,132]],deep)
+    for(const x of [101,172]) {
+      tower(x,52,15)
+      l(x+7,14,x+7,33,ink)
+      l(x+4,19,x+10,19,ink)
+    }
+    for(const radius of [13,11,8,3])o(144,79,radius,radius,radius%2?gold:stone)
+    for(let j=0;j<8;j++)l(144,79,144+Math.cos(j*Math.PI/4)*12,79+Math.sin(j*Math.PI/4)*12,deep)
     for(let i=0;i<5;i++){
       const x=80+40*i
       r(x,106,40,4,stone); r(x,106,5,34,stone)
-      for(let j=0;j<10;j++)r(x+5+j,110,1,10-j,stone)
+      for(let j=0;j<18;j++){
+        r(x+5+j,110,1,19-j,stone)
+        r(x+39-j,110,1,19-j,stone)
+      }
     }
   }
   if(feature==='volcano'){
@@ -107,16 +119,22 @@ function landscape(plane,menu=false){
     for(let i=0;i<5;i++) l(146+i*6,55,78+i*33,136,'#ff794c',2)
     for(let i=0;i<75;i++) dot(148+random(36),30+random(25),gold)
   }
-  if(feature==='spires') for(let i=0;i<16;i++) tower(random(330),75+random(45),6+random(7))
+  if(feature==='spires') for(let i=0;i<16;i++){
+    const x=random(330),y=75+random(45)
+    tower(x,y,6+random(7))
+    l(x+4,y-33,x+4,y-14,ink)
+    l(x,y-28,x+8,y-28,ink)
+  }
   if(feature==='isles') for(let i=0;i<6;i++){
     const x=random(340),y=62+random(46)
     poly([[x-19,y],[x+18,y],[x+3,y+24]],deep)
-    o(x,y,19,3,'#72cb96')
+    poly([[x-19,y],[x+6,y-25],[x+18,y],[x+32,132],[x-22,132]],stone)
+    l(x+6,y-25,x-19,y,'#6a98a4')
   }
   if(feature==='grove'){
     for(const x of [68,151,287]){
       l(x,139,x,81,deep,8)
-      for(let i=0;i<9;i++)o(x-22+random(48),56+random(36),22,17,i%2?stone:'#37956a')
+      for(let i=0;i<9;i++)o(x-22+random(48),56+random(36),22,17,i%2?stone:'#203934')
     }
   }
   for(let y=132;y<200;y++){

@@ -11,7 +11,9 @@
     "tools/denylist-mtg.txt",
     "tools/originality-allowlist.json",
     "CODEX_M1_PROMPT.md",
-    "CODEX_M2_PART1_PROMPT.md"
+    "CODEX_M2_PART1_PROMPT.md",
+    "CODEX_M2_GOTHIC_PIVOT.md",
+    "tools/denylist-gothic.txt"
   ],
   "exceptions": {
     "index.html": [

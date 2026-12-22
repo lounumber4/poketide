@@ -2,9 +2,9 @@
 
 PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original repository: [https://github.com/Mnilax/poketide](https://github.com/Mnilax/poketide)
 
-Choose a familiar and dodge a growing horde while your spells fire automatically. Bring Mana Shards home to unlock Sanctum upgrades and summon more companions. The game is single-player and saves progress in this browser.
+Lead a champion through five gothic planes and evade a growing horde while your spells fire automatically. Bring Mana Shards home to unlock Sanctum upgrades and summon more champions. The game is single-player and saves progress in this browser.
 
-Version 0.2 includes 114 familiars, 15 three-stage starter lines, ten guilds and 45 spells. Cycle the five starter cards or choose a surprise. Ascend at levels four and eight to collect new forms. Find the home planes of all 34 guild members and five Colorless companions in the Bestiary. Each plane guarantees a rank 4 or higher summon within eight pulls.
+Version 0.2 includes 114 creatures, 15 three-stage starter lines, ten guilds, 13 bosses and 45 spells. Cycle the five starter cards or choose a surprise. Ascend at levels four and eight to collect new forms. Find the home planes of all 34 guild members and five Colorless creatures in the Bestiary. Each plane guarantees a rank 4 or higher summon within eight pulls.
 
 ## Play locally
 
@@ -18,7 +18,7 @@ Edit the six files under [content](content/). Run `npm run build` to refresh art
 
 For custom creature art, see the [processing guide](docs/ART-PIPELINE.md) and [style guide](docs/ART-STYLE.md). Processing and the synthetic tests use Python 3.12 with Pillow. Playing and rebuilding checked-in assets only require Node.
 
-The five original starters have custom sprites. See the [pilot showcase](docs/art/m2-pilot-showcase.png), [battle capture](docs/art/m2-pilot-ingame.png) and [source log](art-raw/README.md). The other 109 familiars use generated placeholders.
+The five original starters have custom sprites. See the [pilot showcase](docs/art/m2-pilot-showcase.png), [battle capture](docs/art/m2-pilot-ingame.png) and [source log](art-raw/README.md). The other 109 creatures use generated placeholders.
 
 ## Licensing
 

@@ -1,7 +1,7 @@
 G.I18n.register('en', {
   'eco.revived':'Rekindled!',
-  'choose':'Choose your first familiar',
-  'pick':'Choose a familiar',
+  'choose':'Choose your first champion',
+  'pick':'Choose a champion',
   'level':'Level {0}',
   'plane':'Enter a plane',
   'shop':'The Relic Shop',
@@ -12,7 +12,7 @@ G.I18n.register('en', {
   'summon':'Summoning pools',
   'missions':'Missions',
   'credits':'Credits',
-  'over':'Journey ended',
+  'over':'The watch has fallen',
   'win':'Reckoning survived',
   'hint':'Move with WASD, arrows, a stick or a drag. Spells fire automatically.'
 })

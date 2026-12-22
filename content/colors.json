@@ -5,13 +5,13 @@
       "name": "White",
       "mana": "plains",
       "palette": {
-        "primary": "#ffdf83",
-        "secondary": "#c58245",
-        "accent": "#fffbd7",
-        "dark": "#65384b"
+        "primary": "#e3c88e",
+        "secondary": "#947347",
+        "accent": "#fff9df",
+        "dark": "#252438"
       },
       "glyph": "✦",
-      "tagline": "Keep the vow",
+      "tagline": "Keep the vigil",
       "plane": "plains",
       "keywords": [
         "Vigilance",
@@ -19,7 +19,7 @@
       ],
       "strong": {
         "U": "Breakwaters contain the tide",
-        "B": "Sunlight cleanses the bog"
+        "B": "Holy light sears the restless dead"
       }
     },
     {
@@ -27,13 +27,13 @@
       "name": "Blue",
       "mana": "islands",
       "palette": {
-        "primary": "#56ccff",
-        "secondary": "#4175cd",
-        "accent": "#c5ffff",
-        "dark": "#202955"
+        "primary": "#66c6eb",
+        "secondary": "#354675",
+        "accent": "#c2fbff",
+        "dark": "#14192f"
       },
       "glyph": "◈",
-      "tagline": "Turn the current",
+      "tagline": "Bind the storm",
       "plane": "tides",
       "keywords": [
         "Flying",
@@ -49,13 +49,13 @@
       "name": "Black",
       "mana": "swamp",
       "palette": {
-        "primary": "#cd96ff",
-        "secondary": "#8654ae",
-        "accent": "#ffc4e7",
-        "dark": "#34224e"
+        "primary": "#c095ec",
+        "secondary": "#82263d",
+        "accent": "#fff0d0",
+        "dark": "#211426"
       },
       "glyph": "☾",
-      "tagline": "Drink the dusk",
+      "tagline": "Raise the fallen",
       "plane": "bog",
       "keywords": [
         "Deathtouch",
@@ -71,13 +71,13 @@
       "name": "Red",
       "mana": "mountain",
       "palette": {
-        "primary": "#ff795c",
-        "secondary": "#cc3442",
-        "accent": "#ffdf67",
-        "dark": "#5e2038"
+        "primary": "#ff8356",
+        "secondary": "#a83327",
+        "accent": "#ffe394",
+        "dark": "#301420"
       },
       "glyph": "▲",
-      "tagline": "Race the sparks",
+      "tagline": "Stoke the furnace",
       "plane": "peaks",
       "keywords": [
         "Haste",
@@ -93,13 +93,13 @@
       "name": "Green",
       "mana": "forest",
       "palette": {
-        "primary": "#74df9f",
-        "secondary": "#2d946c",
-        "accent": "#e1ff89",
-        "dark": "#174452"
+        "primary": "#7ec77e",
+        "secondary": "#346447",
+        "accent": "#dcff81",
+        "dark": "#13241e"
       },
       "glyph": "♠",
-      "tagline": "Outgrow the storm",
+      "tagline": "Wake the ancient wood",
       "plane": "wilds",
       "keywords": [
         "Trample",
@@ -115,13 +115,13 @@
       "name": "Colorless",
       "mana": "aether",
       "palette": {
-        "primary": "#cacbdc",
-        "secondary": "#8886ac",
-        "accent": "#ffffff",
-        "dark": "#36334a"
+        "primary": "#bfc6d9",
+        "secondary": "#56576e",
+        "accent": "#f4f6ff",
+        "dark": "#191922"
       },
       "glyph": "◇",
-      "tagline": "Shape raw aether",
+      "tagline": "Unmake the heavens",
       "plane": null,
       "keywords": [
         "Pierce"
@@ -132,62 +132,62 @@
   "guilds": [
     {
       "id": "WU",
-      "name": "Glasswake Court",
-      "motto": "A still harbour needs a watch.",
+      "name": "Court of the Frozen Vigil",
+      "motto": "No ship passes the ice without our blessing.",
       "mechanic": "Freeze lanes and restore health with each hit."
     },
     {
       "id": "UB",
-      "name": "Inkwell Divers",
-      "motto": "The deep remembers every debt.",
+      "name": "Order of the Drowned",
+      "motto": "We take the breath the sea is owed.",
       "mechanic": "Slow a chain of targets and siphon life."
     },
     {
       "id": "BR",
-      "name": "Soot Masque",
-      "motto": "Spend the last spark laughing.",
+      "name": "Masque of the Pyre",
+      "motto": "Every sentence ends in fire.",
       "mechanic": "Burn the crowd and finish wounded foes."
     },
     {
       "id": "RG",
-      "name": "Boulder Choir",
-      "motto": "Sing until the pass opens.",
+      "name": "Choir of the Fault",
+      "motto": "When stone breaks, the mountain sings.",
       "mechanic": "Scatter the pack with burning knockback."
     },
     {
       "id": "GW",
-      "name": "Hearthroot Circle",
-      "motto": "Leave a garden at every door.",
+      "name": "Thorn Abbey",
+      "motto": "The roots keep watch beneath the tomb.",
       "mechanic": "Plant a healing ring that pushes foes back."
     },
     {
       "id": "WB",
-      "name": "Pale Ledger",
-      "motto": "Return the breath you borrow.",
+      "name": "Tribunal of Ash",
+      "motto": "The dead still owe a tithe.",
       "mechanic": "Drain foes to raise a brief guard."
     },
     {
       "id": "UR",
-      "name": "Stormkiln Union",
-      "motto": "Cold hands make fierce glass.",
+      "name": "Storm Crucible",
+      "motto": "Bind the storm in a blade of glass.",
       "mechanic": "Chill and burn along one line."
     },
     {
       "id": "BG",
-      "name": "Mulch Parlour",
-      "motto": "We dine where a giant fell.",
+      "name": "Coven of the Black Harvest",
+      "motto": "The grave is fertile ground.",
       "mechanic": "Plant venom traps that feed their keeper."
     },
     {
       "id": "RW",
-      "name": "Bannerfall Guard",
-      "motto": "Catch the flag before it falls.",
+      "name": "Order of the Burnt Standard",
+      "motto": "Our banner burns until the walls fall.",
       "mechanic": "Rush through foes and mend on impact."
     },
     {
       "id": "GU",
-      "name": "Kelpwright Lodge",
-      "motto": "Grow a bridge from wave to wave.",
+      "name": "Lodge of the Drowned Wood",
+      "motto": "The forest reaches below the tide.",
       "mechanic": "Launch returning fronds with a chilling edge."
     }
   ]
