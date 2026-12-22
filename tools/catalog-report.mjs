@@ -66,9 +66,9 @@ assert.deepEqual(cast.filter(c=>c.starter).map(c=>c.ascension),[
 ])
 assert.equal(spells.length,45)
 assert.equal(cast.filter(c=>c.boss).length,13)
-// All five mono-colour rosters through Summerwell Dryad.
+// Five mono-colour rosters and the Allied Guilds through Goldleaf Unicorn.
 assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),
-  Array.from({length:75},(_,i)=>i+1))
+  Array.from({length:94},(_,i)=>i+1))
 for(const [keys,field,totals] of [
   [[1,2,3,4,5],'rarity',[18,22,27,34,13]],
   [[0,1,2,3,4,5],'tier',[17,22,16,12,26,21]],

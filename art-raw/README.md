@@ -2,6 +2,90 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 6 · Allied Guilds complete
+
+On 22 December 2026 I generated all 19 standalone forms in dex order, one per request. The [roster](../docs/art/m2-wave6-allied-guilds.png) groups them by guild. The [tracker](batch-status.json) now lists 94 bespoke creatures and 20 placeholders. Each name links to the source and each title to its exact prompt. The [manifest](manifest.json) records all 29 calls, including the nine throttled requests. The tool returned 20 images and I kept 19.
+
+|Dex|Guild|Name · title|Archetype · size · role|Calls|Limit · motion|Review|
+|---:|---|---|---|---:|---|---|
+|76|WU|[Skycourt Knight](skycourt-knight.png) · [Guardian of the High Pier](skycourt-knight.prompt.txt)|knight · small · shielder|1|36 px · swept|Gold spear, sapphire cloak and the frost edge of a broad shield define the guard. The front foot meets the shield, so the rear foot leads the step.|
+|77|WU|[Skycourt Angel](skycourt-angel.png) · [Mercy Above the Shoals](skycourt-angel.prompt.txt)|angel · small · healer|2|35 px · swept|The second staff encloses a bright blue crystal. The swept wing clears the staff and a trailing boot blends into the hem.|
+|78|WU|[Sunprism Sphinx](sunprism-sphinx.png) · [Judge of the Sound](sunprism-sphinx.prompt.txt)|sphinx · large · beamer|1|36 px · flight|Blue flight feathers frame the pale lion. The solar beam reads as a short bright line at the circlet.|
+|79|WU|[Breakwater Sentinel](breakwater-sentinel.png) · [Pillar of the Port](breakwater-sentinel.prompt.txt)|sentinel · large · tank|2|36 px · heavy|Three gold bars separate each dark gate. I confined the heavy stride to the legs to keep the gates intact. Chain links merge at this scale.|
+|80|UB|[Blackwake Merfolk](blackwake-merfolk.png) · [Scout of the Last Fleet](blackwake-merfolk.prompt.txt)|merfolk · small · chase|1|36 px · fin-left|A pale hook and blue-green fluke bracket the scout. The curled tail comes close to the harpoon hand.|
+|81|UB|[Reef Necromancer](reef-necromancer.png) · [Pilot of the Drowned](reef-necromancer.prompt.txt)|necromancer · large · summoner|1|36 px · fin-left|The hood and attached cyan plume stand out against the indigo tail. The shell spiral reduces to a curved horn.|
+|82|UB|[Inkchart Wizard](inkchart-wizard.png) · [Navigator of the Narrows](inkchart-wizard.prompt.txt)|wizard · large · zoner|1|36 px · fin-left|A blue star anchors the brass astrolabe. The sleeve trails in a wave, with the fingertips against the rim.|
+|83|UB|[Trenchsong Siren](trenchsong-siren.png) · [Voice of the Undertow](trenchsong-siren.prompt.txt)|siren · large · ranged|1|35 px · swept|Pale hair cuts across the fin wing. A small blue spiral flashes at the mouth. The outstretched fingers merge.|
+|84|BR|[Pitforge Imp](pitforge-imp.png) · [The Leaping Brand](pitforge-imp.prompt.txt)|imp · small · jumper|3|35 px · bound|The powder flame and curved black horns stand clear of each other. I changed the small green shoulder emblem to a hot amber brand at sprite size.|
+|85|BR|[Emberwing Harpy](emberwing-harpy.png) · [The Crimson Updraft](emberwing-harpy.prompt.txt)|harpy · small · fan|1|35 px · membrane|Two ember-edged wings lift together. The trailing feathers overlap the lower wing and the gold talons separate below.|
+|86|BR|[Ironmaw Demon](ironmaw-demon.png) · [Warlord of the Kilns](ironmaw-demon.prompt.txt)|demon · large · bomber|1|36 px · heavy|Tusks and a white-hot ladle stand out against iron plate. The horns crowd the small helm, so I picked out the eye and brow.|
+|87|BR|[Ashmane Nightmare](ashmane-nightmare.png) · [Charger of the Rift](ashmane-nightmare.prompt.txt)|nightmare · large · charger|1|36 px · swept|Four lit hooves cycle above the ground under a swept mane. The inner pair come close on the inward beat.|
+|88|RG|[Crater Manticore](crater-manticore.png) · [Ambush at the Rim](crater-manticore.prompt.txt)|manticore · small · jumper|2|35 px · bound|The raised barb curves toward the green wing. Amber eyes and ivory fangs pick the face out of the red mane.|
+|89|RG|[Scoria War Boar](scoria-war-boar.png) · [Tusks of the Landslide](scoria-war-boar.prompt.txt)|boar · small · charger|1|35 px · standard|Jade bristles break the red ridge. The near tusk dominates the pair in the lowered charge.|
+|90|RG|[Pinecrest Giant](pinecrest-giant.png) · [Shield of the Foothills](pinecrest-giant.prompt.txt)|giant · large · tank|1|37 px · heavy|The planted legs carry a broad rock mantle. Two evergreens merge at the shoulder and one fist meets the beard.|
+|91|RG|[Faultline Serpent](faultline-serpent.png) · [Wrath Under Stone](faultline-serpent.prompt.txt)|serpent · large · zoner|3|37 px · coil|The red throat bends against the green coil. The narrow fang shows best in the portrait. The base stays fixed through Walk.|
+|92|GW|[Oakbanner Paladin](oakbanner-paladin.png) · [Rider of the Green Road](oakbanner-paladin.prompt.txt)|paladin · small · chase|1|36 px · swept|The banner and green tabard break up the ivory armour. Only the rear boot steps to keep the spear straight.|
+|93|GW|[Verdant Seraph](verdant-seraph.png) · [Wings of Spring](verdant-seraph.prompt.txt)|angel · large · healer|2|35 px · spread|Gold edges and white blossoms distinguish the emerald wings. Fine vines become points of light.|
+|94|GW|[Goldleaf Unicorn](goldleaf-unicorn.png) · [Crown of the Sanctuary](goldleaf-unicorn.prompt.txt)|unicorn · large · shielder|3|36 px · standard|A flowering arch frames the gold horn. The leaves crowd one ear, but the raised hoof stays distinct.|
+
+**Quality retry.** The first Skycourt Angel (#77) had detached drops above and below the staff head. I requested a single enclosed rain crystal and kept the second image. Each other creature used its first returned image.
+
+**Transient throttles.** Each request below returned no image. I waited 15 seconds and repeated the same prompt after each failure. I allowed at least five seconds before moving to the next creature after each affected group of attempts. All six creatures succeeded within two retries. No hard quota was reached.
+
+#79, request 1. Retried after 15 seconds. Request 2 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 800. Please try again in 42ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#84, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 778. Please try again in 65ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#84, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 778. Please try again in 40ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#88, request 1. Retried after 15 seconds. Request 2 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 789. Please try again in 211ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#91, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 782. Please try again in 180ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#91, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 782. Please try again in 434ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#93, request 1. Retried after 15 seconds. Request 2 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 800. Please try again in 43ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#94, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 820. Please try again in 358ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#94, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 820. Please try again in 627ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
 ## Wave 5b · Mono-Green complete
 
 On 22 December 2026 I reviewed Emerald Hydra, the other pilots and the four previous Green creatures, then generated #66–75 in dex order. I compared the Elmvale and Oakrun stages at source and sprite size before each next stage. The [current roster](../docs/art/m2-wave5-green.png) contains all 15 Green forms. All five mono-colour groups are complete. The [tracker](batch-status.json) lists 75 bespoke creatures and 39 placeholders across the catalog. Wave 5 below records the earlier stop.

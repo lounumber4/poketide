@@ -5,14 +5,15 @@ import {load} from './schema.mjs'
 import {sheetsFor} from './art-contract.mjs'
 
 // A partial wave must explicitly account for every remaining placeholder.
-export async function roster({color, name, plane, title, wave, groups, width = 2112, remaining = []}) {
-  const cast = load().creatures.filter(c => c.colors.join('') === color)
-  assert.equal(cast.length, 15)
+export async function roster({color, pairs, name, plane, title, wave, groups, width = 2112, remaining = []}) {
+  const cast = load().creatures.filter(c => pairs ? pairs.includes(c.guild) : c.colors.join('') === color)
+  if (!pairs) assert.equal(cast.length, 15)
   assert.deepEqual(cast.filter(c => c.art.source !== 'bespoke').map(c => c.dex), remaining)
   assert.deepEqual(groups.flatMap(([,ids]) => ids).sort((a,b) => a-b), cast.map(c => c.dex))
   const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;')
 
-  function panel(dex) {
+  const accents = {W:'#ffe6ac',U:'#73caff',B:'#c8a0ff',R:'#ff8660',G:'#71e6a0'}
+  function panel(dex, pair) {
     const {name, title, archetype, role, ascension, art} = cast.find(c => c.dex === dex)
     const path = 'assets/creatures/'+dex+'/'
     function strip(action) {
@@ -26,10 +27,12 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
       return `<figure><img src="${path+action}.png" width="${3*w*n}" height="${3*h}" alt="${action}"></figure>`
     }
     const stage = ascension.indexOf(dex)+1
+    const badge = pair ? `<strong><i>${pair[0]}</i><i>${pair[1]}</i></strong> ${art.size}` :
+      `<b>◆</b> ${ascension.length === 1 ? 'Solo · ' : ''}Stage ${stage} / ${ascension.length}`
     return `<article>
       <img class="bust" src="${path}portrait.png" width="160" height="160" alt="">
       <div class="info">
-        <label>#${String(dex).padStart(3,'0')} <b>◆</b> ${ascension.length === 1 ? 'Solo · ' : ''}Stage ${stage} / ${ascension.length}</label>
+        <label>#${String(dex).padStart(3,'0')} ${badge}</label>
         <h2>${esc(name)}</h2>
         <p>${esc(title)}</p>
         <small>${esc(archetype)} &nbsp; · &nbsp; ${esc(role)}</small>
@@ -38,19 +41,20 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     </article>`
   }
 
-  function group([name, ids], index) {
+  function group([name, ids, pair], index) {
     const line = cast.find(c => c.dex === ids[0]).ascension
     const attacks = [...new Set(ids.map(d => remaining.includes(d) ? '05' : '06'))].sort().join(' / ')
     if (line.length > 1) assert.deepEqual(line, ids)
-    return `<section><div class="head">
-      <h3>0${index+1} &nbsp; / &nbsp; ${name}</h3>
-      <label>${line.length > 1 ? 'Ascension &nbsp; '+ids.join(' &nbsp;→&nbsp; ') : 'Standalone'}</label>
+    const style = pair ? `class="guild" style="--first:${accents[pair[0]]};--second:${accents[pair[1]]}"` : ''
+    return `<section ${style}><div class="head">
+      <h3>${pair || '0'+(index+1)} &nbsp; / &nbsp; ${esc(name)}</h3>
+      <label>${pair ? ids.length+' forms' : line.length > 1 ? 'Ascension &nbsp; '+ids.join(' &nbsp;→&nbsp; ') : 'Standalone'}</label>
       <label>Idle <span>04 frames</span></label>
       <label>Attack <span>${attacks} frames</span></label>
-    </div>${ids.map(panel).join('')}</section>`
+    </div>${ids.map(d => panel(d,pair)).join('')}</section>`
   }
 
-  const html = `<!doctype html><html lang="en" data-color="${color}"><meta charset="utf-8">
+  const html = `<!doctype html><html lang="en" data-color="${color ?? 'guilds'}"><meta charset="utf-8">
   <title>ManaTide · ${title}</title>
   <style>
     @font-face{font-family:Pixel;src:url(assets/fonts/PixelifyPS-700.ttf)}
@@ -82,6 +86,14 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     figure{background:repeating-linear-gradient(90deg,#1d2639 0 143px,#3e4454 143px 144px);outline:1px solid #3e4454}
     figure:last-child{background:repeating-linear-gradient(90deg,#262637 0 143px,#494354 143px 144px);outline-color:#494354}
     footer{border-top:1px solid #816743;margin-top:30px;padding-top:21px}
+    .guild .head h3,.guild .head label:nth-of-type(2){color:var(--first)}
+    .guild label{color:var(--second)}
+    .guild article{background:linear-gradient(105deg,color-mix(in srgb,var(--first) 14%,#101421),#171e2d 36%,color-mix(in srgb,var(--second) 8%,#0b1020));box-shadow:none}
+    .guild .bust{outline-color:var(--first);background:radial-gradient(color-mix(in srgb,var(--second) 28%,#192037),#1a2031)}
+    .guild .info label{display:flex;align-items:center;gap:14px}
+    strong{display:inline-flex;color:#0d1220;font:21px Pixel;letter-spacing:0}
+    i{font-style:normal;width:30px;line-height:26px;text-align:center;background:var(--first)}
+    i+i{background:var(--second)}
     [data-color="G"] {
       body{background:#091715}
       h1 em,.head h3{color:#85e4a6}
@@ -105,7 +117,8 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     }
   </style>
   <header><h1><em>ManaTide</em> <b>◆</b> ${title}</h1>
-  <aside><label>Art wave ${String(wave).padStart(2,'0')} &nbsp; / &nbsp; Mono-${name}</label><p>${remaining.length ?
+  <aside><label>Art wave ${String(wave).padStart(2,'0')} &nbsp; / &nbsp; ${pairs ? 'Dual-colour' : 'Mono-'+name}</label><p>${pairs ?
+    cast.length+' standalone forms &nbsp; · &nbsp; '+groups.length+' guilds' : remaining.length ?
     `15 creatures &nbsp; · &nbsp; ${cast.length-remaining.length} bespoke &nbsp; · &nbsp; ${remaining.length} placeholders` :
     '15 creatures &nbsp; · &nbsp; 3 ascension lines &nbsp; · &nbsp; 6 standalone forms'}</p></aside></header>
   ${groups.map(group).join('')}
@@ -122,10 +135,11 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
       await Promise.all([...document.images].map(im => im.decode()))
       await document.fonts.ready
       const labels = document.body.innerText.match(/placeholder/gi) || []
-      if (labels.length !== ${remaining.length} || document.querySelectorAll('article').length !== 15)
+      if (labels.length !== ${remaining.length} || document.querySelectorAll('article').length !== ${cast.length} ||
+          document.querySelectorAll('.guild strong').length !== ${pairs ? cast.length : 0})
         throw Error('Unexpected roster or placeholder count')
       const rect = el => el.getBoundingClientRect()
-      if (document.images.length !== 45 || document.body.scrollWidth > innerWidth ||
+      if (document.images.length !== ${3*cast.length} || document.body.scrollWidth > innerWidth ||
           [...document.querySelectorAll('.info,h2,.head label')].some(el => el.scrollWidth > el.clientWidth) ||
           [...document.querySelectorAll('.head')].some(el =>
             rect(el.querySelector('h3')).right + 12 > rect(el.querySelector('label')).left))
@@ -134,7 +148,7 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
             [el.innerText,rect(el.querySelector('label')).left - rect(el.querySelector('h3')).right])}))
       return Math.ceil(rect(document.body).height)
     })()`)
-    console.log('Verified 15 rows, 45 decoded images and',remaining.length,'placeholder labels')
+    console.log('Verified',cast.length,'rows,',3*cast.length,'decoded images and',remaining.length,'placeholder labels')
     for (const scale of [2,1]) {
       await size(height, scale)
       await wait(150)
@@ -142,7 +156,7 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
       const png = Buffer.from(data,'base64')
       assert.equal(png.readUInt32BE(16), width*scale)
       assert.equal(png.readUInt32BE(20), height*scale)
-      const file = `m2-wave${wave}-${name.toLowerCase()}`+(scale === 2 ? '' : '-review')+'.png'
+      const file = `m2-wave${wave}-${name.toLowerCase().replaceAll(' ','-')}`+(scale === 2 ? '' : '-review')+'.png'
       writeFileSync('artifacts/'+file,png)
       if (scale === 2) {
         mkdirSync('docs/art',{recursive:true})

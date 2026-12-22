@@ -30,6 +30,8 @@ For fine adjustments, add `art.options.details.body` or `art.options.details.por
 
 The five single-row actions use foot-relative coordinates. Ground stride alternates the lower halves. Flying bodies bob and lean. Two wind-up beats lead into a lunge and a three-frame coloured crescent. Hurt lights the fill and leaves the ink intact. Faint slumps, tips and sheds sparks above a held body. Broad beasts tip less to keep the head above the ground. The game uses the authored Hurt and Faint cells without a second white overlay.
 
+For a concentrated spell, use `--flare COLUMN ROW` to replace the crescent with a three-beat flash. Measure from the outlined pose’s upper left, starting at zero. Choose a solid pixel inside a bright feature such as a staff crystal or conch. The flash follows that point through the lunge and sends a short ray to the right on the middle beat. Check that the point survives the crouch and that the flash clears the cell edge. Use only one of flare, bow or roots.
+
 For sunlit art, `--exposure` (0.75–1.5) gives the centre of each sampled pixel more weight than the highlight, then scales the lit body colours. The portrait uses the same sampling weight at a fixed exposure of 1.06. Leaving the option absent keeps the original highlight bias and 1.22 body exposure. Compare bright armour and the small gaps between heads before placing accents.
 
 Choose `--motion feathers` for wings trailing left, `spread` for high wings on both sides of a central head, `flight` for a low winged quadruped with a tail, or `necks` for three staggered heads with the tallest at centre. The wing offset diminishes at the shoulder. The outside heads lean against the middle head. Use `--motion standard` for a neutral pose.
@@ -46,7 +48,9 @@ For swimmers, choose `--motion fin-left` for a fluke trailing on the left of the
 
 For a planted staff, shield or spear, use `--stride-range START STOP` to limit the ground step to the columns containing the feet. Count from zero at the left of the outlined pose and exclude the stop column. The default covers the full width. Check every Idle, Walk and Attack frame for seams after changing the framing.
 
-For four groups of feet, use `--leg-splits A B C` to mark three gaps in the same coordinates, inside the stride range. The processor measures each group from its lowest pixel so a raised foreleg can still move. Diagonal pairs reach and lift together. Check the leg outlines at both extremes and keep tails, tusks and equipment outside the step. Use `--motion bound` for a running leap or `swept` to add movement to a high mane or trailing cloak.
+For four groups of feet, use `--leg-splits A B C` to mark three gaps in the same coordinates, inside the stride range. The processor measures each group from its lowest pixel so a raised foreleg can still move. Diagonal pairs reach and lift together. Check the leg outlines at both extremes and keep tails, tusks and equipment outside the step. Use `--motion bound` for a running leap or `swept` to add movement to a high mane or trailing cloak. On hovering creatures such as Ashmane Nightmare, explicit leg splits animate the hooves above the shadow.
+
+Use `--motion heavy` for a broad stance. The body compresses by two pixels on each footfall and keeps its weight on the ground. Set `--stride-range` inside hanging equipment, as on Breakwater Sentinel. For a coiled serpent, `--motion coil` bends the head and neck in opposite directions while the lower coil stays planted during Walk.
 
 Use `--motion scuttle` with three leg splits for alternating rows of spider legs. Keep feet linked by a thread in one group. Check the silk during the deepest crouch. For a shielding tree, `--motion bough` raises and lowers the upper right branches while leaving the trunk planted. For a caster with a staff on the right, `--motion roots` grows three shoots from the ground during Attack. Check that the shoots meet the staff and restrict the stride to free feet.
 
@@ -61,7 +65,7 @@ Use `--motion scuttle` with three leg splits for alternating rows of spider legs
 
 Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count every returned image in `imagesGenerated`, including replacements. Include requests that produced no image in the attempt count and record the reason for each retry. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
 
-For Wave 5b, wait 15 seconds after a transient per-minute throttle and retry the same request up to three times per creature. Allow at least five seconds before the next creature after a throttle. Log each failure and retry in the raw log. Count these in `throttleRetries` separately from the single targeted quality retry allowed per creature.
+For Waves 5b and 6, wait 15 seconds after a transient per-minute throttle and retry the same request up to three times per creature. Allow at least five seconds before the next creature after a throttle. Log each failure and retry in the raw log. Count these in `throttleRetries` separately from the single targeted quality retry allowed per creature.
 
 Stop on a hard quota, a wait measured in minutes or hours, or three failed retries on one creature. Finish processing saved sources, record `quota-stopped` and copy the exact message into `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. When resuming, compare the pending IDs with the live art flags and later waves. Verify completed hashes, process any pending source first and skip approved creatures. Preserve the earlier record when appending a continuation. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
 
@@ -75,8 +79,11 @@ After building, run the matching command in local Chrome and review the whole co
 |4|[Red](art/m2-wave4-red.png)|`node tools/red-roster.mjs`|
 |5|Green, 5 of 15 at the first stop|See Wave 5b for the current sheet|
 |5b|[Green, 15 of 15](art/m2-wave5-green.png)|`node tools/green-roster.mjs`|
+|6|[Allied Guilds, 19 of 19](art/m2-wave6-allied-guilds.png)|`node tools/allied-guilds-roster.mjs`|
 
-Wave 5 added #10 and #63–65 before a throttle at #66. Wave 5b finished #66–75. The Green sheet includes Emerald Hydra (#9) and checks for 15 entries with zero placeholder labels. All five mono-colour rosters are complete. Of 114 creatures, 75 have bespoke art and 39 still use placeholders (34 guild members and five Colorless creatures).
+Wave 5 added #10 and #63–65 before a throttle at #66. Wave 5b finished #66–75. The Green sheet includes Emerald Hydra (#9) and checks for 15 entries with zero placeholder labels. All five mono-colour rosters are complete.
+
+Wave 6 added the 19 standalone forms from Skycourt Knight (#76) through Goldleaf Unicorn (#94). The roster checks the five pairs (WU, UB, BR, RG and GW), 19 badges, 57 decoded images and zero placeholder labels. Of 114 creatures, 94 have bespoke art. The 15 Enemy Guilds members and five Colorless creatures still use placeholders.
 
 ## Pilot findings and evidence
 

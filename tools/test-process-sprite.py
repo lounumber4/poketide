@@ -200,6 +200,21 @@ class Processor(unittest.TestCase):
             self.assertLess(spread[0][0]-spread[1][0], rest[0][0]-rest[1][0])
         self.run_cli("--dex", "17", "--neck-splits", "22", "10", "9", success=False)
 
+    def test_flare_follows_lunge_and_recovers(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        ImageDraw.Draw(img).rectangle((10, 10, 309, 309), "green")
+        img.save(self.source)
+        self.run_cli("--dex", "17", "--subject-size", "30", "--flare", "27", "10")
+        self.validate()
+        with Image.open(self.dest/"Attack.png") as sheet, Image.open(self.dest/"Idle.png") as idle:
+            light = (255, 252, 227, 255)
+            for beat, x, y in [(2, 38, 22), (3, 39, 21), (4, 38, 24)]:
+                self.assertEqual(sheet.getpixel((beat*48+x, y)), light)
+            self.assertEqual(sheet.getpixel((3*48+46, 21)), light)
+            self.assertEqual(sheet.crop((5*48, 0, 6*48, 48)).tobytes(), idle.crop((0, 0, 48, 48)).tobytes())
+        self.run_cli("--dex", "17", "--flare", "0", "0", success=False)
+        self.run_cli("--dex", "17", "--motion", "roots", success=False)
+
     def test_bow_release_and_recovery(self):
         self.fixture()
         self.run_cli("--dex", "17", "--subject-size", "32", "--bow", "15", "12", "22", "3", "24", "27")
@@ -322,6 +337,36 @@ class Processor(unittest.TestCase):
                 self.assertEqual(lunge.getbbox()[3], 41 if motion == "bound" else 44)
         self.run_cli("--dex", "17", "--leg-splits", "8", "8", "24", success=False)
         self.run_cli("--dex", "17", "--stride-range", "9", "30", success=False)
+
+        cast = json.loads(self.catalog.read_text())
+        cast[0]["hovering"] = True
+        self.catalog.write_text(json.dumps(cast), encoding="utf8")
+        self.run_cli("--dex", "17", "--motion", "swept", "--leg-splits", "8", "16", "24")
+        self.validate()
+        with Image.open(self.dest/"Walk.png") as sheet:
+            self.assertEqual(sheet.getbbox()[3], 42)
+            for beat, expected in [(0, [0, 3]), (3, [1, 2])]:
+                frame = sheet.crop((48*beat, 0, 48*beat+48, 48))
+                self.assertEqual([i for i in range(4) if frame.crop((8+i*8, 41, 16+i*8, 42)).getbbox()], expected)
+
+    def test_heavy_and_coiled_walks(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        ImageDraw.Draw(img).rectangle((10, 10, 309, 309), "green")
+        img.save(self.source)
+        for motion in ("heavy", "coil"):
+            self.run_cli("--dex", "17", "--subject-size", "30", "--motion", motion)
+            self.validate()
+            with Image.open(self.dest/"Walk.png") as sheet:
+                cells = [sheet.crop((48*i, 0, 48*i+48, 48)) for i in range(6)]
+            self.assertEqual({c.getbbox()[3] for c in cells}, {45})
+            if motion == "heavy":
+                self.assertEqual([c.getbbox()[1] for c in cells], [15, 14, 13]*2)
+            else:
+                self.assertEqual(len({c.crop((0, 39, 48, 45)).tobytes() for c in cells}), 1)
+                def left(i, y):
+                    return cells[i].crop((0, y, 48, y+1)).getbbox()[0]
+                self.assertLess(left(0, 14), left(3, 14))
+                self.assertGreater(left(0, 25), left(3, 25))
 
     def test_branch_lifts_on_right_and_roots_grow(self):
         img = Image.new("RGB", (320, 320), "magenta")

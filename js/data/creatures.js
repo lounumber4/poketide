@@ -14594,10 +14594,137 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.f6f6295464'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "W",
       "silhouette": "knight",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.372,
+          0.108,
+          0.717,
+          0.454
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 0.99,
+        "strideRange": [
+          8,
+          19
+        ],
+        "details": {
+          "body": [
+            [
+              19,
+              11,
+              [
+                "###",
+                ".*#"
+              ]
+            ],
+            [
+              30,
+              20,
+              [
+                "*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              20,
+              20,
+              [
+                "###",
+                ".####"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14642,10 +14769,137 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.165ab0b02f'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "W",
       "silhouette": "angel",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.481,
+          0.133,
+          0.736,
+          0.389
+        ],
+        "subjectSize": 35,
+        "motion": "swept",
+        "exposure": 1.02,
+        "flare": [
+          31,
+          7
+        ],
+        "details": {
+          "body": [
+            [
+              22,
+              9,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              21,
+              12,
+              [
+                "##",
+                ".#*#"
+              ]
+            ],
+            [
+              24,
+              17,
+              [
+                "##"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14690,10 +14944,145 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.1fb5bc52e6'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "W",
       "silhouette": "sphinx",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.633,
+          0.212,
+          0.956,
+          0.578
+        ],
+        "subjectSize": 36,
+        "motion": "flight",
+        "exposure": 1.01,
+        "flare": [
+          31,
+          11
+        ],
+        "details": {
+          "body": [
+            [
+              27,
+              12,
+              [
+                "###",
+                ".*#"
+              ]
+            ],
+            [
+              31,
+              11,
+              [
+                "****"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              18,
+              13,
+              [
+                "##",
+                ".###",
+                ".*#"
+              ]
+            ],
+            [
+              22,
+              18,
+              [
+                "#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 34
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14738,10 +15127,160 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.ff1396c396'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "W",
       "silhouette": "colossus",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.365,
+          0,
+          0.686,
+          0.367
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 0.97,
+        "strideRange": [
+          10,
+          27
+        ],
+        "details": {
+          "body": [
+            [
+              20,
+              5,
+              [
+                "###",
+                "**#"
+              ]
+            ],
+            [
+              3,
+              20,
+              [
+                "!.!.!",
+                "!.!.!",
+                "!.!.!",
+                "!.!.!",
+                "!.!.!",
+                "!.!.!"
+              ]
+            ],
+            [
+              29,
+              20,
+              [
+                "!.!.!",
+                "!.!.!",
+                "!.!.!",
+                "!.!.!",
+                "!.!.!",
+                "!.!.!"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              9,
+              [
+                "#"
+              ]
+            ],
+            [
+              20,
+              13,
+              [
+                "########"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 34
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14786,10 +15325,141 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.30d1cf67ae'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "U",
       "silhouette": "mer",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.456,
+          0.004,
+          0.775,
+          0.394
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.28,
+        "details": {
+          "body": [
+            [
+              25,
+              6,
+              [
+                "###",
+                ".+#"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              8,
+              18,
+              [
+                "##"
+              ]
+            ],
+            [
+              26,
+              17,
+              [
+                "##",
+                ".###",
+                "..+*#"
+              ]
+            ],
+            [
+              29,
+              24,
+              [
+                "##"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 31
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14834,10 +15504,131 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.46b7f0b02e'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "U",
       "silhouette": "mer",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.322,
+          0.137,
+          0.584,
+          0.415
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.18,
+        "flare": [
+          34,
+          4
+        ],
+        "details": {
+          "body": [
+            [
+              17,
+              9,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              21,
+              12,
+              [
+                "##",
+                ".###",
+                "..*+#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14882,10 +15673,139 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.f443b3c506'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "U",
       "silhouette": "wizard",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.284,
+          0.021,
+          0.631,
+          0.368
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.16,
+        "flare": [
+          32,
+          10
+        ],
+        "details": {
+          "body": [
+            [
+              18,
+              7,
+              [
+                "##",
+                ".+"
+              ]
+            ],
+            [
+              31,
+              9,
+              [
+                ".+",
+                "+*+",
+                ".+"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              21,
+              17,
+              [
+                "###",
+                ".##+"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14929,10 +15849,146 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.feeb066183'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "U",
       "silhouette": "siren",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.501,
+          0.147,
+          0.777,
+          0.419
+        ],
+        "subjectSize": 35,
+        "motion": "swept",
+        "exposure": 1.11,
+        "flare": [
+          32,
+          11
+        ],
+        "details": {
+          "body": [
+            [
+              24,
+              10,
+              [
+                "##",
+                ".+"
+              ]
+            ],
+            [
+              26,
+              12,
+              [
+                "#+++"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              18,
+              [
+                "##",
+                ".###",
+                "..+*#"
+              ]
+            ],
+            [
+              29,
+              22,
+              [
+                "##",
+                ".++"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -14976,10 +16032,182 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.efe9c2ada2'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "B",
       "silhouette": "imp",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.337,
+          0.005,
+          0.678,
+          0.406
+        ],
+        "subjectSize": 35,
+        "motion": "bound",
+        "exposure": 1.34,
+        "flare": [
+          32,
+          7
+        ],
+        "details": {
+          "body": [
+            [
+              21,
+              8,
+              [
+                "##",
+                ".!"
+              ]
+            ],
+            [
+              14,
+              10,
+              [
+                "!"
+              ]
+            ],
+            [
+              21,
+              18,
+              [
+                "!"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              29,
+              24,
+              [
+                "####",
+                ".#!*"
+              ]
+            ],
+            [
+              3,
+              22,
+              [
+                "....#",
+                "....#",
+                ".....!",
+                ".!...!",
+                ".!...*",
+                "#!*!!!",
+                ".#!!!.#",
+                "...!",
+                "...#"
+              ]
+            ],
+            [
+              10,
+              35,
+              [
+                "!",
+                "!"
+              ]
+            ],
+            [
+              30,
+              36,
+              [
+                "##"
+              ]
+            ],
+            [
+              32,
+              11,
+              [
+                "!",
+                "!"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 32
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15023,10 +16251,134 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.77f0fcfb21'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "B",
       "silhouette": "bird",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.449,
+          0.136,
+          0.701,
+          0.397
+        ],
+        "subjectSize": 35,
+        "motion": "membrane",
+        "exposure": 1.27,
+        "details": {
+          "body": [
+            [
+              22,
+              10,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              16,
+              [
+                "##",
+                ".###",
+                "..#!*#"
+              ]
+            ],
+            [
+              29,
+              22,
+              [
+                "##"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15071,10 +16423,141 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.d45dda06b6'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "B",
       "silhouette": "demon",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.329,
+          0,
+          0.648,
+          0.424
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 1.32,
+        "flare": [
+          33,
+          10
+        ],
+        "details": {
+          "body": [
+            [
+              18,
+              5,
+              [
+                "##.+",
+                ".!#",
+                "..#",
+                ".*#*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              20,
+              13,
+              [
+                ".+",
+                "+++",
+                ".+"
+              ]
+            ],
+            [
+              19,
+              16,
+              [
+                "###",
+                ".#!*#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 29
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15119,10 +16602,132 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.deaf44047b'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "B",
       "silhouette": "horse",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.609,
+          0.015,
+          0.935,
+          0.415
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "legSplits": [
+          12,
+          20,
+          27
+        ],
+        "exposure": 1.17,
+        "details": {
+          "body": [
+            [
+              29,
+              6,
+              [
+                "##",
+                ".!"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              22,
+              17,
+              [
+                "##",
+                ".###",
+                "..#!*#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 31
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15167,10 +16772,148 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.a5280a695c'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "R",
       "silhouette": "beast",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.606,
+          0.37,
+          1,
+          0.774
+        ],
+        "subjectSize": 35,
+        "motion": "bound",
+        "legSplits": [
+          10,
+          17,
+          26
+        ],
+        "exposure": 1.12,
+        "details": {
+          "body": [
+            [
+              31,
+              19,
+              [
+                "##",
+                ".!#"
+              ]
+            ],
+            [
+              32,
+              23,
+              [
+                "**",
+                "*#"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              27,
+              16,
+              [
+                "###",
+                ".####",
+                "..#!*#"
+              ]
+            ],
+            [
+              31,
+              24,
+              [
+                "*",
+                "*"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15215,10 +16958,136 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.b2ae230309'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "R",
       "silhouette": "boar",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.59,
+          0.22,
+          1,
+          0.752
+        ],
+        "subjectSize": 35,
+        "motion": "standard",
+        "legSplits": [
+          8,
+          14,
+          24
+        ],
+        "exposure": 1.22,
+        "strideRange": [
+          0,
+          33
+        ],
+        "details": {
+          "body": [
+            [
+              26,
+              13,
+              [
+                "##",
+                ".!#"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              15,
+              18,
+              [
+                "##",
+                ".####",
+                "..#!*#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 29
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15263,10 +17132,133 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.cbe01f7925'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "R",
       "silhouette": "giant",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.368,
+          0.067,
+          0.748,
+          0.423
+        ],
+        "subjectSize": 37,
+        "motion": "heavy",
+        "exposure": 1.09,
+        "details": {
+          "body": [
+            [
+              22,
+              7,
+              [
+                "##",
+                ".*#"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              23,
+              12,
+              [
+                "####",
+                ".##*#"
+              ]
+            ],
+            [
+              28,
+              16,
+              [
+                "###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 39
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15311,10 +17303,143 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.b7fcc97ced'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "R",
       "silhouette": "serpent",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.569,
+          0,
+          1,
+          0.404
+        ],
+        "subjectSize": 37,
+        "motion": "coil",
+        "exposure": 1.15,
+        "details": {
+          "body": [
+            [
+              30,
+              6,
+              [
+                "###",
+                ".+*#"
+              ]
+            ],
+            [
+              33,
+              9,
+              [
+                "*",
+                "*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              26,
+              14,
+              [
+                "####",
+                ".#!*#"
+              ]
+            ],
+            [
+              32,
+              19,
+              [
+                "*",
+                "*",
+                "*"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 39
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15359,10 +17484,137 @@ G.Creatures = [
     "shadow": 1,
     "flavor": G.L('text.16d8769ac5'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "knight",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.302,
+          0.119,
+          0.612,
+          0.437
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.09,
+        "strideRange": [
+          7,
+          14
+        ],
+        "details": {
+          "body": [
+            [
+              19,
+              9,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              26,
+              11,
+              [
+                "###",
+                ".#*#"
+              ]
+            ],
+            [
+              29,
+              17,
+              [
+                "#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15407,10 +17659,151 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.6e5db48aa8'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "angel",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.46,
+          0.154,
+          0.661,
+          0.343
+        ],
+        "subjectSize": 35,
+        "motion": "spread",
+        "exposure": 1,
+        "details": {
+          "body": [
+            [
+              17,
+              10,
+              [
+                "##",
+                ".*"
+              ]
+            ],
+            [
+              7,
+              10,
+              [
+                ".*",
+                "***",
+                ".*"
+              ]
+            ],
+            [
+              26,
+              10,
+              [
+                ".*",
+                "***",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              18,
+              16,
+              [
+                "##",
+                ".##*#"
+              ]
+            ],
+            [
+              22,
+              22,
+              [
+                "##"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -15454,10 +17847,144 @@ G.Creatures = [
     "shadow": 2,
     "flavor": G.L('text.eac2788b9d'),
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "horse",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.561,
+          0.038,
+          1,
+          0.503
+        ],
+        "subjectSize": 36,
+        "motion": "standard",
+        "legSplits": [
+          11,
+          19,
+          25
+        ],
+        "exposure": 1.04,
+        "strideRange": [
+          6,
+          33
+        ],
+        "details": {
+          "body": [
+            [
+              28,
+              11,
+              [
+                "##",
+                ".#"
+              ]
+            ],
+            [
+              27,
+              20,
+              [
+                "+*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              20,
+              21,
+              [
+                "##",
+                ".###",
+                "..#*#",
+                "...##"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {

@@ -309,7 +309,7 @@ def footfall(src, splits, step, scuttle, stride_range):
 
 def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1,
          motion=None, beat=0, stride_range=None, neck_splits=None,
-         leg_splits=None, flash=0, erode=0, energy=LIGHT):
+         leg_splits=None, flash=0, erode=0, energy=LIGHT, flare=None, phase=0):
     """Work in foot-relative coordinates before choosing a common cell."""
     src = base
     if tilt:
@@ -322,6 +322,10 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
         w = src.width
         stride = 0
     pixels = {}
+    emitter = None
+    if flare:
+        col, row = flare
+        source_row = round(row*h/base.height)
     left, right = stride_range or (0, w)
     split = w//2
     if stride:
@@ -333,6 +337,10 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
     membrane = motion in ("membrane", "swept", "bough") and beat
     for y in range(min(0, beat) if membrane else 0, h):
         offset = shift + round(lean * (h-1-y)/(h-1))
+        if motion == "coil":
+            # Bend the neck opposite the head. Taper to zero at the resting coil.
+            t = min(1, y / (.78*h))
+            offset += round(.64 * beat * math.cos(2*math.pi*t) * (1-t))
         for x in range(w):
             sy = y
             if membrane:
@@ -371,6 +379,12 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
             if color != INK and (flash == 2 or flash == 1 and value(color) > (214 if motion else 170)):
                 color = LIGHT if value(color) > 90 else energy
             pixels[u, v] = color
+            if flare and x == col and sy == source_row:
+                emitter = u, v
+    if flare:
+        if emitter is None:
+            raise ValueError("--flare must stay on the caster through all three attack beats")
+        flare_cast(pixels, *emitter, phase, energy)
     if erode:
         # Follow the shrinking top edge with a few rising sparks. Keep the
         # bottom contiguous so the final held frame has visible weight.
@@ -423,7 +437,25 @@ def bow_release(base, bow, phase, energy):
     return out
 
 
-def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=None, bow=None, leg_splits=None):
+def flare_cast(pixels, x, y, phase, energy):
+    """A four-point flash at a staff tip, crystal or other spell source."""
+    radius = (3, 5, 2)[phase]
+    for step in range(radius+1):
+        color = LIGHT if step < radius-1 else energy
+        for dx, dy in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
+            # Leave space for the leading ray inside the usual attack margin.
+            if x+step*dx <= 22:
+                pixels[x+step*dx, y+step*dy] = color
+    if phase == 1:
+        for dx in (-1, 1):
+            for dy in (-1, 1):
+                pixels[x+dx, y+dy] = energy
+        for u in range(x, 23):
+            pixels[u, y] = LIGHT
+
+
+def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=None, bow=None,
+            leg_splits=None, flare=None):
     if stride_range and not 0 <= stride_range[0] < stride_range[1] <= base.width:
         raise ValueError("--stride-range needs start and stop columns within the outlined pose")
     if leg_splits is not None:
@@ -432,32 +464,48 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
             raise ValueError("--leg-splits needs three ordered columns between groups of feet")
     if motion == "scuttle" and not leg_splits:
         raise ValueError("--motion scuttle needs --leg-splits")
+    if flare:
+        col, row = flare
+        if bow or motion == "roots" or not (0 <= col < base.width and 0 <= row < base.height and base.getpixel((col, row))[3]):
+            raise ValueError("--flare needs a point on the pose and cannot combine with a bow or roots")
     if neck_splits:
         a, b, y = neck_splits
         if motion != "necks" or not (0 < a < b < base.width and 0 < y < base.height*.5):
             raise ValueError("--neck-splits needs two ordered columns and a top row for the leading head")
         neck_splits = a, b, y/base.height
     air = 3 if hovering else 0
-    stride = not hovering and motion not in FINS
+    # A hovering horse still cycles its hooves above the shadow.
+    stride = (not hovering or leg_splits is not None) and motion not in FINS
+    heavy = motion == "heavy"
     leap = motion == "bound"
     fall = .32 if leg_splits or motion in ("flight", "swept") or base.width > 1.15*base.height else 1
     if leap:
         fall = -.32
+
+    def walk(bob, dx, lean, step, beat):
+        if motion == "coil":
+            # Keep the base planted while the head sweeps from side to side.
+            return pose(base, lift=air, motion=motion, beat=beat)
+        return pose(base, lift=air if heavy else air+bob*(2 if leap else 1),
+                    shift=dx, lean=lean, stride=step if stride else 0, leg_splits=leg_splits,
+                    stretch=bob-2 if heavy else (-1 if not bob else 0),
+                    motion=motion, beat=beat, stride_range=stride_range, neck_splits=neck_splits)
+
+    # Shift, lift, height change, lean, flash and joint beat.
+    attack = [(-1, 0, -2, -1, 0, -2), (-2, 0, -3, -2, 0, -3),
+              (2, 1, 0, 2, 0, 2), (3, 1, 1, 1, 1, 3),
+              (2, 0, -1, 1, 0, 2), (0, 0, 0, 0, 0, 0)]
     actions = {
         "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean, motion=motion, beat=beat, neck_splits=neck_splits)
                  for bob, stretch, lean, beat in [(0, 0, 0, 0), (0, 1, 0, -2), (1, 1, 1, 0), (0, 0, 1, 2)]],
-        "Walk": [pose(base, lift=air+bob*(2 if leap else 1), shift=dx, lean=lean, stride=step if stride else 0,
-                      leg_splits=leg_splits,
-                      stretch=-1 if not bob else 0, motion=motion, beat=beat, stride_range=stride_range, neck_splits=neck_splits)
-                 for bob, dx, lean, step, beat in [(0, 0, 2, 2, -3), (1, 1, 1, 1, -2), (2, 1, -1, 0, 1),
-                                                   (0, 0, -2, -2, 3), (1, -1, -1, -1, 2), (2, 0, 1, 0, -1)]],
+        "Walk": [walk(*phase) for phase in [(0, 0, 2, 2, -3), (1, 1, 1, 1, -2), (2, 1, -1, 0, 1),
+                                            (0, 0, -2, -2, 3), (1, -1, -1, -1, 2), (2, 0, 1, 0, -1)]],
         # A deeper crouch drops the single row of silk between the front feet.
         "Attack": [pose(base, lift=air+dy*(4 if leap else 1), shift=min(dx, 2) if neck_splits else dx,
                         stretch=max(-2, dh) if motion == "scuttle" else dh, lean=lean, flash=lit,
-                        energy=energy, motion=motion, beat=beat, neck_splits=neck_splits)
-                   for dx, dy, dh, lean, lit, beat in [(-1, 0, -2, -1, 0, -2), (-2, 0, -3, -2, 0, -3),
-                                                       (2, 1, 0, 2, 0, 2), (3, 1, 1, 1, 1, 3),
-                                                       (2, 0, -1, 1, 0, 2), (0, 0, 0, 0, 0, 0)]],
+                        energy=energy, motion=motion, beat=beat, neck_splits=neck_splits,
+                        flare=flare if 2 <= i <= 4 else None, phase=i-2)
+                   for i, (dx, dy, dh, lean, lit, beat) in enumerate(attack)],
         "Hurt": [pose(base, lift=air+1, shift=-2, lean=-2, flash=2, energy=energy),
                  pose(base, lift=air, shift=-2, lean=-2, stretch=-2), pose(base, lift=air, lean=-1)],
         "Faint": [pose(base, lift=dy, tilt=round(tilt*fall), height=scale, erode=fade, energy=energy)
@@ -495,7 +543,7 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
                     pixels[x+dx, top+1] = energy
                     pixels[x+dx, top+4] = energy
                 pixels[x, top] = LIGHT
-        else:
+        elif not flare:
             slash(actions["Attack"][phase+2], phase, energy, base.width//2, base.height)
     return actions
 
@@ -552,7 +600,7 @@ def process(c, args):
     options.pop("bodyHeight", None)
     details = options.pop("details", {})
     for key, value in vars(args).items():
-        if value is not None and (key in options or key in ("motion", "exposure", "strideRange", "neckSplits", "bow", "legSplits")):
+        if value is not None and (key in options or key in ("motion", "exposure", "strideRange", "neckSplits", "bow", "legSplits", "flare")):
             options[key] = value
     frame = options["frame"]
     motion = options.get("motion")
@@ -591,7 +639,7 @@ def process(c, args):
     portrait.paste(face, ((40-face.width)//2, (40-face.height)//2))
     ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
     actions = animate(base, c["hovering"], energy, motion, options.get("strideRange"),
-                      options.get("neckSplits"), options.get("bow"), options.get("legSplits"))
+                      options.get("neckSplits"), options.get("bow"), options.get("legSplits"), options.get("flare"))
     sheets, meta = bake(actions, frame)
     options["bodyHeight"] = base.height
     dest = Path("assets/creatures")/str(c["dex"])
@@ -623,8 +671,9 @@ def main():
     parser.add_argument("--frame", type=int)
     parser.add_argument("--subject-size", dest="subjectSize", type=int)
     parser.add_argument("--motion", choices=["feathers", "flight", "spread", "membrane", "swept", "necks", *FINS,
-                                            "standard", "bound", "scuttle", "bough", "roots"])
+                                            "standard", "bound", "scuttle", "bough", "roots", "heavy", "coil"])
     parser.add_argument("--leg-splits", dest="legSplits", nargs=3, type=int, metavar="COLUMN")
+    parser.add_argument("--flare", nargs=2, type=int, metavar=("COLUMN", "ROW"))
     parser.add_argument("--exposure", type=float)
     parser.add_argument("--stride-range", dest="strideRange", nargs=2, type=int, metavar=("START", "STOP"))
     parser.add_argument("--neck-splits", dest="neckSplits", nargs=3, type=int, metavar=("REAR", "FRONT", "TOP"))

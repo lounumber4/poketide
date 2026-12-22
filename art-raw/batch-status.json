@@ -240,6 +240,58 @@
       "retries": 1,
       "throttleRetries": 3,
       "quotaError": null
+    },
+    {
+      "wave": 6,
+      "group": "allied-guilds",
+      "status": "complete",
+      "target": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "done": [
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94
+      ],
+      "remaining": [],
+      "imagesGenerated": 20,
+      "retries": 1,
+      "throttleRetries": 9,
+      "quotaError": null
     }
   ],
   "creatures": [
@@ -1641,8 +1693,16 @@
         "W",
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Guardian of the High Pier",
+      "archetype": "knight",
+      "ascension": [
+        76
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "shielder"
     },
     {
       "dex": 77,
@@ -1652,8 +1712,16 @@
         "W",
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Mercy Above the Shoals",
+      "archetype": "angel",
+      "ascension": [
+        77
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "healer"
     },
     {
       "dex": 78,
@@ -1663,8 +1731,16 @@
         "W",
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Judge of the Sound",
+      "archetype": "sphinx",
+      "ascension": [
+        78
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 79,
@@ -1674,8 +1750,16 @@
         "W",
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Pillar of the Port",
+      "archetype": "sentinel",
+      "ascension": [
+        79
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 80,
@@ -1685,8 +1769,16 @@
         "U",
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Scout of the Last Fleet",
+      "archetype": "merfolk",
+      "ascension": [
+        80
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 81,
@@ -1696,8 +1788,16 @@
         "U",
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Pilot of the Drowned",
+      "archetype": "necromancer",
+      "ascension": [
+        81
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "summoner"
     },
     {
       "dex": 82,
@@ -1707,8 +1807,16 @@
         "U",
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Navigator of the Narrows",
+      "archetype": "wizard",
+      "ascension": [
+        82
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "zoner"
     },
     {
       "dex": 83,
@@ -1718,8 +1826,16 @@
         "U",
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Voice of the Undertow",
+      "archetype": "siren",
+      "ascension": [
+        83
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "ranged"
     },
     {
       "dex": 84,
@@ -1729,8 +1845,16 @@
         "B",
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "The Leaping Brand",
+      "archetype": "imp",
+      "ascension": [
+        84
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "jumper"
     },
     {
       "dex": 85,
@@ -1740,8 +1864,16 @@
         "B",
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "The Crimson Updraft",
+      "archetype": "harpy",
+      "ascension": [
+        85
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "fan"
     },
     {
       "dex": 86,
@@ -1751,8 +1883,16 @@
         "B",
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Warlord of the Kilns",
+      "archetype": "demon",
+      "ascension": [
+        86
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "bomber"
     },
     {
       "dex": 87,
@@ -1762,8 +1902,16 @@
         "B",
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Charger of the Rift",
+      "archetype": "nightmare",
+      "ascension": [
+        87
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "charger"
     },
     {
       "dex": 88,
@@ -1773,8 +1921,16 @@
         "R",
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Ambush at the Rim",
+      "archetype": "manticore",
+      "ascension": [
+        88
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "jumper"
     },
     {
       "dex": 89,
@@ -1784,8 +1940,16 @@
         "R",
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Tusks of the Landslide",
+      "archetype": "boar",
+      "ascension": [
+        89
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "charger"
     },
     {
       "dex": 90,
@@ -1795,8 +1959,16 @@
         "R",
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Shield of the Foothills",
+      "archetype": "giant",
+      "ascension": [
+        90
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 91,
@@ -1806,8 +1978,16 @@
         "R",
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Wrath Under Stone",
+      "archetype": "serpent",
+      "ascension": [
+        91
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "zoner"
     },
     {
       "dex": 92,
@@ -1817,8 +1997,16 @@
         "G",
         "W"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Rider of the Green Road",
+      "archetype": "paladin",
+      "ascension": [
+        92
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 93,
@@ -1828,8 +2016,16 @@
         "G",
         "W"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Wings of Spring",
+      "archetype": "angel",
+      "ascension": [
+        93
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "healer"
     },
     {
       "dex": 94,
@@ -1839,8 +2035,16 @@
         "G",
         "W"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 6,
+      "title": "Crown of the Sanctuary",
+      "archetype": "unicorn",
+      "ascension": [
+        94
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "shielder"
     },
     {
       "dex": 95,
@@ -2059,7 +2263,7 @@
     }
   ],
   "totals": {
-    "bespoke": 75,
-    "placeholder": 39
+    "bespoke": 94,
+    "placeholder": 20
   }
 }

@@ -6266,5 +6266,1430 @@
       "minMarginPx": 93,
       "notes": "The bright sap drop remains clear of her face. Broad leaves trail in two layers. The flowers shrink to light spots and the rear leg blends into the skirt."
     }
+  },
+  {
+    "dex": 76,
+    "slug": "skycourt-knight",
+    "name": "Skycourt Knight",
+    "sourceFile": "art-raw/skycourt-knight.png",
+    "promptFile": "art-raw/skycourt-knight.prompt.txt",
+    "attempts": 1,
+    "sha256": "0443221c7cd988d8c0081de1955e9dd75d4055e061be5593beff5ff07e82f84e",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.372,
+        0.108,
+        0.717,
+        0.454
+      ],
+      "subjectSize": 36,
+      "motion": "swept",
+      "exposure": 0.99,
+      "strideRange": [
+        8,
+        19
+      ],
+      "details": {
+        "body": [
+          [
+            19,
+            11,
+            [
+              "###",
+              ".*#"
+            ]
+          ],
+          [
+            30,
+            20,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            20,
+            [
+              "###",
+              ".####"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 57,
+      "notes": "Gold spear, sapphire cloak and the frost edge of a broad shield define the guard. The front foot meets the shield, so the rear foot leads the step."
+    }
+  },
+  {
+    "dex": 77,
+    "slug": "skycourt-angel",
+    "name": "Skycourt Angel",
+    "sourceFile": "art-raw/skycourt-angel.png",
+    "promptFile": "art-raw/skycourt-angel.prompt.txt",
+    "attempts": 2,
+    "sha256": "ac119b5733a017a50297be88ce359ad8b76a029efae6e27a486ac375ff8906fd",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.481,
+        0.133,
+        0.736,
+        0.389
+      ],
+      "subjectSize": 35,
+      "motion": "swept",
+      "exposure": 1.02,
+      "flare": [
+        31,
+        7
+      ],
+      "details": {
+        "body": [
+          [
+            22,
+            9,
+            [
+              "##",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            21,
+            12,
+            [
+              "##",
+              ".#*#"
+            ]
+          ],
+          [
+            24,
+            17,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 72,
+      "notes": "The second staff encloses a bright blue crystal. The swept wing clears the staff and a trailing boot blends into the hem."
+    }
+  },
+  {
+    "dex": 78,
+    "slug": "sunprism-sphinx",
+    "name": "Sunprism Sphinx",
+    "sourceFile": "art-raw/sunprism-sphinx.png",
+    "promptFile": "art-raw/sunprism-sphinx.prompt.txt",
+    "attempts": 1,
+    "sha256": "e8fffb5c58f9e6808aa41237d425fc60f491ffbb84e3800790dce403aca85c0d",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.633,
+        0.212,
+        0.956,
+        0.578
+      ],
+      "subjectSize": 36,
+      "motion": "flight",
+      "exposure": 1.01,
+      "flare": [
+        31,
+        11
+      ],
+      "details": {
+        "body": [
+          [
+            27,
+            12,
+            [
+              "###",
+              ".*#"
+            ]
+          ],
+          [
+            31,
+            11,
+            [
+              "****"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            18,
+            13,
+            [
+              "##",
+              ".###",
+              ".*#"
+            ]
+          ],
+          [
+            22,
+            18,
+            [
+              "#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 34
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 95,
+      "notes": "Blue flight feathers frame the pale lion. The solar beam reads as a short bright line at the circlet."
+    }
+  },
+  {
+    "dex": 79,
+    "slug": "breakwater-sentinel",
+    "name": "Breakwater Sentinel",
+    "sourceFile": "art-raw/breakwater-sentinel.png",
+    "promptFile": "art-raw/breakwater-sentinel.prompt.txt",
+    "attempts": 2,
+    "sha256": "12769d200d0b9666fc6a425698d29e53990ab1564d8903ed89a8d6d48fa3cef4",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.365,
+        0.0,
+        0.686,
+        0.367
+      ],
+      "subjectSize": 36,
+      "motion": "heavy",
+      "exposure": 0.97,
+      "strideRange": [
+        10,
+        27
+      ],
+      "details": {
+        "body": [
+          [
+            20,
+            5,
+            [
+              "###",
+              "**#"
+            ]
+          ],
+          [
+            3,
+            20,
+            [
+              "!.!.!",
+              "!.!.!",
+              "!.!.!",
+              "!.!.!",
+              "!.!.!",
+              "!.!.!"
+            ]
+          ],
+          [
+            29,
+            20,
+            [
+              "!.!.!",
+              "!.!.!",
+              "!.!.!",
+              "!.!.!",
+              "!.!.!",
+              "!.!.!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            9,
+            [
+              "#"
+            ]
+          ],
+          [
+            20,
+            13,
+            [
+              "########"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 34
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 77,
+      "notes": "Three gold bars separate each dark gate. I confined the heavy stride to the legs to keep the gates intact. Chain links merge at this scale."
+    }
+  },
+  {
+    "dex": 80,
+    "slug": "blackwake-merfolk",
+    "name": "Blackwake Merfolk",
+    "sourceFile": "art-raw/blackwake-merfolk.png",
+    "promptFile": "art-raw/blackwake-merfolk.prompt.txt",
+    "attempts": 1,
+    "sha256": "819f9122d476da4dcb974e3a66bd4288af2e5dab39daf4740c563524b26758f9",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.456,
+        0.004,
+        0.775,
+        0.394
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.28,
+      "details": {
+        "body": [
+          [
+            25,
+            6,
+            [
+              "###",
+              ".+#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            8,
+            18,
+            [
+              "##"
+            ]
+          ],
+          [
+            26,
+            17,
+            [
+              "##",
+              ".###",
+              "..+*#"
+            ]
+          ],
+          [
+            29,
+            24,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 31
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 31,
+      "notes": "A pale hook and blue-green fluke bracket the scout. The curled tail comes close to the harpoon hand."
+    }
+  },
+  {
+    "dex": 81,
+    "slug": "reef-necromancer",
+    "name": "Reef Necromancer",
+    "sourceFile": "art-raw/reef-necromancer.png",
+    "promptFile": "art-raw/reef-necromancer.prompt.txt",
+    "attempts": 1,
+    "sha256": "6c9fad1f814abf97e29826df6d38aaba67e672de4a0cda49a29f55f3ac9f5564",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.322,
+        0.137,
+        0.584,
+        0.415
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.18,
+      "flare": [
+        34,
+        4
+      ],
+      "details": {
+        "body": [
+          [
+            17,
+            9,
+            [
+              "##",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            21,
+            12,
+            [
+              "##",
+              ".###",
+              "..*+#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 60,
+      "notes": "The hood and attached cyan plume stand out against the indigo tail. The shell spiral reduces to a curved horn."
+    }
+  },
+  {
+    "dex": 82,
+    "slug": "inkchart-wizard",
+    "name": "Inkchart Wizard",
+    "sourceFile": "art-raw/inkchart-wizard.png",
+    "promptFile": "art-raw/inkchart-wizard.prompt.txt",
+    "attempts": 1,
+    "sha256": "5a1fbc1f6d62023b464cc0e3c2265aa30288de32883a47bae43e15ce8dd866a0",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.284,
+        0.021,
+        0.631,
+        0.368
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.16,
+      "flare": [
+        32,
+        10
+      ],
+      "details": {
+        "body": [
+          [
+            18,
+            7,
+            [
+              "##",
+              ".+"
+            ]
+          ],
+          [
+            31,
+            9,
+            [
+              ".+",
+              "+*+",
+              ".+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            21,
+            17,
+            [
+              "###",
+              ".##+"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 49,
+      "notes": "A blue star anchors the brass astrolabe. The sleeve trails in a wave, with the fingertips against the rim."
+    }
+  },
+  {
+    "dex": 83,
+    "slug": "trenchsong-siren",
+    "name": "Trenchsong Siren",
+    "sourceFile": "art-raw/trenchsong-siren.png",
+    "promptFile": "art-raw/trenchsong-siren.prompt.txt",
+    "attempts": 1,
+    "sha256": "91a4face5ca46c9fc8d7cf689464767381f1714263eddbad1c376f89b20a2f9f",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.501,
+        0.147,
+        0.777,
+        0.419
+      ],
+      "subjectSize": 35,
+      "motion": "swept",
+      "exposure": 1.11,
+      "flare": [
+        32,
+        11
+      ],
+      "details": {
+        "body": [
+          [
+            24,
+            10,
+            [
+              "##",
+              ".+"
+            ]
+          ],
+          [
+            26,
+            12,
+            [
+              "#+++"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            18,
+            [
+              "##",
+              ".###",
+              "..+*#"
+            ]
+          ],
+          [
+            29,
+            22,
+            [
+              "##",
+              ".++"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 51,
+      "notes": "Pale hair cuts across the fin wing. A small blue spiral flashes at the mouth. The outstretched fingers merge."
+    }
+  },
+  {
+    "dex": 84,
+    "slug": "pitforge-imp",
+    "name": "Pitforge Imp",
+    "sourceFile": "art-raw/pitforge-imp.png",
+    "promptFile": "art-raw/pitforge-imp.prompt.txt",
+    "attempts": 3,
+    "sha256": "242c8deabb7a0d24731314e177aa8bd29af89ad1101dc0f2e10c0a6de7517cc9",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.337,
+        0.005,
+        0.678,
+        0.406
+      ],
+      "subjectSize": 35,
+      "motion": "bound",
+      "exposure": 1.34,
+      "flare": [
+        32,
+        7
+      ],
+      "details": {
+        "body": [
+          [
+            21,
+            8,
+            [
+              "##",
+              ".!"
+            ]
+          ],
+          [
+            14,
+            10,
+            [
+              "!"
+            ]
+          ],
+          [
+            21,
+            18,
+            [
+              "!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            29,
+            24,
+            [
+              "####",
+              ".#!*"
+            ]
+          ],
+          [
+            3,
+            22,
+            [
+              "....#",
+              "....#",
+              ".....!",
+              ".!...!",
+              ".!...*",
+              "#!*!!!",
+              ".#!!!.#",
+              "...!",
+              "...#"
+            ]
+          ],
+          [
+            10,
+            35,
+            [
+              "!",
+              "!"
+            ]
+          ],
+          [
+            30,
+            36,
+            [
+              "##"
+            ]
+          ],
+          [
+            32,
+            11,
+            [
+              "!",
+              "!"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 89,
+      "notes": "The powder flame and curved black horns stand clear of each other. I changed the small green shoulder emblem to a hot amber brand at sprite size."
+    }
+  },
+  {
+    "dex": 85,
+    "slug": "emberwing-harpy",
+    "name": "Emberwing Harpy",
+    "sourceFile": "art-raw/emberwing-harpy.png",
+    "promptFile": "art-raw/emberwing-harpy.prompt.txt",
+    "attempts": 1,
+    "sha256": "daaa6be067c5ebfdbb67d13a9957a555d1924c9cd5f11a9379d1055af2bd7a66",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.449,
+        0.136,
+        0.701,
+        0.397
+      ],
+      "subjectSize": 35,
+      "motion": "membrane",
+      "exposure": 1.27,
+      "details": {
+        "body": [
+          [
+            22,
+            10,
+            [
+              "##",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            16,
+            [
+              "##",
+              ".###",
+              "..#!*#"
+            ]
+          ],
+          [
+            29,
+            22,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 97,
+      "notes": "Two ember-edged wings lift together. The trailing feathers overlap the lower wing and the gold talons separate below."
+    }
+  },
+  {
+    "dex": 86,
+    "slug": "ironmaw-demon",
+    "name": "Ironmaw Demon",
+    "sourceFile": "art-raw/ironmaw-demon.png",
+    "promptFile": "art-raw/ironmaw-demon.prompt.txt",
+    "attempts": 1,
+    "sha256": "044654d7542a2055b61a97f05474e0a0d69cdd14602b31727f2775d30ee0e461",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.329,
+        0.0,
+        0.648,
+        0.424
+      ],
+      "subjectSize": 36,
+      "motion": "heavy",
+      "exposure": 1.32,
+      "flare": [
+        33,
+        10
+      ],
+      "details": {
+        "body": [
+          [
+            18,
+            5,
+            [
+              "##.+",
+              ".!#",
+              "..#",
+              ".*#*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            13,
+            [
+              ".+",
+              "+++",
+              ".+"
+            ]
+          ],
+          [
+            19,
+            16,
+            [
+              "###",
+              ".#!*#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 29
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 41,
+      "notes": "Tusks and a white-hot ladle stand out against iron plate. The horns crowd the small helm, so I picked out the eye and brow."
+    }
+  },
+  {
+    "dex": 87,
+    "slug": "ashmane-nightmare",
+    "name": "Ashmane Nightmare",
+    "sourceFile": "art-raw/ashmane-nightmare.png",
+    "promptFile": "art-raw/ashmane-nightmare.prompt.txt",
+    "attempts": 1,
+    "sha256": "d8b79d32da3ea07c1d24690bf17edb3a101fddb9406f9c11b927d2e582c99375",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.609,
+        0.015,
+        0.935,
+        0.415
+      ],
+      "subjectSize": 36,
+      "motion": "swept",
+      "legSplits": [
+        12,
+        20,
+        27
+      ],
+      "exposure": 1.17,
+      "details": {
+        "body": [
+          [
+            29,
+            6,
+            [
+              "##",
+              ".!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            17,
+            [
+              "##",
+              ".###",
+              "..#!*#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 31
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 54,
+      "notes": "Four lit hooves cycle above the ground under a swept mane. The inner pair come close on the inward beat."
+    }
+  },
+  {
+    "dex": 88,
+    "slug": "crater-manticore",
+    "name": "Crater Manticore",
+    "sourceFile": "art-raw/crater-manticore.png",
+    "promptFile": "art-raw/crater-manticore.prompt.txt",
+    "attempts": 2,
+    "sha256": "996521ab4e4d2d88728b13cb2bc1921428106d444bf0fd2afae0a6e5bbd57a6e",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.606,
+        0.37,
+        1.0,
+        0.774
+      ],
+      "subjectSize": 35,
+      "motion": "bound",
+      "legSplits": [
+        10,
+        17,
+        26
+      ],
+      "exposure": 1.12,
+      "details": {
+        "body": [
+          [
+            31,
+            19,
+            [
+              "##",
+              ".!#"
+            ]
+          ],
+          [
+            32,
+            23,
+            [
+              "**",
+              "*#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            27,
+            16,
+            [
+              "###",
+              ".####",
+              "..#!*#"
+            ]
+          ],
+          [
+            31,
+            24,
+            [
+              "*",
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 81,
+      "notes": "The raised barb curves toward the green wing. Amber eyes and ivory fangs pick the face out of the red mane."
+    }
+  },
+  {
+    "dex": 89,
+    "slug": "scoria-war-boar",
+    "name": "Scoria War Boar",
+    "sourceFile": "art-raw/scoria-war-boar.png",
+    "promptFile": "art-raw/scoria-war-boar.prompt.txt",
+    "attempts": 1,
+    "sha256": "94c26b20c4582052b4a82f746cf5d5d054d0e3d9604778c6006f15cae181b28f",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.59,
+        0.22,
+        1.0,
+        0.752
+      ],
+      "subjectSize": 35,
+      "motion": "standard",
+      "legSplits": [
+        8,
+        14,
+        24
+      ],
+      "exposure": 1.22,
+      "strideRange": [
+        0,
+        33
+      ],
+      "details": {
+        "body": [
+          [
+            26,
+            13,
+            [
+              "##",
+              ".!#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            15,
+            18,
+            [
+              "##",
+              ".####",
+              "..#!*#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 29
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 57,
+      "notes": "Jade bristles break the red ridge. The near tusk dominates the pair in the lowered charge."
+    }
+  },
+  {
+    "dex": 90,
+    "slug": "pinecrest-giant",
+    "name": "Pinecrest Giant",
+    "sourceFile": "art-raw/pinecrest-giant.png",
+    "promptFile": "art-raw/pinecrest-giant.prompt.txt",
+    "attempts": 1,
+    "sha256": "7d145ae6dc33247d85797e062f1a971db9fde3afe5f3fb95b1df71db0116c922",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.368,
+        0.067,
+        0.748,
+        0.423
+      ],
+      "subjectSize": 37,
+      "motion": "heavy",
+      "exposure": 1.09,
+      "details": {
+        "body": [
+          [
+            22,
+            7,
+            [
+              "##",
+              ".*#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            12,
+            [
+              "####",
+              ".##*#"
+            ]
+          ],
+          [
+            28,
+            16,
+            [
+              "###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 122,
+      "notes": "The planted legs carry a broad rock mantle. Two evergreens merge at the shoulder and one fist meets the beard."
+    }
+  },
+  {
+    "dex": 91,
+    "slug": "faultline-serpent",
+    "name": "Faultline Serpent",
+    "sourceFile": "art-raw/faultline-serpent.png",
+    "promptFile": "art-raw/faultline-serpent.prompt.txt",
+    "attempts": 3,
+    "sha256": "b54d861dc5f41842525a8ee085e7f26e52b2e7fc7f4033499e633adea0913303",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.569,
+        0.0,
+        1.0,
+        0.404
+      ],
+      "subjectSize": 37,
+      "motion": "coil",
+      "exposure": 1.15,
+      "details": {
+        "body": [
+          [
+            30,
+            6,
+            [
+              "###",
+              ".+*#"
+            ]
+          ],
+          [
+            33,
+            9,
+            [
+              "*",
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            26,
+            14,
+            [
+              "####",
+              ".#!*#"
+            ]
+          ],
+          [
+            32,
+            19,
+            [
+              "*",
+              "*",
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 83,
+      "notes": "The red throat bends against the green coil. The narrow fang shows best in the portrait. The base stays fixed through Walk."
+    }
+  },
+  {
+    "dex": 92,
+    "slug": "oakbanner-paladin",
+    "name": "Oakbanner Paladin",
+    "sourceFile": "art-raw/oakbanner-paladin.png",
+    "promptFile": "art-raw/oakbanner-paladin.prompt.txt",
+    "attempts": 1,
+    "sha256": "afcb5c5e1b9ee5a93caa0b33c668a0837261a333fe6c500f42dec5e2f133f34e",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.302,
+        0.119,
+        0.612,
+        0.437
+      ],
+      "subjectSize": 36,
+      "motion": "swept",
+      "exposure": 1.09,
+      "strideRange": [
+        7,
+        14
+      ],
+      "details": {
+        "body": [
+          [
+            19,
+            9,
+            [
+              "##",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            26,
+            11,
+            [
+              "###",
+              ".#*#"
+            ]
+          ],
+          [
+            29,
+            17,
+            [
+              "#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 52,
+      "notes": "The banner and green tabard break up the ivory armour. Only the rear boot steps to keep the spear straight."
+    }
+  },
+  {
+    "dex": 93,
+    "slug": "verdant-seraph",
+    "name": "Verdant Seraph",
+    "sourceFile": "art-raw/verdant-seraph.png",
+    "promptFile": "art-raw/verdant-seraph.prompt.txt",
+    "attempts": 2,
+    "sha256": "7bff85057e27dcc57966db766e3f746ed2d493fadf2f59b8f275403491de1779",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.46,
+        0.154,
+        0.661,
+        0.343
+      ],
+      "subjectSize": 35,
+      "motion": "spread",
+      "exposure": 1.0,
+      "details": {
+        "body": [
+          [
+            17,
+            10,
+            [
+              "##",
+              ".*"
+            ]
+          ],
+          [
+            7,
+            10,
+            [
+              ".*",
+              "***",
+              ".*"
+            ]
+          ],
+          [
+            26,
+            10,
+            [
+              ".*",
+              "***",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            18,
+            16,
+            [
+              "##",
+              ".##*#"
+            ]
+          ],
+          [
+            22,
+            22,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 63,
+      "notes": "Gold edges and white blossoms distinguish the emerald wings. Fine vines become points of light."
+    }
+  },
+  {
+    "dex": 94,
+    "slug": "goldleaf-unicorn",
+    "name": "Goldleaf Unicorn",
+    "sourceFile": "art-raw/goldleaf-unicorn.png",
+    "promptFile": "art-raw/goldleaf-unicorn.prompt.txt",
+    "attempts": 3,
+    "sha256": "0f4649ac282f603b3ed423c851fc6c4bb72fcea5a0936f7ccc5d499e7750d1e0",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.561,
+        0.038,
+        1.0,
+        0.503
+      ],
+      "subjectSize": 36,
+      "motion": "standard",
+      "legSplits": [
+        11,
+        19,
+        25
+      ],
+      "exposure": 1.04,
+      "strideRange": [
+        6,
+        33
+      ],
+      "details": {
+        "body": [
+          [
+            28,
+            11,
+            [
+              "##",
+              ".#"
+            ]
+          ],
+          [
+            27,
+            20,
+            [
+              "+*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            21,
+            [
+              "##",
+              ".###",
+              "..#*#",
+              "...##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 75,
+      "notes": "A flowering arch frames the gold horn. The leaves crowd one ear, but the raised hoof stays distinct."
+    }
   }
 ]
