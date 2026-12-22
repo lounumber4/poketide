@@ -23,7 +23,8 @@
     }
   }
   G.Moves = {
-    ALL:G.Spells, BY_ID:spells, EVO:Object.fromEntries(G.Spells.map(s=>[s.id,s.ascended])),
+    ALL:G.Spells, BY_ID:spells,
+    POOL:Object.fromEntries(G.Colors.map(c=>[c.id.toLowerCase(),G.Spells.filter(s=>s.learn.includes(c.id)).map(s=>s.id)])), EVO:Object.fromEntries(G.Spells.map(s=>[s.id,s.ascended])),
     poolFor(c) { return G.Spells.filter(s=>s.learn.some(id=>id==='C'||c.colors.includes(id))) },
     instance(id) {
       const def = spells[id]
@@ -39,7 +40,8 @@
     }
   }
   G.Items = {LIST:G.Artifacts, BY:by(G.Artifacts), RARITIES:['common','uncommon','rare','epic','legendary'],
-    BLAST:G.Artifacts.find(i=>i.blast).blast}
+    hooks:by(G.Artifacts.filter(i=>i.hook && i.hook!=='revive'),'hook'),
+    revives:G.Artifacts.filter(i=>i.hook==='revive')}
   G.Regions = {ALL:G.Planes.planes, BY:by(G.Planes.planes),
     open(i) { return i<G.Planes.startOpen || G.DB.save.best[this.ALL[i-1].id]>=G.Planes.unlockLevels[i] }}
   const tiers = G.Waves.TIERS.map(()=>[])

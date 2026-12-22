@@ -6,7 +6,7 @@ export function serve(port=0) {
   const server=http.createServer(async(req,res)=>{
     try {
       const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname.slice(1))||'index.html'
-      if(!/^(?:(?:js|css|assets)\/|index\.html$|sw\.js$|favicon\.ico$|manifest\.webmanifest$|version\.json$)/.test(path)||/[\\:]|\.\./.test(path)) throw Error()
+      if(!/^(?:(?:js|css|assets)\/|index\.html$|sw\.js$|offline\.js$|favicon\.ico$|manifest\.webmanifest$|version\.json$)/.test(path)||/[\\:]|\.\./.test(path)) throw Error()
       const data=await readFile(path)
       res.writeHead(200,{'Content-Type':mimes[extname(path)]||'application/octet-stream','Cache-Control':'no-cache'})
       res.end(data)

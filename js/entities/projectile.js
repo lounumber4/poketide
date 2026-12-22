@@ -1,4 +1,4 @@
-/* Shared projectile list for player shots, enemy shots and orbiting orbs. Orbs are owner-anchored projectiles with a rehit interval. Simulation coordinates remain on the ground plane; draw sprites G.LIFT units above their shadows. Walls and solid props block projectiles through combat.js. */
+/* Shared projectile list for player shots, enemy shots and orbiting orbs. Orbs are owner-anchored projectiles with a rehit interval. Simulation coordinates remain on the ground plane; draw sprites G.LIFT units above their shadows. */
 G.Projectiles = (() => {
   let list = [];
   let nextId = 1;
@@ -13,7 +13,7 @@ G.Projectiles = (() => {
       dmg: 10, r: 6, life: 1.4, t: 0,
       pierce: 0, hits: null, friendly: true,
       color: '#fff', homing: 0, slow: 0, burn: 0, poison: 0, knock: 0,
-      orb: false, rehit: 0.34, hitLog: null, phits: null
+      orb: false, rehit: 0.34, hitLog: null
     }, o);
     list.push(p);
     return p;
@@ -22,7 +22,7 @@ G.Projectiles = (() => {
   /* Create an owner-anchored orb for its active move group. */
   function spawnOrb(o) {
     return spawn(Object.assign({
-      orb: true, life: Infinity, pierce: Infinity, hitLog: new Map()
+      orb: true, life: Infinity, pierce: Infinity, hitLog: new WeakMap()
     }, o));
   }
 
@@ -69,7 +69,6 @@ G.Projectiles = (() => {
         }
       }
 
-      p.px = p.x; p.py = p.y;          // Previous position supports swept collision in combat.js.
       p.x += p.vx * dt;
       p.y += p.vy * dt;
 

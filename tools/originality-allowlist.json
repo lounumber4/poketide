@@ -22,13 +22,14 @@
       "PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original repository: [https://github.com/Mnilax/poketide](https://github.com/Mnilax/poketide)"
     ],
     "assets/fonts/cjk-provenance.json": [
-      "      \"localModification\": \"16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK\",",
-      "      \"localModification\": \"16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK\",",
       "      \"localModification\": \"16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK\","
     ],
     "assets/fonts/font-provenance.json": [
       "        \"localModification\": \"subset only; family renamed PokeTide Cyrillic\"",
       "        \"localModification\": \"pixel bold derived from the regular subset (each pixel doubled to the right, +1 pixel advance); family renamed PokeTide Cyrillic\","
+    ],
+    "docs/CONTENT-PIPELINE.md": [
+      "PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original repository: [https://github.com/Mnilax/poketide](https://github.com/Mnilax/poketide)"
     ]
   },
   "neutralWords": [

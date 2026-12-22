@@ -80,6 +80,23 @@ export function build(check=false){
     if(check) throw Error(path+' is stale. Run npm run build.')
     writeFileSync(path,code)
   }
+  // Hash the bytes that will actually be served, including the shell and fonts.
+  const files=['index.html','css/game.css','manifest.webmanifest','favicon.ico',
+    'assets/fonts/PixelifyPS-700.ttf','assets/fonts/Nunito.ttf',
+    ...[...read('index.html').matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1])]
+  for(const folder of ['creatures','regions','icons','items','vfx']){
+    for(const name of readdirSync('assets/'+folder,{recursive:true})){
+      if(name.endsWith('.png')) files.push('assets/'+folder+'/'+name.replaceAll('\\','/'))
+    }
+  }
+  files.sort()
+  const hash=createHash('sha256')
+  for(const file of files) hash.update(file).update(readFileSync(file))
+  const offline='// Generated offline distribution list.\nself.contentVersion="'+hash.digest('hex').slice(0,16)+'"\nself.gameFiles='+pretty(['./',...files])+'\n'
+  if(!existsSync('offline.js')||read('offline.js')!==offline){
+    if(check) throw Error('Offline cache is stale. Run npm run build.')
+    writeFileSync('offline.js',offline)
+  }
   console.log('Data OK | '+Object.keys(outputs).length+' modules | '+data.creatures.length+' creatures | '+data.spells.length+' spells | '+data.artifacts.length+' artifacts')
   return outputs
 }

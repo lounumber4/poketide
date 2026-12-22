@@ -2,7 +2,7 @@ G.Player = class {
   constructor(dex) {
     const perks=G.Upgrades.perks(G.DB.save.levels)
     Object.assign(this,{x:0,y:0,r:12,hp:0,maxHp:0,invuln:0,level:1,xp:0,need:7,
-      gold:0,kills:0,dmgDealt:0,statsVer:0,armorK:1,items:{},buffs:[],bank:0,
+      gold:0,earned:0,kills:0,dmgDealt:0,statsVer:0,armorK:1,items:{},buffs:[],bank:0,
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{}}})
     this.chain=G.EVOLUTIONS[dex]
@@ -18,6 +18,13 @@ G.Player = class {
     this.hover=this.creature.hovering
     this.bodyH=G.Sprites.bodyHeight(dex)
     G.RunItems.rebuild(this)
+  }
+  earnGold(n) {
+    // Carry fractional bonuses across kills and purchases.
+    this.earned+=n*this.S.gold
+    const coins=Math.floor(this.earned+1e-8)
+    this.gold+=coins
+    this.earned-=coins
   }
   stacks(id) { return this.items[id]||0 }
   refreshStats() {
@@ -44,7 +51,7 @@ G.Player = class {
   }
   heal(n) { this.hp=Math.min(this.maxHp,this.hp+n*this.S.heal) }
   hurt(n,source) {
-    if(this.invuln>0 || this.dead || Math.random()<this.S.dodge+(this.hover?.04:0)) return
+    if(this.invuln>0 || this.dead || Math.random()<this.S.dodge+(this.hover ? .04 : 0)) return
     this.hp-=n*G.Stats.taken(this.S)*(source?this.S.contactLess:1)
     this.invuln=.55
     this.anim.play('Hurt')

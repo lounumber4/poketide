@@ -20,8 +20,10 @@ G.Input = (() => {
     if(!p) return
     const down=p.buttons.map(b=>b.pressed)
     const pressed=i=>down[i]&&!buttons[i]
-    const list=[...document.querySelectorAll('dialog[open] button, main button:enabled')]
-    if(pressed(9)||pressed(1)) G.UI.escape()
+    const modal=document.querySelector('dialog[open]')
+    const list=[...(modal||document.querySelector('main')).querySelectorAll('button:enabled')]
+    if(pressed(9)||pressed(1)) {if(modal) modal.close(); else G.UI.escape()}
+    else if(G.Game.active && pressed(2)) document.querySelector('#shop').click()
     else if(pressed(0)) (list.find(e=>e===document.activeElement)||list[0])?.click()
     else if(list.length && [12,13,14,15].some(pressed)) {
       const step=pressed(12)||pressed(14)?-1:1

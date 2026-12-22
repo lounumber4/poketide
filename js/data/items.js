@@ -9,7 +9,8 @@ G.Artifacts = [
     "stats": {},
     "hook": "revive",
     "revive": 0.6,
-    "desc": G.L('text.6695ae7fae')
+    "desc": G.L('text.6695ae7fae'),
+    "flavor": G.L('text.55677eeb51')
   },
   {
     "id": "scholar-coil",
@@ -22,7 +23,8 @@ G.Artifacts = [
     },
     "hook": "levels",
     "levels": 2,
-    "desc": G.L('text.6518107ff6')
+    "desc": G.L('text.6518107ff6'),
+    "flavor": G.L('text.0525d4c6d5')
   },
   {
     "id": "crown-of-odds",
@@ -34,7 +36,8 @@ G.Artifacts = [
       "dmg": 0.25,
       "luck": 10
     },
-    "desc": G.L('text.68fd3a96df')
+    "desc": G.L('text.68fd3a96df'),
+    "flavor": G.L('text.9ad635cba8')
   },
   {
     "id": "forked-wick",
@@ -45,7 +48,8 @@ G.Artifacts = [
     "stats": {
       "proj": 1
     },
-    "desc": G.L('text.362bc428ad')
+    "desc": G.L('text.362bc428ad'),
+    "flavor": G.L('text.c6b4001215')
   },
   {
     "id": "racing-dial",
@@ -56,7 +60,8 @@ G.Artifacts = [
     "stats": {
       "atkSpd": 0.2
     },
-    "desc": G.L('text.7132b0a2d9')
+    "desc": G.L('text.7132b0a2d9'),
+    "flavor": G.L('text.23be1ef8a3')
   },
   {
     "id": "dawn-aperture",
@@ -68,7 +73,8 @@ G.Artifacts = [
       "dmg": 0.15,
       "area": 0.15
     },
-    "desc": G.L('text.80d069572a')
+    "desc": G.L('text.80d069572a'),
+    "flavor": G.L('text.f4fc123da1')
   },
   {
     "id": "dusk-aperture",
@@ -80,7 +86,8 @@ G.Artifacts = [
       "critDmg": 0.4,
       "crit": 0.08
     },
-    "desc": G.L('text.e7c492de3e')
+    "desc": G.L('text.e7c492de3e'),
+    "flavor": G.L('text.9b7468e085')
   },
   {
     "id": "heart-tax",
@@ -92,7 +99,8 @@ G.Artifacts = [
       "dmg": 0.3,
       "hpPct": -0.1
     },
-    "desc": G.L('text.c79cf29914')
+    "desc": G.L('text.c79cf29914'),
+    "flavor": G.L('text.8924dd696c')
   },
   {
     "id": "lead-gauntlet",
@@ -104,7 +112,8 @@ G.Artifacts = [
       "dmg": 0.35,
       "atkSpd": -0.08
     },
-    "desc": G.L('text.cbf26e0ad5')
+    "desc": G.L('text.cbf26e0ad5'),
+    "flavor": G.L('text.ad7f94e8e4')
   },
   {
     "id": "runner-veil",
@@ -116,7 +125,8 @@ G.Artifacts = [
       "spd": 0.2,
       "atkSpd": 0.1
     },
-    "desc": G.L('text.1201cb1163')
+    "desc": G.L('text.1201cb1163'),
+    "flavor": G.L('text.81f4e941cc')
   },
   {
     "id": "fracture-key",
@@ -127,7 +137,8 @@ G.Artifacts = [
     "stats": {},
     "hook": "superDmg",
     "superDmg": 0.3,
-    "desc": G.L('text.b5036f385a')
+    "desc": G.L('text.b5036f385a'),
+    "flavor": G.L('text.59fdecfa94')
   },
   {
     "id": "bastion-weave",
@@ -139,7 +150,8 @@ G.Artifacts = [
       "armor": 12,
       "hpPct": 0.12
     },
-    "desc": G.L('text.6fa24007ce')
+    "desc": G.L('text.6fa24007ce'),
+    "flavor": G.L('text.160d466c11')
   },
   {
     "id": "memory-net",
@@ -151,7 +163,8 @@ G.Artifacts = [
       "xp": 0.25,
       "pickup": 0.2
     },
-    "desc": G.L('text.e135256cf9')
+    "desc": G.L('text.e135256cf9'),
+    "flavor": G.L('text.9482347adf')
   },
   {
     "id": "fortune-kite",
@@ -162,7 +175,8 @@ G.Artifacts = [
     "stats": {
       "luck": 20
     },
-    "desc": G.L('text.e95c2c16e8')
+    "desc": G.L('text.e95c2c16e8'),
+    "flavor": G.L('text.f42af1880e')
   },
   {
     "id": "quiet-pendulum",
@@ -175,7 +189,8 @@ G.Artifacts = [
     "step": 0.04,
     "every": 10,
     "cap": 0.4,
-    "desc": G.L('text.ba5126cbc8')
+    "desc": G.L('text.ba5126cbc8'),
+    "flavor": G.L('text.9fb296418f')
   },
   {
     "id": "copper-spur",
@@ -186,7 +201,8 @@ G.Artifacts = [
     "stats": {
       "atkSpd": 0.1
     },
-    "desc": G.L('text.0db850c887')
+    "desc": G.L('text.0db850c887'),
+    "flavor": G.L('text.135ebb8f93')
   },
   {
     "id": "vein-chime",
@@ -197,7 +213,8 @@ G.Artifacts = [
     "stats": {
       "lifesteal": 0.01
     },
-    "desc": G.L('text.b88ecc9ed7')
+    "desc": G.L('text.b88ecc9ed7'),
+    "flavor": G.L('text.91e915bb88')
   },
   {
     "id": "spring-vessel",
@@ -208,7 +225,8 @@ G.Artifacts = [
     "stats": {
       "regen": 1.2
     },
-    "desc": G.L('text.4c993aa69b')
+    "desc": G.L('text.4c993aa69b'),
+    "flavor": G.L('text.b21b07e0cf')
   },
   {
     "id": "thorn-helm",
@@ -219,7 +237,8 @@ G.Artifacts = [
     "stats": {
       "thorns": 25
     },
-    "desc": G.L('text.b492e7e7a5')
+    "desc": G.L('text.b492e7e7a5'),
+    "flavor": G.L('text.6b1520354c')
   },
   {
     "id": "guild-token",
@@ -230,7 +249,8 @@ G.Artifacts = [
     "stats": {
       "gold": 0.25
     },
-    "desc": G.L('text.bbcd423300')
+    "desc": G.L('text.bbcd423300'),
+    "flavor": G.L('text.657ffdccd4')
   },
   {
     "id": "lesson-knot",
@@ -241,7 +261,8 @@ G.Artifacts = [
     "stats": {
       "xp": 0.15
     },
-    "desc": G.L('text.2ce52f29e1')
+    "desc": G.L('text.2ce52f29e1'),
+    "flavor": G.L('text.c149a3fce1')
   },
   {
     "id": "stone-tendon",
@@ -252,7 +273,8 @@ G.Artifacts = [
     "stats": {
       "dmg": 0.15
     },
-    "desc": G.L('text.f522636811')
+    "desc": G.L('text.f522636811'),
+    "flavor": G.L('text.29f42d081c')
   },
   {
     "id": "falcon-glass",
@@ -263,7 +285,8 @@ G.Artifacts = [
     "stats": {
       "critDmg": 0.3
     },
-    "desc": G.L('text.edf772eeb5')
+    "desc": G.L('text.edf772eeb5'),
+    "flavor": G.L('text.6d06abe591')
   },
   {
     "id": "lasting-wax",
@@ -274,7 +297,8 @@ G.Artifacts = [
     "stats": {
       "dur": 0.2
     },
-    "desc": G.L('text.f5a619c897')
+    "desc": G.L('text.f5a619c897'),
+    "flavor": G.L('text.2e90c05ef0')
   },
   {
     "id": "amber-reserve",
@@ -287,7 +311,8 @@ G.Artifacts = [
     "below": 0.3,
     "heal": 0.35,
     "every": 45,
-    "desc": G.L('text.82c0b02356')
+    "desc": G.L('text.82c0b02356'),
+    "flavor": G.L('text.6a5179aacd')
   },
   {
     "id": "mist-mantle",
@@ -300,7 +325,8 @@ G.Artifacts = [
     "chance": 0.25,
     "dur": 1.5,
     "cap": 0.75,
-    "desc": G.L('text.1b3e736432')
+    "desc": G.L('text.1b3e736432'),
+    "flavor": G.L('text.470fa2fad8')
   },
   {
     "id": "kiln-bead",
@@ -311,7 +337,8 @@ G.Artifacts = [
     "stats": {
       "burn": 0.05
     },
-    "desc": G.L('text.8e19aad0e4')
+    "desc": G.L('text.8e19aad0e4'),
+    "flavor": G.L('text.b95f1dfcdf')
   },
   {
     "id": "mire-bead",
@@ -322,7 +349,8 @@ G.Artifacts = [
     "stats": {
       "poison": 0.05
     },
-    "desc": G.L('text.05129b17c6')
+    "desc": G.L('text.05129b17c6'),
+    "flavor": G.L('text.021ea1b499')
   },
   {
     "id": "frost-bead",
@@ -333,7 +361,8 @@ G.Artifacts = [
     "stats": {
       "slow": 0.06
     },
-    "desc": G.L('text.dcfb0a7084')
+    "desc": G.L('text.dcfb0a7084'),
+    "flavor": G.L('text.a1660e1239')
   },
   {
     "id": "mercy-cup",
@@ -344,7 +373,8 @@ G.Artifacts = [
     "stats": {
       "heal": 0.15
     },
-    "desc": G.L('text.094e21a671')
+    "desc": G.L('text.094e21a671'),
+    "flavor": G.L('text.21c975334a')
   },
   {
     "id": "white-quill",
@@ -358,7 +388,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.82626e3f29')
+    "desc": G.L('text.82626e3f29'),
+    "flavor": G.L('text.0f7b0cf00c')
   },
   {
     "id": "blue-quill",
@@ -372,7 +403,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.49e305920a')
+    "desc": G.L('text.49e305920a'),
+    "flavor": G.L('text.37ab062515')
   },
   {
     "id": "black-quill",
@@ -386,7 +418,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.cdbac4d58d')
+    "desc": G.L('text.cdbac4d58d'),
+    "flavor": G.L('text.3ee0e7ba56')
   },
   {
     "id": "red-quill",
@@ -400,7 +433,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.257534e152')
+    "desc": G.L('text.257534e152'),
+    "flavor": G.L('text.df3ac7c874')
   },
   {
     "id": "green-quill",
@@ -414,7 +448,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.501fb2a325')
+    "desc": G.L('text.501fb2a325'),
+    "flavor": G.L('text.74c336af7c')
   },
   {
     "id": "colorless-quill",
@@ -428,7 +463,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.81204476f1')
+    "desc": G.L('text.81204476f1'),
+    "flavor": G.L('text.6a6bc07e5e')
   },
   {
     "id": "white-seal",
@@ -442,7 +478,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.82626e3f29')
+    "desc": G.L('text.82626e3f29'),
+    "flavor": G.L('text.b688f49130')
   },
   {
     "id": "blue-seal",
@@ -456,7 +493,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.49e305920a')
+    "desc": G.L('text.49e305920a'),
+    "flavor": G.L('text.06b9bdb865')
   },
   {
     "id": "black-seal",
@@ -470,7 +508,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.cdbac4d58d')
+    "desc": G.L('text.cdbac4d58d'),
+    "flavor": G.L('text.a173ed7d2c')
   },
   {
     "id": "red-seal",
@@ -484,7 +523,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.257534e152')
+    "desc": G.L('text.257534e152'),
+    "flavor": G.L('text.3b4aeefd84')
   },
   {
     "id": "green-seal",
@@ -498,7 +538,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.501fb2a325')
+    "desc": G.L('text.501fb2a325'),
+    "flavor": G.L('text.9bc6e16ad3')
   },
   {
     "id": "colorless-seal",
@@ -512,7 +553,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.81204476f1')
+    "desc": G.L('text.81204476f1'),
+    "flavor": G.L('text.68f24435ff')
   },
   {
     "id": "white-knot",
@@ -526,7 +568,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.82626e3f29')
+    "desc": G.L('text.82626e3f29'),
+    "flavor": G.L('text.cbbfdec99d')
   },
   {
     "id": "blue-knot",
@@ -540,7 +583,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.49e305920a')
+    "desc": G.L('text.49e305920a'),
+    "flavor": G.L('text.9a5fc7e72d')
   },
   {
     "id": "black-knot",
@@ -554,7 +598,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.cdbac4d58d')
+    "desc": G.L('text.cdbac4d58d'),
+    "flavor": G.L('text.c1dfab4c2b')
   },
   {
     "id": "red-knot",
@@ -568,7 +613,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.257534e152')
+    "desc": G.L('text.257534e152'),
+    "flavor": G.L('text.2b33adba22')
   },
   {
     "id": "green-knot",
@@ -582,7 +628,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.501fb2a325')
+    "desc": G.L('text.501fb2a325'),
+    "flavor": G.L('text.5f08a2dec6')
   },
   {
     "id": "colorless-knot",
@@ -596,7 +643,8 @@ G.Artifacts = [
       },
       "dmg": 0.03
     },
-    "desc": G.L('text.81204476f1')
+    "desc": G.L('text.81204476f1'),
+    "flavor": G.L('text.b0e0004889')
   },
   {
     "id": "oak-heart",
@@ -607,7 +655,8 @@ G.Artifacts = [
     "stats": {
       "hp": 15
     },
-    "desc": G.L('text.4ee0d98a46')
+    "desc": G.L('text.4ee0d98a46'),
+    "flavor": G.L('text.47aba3dea7')
   },
   {
     "id": "wind-bobbin",
@@ -618,7 +667,8 @@ G.Artifacts = [
     "stats": {
       "spd": 0.07
     },
-    "desc": G.L('text.069c2162cb')
+    "desc": G.L('text.069c2162cb'),
+    "flavor": G.L('text.1ee3c399d3')
   },
   {
     "id": "mirage-thread",
@@ -629,7 +679,8 @@ G.Artifacts = [
     "stats": {
       "dodge": 0.04
     },
-    "desc": G.L('text.c23402f135')
+    "desc": G.L('text.c23402f135'),
+    "flavor": G.L('text.4984df056c')
   },
   {
     "id": "hawk-pin",
@@ -640,7 +691,8 @@ G.Artifacts = [
     "stats": {
       "crit": 0.06
     },
-    "desc": G.L('text.b7f44e1be6')
+    "desc": G.L('text.b7f44e1be6'),
+    "flavor": G.L('text.9277a96ee6')
   },
   {
     "id": "horizon-lens",
@@ -651,7 +703,8 @@ G.Artifacts = [
     "stats": {
       "area": 0.1
     },
-    "desc": G.L('text.4f6e0da26b')
+    "desc": G.L('text.4f6e0da26b'),
+    "flavor": G.L('text.e1492b364c')
   },
   {
     "id": "gate-plate",
@@ -662,7 +715,8 @@ G.Artifacts = [
     "stats": {
       "armor": 5
     },
-    "desc": G.L('text.c57874710c')
+    "desc": G.L('text.c57874710c'),
+    "flavor": G.L('text.1c72410eb6')
   },
   {
     "id": "brass-ledger",
@@ -673,7 +727,8 @@ G.Artifacts = [
     "stats": {
       "gold": 0.15
     },
-    "desc": G.L('text.4ca2df4c4b')
+    "desc": G.L('text.4ca2df4c4b'),
+    "flavor": G.L('text.1918eca249')
   },
   {
     "id": "market-script",
@@ -684,7 +739,8 @@ G.Artifacts = [
     "stats": {
       "orbCost": 0.08
     },
-    "desc": G.L('text.7975f6d1bd')
+    "desc": G.L('text.7975f6d1bd'),
+    "flavor": G.L('text.55fa248557')
   },
   {
     "id": "last-ribbon",
@@ -701,7 +757,8 @@ G.Artifacts = [
       "n": 3,
       "shards": 150
     },
-    "desc": G.L('text.7b8248aba9')
+    "desc": G.L('text.7b8248aba9'),
+    "flavor": G.L('text.e7f12e8d97')
   },
   {
     "id": "choice-comb",
@@ -717,7 +774,8 @@ G.Artifacts = [
       "n": 30,
       "shards": 450
     },
-    "desc": G.L('text.2491705278')
+    "desc": G.L('text.2491705278'),
+    "flavor": G.L('text.96475c013f')
   },
   {
     "id": "still-hammer",
@@ -734,7 +792,8 @@ G.Artifacts = [
       "n": 2000,
       "shards": 250
     },
-    "desc": G.L('text.6562d7ae4f')
+    "desc": G.L('text.6562d7ae4f'),
+    "flavor": G.L('text.0e1e128860')
   },
   {
     "id": "silk-padding",
@@ -750,7 +809,8 @@ G.Artifacts = [
       "n": 600,
       "shards": 200
     },
-    "desc": G.L('text.287f935b18')
+    "desc": G.L('text.287f935b18'),
+    "flavor": G.L('text.a85a93f918')
   },
   {
     "id": "mint-phial",
@@ -767,7 +827,8 @@ G.Artifacts = [
       "n": 25,
       "shards": 350
     },
-    "desc": G.L('text.818e4c6484')
+    "desc": G.L('text.818e4c6484'),
+    "flavor": G.L('text.539d6e99a3')
   },
   {
     "id": "uncut-shell",
@@ -784,7 +845,8 @@ G.Artifacts = [
       "n": 5,
       "shards": 600
     },
-    "desc": G.L('text.ff18675e8a')
+    "desc": G.L('text.ff18675e8a'),
+    "flavor": G.L('text.bf9a6c86ec')
   },
   {
     "id": "ash-relay",
@@ -805,7 +867,8 @@ G.Artifacts = [
       "n": 600,
       "shards": 400
     },
-    "desc": G.L('text.322e3e999f')
+    "desc": G.L('text.322e3e999f'),
+    "flavor": G.L('text.b46409bb00')
   },
   {
     "id": "hail-relay",
@@ -826,7 +889,8 @@ G.Artifacts = [
       "n": 600,
       "shards": 400
     },
-    "desc": G.L('text.3f6910f705')
+    "desc": G.L('text.3f6910f705'),
+    "flavor": G.L('text.96980bc550')
   },
   {
     "id": "burr-cape",
@@ -844,7 +908,8 @@ G.Artifacts = [
       "n": 3,
       "shards": 400
     },
-    "desc": G.L('text.5a79673838')
+    "desc": G.L('text.5a79673838'),
+    "flavor": G.L('text.6cf962dba9')
   },
   {
     "id": "second-wick",
@@ -860,7 +925,8 @@ G.Artifacts = [
       "n": 900,
       "shards": 900
     },
-    "desc": G.L('text.f21c20f610')
+    "desc": G.L('text.f21c20f610'),
+    "flavor": G.L('text.e29c8efc6f')
   },
   {
     "id": "anchor-wrap",
@@ -877,7 +943,8 @@ G.Artifacts = [
       "n": 10000,
       "shards": 1200
     },
-    "desc": G.L('text.42806c704e')
+    "desc": G.L('text.42806c704e'),
+    "flavor": G.L('text.7a4309ec65')
   },
   {
     "id": "harvest-shroud",
@@ -895,7 +962,8 @@ G.Artifacts = [
       "n": 1,
       "shards": 1500
     },
-    "desc": G.L('text.63114a47d3')
+    "desc": G.L('text.63114a47d3'),
+    "flavor": G.L('text.ca981d968d')
   },
   {
     "id": "lucky-compass",
@@ -912,7 +980,8 @@ G.Artifacts = [
       "n": 100,
       "shards": 1800
     },
-    "desc": G.L('text.f49af5a218')
+    "desc": G.L('text.f49af5a218'),
+    "flavor": G.L('text.657b75df12')
   },
   {
     "id": "split-halo",
@@ -929,6 +998,7 @@ G.Artifacts = [
       "n": 3,
       "shards": 2000
     },
-    "desc": G.L('text.b91b388f8b')
+    "desc": G.L('text.b91b388f8b'),
+    "flavor": G.L('text.924d46dc15')
   }
 ];

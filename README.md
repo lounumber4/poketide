@@ -8,6 +8,12 @@ Choose a familiar and dodge a growing horde while your spells fire automatically
 
 With Node 24, run `node tools/serve.mjs` and open http://127.0.0.1:8000/. Move with WASD, arrows, a controller or a drag. Press Escape to pause. The static client needs no dependencies. English is the only included locale.
 
+The first load stores the game for offline play when service workers are available. Survive five boss waves, collect XP and spend run gold on Soul Orbs. The final boss arrives at 15 minutes. Defeat all remaining bosses before 16 minutes. On a controller use the D-pad and A for menus, B or Start for pause, and X for a Soul Orb.
+
+## Editing content
+
+Edit the six files under [content](content/). Run `npm run build` to refresh art, data and the offline cache list, then `npm run test` for validation and the headless Chrome or Edge smoke test. No install step is needed. See the [content pipeline](docs/CONTENT-PIPELINE.md), [art specification](docs/ART-SPEC.md) and [Milestone 1 report](docs/M1-REPORT.md).
+
 ## Licensing
 
 |Component|Terms|

@@ -2,7 +2,7 @@ G.UI = (() => {
   const $=s=>document.querySelector(s)
   const main=$('main'), hud=$('#hud'), credits=$('#credits')
   const save=G.DB.save, game=G.Game
-  let screen, previews=[], banMode=false
+  let screen, previews=[]
   const color=id=>G.Colors.find(x=>x.id===id)
   const icons={heart:'♥',fist:'✊',boot:'➤',clock:'◷',shield:'⬟',sprout:'♧',magnet:'∩',book:'▤',coin:'◉',cards:'▥',star:'★',up:'↑',ban:'⊘',spark:'✦',flag:'⚑',vault:'▣'}
   const element=(tag,parent,text,cls)=>{
@@ -67,10 +67,11 @@ G.UI = (() => {
     b.dataset.dex=c.dex
     b.style.setProperty('--ink',color(c.colors[0]).palette.primary)
     element('small',b,c.colors.map(id=>color(id).name).join(' / ')+' · '+c.role)
-    portrait(b,c,c.art.size==='large'?.85:1)
+    portrait(b,c,c.art.size==='large' ? .85 : 1)
     element('strong',b,c.name)
     element('span',b,c.title)
     element('p',b,G.Moves.BY_ID[c.starterSpell].name)
+    if(fn) element('span',b,G.Moves.BY_ID[c.starterSpell].desc)
     return b
   }
   function pick() {
@@ -108,6 +109,7 @@ G.UI = (() => {
       image.alt=c.name
       image.className="portrait"
       b.prepend(image)
+      b.title=c.creatureTypes.join(' / ')+' ? '+c.hp+' HP ? '+c.spd+' speed ? '+c.atk+' power'
       element('span',b,c.keywords.join(' · '))
       element('p',b,c.flavor)
     }
@@ -165,14 +167,18 @@ G.UI = (() => {
       glyph.src='assets/items/'+it.id+'.png'
       element('strong',b,it.name)
       element('span',b,it.desc)
-      element('small',b,locked?l.stat+' '+(save.stats[l.stat]||0)+'/'+l.n+' · '+l.shards+' shards':held?'Restore':'Archive')
+      element('em',b,it.flavor)
+      const counter=locked?({runs:'Runs',orbsOpened:'Orbs',totalKills:'Foes',bestTime:'Seconds',bestLevel:'Level',ascensions:'Ascensions',burned:'Burns',slowed:'Slows',bossesTotal:'Bosses',wins:'Wins'})[l.stat]:''
+      element('small',b,locked?counter+' ' +Math.floor(save.stats[l.stat]||0)+'/'+l.n+' · '+l.shards+' shards':held?'Restore':'Archive')
       b.disabled=locked?!(save.stats[l.stat]>=l.n && save.shards>=l.shards):!held&&save.archive.length>=cap
     }
   }
   function missions() {
     const p=page('goals',G.L('missions'))
+    element('p',p,'Complete these local achievements to earn Mana Shards.')
     balance(p)
     for(const [title,key,n,award] of G.Eco.goals){
+      const objective={runs:'runs',totalKills:'foes defeated',ascensions:'ascensions',bossesTotal:'bosses defeated',orbsOpened:'Soul Orbs',wins:'victories'}[key]
       const done=save.claimed.includes(title)
       const b=button(p,title+' · '+Math.min(save.stats[key]||0,n)+' / '+n+' · '+(done?'Claimed':'+'+award),()=>{
         save.shards+=award; save.claimed.push(title); G.DB.commit(); missions()
@@ -222,7 +228,6 @@ G.UI = (() => {
   }
   function level(choices=G.LevelUp.offer(game.player),banning=false) {
     const pl=game.player, panel=page('levelup',banning?'Ban a spell':G.L('level',pl.level),null)
-    banMode=banning
     const grid=element('div',panel,null,'grid')
     for(const row of choices) {
       const b=button(grid,null,()=>{
@@ -237,7 +242,7 @@ G.UI = (() => {
     }
     if(pl.rerolls) button(panel,'Reroll · '+pl.rerolls,()=>{pl.rerolls--; level()})
     if(pl.skips) button(panel,'Skip · '+pl.skips,()=>{pl.skips--; resume()})
-    if(pl.bans && choices.some(c=>c.id)) button(panel,banMode?'Cancel':'Ban · '+pl.bans,()=>level(choices,!banMode))
+    if(pl.bans && choices.some(c=>c.id)) button(panel,banning?'Cancel':'Ban · '+pl.bans,()=>level(choices,!banning))
   }
   function shop(free) {
     const pl=game.player, panel=page('relics',G.L('shop'),null)
@@ -287,3 +292,9 @@ function frame(now) {
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)
+
+if ('serviceWorker' in navigator && location.protocol!=='file:') {
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(()=>{
+    document.body.dataset.cache='unavailable'
+  })
+}

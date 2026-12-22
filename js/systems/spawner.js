@@ -4,7 +4,8 @@ G.Spawner = {
     if(list.length>=120 && !boss) return
     const pool=G.Enemies.tiers[tier]
     const local=pool.filter(c=>c.planes.includes(G.Game.st.plane.id))
-    const c=G.U.pick(local.length && Math.random()<.32?local:pool)
+    const eligible=boss?G.DEX.filter(c=>c.bst>=boss.bst[0] && c.bst<=boss.bst[1]):[]
+    const c=G.U.pick(eligible.length?eligible:local.length && Math.random()<.32?local:pool)
     const e=new G.Enemy(c,x,y,boss||G.Enemies.TIERS[tier],!!boss)
     if(minor || (!boss && list.filter(o=>o.role===c.role).length>=3)) e.role='chase'
     if(e.role==='tank') { e.maxHp*=1.4; e.hp=e.maxHp; e.speed*=.8 }

@@ -8,7 +8,8 @@
     "stats": {},
     "hook": "revive",
     "revive": 0.6,
-    "desc": "Revive once with 60% HP. Each stack is one revive."
+    "desc": "Revive once with 60% HP. Each stack is one revive.",
+    "flavor": "A single feather pays the ferryman twice."
   },
   {
     "id": "scholar-coil",
@@ -21,7 +22,8 @@
     },
     "hook": "levels",
     "levels": 2,
-    "desc": "+2 levels right away and +5% damage."
+    "desc": "+2 levels right away and +5% damage.",
+    "flavor": "Each turn remembers a year in the library."
   },
   {
     "id": "crown-of-odds",
@@ -33,7 +35,8 @@
       "dmg": 0.25,
       "luck": 10
     },
-    "desc": "+25% damage, +10 luck."
+    "desc": "+25% damage, +10 luck.",
+    "flavor": "Its wearer always calls the coin in the air."
   },
   {
     "id": "forked-wick",
@@ -44,7 +47,8 @@
     "stats": {
       "proj": 1
     },
-    "desc": "+1 projectile for projectile, orbit and chain spells."
+    "desc": "+1 projectile for projectile, orbit and chain spells.",
+    "flavor": "Two lights share a single flame."
   },
   {
     "id": "racing-dial",
@@ -55,7 +59,8 @@
     "stats": {
       "atkSpd": 0.2
     },
-    "desc": "+20% attack speed."
+    "desc": "+20% attack speed.",
+    "flavor": "The minute hand passed the hour hand yesterday and never looked back."
   },
   {
     "id": "dawn-aperture",
@@ -67,7 +72,8 @@
       "dmg": 0.15,
       "area": 0.15
     },
-    "desc": "+15% damage, +15% area."
+    "desc": "+15% damage, +15% area.",
+    "flavor": "It opens only to the first light of morning."
   },
   {
     "id": "dusk-aperture",
@@ -79,7 +85,8 @@
       "critDmg": 0.4,
       "crit": 0.08
     },
-    "desc": "+40% critical damage, +8% critical chance."
+    "desc": "+40% critical damage, +8% critical chance.",
+    "flavor": "Every flaw in the lens points at a weakness."
   },
   {
     "id": "heart-tax",
@@ -91,7 +98,8 @@
       "dmg": 0.3,
       "hpPct": -0.1
     },
-    "desc": "+30% damage, -10% max HP."
+    "desc": "+30% damage, -10% max HP.",
+    "flavor": "The toll collector accepts only a heartbeat."
   },
   {
     "id": "lead-gauntlet",
@@ -103,7 +111,8 @@
       "dmg": 0.35,
       "atkSpd": -0.08
     },
-    "desc": "+35% damage, -8% attack speed."
+    "desc": "+35% damage, -8% attack speed.",
+    "flavor": "It weighs more after every miss."
   },
   {
     "id": "runner-veil",
@@ -115,7 +124,8 @@
       "spd": 0.2,
       "atkSpd": 0.1
     },
-    "desc": "+20% move speed, +10% attack speed."
+    "desc": "+20% move speed, +10% attack speed.",
+    "flavor": "A hundred miles of road hang from the hem."
   },
   {
     "id": "fracture-key",
@@ -126,7 +136,8 @@
     "stats": {},
     "hook": "superDmg",
     "superDmg": 0.3,
-    "desc": "+30% damage against targets weak to the spell colour."
+    "desc": "+30% damage against targets weak to the spell colour.",
+    "flavor": "No lock survives the second turn."
   },
   {
     "id": "bastion-weave",
@@ -138,7 +149,8 @@
       "armor": 12,
       "hpPct": 0.12
     },
-    "desc": "+12 armor, +12% max HP."
+    "desc": "+12 armor, +12% max HP.",
+    "flavor": "A weaver trapped the sound of iron in the cloth."
   },
   {
     "id": "memory-net",
@@ -150,7 +162,8 @@
       "xp": 0.25,
       "pickup": 0.2
     },
-    "desc": "+25% experience, +20% pickup radius."
+    "desc": "+25% experience, +20% pickup radius.",
+    "flavor": "Stray lessons snag in its web."
   },
   {
     "id": "fortune-kite",
@@ -161,7 +174,8 @@
     "stats": {
       "luck": 20
     },
-    "desc": "+20 luck."
+    "desc": "+20 luck.",
+    "flavor": "The wind takes its share first."
   },
   {
     "id": "quiet-pendulum",
@@ -174,7 +188,8 @@
     "step": 0.04,
     "every": 10,
     "cap": 0.4,
-    "desc": "+4% damage per stack for every 10 s without taking damage, up to +40% per stack. Taking damage resets the bonus."
+    "desc": "+4% damage per stack for every 10 s without taking damage, up to +40% per stack. Taking damage resets the bonus.",
+    "flavor": "The quiet between two blows can last a lifetime."
   },
   {
     "id": "copper-spur",
@@ -185,7 +200,8 @@
     "stats": {
       "atkSpd": 0.1
     },
-    "desc": "+10% attack speed."
+    "desc": "+10% attack speed.",
+    "flavor": "A spark lives under the heel."
   },
   {
     "id": "vein-chime",
@@ -196,7 +212,8 @@
     "stats": {
       "lifesteal": 0.01
     },
-    "desc": "Recover 1% of damage credited to direct spell hits per stack, at most 4% of max HP per second. Pending healing is capped at 8% of max HP and is spent even at full HP. Damage over time, item damage and dashes do not contribute. Mercy Cup does not increase this healing."
+    "desc": "Recover 1% of damage credited to direct spell hits per stack, at most 4% of max HP per second. Pending healing is capped at 8% of max HP and is spent even at full HP. Damage over time, item damage and dashes do not contribute. Mercy Cup does not increase this healing.",
+    "flavor": "The note returns on the next pulse."
   },
   {
     "id": "spring-vessel",
@@ -207,7 +224,8 @@
     "stats": {
       "regen": 1.2
     },
-    "desc": "+1.2 HP per second."
+    "desc": "+1.2 HP per second.",
+    "flavor": "The clay stays cool even in summer."
   },
   {
     "id": "thorn-helm",
@@ -218,7 +236,8 @@
     "stats": {
       "thorns": 25
     },
-    "desc": "Enemies that touch you take 25 damage."
+    "desc": "Enemies that touch you take 25 damage.",
+    "flavor": "The hedge grew around an empty suit of armour."
   },
   {
     "id": "guild-token",
@@ -229,7 +248,8 @@
     "stats": {
       "gold": 0.25
     },
-    "desc": "+25% gold."
+    "desc": "+25% gold.",
+    "flavor": "Both faces bear the mark of the guild."
   },
   {
     "id": "lesson-knot",
@@ -240,7 +260,8 @@
     "stats": {
       "xp": 0.15
     },
-    "desc": "+15% experience."
+    "desc": "+15% experience.",
+    "flavor": "Every apprentice ties one before leaving home."
   },
   {
     "id": "stone-tendon",
@@ -251,7 +272,8 @@
     "stats": {
       "dmg": 0.15
     },
-    "desc": "+15% damage."
+    "desc": "+15% damage.",
+    "flavor": "A mountain lends a little of its strength."
   },
   {
     "id": "falcon-glass",
@@ -262,7 +284,8 @@
     "stats": {
       "critDmg": 0.3
     },
-    "desc": "+30% critical damage."
+    "desc": "+30% critical damage.",
+    "flavor": "It sees the hairline crack beneath the paint."
   },
   {
     "id": "lasting-wax",
@@ -273,7 +296,8 @@
     "stats": {
       "dur": 0.2
     },
-    "desc": "+20% duration."
+    "desc": "+20% duration.",
+    "flavor": "Even the last drop burns until dawn."
   },
   {
     "id": "amber-reserve",
@@ -286,7 +310,8 @@
     "below": 0.3,
     "heal": 0.35,
     "every": 45,
-    "desc": "While below 30% HP, heal 35% of max HP. New cooldowns are 45 s divided by your Amber Reserve stacks; adding a stack does not shorten an active cooldown."
+    "desc": "While below 30% HP, heal 35% of max HP. New cooldowns are 45 s divided by your Amber Reserve stacks; adding a stack does not shorten an active cooldown.",
+    "flavor": "Summer waits inside the resin."
   },
   {
     "id": "mist-mantle",
@@ -299,7 +324,8 @@
     "chance": 0.25,
     "dur": 1.5,
     "cap": 0.75,
-    "desc": "25% chance per stack (up to 75%) after surviving a hit to gain protection from hits for 1.5 s."
+    "desc": "25% chance per stack (up to 75%) after surviving a hit to gain protection from hits for 1.5 s.",
+    "flavor": "Its folds hold a whole valley of fog."
   },
   {
     "id": "kiln-bead",
@@ -310,7 +336,8 @@
     "stats": {
       "burn": 0.05
     },
-    "desc": "5% chance per stack on hit to add burn, up to 8 burn stacks. Applying burn refreshes its duration to 3 s."
+    "desc": "5% chance per stack on hit to add burn, up to 8 burn stacks. Applying burn refreshes its duration to 3 s.",
+    "flavor": "A furnace small enough to swallow."
   },
   {
     "id": "mire-bead",
@@ -321,7 +348,8 @@
     "stats": {
       "poison": 0.05
     },
-    "desc": "5% chance per stack on hit to add poison, up to 8 poison stacks. Applying poison refreshes its duration to 4 s."
+    "desc": "5% chance per stack on hit to add poison, up to 8 poison stacks. Applying poison refreshes its duration to 4 s.",
+    "flavor": "The bog gives its gifts slowly."
   },
   {
     "id": "frost-bead",
@@ -332,7 +360,8 @@
     "stats": {
       "slow": 0.06
     },
-    "desc": "6% chance per stack on hit to slow movement by 35% for 1.2 s. Slow strength does not add; the stronger slow and longer duration are kept."
+    "desc": "6% chance per stack on hit to slow movement by 35% for 1.2 s. Slow strength does not add; the stronger slow and longer duration are kept.",
+    "flavor": "A winter morning strung on a silk cord."
   },
   {
     "id": "mercy-cup",
@@ -343,7 +372,8 @@
     "stats": {
       "heal": 0.15
     },
-    "desc": "+15% healing per stack from healing effects from relics. Does not increase Vein Chime healing or HP regeneration."
+    "desc": "+15% healing per stack from healing effects from relics. Does not increase Vein Chime healing or HP regeneration.",
+    "flavor": "A second sip is always sweeter."
   },
   {
     "id": "white-quill",
@@ -357,7 +387,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% White spell damage and +3% total damage."
+    "desc": "+30% White spell damage and +3% total damage.",
+    "flavor": "The scribe began a new day with each stroke."
   },
   {
     "id": "blue-quill",
@@ -371,7 +402,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Blue spell damage and +3% total damage."
+    "desc": "+30% Blue spell damage and +3% total damage.",
+    "flavor": "Only the sea can erase its letters."
   },
   {
     "id": "black-quill",
@@ -385,7 +417,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Black spell damage and +3% total damage."
+    "desc": "+30% Black spell damage and +3% total damage.",
+    "flavor": "The ink dries before it touches the page."
   },
   {
     "id": "red-quill",
@@ -399,7 +432,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Red spell damage and +3% total damage."
+    "desc": "+30% Red spell damage and +3% total damage.",
+    "flavor": "The words leave scorch marks."
   },
   {
     "id": "green-quill",
@@ -413,7 +447,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Green spell damage and +3% total damage."
+    "desc": "+30% Green spell damage and +3% total damage.",
+    "flavor": "Tiny leaves grow from every full stop."
   },
   {
     "id": "colorless-quill",
@@ -427,7 +462,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Colorless spell damage and +3% total damage."
+    "desc": "+30% Colorless spell damage and +3% total damage.",
+    "flavor": "Even a blank page holds a spell."
   },
   {
     "id": "white-seal",
@@ -441,7 +477,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% White spell damage and +3% total damage."
+    "desc": "+30% White spell damage and +3% total damage.",
+    "flavor": "The wax takes the shape of a sunrise."
   },
   {
     "id": "blue-seal",
@@ -455,7 +492,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Blue spell damage and +3% total damage."
+    "desc": "+30% Blue spell damage and +3% total damage.",
+    "flavor": "Salt keeps the impression sharp."
   },
   {
     "id": "black-seal",
@@ -469,7 +507,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Black spell damage and +3% total damage."
+    "desc": "+30% Black spell damage and +3% total damage.",
+    "flavor": "The seal darkens as a secret ages."
   },
   {
     "id": "red-seal",
@@ -483,7 +522,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Red spell damage and +3% total damage."
+    "desc": "+30% Red spell damage and +3% total damage.",
+    "flavor": "A letter sealed in heat travels fast."
   },
   {
     "id": "green-seal",
@@ -497,7 +537,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Green spell damage and +3% total damage."
+    "desc": "+30% Green spell damage and +3% total damage.",
+    "flavor": "The roots bind two promises together."
   },
   {
     "id": "colorless-seal",
@@ -511,7 +552,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Colorless spell damage and +3% total damage."
+    "desc": "+30% Colorless spell damage and +3% total damage.",
+    "flavor": "The circle has no maker's mark."
   },
   {
     "id": "white-knot",
@@ -525,7 +567,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% White spell damage and +3% total damage."
+    "desc": "+30% White spell damage and +3% total damage.",
+    "flavor": "The temple bell hangs by one thread."
   },
   {
     "id": "blue-knot",
@@ -539,7 +582,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Blue spell damage and +3% total damage."
+    "desc": "+30% Blue spell damage and +3% total damage.",
+    "flavor": "Sailors tie it under a rising moon."
   },
   {
     "id": "black-knot",
@@ -553,7 +597,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Black spell damage and +3% total damage."
+    "desc": "+30% Black spell damage and +3% total damage.",
+    "flavor": "A strand of midnight hides the loose ends."
   },
   {
     "id": "red-knot",
@@ -567,7 +612,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Red spell damage and +3% total damage."
+    "desc": "+30% Red spell damage and +3% total damage.",
+    "flavor": "The cord tightens when the coals stir."
   },
   {
     "id": "green-knot",
@@ -581,7 +627,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Green spell damage and +3% total damage."
+    "desc": "+30% Green spell damage and +3% total damage.",
+    "flavor": "A vine learns the shape of a hand."
   },
   {
     "id": "colorless-knot",
@@ -595,7 +642,8 @@
       },
       "dmg": 0.03
     },
-    "desc": "+30% Colorless spell damage and +3% total damage."
+    "desc": "+30% Colorless spell damage and +3% total damage.",
+    "flavor": "A loose end tethers the wandering stars."
   },
   {
     "id": "oak-heart",
@@ -606,7 +654,8 @@
     "stats": {
       "hp": 15
     },
-    "desc": "+15 max HP."
+    "desc": "+15 max HP.",
+    "flavor": "Nine rings remain at the centre."
   },
   {
     "id": "wind-bobbin",
@@ -617,7 +666,8 @@
     "stats": {
       "spd": 0.07
     },
-    "desc": "+7% move speed."
+    "desc": "+7% move speed.",
+    "flavor": "It spins even in a closed drawer."
   },
   {
     "id": "mirage-thread",
@@ -628,7 +678,8 @@
     "stats": {
       "dodge": 0.04
     },
-    "desc": "+4% dodge."
+    "desc": "+4% dodge.",
+    "flavor": "One thread casts two shadows."
   },
   {
     "id": "hawk-pin",
@@ -639,7 +690,8 @@
     "stats": {
       "crit": 0.06
     },
-    "desc": "+6% critical chance."
+    "desc": "+6% critical chance.",
+    "flavor": "Watchers wear it above the brow."
   },
   {
     "id": "horizon-lens",
@@ -650,7 +702,8 @@
     "stats": {
       "area": 0.1
     },
-    "desc": "+10% area."
+    "desc": "+10% area.",
+    "flavor": "A distant hill fits in the palm."
   },
   {
     "id": "gate-plate",
@@ -661,7 +714,8 @@
     "stats": {
       "armor": 5
     },
-    "desc": "+5 armor."
+    "desc": "+5 armor.",
+    "flavor": "A gatehouse lent its strongest hinge."
   },
   {
     "id": "brass-ledger",
@@ -672,7 +726,8 @@
     "stats": {
       "gold": 0.15
     },
-    "desc": "+15% gold."
+    "desc": "+15% gold.",
+    "flavor": "The numbers grow while the book is closed."
   },
   {
     "id": "market-script",
@@ -683,7 +738,8 @@
     "stats": {
       "orbCost": 0.08
     },
-    "desc": "Soul Orbs cost 8% less, up to 40%."
+    "desc": "Soul Orbs cost 8% less, up to 40%.",
+    "flavor": "Ivelle honours even the smallest scrap."
   },
   {
     "id": "last-ribbon",
@@ -700,7 +756,8 @@
       "n": 3,
       "shards": 150
     },
-    "desc": "15% chance to survive a lethal hit with 1 HP, once every 20 s."
+    "desc": "15% chance to survive a lethal hit with 1 HP, once every 20 s.",
+    "flavor": "One more breath before the ribbon breaks."
   },
   {
     "id": "choice-comb",
@@ -716,7 +773,8 @@
       "n": 30,
       "shards": 450
     },
-    "desc": "Soul Orbs offer 4 items instead of 3."
+    "desc": "Soul Orbs offer 4 items instead of 3.",
+    "flavor": "Its teeth part the paths ahead."
   },
   {
     "id": "still-hammer",
@@ -733,7 +791,8 @@
       "n": 2000,
       "shards": 250
     },
-    "desc": "6% chance per direct spell hit per stack to stop a non-boss enemy's normal movement for 0.5 s. Attacks, jumps and knockback continue; an existing longer slow can extend the stop."
+    "desc": "6% chance per direct spell hit per stack to stop a non-boss enemy's normal movement for 0.5 s. Attacks, jumps and knockback continue; an existing longer slow can extend the stop.",
+    "flavor": "For a moment the whole field falls quiet."
   },
   {
     "id": "silk-padding",
@@ -749,7 +808,8 @@
       "n": 600,
       "shards": 200
     },
-    "desc": "-30% damage from touching enemies."
+    "desc": "-30% damage from touching enemies.",
+    "flavor": "Fold it twice before the first charge."
   },
   {
     "id": "mint-phial",
@@ -766,7 +826,8 @@
       "n": 25,
       "shards": 350
     },
-    "desc": "Heal 20% of max HP. New intervals are 30 s divided by your Mint Phial stacks; adding a stack does not shorten an active interval."
+    "desc": "Heal 20% of max HP. New intervals are 30 s divided by your Mint Phial stacks; adding a stack does not shorten an active interval.",
+    "flavor": "One drop tastes like the first day of spring."
   },
   {
     "id": "uncut-shell",
@@ -783,7 +844,8 @@
       "n": 5,
       "shards": 600
     },
-    "desc": "While your partner can still ascend, gain +50% armor, +25% max HP."
+    "desc": "While your partner can still ascend, gain +50% armor, +25% max HP.",
+    "flavor": "The shell waits for the shape within."
   },
   {
     "id": "ash-relay",
@@ -804,7 +866,8 @@
       "n": 600,
       "shards": 400
     },
-    "desc": "Burning enemies explode when they faint: 20 + 6 per player level damage within 70 world units. Enemies hit by either relic explosion cannot trigger another relic explosion for 0.5 s, even if another attack defeats them."
+    "desc": "Burning enemies explode when they faint: 20 + 6 per player level damage within 70 world units. Enemies hit by either relic explosion cannot trigger another relic explosion for 0.5 s, even if another attack defeats them.",
+    "flavor": "A single coal can light a hillside."
   },
   {
     "id": "hail-relay",
@@ -825,7 +888,8 @@
       "n": 600,
       "shards": 400
     },
-    "desc": "Slowed enemies explode when they faint: 20 + 6 per player level damage within 70 world units. If Ash Relay also triggers, only its explosion occurs. Enemies hit by either relic explosion cannot trigger another relic explosion for 0.5 s, even if another attack defeats them."
+    "desc": "Slowed enemies explode when they faint: 20 + 6 per player level damage within 70 world units. If Ash Relay also triggers, only its explosion occurs. Enemies hit by either relic explosion cannot trigger another relic explosion for 0.5 s, even if another attack defeats them.",
+    "flavor": "Cold travels faster through a crowd."
   },
   {
     "id": "burr-cape",
@@ -843,7 +907,8 @@
       "n": 3,
       "shards": 400
     },
-    "desc": "Enemies overlapping a radius of 70 world units take 5 base damage per second per stack, in pulses every 0.5 s."
+    "desc": "Enemies overlapping a radius of 70 world units take 5 base damage per second per stack, in pulses every 0.5 s.",
+    "flavor": "Every burr has a patient little hook."
   },
   {
     "id": "second-wick",
@@ -859,7 +924,8 @@
       "n": 900,
       "shards": 900
     },
-    "desc": "Revive once with 35% HP. Each stack is one revive."
+    "desc": "Revive once with 35% HP. Each stack is one revive.",
+    "flavor": "Light it when the first one fails."
   },
   {
     "id": "anchor-wrap",
@@ -876,7 +942,8 @@
       "n": 10000,
       "shards": 1200
     },
-    "desc": "+40% damage, -15% move speed."
+    "desc": "+40% damage, -15% move speed.",
+    "flavor": "The harbour chain makes a heavy sleeve."
   },
   {
     "id": "harvest-shroud",
@@ -894,7 +961,8 @@
       "n": 1,
       "shards": 1500
     },
-    "desc": "+1% damage for every 100 knockouts, up to +30%."
+    "desc": "+1% damage for every 100 knockouts, up to +30%.",
+    "flavor": "The cloth grows darker with each fallen foe."
   },
   {
     "id": "lucky-compass",
@@ -911,7 +979,8 @@
       "n": 100,
       "shards": 1800
     },
-    "desc": "+40% gold, +30 luck."
+    "desc": "+40% gold, +30 luck.",
+    "flavor": "The needle always points to a full purse."
   },
   {
     "id": "split-halo",
@@ -928,6 +997,7 @@
       "n": 3,
       "shards": 2000
     },
-    "desc": "+2 projectiles, +25% area."
+    "desc": "+2 projectiles, +25% area.",
+    "flavor": "Two arcs cross where the light is strongest."
   }
 ]

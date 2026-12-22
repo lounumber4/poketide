@@ -63,3 +63,5 @@ a{color:#a4e8ff}
 .cast canvas{filter:drop-shadow(0 4px 0 #110d2944)}
 .bestiary article{padding:9px 12px;gap:3px}
 @media(min-width:960px){.bestiary h2{margin:-46px 0 22px}.bestiary .back{position:relative;z-index:1}}
+
+.archiveView em{font:italic .92rem Text;color:#ffdfa1}

@@ -1,4 +1,4 @@
-/* Procedural pixel-art attack sprites. Generate flame, droplet, bubble, leaf, beam and other shapes at art resolution, colored by type palettes. Shared pixel scale and dark outlines keep them consistent with entity sprites. draw accepts angle, scale, frame and alpha; forMove and forType select visual families. */
+/* Procedural pixel-art attack sprites. Generate flame, droplet, bubble, leaf, beam and other shapes at art resolution, colored by type palettes. Shared pixel scale and dark outlines keep them consistent with entity sprites. draw accepts angle, scale, frame and alpha. */
 G.VFX = (() => {
   const PX = G.Sprites.PX;
 

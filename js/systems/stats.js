@@ -1,18 +1,12 @@
-/* Player characteristics from six groups: sanctum (account upgrades), species (1.15 upgrades of the partner species),
- * items (run items), cards (level-up
- * stat cards), buffs (temporary run buffs) and partner (1.6 partner stars). Inside a group values add up; between groups they combine:
- * percentage stats multiply as (1 + a) * (1 + b) * ..., flat stats (crit, luck, dodge, armor, regen, hp,
- * projectiles, thorns, chances) add up. G.Stats.total() returns the resolved totals used by the player
- * and combat. */
 G.Stats = (() => {
   // Percentage stats: each group contributes a fraction (0.25 = +25%); groups multiply.
   const MUL = ['dmg', 'atkSpd', 'spd', 'area', 'dur', 'critDmg', 'gold', 'xp', 'pickup', 'heal', 'hpPct'];
   // Reductions: each group contributes a fraction removed (0.08 = -8%); groups multiply (1 - a) * (1 - b).
   const LESS = ['cdr', 'reduce', 'orbCost', 'contactLess'];
   // Flat stats: plain sums across all groups.
-  const ADD = ['crit', 'luck', 'dodge', 'armor', 'regen', 'hp', 'proj', 'thorns', 'lifesteal', 'status',
+  const ADD = ['crit', 'luck', 'dodge', 'armor', 'regen', 'hp', 'proj', 'thorns', 'lifesteal',
                'burn', 'poison', 'slow', 'stun', 'choices'];
-  const GROUPS = ['sanctum', 'species', 'items', 'cards', 'buffs', 'partner'];
+  const GROUPS = ['sanctum', 'items', 'cards', 'buffs'];
   const DODGE_MAX = 0.6, REDUCE_MAX = 0.8, ORB_COST_MAX = 0.4, ARMOR_K = 45;
 
   /* Add stat values b into group a (mutates a). typeDmg is a nested map by type. */
@@ -24,7 +18,7 @@ G.Stats = (() => {
     return a;
   }
 
-  /* Resolve totals from { sanctum, species, items, cards, buffs, partner }; a missing group adds nothing. */
+  /* Resolve totals from { sanctum, items, cards, buffs }; a missing group adds nothing. */
   function total(mods) {
     const out = { typeDmg: {} };
     for (const k of MUL) out[k] = 1;

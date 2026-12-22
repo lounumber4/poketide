@@ -31,14 +31,14 @@ G.Enemy = class {
     const [u,v]=G.U.norm(dx,dy)
     this.vx+=u*knock
     this.vy+=v*knock
-    this.hp-=n*(this.shield>0?.5:1)
+    this.hp-=n*(this.shield>0 ? .5 : 1)
     this.flash=.09
     if(this.hp>0) { this.anim.play('Hurt'); return }
     this.dead=true
     this.anim.play('Faint',{hold:true})
     const pl=G.Game.player
     pl.kills++
-    pl.gold+=this.boss?40:2
+    pl.earnGold(this.boss?40:2)
     G.Eco.count('totalKills')
     G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp})
     if(this.boss) {

@@ -94,7 +94,7 @@ G.Combat = (() => {
           const p=meteor?targets[i%targets.length]||pl:pl
           const d=m.kind==='mine'?32:0
           fields.push({m,x:p.x+Math.cos(a+i*2.4)*d,y:p.y+Math.sin(a+i*2.4)*d,
-            age:0,life:meteor?.5+i*.1:m.dur,next:.25})
+            age:0,life:meteor ? .5+i*.1 : m.dur,next:.25})
         }
         break
       }
@@ -157,11 +157,10 @@ G.Combat = (() => {
         if(p.orb){
           if((p.hitLog.get(e)??-1)>now) continue
           p.hitLog.set(e,now+p.rehit)
-          if(e.dead) continue
         } else if(p.hits.has(e)) continue
         else p.hits.add(e)
         hit(pl,e,p.m)
-        if(p.pierce--<=0){ shots.splice(i,1); break }
+        if(!p.orb && p.pierce--<=0){ shots.splice(i,1); break }
       }
     }
   }

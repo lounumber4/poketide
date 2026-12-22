@@ -121,15 +121,27 @@ export function load(){
   rows('artifacts',artifacts,(a,check)=>{
     check(['artifact','enchantment','relic'].includes(a.type),'type')
     check(['common','uncommon','rare','epic','legendary'].includes(a.rarity),'rarity')
-    check(int(a.max,1,100)&&text(a.desc),'max / desc')
+    check(int(a.max,1,100)&&text(a.desc)&&text(a.flavor),'max / desc / flavor')
     check(a.stats && typeof a.stats==='object','stats')
     for(const [k,v] of Object.entries(a.stats)) check(k==='typeDmg'?
       Object.entries(v).every(([id,n])=>ids.includes(id.toUpperCase())&&positive(n)):
       statKeys.includes(k)&&Number.isFinite(v),'stats.'+k)
     check(!a.hook||hooks.includes(a.hook),'hook')
+    const fields={revive:['revive'],levels:['levels'],calm:['step','cap','every'],smoke:['chance','dur','cap'],
+      superDmg:['superDmg'],reserve:['every','below','heal'],restore:['every','heal'],sash:['chance','every'],
+      barb:['dps','radius','tick'],reaper:['kills','cap','per'],unripe:['armorK','hpK']}
+    for(const k of fields[a.hook]||[]) check(positive(a[k]),k)
+    if(a.hook?.endsWith('Blast')) for(const k of ['base','perLevel','lockout','radius']) check(positive(a.blast?.[k]),'blast.'+k)
     if(a.locked) check(text(a.locked.stat)&&positive(a.locked.n)&&positive(a.locked.shards),'locked')
   })
+  for(const hook of hooks) {
+    const sources=artifacts.filter(a=>a.hook===hook)
+    require(sources.length>0&&(hook==='revive'||sources.length===1),'artifacts',hook,'hook count')
+  }
+  const expected='hp atk spd cd def regen magnet xp coins moves crit reroll ban luck skip choice4 revive archive'.split(' ')
+  for(const id of expected) require(upgrades.some(u=>u.id===id),'upgrades',id,'required perk')
   rows('upgrades',upgrades,(u,check)=>{
+    check(expected.includes(u.id),'perk id')
     check(icons.includes(u.icon),'icon')
     check(text(u.unit)&&positive(u.base)&&u.grow>=1&&int(u.max,1,100),'unit / price / max')
   })
