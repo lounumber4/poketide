@@ -2,6 +2,47 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 5b · Mono-Green complete
+
+On 22 December 2026 I reviewed Emerald Hydra, the other pilots and the four previous Green creatures, then generated #66–75 in dex order. I compared the Elmvale and Oakrun stages at source and sprite size before each next stage. The [current roster](../docs/art/m2-wave5-green.png) contains all 15 Green forms. All five mono-colour groups are complete. The [tracker](batch-status.json) lists 75 bespoke creatures and 39 placeholders across the catalog. Wave 5 below records the earlier stop.
+
+The 14 calls in this wave returned 11 images. I kept ten at 1254 × 1254 each. The [manifest](manifest.json) records cumulative attempts, including the earlier call for #66 that returned no image. Its original prompt worked on the first call this wave. The table counts only Wave 5b calls, including throttles. Names link to sources and titles to exact prompts.
+
+|Dex|Name · title|Archetype|Line · stage|Size|Role|5b calls|Subject limit|Review|
+|---:|---|---|---|---|---|---:|---:|---|
+|66|[Elmvale Archdruid](elmvale-archdruid.png) · [Voice of the Rings](elmvale-archdruid.prompt.txt)|elf|64 → 65 → 66 · 3/3|large|healer|1|37 px|The root-bound arrows and ivory antler fork frame her face. The front boot meets the staff, so only the rear foot steps. Three bright shoots rise at the staff during Attack.|
+|67|[Oakrun Wolf](oakrun-wolf.png) · [Tracker of the Glade](oakrun-wolf.prompt.txt)|wolf|67 → 68 → 69 · 1/3|small|chase|1|35 px|The white tail tip and three leaves mark the lean tracker. I restored the dark brow and a glint in the eye. The raised paw comes close to its neighbour in Walk.|
+|68|[Oakrun Dire Wolf](oakrun-dire-wolf.png) · [Fang of the Vanguard](oakrun-dire-wolf.prompt.txt)|dire wolf|67 → 68 → 69 · 2/3|small|charger|1|37 px|The low charge, bronze plates and open jaw distinguish this stage. A dark line separates the fang from the muzzle. The bite still relies on a forward lunge.|
+|69|[Oakrun Packlord](oakrun-packlord.png) · [Howl of the High Forest](oakrun-packlord.prompt.txt)|dire wolf pack leader|67 → 68 → 69 · 3/3|large|fan|1|38 px|The raised muzzle and windswept oak mantle distinguish the howling leader. The pale scar shows best in the portrait. The inner paws overlap during the stride.|
+|70|[Coppercoat Boar](coppercoat-boar.png) · [Tusk of the Thicket](coppercoat-boar.prompt.txt)|boar|Solo · 1/1|small|jumper|1|36 px|The high copper crest, white tusks and trailing hooves keep the leap readable. The hind legs nearly merge on the inward step. The fall levels the body.|
+|71|[Crownleaf Treant](crownleaf-treant.png) · [Shield of the Saplings](crownleaf-treant.prompt.txt)|treant|Solo · 1/1|small|shielder|1|36 px|The forward bough rises and dips over the root feet. The two green masses join at native size, so the amber eye and dark seam define the face.|
+|72|[Canopy Giant Spider](canopy-giant-spider.png) · [Weaver of the Underbrush](canopy-giant-spider.prompt.txt)|giant woodland spider|Solo · 1/1|small|zoner|2|36 px|The second pose shows the gold eyes, fangs and dew more clearly. Far legs overlap behind the abdomen. The silk stays between the two front feet as they move together.|
+|73|[Meadowhorn Centaur](meadowhorn-centaur.png) · [Caller of the Herd](meadowhorn-centaur.prompt.txt)|centaur|Solo · 1/1|large|summoner|1|36 px|The antlers and wide gold horn clear the cloak. Ivory socks pick out the diagonal steps. The portrait crops the horn to its mouthpiece.|
+|74|[Mossback Behemoth](mossback-behemoth.png) · [The Wandering Hill](mossback-behemoth.prompt.txt)|behemoth|Solo · 1/1|large|tank|2|38 px|Two oak crowns rise above layered jade plates and a bright horn. The small tree nearly meets the moss and the far rear foot stays in shadow.|
+|75|[Summerwell Dryad](summerwell-dryad.png) · [Keeper of the Sap](summerwell-dryad.prompt.txt)|dryad|Solo · 1/1|large|healer|3|38 px|The bright sap drop remains clear of her face. Broad leaves trail in two layers. The flowers shrink to light spots and the rear leg blends into the skirt.|
+
+**Quality retry.** The first #72 hid several far legs and the strand was hard to read. I asked for clearer leg spacing and attached dew on the second request. I kept the second image for the face, visible fangs, brighter silk and improved separation. Six feet are clearly distinct at this angle. A shallower attack crouch keeps the single row of silk visible. No other creature needed a second image.
+
+**Throttle retries.** Each of the three errors below returned no image. I waited 15 seconds after each one and repeated the same request. #74 succeeded on call two. I left at least five seconds before #75, which succeeded on call three. No hard quota stopped this wave.
+
+#74, request 1
+
+```text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 762. Please try again in 30ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+```
+
+#75, request 1
+
+```text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 785. Please try again in 53ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+```
+
+#75, request 2
+
+```text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 785. Please try again in 84ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+```
+
 ## Wave 5 · Mono-Green (quota-stopped)
 
 On 22 December 2026 I reviewed the five pilots, Emerald Hydra’s action strips and the four completed rosters. I checked the earlier stages in each family at source and play size before requesting the next image. The [Green roster](../docs/art/m2-wave5-green.png) shows Emerald Hydra (#9), four new forms and ten existing placeholders. The [manifest](manifest.json) records the accepted sources, hashes and settings. Each linked name opens the raw image and each linked title opens the exact prompt.

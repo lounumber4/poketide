@@ -46,6 +46,10 @@ For swimmers, choose `--motion fin-left` for a fluke trailing on the left of the
 
 For a planted staff, shield or spear, use `--stride-range START STOP` to limit the ground step to the columns containing the feet. Count from zero at the left of the outlined pose and exclude the stop column. The default covers the full width. Check every Idle, Walk and Attack frame for seams after changing the framing.
 
+For four groups of feet, use `--leg-splits A B C` to mark three gaps in the same coordinates, inside the stride range. The processor measures each group from its lowest pixel so a raised foreleg can still move. Diagonal pairs reach and lift together. Check the leg outlines at both extremes and keep tails, tusks and equipment outside the step. Use `--motion bound` for a running leap or `swept` to add movement to a high mane or trailing cloak.
+
+Use `--motion scuttle` with three leg splits for alternating rows of spider legs. Keep feet linked by a thread in one group. Check the silk during the deepest crouch. For a shielding tree, `--motion bough` raises and lowers the upper right branches while leaving the trunk planted. For a caster with a staff on the right, `--motion roots` grows three shoots from the ground during Attack. Check that the shoots meet the staff and restrict the stride to free feet.
+
 ## Review before commit
 
 1. Inspect `artifacts/previews/<slug>.png` at 100%. Check the native strips, enlarged portrait and 4× checker rows. Compare the printed pixel counts, silhouette bounds, palette and anchor. Check for a smooth loop, a readable attack and an intact last Faint image.
@@ -57,7 +61,9 @@ For a planted staff, shield or spear, use `--stride-range START STOP` to limit t
 
 Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count every returned image in `imagesGenerated`, including replacements. Include requests that produced no image in the attempt count and record the reason for each retry. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
 
-On a quota error, stop generating, finish processing saved sources, record `quota-stopped` and the exact message in `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. To resume, open the last unfinished wave and compare its `remaining` list with the live art flags. Verify completed hashes against the manifest, process any pending source first and skip every approved creature. Continue the same wave in ascension order, preserving its original target, attempt counts and retry history. Mark it `complete` when nothing remains. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
+For Wave 5b, wait 15 seconds after a transient per-minute throttle and retry the same request up to three times per creature. Allow at least five seconds before the next creature after a throttle. Log each failure and retry in the raw log. Count these in `throttleRetries` separately from the single targeted quality retry allowed per creature.
+
+Stop on a hard quota, a wait measured in minutes or hours, or three failed retries on one creature. Finish processing saved sources, record `quota-stopped` and copy the exact message into `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. When resuming, compare the pending IDs with the live art flags and later waves. Verify completed hashes, process any pending source first and skip approved creatures. Preserve the earlier record when appending a continuation. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
 
 After building, run the matching command in local Chrome and review the whole colour on all five planes.
 
@@ -67,11 +73,10 @@ After building, run the matching command in local Chrome and review the whole co
 |2|[Blue](art/m2-wave2-blue.png)|`node tools/blue-roster.mjs`|
 |3|[Black](art/m2-wave3-black.png)|`node tools/black-roster.mjs`|
 |4|[Red](art/m2-wave4-red.png)|`node tools/red-roster.mjs`|
-|5|[Green, 5 of 15](art/m2-wave5-green.png)|`node tools/green-roster.mjs`|
+|5|Green, 5 of 15 at the first stop|See Wave 5b for the current sheet|
+|5b|[Green, 15 of 15](art/m2-wave5-green.png)|`node tools/green-roster.mjs`|
 
-Wave 5 stopped at the image rate limit after #10 and #63–65. Together with Emerald Hydra (#9), that gives Green five finished forms. The catalog has 65 bespoke creatures and 49 placeholders. The Green sheet labels each placeholder and checks the pending IDs against the tracker.
-
-When generation is available again, resume Wave 5 at Elmvale Archdruid (#66). Its first request returned no image. Review the Elf and Archer together before continuing, then finish #67–75 in order. Refresh the roster and totals before moving to the 34 guild members and five Colorless creatures.
+Wave 5 added #10 and #63–65 before a throttle at #66. Wave 5b finished #66–75. The Green sheet includes Emerald Hydra (#9) and checks for 15 entries with zero placeholder labels. All five mono-colour rosters are complete. Of 114 creatures, 75 have bespoke art and 39 still use placeholders (34 guild members and five Colorless creatures).
 
 ## Pilot findings and evidence
 

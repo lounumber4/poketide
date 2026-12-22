@@ -12676,10 +12676,153 @@
     "shadow": 2,
     "flavor": "Her arrows take root and rise as wardens around the wounded.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "druid",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.42,
+          0.01,
+          0.67,
+          0.253
+        ],
+        "subjectSize": 37,
+        "motion": "roots",
+        "exposure": 1.12,
+        "strideRange": [
+          0,
+          22
+        ],
+        "details": {
+          "body": [
+            [
+              21,
+              4,
+              [
+                "###",
+                ".*#"
+              ]
+            ],
+            [
+              8,
+              15,
+              [
+                "*.*",
+                "*.*"
+              ]
+            ],
+            [
+              33,
+              3,
+              [
+                "*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              12,
+              [
+                "###",
+                "..###",
+                "..*+#"
+              ]
+            ],
+            [
+              28,
+              19,
+              [
+                "..##"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 39
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -12724,10 +12867,165 @@
     "shadow": 1,
     "flavor": "A flick of its tail sends the pack racing along the ridge.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "wolf",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.626,
+          0.092,
+          1.0,
+          0.68
+        ],
+        "subjectSize": 35,
+        "motion": "standard",
+        "exposure": 1.08,
+        "legSplits": [
+          14,
+          21,
+          28
+        ],
+        "details": {
+          "body": [
+            [
+              30,
+              7,
+              [
+                "###",
+                ".!#"
+              ]
+            ],
+            [
+              34,
+              10,
+              [
+                ".#",
+                "##"
+              ]
+            ],
+            [
+              32,
+              11,
+              [
+                "#.",
+                "*."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              22,
+              14,
+              [
+                "###",
+                "..####",
+                "..#*!#",
+                "....##"
+              ]
+            ],
+            [
+              33,
+              21,
+              [
+                ".##",
+                "###"
+              ]
+            ],
+            [
+              29,
+              23,
+              [
+                "###",
+                "#.*"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 25
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -12772,10 +13070,167 @@
     "shadow": 1,
     "flavor": "It breaks the line where the shields meet, opening a path for the pack.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "wolf",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.637,
+          0.074,
+          1.0,
+          0.736
+        ],
+        "subjectSize": 37,
+        "exposure": 1.1,
+        "motion": "bound",
+        "legSplits": [
+          9,
+          17,
+          27
+        ],
+        "details": {
+          "body": [
+            [
+              32,
+              9,
+              [
+                "###",
+                ".!##"
+              ]
+            ],
+            [
+              33,
+              12,
+              [
+                "###*",
+                "##.*",
+                ".#"
+              ]
+            ],
+            [
+              36,
+              11,
+              [
+                ".#",
+                "##"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              23,
+              20,
+              [
+                "###",
+                "..###",
+                "..#*!#",
+                "....##"
+              ]
+            ],
+            [
+              33,
+              25,
+              [
+                ".#",
+                "###"
+              ]
+            ],
+            [
+              26,
+              27,
+              [
+                "####",
+                "###.*",
+                ".##.*"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 23
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -12820,10 +13275,174 @@
     "shadow": 2,
     "flavor": "Leaves fly before its call in a sweeping arc of green.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "wolf",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.545,
+          0.0,
+          0.946,
+          0.442
+        ],
+        "subjectSize": 38,
+        "motion": "swept",
+        "exposure": 1.04,
+        "strideRange": [
+          5,
+          40
+        ],
+        "legSplits": [
+          13,
+          20,
+          28
+        ],
+        "details": {
+          "body": [
+            [
+              30,
+              2,
+              [
+                ".###",
+                "#!#"
+              ]
+            ],
+            [
+              33,
+              3,
+              [
+                ".#*",
+                "##",
+                "##",
+                "*#"
+              ]
+            ],
+            [
+              34,
+              1,
+              [
+                "##"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              19,
+              5,
+              [
+                "..####",
+                "#*!##",
+                "###"
+              ]
+            ],
+            [
+              15,
+              8,
+              [
+                "....*",
+                "...*",
+                "..*",
+                ".*"
+              ]
+            ],
+            [
+              30,
+              6,
+              [
+                "###*",
+                "###*",
+                "###",
+                "###",
+                "###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -12866,10 +13485,156 @@
     "shadow": 1,
     "flavor": "It clears the fallen oak with room to spare.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "boar",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.52,
+          0.013,
+          1.0,
+          0.534
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "legSplits": [
+          7,
+          18,
+          29
+        ],
+        "exposure": 1.18,
+        "details": {
+          "body": [
+            [
+              27,
+              9,
+              [
+                "###",
+                ".!#"
+              ]
+            ],
+            [
+              29,
+              11,
+              [
+                ".*",
+                ".*",
+                "**"
+              ]
+            ],
+            [
+              33,
+              13,
+              [
+                "#"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              19,
+              18,
+              [
+                "####",
+                ".#!*#",
+                "..##"
+              ]
+            ],
+            [
+              28,
+              26,
+              [
+                ".#..#",
+                "#..#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 33
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -12912,10 +13677,144 @@
     "shadow": 1,
     "flavor": "He bends his broadest bough to shelter a grove of young oaks.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "ancient",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.207,
+          0.127,
+          0.531,
+          0.527
+        ],
+        "subjectSize": 36,
+        "motion": "bough",
+        "exposure": 1.21,
+        "details": {
+          "body": [
+            [
+              16,
+              9,
+              [
+                "###",
+                ".!*#",
+                ".##"
+              ]
+            ],
+            [
+              19,
+              12,
+              [
+                "#",
+                "#"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              16,
+              [
+                "###",
+                "..#####",
+                "..#!**#",
+                "...##"
+              ]
+            ],
+            [
+              31,
+              22,
+              [
+                "###"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 32
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -12958,10 +13857,139 @@
     "shadow": 1,
     "flavor": "Dew reveals a net strung between the tallest pines.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "spider",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.415,
+          0.315,
+          0.766,
+          0.744
+        ],
+        "subjectSize": 36,
+        "motion": "scuttle",
+        "exposure": 1.15,
+        "legSplits": [
+          6,
+          13,
+          35
+        ],
+        "details": {
+          "body": [
+            [
+              21,
+              16,
+              [
+                "######",
+                "!.!.!#"
+              ]
+            ],
+            [
+              23,
+              19,
+              [
+                "*..*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              18,
+              20,
+              [
+                "..........!#",
+                "#!##!##!##!",
+                "..#..#..#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 30
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -13004,10 +14032,158 @@
     "shadow": 2,
     "flavor": "One blast from his horn sets the whole valley thundering.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "centaur",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.352,
+          0.005,
+          0.677,
+          0.339
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "legSplits": [
+          10,
+          17,
+          24
+        ],
+        "exposure": 1.14,
+        "strideRange": [
+          5,
+          33
+        ],
+        "details": {
+          "body": [
+            [
+              20,
+              5,
+              [
+                "###",
+                ".*#"
+              ]
+            ],
+            [
+              23,
+              7,
+              [
+                "**"
+              ]
+            ],
+            [
+              27,
+              6,
+              [
+                ".***"
+              ]
+            ],
+            [
+              32,
+              2,
+              [
+                ".##",
+                "..##"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              13,
+              [
+                "####",
+                "..####",
+                "..*#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -13050,10 +14226,152 @@
     "shadow": 2,
     "flavor": "Oaks grow where its armoured back breaks the soil.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "beast",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.632,
+          0.456,
+          1.0,
+          0.868
+        ],
+        "subjectSize": 38,
+        "motion": "standard",
+        "legSplits": [
+          10,
+          15,
+          25
+        ],
+        "exposure": 1.11,
+        "strideRange": [
+          1,
+          36
+        ],
+        "details": {
+          "body": [
+            [
+              29,
+              24,
+              [
+                "###",
+                ".#!#",
+                "..##"
+              ]
+            ],
+            [
+              32,
+              27,
+              [
+                ".#"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              13,
+              22,
+              [
+                "####",
+                "..#####",
+                "..#!*##",
+                "...##"
+              ]
+            ],
+            [
+              23,
+              29,
+              [
+                "#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -13095,10 +14413,142 @@
     "shadow": 2,
     "flavor": "A handful of her leaves holds the warmth of midsummer.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "dryad",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.314,
+          0.003,
+          0.66,
+          0.313
+        ],
+        "subjectSize": 38,
+        "motion": "swept",
+        "exposure": 1.08,
+        "details": {
+          "body": [
+            [
+              20,
+              4,
+              [
+                "###",
+                ".*#"
+              ]
+            ],
+            [
+              32,
+              6,
+              [
+                "*",
+                "*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              27,
+              12,
+              [
+                "###",
+                "..###",
+                "..!*#"
+              ]
+            ],
+            [
+              30,
+              18,
+              [
+                "##"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 40
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {

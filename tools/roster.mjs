@@ -121,6 +121,9 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     const height = await evaluate(`(async () => {
       await Promise.all([...document.images].map(im => im.decode()))
       await document.fonts.ready
+      const labels = document.body.innerText.match(/placeholder/gi) || []
+      if (labels.length !== ${remaining.length} || document.querySelectorAll('article').length !== 15)
+        throw Error('Unexpected roster or placeholder count')
       const rect = el => el.getBoundingClientRect()
       if (document.images.length !== 45 || document.body.scrollWidth > innerWidth ||
           [...document.querySelectorAll('.info,h2,.head label')].some(el => el.scrollWidth > el.clientWidth) ||
@@ -131,6 +134,7 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
             [el.innerText,rect(el.querySelector('label')).left - rect(el.querySelector('h3')).right])}))
       return Math.ceil(rect(document.body).height)
     })()`)
+    console.log('Verified 15 rows, 45 decoded images and',remaining.length,'placeholder labels')
     for (const scale of [2,1]) {
       await size(height, scale)
       await wait(150)

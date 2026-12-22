@@ -301,6 +301,47 @@ class Processor(unittest.TestCase):
         self.validate()
         self.run_cli("--dex", "17", "--stride-range", "20", "33", success=False)
 
+    def test_diagonal_steps_and_scuttle(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((10, 10, 309, 189), "green")
+        for x in (30, 110, 190, 270):
+            draw.rectangle((x, 180, x+19, 309), "gold")
+        img.save(self.source)
+        for motion, planted in [("bound", [0, 3]), ("scuttle", [1, 3])]:
+            self.run_cli("--dex", "17", "--subject-size", "30", "--motion", motion,
+                         "--leg-splits", "8", "16", "24")
+            self.validate()
+            with Image.open(self.dest/"Walk.png") as sheet:
+                for beat in (0, 3):
+                    frame = sheet.crop((48*beat, 0, 48*beat+48, 48))
+                    touching = [i for i in range(4) if frame.crop((8+i*8, 44, 16+i*8, 45)).getbbox()]
+                    self.assertEqual(touching, [i for i in range(4) if (i in planted) == (beat == 0)])
+            with Image.open(self.dest/"Attack.png") as sheet:
+                lunge = sheet.crop((96, 0, 144, 48))
+                self.assertEqual(lunge.getbbox()[3], 41 if motion == "bound" else 44)
+        self.run_cli("--dex", "17", "--leg-splits", "8", "8", "24", success=False)
+        self.run_cli("--dex", "17", "--stride-range", "9", "30", success=False)
+
+    def test_branch_lifts_on_right_and_roots_grow(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((10, 10, 309, 140), "green")
+        draw.rectangle((100, 100, 170, 309), "brown")
+        img.save(self.source)
+        self.run_cli("--dex", "17", "--subject-size", "30", "--motion", "bough")
+        with Image.open(self.dest/"Idle.png") as sheet:
+            frame = sheet.crop((48, 0, 96, 48))
+            left, right = [frame.crop((x, 0, x+3, 48)).getbbox() for x in (10, 35)]
+            self.assertLess(right[1], left[1])
+        self.run_cli("--dex", "17", "--motion", "roots")
+        self.validate()
+        with Image.open(self.dest/"Attack.png") as sheet:
+            for beat in (2, 3, 4):
+                frame = sheet.crop((48*beat, 0, 48*beat+48, 48))
+                self.assertTrue(frame.getpixel((37+3*(beat-2), 43))[3])
+                self.assertFalse(frame.getpixel((38+3*(beat-2), 43))[3])
+
     def test_reject_blank_and_invalid_size(self):
         Image.new("RGB", (40, 40), "magenta").save(self.source)
         self.run_cli("--dex", "17", success=False)

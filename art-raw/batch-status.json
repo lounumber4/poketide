@@ -206,6 +206,40 @@
       "imagesGenerated": 4,
       "retries": 0,
       "quotaError": "image generation failed: http 429 Too Many Requests: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 758. Please try again in 30ms. Visit https://platform.openai.com/account/rate-limits to learn more.\\\",\\n    \\\"type\\\": \\\"tokens\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"rate_limit_exceeded\\\"\\n  }\\n}\")"
+    },
+    {
+      "wave": "5b",
+      "group": "mono-Green",
+      "status": "complete",
+      "target": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "done": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "remaining": [],
+      "imagesGenerated": 11,
+      "retries": 1,
+      "throttleRetries": 3,
+      "quotaError": null
     }
   ],
   "creatures": [
@@ -1418,8 +1452,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Voice of the Rings",
       "archetype": "elf",
       "ascension": [
@@ -1438,8 +1472,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Tracker of the Glade",
       "archetype": "wolf",
       "ascension": [
@@ -1458,8 +1492,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Fang of the Vanguard",
       "archetype": "dire wolf",
       "ascension": [
@@ -1478,8 +1512,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Howl of the High Forest",
       "archetype": "dire wolf pack leader",
       "ascension": [
@@ -1498,8 +1532,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Tusk of the Thicket",
       "archetype": "boar",
       "ascension": [
@@ -1516,8 +1550,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Shield of the Saplings",
       "archetype": "treant",
       "ascension": [
@@ -1534,8 +1568,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Weaver of the Underbrush",
       "archetype": "giant woodland spider",
       "ascension": [
@@ -1552,8 +1586,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Caller of the Herd",
       "archetype": "centaur",
       "ascension": [
@@ -1570,8 +1604,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "The Wandering Hill",
       "archetype": "behemoth",
       "ascension": [
@@ -1588,8 +1622,8 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null,
+      "art": "bespoke",
+      "wave": "5b",
       "title": "Keeper of the Sap",
       "archetype": "dryad",
       "ascension": [
@@ -2025,7 +2059,7 @@
     }
   ],
   "totals": {
-    "bespoke": 65,
-    "placeholder": 49
+    "bespoke": 75,
+    "placeholder": 39
   }
 }

@@ -18,7 +18,7 @@ Edit the six runtime catalogs and [theme rules](content/themes.json) under [cont
 
 For custom creature art, see the [processing guide](docs/ART-PIPELINE.md) and [style guide](docs/ART-STYLE.md). Processing and the synthetic tests use Python 3.12 with Pillow. Playing and rebuilding checked-in assets only require Node.
 
-The five opening champions are Radiant Seraph, Azure Sphinx, Crypt Lich, Obsidian Dragon and Emerald Hydra. See the [five action strips and portraits](docs/art/m2-classic-showcase.png), [battle on Sunlit Plains](docs/art/m2-classic-ingame.png) and [source log](art-raw/README.md). The [White](docs/art/m2-wave1-white.png), [Blue](docs/art/m2-wave2-blue.png), [Black](docs/art/m2-wave3-black.png) and [Red](docs/art/m2-wave4-red.png) rosters are complete. The [Green roster](docs/art/m2-wave5-green.png) has five finished creatures and ten placeholders. Across the catalog, 65 creatures have bespoke art and 49 use generated placeholders.
+The five opening champions are Radiant Seraph, Azure Sphinx, Crypt Lich, Obsidian Dragon and Emerald Hydra. See the [five action strips and portraits](docs/art/m2-classic-showcase.png), [battle on Sunlit Plains](docs/art/m2-classic-ingame.png) and [source log](art-raw/README.md). The [White](docs/art/m2-wave1-white.png), [Blue](docs/art/m2-wave2-blue.png), [Black](docs/art/m2-wave3-black.png), [Red](docs/art/m2-wave4-red.png) and [Green](docs/art/m2-wave5-green.png) rosters are complete. All 75 mono-colour creatures have bespoke art. The 34 guild members and five Colorless creatures still use generated placeholders.
 
 ## Licensing
 

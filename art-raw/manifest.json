@@ -5396,5 +5396,875 @@
       "minMarginPx": 81,
       "notes": "The pale shaft stands out against the sleeve. The string springs forward as the arrow leaves. The lower bow tip approaches the knee and the fletchings merge at play size."
     }
+  },
+  {
+    "dex": 66,
+    "slug": "elmvale-archdruid",
+    "name": "Elmvale Archdruid",
+    "sourceFile": "art-raw/elmvale-archdruid.png",
+    "promptFile": "art-raw/elmvale-archdruid.prompt.txt",
+    "attempts": 2,
+    "sha256": "014596ec0ab57aea4b488baeb8fa2434916ee559dc9897109d738e1dab4b681a",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.42,
+        0.01,
+        0.67,
+        0.253
+      ],
+      "subjectSize": 37,
+      "motion": "roots",
+      "exposure": 1.12,
+      "strideRange": [
+        0,
+        22
+      ],
+      "details": {
+        "body": [
+          [
+            21,
+            4,
+            [
+              "###",
+              ".*#"
+            ]
+          ],
+          [
+            8,
+            15,
+            [
+              "*.*",
+              "*.*"
+            ]
+          ],
+          [
+            33,
+            3,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            12,
+            [
+              "###",
+              "..###",
+              "..*+#"
+            ]
+          ],
+          [
+            28,
+            19,
+            [
+              "..##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 91,
+      "notes": "The root-bound arrows and ivory antler fork frame her face. The front boot meets the staff, so only the rear foot steps. Three bright shoots rise at the staff during Attack."
+    }
+  },
+  {
+    "dex": 67,
+    "slug": "oakrun-wolf",
+    "name": "Oakrun Wolf",
+    "sourceFile": "art-raw/oakrun-wolf.png",
+    "promptFile": "art-raw/oakrun-wolf.prompt.txt",
+    "attempts": 1,
+    "sha256": "5f7cbb4c1ba51d96741707a5694380a7164570bce5a8b3fb4bf8b5818699baf3",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.626,
+        0.092,
+        1.0,
+        0.68
+      ],
+      "subjectSize": 35,
+      "motion": "standard",
+      "exposure": 1.08,
+      "legSplits": [
+        14,
+        21,
+        28
+      ],
+      "details": {
+        "body": [
+          [
+            30,
+            7,
+            [
+              "###",
+              ".!#"
+            ]
+          ],
+          [
+            34,
+            10,
+            [
+              ".#",
+              "##"
+            ]
+          ],
+          [
+            32,
+            11,
+            [
+              "#.",
+              "*."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            14,
+            [
+              "###",
+              "..####",
+              "..#*!#",
+              "....##"
+            ]
+          ],
+          [
+            33,
+            21,
+            [
+              ".##",
+              "###"
+            ]
+          ],
+          [
+            29,
+            23,
+            [
+              "###",
+              "#.*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 25
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 33,
+      "notes": "The white tail tip and three leaves mark the lean tracker. I restored the dark brow and a glint in the eye. The raised paw comes close to its neighbour in Walk."
+    }
+  },
+  {
+    "dex": 68,
+    "slug": "oakrun-dire-wolf",
+    "name": "Oakrun Dire Wolf",
+    "sourceFile": "art-raw/oakrun-dire-wolf.png",
+    "promptFile": "art-raw/oakrun-dire-wolf.prompt.txt",
+    "attempts": 1,
+    "sha256": "deed02b723cc70ae23e9d2859230a0322800e3f0b1d4a141eafafceae2b7ba3f",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.637,
+        0.074,
+        1.0,
+        0.736
+      ],
+      "subjectSize": 37,
+      "exposure": 1.1,
+      "motion": "bound",
+      "legSplits": [
+        9,
+        17,
+        27
+      ],
+      "details": {
+        "body": [
+          [
+            32,
+            9,
+            [
+              "###",
+              ".!##"
+            ]
+          ],
+          [
+            33,
+            12,
+            [
+              "###*",
+              "##.*",
+              ".#"
+            ]
+          ],
+          [
+            36,
+            11,
+            [
+              ".#",
+              "##"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            20,
+            [
+              "###",
+              "..###",
+              "..#*!#",
+              "....##"
+            ]
+          ],
+          [
+            33,
+            25,
+            [
+              ".#",
+              "###"
+            ]
+          ],
+          [
+            26,
+            27,
+            [
+              "####",
+              "###.*",
+              ".##.*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 23
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 30,
+      "notes": "The low charge, bronze plates and open jaw distinguish this stage. A dark line separates the fang from the muzzle. The bite still relies on a forward lunge."
+    }
+  },
+  {
+    "dex": 69,
+    "slug": "oakrun-packlord",
+    "name": "Oakrun Packlord",
+    "sourceFile": "art-raw/oakrun-packlord.png",
+    "promptFile": "art-raw/oakrun-packlord.prompt.txt",
+    "attempts": 1,
+    "sha256": "bda557fbb989e4f5c545aebf897efea3f920a3d535b8075571f9be3d6e4622eb",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.545,
+        0.0,
+        0.946,
+        0.442
+      ],
+      "subjectSize": 38,
+      "motion": "swept",
+      "exposure": 1.04,
+      "strideRange": [
+        5,
+        40
+      ],
+      "legSplits": [
+        13,
+        20,
+        28
+      ],
+      "details": {
+        "body": [
+          [
+            30,
+            2,
+            [
+              ".###",
+              "#!#"
+            ]
+          ],
+          [
+            33,
+            3,
+            [
+              ".#*",
+              "##",
+              "##",
+              "*#"
+            ]
+          ],
+          [
+            34,
+            1,
+            [
+              "##"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            19,
+            5,
+            [
+              "..####",
+              "#*!##",
+              "###"
+            ]
+          ],
+          [
+            15,
+            8,
+            [
+              "....*",
+              "...*",
+              "..*",
+              ".*"
+            ]
+          ],
+          [
+            30,
+            6,
+            [
+              "###*",
+              "###*",
+              "###",
+              "###",
+              "###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 101,
+      "notes": "The raised muzzle and windswept oak mantle distinguish the howling leader. The pale scar shows best in the portrait. The inner paws overlap during the stride."
+    }
+  },
+  {
+    "dex": 70,
+    "slug": "coppercoat-boar",
+    "name": "Coppercoat Boar",
+    "sourceFile": "art-raw/coppercoat-boar.png",
+    "promptFile": "art-raw/coppercoat-boar.prompt.txt",
+    "attempts": 1,
+    "sha256": "a28e34d0e34bde92ac1394a9ef61e4d4cfb573cd8e40250f07fd33e9ad9bbc17",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.52,
+        0.013,
+        1.0,
+        0.534
+      ],
+      "subjectSize": 36,
+      "motion": "bound",
+      "legSplits": [
+        7,
+        18,
+        29
+      ],
+      "exposure": 1.18,
+      "details": {
+        "body": [
+          [
+            27,
+            9,
+            [
+              "###",
+              ".!#"
+            ]
+          ],
+          [
+            29,
+            11,
+            [
+              ".*",
+              ".*",
+              "**"
+            ]
+          ],
+          [
+            33,
+            13,
+            [
+              "#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            19,
+            18,
+            [
+              "####",
+              ".#!*#",
+              "..##"
+            ]
+          ],
+          [
+            28,
+            26,
+            [
+              ".#..#",
+              "#..#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 33
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 100,
+      "notes": "The high copper crest, white tusks and trailing hooves keep the leap readable. The hind legs nearly merge on the inward step. The fall levels the body."
+    }
+  },
+  {
+    "dex": 71,
+    "slug": "crownleaf-treant",
+    "name": "Crownleaf Treant",
+    "sourceFile": "art-raw/crownleaf-treant.png",
+    "promptFile": "art-raw/crownleaf-treant.prompt.txt",
+    "attempts": 1,
+    "sha256": "49360e7a216a3d31502f9ccace4f6e2c89932fcd155e2f5bc708fa62dcdea966",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.207,
+        0.127,
+        0.531,
+        0.527
+      ],
+      "subjectSize": 36,
+      "motion": "bough",
+      "exposure": 1.21,
+      "details": {
+        "body": [
+          [
+            16,
+            9,
+            [
+              "###",
+              ".!*#",
+              ".##"
+            ]
+          ],
+          [
+            19,
+            12,
+            [
+              "#",
+              "#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            16,
+            [
+              "###",
+              "..#####",
+              "..#!**#",
+              "...##"
+            ]
+          ],
+          [
+            31,
+            22,
+            [
+              "###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 73,
+      "notes": "The forward bough rises and dips over the root feet. The two green masses join at native size, so the amber eye and dark seam define the face."
+    }
+  },
+  {
+    "dex": 72,
+    "slug": "canopy-giant-spider",
+    "name": "Canopy Giant Spider",
+    "sourceFile": "art-raw/canopy-giant-spider.png",
+    "promptFile": "art-raw/canopy-giant-spider.prompt.txt",
+    "attempts": 2,
+    "sha256": "3cf566c51ae20a33425e36bc8d0b3bbb9092f8436e19a3809c967fcc04fb6b2f",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.415,
+        0.315,
+        0.766,
+        0.744
+      ],
+      "subjectSize": 36,
+      "motion": "scuttle",
+      "exposure": 1.15,
+      "legSplits": [
+        6,
+        13,
+        35
+      ],
+      "details": {
+        "body": [
+          [
+            21,
+            16,
+            [
+              "######",
+              "!.!.!#"
+            ]
+          ],
+          [
+            23,
+            19,
+            [
+              "*..*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            18,
+            20,
+            [
+              "..........!#",
+              "#!##!##!##!",
+              "..#..#..#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 30
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 75,
+      "notes": "The second pose shows the gold eyes, fangs and dew more clearly. Far legs overlap behind the abdomen. The silk stays between the two front feet as they move together."
+    }
+  },
+  {
+    "dex": 73,
+    "slug": "meadowhorn-centaur",
+    "name": "Meadowhorn Centaur",
+    "sourceFile": "art-raw/meadowhorn-centaur.png",
+    "promptFile": "art-raw/meadowhorn-centaur.prompt.txt",
+    "attempts": 1,
+    "sha256": "cbac4f295e1552058b86b3856f3408ee87e8c8a190d403c696d9f37207756313",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.352,
+        0.005,
+        0.677,
+        0.339
+      ],
+      "subjectSize": 36,
+      "motion": "swept",
+      "legSplits": [
+        10,
+        17,
+        24
+      ],
+      "exposure": 1.14,
+      "strideRange": [
+        5,
+        33
+      ],
+      "details": {
+        "body": [
+          [
+            20,
+            5,
+            [
+              "###",
+              ".*#"
+            ]
+          ],
+          [
+            23,
+            7,
+            [
+              "**"
+            ]
+          ],
+          [
+            27,
+            6,
+            [
+              ".***"
+            ]
+          ],
+          [
+            32,
+            2,
+            [
+              ".##",
+              "..##"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            13,
+            [
+              "####",
+              "..####",
+              "..*#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 71,
+      "notes": "The antlers and wide gold horn clear the cloak. Ivory socks pick out the diagonal steps. The portrait crops the horn to its mouthpiece."
+    }
+  },
+  {
+    "dex": 74,
+    "slug": "mossback-behemoth",
+    "name": "Mossback Behemoth",
+    "sourceFile": "art-raw/mossback-behemoth.png",
+    "promptFile": "art-raw/mossback-behemoth.prompt.txt",
+    "attempts": 2,
+    "sha256": "c44981e7d568a9ccfc05844da02b332737e2177fa85791fc3d4d594fa82f1602",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.632,
+        0.456,
+        1.0,
+        0.868
+      ],
+      "subjectSize": 38,
+      "motion": "standard",
+      "legSplits": [
+        10,
+        15,
+        25
+      ],
+      "exposure": 1.11,
+      "strideRange": [
+        1,
+        36
+      ],
+      "details": {
+        "body": [
+          [
+            29,
+            24,
+            [
+              "###",
+              ".#!#",
+              "..##"
+            ]
+          ],
+          [
+            32,
+            27,
+            [
+              ".#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            13,
+            22,
+            [
+              "####",
+              "..#####",
+              "..#!*##",
+              "...##"
+            ]
+          ],
+          [
+            23,
+            29,
+            [
+              "#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 47,
+      "notes": "Two oak crowns rise above layered jade plates and a bright horn. The small tree nearly meets the moss and the far rear foot stays in shadow."
+    }
+  },
+  {
+    "dex": 75,
+    "slug": "summerwell-dryad",
+    "name": "Summerwell Dryad",
+    "sourceFile": "art-raw/summerwell-dryad.png",
+    "promptFile": "art-raw/summerwell-dryad.prompt.txt",
+    "attempts": 3,
+    "sha256": "a5a969fe63ec35fcd08af6705a0489616c1702973ec86765603c7729f3de76ca",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.314,
+        0.003,
+        0.66,
+        0.313
+      ],
+      "subjectSize": 38,
+      "motion": "swept",
+      "exposure": 1.08,
+      "details": {
+        "body": [
+          [
+            20,
+            4,
+            [
+              "###",
+              ".*#"
+            ]
+          ],
+          [
+            32,
+            6,
+            [
+              "*",
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            27,
+            12,
+            [
+              "###",
+              "..###",
+              "..!*#"
+            ]
+          ],
+          [
+            30,
+            18,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 40
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 93,
+      "notes": "The bright sap drop remains clear of her face. Broad leaves trail in two layers. The flowers shrink to light spots and the rear leg blends into the skirt."
+    }
   }
 ]
