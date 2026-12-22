@@ -16,7 +16,7 @@
     "name": "Scholar Coil",
     "type": "enchantment",
     "rarity": "legendary",
-    "max": 10,
+    "max": 1,
     "stats": {
       "dmg": 0.05
     },

@@ -16,6 +16,9 @@ async function encounter() {
     pl.kills=748; pl.xp=pl.need*.61
     pl.hp*=.83
     G.FX.clear()
+    // Stage near the Tier III/IV boundary so both are in compass range.
+    pl.x=15*G.Chests.levelSize
+    G.Chests.update(pl,st)
     const site=G.Chests.active.find(ch=>ch.tier.roman==='III')
     const speed=pl.creature.spd*pl.S.spd*1.6
     pl.x=site.x-224+speed*6.6
@@ -62,7 +65,7 @@ await browser(async({send,evaluate,wait})=>{
   assert.equal(scene.zones.length,2)
   assert(scene.outer && Math.abs(scene.dx)<380 && Math.abs(scene.dy)<200)
   assert.equal(scene.hud,'Soul Orb · 218 / 163 · Seek Chest')
-  assert.equal(scene.badge,'Lv. 11\nDistant · 2.4×')
+  assert.equal(scene.badge,'Lv. 15\nDistant · 3.3×')
   assert(scene.elites>0)
   await wait(120)
   const {data}=await send('Page.captureScreenshot',{format:'png'})

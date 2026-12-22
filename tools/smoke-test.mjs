@@ -7,7 +7,7 @@ const links=credit.match(/https:[^ )]+/g)
 const colors=['W','U','B','R','G']
 let current='boot'
 // Cross each boundary with real movement in a single frame, without waiting
-// for the player to walk ten thousand pixels in real time.
+// for the player to walk fifty depth levels in real time.
 function depthRun() {
   const game=G.Game,pl=game.player,badge=document.querySelector('#depth-badge')
   const states=[]
@@ -23,7 +23,7 @@ function depthRun() {
   }
   pl.x=0
   step(0)
-  for(const boundary of [200,10000]) {
+  for(const boundary of [G.Chests.levelSize,50*G.Chests.levelSize]) {
     pl.x=boundary-.1
     step(1)
     step(-1)
@@ -376,13 +376,16 @@ async function test({send,evaluate:ev,wait,origin}) {
   await ev('G.Game.player.gold=80')
   await ping()
   await ev(`(()=>{
+    const pl=G.Game.player
+    pl.x=17*G.Chests.levelSize; pl.y=0
+    G.Chests.update(pl,G.Game.st)
     const ch=G.Chests.active.find(site=>site.tier.roman==='IV')
-    G.Game.player.x=ch.x; G.Game.player.y=ch.y
+    pl.x=ch.x; pl.y=ch.y
   })()`)
   await screen('relics')
   assert(await ev(`document.querySelector('.relics h2').textContent==='Outer Reach Reliquary' &&
     document.querySelectorAll('.relics .grid button').length===5 &&
-    ['35% max HP','50% level XP','40 Soul Orb rebate'].every(s=>document.querySelector('.chest-perks').textContent.includes(s)) &&
+    ['35% max HP','10% level XP','40 Soul Orb rebate'].every(s=>document.querySelector('.chest-perks').textContent.includes(s)) &&
     [...document.querySelectorAll('.relics .grid small')].every(e=>/^(epic|legendary) /.test(e.textContent))`))
   await fit()
   await shot('outer-reach')

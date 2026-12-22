@@ -21,7 +21,7 @@ G.Hazards = (() => {
     nextDodge=0
   }
   function zone(pl,x,y,r,dmg,key,wind=1.3) {
-    zones.push({x,y,r,dmg,key,wind,age:0,theme:themes[key]||hostile,
+    zones.push({x,y,r,dmg,key,wind,age:0,theme:themes[key]||hostile,planeHazard:!!key,
       entered:G.U.dist2(x,y,pl.x,pl.y)<=r*r})
     G.Audio.warning()
   }

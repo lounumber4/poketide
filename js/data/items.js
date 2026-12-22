@@ -17,7 +17,7 @@ G.Artifacts = [
     "name": G.L('text.53a246c67a'),
     "type": "enchantment",
     "rarity": "legendary",
-    "max": 10,
+    "max": 1,
     "stats": {
       "dmg": 0.05
     },

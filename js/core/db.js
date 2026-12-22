@@ -14,6 +14,7 @@ G.DB = (() => {
     for(const k of ['levels','itemsUnlocked','best','stats','pity','bestDepthByPlane','settings'])
       if(!object(target[k])) target[k]={}
     if(!Number.isFinite(target.shards)) target.shards=base.shards
+    // Old saves also store earned levels, so a change in units per level preserves unlocks.
     for(const id of Object.keys(base.bestDepthByPlane)) {
       const v=Number(target.bestDepthByPlane[id])
       target.bestDepthByPlane[id]=Number.isFinite(v)?Math.max(0,Math.floor(v)):0

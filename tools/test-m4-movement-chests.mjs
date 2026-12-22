@@ -5,6 +5,7 @@ import {browser} from './browser.mjs'
 // steps below advance the run, independent of rendering and machine speed.
 function scenarios() {
   const {Game:game,Chests:chests,Hazards:hazards,UI,FX,RunItems,Items}=G
+  const step=chests.levelSize
   const check=(ok,msg)=>{if(!ok) throw Error(msg)}
   const $=s=>document.querySelector(s)
   const close=(a,b)=>Math.abs(a-b)<1e-6
@@ -39,8 +40,9 @@ function scenarios() {
     for(const [i,plane] of G.Regions.ALL.entries()) {
       const pl=start(plane),hp=pl.hp
       checkField()
-      const nearby=chests.active.filter(ch=>ch.dist>=380 && ch.dist<=650 && ch.tier.roman==='I')
-      check(nearby.length>=2 && Math.hypot(nearby[0].x-nearby[1].x,nearby[0].y-nearby[1].y)>540,'starting pair')
+      const nearby=chests.active.filter(ch=>ch.dist>=step*.16-1 && ch.dist<=step*.26+1 && ch.tier.roman==='I')
+      check(nearby.length===2 && Math.hypot(nearby[0].x-nearby[1].x,nearby[0].y-nearby[1].y)>540,'starting pair')
+      check(chests.active.filter(ch=>ch.dist<step/2).length===2,'inner sector reserved for starters')
       frames(131)
       check(!hazards.zones.length,'surge too early')
       frames(2)
@@ -96,12 +98,13 @@ function scenarios() {
     frames(15)
     check(pl.hp<pl.maxHp,'beam missed stationary player')
 
-    const levels=[[0,1],[199.99,1],[200,2],[800,5],[1800,10],[3200,17],[5000,26],[10000,51]]
+    check(step===2500,'units per depth')
+    const levels=[[0,1],[step-.01,1],[step,2],[4*step,5],[9*step,10],[16*step,17],[29*step,30],[50*step,51]]
     check(chests.depthLevel(-1)===1,'negative depth')
     for(const [d,level] of levels) check(chests.depthLevel(d)===level,'outward level at '+d)
     for(const [d,level] of levels.toReversed()) check(chests.depthLevel(d)===level,'retreat level at '+d)
 
-    const distances=[0,900,1900,3200]
+    const distances=[0,4.5*step,9.5*step,16*step]
     const rings=distances.map(chests.zoneForDistance)
     const anchors=distances.map(chests.scaleForDistance)
     const curves={
@@ -111,7 +114,7 @@ function scenarios() {
       bossHpMult:[1,1,1.35,1.85],bossDmgMult:[1,1,1.22,1.50],
       bossXpMult:[1,1,1.8,2.84],bossGoldMult:[1,1,2,3.30]
     }
-    const samples=[0,1200,2400,3600,6000,10000]
+    const samples=[0,6,12,18,30,50].map(n=>n*step)
     const scales=samples.map(chests.scaleForDistance)
     for(const [key,values] of Object.entries(curves)) {
       check(anchors.every((z,i)=>close(z[key],values[i])),key+' at zone thresholds')
@@ -124,7 +127,10 @@ function scenarios() {
     const deep=chests.scaleForDistance(1000000)
     check(close(deep.spdMult,1.4) && close(deep.spawnRateMult,1.85) && close(deep.eliteChance,.75),'pressure limits')
     for(const key of ['hpMult','dmgMult','xpMult','goldMult','bossHpMult','bossDmgMult','bossXpMult','bossGoldMult'])
-      check(deep[key]>scales.at(-1)[key] && chests.scaleForDistance(3201)[key]>anchors.at(-1)[key],key+' uncapped')
+      check(deep[key]>scales.at(-1)[key] && chests.scaleForDistance(distances.at(-1)+1)[key]>anchors.at(-1)[key],key+' uncapped')
+    const at30=chests.scaleForDistance(29*step)
+    check(close(at30.hpMult,3.61) && close(at30.dmgMult,2.76) && close(at30.xpMult,4.83) &&
+      close(at30.goldMult,6.1) && close(at30.bossXpMult,4.92),'Depth 30 scaling')
     const wave=G.Enemies.TIERS[0]
     for(const d of new Set([...distances,...samples])) {
       pl=start()
@@ -172,13 +178,13 @@ function scenarios() {
       fixed=undefined
     }
     pl=start()
-    pl.x=-901;frames(1)
+    pl.x=-distances[1]-1;frames(1)
     check(FX.callouts.includes('DEEP ZONE · 1.5× LOOT'),'outward callout')
-    pl.x=-899;frames(45)
-    pl.x=-901;frames(1)
+    pl.x=-distances[1]+1;frames(45)
+    pl.x=-distances[1]-1;frames(1)
     check(!FX.callouts.some(label=>label.includes('ZONE')),'boundary jitter')
     pl.x=0;frames(145)
-    pl.y=1900;frames(1)
+    pl.y=distances[2];frames(1)
     check(FX.callouts.includes('DISTANT ZONE · 2.4× LOOT'),'next outward callout')
 
     pl=start()
@@ -188,7 +194,7 @@ function scenarios() {
       check(tier===rings[i] && tier.name===names[i]+' Reliquary' && tier.boost===i && tier.minTier===i,'tier '+dist)
       if(i) check(chests.tierForDistance(dist-.01).boost===i-1,'boundary '+dist)
       check(tier.extraChoices===[0,0,1,2][i] && tier.bonusHeal===[0,.15,.25,.35][i] &&
-        tier.bonusXpPct===[0,.15,.35,.5][i] && tier.bonusGold===[0,0,20,40][i],'bonuses '+dist)
+        tier.bonusXpPct===[0,.03,.06,.10][i] && tier.bonusGold===[0,0,20,40][i],'bonuses '+dist)
       let sum=0,count=0
       for(let n=0;n<1000;n++) {
         const ids=RunItems.roll(pl,3+tier.extraChoices,tier)
@@ -233,15 +239,19 @@ function scenarios() {
     check(game.active && ch.opened && !chests.active.includes(ch) && !pl.gold && st.orbs===1 &&
       stats.orbsOpened===opened+1 && Object.values(pl.items).join()==='1','single purchase')
     st.grants=0
-    for(const x of [5700,12000,-8300,0]) {
-      pl.x=x; pl.y=0
+    for(const n of [1,2,3,4,18,29,-41,0]) {
+      pl.x=n*step; pl.y=0
       frames(1)
       checkField()
       check(chests.active.every(site=>site.x!==ch.x || site.y!==ch.y),'backtracking respawn')
-      if(x) check(chests.active.some(site=>Math.abs(site.x-x)<1000 && site.tier.roman==='IV'),'new outer sites')
+      const near=chests.nearest(pl)
+      check(Math.hypot(near.x-pl.x,near.y-pl.y)<step*.6,'nearby site on route at '+n)
+      if(Math.abs(n)>16) check(near.tier.roman==='IV','new outer sites')
     }
     for(const [i,tier] of rings.entries()) {
       pl=start()
+      pl.x=tier.from+step
+      frames(1)
       const site=chests.active.find(ch=>ch.tier===tier)
       Object.assign(pl,{x:site.x,y:site.y,gold:cost,hp:10})
       pl.S.choices=1
@@ -297,17 +307,17 @@ function layout() {
   const badge=$('#depth-badge')
   check(badge.querySelector('svg') && !$('.vitals .danger-zone'),'single depth badge')
   const cases=[
-    [84,-112,1,'Frontier · 0.8×','#c8a06a'],
-    [-720,960,7,'Deep · 1.7×','#f2b94b'],
-    [1380,1840,12,'Distant · 2.7×','#ff6659'],
-    [-2160,-2880,19,'Outer Reach · 3.9×','#df9bff'],
-    [-6000,8000,51,'Outer Reach · 10.3×','#df9bff']
+    [.42,-.56,1,'Frontier · 0.8×','#c8a06a'],
+    [-3.6,4.8,7,'Deep · 1.7×','#f2b94b'],
+    [6.9,9.2,12,'Distant · 2.7×','#ff6659'],
+    [-10.8,-14.4,19,'Outer Reach · 3.9×','#df9bff'],
+    [-30,40,51,'Outer Reach · 10.3×','#df9bff']
   ]
   for(const withBoss of [false,true]) {
     if(withBoss) G.Spawner.spawn(180,0,0,false,G.Enemies.BOSS_SLOTS[1])
     G.Settings.set('reduceMotion',withBoss)
     for(const [x,y,level,info,color] of cases) {
-      pl.x=x;pl.y=y
+      pl.x=x*Chests.levelSize;pl.y=y*Chests.levelSize
       UI.hud()
       check(badge.querySelector('b').textContent==='Lv. '+level && badge.querySelector('span').textContent===info &&
         getComputedStyle(badge).getPropertyValue('--accent')===color,'badge '+info)
@@ -331,7 +341,7 @@ function layout() {
   for(const slope of [1.3,1,.8]) {
     arrows.length=0
     Chests.active.length=0
-    for(const k of [1,1.5]) Chests.active.push({x:pl.x+w*k,y:pl.y+h*k*slope,tier:Chests.tierForDistance(3200)})
+    for(const k of [1,1.5]) Chests.active.push({x:pl.x+w*k,y:pl.y+h*k*slope,tier:Chests.tierForDistance(16*Chests.levelSize)})
     Chests.drawCompass(c,pl.x-w/2,pl.y-h/2,w,h,pl,12,0)
     check(arrows.length===2 && arrows.every(({a,e,f})=>
       (e+52*a)*innerWidth/w<bounds.left || (f+52*a)*innerHeight/h<bounds.top),'compass overlaps badge')
@@ -340,6 +350,8 @@ function layout() {
   }
   Chests.active.splice(0,Chests.active.length,...sites)
   // Exercise the maximum grid with the two longest Epic descriptions in separate rows.
+  pl.x=17*Chests.levelSize;pl.y=0
+  Chests.update(pl,game.st)
   const outer=Chests.active.find(ch=>ch.tier.roman==='IV')
   pl.x=outer.x;pl.y=outer.y
   RunItems.add(pl,'choice-comb')

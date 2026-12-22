@@ -41,7 +41,8 @@ G.Player = class {
   }
   levelUp() {
     this.level++
-    this.need=Math.ceil(7+3.1*(this.level-1)**1.95)
+    // Keep both early ascensions accessible, then account for rising shard payouts.
+    this.need=Math.ceil(7+3.1*(this.level-1)**1.95+.125*Math.max(0,this.level-7)**4)
     const next=this.chain[this.chain.indexOf(this.dex)+1]
     if(next && this.level>=4*(this.chain.indexOf(this.dex)+1)){
       this.form(next)
@@ -68,6 +69,8 @@ G.Player = class {
       if(G.FX.callout(this.x,this.y-this.bodyH,'DODGE','#beffc1')) G.Audio.keyword('dodge')
       return false
     }
+    // Enemy attacks include projectiles, boss strikes and unthemed danger zones.
+    if(origin && !origin.planeHazard) n*=G.Chests.underlevelMult(Math.hypot(this.x,this.y),this.level)
     this.hp-=n*G.Stats.taken(this.S)*(source?this.S.contactLess:1)
     this.invuln=.55+this.S.ward
     if(this.S.ward) {

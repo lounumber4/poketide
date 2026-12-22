@@ -106,7 +106,7 @@ await browser(async({send,evaluate:ev,wait,api})=>{
       assert(await ev(`(()=>{
         const {player,st}=G.Game
         st.spawn=60
-        player.x=799.9
+        player.x=4*G.Chests.levelSize-.1
         G.Game.tick(1/60,[1,0])
         G.Game.draw()
         player.x=0
@@ -221,6 +221,17 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   await screen('auth')
   assert(await ev('!G.Auth.isSignedIn() && !G.DB.hasProgress(G.DB.save) && !localStorage.getItem("manatide.session")'))
   console.log('PASS offline | cached boot, offline edits, reconnect sync, online validation and expired session')
+
+  // Pre-retune accounts stored integer levels at 200 units per step. Load one
+  // through the real save path and make sure a shorter new run cannot relock it.
+  await ev(`G.DB.replace({owned:[3],bestDepthByPlane:{plains:30,tides:10,bog:15,peaks:20}})`)
+  await reload()
+  await screen('auth')
+  assert.deepEqual(await open(),[true,true,true,true,true])
+  await ev('G.Regions.recordDepth("plains",G.Chests.depthLevel(5800))')
+  assert.deepEqual(await ev('G.DB.save.bestDepthByPlane'),{...progress,plains:30})
+  assert.deepEqual(await open(),[true,true,true,true,true])
+  console.log('PASS legacy depths | all five planes stay open after reload and a shorter run')
 
   await ev(`G.DB.replace({levels:{hp:1},settings:{sfxVolume:4,musicVolume:-1},
     bestDepthByPlane:{plains:7.8,tides:-2,bog:'invalid'},claimed:null,owned:null})`)

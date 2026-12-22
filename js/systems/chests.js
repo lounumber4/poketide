@@ -1,27 +1,34 @@
 G.Chests = (() => {
-  const tau=Math.PI*2, size=1024, reach=44, range=4200
+  // One depth step spans two chest sectors. Keep pickup and compass range local.
+  const levelSize=2500
+  const tau=Math.PI*2, size=levelSize/2, reach=44, range=4200
   // Chest tiers change at the rings. Combat and rewards interpolate between them.
   const zones=[
     {from:0,zoneName:'Frontier',roman:'I',color:'#d8a45c',loot:'Modest Common–Uncommon relics',
       hpMult:.85,dmgMult:.85,spdMult:.94,spawnRateMult:.90,eliteChance:0,xpMult:.72,goldMult:.65,
       bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
       maxTier:1,extraChoices:0,bonusHeal:0,bonusXpPct:0,bonusGold:0},
-    {from:900,zoneName:'Deep',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',
+    {from:4.5*levelSize,zoneName:'Deep',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',
       hpMult:1.18,dmgMult:1.15,spdMult:1.04,spawnRateMult:1.12,eliteChance:.12,xpMult:1.30,goldMult:1.45,
       bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
-      extraChoices:0,bonusHeal:.15,bonusXpPct:.15,bonusGold:0},
-    {from:1900,zoneName:'Distant',roman:'III',color:'#ffd866',loot:'Rare+ relics',
+      extraChoices:0,bonusHeal:.15,bonusXpPct:.03,bonusGold:0},
+    {from:9.5*levelSize,zoneName:'Distant',roman:'III',color:'#ffd866',loot:'Rare+ relics',
       hpMult:1.55,dmgMult:1.45,spdMult:1.12,spawnRateMult:1.30,eliteChance:.25,xpMult:1.95,goldMult:2.35,
       bossHpMult:1.35,bossDmgMult:1.22,bossXpMult:1.8,bossGoldMult:2,
-      extraChoices:1,bonusHeal:.25,bonusXpPct:.35,bonusGold:20},
-    {from:3200,zoneName:'Outer Reach',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',
+      extraChoices:1,bonusHeal:.25,bonusXpPct:.06,bonusGold:20},
+    {from:16*levelSize,zoneName:'Outer Reach',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',
       hpMult:2.05,dmgMult:1.85,spdMult:1.20,spawnRateMult:1.48,eliteChance:.40,xpMult:2.75,goldMult:3.50,
       bossHpMult:1.85,bossDmgMult:1.50,bossXpMult:2.84,bossGoldMult:3.30,
-      extraChoices:2,bonusHeal:.35,bonusXpPct:.50,bonusGold:40}
+      extraChoices:2,bonusHeal:.35,bonusXpPct:.10,bonusGold:40}
   ].map((zone,rank)=>({...zone,name:zone.zoneName+' Reliquary',boost:rank,minTier:rank}))
   const zoneForDistance=d=>zones.findLast(zone=>d>=zone.from)
-  const levelSize=200
-  const depthLevel=d=>Math.floor(Math.max(0,d)/levelSize)+1
+  const depthSteps=d=>Math.max(0,d)/levelSize
+  const depthLevel=d=>Math.floor(depthSteps(d))+1
+  // Use fractional depth at impact so retreat helps immediately, even within a level.
+  function underlevelMult(dist,level) {
+    const gap=1+depthSteps(dist)-level
+    return 1+.2*Math.max(0,gap-3)**2
+  }
   const growth={hpMult:.12,dmgMult:.07,xpMult:.16,goldMult:.20,
     bossHpMult:.08,bossDmgMult:.044,bossXpMult:.16,bossGoldMult:.20}
   const limits={spdMult:1.40,spawnRateMult:1.85,eliteChance:.75}
@@ -60,7 +67,8 @@ G.Chests = (() => {
       for(let k=0;k<24;k++) {
         const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
         const y=j*size+Math.round((G.U.hash(i,j,seed+2*k+1)-.5)*700)
-        if(Math.hypot(x,y)<zones[1].from || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !G.World.floor(x,y)) continue
+        // Populate the expanded Frontier too, leaving the inner sector to the starter pair.
+        if(Math.hypot(x,y)<size || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !G.World.floor(x,y)) continue
         found=chest(x,y)
         break
       }
@@ -100,7 +108,7 @@ G.Chests = (() => {
     for(const offset of [0,Math.PI]) {
       for(let i=0;i<128;i++) {
         const a=bearing+offset+(i%2?1:-1)*Math.floor((i+1)/2)*tau/144
-        const d=390+250*G.U.hash(i,1,seed)
+        const d=levelSize*(.16+.10*G.U.hash(i,1,seed))
         const x=Math.round(d*Math.cos(a)),y=Math.round(d*Math.sin(a))
         if(!G.World.floor(x,y) || frontier.some(ch=>G.U.dist2(x,y,ch.x,ch.y)<550**2)) continue
         frontier.push(chest(x,y))
@@ -357,6 +365,6 @@ G.Chests = (() => {
     c.restore()
   }
   return {reset,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
-    depthLevel,scaleForDistance,lootLabel,draw,drawCompass,
+    levelSize,depthLevel,underlevelMult,scaleForDistance,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

@@ -94,6 +94,58 @@ for(const c of G.STARTERS){
 }
 fixed=.99
 {
+  const {levelSize,underlevelMult}=G.Chests
+  const mult=gap=>underlevelMult((9+gap)*levelSize,10)
+  for(const gap of [-5,0,1,2,3]) close(mult(gap),1)
+  close(mult(3.5),1.05)
+  close(mult(4),1.2)
+  close(mult(8),6)
+  for(let gap=3;gap<12;gap+=.25) {
+    assert(mult(gap+.25)>mult(gap))
+    close(mult(gap-1e-9),mult(gap+1e-9))
+  }
+  const p=start(3),e=unit()
+  const hit=(source,origin=source)=>{
+    p.invuln=0
+    const hp=p.hp
+    assert(p.hurt(1,source,origin))
+    return (hp-p.hp)/G.Stats.taken(p.S)
+  }
+  close(hit(e),1)
+  p.x=8*levelSize
+  close(hit(e),6)
+  close(hit(null,{x:0,y:0,friendly:false}),6)
+  close(hit(null,{x:0,y:0,boss:true}),6)
+  for(const key of ['w',undefined]) {
+    G.Hazards.zone(p,p.x,p.y,62,1,key)
+    const zone=G.Hazards.zones.pop()
+    close(hit(null,zone),key?1:6)
+  }
+  p.x=7.5*levelSize
+  close(hit(e),5.05)
+  for(let i=0;i<5;i++) p.levelUp()
+  close(hit(e),1)
+}
+{
+  const p=start(3),coil='scholar-coil'
+  assert(G.RunItems.add(p,coil))
+  assert(!G.RunItems.add(p,coil))
+  assert(!G.RunItems.pool(p,G.DB.save).some(it=>it.id===coil))
+  assert.equal(game.st.grants,2)
+  const next=start(3)
+  assert.equal(game.st.grants,0)
+  assert(G.RunItems.add(next,coil))
+  assert.equal(game.st.grants,2)
+  let total=0
+  for(let l=1;l<30;l++) {
+    if(l<=7) assert.equal(next.need,Math.ceil(7+3.1*(l-1)**1.95))
+    total+=next.need
+    next.levelUp()
+  }
+  assert.equal(total,164712)
+}
+console.log('PASS pacing | smooth gap damage, retreat, catch-up, plane hazards, Coil once per run and XP to 30')
+{
   const p=start(),e=unit()
   G.RunItems.add(p,'gate-plate')
   close(p.S.armor,5.5)
