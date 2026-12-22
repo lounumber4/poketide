@@ -1,82 +1,276 @@
-/* Application startup. */
-(() => {
-  // If a source file fails to load, for example on an interrupted mobile connection,
-  // show an error instead of starting with an incomplete game.
-  const NEED = ['U', 'I18n', 'Settings', 'DB', 'Audio', 'Input', 'Touch', 'Sprites', 'Camera', 'Moves', 'Enemies', 'Upgrades', 'Items',
-                'Eggs', 'EggsUI', 'World', 'FX', 'Projectiles', 'EnemyMgr', 'Pickups', 'Player', 'Combat', 'Spawner', 'LevelUp', 'Gacha',
-                'Rift', 'Weather', 'Progress', 'Hazards', 'Social', 'Net', 'Coop', 'Ranking', 'Icons', 'UI', 'HUD',
-                'MenuUI', 'RunUI', 'SettingsUI', 'Game', 'Flow',
-                'Moves12Data', 'Moves12Text', 'Moves12Combat', 'Moves12Art', 'Moves12Bridge', 'SimClock'];
-  function broken() {
-    // Production builds keep G private inside the bundle; see tools/build.js.
-    const miss = NEED.filter(k => typeof G !== 'object' || !G[k]);
-    if (!miss.length) return false;
-    const el = document.getElementById('boot');
-    el.innerHTML = G.L ? G.L('boot.failed') : '<button onclick="location.reload()">↻</button>';
-    console.warn('[Startup] missing:', miss.join(', '));
-    return true;
+G.UI = (() => {
+  const $=s=>document.querySelector(s)
+  const main=$('main'), hud=$('#hud'), credits=$('#credits')
+  const save=G.DB.save, game=G.Game
+  let screen, previews=[], banMode=false
+  const color=id=>G.Colors.find(x=>x.id===id)
+  const icons={heart:'♥',fist:'✊',boot:'➤',clock:'◷',shield:'⬟',sprout:'♧',magnet:'∩',book:'▤',coin:'◉',cards:'▥',star:'★',up:'↑',ban:'⊘',spark:'✦',flag:'⚑',vault:'▣'}
+  const element=(tag,parent,text,cls)=>{
+    const e=document.createElement(tag)
+    if(cls) e.className=cls
+    if(text!=null) e.textContent=text
+    parent.append(e)
+    return e
   }
-
-  // Maintenance prevents entry or startup while servers are being migrated.
-  // Pause writes while account or save data is being copied.
-  // Use the dev query parameter for local testing.
-  const MAINTENANCE = false;
-  function maintenance() {
-    if (!MAINTENANCE) return false;
-    const el = document.getElementById('boot');
-    el.innerHTML = G.L('boot.maintenance',G.GAME_NAME);
-    return true;
+  function button(parent,label,fn,id,cls='') {
+    const b=element('button',parent,label,cls)
+    if(id) b.id=id
+    b.onclick=()=>{G.Audio.unlock(); G.Audio.tone(440,.1); fn()}
+    return b
   }
-
-  // 27.10 (owner): someone else's frame, decided by js/core/lang-boot.js before anything loads.
-  const FOREIGN = !!window.PT_FOREIGN_FRAME;
-  // Nothing starts in someone else's frame (no save, cloud, run or service worker): only the way to the official site.
-  function frameScreen() {
-    const el = document.getElementById('boot'), host = new URL(G.LINKS.site).host;
-    const box = document.createElement('div'), text = document.createElement('p'), link = document.createElement('a');
-    text.textContent = G.L('frame.official', host);
-    link.className = 'btn gold'; link.href = G.LINKS.site; link.target = '_blank'; link.rel = 'noopener';
-    link.textContent = G.L('frame.open', host);
-    box.className = 'boot-in'; box.append(text, link);
-    el.replaceChildren(box);
-    el.classList.add('frame-guard');
+  function page(id,title,back=menu) {
+    screen=id
+    game.active=false
+    main.hidden=false
+    main.className=id
+    main.replaceChildren()
+    main.scrollTop=0
+    hud.hidden=true
+    previews=[]
+    const panel=element('section',main)
+    if(back) button(panel,'← Back',back,'back','back')
+    if(title) element('h2',panel,title)
+    return panel
   }
-
-  function boot() {
-    if (FOREIGN) { frameScreen(); return; }
-    if (maintenance()) return;
-    if (broken()) return;
-    document.title = G.GAME_NAME;
-    document.querySelector('meta[name="description"]').content = G.L('meta.description');
-    document.querySelectorAll('[data-game-name]').forEach(el => el.textContent = G.GAME_NAME);
-    G.I18n.startDom();
-    // Wait for the pixel font to avoid layout shifts on first render.
-    // 1.1a, 1.15b: the Cyrillic face (Fusion Pixel subset) loads only for Cyrillic text; ask for it too so canvas text is right from the first frame.
-    // 31.10: Traditional Chinese has its own subset (assets/fonts/cjk-zh-Hant.css); the sample text selects the right faces.
-    const CJK_SAMPLE = { zh: '简体中文', 'zh-Hant': '繁體中文', ja: '日本語' };
-    const sample = CJK_SAMPLE[G.I18n.lang];
-    const cjk = sample && document.fonts?.load ? [document.fonts.load('16px Pixelify', sample), document.fonts.load('700 16px Pixelify', sample)] : [];
-    let plate;
-    if (G.UI_V2_ENABLED === true && document.fonts?.load) {
-      let deadline;
-      plate = Promise.race([
-        document.fonts.load('800 16px "Plate Rounded"').catch(() => {}),
-        new Promise(resolve => { deadline = setTimeout(resolve, 1500); })
-      ]).finally(() => clearTimeout(deadline));
+  function portrait(parent,c,scale=1) {
+    const cv=element('canvas',parent)
+    cv.width=96; cv.height=96
+    previews.push({cv,anim:new G.Sprites.Animator(c.dex,scale,save.foil.includes(c.dex))})
+  }
+  function animate(dt) {
+    for(const {cv,anim} of previews){
+      const ctx=cv.getContext('2d')
+      ctx.clearRect(0,0,96,96)
+      ctx.imageSmoothingEnabled=false
+      anim.update(dt)
+      G.Sprites.drawShadow(ctx,anim.dex,48,81)
+      anim.draw(ctx,48,81,{color:G.U.TYPE_COLOR[G.getCreature(anim.dex).types[0]]})
     }
-    const ready = document.fonts && document.fonts.load ? Promise.all([document.fonts.load('16px Pixelify'), document.fonts.load('700 16px Pixelify', 'Жж'), ...cjk]) : Promise.resolve();
-    // Move art never blocks the game: a failure is logged and the game starts with the procedural effects.
-    const fontsReady = ready.catch(() => {});
-    (plate ? Promise.all([fontsReady, plate]) : fontsReady).then(() => {
-      Promise.resolve().then(() => G.Moves12Bridge.ready()).catch(error => console.error('[moves12 art]', error));
-      G.Flow.boot();
-    });
   }
-  if (document.readyState === 'loading') addEventListener('DOMContentLoaded', boot);
-  else boot();
-
-  // Register the installable PWA only over HTTP(S), not local file URLs.
-  if (!FOREIGN && 'serviceWorker' in navigator && location.protocol.startsWith('http')) {
-    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('[PWA]', e.message)));
+  function balance(parent) {element('p',parent,'✦ '+save.shards+' Mana Shards','gold')}
+  function menu() {
+    $('#field').hidden=true
+    const p=page('menu',null,null)
+    element('small',p,'✦   FIVE COLOURS   ·   ONE TIDE   ✦')
+    element('h1',p,'ManaTide')
+    const cast=element('div',p,null,'cast')
+    for(const c of G.STARTERS.slice(0,5)) portrait(cast,c)
+    button(p,'Play locally',pick,'play','primary')
+    const nav=element('nav',p)
+    for(const [id,fn] of Object.entries({best,summon,sanctum,missions,settings,credits:()=>credits.showModal()}))
+      button(nav,G.L(id),fn,id)
+    balance(p)
   }
-})();
+  function familiar(parent,c,fn) {
+    const b=element(fn?'button':'article',parent)
+    if(fn) b.onclick=fn
+    b.dataset.dex=c.dex
+    b.style.setProperty('--ink',color(c.colors[0]).palette.primary)
+    element('small',b,c.colors.map(id=>color(id).name).join(' / ')+' · '+c.role)
+    portrait(b,c,c.art.size==='large'?.85:1)
+    element('strong',b,c.name)
+    element('span',b,c.title)
+    element('p',b,G.Moves.BY_ID[c.starterSpell].name)
+    return b
+  }
+  function pick() {
+    const p=page('pick',G.L(save.owned.length?'pick':'choose'))
+    const grid=element('div',p,null,'grid')
+    const ids=[...new Set([...G.FIRST_PARTNER,...save.owned])]
+    for(const id of ids) familiar(grid,G.getCreature(id),()=>planes(id))
+    if(ids.length<6) button(grid,'✦ Surprise me',()=>planes(G.U.pick(ids)),'random')
+    element('p',p,G.L('hint'))
+  }
+  function planes(id) {
+    const p=page('planes',G.L('plane'),pick)
+    element('p',p,G.getCreature(id).name+' · Survive the final wave at 15 minutes.')
+    const grid=element('div',p,null,'grid')
+    G.Regions.ALL.forEach((plane,i)=>{
+      const b=button(grid,null,()=>{
+        if(!save.owned.includes(id)) save.owned.push(id)
+        G.DB.commit()
+        game.start(id,plane)
+      },plane.id)
+      b.disabled=!G.Regions.open(i)
+      element('strong',b,plane.name)
+      element('span',b,b.disabled?'Reach level '+G.Planes.unlockLevels[i]+' in '+G.Regions.ALL[i-1].name:'Enter')
+    })
+  }
+  function best() {
+    const p=page('bestiary',G.L('best'))
+    const grid=element('div',p,null,'grid')
+    for(const c of G.DEX) {
+      const b=familiar(grid,c)
+      element('span',b,c.keywords.join(' · '))
+      element('p',b,c.flavor)
+    }
+  }
+  function summon() {
+    const p=page('pools',G.L('summon'))
+    balance(p)
+    element('p',p,'Summon a familiar for 60 shards. Duplicates return 25.')
+    for(const [i,plane] of G.Regions.ALL.entries()) {
+      if(!G.Regions.open(i)) continue
+      button(p,plane.name,()=>{
+        const r=G.Summon.pull(plane)
+        if(!r) return
+        const view=page('reveal',r.foil?'Foil familiar':r.duplicate?'Familiar echo · +25':'New familiar',summon)
+        familiar(view,r.creature,()=>planes(r.creature.dex))
+        element('p',view,'Select your familiar to play.')
+        balance(view)
+      },'summon-'+plane.id).disabled=save.shards<G.Summon.price
+    }
+  }
+  function sanctum() {
+    const p=page('upgrades',G.L('sanctum'))
+    balance(p)
+    button(p,'Relic archive',archive,'archive')
+    const grid=element('div',p,null,'grid')
+    for(const u of G.Upgrades.LIST){
+      const n=save.levels[u.id]||0,cost=G.Upgrades.cost(u.id,n)
+      const b=button(grid,null,()=>{
+        G.Eco.spend(cost,()=>save.levels[u.id]=n+1)
+        sanctum()
+      },'upgrade-'+u.id)
+      element('strong',b,icons[u.icon]+' '+u.name)
+      element('span',b,u.unit)
+      element('small',b,n+'/'+u.max+' · '+(n>=u.max?'Complete':cost+' shards'))
+      b.disabled=n>=u.max || save.shards<cost
+    }
+  }
+  function archive() {
+    const p=page('archiveView','Relic archive',sanctum)
+    balance(p)
+    const cap=G.Upgrades.perks(save.levels).archive
+    element('p',p,'Exclude relics from your runs · '+save.archive.length+' / '+cap+' slots')
+    const grid=element('div',p,null,'grid')
+    for(const it of G.Items.LIST){
+      const l=it.locked, locked=!G.RunItems.unlocked(save,it), held=save.archive.includes(it.id)
+      const b=button(grid,null,()=>{
+        if(locked) G.Eco.spend(l.dust,()=>save.itemsUnlocked[it.id]=true)
+        else if(held) save.archive=save.archive.filter(id=>id!==it.id)
+        else save.archive.push(it.id)
+        G.DB.commit()
+        archive()
+      })
+      element('strong',b,it.name)
+      element('span',b,it.desc)
+      element('small',b,locked?l.stat+' '+(save.stats[l.stat]||0)+'/'+l.n+' · '+l.dust+' shards':held?'Restore':'Archive')
+      b.disabled=locked?!(save.stats[l.stat]>=l.n && save.shards>=l.dust):!held&&save.archive.length>=cap
+    }
+  }
+  function missions() {
+    const p=page('goals',G.L('missions'))
+    balance(p)
+    for(const [title,key,n,award] of G.Eco.goals){
+      const done=save.claimed.includes(title)
+      const b=button(p,title+' · '+Math.min(save.stats[key]||0,n)+' / '+n+' · '+(done?'Claimed':'+'+award),()=>{
+        save.shards+=award; save.claimed.push(title); G.DB.commit(); missions()
+      })
+      b.disabled=done||!(save.stats[key]>=n)
+    }
+  }
+  function settings() {
+    const p=page('options',G.L('settings'))
+    for(const [key,label] of [['sound','Sound'],['reduceMotion','Reduce motion']])
+      button(p,label+' · '+(G.Settings.get(key)?'On':'Off'),()=>{G.Settings.toggle(key); settings()},key)
+    element('p',p,G.L('hint'))
+    element('small',p,'ManaTide 0.1 · Local saves · English')
+    button(p,G.L('credits'),()=>credits.showModal())
+  }
+  function resume() {
+    screen='run'
+    previews=[]
+    G.Input.reset()
+    main.hidden=true
+    main.replaceChildren()
+    hud.hidden=false
+    hud.replaceChildren()
+    element('div',hud,null,'vitals')
+    button(hud,'',()=>shop(false),'shop')
+    button(hud,'Ⅱ Pause',pause,'pause')
+    game.active=true
+  }
+  function price(){return Math.ceil((12+game.st.orbs*5)*game.player.S.orbCost)}
+  function updateHud() {
+    if(!game.active) return
+    const p=game.player
+    const box=$('.vitals')
+    box.textContent=p.creature.name+'   ♥ '+Math.ceil(p.hp)+' / '+p.maxHp+'   ·   Lv '+p.level+'   ·   '+G.U.mmss(game.st.time)+'   ·   '+p.kills+' foes'
+    box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
+    box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
+    $('#shop').textContent='Soul Orb · '+p.gold+' / '+price()
+    $('#shop').disabled=p.gold<price()
+  }
+  function pause() {
+    const panel=page('paused',G.L('pause'),null)
+    element('p',panel,game.st.plane.name+' · '+G.U.mmss(game.st.time))
+    button(panel,'Resume',resume,'resume','primary')
+    button(panel,'End run',()=>game.finish(),'retire')
+    for(const m of game.player.moves) element('p',panel,m.name+' · '+m.lvl)
+    for(const [id,n] of Object.entries(game.player.items)) element('span',panel,G.Items.BY[id].name+' ×'+n+' ')
+  }
+  function level(choices=G.LevelUp.offer(game.player),banning=false) {
+    const pl=game.player, panel=page('levelup',banning?'Ban a spell':G.L('level',pl.level),null)
+    banMode=banning
+    const grid=element('div',panel,null,'grid')
+    for(const row of choices) {
+      const b=button(grid,null,()=>{
+        if(banning) {pl.banned.add(row.id); pl.bans--; level()}
+        else {row.apply(); resume()}
+      },null,'choice')
+      b.disabled=banning&&!row.id
+      if(row.color) b.style.setProperty('--ink',color(row.color).palette.primary)
+      element('small',b,row.label)
+      element('strong',b,row.title)
+      element('span',b,row.desc)
+    }
+    if(pl.rerolls) button(panel,'Reroll · '+pl.rerolls,()=>{pl.rerolls--; level()})
+    if(pl.skips) button(panel,'Skip · '+pl.skips,()=>{pl.skips--; resume()})
+    if(pl.bans && choices.some(c=>c.id)) button(panel,banMode?'Cancel':'Ban · '+pl.bans,()=>level(choices,!banMode))
+  }
+  function shop(free) {
+    const pl=game.player, panel=page('relics',G.L('shop'),null)
+    element('p',panel,free?'Boss reward · Choose one':'Ivelle offers a Soul Orb for '+price()+' gold.')
+    const grid=element('div',panel,null,'grid')
+    for(const id of G.RunItems.roll(pl,3+pl.S.choices,{boost:free?2:0})){
+      const it=G.Items.BY[id]
+      const b=button(grid,null,()=>{
+        if(!free) {pl.gold-=price(); game.st.orbs++; G.Eco.count('orbsOpened')}
+        G.RunItems.add(pl,id)
+        resume()
+      })
+      element('small',b,it.rarity+' '+it.type)
+      element('strong',b,it.name)
+      element('span',b,it.desc)
+    }
+    button(panel,'Leave',resume)
+  }
+  function end(win,reward) {
+    const p=page('end',G.L(win?'win':'over'),null)
+    portrait(p,game.player.creature)
+    element('p',p,G.U.mmss(game.st.time)+' · '+game.player.kills+' defeated · +'+reward+' Mana Shards')
+    button(p,'Main menu',menu,'home','primary')
+  }
+  function escape() {
+    if(game.active) pause()
+    else if(screen==='paused') resume()
+    else $('#back')?.click()
+  }
+  credits.onclick=e=>{if(e.target===credits) credits.close()}
+  return {menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,get screen(){return screen}}
+})()
+G.UI.menu()
+let lastTime=performance.now()
+function frame(now) {
+  const dt=G.U.clamp((now-lastTime)/1000,0,.065)
+  lastTime=now
+  const axis=G.Input.axis(G.Input.pad())
+  if(G.Game.active) {
+    for(let left=dt;left>0;left-=1/60) G.Game.tick(Math.min(1/60,left),axis)
+    G.Game.draw()
+  }
+  G.UI.animate(dt)
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)

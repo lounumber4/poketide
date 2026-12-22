@@ -2,28 +2,8 @@
 G.VFX = (() => {
   const PX = G.Sprites.PX;
 
-  // Type palettes: outline, dark, medium, light and highlight.
-  const PAL = {
-    fire:     ['#6b1200', '#b8300a', '#ff6a1f', '#ffb22e', '#fff2a0'],
-    water:    ['#0f2f78', '#1f56c4', '#3d8bff', '#8ccaff', '#eaf7ff'],
-    grass:    ['#14400f', '#24721e', '#45b23c', '#97e36c', '#eaffd0'],
-    electric: ['#6b4300', '#c48a00', '#ffd21a', '#fff36a', '#ffffff'],
-    psychic:  ['#5e0a3a', '#b0246e', '#ff4f9a', '#ff9fcf', '#ffe8f3'],
-    ice:      ['#134a60', '#2f8aa8', '#62d2ea', '#bff3ff', '#ffffff'],
-    fighting: ['#561208', '#9a2a16', '#e04a2e', '#ff9c6c', '#ffe2cc'],
-    poison:   ['#2e0a3c', '#5e1f7e', '#a043d0', '#d995f2', '#f7e2ff'],
-    ground:   ['#3a250c', '#6e4c1e', '#aa7c3c', '#dcb66c', '#f6e6b8'],
-    flying:   ['#283c66', '#5672b0', '#93b2ff', '#d2e2ff', '#ffffff'],
-    bug:      ['#2e3a06', '#5b7414', '#90b82a', '#cbe86c', '#f4ffd2'],
-    rock:     ['#2e2418', '#5a4a34', '#8e7a5a', '#c6b08a', '#f0e4c6'],
-    ghost:    ['#160e2c', '#33256a', '#5c48aa', '#9e8aea', '#e8deff'],
-    dragon:   ['#160a50', '#2e1ea0', '#5a3cff', '#a490ff', '#e8e2ff'],
-    dark:     ['#0e0a0c', '#2a2026', '#463840', '#7c6a74', '#d4c4cc'],
-    steel:    ['#232d38', '#56667a', '#8c9caf', '#cad6e2', '#ffffff'],
-    fairy:    ['#6a2050', '#b04a8a', '#ff8acb', '#ffc4e6', '#ffffff'],
-    normal:   ['#3e3834', '#7a7068', '#c4bcb0', '#ece6dc', '#ffffff'],
-    aura:     ['#0c2460', '#1c4cb0', '#3a7cff', '#90d2ff', '#ffffff']
-  };
+  const PAL = Object.fromEntries(G.Colors.map(({id, palette:p}) =>
+    [id.toLowerCase(), [p.dark, p.secondary, p.primary, p.accent, "#ffffff"]]));
   const IDX = { o: 0, d: 1, m: 2, l: 3, w: 4 };
   const H = (a, b, c) => G.U.hash(a, b, c);
 
@@ -266,7 +246,7 @@ G.VFX = (() => {
     cv = document.createElement('canvas');
     cv.width = S.w; cv.height = S.h;
     const c = cv.getContext('2d');
-    const colors = PAL[pal] || PAL.normal;
+    const colors = PAL[pal] || PAL.c;
     for (let y = 0; y < S.h; y++) for (let x = 0; x < S.w; x++) {
       const ch = P.g[y][x];
       if (!ch) continue;
@@ -299,113 +279,5 @@ G.VFX = (() => {
   function spins(shape) { return !!(SHAPES[shape] && SHAPES[shape].spin); }
   function frames(shape) { return (SHAPES[shape] && SHAPES[shape].frames) || 1; }
 
-  // Per-move appearance.
-  // proj selects the projectile, nova or orb shape.
-  // beam selects a traveling shape or a lightning zigzag.
-  // melee selects an impact, jaws, claw, vine or feather accent.
-  // aura and buff select accompanying particles.
-  // pal overrides the type palette; trail selects trailing particles.
-
-  const MOVE = {
-    'quick-attack':  { proj: 'streak' },
-    'ember':         { proj: 'fire', trail: 'ember' },
-    'heat-wave':     { proj: 'fire', trail: 'ember' },
-    'fire-spin':     { proj: 'fire', trail: 'ember' },
-    'flamethrower':  { proj: 'fire', trail: 'ember', beam: 'fire' },
-    'water-gun':     { proj: 'drop', trail: 'drip' },
-    'bubble':        { proj: 'bubble' },
-    'hydro-pump':    { beam: 'drop' },
-    'aqua-ring':     { buff: 'bubble' },
-    'vine-whip':     { melee: 'vine' },
-    'razor-leaf':    { proj: 'leaf' },
-    'leaf-storm':    { proj: 'leaf' },
-    'giga-drain':    { aura: 'heart', inward: true },
-    'thunder-shock': { proj: 'bolt', trail: 'spark' },
-    'discharge':     { aura: 'bolt' },
-    'thunderbolt':   { beam: 'lightning' },
-    'confusion':     { proj: 'ring' },
-    'psybeam':       { beam: 'ring' },
-    'psychic':       { proj: 'ring' },
-    'sludge':        { proj: 'blob', trail: 'bubbles' },
-    'poison-sting':  { proj: 'needle' },
-    'toxic':         { aura: 'bubble', rise: true },
-    'mud-shot':      { proj: 'blob', trail: 'dirt' },
-    'bulldoze':      { aura: 'rock', rise: true },
-    'gust':          { proj: 'wind' },
-    'wing-attack':   { melee: 'feather' },
-    'tackle':        { melee: 'impact' },
-    'body-slam':     { melee: 'impact' },
-    'hyper-voice':   { proj: 'note' },
-    'bug-bite':      { melee: 'jaws' },
-    'string-shot':   { proj: 'web' },
-    'bug-buzz':      { aura: 'note' },
-    'rock-throw':    { proj: 'rock', trail: 'dirt' },
-    'rock-slide':    { proj: 'rock', trail: 'dirt' },
-    'ice-beam':      { beam: 'shard' },
-    'powder-snow':   { aura: 'star' },
-    'karate-chop':   { melee: 'impact' },
-    'aura-sphere':   { proj: 'ball', pal: 'aura', trail: 'spark' },
-    'lick':          { melee: 'impact' },
-    'shadow-ball':   { proj: 'shadow', trail: 'wisp' },
-    'dragon-rage':   { beam: 'fire' },
-    'dragon-dance':  { buff: 'arrow' },
-    'fairy-wind':    { proj: 'star' },
-    'dazzling-gleam': { aura: 'star' },
-    'metal-claw':    { melee: 'claw' },
-    'flash-cannon':  { beam: 'shard' },
-    'bite':          { melee: 'jaws' },
-    'dark-pulse':    { proj: 'crescent' },
-    'night-shade':   { aura: 'shadow', rise: true },
-    'swords-dance':  { buff: 'arrow', pal: 'fighting' },
-    'agility':       { buff: 'arrow', pal: 'flying' },
-    'harden':        { buff: 'arrow', pal: 'steel' },
-    'bonemerang':    { proj: 'crescent' },
-    'psycho-cut':    { proj: 'crescent' },
-    'spikes':        { proj: 'star' },
-    'toxic-spikes':  { proj: 'star' },
-    'hail':          { proj: 'shard' },
-    'meteor-mash':   { proj: 'rock', trail: 'spark' },
-    'will-o-wisp':   { proj: 'ball', trail: 'ember' },
-    'substitute':    { proj: 'star' },
-    'aerial-ace':    { proj: 'wind' },
-    'flame-wheel':   { proj: 'fire', aura: 'fire' },
-    'bubble-beam':   { proj: 'bubble' },
-    'hex':           { beam: 'shadow' },
-  };
-
-  // Larger move catalog: a move draws its type's own shape and palette (TYPE_SHAPE, forMove) and only the parts
-  // named below differ. Grouped by what changes: the trail behind a shot, the shot itself, a beam, a close strike.
-  const restyle = (look, ids) => { for (const id of ids) MOVE[id] = Object.assign(MOVE[id] || {}, look); };
-  restyle({ trail: 'spark' }, ['energy-ball', 'thunder-wave', 'electro-ball', 'signal-beam', 'power-gem', 'mirror-shot']);
-  restyle({ trail: 'ember' }, ['flame-charge', 'dragon-breath']);
-  restyle({ trail: 'wisp' }, ['mist-ball', 'shadow-sneak', 'ominous-wind']);
-  restyle({ trail: 'dirt' }, ['sand-tomb', 'magnitude', 'rock-tomb']);
-  restyle({ trail: 'drip' }, ['whirlpool']);
-  restyle({ trail: 'bubbles' }, ['acid-spray']);
-  restyle({ proj: 'rock' }, ['sand-tomb', 'magnitude']);
-  restyle({ proj: 'ball' }, ['energy-ball']);
-  restyle({ proj: 'star' }, ['signal-beam']);
-  restyle({ proj: 'shard' }, ['power-gem']);
-  restyle({ proj: 'crescent' }, ['air-slash']);
-  restyle({ proj: 'impact' }, ['dynamic-punch']);
-  restyle({ proj: 'heart' }, ['draining-kiss']);
-  restyle({ proj: 'note' }, ['disarming-voice']);
-  restyle({ proj: 'ring', pal: 'aura' }, ['vacuum-wave']);
-  restyle({ beam: 'star' }, ['hyper-beam', 'solar-beam']);
-  restyle({ melee: 'impact' }, ['rapid-spin', 'rolling-kick', 'play-rough', 'gyro-ball']);
-  restyle({ melee: 'claw' }, ['dragon-claw', 'outrage', 'night-slash']);
-
-  const TYPE_SHAPE = {
-    fire: 'fire', water: 'drop', grass: 'leaf', electric: 'bolt', psychic: 'ring', ice: 'shard',
-    fighting: 'ball', poison: 'blob', ground: 'blob', flying: 'wind', bug: 'needle', rock: 'rock',
-    ghost: 'shadow', dragon: 'fire', dark: 'crescent', steel: 'shard', fairy: 'star', normal: 'star'
-  };
-
-  function forMove(m) {
-    const v = MOVE[m.id] || {};
-    return Object.assign({ pal: m.type, proj: TYPE_SHAPE[m.type] || 'ball' }, v, { pal: v.pal || m.type });
-  }
-  function forType(type) { return { proj: TYPE_SHAPE[type] || 'ball', pal: PAL[type] ? type : 'normal' }; }
-
-  return { PAL, SHAPES, draw, sprite, forMove, forType, isDir, spins, frames };
+  return { draw, isDir, spins, frames };
 })();

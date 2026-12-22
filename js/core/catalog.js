@@ -1,0 +1,58 @@
+// Runtime indices. Only stable numeric creature IDs are persisted.
+(() => {
+  const by = (rows, key='id') => Object.fromEntries(rows.map(x => [x[key], x]))
+  G.DEX = G.Creatures.map(c => ({...c, ...c.stats, types:c.colors.map(x=>x.toLowerCase())}))
+  G.DEX_BY = by(G.DEX, 'dex')
+  G.getCreature = id => G.DEX_BY[id]
+  G.STARTERS = G.DEX.filter(c => c.starter)
+  G.U.TYPE_COLOR = Object.fromEntries(G.Colors.map(c=>[c.id.toLowerCase(), c.palette.primary]))
+  const CHART = {}
+  for (const a of G.Colors) {
+    const row = CHART[a.id.toLowerCase()] = {}
+    for (const b of G.Colors) row[b.id.toLowerCase()] = a.strong[b.id] ? 2 : b.strong[a.id] ? .5 : 1
+  }
+  G.Types = {CHART, label:k=>k>1.05?'super':k<.95?'weak':null,
+    mult(atk, types=[]) {
+      return G.U.clamp(types.reduce((k,t) => k * ({2:1.6, .5:.6}[CHART[atk]?.[t]] || 1), 1), .3, 2.4)
+    }}
+  const spells = by(G.Spells)
+  function enhance(m, mods) {
+    for (const [k, v] of Object.entries(mods)) {
+      if (['count','pierce','stacks'].includes(k)) m[k] = (m[k]||0) + v
+      else m[k] *= v
+    }
+  }
+  G.Moves = {
+    ALL:G.Spells, BY_ID:spells, EVO:Object.fromEntries(G.Spells.map(s=>[s.id,s.ascended])),
+    poolFor(c) { return G.Spells.filter(s=>s.learn.some(id=>id==='C'||c.colors.includes(id))) },
+    instance(id) {
+      const def = spells[id]
+      return {...def.params, id, def, name:def.name, type:def.color.toLowerCase(), kind:def.kind, t:0, lvl:1}
+    },
+    levelUp(m) {
+      if (m.lvl < 5) enhance(m, m.def.ladder[m.lvl++ - 1].m)
+      else if (!m.ascended) {
+        enhance(m, m.def.ascended.mods)
+        m.name = m.def.ascended.name
+        m.ascended = true
+      }
+    }
+  }
+  G.Items = {LIST:G.Artifacts, BY:by(G.Artifacts), RARITIES:['common','uncommon','rare','epic','legendary'],
+    BLAST:G.Artifacts.find(i=>i.blast).blast}
+  G.Regions = {ALL:G.Planes.planes, BY:by(G.Planes.planes),
+    open(i) { return i<G.Planes.startOpen || G.DB.save.best[this.ALL[i-1].id]>=G.Planes.unlockLevels[i] }}
+  const tiers = G.Waves.TIERS.map(()=>[])
+  for (const c of G.DEX) {
+    const tier = c.tier ?? Math.max(0,G.Waves.TIERS.findLastIndex(t=>c.bst>=t.bst[0]))
+    tiers[tier].push(c)
+  }
+  G.Enemies = {...G.Waves, tiers:tiers.map((list,i)=>{
+    if (list.length) return list
+    for(let d=1;d<tiers.length;d++) {
+      if(tiers[i-d]?.length) return tiers[i-d]
+      if(tiers[i+d]?.length) return tiers[i+d]
+    }
+    throw Error('No creature candidates')
+  })}
+})()

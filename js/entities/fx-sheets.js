@@ -7,10 +7,8 @@ G.FXSheets = (() => {
   let warmQueue = [], warmScheduled = false, warming = null;
 
   function allowed(name) {
-    if (G.FXStage3 && !G.FXStage3.canLoad(name)) return false;
     if (name !== 'levelup' && name !== 'evo') return true;
     try {
-      if (G.Settings.get('calm')) return false;
       return name === 'evo' || !(G.Settings.get('reduceMotion') || (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches));
     } catch (e) { return true; }
   }

@@ -4,8 +4,7 @@ G.Sprites = (() => {
   const PX = 2;
   const sheets = new Map();          // "dex/Anim[/s]" -> {img, ready, failed}
 
-  // Forms (1.1 Mega and Primal) use string keys '<dex>/f/<form>', which are also their asset paths.
-  function meta(dex) { return G.SPRITE_META[dex] || (G.SPRITE_FORMS && G.SPRITE_FORMS[dex]) || null; }
+  function meta(dex) { return G.SPRITE_META[dex] || null; }
 
   /* Whether the artwork visibly floats; hovering creatures cross rocks and water. */
   function hovers(dex) { const m = meta(dex); return !!(m && m.hv); }
