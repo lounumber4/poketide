@@ -21005,10 +21005,157 @@
     "shadow": 2,
     "flavor": "A key turns in its chest each time the gates come under siege.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "C",
       "silhouette": "colossus",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.371,
+          0.006,
+          0.793,
+          0.53
+        ],
+        "subjectSize": 35,
+        "motion": "heavy",
+        "flare": [
+          33,
+          15
+        ],
+        "exposure": 1.12,
+        "strideRange": [
+          6,
+          31
+        ],
+        "details": {
+          "body": [
+            [
+              20,
+              4,
+              [
+                ".##",
+                "#**",
+                ".#."
+              ]
+            ],
+            [
+              24,
+              9,
+              [
+                ".!!",
+                "!##!",
+                ".!..",
+                ".!!.",
+                "!##!",
+                ".!!."
+              ]
+            ],
+            [
+              33,
+              14,
+              [
+                ".*.",
+                "***",
+                ".*."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              18,
+              9,
+              [
+                "#####",
+                "***..",
+                "...**"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 30
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -21051,10 +21198,138 @@
     "shadow": 2,
     "flavor": "At the crossing of two orbits it releases a single silver dart.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "C",
       "silhouette": "orrery",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.205,
+          0.135,
+          1.0,
+          0.79
+        ],
+        "subjectSize": 36,
+        "motion": "orrery",
+        "flare": [
+          21,
+          16
+        ],
+        "exposure": 1.03,
+        "details": {
+          "body": [
+            [
+              19,
+              15,
+              [
+                "#..#",
+                "....",
+                "....",
+                "#..#"
+              ]
+            ],
+            [
+              27,
+              16,
+              [
+                "**+"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              21,
+              11,
+              [
+                "-"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -21097,10 +21372,178 @@
     "shadow": 2,
     "flavor": "The potters built a kiln around it. On the seventh day it stepped outside.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "C",
       "silhouette": "statue",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.38,
+          0.0,
+          0.74,
+          0.334
+        ],
+        "subjectSize": 39,
+        "motion": "heavy",
+        "exposure": 1.04,
+        "details": {
+          "body": [
+            [
+              21,
+              4,
+              [
+                ".###",
+                "..*."
+              ]
+            ],
+            [
+              10,
+              8,
+              [
+                "...*",
+                "..*.",
+                "..*.",
+                ".*..",
+                "*..."
+              ]
+            ],
+            [
+              20,
+              12,
+              [
+                "...*.*",
+                "...**.",
+                "...*..",
+                "..*...",
+                ".*....",
+                "*....."
+              ]
+            ],
+            [
+              4,
+              22,
+              [
+                "*..*",
+                "*.*.",
+                ".**."
+              ]
+            ],
+            [
+              33,
+              23,
+              [
+                "*",
+                "*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              11,
+              [
+                "###..",
+                ".**.."
+              ]
+            ],
+            [
+              23,
+              30,
+              [
+                "*....",
+                ".*...",
+                "..*..",
+                "..*..",
+                "...*.",
+                "..*.."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 41
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -21146,10 +21589,139 @@
     "shadow": 2,
     "flavor": "The stars within its armour obey a different law of time.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "C",
       "silhouette": "titan",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.25,
+          0.0,
+          0.667,
+          0.39
+        ],
+        "subjectSize": 38,
+        "motion": "channel",
+        "flare": [
+          27,
+          9
+        ],
+        "exposure": 1.04,
+        "details": {
+          "body": [
+            [
+              15,
+              1,
+              [
+                "**",
+                ".*",
+                ".*"
+              ]
+            ],
+            [
+              14,
+              5,
+              [
+                ".##",
+                ".**"
+              ]
+            ],
+            [
+              15,
+              10,
+              [
+                "*..*",
+                "..*.",
+                ".*..",
+                "..*."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 39
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -21195,10 +21767,147 @@
     "shadow": 2,
     "flavor": "Two distant stars touch when its great hands close.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "C",
       "silhouette": "orrery",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.316,
+          0.15,
+          0.695,
+          0.744
+        ],
+        "subjectSize": 36,
+        "motion": "converge",
+        "exposure": 1.05,
+        "details": {
+          "body": [
+            [
+              19,
+              10,
+              [
+                "#*"
+              ]
+            ],
+            [
+              4,
+              16,
+              [
+                "..!..",
+                "..*..",
+                "!***!",
+                "..*..",
+                "..!.."
+              ]
+            ],
+            [
+              29,
+              16,
+              [
+                "..!..",
+                "..*..",
+                "!***!",
+                "..*..",
+                "..!.."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              21,
+              14,
+              [
+                "###.",
+                ".*.."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 25
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   }
 ]

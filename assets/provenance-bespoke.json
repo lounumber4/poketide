@@ -4358,5 +4358,205 @@
     "dex": 109,
     "path": "assets/creatures/109/portrait.png",
     "sha256": "e9da40533a11a4226e91aa59813598a009fceffe4cdbec6fa0e5d72d712cf4d3"
+  },
+  {
+    "dex": 110,
+    "path": "art-raw/stone-automaton.png",
+    "sha256": "795ac28ef46e5abb5817e1b9b75543e598b1ad253d07104e6232acc7acef9919"
+  },
+  {
+    "dex": 110,
+    "path": "art-raw/stone-automaton.prompt.txt",
+    "sha256": "35b9a87bb596115e4b9486815c09aeddbc8265a1ef77c5bd7a8b3d6e44222c2b"
+  },
+  {
+    "dex": 110,
+    "path": "assets/creatures/110/Idle.png",
+    "sha256": "5d3d69768b418862dc83bdd39b083a38e696ef24ab501b1fd7f5a93bd51208d8"
+  },
+  {
+    "dex": 110,
+    "path": "assets/creatures/110/Walk.png",
+    "sha256": "ea909edcf8fb8f6468a93eff2389b3862750ce0bff618ba856364b412837fc34"
+  },
+  {
+    "dex": 110,
+    "path": "assets/creatures/110/Attack.png",
+    "sha256": "c7e4214adf2ce8466f05c08344ce2bea8b7493d7f2bdd6897dd6f2d8b93f3c6d"
+  },
+  {
+    "dex": 110,
+    "path": "assets/creatures/110/Hurt.png",
+    "sha256": "bb5ac89f73fc77111450d881dda0fcda657f4502f09d88cd88ca2bfd8814d172"
+  },
+  {
+    "dex": 110,
+    "path": "assets/creatures/110/Faint.png",
+    "sha256": "4d178d934185428230cf0d1a13293a0d75f6749031845f61595ad33a1240c583"
+  },
+  {
+    "dex": 110,
+    "path": "assets/creatures/110/portrait.png",
+    "sha256": "e92e3cf5f42f55859b4f1ba1a0deab51a1300d052f439280df454d2a6f6a53f9"
+  },
+  {
+    "dex": 111,
+    "path": "art-raw/astral-watcher.png",
+    "sha256": "a0efe9ec24c43bffcd94f6c0b8031cd77cd65bd4aa880a1002375bb7ad27a21c"
+  },
+  {
+    "dex": 111,
+    "path": "art-raw/astral-watcher.prompt.txt",
+    "sha256": "1839aeb602d5043e36254f9b1db8bcf3f1665da28db64a03b4089656f7753e04"
+  },
+  {
+    "dex": 111,
+    "path": "assets/creatures/111/Idle.png",
+    "sha256": "dc0a87bf3e3a5870d5b80ae810dd09cd118301396f8f95894d3322549b0278da"
+  },
+  {
+    "dex": 111,
+    "path": "assets/creatures/111/Walk.png",
+    "sha256": "a13a7584754a75051f3db18317d9fd4c9b1898e72ffbc335c2075ca7cc06fcb9"
+  },
+  {
+    "dex": 111,
+    "path": "assets/creatures/111/Attack.png",
+    "sha256": "fd997b4259779c29db13a09e873ca7581e03cf27e4dc0d04b6868a2fa4fe7e65"
+  },
+  {
+    "dex": 111,
+    "path": "assets/creatures/111/Hurt.png",
+    "sha256": "e0829155e014cfa64d513efc707373f8cc6f163fc518c5e51b4fdb195d242160"
+  },
+  {
+    "dex": 111,
+    "path": "assets/creatures/111/Faint.png",
+    "sha256": "a1cabacc2494676283ec07fd36d0f285f3cc74a9028e28ac91dbf9730b648fa0"
+  },
+  {
+    "dex": 111,
+    "path": "assets/creatures/111/portrait.png",
+    "sha256": "8b455c076d53d18bd6235990369daec93a79f99f420938811e30efeddf7e8c2c"
+  },
+  {
+    "dex": 112,
+    "path": "art-raw/clay-colossus.png",
+    "sha256": "cab0b0b8ea31b86e40d127a2ae6f913e28e175160c84bf8ae894c7e0fa519cae"
+  },
+  {
+    "dex": 112,
+    "path": "art-raw/clay-colossus.prompt.txt",
+    "sha256": "5895e1fd046bddb9650ea0eea1cdc99540ddc46277cdee93199e2e5e4c6f2d37"
+  },
+  {
+    "dex": 112,
+    "path": "assets/creatures/112/Idle.png",
+    "sha256": "4f4a513aa2dd1bb94edb47734868b7373cc6877a857e73e43ebb624bf13d9c5f"
+  },
+  {
+    "dex": 112,
+    "path": "assets/creatures/112/Walk.png",
+    "sha256": "aa1b4bd773cbb4270829c9d7790b25b867d9c60c233959f8177bd1fa2967d0c0"
+  },
+  {
+    "dex": 112,
+    "path": "assets/creatures/112/Attack.png",
+    "sha256": "bec6cc5d416a2d1da371fcffce2d8b4fc54128010f8cf6427d17c6920f897e9e"
+  },
+  {
+    "dex": 112,
+    "path": "assets/creatures/112/Hurt.png",
+    "sha256": "b8e42af6e031c796de42343ffda9cbfc7a3f2ef82500dcc05d9d877d5bb72497"
+  },
+  {
+    "dex": 112,
+    "path": "assets/creatures/112/Faint.png",
+    "sha256": "223c7149a7f31124818e6fbbd07ef35c1b1222f48d35c738d8635e33da838117"
+  },
+  {
+    "dex": 112,
+    "path": "assets/creatures/112/portrait.png",
+    "sha256": "f00733aab189246c927059113ff139246852512e2f5b6e122668a60458adc9bd"
+  },
+  {
+    "dex": 113,
+    "path": "art-raw/sidereal-titan.png",
+    "sha256": "8ea4d6c2855741fab21d677cffe057bfb4fe58b401a15fbc2a522cc26852819e"
+  },
+  {
+    "dex": 113,
+    "path": "art-raw/sidereal-titan.prompt.txt",
+    "sha256": "c2a58a66f64ba638b33146698c385d4e6f8169bc30ce2562ce31269286858dad"
+  },
+  {
+    "dex": 113,
+    "path": "assets/creatures/113/Idle.png",
+    "sha256": "b068654ea2c592d4d4e12281b6e68663475e4597c2f64606d0ce26a448f8f05f"
+  },
+  {
+    "dex": 113,
+    "path": "assets/creatures/113/Walk.png",
+    "sha256": "1cb0a098bf7d509e23b75284be395d10ce00f9170a1bdb213ce2157860f64386"
+  },
+  {
+    "dex": 113,
+    "path": "assets/creatures/113/Attack.png",
+    "sha256": "44de27f3ddcbff2c932d17af23ae2f02e7fa304e6dffa9c557d9e7da7eb8cce2"
+  },
+  {
+    "dex": 113,
+    "path": "assets/creatures/113/Hurt.png",
+    "sha256": "a9d6c8d08f557f90f26300551ef6f347c4ea4f7d84a9a511ddf13708e162a651"
+  },
+  {
+    "dex": 113,
+    "path": "assets/creatures/113/Faint.png",
+    "sha256": "bddb5bca9b969c4941bffa56d523349d271a5893f15d352b281cd65803a0fef6"
+  },
+  {
+    "dex": 113,
+    "path": "assets/creatures/113/portrait.png",
+    "sha256": "0ca79ee4531cd89acdad2dd1488bee9352a4d07c0ad1f6c7d792ae1a0c077c03"
+  },
+  {
+    "dex": 114,
+    "path": "art-raw/firmament-titan.png",
+    "sha256": "8f4fd62a7fa2f009050bf0dae151ce47f692b367362a936894add72c439f4fd2"
+  },
+  {
+    "dex": 114,
+    "path": "art-raw/firmament-titan.prompt.txt",
+    "sha256": "6552919f86f85a51a56bf1bb7604249dc0c867234fd8bbf0b9977150a97b5a03"
+  },
+  {
+    "dex": 114,
+    "path": "assets/creatures/114/Idle.png",
+    "sha256": "c965f8dec868d6bd3a657b2a6f0fa2b1046523ef0a69ec5cf12c603cb7448f41"
+  },
+  {
+    "dex": 114,
+    "path": "assets/creatures/114/Walk.png",
+    "sha256": "8db7b8f00e412d7ce3fd8283f7ef3645da0ce0051d7ef35db63a2566714d4565"
+  },
+  {
+    "dex": 114,
+    "path": "assets/creatures/114/Attack.png",
+    "sha256": "e2bf9aae50cbf7c99242955ab933c417b59bca33a610d25ce6e7cb65ff32795b"
+  },
+  {
+    "dex": 114,
+    "path": "assets/creatures/114/Hurt.png",
+    "sha256": "30e7a6808c32df0241dc95de575e13320cd5a6cd876fd2d012acfbfd92097978"
+  },
+  {
+    "dex": 114,
+    "path": "assets/creatures/114/Faint.png",
+    "sha256": "0af70b61d1b812fbfb2ddcd3fa47a5733f5bd0407a760fedc0506d531cee0b80"
+  },
+  {
+    "dex": 114,
+    "path": "assets/creatures/114/portrait.png",
+    "sha256": "9bdddfd6e7840d35a03064ef1e595b7e0922ee51c10eb72803d3a9f7e36faf1a"
   }
 ]

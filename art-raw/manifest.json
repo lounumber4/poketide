@@ -9086,5 +9086,424 @@
       "minMarginPx": 59,
       "notes": "Three cyan throats and three sets of jaws stay distinct through the cast. The rear jaw comes close to the central mane. The portrait isolates the tallest head."
     }
+  },
+  {
+    "dex": 110,
+    "slug": "stone-automaton",
+    "name": "Stone Automaton",
+    "sourceFile": "art-raw/stone-automaton.png",
+    "promptFile": "art-raw/stone-automaton.prompt.txt",
+    "attempts": 3,
+    "sha256": "795ac28ef46e5abb5817e1b9b75543e598b1ad253d07104e6232acc7acef9919",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.371,
+        0.006,
+        0.793,
+        0.53
+      ],
+      "subjectSize": 35,
+      "motion": "heavy",
+      "flare": [
+        33,
+        15
+      ],
+      "exposure": 1.12,
+      "strideRange": [
+        6,
+        31
+      ],
+      "details": {
+        "body": [
+          [
+            20,
+            4,
+            [
+              ".##",
+              "#**",
+              ".#."
+            ]
+          ],
+          [
+            24,
+            9,
+            [
+              ".!!",
+              "!##!",
+              ".!..",
+              ".!!.",
+              "!##!",
+              ".!!."
+            ]
+          ],
+          [
+            33,
+            14,
+            [
+              ".*.",
+              "***",
+              ".*."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            18,
+            9,
+            [
+              "#####",
+              "***..",
+              "...**"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 30
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 69,
+      "notes": "The brass ratchet breaks the line of the shoulder. The shield catches the flash. Both loops of the winding key read best in the portrait."
+    }
+  },
+  {
+    "dex": 111,
+    "slug": "astral-watcher",
+    "name": "Astral Watcher",
+    "sourceFile": "art-raw/astral-watcher.png",
+    "promptFile": "art-raw/astral-watcher.prompt.txt",
+    "attempts": 3,
+    "sha256": "a0efe9ec24c43bffcd94f6c0b8031cd77cd65bd4aa880a1002375bb7ad27a21c",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.205,
+        0.135,
+        1.0,
+        0.79
+      ],
+      "subjectSize": 36,
+      "motion": "orrery",
+      "flare": [
+        21,
+        16
+      ],
+      "exposure": 1.03,
+      "details": {
+        "body": [
+          [
+            19,
+            15,
+            [
+              "#..#",
+              "....",
+              "....",
+              "#..#"
+            ]
+          ],
+          [
+            27,
+            16,
+            [
+              "**+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            21,
+            11,
+            [
+              "-"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 40,
+      "notes": "Open arcs frame a single diamond lens. The rings turn together and settle level for the dart. The thinnest grooves merge with the rim."
+    }
+  },
+  {
+    "dex": 112,
+    "slug": "clay-colossus",
+    "name": "Clay Colossus",
+    "sourceFile": "art-raw/clay-colossus.png",
+    "promptFile": "art-raw/clay-colossus.prompt.txt",
+    "attempts": 1,
+    "sha256": "cab0b0b8ea31b86e40d127a2ae6f913e28e175160c84bf8ae894c7e0fa519cae",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.38,
+        0.0,
+        0.74,
+        0.334
+      ],
+      "subjectSize": 39,
+      "motion": "heavy",
+      "exposure": 1.04,
+      "details": {
+        "body": [
+          [
+            21,
+            4,
+            [
+              ".###",
+              "..*."
+            ]
+          ],
+          [
+            10,
+            8,
+            [
+              "...*",
+              "..*.",
+              "..*.",
+              ".*..",
+              "*..."
+            ]
+          ],
+          [
+            20,
+            12,
+            [
+              "...*.*",
+              "...**.",
+              "...*..",
+              "..*...",
+              ".*....",
+              "*....."
+            ]
+          ],
+          [
+            4,
+            22,
+            [
+              "*..*",
+              "*.*.",
+              ".**."
+            ]
+          ],
+          [
+            33,
+            23,
+            [
+              "*",
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            11,
+            [
+              "###..",
+              ".**.."
+            ]
+          ],
+          [
+            23,
+            30,
+            [
+              "*....",
+              ".*...",
+              "..*..",
+              "..*..",
+              "...*.",
+              "..*.."
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 41
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 85,
+      "notes": "The wide stride and low fists keep the clay statue distinct from the shield bearer. Ivory cracks cross the shoulder and chest. Fine pottery marks disappear at play size."
+    }
+  },
+  {
+    "dex": 113,
+    "slug": "sidereal-titan",
+    "name": "Sidereal Titan",
+    "sourceFile": "art-raw/sidereal-titan.png",
+    "promptFile": "art-raw/sidereal-titan.prompt.txt",
+    "attempts": 2,
+    "sha256": "8ea4d6c2855741fab21d677cffe057bfb4fe58b401a15fbc2a522cc26852819e",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.25,
+        0.0,
+        0.667,
+        0.39
+      ],
+      "subjectSize": 38,
+      "motion": "channel",
+      "flare": [
+        27,
+        9
+      ],
+      "exposure": 1.04,
+      "details": {
+        "body": [
+          [
+            15,
+            1,
+            [
+              "**",
+              ".*",
+              ".*"
+            ]
+          ],
+          [
+            14,
+            5,
+            [
+              ".##",
+              ".**"
+            ]
+          ],
+          [
+            15,
+            10,
+            [
+              "*..*",
+              "..*.",
+              ".*..",
+              "..*."
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 18,
+      "notes": "The pointed crown, trailing panels and outstretched casting hand give the taller boss a clear direction. The constellation shrinks to bright points on the breastplate."
+    }
+  },
+  {
+    "dex": 114,
+    "slug": "firmament-titan",
+    "name": "Firmament Titan",
+    "sourceFile": "art-raw/firmament-titan.png",
+    "promptFile": "art-raw/firmament-titan.prompt.txt",
+    "attempts": 1,
+    "sha256": "8f4fd62a7fa2f009050bf0dae151ce47f692b367362a936894add72c439f4fd2",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.316,
+        0.15,
+        0.695,
+        0.744
+      ],
+      "subjectSize": 36,
+      "motion": "converge",
+      "exposure": 1.05,
+      "details": {
+        "body": [
+          [
+            19,
+            10,
+            [
+              "#*"
+            ]
+          ],
+          [
+            4,
+            16,
+            [
+              "..!..",
+              "..*..",
+              "!***!",
+              "..*..",
+              "..!.."
+            ]
+          ],
+          [
+            29,
+            16,
+            [
+              "..!..",
+              "..*..",
+              "!***!",
+              "..*..",
+              "..!.."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            21,
+            14,
+            [
+              "###.",
+              ".*.."
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 25
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 42,
+      "notes": "Paired vaulted wings hold their span while the palms close around two stars. The outer arcs are clear at play size. The fingers read as groups when the hands meet."
+    }
   }
 ]

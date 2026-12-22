@@ -7,7 +7,8 @@ import {sheetsFor} from './art-contract.mjs'
 // A partial wave must explicitly account for every remaining placeholder.
 export async function roster({color, pairs, name, plane, title, wave, groups, width = 2112, remaining = []}) {
   const cast = load().creatures.filter(c => pairs ? pairs.includes(c.guild) : c.colors.join('') === color)
-  if (!pairs) assert.equal(cast.length, 15)
+  const colorless = color === 'C'
+  if (!pairs) assert.equal(cast.length, colorless ? 5 : 15)
   assert.deepEqual(cast.filter(c => c.art.source !== 'bespoke').map(c => c.dex), remaining)
   assert.deepEqual(groups.flatMap(([,ids]) => ids).sort((a,b) => a-b), cast.map(c => c.dex))
   const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -27,7 +28,8 @@ export async function roster({color, pairs, name, plane, title, wave, groups, wi
       return `<figure><img src="${path+action}.png" width="${3*w*n}" height="${3*h}" alt="${action}"></figure>`
     }
     const stage = ascension.indexOf(dex)+1
-    const badge = pair ? `<strong><i>${pair[0]}</i><i>${pair[1]}</i></strong> ${art.size}` :
+    const badge = colorless ? `<strong>◆ Colorless</strong> ${art.size}` :
+      pair ? `<strong><i>${pair[0]}</i><i>${pair[1]}</i></strong> ${art.size}` :
       `<b>◆</b> ${ascension.length === 1 ? 'Solo · ' : ''}Stage ${stage} / ${ascension.length}`
     return `<article>
       <img class="bust" src="${path}portrait.png" width="160" height="160" alt="">
@@ -47,7 +49,7 @@ export async function roster({color, pairs, name, plane, title, wave, groups, wi
     if (line.length > 1) assert.deepEqual(line, ids)
     const style = pair ? `class="guild" style="--first:${accents[pair[0]]};--second:${accents[pair[1]]}"` : ''
     return `<section ${style}><div class="head">
-      <h3>${pair || '0'+(index+1)} &nbsp; / &nbsp; ${esc(name)}</h3>
+      <h3>${pair || (colorless ? 'C' : '0'+(index+1))} &nbsp; / &nbsp; ${esc(name)}</h3>
       <label>${pair ? ids.length+' forms' : line.length > 1 ? 'Ascension &nbsp; '+ids.join(' &nbsp;→&nbsp; ') : 'Standalone'}</label>
       <label>Idle <span>04 frames</span></label>
       <label>Attack <span>${attacks} frames</span></label>
@@ -94,6 +96,18 @@ export async function roster({color, pairs, name, plane, title, wave, groups, wi
     strong{display:inline-flex;color:#0d1220;font:21px Pixel;letter-spacing:0}
     i{font-style:normal;width:30px;line-height:26px;text-align:center;background:var(--first)}
     i+i{background:var(--second)}
+    [data-color="C"] {
+      body{background:#0c1020;color:#fffbef}
+      h1 em,.head h3,label,footer{color:#cdd6ed}
+      header,footer{border-color:#535f85}
+      b,.head label:nth-of-type(3){color:#eed5a2}
+      .head label:not(:first-of-type)::after{background:#535f85}
+      article{background:linear-gradient(103deg,#28324d,#191f36 36%,#111729);box-shadow:inset 3px 0 #8899c3}
+      .bust{background:radial-gradient(#434f72,#1c2239);outline-color:#97a7ce}
+      .info label{display:flex;align-items:center;gap:15px}
+      strong{background:#cdd6ed;color:#1c2239;font:800 13px Nunito;letter-spacing:.1em;padding:4px 10px}
+      figure:last-child{background:repeating-linear-gradient(90deg,#282b40 0 143px,#474c68 143px 144px);outline-color:#474c68}
+    }
     [data-color="G"] {
       body{background:#091715}
       h1 em,.head h3{color:#85e4a6}
@@ -117,7 +131,8 @@ export async function roster({color, pairs, name, plane, title, wave, groups, wi
     }
   </style>
   <header><h1><em>ManaTide</em> <b>◆</b> ${title}</h1>
-  <aside><label>Art wave ${String(wave).padStart(2,'0')} &nbsp; / &nbsp; ${pairs ? 'Dual-colour' : 'Mono-'+name}</label><p>${pairs ?
+  <aside><label>Art wave ${String(wave).padStart(2,'0')} &nbsp; / &nbsp; ${colorless ? name : pairs ? 'Dual-colour' : 'Mono-'+name}</label><p>${colorless ?
+    cast.length+' standalone forms &nbsp; · &nbsp; 114 / 114 bespoke' : pairs ?
     cast.length+' standalone forms &nbsp; · &nbsp; '+groups.length+' guilds' : remaining.length ?
     `15 creatures &nbsp; · &nbsp; ${cast.length-remaining.length} bespoke &nbsp; · &nbsp; ${remaining.length} placeholders` :
     '15 creatures &nbsp; · &nbsp; 3 ascension lines &nbsp; · &nbsp; 6 standalone forms'}</p></aside></header>
@@ -135,6 +150,9 @@ export async function roster({color, pairs, name, plane, title, wave, groups, wi
       await Promise.all([...document.images].map(im => im.decode()))
       await document.fonts.ready
       const labels = document.body.innerText.match(/placeholder/gi) || []
+      const badges = [...document.querySelectorAll('[data-color="C"] .info strong')]
+      if (badges.length !== ${colorless ? cast.length : 0} || badges.some(b => b.textContent !== '◆ Colorless'))
+        throw Error('Unexpected Colorless badges')
       if (labels.length !== ${remaining.length} || document.querySelectorAll('article').length !== ${cast.length} ||
           document.querySelectorAll('.guild strong').length !== ${pairs ? cast.length : 0})
         throw Error('Unexpected roster or placeholder count')
@@ -149,6 +167,7 @@ export async function roster({color, pairs, name, plane, title, wave, groups, wi
       return Math.ceil(rect(document.body).height)
     })()`)
     console.log('Verified',cast.length,'rows,',3*cast.length,'decoded images and',remaining.length,'placeholder labels')
+    if (colorless) console.log('Verified', cast.length, 'Colorless badges')
     for (const scale of [2,1]) {
       await size(height, scale)
       await wait(150)

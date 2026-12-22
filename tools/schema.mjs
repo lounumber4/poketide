@@ -146,7 +146,8 @@ export function load(){
       check(int(o?.paletteSize,8,32)&&int(o.frame,24,128)&&o.frame%8===0,'art.options paletteSize / frame')
       check(o.subjectSize==null||int(o.subjectSize,12,o.frame),'art.options.subjectSize')
       check(o.motion==null||['standard','flight','feathers','spread','membrane','swept','necks','fin-left','fin-right',
-        'bound','scuttle','bough','roots','heavy','coil'].includes(o.motion),'art.options.motion')
+        'bound','scuttle','bough','roots','heavy','coil','orrery','channel','converge'].includes(o.motion),'art.options.motion')
+      if(o.motion==='converge') check(!o.flare&&!o.bow&&o.bodyHeight>=20,'art.options.converge')
       check(o.strideRange==null||(list(o.strideRange,x=>int(x,0,o.frame+2))&&o.strideRange.length===2&&
         o.strideRange[0]<o.strideRange[1]),'art.options.strideRange')
       const [start,stop]=o.strideRange??[0,o.frame+2]

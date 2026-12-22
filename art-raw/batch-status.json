@@ -336,6 +336,30 @@
       "retries": 1,
       "throttleRetries": 26,
       "quotaError": null
+    },
+    {
+      "wave": 8,
+      "group": "colorless",
+      "status": "complete",
+      "target": [
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "done": [
+        110,
+        111,
+        112,
+        113,
+        114
+      ],
+      "remaining": [],
+      "imagesGenerated": 5,
+      "retries": 0,
+      "throttleRetries": 5,
+      "quotaError": null
     }
   ],
   "creatures": [
@@ -2382,8 +2406,16 @@
       "colors": [
         "C"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 8,
+      "title": "Keeper of the Ratchet",
+      "archetype": "automaton",
+      "ascension": [
+        110
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "shielder"
     },
     {
       "dex": 111,
@@ -2392,8 +2424,16 @@
       "colors": [
         "C"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 8,
+      "title": "Keeper of the Meridian",
+      "archetype": "construct",
+      "ascension": [
+        111
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "ranged"
     },
     {
       "dex": 112,
@@ -2402,8 +2442,16 @@
       "colors": [
         "C"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 8,
+      "title": "The Walking Quarry",
+      "archetype": "statue",
+      "ascension": [
+        112
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 113,
@@ -2412,8 +2460,16 @@
       "colors": [
         "C"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 8,
+      "title": "Keeper of the Zenith",
+      "archetype": "titan",
+      "ascension": [
+        113
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 114,
@@ -2422,12 +2478,20 @@
       "colors": [
         "C"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 8,
+      "title": "Warden of Distance",
+      "archetype": "titan",
+      "ascension": [
+        114
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "zoner"
     }
   ],
   "totals": {
-    "bespoke": 109,
-    "placeholder": 5
+    "bespoke": 114,
+    "placeholder": 0
   }
 }

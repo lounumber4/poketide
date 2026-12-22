@@ -22,6 +22,7 @@
     "CODEX_M2_WAVE5B_GREEN.md",
     "CODEX_M2_WAVE6_ALLIED_GUILDS.md",
     "CODEX_M2_WAVE7_ENEMY_GUILDS.md",
+    "CODEX_M2_WAVE8_COLORLESS.md",
     "tools/denylist-gothic.txt"
   ],
   "exceptions": {

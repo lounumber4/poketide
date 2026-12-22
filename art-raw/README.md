@@ -2,6 +2,54 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 8 · Colorless complete
+
+On 22 December 2026 I finished the five standalone Colorless creatures. The [roster](../docs/art/m2-wave8-colorless.png) shows the final group. The [tracker](batch-status.json) now covers 114 bespoke creatures and zero placeholders. The [manifest](manifest.json) records ten requests to the built-in image_gen tool. Five returned an image, one per creature. I accepted all five without a quality retry. Each name links to the original PNG and each title to its exact prompt.
+
+|Dex|Name · title|Archetype · size · role|Calls|Subject limit · motion|Review|
+|---:|---|---|---:|---|---|
+|110|[Stone Automaton](stone-automaton.png) · [Keeper of the Ratchet](stone-automaton.prompt.txt)|automaton · large · shielder|3|35 px · heavy|The brass ratchet breaks the line of the shoulder. The shield catches the flash. Both loops of the winding key read best in the portrait.|
+|111|[Astral Watcher](astral-watcher.png) · [Keeper of the Meridian](astral-watcher.prompt.txt)|construct · large · ranged|3|36 px · orrery|Open arcs frame a single diamond lens. The rings turn together and settle level for the dart. The thinnest grooves merge with the rim.|
+|112|[Clay Colossus](clay-colossus.png) · [The Walking Quarry](clay-colossus.prompt.txt)|statue · large · tank|1|39 px · heavy|The wide stride and low fists keep the clay statue distinct from the shield bearer. Ivory cracks cross the shoulder and chest. Fine pottery marks disappear at play size.|
+|113|[Sidereal Titan](sidereal-titan.png) · [Keeper of the Zenith](sidereal-titan.prompt.txt)|titan · large · beamer|2|38 px · channel|The pointed crown, trailing panels and outstretched casting hand give the taller boss a clear direction. The constellation shrinks to bright points on the breastplate.|
+|114|[Firmament Titan](firmament-titan.png) · [Warden of Distance](firmament-titan.prompt.txt)|titan · large · zoner|1|36 px · converge|Paired vaulted wings hold their span while the palms close around two stars. The outer arcs are clear at play size. The fingers read as groups when the hands meet.|
+
+**Sprite review.** I compared the five sources with the approved pilots and both guild rosters. The magenta fields vary slightly from pure #FF00FF. I kept the originals intact and used the processor to remove the key. A 35 px subject keeps the Automaton’s full shield action in the 48 px cell. I adjusted the visor, winding key, clay cracks, chest stars and palms at native resolution. The Watcher uses a rotating ring assembly. The Warden brings the two stars together in front of its chest.
+
+**Final corrections.** One violet pixel survived inside the Watcher’s portrait. I replaced it with a silver rim mark in the recipe. The Sidereal Titan now dips during wind-up so its thin horizontal beam stays lit. The final five sets use 31–32 opaque colours each.
+
+**Transient throttles.** Five requests returned HTTP 429. Each retry used the same prompt. I left at least five seconds before starting the next creature after a throttle. No hard quota was reached.
+
+#110, request 1. I waited 15 seconds and repeated the same prompt. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 712. Please try again in 593ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#110, request 2. I waited 15 seconds and repeated the same prompt. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 712. Please try again in 9ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#111, request 1. I waited 15 seconds and repeated the same prompt. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 731. Please try again in 247ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#111, request 2. I waited 15 seconds and repeated the same prompt. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 731. Please try again in 61ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#113, request 1. I waited 15 seconds and repeated the same prompt. Request 2 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 758. Please try again in 752ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
 ## Wave 7 · Enemy Guilds complete
 
 On 22 December 2026 I generated all 15 standalone forms, one per request. The [roster](../docs/art/m2-wave7-enemy-guilds.png) groups them by guild. The [tracker](batch-status.json) now lists 109 bespoke creatures and five Colorless placeholders. Each name links to the source and each title to its exact prompt. The [manifest](manifest.json) records all 42 calls, including the 26 throttled requests. The tool returned 16 images and I kept 15.

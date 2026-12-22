@@ -179,6 +179,48 @@ class Processor(unittest.TestCase):
         self.run_cli("--dex", "17", "--exposure", "0", success=False)
         self.run_cli("--dex", "17", "--motion", "typo", success=False)
 
+    def test_astral_motion(self):
+        cast = json.loads(self.catalog.read_text())
+        cast[0]["hovering"] = True
+        self.catalog.write_text(json.dumps(cast), encoding="utf8")
+        img = Image.new("RGB", (360, 280), "magenta")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((10, 10, 349, 269), "navy")
+        draw.rectangle((160, 10, 189, 49), "yellow")
+        draw.rectangle((230, 90, 349, 99), "white")
+        img.save(self.source)
+        for mode in ("converge", "orrery", "channel"):
+            flare = [] if mode == "converge" else ["--flare", "24", "9"]
+            self.run_cli("--dex", "17", "--motion", mode, "--subject-size", "34", *flare)
+            self.validate()
+            with Image.open(self.dest/"Idle.png") as idle, Image.open(self.dest/"Attack.png") as attack:
+                def cell(sheet, i):
+                    return sheet.crop((48*i, 0, 48*(i+1), 48))
+                self.assertEqual(cell(idle, 0).tobytes(), cell(attack, 5).tobytes())
+                if mode == "converge":
+                    # Bright centres approach, touch across the middle, then separate.
+                    def span(i):
+                        frame = cell(attack, i)
+                        y = 32 if i == 3 else 34
+                        return [x for x in range(48) if frame.getpixel((x, y))[0] >= 200]
+                    joined = span(3)
+                    self.assertEqual(joined, list(range(min(joined), max(joined)+1)))
+                    for i in (2, 4):
+                        self.assertLess(min(span(i)), min(joined))
+                        self.assertGreater(max(span(i)), max(joined))
+                elif mode == "orrery":
+                    # The upper marker swings to opposite sides of the pivot.
+                    def marker(i):
+                        frame = cell(idle, i)
+                        return min(x for x in range(48) for y in range(20)
+                                   if frame.getpixel((x, y))[0] >= 200)
+                    self.assertLess(marker(3), marker(1))
+                else:
+                    for i in (0, 1):
+                        frame = cell(attack, i)
+                        self.assertTrue(any(frame.getpixel((34, y))[0] >= 200 for y in range(48)))
+        self.run_cli("--dex", "17", "--motion", "converge", success=False)
+
     def test_neck_splits_keep_wide_heads_whole(self):
         img = Image.new("RGB", (320, 320), "magenta")
         draw = ImageDraw.Draw(img)

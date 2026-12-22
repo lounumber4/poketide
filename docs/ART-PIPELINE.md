@@ -54,6 +54,10 @@ Use `--motion heavy` for a broad stance. The body compresses by two pixels on ea
 
 Use `--motion scuttle` with three leg splits for alternating rows of spider legs. Keep feet linked by a thread in one group. Check the silk during the deepest crouch. For a shielding tree, `--motion bough` raises and lowers the upper right branches while leaving the trunk planted. For a caster with a staff on the right, `--motion roots` grows three shoots from the ground during Attack. Check that the shoots meet the staff and restrict the stride to free feet.
 
+For hovering constructs, use `--motion orrery` to rotate the ring assembly up to 12 degrees in either direction. Set `--flare` at the lens to level the rings during the cast. Use `--motion channel` for a horizontal beam with a trailing hem on the left. The caster dips during wind-up to preserve a one-pixel beam. Place the flare on the casting hand.
+
+Use `--motion converge` for two stars cupped in outstretched hands. The outlined pose must be at least 24 px wide and 20 px high. Keep the hands in the outer thirds below the shoulders, with the stars about three quarters of the way down. Check that the palms stay attached and their lights meet on Attack frame 4. This motion supplies its own effect and cannot take a bow or flare.
+
 ## Review before commit
 
 1. Inspect `artifacts/previews/<slug>.png` at 100%. Check the native strips, enlarged portrait and 4× checker rows. Compare the printed pixel counts, silhouette bounds, palette and anchor. Check for a smooth loop, a readable attack and an intact last Faint image.
@@ -65,7 +69,7 @@ Use `--motion scuttle` with three leg splits for alternating rows of spider legs
 
 Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count every returned image in `imagesGenerated`, including replacements. Include requests that produced no image in the attempt count and record the reason for each retry. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
 
-For Waves 5b, 6 and 7, wait 15 seconds after a transient per-minute throttle and retry the same request up to three times per creature. Allow at least five seconds before the next creature after a throttle. Log each failure and retry in the raw log. Count these in `throttleRetries` separately from the single targeted quality retry allowed per creature.
+For Waves 5b through 8, wait 15 seconds after a transient per-minute throttle and retry the same request up to three times per creature. Allow at least five seconds before the next creature after a throttle. Log each failure and retry in the raw log. Count these in `throttleRetries` separately from the single targeted quality retry allowed per creature.
 
 Stop on a hard quota, a wait measured in minutes or hours, or three failed retries on one creature. Finish processing saved sources, record `quota-stopped` and copy the exact message into `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. When resuming, compare the pending IDs with the live art flags and later waves. Verify completed hashes, process any pending source first and skip approved creatures. Preserve the earlier record when appending a continuation. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
 
@@ -81,12 +85,15 @@ After building, run the matching command in local Chrome and review the whole co
 |5b|[Green, 15 of 15](art/m2-wave5-green.png)|`node tools/green-roster.mjs`|
 |6|[Allied Guilds, 19 of 19](art/m2-wave6-allied-guilds.png)|`node tools/allied-guilds-roster.mjs`|
 |7|[Enemy Guilds, 15 of 15](art/m2-wave7-enemy-guilds.png)|`node tools/enemy-guilds-roster.mjs`|
+|8|[Colorless, 5 of 5](art/m2-wave8-colorless.png)|`node tools/colorless-roster.mjs`|
 
 Wave 5 added #10 and #63–65 before a throttle at #66. Wave 5b finished #66–75. The Green sheet includes Emerald Hydra (#9) and checks for 15 entries with zero placeholder labels. All five mono-colour rosters are complete.
 
 Wave 6 added the 19 standalone forms from Skycourt Knight (#76) through Goldleaf Unicorn (#94). The roster checks the five pairs (WU, UB, BR, RG and GW), 19 badges, 57 decoded images and zero placeholder labels.
 
-Wave 7 added Pale War Cleric (#95) through Kelp Hydra (#109). The roster checks three standalone forms in each of WB, UR, BG, RW and GU, 15 badges, 45 decoded images and zero placeholder labels. All 34 guild members now have bespoke art. The five Colorless creatures (#110–114) are the only placeholders left in the catalog of 114.
+Wave 7 added Pale War Cleric (#95) through Kelp Hydra (#109). The roster checks three standalone forms in each of WB, UR, BG, RW and GU, 15 badges, 45 decoded images and zero placeholder labels. All 34 guild members now have bespoke art.
+
+Wave 8 completed the catalog with Stone Automaton (#110) through Firmament Titan (#114). The roster checks five large standalone forms, five Colorless badges, 15 decoded images and zero placeholder labels. The catalog is **114/114 bespoke with zero creature placeholders**. The batch manifest covers 109 entries. The five original pilots and all batch entries appear in [bespoke provenance](../assets/provenance-bespoke.json).
 
 ## Pilot findings and evidence
 

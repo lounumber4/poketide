@@ -236,6 +236,9 @@ def accents(img, marks, energy, rim, amber):
 def joint_offset(motion, beat, x, y, w, h, neck_splits=None):
     """Pixel steps relative to the wing, neck or fin root. Keep the feet fixed."""
     u, v = x/w, y/h
+    if motion == "channel" and u < .34 and v >= .55:
+        # The trailing hem moves below the casting arm.
+        return 0, round(beat*(1-u/.34)*min(1, (v-.55)*4))
     if motion in FINS:
         # Lift the fluke as a unit, tapering to the tail root. A forward
         # fluke lies below the outstretched arm on the right.
@@ -312,6 +315,15 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
          leg_splits=None, flash=0, erode=0, energy=LIGHT, flare=None, phase=0):
     """Work in foot-relative coordinates before choosing a common cell."""
     src = base
+    if motion == "channel":
+        # Dip in the air instead of squeezing a one-pixel beam out of the pose.
+        lift += max(-2, stretch)
+        stretch = 0
+    if motion == "orrery" and beat and not flare:
+        # Rock the rings about their axle, then level the meridian to fire.
+        # Keep the original pivot even when a finial sweeps past the bounds.
+        src = src.rotate(4*beat, resample=PIXEL, expand=True)
+        lift -= (src.height-base.height)//2
     if tilt:
         src = src.rotate(tilt, resample=PIXEL, expand=True)
         src = src.crop(src.getbbox())
@@ -454,6 +466,50 @@ def flare_cast(pixels, x, y, phase, energy):
             pixels[u, y] = LIGHT
 
 
+def closing_hands(base, phase, energy):
+    """Bring two cupped stars together in front of a fixed wing span."""
+    w, h = base.size
+    # Each palm occupies the outer third below its pauldron. Cut across
+    # the cuffs, retaining the keystone and shoulders behind the hands.
+    width, top = round(.32*w), round(.56*h)
+    reach = round(w*(.10, .23, .15)[phase])
+    out = base.copy()
+    palms = []
+    for left, direction in [(0, 1), (w-width, -1)]:
+        box = (left, top, left+width, h)
+        hand = base.crop(box)
+        out.paste((0, 0, 0, 0), box)
+        for x in range(width):
+            # Angle each exposed upper arm down towards its elbow.
+            inward = x if direction == 1 else width-1-x
+            edge = min(h-1, top-1+round(.45*inward))
+            pigment = base.getpixel((left+x, top-1))
+            if pigment[3]:
+                for y in range(top, edge):
+                    out.putpixel((left+x, y), pigment)
+                out.putpixel((left+x, edge), INK)
+            cuff = min(hand.height-1, round(abs(x-(width-1)/2)*.45))
+            for y in range(cuff):
+                hand.putpixel((x, y), (0, 0, 0, 0))
+            if hand.getpixel((x, cuff))[3]:
+                hand.putpixel((x, cuff), INK)
+        # Foreshorten each palm at contact, keeping both stars visible.
+        if phase == 1:
+            hand = hand.resize((round(.75*width), hand.height), PIXEL)
+        cx = width//2+reach if direction == 1 else w-1-width//2-reach
+        rise = int(phase == 1)
+        out.paste(hand, (cx-hand.width//2, top-rise), hand)
+        palms.append((cx, round(.74*h)-rise))
+    radius = (2, (palms[1][0]-palms[0][0])//2, 2)[phase]
+    for cx, cy in palms:
+        for i in range(-radius, radius+1):
+            color = energy if abs(i) == radius else LIGHT
+            out.putpixel((cx+i, cy), color)
+            if abs(i) <= 3:
+                out.putpixel((cx, cy+i), color)
+    return out
+
+
 def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=None, bow=None,
             leg_splits=None, flare=None):
     if stride_range and not 0 <= stride_range[0] < stride_range[1] <= base.width:
@@ -464,6 +520,8 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
             raise ValueError("--leg-splits needs three ordered columns between groups of feet")
     if motion == "scuttle" and not leg_splits:
         raise ValueError("--motion scuttle needs --leg-splits")
+    if motion == "converge" and (flare or bow or base.width < 24 or base.height < 20):
+        raise ValueError("--motion converge needs a pose at least 24 by 20 without a flare or bow")
     if flare:
         col, row = flare
         if bow or motion == "roots" or not (0 <= col < base.width and 0 <= row < base.height and base.getpixel((col, row))[3]):
@@ -528,6 +586,10 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
                     pixels[end-abs(dy)-1, y+dy] = energy
                 pixels[end, y] = LIGHT
             actions["Attack"][phase+2] = pixels
+        elif motion == "converge":
+            hands = closing_hands(base, phase, energy)
+            actions["Attack"][phase+2] = pose(hands, lift=air+(1, 2, 1)[phase], flash=int(phase == 1),
+                                               motion=motion, energy=energy)
         elif motion == "roots":
             # Three luminous shoots spring from the staff foot in succession.
             pixels = actions["Attack"][phase+2]
@@ -671,7 +733,8 @@ def main():
     parser.add_argument("--frame", type=int)
     parser.add_argument("--subject-size", dest="subjectSize", type=int)
     parser.add_argument("--motion", choices=["feathers", "flight", "spread", "membrane", "swept", "necks", *FINS,
-                                            "standard", "bound", "scuttle", "bough", "roots", "heavy", "coil"])
+                                            "standard", "bound", "scuttle", "bough", "roots", "heavy", "coil",
+                                            "orrery", "channel", "converge"])
     parser.add_argument("--leg-splits", dest="legSplits", nargs=3, type=int, metavar="COLUMN")
     parser.add_argument("--flare", nargs=2, type=int, metavar=("COLUMN", "ROW"))
     parser.add_argument("--exposure", type=float)
