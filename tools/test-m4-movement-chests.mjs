@@ -21,7 +21,7 @@ function scenarios() {
   }
   function checkField() {
     const field=chests.active
-    check(field.length>=10 && field.length<=18,'active population')
+    check(field.length>0 && field.length<=16,'compass target and active cap')
     for(const ch of field) {
       check(!ch.opened && G.World.floor(ch.x,ch.y),'unopened site on floor')
       check(ch.tier===chests.tierForDistance(Math.hypot(ch.x,ch.y)),'origin tier')
@@ -245,7 +245,8 @@ function scenarios() {
       checkField()
       check(chests.active.every(site=>site.x!==ch.x || site.y!==ch.y),'backtracking respawn')
       const near=chests.nearest(pl)
-      check(Math.hypot(near.x-pl.x,near.y-pl.y)<step*.6,'nearby site on route at '+n)
+      const distance=site=>Math.hypot(site.x-pl.x,site.y-pl.y)
+      check(distance(near)===Math.min(...chests.active.map(distance)),'nearest site on route at '+n)
       if(Math.abs(n)>16) check(near.tier.roman==='IV','new outer sites')
     }
     for(const [i,tier] of rings.entries()) {
@@ -300,6 +301,69 @@ function scenarios() {
     Math.random=random
     game.active=false
   }
+}
+
+function density() {
+  const {Game:game,Chests:chests,World:world}=G
+  const {levelSize:step,densityForDistance:chance}=chests
+  const check=(ok,msg)=>{if(!ok) throw Error(msg)}
+  check(chance(0)===.5 && chance(step*29)===.25,'half density, halved again at Depth 30')
+  let last=chance(0)
+  for(const depth of [0.25,0.5,1,4,4.5,9,9.5,16,19,29,49,1000,1e9]) {
+    const prob=chance(depth*step)
+    check(prob>0 && prob<last,'positive decreasing density at '+depth)
+    last=prob
+  }
+
+  // Count the four adjacent sectors, well inside the active list cutoff.
+  // This exercises actual placement as well as the curve.
+  const plane=G.Regions.ALL[0],counts=[0,0,0],maps=256
+  game.start(3,plane)
+  const pl=game.player,size=step/2
+  for(let seed=1;seed<=maps;seed++) {
+    pl.x=0
+    world.reset(plane,seed)
+    chests.reset(plane)
+    check(chests.active.filter(ch=>ch.dist<size && ch.tier.roman==='I').length===2,'starter pair '+seed)
+    for(const [i,n] of [0,29,1000].entries()) {
+      pl.x=n*step
+      chests.update(pl,game.st)
+      for(const ch of chests.active) {
+        const offset=Math.abs(Math.round((ch.x-pl.x)/size))+Math.abs(Math.round(ch.y/size))
+        if(offset===1) counts[i]++
+        check(ch.tier===chests.tierForDistance(ch.dist),'tier follows actual site')
+      }
+    }
+  }
+  const rates=counts.map(n=>n/(4*maps))
+  for(const [i,n] of [.5,29,1000].entries())
+    check(Math.abs(rates[i]-chance(n*step))<.05,'site density at '+n)
+
+  // Force a gap wider than the entire normal search, including its corners.
+  const floor=world.floor
+  pl.x=1e6*step
+  const distance=(x,y)=>Math.hypot(x-pl.x,y-pl.y)
+  try {
+    world.floor=(x,y)=>distance(x,y)>10000 && floor(x,y)
+    chests.update(pl,game.st)
+  } finally {world.floor=floor}
+  const target=chests.nearest(pl),cost=chests.price()
+  check(chests.active.length===1 && target.tier.roman==='IV' && distance(target.x,target.y)>10000 &&
+    floor(target.x,target.y),'expanded search finds a walkable site')
+  pl.gold=cost
+  document.querySelector('#shop').click()
+  check(chests.pingUntil===2.5 && !chests.canOpen(target,pl,game.st),'long-range ping only')
+  const c=document.createElement('canvas').getContext('2d'),labels=[]
+  c.fillText=text=>labels.push(text)
+  chests.drawCompass(c,pl.x-450,pl.y-285,900,570,pl,cost,0)
+  check(labels.includes('IV') && labels.includes(chests.units(distance(target.x,target.y))),'distant compass arrow')
+  pl.x=target.x;pl.y=target.y
+  chests.update(pl,game.st)
+  check(document.querySelector('.relics h2').textContent===target.tier.name,'walk up to pinged site')
+  document.querySelector('.relics .grid button').click()
+  check(target.opened && chests.nearest(pl) && !chests.active.includes(target),'next ping after claim')
+  game.active=false
+  return rates
 }
 
 function layout() {
@@ -363,7 +427,7 @@ function layout() {
   }
   Chests.active.splice(0,Chests.active.length,...sites)
   // Exercise the maximum grid with the two longest Epic descriptions in separate rows.
-  pl.x=17*Chests.levelSize;pl.y=0
+  pl.x=20*Chests.levelSize;pl.y=0
   Chests.update(pl,game.st)
   const outer=Chests.active.find(ch=>ch.tier.roman==='IV')
   pl.x=outer.x;pl.y=outer.y
@@ -406,6 +470,8 @@ await browser(async({evaluate,send})=>{
   const averages=await evaluate('('+scenarios.toString()+')()')
   assert.equal(averages.length,4)
   assert(averages.every((v,i)=>!i || v>averages[i-1]))
+  const rates=await evaluate('('+density.toString()+')()')
+  console.log('PASS density | starter pairs, rare distant ping and claim, observed sector rates',rates)
   await evaluate('document.fonts.ready.then(()=>true)')
   for(const [width,height] of [[1280,800],[844,390],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})

@@ -1,5 +1,5 @@
 G.Chests = (() => {
-  // One depth step spans two chest sectors. Keep pickup and compass range local.
+  // Keep the grid fixed so backtracking always visits the same sectors.
   const levelSize=2500
   const tau=Math.PI*2, size=levelSize/2, reach=44, range=4200
   // Chest tiers change at the rings. Combat and rewards interpolate between them.
@@ -24,6 +24,9 @@ G.Chests = (() => {
   const zoneForDistance=d=>zones.findLast(zone=>d>=zone.from)
   const depthSteps=d=>Math.max(0,d)/levelSize
   const depthLevel=d=>Math.floor(depthSteps(d))+1
+  // Chance per sector at its center. Half at spawn, a quarter at Depth 30,
+  // approaching one eighth so even the deepest regions have nearby sites.
+  const densityForDistance=d=>.125+.375/(1+2*depthSteps(d)/29)
   // Use fractional depth at impact so retreat helps immediately, even within a level.
   function underlevelMult(dist,level) {
     const gap=1+depthSteps(dist)-level
@@ -58,11 +61,15 @@ G.Chests = (() => {
     const dist=Math.hypot(x,y)
     return {x,y,dist,tier:zoneForDistance(dist),opened:false,cooldown:0,remind:0}
   }
-  // One site per sector with an inset on every side. Cache it for backtracking,
-  // including empty sectors and claimed sites, until the next run.
+  // Roll once per sector, independently of the 24 pairs of placement hashes.
+  // Cache misses too, so floor retries and revisits never reroll density.
   function site(i,j,pl) {
     const id=i+','+j
     if(!sectors.has(id)) {
+      if(G.U.hash(i,j,seed+48)>=densityForDistance(Math.hypot(i,j)*size)) {
+        sectors.set(id,null)
+        return null
+      }
       let found=null
       for(let k=0;k<24;k++) {
         const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
@@ -79,14 +86,26 @@ G.Chests = (() => {
   function populate(pl) {
     center={x:pl.x,y:pl.y}
     const cx=Math.round(pl.x/size),cy=Math.round(pl.y/size)
-    const sites=[...frontier]
-    for(let i=cx-5;i<=cx+5;i++) for(let j=cy-5;j<=cy+5;j++) {
-      if(i===0 && j===0) continue
-      const ch=site(i,j,pl)
-      if(ch) sites.push(ch)
+    const sites=frontier.filter(ch=>!ch.opened)
+    function scan(radius,inner=0) {
+      for(let i=cx-radius;i<=cx+radius;i++) for(let j=cy-radius;j<=cy+radius;j++) {
+        if(i===0 && j===0) continue
+        if(inner && Math.abs(i-cx)<=inner && Math.abs(j-cy)<=inner) continue
+        const ch=site(i,j,pl)
+        if(ch && !ch.opened) sites.push(ch)
+      }
     }
-    const nearby=sites.filter(ch=>!ch.opened && distance(ch,pl)<=range)
+    scan(5)
+    const nearby=sites.filter(ch=>distance(ch,pl)<=range)
       .sort((a,b)=>distance(a,pl)-distance(b,pl))
+    // In a gap, guide the player to one real, unopened site beyond normal
+    // compass range. Bound the extra work even on completely blocked terrain.
+    if(!nearby.length) {
+      scan(10,5)
+      const target=nearest(pl,sites)
+      active=target?[target]:[]
+      return
+    }
     // Keep the closest twelve and a high-tier destination in each quadrant.
     active=nearby.slice(0,12)
     const far=[]
@@ -117,8 +136,8 @@ G.Chests = (() => {
     }
     populate(G.Game.player)
   }
-  function nearest(pl) {
-    return active.reduce((best,ch)=>!best||distance(ch,pl)<distance(best,pl)?ch:best,null)
+  function nearest(pl,sites=active) {
+    return sites.reduce((best,ch)=>!best||distance(ch,pl)<distance(best,pl)?ch:best,null)
   }
   function ping(pl,cost) {
     const ch=nearest(pl)
@@ -366,6 +385,6 @@ G.Chests = (() => {
     c.restore()
   }
   return {reset,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
-    levelSize,depthLevel,underlevelMult,scaleForDistance,lootLabel,draw,drawCompass,
+    levelSize,depthLevel,densityForDistance,underlevelMult,scaleForDistance,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

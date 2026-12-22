@@ -377,7 +377,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await ping()
   await ev(`(()=>{
     const pl=G.Game.player
-    pl.x=17*G.Chests.levelSize; pl.y=0
+    pl.x=20*G.Chests.levelSize; pl.y=0
     G.Chests.update(pl,G.Game.st)
     const ch=G.Chests.active.find(site=>site.tier.roman==='IV')
     pl.x=ch.x; pl.y=ch.y
@@ -490,7 +490,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert(await ev('document.querySelector(".owned") && document.querySelector(".locked") && document.querySelector("main").scrollWidth<=innerWidth'))
   await ev('G.Game.start(3,G.Regions.ALL[1]); G.Game.st.spawn=10')
   await tap('#shop')
-  await until('G.Chests.active.length>=10 && G.Chests.pingUntil>0 && G.Hazards.zones.length>0')
+  await until('G.Chests.active.filter(ch=>ch.dist<G.Chests.levelSize/2).length===2 && G.Chests.pingUntil>0 && G.Hazards.zones.length>0')
   console.log('PASS offline | reload, saved progress, Bestiary, Reliquaries and plane hazards')
 }
 try { await browser(test,{signedOut:true}) } catch(e) {console.error('FAIL '+current); throw e}
