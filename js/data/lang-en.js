@@ -4,7 +4,6 @@ G.I18n.register('en', {
   'pick':'Choose a champion',
   'level':'Level {0}',
   'plane':'Enter a plane',
-  'shop':'The Relic Shop',
   'pause':'Paused',
   'best':'Grimoire',
   'sanctum':'Sanctum',
@@ -14,5 +13,5 @@ G.I18n.register('en', {
   'credits':'Credits',
   'over':'Your champion has fallen',
   'win':'Victory on the field',
-  'hint':'Move with WASD, arrows, a stick or a drag. Spells fire automatically.'
+  'hint':'Move with WASD, arrows, a stick or a drag. Spells fire automatically. Dodge rings before they fill. Tap Soul Orb to find a chest.'
 })

@@ -71,7 +71,7 @@ G.Enemy = class {
     if(this.signature) return G.BossCombat.cast(this,pl)
     switch(this.role) {
       case 'ranged': this.shoot(a,1); break
-      case 'fan': this.shoot(a,4); break
+      case 'fan': this.shoot(a,3); break
       case 'healer':
       case 'shielder':
         for(const e of G.EnemyMgr.queryCircle(x,y,110)){
@@ -84,12 +84,11 @@ G.Enemy = class {
       case 'tank': this.shield=2; break
       case 'charger':
       case 'jumper':
-        this.wind=.5
+        this.wind=.75
         this.charge=[Math.cos(a)*350,Math.sin(a)*350]
-        G.FX.line(x,y,x+this.charge[0]*.55,y+this.charge[1]*.55,'#ff9555',14)
         break
-      case 'beamer': G.Combat.danger(x+Math.cos(a)*180,y+Math.sin(a)*180,22,this.damage,{x,y}); break
-      case 'zoner': G.Combat.danger(pl.x,pl.y,62,this.damage); break
+      case 'beamer': G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y}); break
+      case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage); break
       case 'bomber':
         if(d<90) {G.Combat.danger(x,y,94,this.damage*2); if(!this.boss) this.hurt(this.hp*3)}
         else this.cool=.25
@@ -116,6 +115,8 @@ G.Enemy = class {
     if(this.stun || this.wind>0) speed=0
     if((this.cool-=dt)<=0 && d<(this.signature?390:320)){
       this.cool=this.cast
+      if(!this.signature && (this.role==='ranged'||this.role==='fan'))
+        this.cool=G.U.clamp(this.cast*.72,2.3,3.2)
       this.special(pl,d,a)
     }
     this.anim.loop(speed?'Walk':'Idle')
@@ -137,6 +138,10 @@ G.Enemy = class {
     if(!this.dead && !this.dash && d<pl.r+this.r) pl.hurt(this.damage,this)
   }
   draw(c) {
+    if(!this.dead && this.wind>0) {
+      const [vx,vy]=this.charge
+      G.Hazards.lane(c,this.x,this.y,Math.atan2(vy,vx),Math.hypot(vx,vy)*.55,this.r*2,1-this.wind/.75)
+    }
     G.Sprites.drawShadow(c,this.dex,this.x,this.y,this.scale)
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
     const rise=this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):

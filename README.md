@@ -10,7 +10,9 @@ Version 0.2 includes 114 creatures, 15 three-stage starter lines, ten guilds, 13
 
 With Node 24, run `node tools/serve.mjs` and open http://127.0.0.1:8000/. Move with WASD, arrows, a controller or a drag. Press Escape to pause. The static client needs no dependencies. English is the only included locale.
 
-The first load stores the game for offline play when service workers are available. Survive five boss waves, collect XP and spend run gold on Soul Orbs. The final boss arrives at 15 minutes. Defeat all remaining bosses before 16 minutes. On a controller use the D-pad and A for menus, B or Start for pause, and X for a Soul Orb.
+The first load stores the game for offline play when service workers are available. Dodge the growing rings and move away before they fill. Tap the Soul Orb counter or press X on a controller to ping the nearest Reliquary. Walk up to a chest and choose a relic to spend your Soul Orbs. Chests farther from the starting point offer rarer relics and restore health. Boss chests are free.
+
+Survive five boss waves and collect XP. The final boss arrives at 15 minutes. Defeat all remaining bosses before 16 minutes. On a controller use the D-pad and A for menus and B or Start for pause.
 
 ## Editing content
 

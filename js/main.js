@@ -38,7 +38,7 @@ G.UI = (() => {
     if(id) b.id=id
     b.onclick=()=>{
       G.Audio.unlock()
-      if(!b.matches('#mute,#sound,[id^="summon-"],[id^="upgrade-"],.relics .grid button'))
+      if(!b.matches('#mute,#sound,#shop,[id^="summon-"],[id^="upgrade-"],.relics .grid button'))
         G.Audio.ui(id==='back'?'back':cls==='primary'?'confirm':'click')
       fn()
     }
@@ -389,7 +389,7 @@ G.UI = (() => {
   function settings() {
     const p=page('options',G.L('settings'))
     controls(p)
-    element('p',p,G.L('hint')+' Press 1–4 to choose a card and Esc to pause.')
+    element('p',p,G.L('hint')+' Press a numbered key to choose a card and Esc to pause.')
     element('small',p,'ManaTide 0.2.0 · Local saves · English')
     button(p,G.L('credits'),()=>credits.showModal(),'credits')
   }
@@ -419,7 +419,10 @@ G.UI = (() => {
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
     blessing.title=plane.blessing.desc
-    button(hud,'',()=>shop(false),'shop')
+    const orb=button(hud,'',()=>{
+      if(game.active) G.Chests.ping(game.player,G.Chests.price())
+    },'shop')
+    orb.title='Ping the nearest Reliquary'
     const mute=button(hud,null,()=>{
       G.Settings.toggle('sound')
       muteIcon(mute)
@@ -430,9 +433,8 @@ G.UI = (() => {
     game.active=true
     updateHud()
   }
-  function price(){
-    const n=game.st.orbs
-    return Math.ceil((12+8*n+1.35*n*n)*game.player.S.orbCost)
+  function hudBottom() {
+    return Math.max(hud.getBoundingClientRect().bottom,bossPanel?.box.getBoundingClientRect().bottom||0)
   }
   function bossHud() {
     // When encounters overlap, announce the newcomer and return to the closest threat.
@@ -475,18 +477,22 @@ G.UI = (() => {
     if(!game.active) return
     const p=game.player
     const box=$('.vitals')
-    box.firstChild.textContent=p.creature.name+' · Lv '+p.level
-    box.children[1].textContent='♥ '+Math.ceil(p.hp)+' / '+p.maxHp+' · '+G.U.mmss(game.st.time)+' · '+p.kills+' foes'
+    const title=p.creature.name+' · Lv '+p.level
+    const stats='♥ '+Math.ceil(p.hp)+' / '+p.maxHp+' · '+G.U.mmss(game.st.time)+' · '+p.kills+' foes'
+    if(box.firstChild.textContent!==title) box.firstChild.textContent=title
+    if(box.children[1].textContent!==stats) box.children[1].textContent=stats
     box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
     box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
-    $('#shop').textContent='Soul Orb · '+p.gold+' / '+price()
-    $('#shop').disabled=p.gold<price()
+    const orb=$('#shop'),cost=G.Chests.price(),ready=p.gold>=cost
+    const text='Soul Orb · '+p.gold+' / '+cost+(ready?' · Seek Chest':'')
+    if(orb.textContent!==text) orb.textContent=text
+    orb.classList.toggle('ready',ready)
     bossHud()
   }
   function pause() {
     const panel=page('paused',G.L('pause'),null)
     const pl=game.player,{plane,time}=game.st
-    element('p',panel,[plane.name,G.U.mmss(time),pl.kills+' foes',pl.gold+' gold'].join('  ·  '))
+    element('p',panel,[plane.name,G.U.mmss(time),pl.kills+' foes',pl.gold+' Soul Orbs'].join('  ·  '))
     button(panel,'Resume',resume,'resume','primary')
     const columns=element('div',panel,null,'columns')
     const details=element('div',columns,null,'loadout')
@@ -504,10 +510,10 @@ G.UI = (() => {
   }
   function shortcut(b) {
     const n=b.parentNode.childElementCount
-    if(n<=4) element('kbd',b,n)
+    if(n<=9) element('kbd',b,n)
   }
   window.addEventListener('keydown',e=>{
-    if(!['levelup','relics'].includes(screen) || !/^[1-4]$/.test(e.key) || e.repeat ||
+    if(!['levelup','relics'].includes(screen) || !/^[1-9]$/.test(e.key) || e.repeat ||
        e.ctrlKey || e.altKey || e.metaKey || credits.open) return
     main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
   })
@@ -530,19 +536,26 @@ G.UI = (() => {
     if(pl.skips) button(panel,'Skip · '+pl.skips,()=>{pl.skips--; resume()})
     if(pl.bans && choices.some(c=>c.id)) button(panel,banning?'Cancel':'Ban · '+pl.bans,()=>level(choices,!banning))
   }
-  function shop(free) {
-    const pl=game.player, panel=page('relics',free?'Boss Relic Chest':G.L('shop'),null)
+  function shop(free,chest) {
+    const pl=game.player,st=game.st
+    if(!game.active || (!free && !G.Chests.canOpen(chest,pl,st))) return
+    const tier=free?{name:'Boss Relic Chest',boost:2,minTier:2,extraChoices:0}:chest.tier
+    const panel=page('relics',tier.name,null)
     G.Audio.chest()
-    element('p',panel,free?game.st.slain+' defeated · Choose one free relic':'Ivelle offers a Soul Orb for '+price()+' gold.')
+    if(!free) panel.querySelector('h2').style.color=tier.color
+    const heal=tier.bonusHeal?' · Restore '+Math.round(tier.bonusHeal*100)+'% max HP':''
+    element('p',panel,free?st.slain+' defeated · Choose one free relic':
+      Math.floor(chest.dist).toLocaleString('en-US')+'m from origin · '+tier.loot+' · Costs '+G.Chests.price()+' Soul Orbs'+heal)
     const grid=element('div',panel,null,'grid')
-    const choices=G.RunItems.roll(pl,3+pl.S.choices,free?{boost:2,minTier:2}:{})
+    const choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,{boost:tier.boost,minTier:tier.minTier})
+    if(!free && !choices.length) element('p',panel,'No relics available at this tier. Your Soul Orbs are safe.')
     if(free && !choices.length) {
-      shortcut(button(grid,'All rare relics claimed · Take 100 gold',()=>{pl.earnGold(100);resume()}))
+      shortcut(button(grid,'All rare relics claimed · Take 100 Soul Orbs',()=>{pl.earnGold(100);resume()}))
     }
     for(const id of choices){
       const it=G.Items.BY[id]
       const b=button(grid,null,()=>{
-        if(!free) {pl.gold-=price(); game.st.orbs++; G.Eco.count('orbsOpened')}
+        if(!panel.isConnected || (!free && !G.Chests.claim(chest,pl,st))) return
         G.RunItems.add(pl,id)
         G.Audio.relic()
         resume()
@@ -556,7 +569,10 @@ G.UI = (() => {
       element('strong',b,it.name)
       element('span',b,it.desc)
     }
-    button(panel,'Leave',resume)
+    button(panel,'Leave',()=>{
+      if(!free) chest.cooldown=st.time+1.8
+      resume()
+    })
   }
   function end(win,reward) {
     const p=page('end',G.L(win?'win':'over'),null)
@@ -572,7 +588,7 @@ G.UI = (() => {
     else $('#back')?.click()
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
-  return {menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,get screen(){return screen}}
+  return {menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,get screen(){return screen}}
 })()
 G.UI.menu()
 let lastTime=performance.now()

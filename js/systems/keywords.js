@@ -6,7 +6,7 @@ G.Keywords = (() => {
   }
   trait('Vigilance', {armorPct:.10, contactLess:.08}, '+10% armor, 8% less contact damage')
   trait('Ward', {reduce:.10, ward:.35}, '10% less damage, longer protection after a hit')
-  trait('Flying', {dodge:.06, spd:.05, flight:1}, '+6% dodge, +5% speed, cross hazards')
+  trait('Flying', {dodge:.06, spd:.05, flight:1}, '+6% dodge, +5% speed, cross walls and water')
   trait('Frost', {slow:.15}, '15% chance to chill on hit')
   trait('Deathtouch', {poison:.15, execute:.03}, '15% poison, 3% chance to execute lesser foes')
   trait('Lifelink', {lifesteal:.04}, 'Recover 4% of spell damage')

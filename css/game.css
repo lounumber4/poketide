@@ -167,6 +167,9 @@ progress::-webkit-progress-value{background:var(--ink)}
 .paused #resume{margin-block:10px 16px}
 #retire{margin-top:15px;color:#ffc3b2}
 .levelup .grid,.relics .grid{grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr))}
+.relics h2{font-size:clamp(2rem,4vw,2.75rem)}
+.relics h2::before,.relics h2::after{width:min(5vw,55px)}
+.relics section:has(.grid button:nth-child(5)){max-width:1120px}
 .levelup .grid button,.relics .grid button{min-height:222px;justify-content:center;gap:12px;position:relative;padding:38px 16px 25px}
 .grid kbd{position:absolute;left:10px;top:10px;font:700 1rem Pixel;color:var(--ink);border:1px solid currentColor;padding:2px 6px;border-radius:3px;background:#120e19}
 .levelup small,.relics small{text-transform:uppercase;letter-spacing:.08em}
@@ -180,7 +183,12 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 #hud{display:flex;position:absolute;top:12px;width:100%;align-items:start;pointer-events:none;padding:0 1vw;gap:7px}
 #hud>*{margin:0;min-width:0;overflow-wrap:anywhere}
 #hud button{pointer-events:auto;padding:12px;background:linear-gradient(#25222e,#0e0d17);font-size:.92rem}
-#hud button:disabled{color:#ccc1ae}
+#hud #shop{color:#d1e7ff;border-color:#8ca8c1;font-variant-numeric:tabular-nums;text-wrap:balance}
+#hud #shop.ready{color:#ffefb4;background:linear-gradient(#503621,#221826);border-color:#ffda76;
+ box-shadow:var(--edge),0 0 14px #ffc45666}
+@media(min-width:1131px) and (min-height:521px){
+ #hud:has(.boss-hud) #shop{max-width:calc(28% - 150px)}
+}
 #hud #mute{padding:10px}
 #mute[aria-pressed=true] svg{stroke:#f4a894}
 #hud .vitals{margin-right:auto;width:min(26vw,335px);line-height:1.35;padding:11px 15px;background:linear-gradient(120deg,#2b2431fa,#0d0d15f5);font-size:.9rem;font-variant-numeric:tabular-nums}

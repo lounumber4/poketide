@@ -24,6 +24,11 @@ async function test({send,evaluate:ev,wait,origin}) {
       const overflow=await ev(`document.fonts.ready.then(()=>[...document.querySelectorAll("main,#hud,#hud > *,.boss-title,dialog[open]")]
         .filter(e=>e.scrollWidth>e.clientWidth).map(e=>[e.id||e.className,e.scrollWidth,e.clientWidth]))`)
       assert.deepEqual(overflow,[],name+' overflow at '+width+'x'+height+': '+JSON.stringify(overflow))
+      if(name==='run') assert(await ev(`(()=>{
+        const boss=document.querySelector('.boss-hud')?.getBoundingClientRect()
+        const shop=document.querySelector('#shop').getBoundingClientRect()
+        return !boss || boss.top>=shop.bottom || boss.right<=shop.left
+      })()`),'boss covers the Soul Orb counter at '+width+'x'+height)
     }
   }
   async function volume(id,value) {
@@ -68,6 +73,20 @@ async function test({send,evaluate:ev,wait,origin}) {
     await wait(110)
     const {data}=await send('Page.captureScreenshot',{format:'png'})
     writeFileSync('artifacts/smoke/'+name+'.png',Buffer.from(data,'base64'))
+  }
+  async function ping() {
+    await until('!!document.querySelector("#shop.ready:enabled")')
+    assert((await ev('document.querySelector("#shop").textContent')).includes('Seek Chest'))
+    const gold=await ev('G.Game.player.gold')
+    await click('#shop')
+    assert(await ev(`G.Game.active && G.UI.screen==='run' && !document.querySelector('.relics') &&
+      G.Chests.pingUntil>G.Game.st.time && G.Game.player.gold===${gold} && !G.Game.st.orbs`))
+  }
+  async function resolveReward() {
+    // Scholar Coil queues two level pickers immediately after the relic picker.
+    const levels=await ev('G.Game.player.stacks("scholar-coil")*G.Items.BY["scholar-coil"].levels')
+    for(let i=0;i<levels;i++){await screen('levelup'); await click('.choice')}
+    await screen('run')
   }
   await screen('menu')
   await until('!!navigator.serviceWorker?.controller',12000)
@@ -255,15 +274,25 @@ async function test({send,evaluate:ev,wait,origin}) {
     await ev('G.Game.finish()')
     await click('#home')
   }
-  await ev('G.Game.start(G.FIRST_PARTNER[0],G.Regions.ALL[0]); G.Game.player.gold=50; G.Game.grantLevels(7)')
+  await ev('G.Game.start(G.FIRST_PARTNER[0],G.Regions.ALL[0]); G.Game.st.spawn=30; G.Game.player.gold=50; G.Game.grantLevels(7)')
   for(let i=0;i<7;i++){await screen('levelup'); await click('.choice')}
   await until('G.Game.player.dex===G.Game.player.chain[2] && G.Game.player.chain.slice(1).every(d=>G.DB.save.owned.includes(d))')
-  await click('#shop'); await screen('relics')
+  await ping()
+  await ev(`(()=>{
+    const pl=G.Game.player,ch=G.Chests.nearest(pl)
+    pl.x=ch.x-70; pl.y=ch.y
+  })()`)
+  await key('ArrowRight',true)
+  await screen('relics')
+  await key('ArrowRight',false)
+  assert(await ev(`document.querySelector('.relics h2').textContent==='Frontier Reliquary' &&
+    document.querySelector('.relics p').textContent.includes('Costs 12 Soul Orbs') && G.Game.player.gold===50`))
   await fit()
   await click('.relics .grid button')
-  assert.equal(await ev('Object.keys(G.Game.player.items).length'),1)
+  await resolveReward()
+  assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1 && G.Game.player.gold===38'))
   await click('#pause'); await click('#retire'); await click('#home')
-  console.log('PASS extras | 5 planes, champion ascension, Soul Orb purchase')
+  console.log('PASS extras | 5 planes, champion ascension, compass ping and walk-up Reliquary purchase')
   current='mixer and combat feedback'
   await ev(`G.Game.start(1,G.Regions.ALL[0]);G.Game.st.spawn=30`)
   await click('#mute')
@@ -297,10 +326,19 @@ async function test({send,evaluate:ev,wait,origin}) {
   await screen('run')
   assert(await ev('Object.keys(G.Game.player.mods.cards).length>0'))
   await ev('G.Game.player.gold=80')
-  await until('!document.querySelector("#shop").disabled')
-  await click('#shop');await screen('relics')
+  await ping()
+  await ev(`(()=>{
+    const ch=G.Chests.active.find(site=>site.tier.roman==='IV')
+    G.Game.player.x=ch.x; G.Game.player.y=ch.y
+  })()`)
+  await screen('relics')
+  assert(await ev(`document.querySelector('.relics h2').textContent==='Outer Reach Reliquary' &&
+    document.querySelectorAll('.relics .grid button').length===4 &&
+    [...document.querySelectorAll('.relics .grid small')].every(e=>/^(epic|legendary) /.test(e.textContent))`))
+  await fit()
+  await shot('outer-reach')
   await key('2',true);await key('2',false)
-  await screen('run')
+  await resolveReward()
   assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1'))
   await ev('G.Game.finish()')
   await fit()
@@ -331,6 +369,9 @@ async function test({send,evaluate:ev,wait,origin}) {
   await tap('#plains')
   await screen('run')
   await until('G.Game.st.time>.2')
+  await tap('#shop')
+  await until('G.Game.active && G.Chests.pingUntil>G.Game.st.time')
+  assert(await ev('document.querySelector("#shop:enabled:not(.ready)")!==null'))
   assert(await ev('document.querySelector("#hud").scrollWidth<=innerWidth && [...document.querySelectorAll("#hud>*")].every(e=>e.scrollWidth<=e.clientWidth)'))
   await shot('touch-hud')
   await tap('#pause');await screen('paused')
@@ -354,9 +395,11 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert((await ev('document.querySelector(".boss-hud").textContent')).includes(name))
   await ev('G.EnemyMgr.list[0].hp=G.EnemyMgr.list[0].maxHp/2;G.EnemyMgr.list[0].hurt(5)')
   await until('document.querySelector(".boss-hud.enraged")?.textContent.includes("PHASE II")')
+  await ev('G.Game.player.gold=218; G.Game.st.orbs=8')
   await fit(1)
   assert(await ev('[...document.querySelectorAll("#hud, #hud > *, .boss-title")].every(e=>e.scrollWidth<=e.clientWidth)'))
   await shot('touch-boss')
+  await ev('G.Game.player.gold=0; G.Game.st.orbs=0')
   await ev('G.EnemyMgr.list[0].hp=1;G.EnemyMgr.list[0].hurt(1000)')
   await screen('relics')
   await fit(1)
@@ -381,6 +424,9 @@ async function test({send,evaluate:ev,wait,origin}) {
   await screen('bestiary')
   await until('document.images.length===G.DEX.length && [...document.images].every(i=>i.naturalWidth===40)')
   assert(await ev('document.querySelector(".owned") && document.querySelector(".locked") && document.querySelector("main").scrollWidth<=innerWidth'))
-  console.log('PASS offline | reload, saved progress and Bestiary')
+  await ev('G.Game.start(3,G.Regions.ALL[1]); G.Game.st.spawn=10')
+  await tap('#shop')
+  await until('G.Chests.active.length>=10 && G.Chests.pingUntil>0 && G.Hazards.zones.length>0')
+  console.log('PASS offline | reload, saved progress, Bestiary, Reliquaries and plane hazards')
 }
 try { await browser(test) } catch(e) {console.error('FAIL '+current); throw e}

@@ -1,0 +1,301 @@
+G.Chests = (() => {
+  const tau=Math.PI*2, size=1024, reach=44, range=4200
+  const tiers=[
+    {name:'Frontier Reliquary',roman:'I',color:'#d8a45c',loot:'All relic rarities',boost:0,minTier:0,extraChoices:0,bonusHeal:0},
+    {name:'Deep Reliquary',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',boost:1,minTier:1,extraChoices:0,bonusHeal:.12},
+    {name:'Distant Reliquary',roman:'III',color:'#ffd866',loot:'Rare+ relics',boost:2,minTier:2,extraChoices:1,bonusHeal:.2},
+    {name:'Outer Reach Reliquary',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',boost:3,minTier:3,extraChoices:1,bonusHeal:.3}
+  ]
+  const tierForDistance=d=>tiers[d<900?0:d<1900?1:d<3200?2:3]
+  const distance=(ch,pl)=>Math.hypot(ch.x-pl.x,ch.y-pl.y)
+  const units=d=>d>=1000?(d/1000).toFixed(1)+'km':Math.round(d)+'m'
+  const sectors=new Map(), frontier=[]
+  let active=[],seed,center,pingUntil,notice
+  function price(pl=G.Game.player,st=G.Game.st) {
+    const n=st.orbs
+    return Math.ceil((12+8*n+1.35*n*n)*pl.S.orbCost)
+  }
+  function chest(x,y) {
+    const dist=Math.hypot(x,y)
+    return {x,y,dist,tier:tierForDistance(dist),opened:false,cooldown:0,remind:0}
+  }
+  // One site per sector with an inset on every side. Cache it for backtracking,
+  // including empty sectors and claimed sites, until the next run.
+  function site(i,j,pl) {
+    const id=i+','+j
+    if(!sectors.has(id)) {
+      let found=null
+      for(let k=0;k<24;k++) {
+        const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
+        const y=j*size+Math.round((G.U.hash(i,j,seed+2*k+1)-.5)*700)
+        if(Math.hypot(x,y)<900 || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !G.World.floor(x,y)) continue
+        found=chest(x,y)
+        break
+      }
+      sectors.set(id,found)
+    }
+    return sectors.get(id)
+  }
+  function populate(pl) {
+    center={x:pl.x,y:pl.y}
+    const cx=Math.round(pl.x/size),cy=Math.round(pl.y/size)
+    const sites=[...frontier]
+    for(let i=cx-5;i<=cx+5;i++) for(let j=cy-5;j<=cy+5;j++) {
+      if(i===0 && j===0) continue
+      const ch=site(i,j,pl)
+      if(ch) sites.push(ch)
+    }
+    const nearby=sites.filter(ch=>!ch.opened && distance(ch,pl)<=range)
+      .sort((a,b)=>distance(a,pl)-distance(b,pl))
+    // Keep the closest twelve and a high-tier destination in each quadrant.
+    active=nearby.slice(0,12)
+    const far=[]
+    for(const ch of nearby.slice(12)) {
+      const q=Number(ch.x>pl.x)+2*Number(ch.y>pl.y)
+      if(!far[q] || ch.tier.boost>far[q].tier.boost) far[q]=ch
+    }
+    active.push(...far.filter(Boolean))
+  }
+  function reset(plane) {
+    seed=G.World.seed+plane.color.charCodeAt(0)*137
+    sectors.clear()
+    frontier.length=0
+    pingUntil=0
+    // Search opposite arcs of the starting ring for two walkable sites.
+    const bearing=G.U.hash(0,0,seed)*tau
+    for(const offset of [0,Math.PI]) {
+      for(let i=0;i<128;i++) {
+        const a=bearing+offset+(i%2?1:-1)*Math.floor((i+1)/2)*tau/144
+        const d=390+250*G.U.hash(i,1,seed)
+        const x=Math.round(d*Math.cos(a)),y=Math.round(d*Math.sin(a))
+        if(!G.World.floor(x,y) || frontier.some(ch=>G.U.dist2(x,y,ch.x,ch.y)<550**2)) continue
+        frontier.push(chest(x,y))
+        break
+      }
+    }
+    populate(G.Game.player)
+  }
+  function nearest(pl) {
+    return active.reduce((best,ch)=>!best||distance(ch,pl)<distance(best,pl)?ch:best,null)
+  }
+  function ping(pl,cost) {
+    const ch=nearest(pl)
+    if(!ch) return
+    pingUntil=G.Game.st.time+2.5
+    notice=pl.gold>=cost?'Nearest Reliquary · '+units(distance(ch,pl)):'Need '+cost+' Soul Orbs · Explore for Chests'
+    G.Audio.compass()
+  }
+  function canOpen(ch,pl,st) {
+    return active.includes(ch) && st.time>=ch.cooldown && distance(ch,pl)<=reach && pl.gold>=price(pl,st)
+  }
+  function update(pl,st) {
+    if(distance(center,pl)>240) populate(pl)
+    const ch=nearest(pl)
+    if(!ch || distance(ch,pl)>reach || st.time<ch.cooldown) return
+    const cost=price(pl,st)
+    if(pl.gold<cost) {
+      if(st.time>=ch.remind) {
+        G.FX.callout(ch.x,ch.y-65,'Need '+cost+' Soul Orbs','#ffdf9e')
+        G.Audio.locked()
+        ch.remind=st.time+2.4
+      }
+      return
+    }
+    pingUntil=0
+    G.FX.sparks(ch.x,ch.y-18,ch.tier.color,22,260)
+    G.FX.ring(ch.x,ch.y,12,85,ch.tier.color,.55,4)
+    G.UI.shop(false,ch)
+  }
+  function claim(ch,pl,st) {
+    if(!canOpen(ch,pl,st)) return false
+    pl.gold-=price(pl,st)
+    st.orbs++
+    G.Eco.count('orbsOpened')
+    ch.opened=true
+    if(ch.tier.bonusHeal) pl.heal(pl.maxHp*ch.tier.bonusHeal)
+    populate(pl)
+    return true
+  }
+
+  // Draw in whole pixels. Bronze, silver, gold and violet all share the same lock.
+  function sprite(c,tier) {
+    const trim=tier.color,light=tier===tiers[3]?'#ffe38a':'#fff6d9'
+    const ink='#140e20'
+    function rect(x,y,w,h,col) {
+      c.fillStyle=col
+      c.fillRect(x,y,w,h)
+    }
+    rect(-22,-28,44,28,ink)
+    rect(-18,-32,36,34,ink)
+    rect(-14,-36,28,4,ink)
+    rect(-14,-33,28,4,light)
+    rect(-18,-29,36,5,trim)
+    rect(-19,-24,38,7,'#673145')
+    rect(-14,-29,28,7,'#a2523b')
+    rect(-18,-14,36,11,'#693046')
+    rect(-18,-13,36,4,'#9a4932')
+    rect(-19,-5,38,4,trim)
+    for(const x of [-16,10]) {
+      rect(x,-29,6,27,ink)
+      rect(x,-30,5,26,trim)
+      rect(x,-29,3,6,light)
+      rect(x+1,-10,2,3,light)
+    }
+    rect(-20,-19,40,5,ink)
+    rect(-19,-19,38,2,light)
+    rect(-6,-22,12,13,ink)
+    rect(-5,-21,10,10,trim)
+    rect(-4,-21,8,2,light)
+    rect(-2,-18,4,4,ink)
+    rect(-1,-14,2,2,ink)
+  }
+  function label(c,text,y,col,scale) {
+    c.save()
+    c.translate(0,y); c.scale(scale,scale)
+    c.font='700 14px Pixel'
+    c.textAlign='center'
+    const w=Math.ceil(c.measureText(text).width/2)+9
+    const {e:x,f:baseline}=c.getTransform(),margin=(w+6)*scale
+    if(baseline<15*scale) {c.restore();return}
+    c.translate(Math.round((G.U.clamp(x,margin,c.canvas.width-margin)-x)/scale),0)
+    c.fillStyle='#100d19'; c.fillRect(-w,-12,w*2,24)
+    c.strokeStyle=col; c.lineWidth=1.5; c.strokeRect(-w,-12,w*2,24)
+    c.fillStyle='#fff5d7'; c.fillText(text,0,5)
+    c.restore()
+  }
+  function visible(x,y,w,h) {
+    return x>22 && x<w-22 && y>52 && y<h-6
+  }
+  function draw(c,pl,cost,time) {
+    const t=G.Settings.get('reduceMotion')?0:time
+    const ready=pl.gold>=cost,pinged=time<pingUntil?nearest(pl):null
+    const scale=Math.max(1,c.canvas.width/innerWidth*.86)
+    const camera=c.getTransform()
+    for(const ch of active) {
+      if(Math.abs(ch.x-pl.x)>c.canvas.width/2+110 || Math.abs(ch.y-pl.y)>c.canvas.height/2+110) continue
+      const {tier}=ch,col=tier.color,rank=tier.boost
+      const pulse=Math.sin(t*(ch===pinged?9:3.5)),radius=51+rank*6+pulse*3
+      c.save()
+      c.translate(ch.x,ch.y)
+      const glow=c.createRadialGradient(0,-16,6,0,-16,radius)
+      glow.addColorStop(0,col+(ready?'ee':'aa')); glow.addColorStop(1,col+'00')
+      c.fillStyle=glow; c.fillRect(-radius,-16-radius,radius*2,radius*2)
+      c.save()
+      c.scale(1,.57)
+      c.beginPath(); c.arc(0,0,33,0,tau)
+      c.fillStyle='#0c081acc'; c.fill()
+      c.strokeStyle=col; c.lineWidth=3; c.stroke()
+      if(ready || ch===pinged) {
+        c.beginPath(); c.arc(0,0,43+pulse*3,0,tau)
+        c.strokeStyle=ch===pinged?'#ffffff':col; c.lineWidth=ch===pinged?5:2; c.stroke()
+      }
+      c.rotate(t*.45)
+      c.fillStyle=rank===3?'#ffe38a':'#fff1c0'
+      for(let i=0;i<8;i++) {
+        c.rotate(tau/8)
+        c.fillRect(-2,31,4,6)
+        if(rank) c.fillRect(-4,37,8,2)
+      }
+      c.restore()
+      if(rank>=2 || ch===pinged) {
+        for(let i=0;i<8;i++) {
+          const x=Math.round(Math.cos(2.4*i)*36),y=-Math.round(61*((t*.5+i*.39)%1))
+          c.fillStyle=i%2?col:'#ffe38a'
+          c.fillRect(x-1,y-2,3,4)
+          if(rank===3) {c.fillRect(x-3,y,7,1); c.fillRect(x,y-4,1,9)}
+        }
+      }
+      c.translate(0,-4+Math.round(2*pulse))
+      sprite(c,tier)
+      if((ready || ch===pinged || distance(ch,pl)<260) &&
+          visible(ch.x+camera.e,ch.y+camera.f,c.canvas.width,c.canvas.height))
+        label(c,'Tier '+tier.roman+' · '+(ready?'Open':cost),-45-13*scale,ready?col:'#aba3af',scale)
+      c.restore()
+    }
+  }
+
+  function indicator(c,ch,a,d,bright,pulse) {
+    const col=ch.tier.color
+    c.save()
+    c.rotate(a)
+    c.translate(37,0)
+    c.lineJoin='round'
+    c.beginPath(); c.moveTo(-3,-9); c.lineTo(8,0); c.lineTo(-3,9)
+    c.strokeStyle='#0d0a15'; c.lineWidth=10; c.stroke()
+    c.strokeStyle=col; c.lineWidth=6; c.stroke()
+    c.shadowBlur=0
+    if(bright) {
+      c.strokeStyle='#fffde1'; c.lineWidth=2+pulse; c.stroke()
+    }
+    c.restore()
+    c.fillStyle='#100e19'
+    c.beginPath(); c.roundRect(-30,-22,60,44,6); c.fill()
+    c.strokeStyle=col; c.lineWidth=bright?2.5:1.5; c.stroke()
+    c.shadowBlur=0
+    c.save()
+    c.translate(-10,-1); c.scale(.41,.41); sprite(c,ch.tier)
+    c.restore()
+    c.textAlign='center'; c.font='700 16px Pixel'
+    c.fillStyle=col; c.fillText(ch.tier.roman,11,-3)
+    c.fillStyle='#fff6da'; c.font='700 14px Pixel'; c.fillText(units(d),0,15)
+  }
+  function drawCompass(c,camX,camY,w,h,pl,cost,time) {
+    const near=nearest(pl)
+    if(!near) return
+    let far
+    for(const ch of active) {
+      const d=distance(ch,pl)
+      if(ch===near || d<850 || d>range) continue
+      if(!far || ch.tier.boost>far.tier.boost ||
+         (ch.tier===far.tier && d<distance(far,pl))) far=ch
+    }
+    const ping=time<pingUntil,reduced=G.Settings.get('reduceMotion')
+    const scale=Math.max(1,.9*w/innerWidth),mx=62*scale,my=61*scale
+    const hud=G.UI.hudBottom()*h/innerHeight
+    const top=Math.min(h/2,hud+my)
+    const px=pl.x-camX,py=pl.y-camY
+    c.save()
+    c.resetTransform()
+    const placed=[]
+    for(const ch of [near,far]) {
+      if(!ch) continue
+      const tx=ch.x-camX,ty=ch.y-camY
+      if(visible(tx,ty,w,h) && ty>hud) continue
+      const dx=ch.x-pl.x,dy=ch.y-pl.y
+      const k=Math.min(dx?(dx>0?w-mx-px:mx-px)/dx:Infinity,
+        dy?(dy>0?h-my-py:top-py)/dy:Infinity)
+      let x=G.U.clamp(px+dx*k,mx,w-mx)
+      let y=G.U.clamp(py+dy*k,top,h-my)
+      // A short landscape viewport can leave very little space above the player.
+      if(py-y<pl.bodyH+38*scale && y<py && Math.abs(x-px)<75*scale)
+        x=px+(dx<0?-75:75)*scale
+      const first=placed[0]
+      if(first && Math.abs(first.x-x)<94*scale && Math.abs(first.y-y)<85*scale) {
+        if(x===mx || x===w-mx) y=G.U.clamp(first.y+(first.y+95*scale<h-my?95:-95)*scale,top,h-my)
+        else x=first.x+(first.x>w/2?-100:100)*scale
+      }
+      placed.push({x,y})
+      const lit=ping && ch===near,bright=lit || pl.gold>=cost
+      const pulse=reduced?0:Math.sin(time*(lit?10:4))
+      c.save()
+      c.translate(Math.round(x),Math.round(y)); c.scale(scale,scale)
+      if(bright) {
+        c.shadowColor=lit?'#fffad7':ch.tier.color
+        c.shadowBlur=(lit?14:7)+pulse*4
+      }
+      indicator(c,ch,Math.atan2(dy,dx),distance(ch,pl),bright,pulse)
+      c.restore()
+    }
+    if(pingUntil-time>.85) {
+      // Leave space for the chevrons even on narrow portrait screens.
+      const above=py-pl.bodyH-53*scale
+      const y=[above,above-77*scale,hud+22*scale].find(y=>y>hud+15*scale &&
+        placed.every(p=>Math.abs(p.y-y)>60*scale || Math.abs(p.x-px)>200*scale))
+      c.translate(px,0)
+      label(c,notice,y??py+70*scale,'#ffe092',scale)
+    }
+    c.restore()
+  }
+  return {reset,update,price,canOpen,claim,ping,nearest,tierForDistance,draw,drawCompass,
+    get active(){return active},get pingUntil(){return pingUntil}}
+})()

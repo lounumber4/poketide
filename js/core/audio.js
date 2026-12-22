@@ -111,6 +111,20 @@ G.Audio = (() => {
     note(98,1.1,.1,'triangle',.22)
     note(147,1.1,.082,'triangle',.22)
   }
+  function warning() {
+    if(ready('warning',.24)) phrase([784,622],.1,.32,.038,'sine')
+  }
+  function detonate() {
+    if(!ready('detonate',.12)) return
+    note(196,.33,.11,'triangle',0,46,.004)
+    note(740,.15,.046,'sine',0,130,.003)
+  }
+  function compass() {
+    if(ready('compass',.35)) phrase([880,1320,1760],.075,.42,.032,'sine')
+  }
+  function locked() {
+    if(ready('locked',1.5)) phrase([392,330],.07,.25,.029,'sine')
+  }
   const uiNotes={click:[523],back:[494,330],confirm:[523,784],upgrade:[523,659,988],summon:[330,494,659,988]}
   function ui(kind='click') {
     const rich=kind==='upgrade'||kind==='summon'
@@ -149,6 +163,7 @@ G.Audio = (() => {
     }
   }
   return {unlock,sync,tone,update,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,
+    warning,detonate,compass,locked,
     levelUp:()=>phrase([392,494,587]),
     chest:()=>phrase([587,880,1175],.07,.58,.038,'sine'),
     relic:()=>phrase([659,988,1319],.06,.46,.04,'sine'),

@@ -17,6 +17,8 @@ G.Game = (() => {
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
     st={plane,time:0,spawn:0,boss:0,drops:[],rewards:[],grants:0,orbs:0}
+    G.Hazards.clear()
+    G.Chests.reset(plane)
     canvas.hidden=false
     G.UI.resume()
   }
@@ -68,6 +70,8 @@ G.Game = (() => {
     }
     st.time+=dt
     pl.update(dt,axis)
+    G.Hazards.update(dt,pl,st)
+    if(pl.dead) return finish()
     G.Spawner.update(dt,pl,st)
     if(pl.dead) return finish()
     G.Combat.tick(dt,pl,st.time)
@@ -85,7 +89,7 @@ G.Game = (() => {
     if(st.grants>0 || pl.xp>=pl.need) {
       advance()
       G.UI.level()
-    }
+    } else G.Chests.update(pl,st)
   }
   function drop(d) {
     const key=d.bonus?'w':'u'
@@ -116,6 +120,9 @@ G.Game = (() => {
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
     for(const d of st.drops) drop(d)
+    const cost=G.Chests.price(pl,st)
+    G.Chests.draw(c,pl,cost,st.time)
+    G.Hazards.draw(c)
     G.BossCombat.draw(c)
     for(const e of G.EnemyMgr.list) e.draw(c)
     G.Combat.draw(c)
@@ -128,6 +135,7 @@ G.Game = (() => {
     }
     G.FX.drawLabels(c)
     G.UI.hud()
+    G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
   }
   return {start,finish,tick,draw,get player(){return pl},get st(){return st},
     get active(){return active},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}

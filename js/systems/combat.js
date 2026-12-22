@@ -135,7 +135,8 @@ G.Combat = (() => {
       if(!m) {
         if(f.life<=0){
           if(f.origin?segment(f.origin,f,pl,f.r):distance(pl,f)<f.r+pl.r) pl.hurt(f.dmg,null,f.origin||f)
-          G.FX.ring(f.x,f.y,5,f.r,'#fe6452')
+          if(f.origin) G.FX.line(f.origin.x,f.origin.y,f.x,f.y,'#ff654d',f.r)
+          else G.FX.ring(f.x,f.y,5,f.r,'#fe6452')
         }
       } else if(m.kind==='turret') {
         const target=nearest(f,m.range)
@@ -200,9 +201,7 @@ G.Combat = (() => {
   function draw(c) {
     for(const f of fields){
       if(f.origin) {
-        c.strokeStyle='#ff676f99'
-        c.lineWidth=f.r
-        c.beginPath(); c.moveTo(f.origin.x,f.origin.y); c.lineTo(f.x,f.y); c.stroke()
+        G.Hazards.lane(c,f.origin.x,f.origin.y,angle(f.origin,f),distance(f.origin,f),f.r,f.age/.85)
       } else G.FXMarker(c,f.x,f.y,f.m?.kind==='mine'?12:f.m?.radius||f.r||16,f.m?color(f.m):'#ff5f67')
       if(f.m) G.VFX.draw(c,f.m.kind==='meteor'?'rock':'star',f.m.type,f.x,f.y-(f.m.kind==='meteor'?f.life*180:10))
     }

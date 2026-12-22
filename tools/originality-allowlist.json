@@ -25,6 +25,7 @@
     "CODEX_M2_WAVE8_COLORLESS.md",
     "CODEX_M3_PASS1_PLANES_BOSSES_BALANCE.md",
     "CODEX_M3_PASS2_UI_VFX_AUDIO_POLISH.md",
+    "CODEX_M4_MOVEMENT_AND_CHESTS.md",
     "tools/denylist-gothic.txt"
   ],
   "exceptions": {

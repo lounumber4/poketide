@@ -40,7 +40,12 @@ G.Spawner = {
       st.spawn=(G.EnemyMgr.list.some(e=>e.boss&&!e.dead)?1.5:1)/rate
       const a=Math.random()*Math.PI*2
       const distance=t<4?145:360
-      this.spawn(pl.x+Math.cos(a)*distance,pl.y+Math.sin(a)*distance,tier)
+      const dx=Math.cos(a)*distance,dy=Math.sin(a)*distance
+      this.spawn(pl.x+dx,pl.y+dy,tier)
+      if(G.Hazards.campTime>=3 && t>=(st.nextFlank||0)) {
+        this.spawn(pl.x-dx,pl.y-dy,tier)
+        st.nextFlank=t+7
+      }
     }
     const boss=G.Enemies.BOSS_SLOTS[st.boss]
     if(boss && t>=boss.at) {

@@ -108,5 +108,5 @@ G.World = (() => {
     }
     c.restore()
   }
-  return {reset,move,floor,draw,ambient,landmark}
+  return {reset,move,floor,draw,ambient,landmark,get seed(){return seed}}
 })()

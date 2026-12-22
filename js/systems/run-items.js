@@ -25,16 +25,21 @@ G.RunItems = (() => {
 
   function roll(pl, n, opts = {}) {
     const save = opts.save !== undefined ? opts.save : G.DB.save, rng = opts.rng || Math.random;
-    const avail = pool(pl, save).filter(it=>R.indexOf(it.rarity)>=(opts.minTier||0)), out = [];
-    for (let k = 0; k < n && avail.length; k++) {
+    // Apply the floor before fallback so an exhausted rank can never offer a lower tier.
+    const ranks = R.map(() => []), out = [];
+    for (const it of pool(pl, save)) {
+      const rank = R.indexOf(it.rarity);
+      if (rank >= (opts.minTier || 0)) ranks[rank].push(it.id);
+    }
+    while (out.length < n && ranks.some(list => list.length)) {
       const want = R.indexOf(rollRarity(pl.luck || 0, opts.boost || 0, rng));
 
       const order = [want];
       for (let d = 1; d < R.length; d++) { if (want - d >= 0) order.push(want - d); if (want + d < R.length) order.push(want + d); }
       for (const ri of order) {
-        const list = avail.filter(it => it.rarity === R[ri] && !out.includes(it.id));
+        const list = ranks[ri];
         if (!list.length) continue;
-        out.push(list[Math.floor(rng() * list.length)].id);
+        out.push(list.splice(Math.floor(rng() * list.length), 1)[0]);
         break;
       }
     }
