@@ -1,4 +1,4 @@
-const ALLOWED_ORIGIN_RE = /^(https:\/\/([a-z0-9-]+\.)?manatide\.pages\.dev|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)$/i;
+const ALLOWED_ORIGIN_RE = /^(https:\/\/(playmanatide\.com|www\.playmanatide\.com|([a-z0-9-]+\.)?manatide\.pages\.dev)|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)$/i;
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PBKDF2_ITERATIONS = 100000;
 const SESSION_DAYS = 30;

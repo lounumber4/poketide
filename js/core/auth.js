@@ -1,7 +1,7 @@
 G.Auth = (() => {
   const {read,write}=G.DB
   const sessionKey='manatide.session', ownerKey='manatide.saveOwner'
-  const api='https://manatide-api.manatide.workers.dev'
+  const api='https://api.playmanatide.com'
   let current=null, override
   const getSession=()=>current?.session||null
   const getUser=()=>getSession()?.user||null
