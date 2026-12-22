@@ -79,7 +79,13 @@ G.Player = class {
   }
   draw(c) {
     G.Sprites.drawShadow(c,this.dex,this.x,this.y)
-    G.FXMarker(c,this.x,this.y,20,'#ffe58d')
+    G.FXMarker(c,this.x,this.y,24,'#402645')
+    G.FXMarker(c,this.x,this.y,22,'#fff4a2')
+    const tip=this.y-this.bodyH-12
+    c.fillStyle='#fff493'
+    c.beginPath()
+    c.moveTo(this.x-7,tip-6); c.lineTo(this.x+7,tip-6); c.lineTo(this.x,tip+3)
+    c.closePath(); c.fill(); c.strokeStyle='#3d2846'; c.stroke()
     this.anim.draw(c,this.x,this.y,{color:G.U.TYPE_COLOR[this.creature.types[0]],flash:this.invuln>.4,softFlash:true})
   }
 }

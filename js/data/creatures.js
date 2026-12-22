@@ -27,10 +27,12 @@ G.Creatures = [
     "starterSpell": "helio-thread",
     "role": "healer",
     "ascension": [
-      1
+      1,
+      2
     ],
     "planes": [
-      "plains"
+      "plains",
+      "wilds"
     ],
     "hovering": false,
     "shadow": 1,
@@ -40,7 +42,54 @@ G.Creatures = [
       "palette": "W",
       "silhouette": "fox",
       "size": "small"
-    }
+    },
+    "tier": 0
+  },
+  {
+    "dex": 2,
+    "name": G.L('text.50ec861dc8'),
+    "slug": "solvayne",
+    "title": G.L('text.5ea00dd930'),
+    "archetype": G.L('text.404bc22088'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.098aa9ff70')
+    ],
+    "keywords": [
+      G.L('text.31d20079cb'),
+      G.L('text.617b6a3834')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 143,
+      "spd": 111,
+      "atk": 1.4
+    },
+    "bst": 462,
+    "starter": false,
+    "starterSpell": "bell-relay",
+    "role": "shielder",
+    "ascension": [
+      1,
+      2
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.2d6647f75d'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "sentinel",
+      "size": "large"
+    },
+    "tier": 3,
+    "legendary": false
   },
   {
     "dex": 3,
@@ -69,10 +118,12 @@ G.Creatures = [
     "starterSpell": "rimewake",
     "role": "ranged",
     "ascension": [
-      3
+      3,
+      4
     ],
     "planes": [
-      "tides"
+      "tides",
+      "plains"
     ],
     "hovering": true,
     "shadow": 1,
@@ -82,7 +133,54 @@ G.Creatures = [
       "palette": "U",
       "silhouette": "ray",
       "size": "small"
-    }
+    },
+    "tier": 1
+  },
+  {
+    "dex": 4,
+    "name": G.L('text.8fae416480'),
+    "slug": "orivelle",
+    "title": G.L('text.6465da0139'),
+    "archetype": G.L('text.bf3a657021'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.5c105c6ec6')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.ea1d3df298')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 115,
+      "spd": 124,
+      "atk": 1.43
+    },
+    "bst": 503,
+    "starter": false,
+    "starterSpell": "foam-spiral",
+    "role": "beamer",
+    "ascension": [
+      3,
+      4
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.4f4c33e45a'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "drake",
+      "size": "large"
+    },
+    "tier": 4,
+    "legendary": false
   },
   {
     "dex": 5,
@@ -111,10 +209,12 @@ G.Creatures = [
     "starterSpell": "murk-siphon",
     "role": "summoner",
     "ascension": [
-      5
+      5,
+      6
     ],
     "planes": [
-      "bog"
+      "bog",
+      "tides"
     ],
     "hovering": true,
     "shadow": 1,
@@ -124,7 +224,54 @@ G.Creatures = [
       "palette": "B",
       "silhouette": "wisp",
       "size": "small"
-    }
+    },
+    "tier": 1
+  },
+  {
+    "dex": 6,
+    "name": G.L('text.340b1e806a'),
+    "slug": "nocturnil",
+    "title": G.L('text.69a3a96c12'),
+    "archetype": G.L('text.431364b645'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.158303ef19')
+    ],
+    "keywords": [
+      G.L('text.d5f383ef18'),
+      G.L('text.423840285b')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 108,
+      "atk": 1.46
+    },
+    "bst": 522,
+    "starter": false,
+    "starterSpell": "mire-choir",
+    "role": "zoner",
+    "ascension": [
+      5,
+      6
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.c9329a3beb'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    },
+    "tier": 4,
+    "legendary": false
   },
   {
     "dex": 7,
@@ -153,10 +300,12 @@ G.Creatures = [
     "starterSpell": "kiln-spark",
     "role": "charger",
     "ascension": [
-      7
+      7,
+      8
     ],
     "planes": [
-      "peaks"
+      "peaks",
+      "bog"
     ],
     "hovering": false,
     "shadow": 1,
@@ -166,7 +315,54 @@ G.Creatures = [
       "palette": "R",
       "silhouette": "raptor",
       "size": "small"
-    }
+    },
+    "tier": 0
+  },
+  {
+    "dex": 8,
+    "name": G.L('text.816d79f230'),
+    "slug": "vorrusk",
+    "title": G.L('text.480433cc69'),
+    "archetype": G.L('text.48a111b581'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.c0d388da80')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.2562ca674d')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 122,
+      "atk": 1.49
+    },
+    "bst": 542,
+    "starter": false,
+    "starterSpell": "coal-fan",
+    "role": "bomber",
+    "ascension": [
+      7,
+      8
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.f595f8a7c1'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "brute",
+      "size": "large"
+    },
+    "tier": 5,
+    "legendary": false
   },
   {
     "dex": 9,
@@ -195,10 +391,12 @@ G.Creatures = [
     "starterSpell": "briar-loop",
     "role": "chase",
     "ascension": [
-      9
+      9,
+      10
     ],
     "planes": [
-      "wilds"
+      "wilds",
+      "peaks"
     ],
     "hovering": false,
     "shadow": 2,
@@ -208,6 +406,53 @@ G.Creatures = [
       "palette": "G",
       "silhouette": "stag",
       "size": "small"
-    }
+    },
+    "tier": 2
+  },
+  {
+    "dex": 10,
+    "name": G.L('text.5e4d41c83c'),
+    "slug": "bramblehold",
+    "title": G.L('text.3bd28cfa71'),
+    "archetype": G.L('text.ce477d4fb1'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.46ecac019a')
+    ],
+    "keywords": [
+      G.L('text.506eb98f49'),
+      G.L('text.665c6db821')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 164,
+      "spd": 98,
+      "atk": 1.52
+    },
+    "bst": 580,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "tank",
+    "ascension": [
+      9,
+      10
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.129c7f1b0d'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "ancient",
+      "size": "large"
+    },
+    "tier": 5,
+    "legendary": true
   }
 ];

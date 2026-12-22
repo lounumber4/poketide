@@ -91,6 +91,9 @@ G.UI = (() => {
         G.DB.commit()
         game.start(id,plane)
       },plane.id)
+      const card=element('img',b)
+      card.alt=''
+      card.src='assets/regions/'+plane.id+'.png'
       b.disabled=!G.Regions.open(i)
       element('strong',b,plane.name)
       element('span',b,b.disabled?'Reach level '+G.Planes.unlockLevels[i]+' in '+G.Regions.ALL[i-1].name:'Enter')
@@ -157,6 +160,9 @@ G.UI = (() => {
         G.DB.commit()
         archive()
       })
+      const glyph=element('img',b)
+      glyph.alt=''
+      glyph.src='assets/items/'+it.id+'.png'
       element('strong',b,it.name)
       element('span',b,it.desc)
       element('small',b,locked?l.stat+' '+(save.stats[l.stat]||0)+'/'+l.n+' · '+l.shards+' shards':held?'Restore':'Archive')
@@ -245,6 +251,9 @@ G.UI = (() => {
         resume()
       })
       element('small',b,it.rarity+' '+it.type)
+      const glyph=element('img',b)
+      glyph.alt=''
+      glyph.src='assets/items/'+it.id+'.png'
       element('strong',b,it.name)
       element('span',b,it.desc)
     }

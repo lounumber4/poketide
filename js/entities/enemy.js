@@ -127,6 +127,7 @@ G.Enemy = class {
     const rise=this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
     this.anim.draw(c,this.x,this.y-rise,{flash:this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
+    G.FXMarker(c,this.x,this.y,this.r,'#ea5566aa')
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
     if(this.hp<this.maxHp || this.boss) {
       const w=this.boss?90:30,y=this.y-this.bodyH-5

@@ -26,10 +26,12 @@
     "starterSpell": "helio-thread",
     "role": "healer",
     "ascension": [
-      1
+      1,
+      2
     ],
     "planes": [
-      "plains"
+      "plains",
+      "wilds"
     ],
     "hovering": false,
     "shadow": 1,
@@ -39,7 +41,54 @@
       "palette": "W",
       "silhouette": "fox",
       "size": "small"
-    }
+    },
+    "tier": 0
+  },
+  {
+    "dex": 2,
+    "name": "Solvayne",
+    "slug": "solvayne",
+    "title": "Sentinel of Noon",
+    "archetype": "paladin",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Giltpaw"
+    ],
+    "keywords": [
+      "Ward",
+      "First strike"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 143,
+      "spd": 111,
+      "atk": 1.4
+    },
+    "bst": 462,
+    "starter": false,
+    "starterSpell": "bell-relay",
+    "role": "shielder",
+    "ascension": [
+      1,
+      2
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "When the last bell cracks, its armour carries the note.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "sentinel",
+      "size": "large"
+    },
+    "tier": 3,
+    "legendary": false
   },
   {
     "dex": 3,
@@ -68,10 +117,12 @@
     "starterSpell": "rimewake",
     "role": "ranged",
     "ascension": [
-      3
+      3,
+      4
     ],
     "planes": [
-      "tides"
+      "tides",
+      "plains"
     ],
     "hovering": true,
     "shadow": 1,
@@ -81,7 +132,54 @@
       "palette": "U",
       "silhouette": "ray",
       "size": "small"
-    }
+    },
+    "tier": 1
+  },
+  {
+    "dex": 4,
+    "name": "Orivelle",
+    "slug": "orivelle",
+    "title": "Keeper of Rain",
+    "archetype": "sky drake",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Finveil"
+    ],
+    "keywords": [
+      "Flying",
+      "Control"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 115,
+      "spd": 124,
+      "atk": 1.43
+    },
+    "bst": 503,
+    "starter": false,
+    "starterSpell": "foam-spiral",
+    "role": "beamer",
+    "ascension": [
+      3,
+      4
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "The pattern on its sails predicts the winter tides.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "drake",
+      "size": "large"
+    },
+    "tier": 4,
+    "legendary": false
   },
   {
     "dex": 5,
@@ -110,10 +208,12 @@
     "starterSpell": "murk-siphon",
     "role": "summoner",
     "ascension": [
-      5
+      5,
+      6
     ],
     "planes": [
-      "bog"
+      "bog",
+      "tides"
     ],
     "hovering": true,
     "shadow": 1,
@@ -123,7 +223,54 @@
       "palette": "B",
       "silhouette": "wisp",
       "size": "small"
-    }
+    },
+    "tier": 1
+  },
+  {
+    "dex": 6,
+    "name": "Nocturnil",
+    "slug": "nocturnil",
+    "title": "The Last Lamplight",
+    "archetype": "oracle",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Candlekin"
+    ],
+    "keywords": [
+      "Lifelink",
+      "Decay"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 108,
+      "atk": 1.46
+    },
+    "bst": 522,
+    "starter": false,
+    "starterSpell": "mire-choir",
+    "role": "zoner",
+    "ascension": [
+      5,
+      6
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "A thousand borrowed flames burn inside its hood.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    },
+    "tier": 4,
+    "legendary": false
   },
   {
     "dex": 7,
@@ -152,10 +299,12 @@
     "starterSpell": "kiln-spark",
     "role": "charger",
     "ascension": [
-      7
+      7,
+      8
     ],
     "planes": [
-      "peaks"
+      "peaks",
+      "bog"
     ],
     "hovering": false,
     "shadow": 1,
@@ -165,7 +314,54 @@
       "palette": "R",
       "silhouette": "raptor",
       "size": "small"
-    }
+    },
+    "tier": 0
+  },
+  {
+    "dex": 8,
+    "name": "Vorrusk",
+    "slug": "vorrusk",
+    "title": "Ashbell Titan",
+    "archetype": "brute",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Coalcrest"
+    ],
+    "keywords": [
+      "Haste",
+      "Chaos"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 122,
+      "atk": 1.49
+    },
+    "bst": 542,
+    "starter": false,
+    "starterSpell": "coal-fan",
+    "role": "bomber",
+    "ascension": [
+      7,
+      8
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A single laugh shakes hot glass from the mountain.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "brute",
+      "size": "large"
+    },
+    "tier": 5,
+    "legendary": false
   },
   {
     "dex": 9,
@@ -194,10 +390,12 @@
     "starterSpell": "briar-loop",
     "role": "chase",
     "ascension": [
-      9
+      9,
+      10
     ],
     "planes": [
-      "wilds"
+      "wilds",
+      "peaks"
     ],
     "hovering": false,
     "shadow": 2,
@@ -207,6 +405,53 @@
       "palette": "G",
       "silhouette": "stag",
       "size": "small"
-    }
+    },
+    "tier": 2
+  },
+  {
+    "dex": 10,
+    "name": "Bramblehold",
+    "slug": "bramblehold",
+    "title": "Orchard Ancient",
+    "archetype": "treant",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Rootback"
+    ],
+    "keywords": [
+      "Regeneration",
+      "Trample"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 164,
+      "spd": 98,
+      "atk": 1.52
+    },
+    "bst": 580,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "tank",
+    "ascension": [
+      9,
+      10
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Villages have grown old in the shade of its antlers.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "ancient",
+      "size": "large"
+    },
+    "tier": 5,
+    "legendary": true
   }
 ]

@@ -9,7 +9,7 @@ main{height:100dvh;display:grid;overflow:auto;place-items:center;padding:clamp(1
 section{text-align:center;width:min(100%,1050px);position:relative}
 h1,h2,strong,small,.primary,.gold{font:700 1.45rem Pixel,monospace;display:block;color:var(--ink)}
 h1,h2{color:var(--gold);font-size:clamp(2rem,6vw,3.4rem);margin:.25em auto .65em;text-shadow:0 4px #532d45,0 6px #14102a}
-h1{font-size:clamp(4rem,11vw,8.2rem);line-height:1;letter-spacing:-.05em;margin:8px auto;color:#ffe3a3;text-shadow:0 4px #e08749,0 8px #79374a,0 12px #161730,0 0 50px #ffa55b55}
+h1{font-size:clamp(4rem,11vw,8.2rem);line-height:1;letter-spacing:-.018em;margin:8px auto;color:#ffe3a3;text-shadow:0 4px #e08749,0 8px #79374a,0 12px #161730,0 0 50px #ffa55b55}
 small,.gold{font-size:1.05rem;letter-spacing:.06em}
 .gold{color:var(--gold)}
 button,article,dialog,.vitals{color:inherit;border:2px solid #566287;background:#1c2846;box-shadow:0 4px #0e1226,inset 0 2px #ffffff10;border-radius:8px;padding:14px;margin:6px;font:700 1rem Text,system-ui}
@@ -53,3 +53,13 @@ a{color:#a4e8ff}
 
 .bestiary article{position:relative}
 .portrait{width:40px;height:40px;position:absolute;top:42px;left:8px;background:#121831;border:1px solid #496080;border-radius:6px}
+
+.menu{background:linear-gradient(#1015332b,#14112512 48%,#0b102bb0 82%),url(../assets/icons/horizon.png) center/cover;image-rendering:pixelated}
+.menu small,.menu .gold{text-shadow:1px 2px 0 #172043,0 0 14px #0e1635;color:#fff2bc}
+.menu nav button{background:#142347ed;border-color:#626997}
+.menu nav button:hover{background:#334575}
+.planes img{width:100%;border-radius:4px}
+.archiveView img,.relics img{width:48px}
+.cast canvas{filter:drop-shadow(0 4px 0 #110d2944)}
+.bestiary article{padding:9px 12px;gap:3px}
+@media(min-width:960px){.bestiary h2{margin:-46px 0 22px}.bestiary .back{position:relative;z-index:1}}
