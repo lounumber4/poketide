@@ -1,0 +1,133 @@
+"""Round-trip temporary art through the CLI and real Node contract."""
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+TOOL = Path(__file__).with_name("process-sprite.py").resolve()
+CONTRACT = TOOL.with_name("art-contract.mjs").as_uri()
+CHECK = f"""import {{metadata}} from '{CONTRACT}'
+import {{readFileSync}} from 'node:fs'
+const c=JSON.parse(readFileSync('content/creatures.json'))[0]
+metadata(c)"""
+
+
+class Processor(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.catalog = self.root/"content/creatures.json"
+        self.catalog.parent.mkdir()
+        self.catalog.write_text(json.dumps([
+            dict(dex=17, slug="fixture", art=dict(source="placeholder", size="small"), hovering=False),
+            dict(dex=18, slug="untouched", art=dict(source="placeholder", size="large"))
+        ]), encoding="utf8")
+        self.source = self.root/"art-raw/fixture.png"
+        self.source.parent.mkdir()
+        self.dest = self.root/"assets/creatures/17"
+
+    def fixture(self, bg="#fc02fc"):
+        img = Image.new("RGBA", (360, 300), bg)
+        d = ImageDraw.Draw(img)
+        d.rectangle((4, 15, 6, 18), "yellow")
+        d.ellipse((35, 52, 320, 247), "#df4f9f", outline="#251f32", width=9)
+        d.polygon([(80, 95), (170, 18), (150, 150)], "#e58f42")
+        d.rectangle((240, 104, 264, 135), "#fff3ac")
+        d.rectangle((251, 115, 264, 135), "black")
+        d.rectangle((288, 148, 334, 175), "#cf7c21")
+        d.rectangle((114, 220, 151, 268), "#251f32")
+        img.save(self.source)
+
+    def run_cli(self, *args, success=True):
+        result = subprocess.run([sys.executable, "-B", str(TOOL), *args], cwd=self.root,
+                                capture_output=True, text=True)
+        self.assertEqual(result.returncode == 0, success, result.stderr)
+        return result.stdout
+
+    def validate(self, error=None):
+        run = subprocess.run(["node", "--input-type=module", "-e", CHECK],
+                             cwd=self.root, capture_output=True, text=True)
+        if error:
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(error, run.stderr)
+        else:
+            self.assertEqual(run.returncode, 0, run.stderr)
+
+    def test_key_anchor_palette_and_repeatability(self):
+        self.fixture()
+        log = self.run_cli("--dex", "17", "--preview", "--outline", "--palette-size", "16")
+        self.assertIn("opaque=", log)
+        self.assertTrue((self.root/"artifacts/previews/fixture.png").is_file())
+        cast = json.loads(self.catalog.read_text())
+        self.assertEqual(cast[1]["art"]["source"], "placeholder")
+        meta = cast[0]["art"]["sheets"]
+        self.assertEqual([s["n"] for s in meta.values()], [4, 6, 6, 3, 5])
+        self.assertEqual(len({(s["ax"], s["ay"]) for s in meta.values()}), 1)
+        self.assertGreater(meta["Idle"]["w"], 32)
+        palette = set()
+        for name, spec in meta.items():
+            with Image.open(self.dest/(name+".png")) as img:
+                w = spec["w"]
+                self.assertEqual(img.size, (w*spec["n"], w))
+                self.assertEqual(spec["r"], 1)
+                self.assertEqual(len(spec["d"]), spec["n"])
+                frames = []
+                for i in range(spec["n"]):
+                    cell = img.crop((w*i, 0, w*(i+1), w))
+                    l, t, r, b = cell.getbbox()
+                    self.assertTrue(min(l, t, w-r, w-b) > 0)
+                    self.assertGreater(cell.getchannel("A").histogram()[255], 28)
+                    frames.append(cell.tobytes())
+                self.assertGreater(len(set(frames)), 2)
+                palette.update(c for _, c in img.getcolors())
+        self.assertEqual({p[3] for p in palette}, {0, 255})
+        self.assertLessEqual(len(palette)-1, 16)
+        self.assertFalse(any(r > 220 and g < 60 and b > 220 for r, g, b, _ in palette))
+        self.assertNotIn((255, 255, 0, 255), palette)
+        self.validate()
+        before = {p: p.read_bytes() for p in [*self.dest.glob("*.png"), self.catalog]}
+        self.run_cli("--all-bespoke")
+        self.assertEqual(before, {p: p.read_bytes() for p in before})
+
+    def test_transparency_flip_crop_and_manual_key(self):
+        self.fixture((0, 0, 0, 0))
+        self.run_cli("--dex", "17", "--portrait-box", ".45", "0", "1", ".7")
+        with Image.open(self.dest/"Idle.png") as img:
+            original = img.tobytes()
+        self.run_cli("--dex", "17", "--flip")
+        with Image.open(self.dest/"Idle.png") as img:
+            self.assertNotEqual(img.tobytes(), original)
+        self.validate()
+        self.fixture("#03fc01")
+        self.run_cli("--dex", "17", "--frame", "48", "--key", "#00ff00", "--min-pixels", "40")
+        self.validate()
+
+    def test_reject_blank_and_invalid_size(self):
+        Image.new("RGB", (40, 40), "magenta").save(self.source)
+        self.run_cli("--dex", "17", success=False)
+        self.run_cli("--dex", "17", "--frame", "33", success=False)
+        self.assertFalse(self.dest.exists())
+
+    def test_reject_corrupt_output(self):
+        self.fixture()
+        self.run_cli("--dex", "17")
+        path = self.dest/"Hurt.png"
+        with Image.open(path) as source:
+            sheet = source.copy()
+        sheet.putpixel((0, 0), (1, 2, 3, 127))
+        sheet.save(path)
+        self.validate("partial alpha")
+        sheet.paste((0, 0, 0, 0), (0, 0, sheet.height, sheet.height))
+        sheet.save(path)
+        self.validate("empty frame")
+        sheet.crop((0, 0, sheet.width-1, sheet.height)).save(path)
+        self.validate("dimensions")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

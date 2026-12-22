@@ -21,6 +21,7 @@ export function metadata(c) {
   try {
     const a=measure(sheetsFor(c.art),'')
     const meta={s:c.shadow,hv:c.hovering,a,fl:c.art.fl,sh:!!c.art.foil}
+    if(c.art.source==='bespoke') meta.paletteSize=c.art.options.paletteSize
     if(meta.sh){
       meta.sa=measure(c.art.foil,'s/')
       meta.sm=Object.keys(a).filter(name=>!meta.sa[name])

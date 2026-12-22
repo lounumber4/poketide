@@ -16,6 +16,8 @@ The first load stores the game for offline play when service workers are availab
 
 Edit the six files under [content](content/). Run `npm run build` to refresh art, data and the offline cache list, then `npm run test` for validation and the headless Chrome or Edge smoke test. No install step is needed. See the [content pipeline](docs/CONTENT-PIPELINE.md), [art specification](docs/ART-SPEC.md) and [Milestone 1 report](docs/M1-REPORT.md).
 
+For custom creature art, see the [processing guide](docs/ART-PIPELINE.md) and [style guide](docs/ART-STYLE.md). Processing and the synthetic tests use Python 3.12 with Pillow. Playing and rebuilding checked-in assets only require Node.
+
 ## Licensing
 
 |Component|Terms|

@@ -21,20 +21,15 @@ One folder per permanent numeric dex. Use the spelling and case below. The folde
 
 ## Switching to bespoke sheets
 
-Replace the files and change the art object in creatures.json before running a generator. This example describes a 128 × 32 idle image and a 128 × 32 walk image. Add entries for Attack, Hurt and Faint using the timing table for a full set. Optional Shoot and Charge follow the same shape. At least Idle or Walk is required. Missing actions fall back to Idle and then Walk.
+Use [the processor](ART-PIPELINE.md) for a complete set. It stores a reproducible recipe in `art.options` and all five action records in `art.sheets`. Each record supplies w, h, n, r, ax, ay and d. Use single-row RGBA8 images with binary alpha and identical cell dimensions and anchors across the set. An optional `art.foil` map has the same structure and uses a separate portrait. The five main actions are required for processed creatures. Optional Shoot and Charge fall back to Idle at runtime.
 
-```json
-{
-  "source": "bespoke",
-  "size": "small",
-  "sheets": {
-    "Idle": {"n": 4, "r": 1, "ax": 16, "ay": 29, "d": [12, 10, 12, 10]},
-    "Walk": {"n": 4, "r": 1, "ax": 16, "ay": 29, "d": [6, 6, 6, 6]}
-  }
-}
-```
-
-Use one positive duration per frame. An optional `art.foil` map has the same structure as sheets and requires its own portrait. Supply matching animation names. Foil files are never generated. The renderer can show a silhouette while a portrait is unavailable. A missing declared file still fails validation.
+|Action|Frames|Holds at 60 ticks/s|
+|---|---:|---|
+|Idle|4|13, 8, 12, 9|
+|Walk|6|5, 5, 6, 5, 5, 6|
+|Attack|6|5, 4, 3, 3, 4, 5|
+|Hurt|3|4, 4, 4|
+|Faint|5|5, 5, 6, 6, 9|
 
 For generated art choose source `placeholder`, size `small` or `large`, the primary palette ID and a silhouette. Available shapes are fox, sentinel, ray, drake, wisp, oracle, raptor, brute, stag, ancient, knight, mage, skull, imp, mer, bird, bat, horse, lion, spider, shell, hydra, serpent, titan and colossus. The generator skips bespoke records entirely. Remove superseded files when changing sets. Document the creator, usage rights, edits and source of replacement assets separately.
 

@@ -137,7 +137,20 @@ export function load(){
     if(c.art.source==='placeholder'){
       check(c.art.palette===c.colors[0],'art.palette')
       check(['small','large'].includes(c.art.size)&&text(c.art.silhouette),'art.size / silhouette')
-    } else check(!!c.art.sheets,'art.sheets')
+    } else {
+      const {sheets,options:o}=c.art
+      check(['small','large'].includes(c.art.size),'art.size')
+      check(int(o?.paletteSize,8,64)&&int(o.frame,24,128)&&o.frame%8===0,'art.options paletteSize / frame')
+      check(int(o.minPixels,1,1e8)&&typeof o.flip==='boolean'&&typeof o.outline==='boolean','art.options minPixels / flip / outline')
+      check(o.key===null||hex(o.key),'art.options.key')
+      check(o.portraitBox===null||(list(o.portraitBox,x=>range(x,0,1))&&o.portraitBox.length===4&&
+        o.portraitBox[0]<o.portraitBox[2]&&o.portraitBox[1]<o.portraitBox[3]),'art.options.portraitBox')
+      check(c.art.fl===undefined,'right-facing art must mirror')
+      for(const [name,lo,hi] of [['Idle',4,6],['Walk',6,6],['Attack',6,6],['Hurt',2,3],['Faint',5,5]]){
+        const a=sheets?.[name]
+        check(a?.r===1&&int(a.n,lo,hi)&&int(a.w,o.frame,512)&&int(a.h,o.frame,512),'art.sheets.'+name)
+      }
+    }
     check(c.art.fl===undefined||c.art.fl===0,'art.fl')
   })
   for(const id of ids.slice(0,5)) require(creatures.some(c=>c.starter&&c.colors[0]===id),'creatures',id,'starter')
