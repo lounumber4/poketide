@@ -1,0 +1,342 @@
+import {contrast} from './check-contrast.mjs'
+import {load} from './schema.mjs'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+import {createContext,runInContext} from 'node:vm'
+
+// Keep the real game loop, including its chest/level/victory ordering.
+let seed=12345, fixed
+const math=Object.create(Math)
+math.random=()=>fixed??((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+const G={}, canvas={getContext(){return {}}}
+const ctx=createContext({G,Math:math,document:{documentElement:{lang:'en'},querySelector:()=>canvas},
+  localStorage:{getItem(){return null},setItem(){}}})
+const read=path=>readFileSync(path,'utf8')
+for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"]+)"/g))
+  if(!['js/core/input.js','js/main.js'].includes(file)) runInContext(read(file),ctx,{filename:file})
+const game=G.Game, planes=G.Regions.ALL, slots=G.Enemies.BOSS_SLOTS
+let chests=[],won,offers=0
+G.UI={
+  resume(){game.active=true},
+  level(){offers++;G.LevelUp.offer(game.player)[0].apply()},
+  shop(free){assert(free);chests.push(game.st.slain)},
+  end(win){won=win}
+}
+function start(dex=1,plane=planes[0]){
+  chests=[];won=undefined;offers=0
+  game.start(dex,plane)
+  return game.player
+}
+function unit(dex=12,x=40,y=0,hp=1000) {
+  const c=G.getCreature(dex)
+  const e=new G.Enemy(c,x,y,{...slots[0],hp},c.boss)
+  G.EnemyMgr.list.push(e)
+  return e
+}
+function frames(n,fn){
+  for(let i=1;i<=n;i++) fn(i/60,1/60)
+}
+function finite(o,keys){
+  for(const k of keys.split(' ')) assert(Number.isFinite(o[k]),k+' is '+o[k])
+}
+
+const close=(a,b)=>assert(Math.abs(a-b)<1e-7,a+' ≠ '+b)
+const data=load()
+assert.equal(planes.length,5)
+assert.equal(contrast(data).length,planes.length)
+const names=new Set(),types=new Set()
+const ambient='motes petals spray ripples wisps spores embers ash fireflies leaves'.split(' ')
+for(const [i,plane] of planes.entries()){
+  const pl=start(1,plane)
+  names.add(plane.blessing.name)
+  assert.deepEqual([...plane.ambient],ambient.slice(i*2,i*2+2))
+  for(const [k,v] of Object.entries(plane.blessing.stats)){
+    const base=G.Stats.total({keywords:pl.mods.keywords})[k]
+    assert(Number.isFinite(pl.S[k]) && pl.S[k]!==base && v>0,k)
+  }
+  G.World.reset(plane,722)
+  const marks=new Set()
+  for(let x=-4;x<=4;x++) for(let y=-4;y<=4;y++){
+    const m=G.World.landmark(x,y)
+    if(!m) continue
+    assert.deepEqual(m,G.World.landmark(x,y))
+    assert(G.World.floor(m.x*32+16,m.y*32+16))
+    assert(!G.Terrain.path(plane,m.x,m.y,722,G.Terrain.fbm))
+    types.add(m.type);marks.add(m.type)
+  }
+  assert.deepEqual(marks,new Set(plane.landmarks))
+}
+assert.equal(names.size,5);assert.equal(types.size,16)
+console.log('PASS planes | 16 landmarks, 10 ambient effects, 5 active blessings, seeded placement & contrast')
+
+assert.equal(G.DEX.length,114)
+assert.equal(G.STARTERS.length,15)
+assert.equal(new Set(G.STARTERS.map(c=>[c.hp,c.spd,c.atk].join('/'))).size,15)
+assert.equal(new Set(G.STARTERS.map(c=>[...c.keywords,c.starterSpell,c.role].join('/'))).size,15)
+const used=new Set(G.DEX.flatMap(c=>c.keywords))
+assert.equal(used.size,25)
+assert.deepEqual(used,new Set(Object.keys(G.Keywords.traits)))
+for(const k of used){
+  const {summary,stats}=G.Keywords.traits[k]
+  assert(summary && Object.keys(stats).length)
+  for(const key of Object.keys(stats)) {
+    const s=G.Stats.total({keywords:stats})
+    assert(Number.isFinite(s[key]) && s[key]!==G.Stats.total({})[key],k+' '+key)
+  }
+}
+for(const c of G.STARTERS){
+  const p=start(c.dex)
+  for(let i=0;i<7;i++) p.levelUp()
+  assert.equal(p.dex,c.ascension[2])
+  assert.deepEqual(p.mods.keywords,G.Keywords.bonuses(p.creature))
+  assert.equal(p.mods.plane,planes[0].blessing.stats)
+  finite(p,'hp maxHp atk')
+}
+fixed=.99
+{
+  const p=start(),e=unit()
+  G.RunItems.add(p,'gate-plate')
+  close(p.S.armor,5.5)
+  close(p.S.contactLess,.92)
+  const hp=p.hp
+  assert(p.hurt(10,e))
+  close(hp-p.hp,10*.94*.9*.92*45/50.5)
+  assert(p.invuln>.55)
+  assert(!p.hurt(1))
+}
+{
+  const p=start(3,planes[1])
+  close(p.S.dodge,.06);assert(p.hover);close(p.S.pickup,1.08)
+  const beam=G.Stats.moveFor(p,p.moves[0])
+  close(beam.radius,220*1.08);close(beam.cd,1.1/1.1)
+}
+{
+  const p=start(7,planes[2]),e=unit()
+  G.Combat.tick(.15,p,.15)
+  assert(e.burn>0);close(p.S.burnPower,1.15*1.2)
+  const hp=e.hp
+  e.update(.01,p)
+  close(hp-e.hp,3*1.15*1.2*Math.sqrt(p.atk))
+  p.moves=[G.Moves.instance('rimewake')]
+  G.Combat.tick(.01,p,.16)
+  close(e.chill,.84)
+}
+{
+  const p=start(5),e=unit()
+  fixed=.01
+  G.Combat.tick(.016,p,.016)
+  assert(e.dead && p.bank>0)
+  const boss=unit(37)
+  p.moves[0].t=0
+  G.Combat.tick(.016,p,.032)
+  assert(!boss.dead && boss.poison>0)
+  p.form(6)
+  close(p.S.decay,1.1)
+  const foe=unit()
+  foe.poison=1
+  close(foe.hurt(10),11)
+}
+fixed=.99
+console.log('PASS traits | 25 keywords, 114 creatures, 15 distinct starters & replaced traits after ascension')
+
+// Exercise each intermediate ladder as well as the final spell, with real targets.
+assert.equal(G.Spells.length,45)
+const params=new Set()
+for(const def of G.Spells){
+  const p=start(1,planes[1])
+  p.hp=40
+  const m=G.Moves.instance(def.id)
+  p.moves=[m]
+  const foes=[10,32,60,80,100,140,180].map(x=>unit(12,x,0,1e6))
+  for(const k of Object.keys(def.params)) params.add(k)
+  for(let i=0;i<=5;i++){
+    if(i) {
+      const before={...m}
+      G.Moves.levelUp(m)
+      const mods=i===5?def.ascended.mods:def.ladder[i-1].m
+      for(const [key,v] of Object.entries(mods))
+        close(m[key],['count','pierce','stacks'].includes(key)?before[key]+v:before[key]*v)
+    }
+    const eff=G.Stats.moveFor(p,m)
+    for(const k of Object.keys(def.params)) if(k!=='stat') assert(Number.isFinite(eff[k]),def.id+' '+k)
+    assert(eff.cd>0)
+  }
+  assert.equal(m.name,def.ascended.name)
+  assert(m.ascended)
+  frames(150,(t,dt)=>G.Combat.tick(dt,p,t))
+  assert(def.kind==='buff'?p.S.reduce<.94:p.dmgDealt>0,def.id)
+  for(const k of ['burn','slow','poison']) if(m[k]) assert(foes.some(e=>e[k]>0),def.id+' '+k)
+  if(m.guard) assert(p.S.reduce<.94)
+  if(m.knock) assert(foes.some(e=>Math.hypot(e.vx,e.vy)>0),def.id+' knockback')
+  if(m.drain) assert(p.hp>40)
+  for(const proj of G.Projectiles.all()) finite(proj,'x y vx vy r')
+}
+assert.deepEqual(params,new Set('cd dmg speed count spread pierce life size drain stat amount dur stacks radius width slow hex execute poison burn arc knock rate range guard'.split(' ')))
+{
+  const p=start(5),a=unit(),b=unit(12,80)
+  b.slow=1
+  G.Combat.tick(.01,p,0)
+  close((1000-b.hp)/(1000-a.hp),.85*1.7)
+  const buff=G.Moves.instance('chapel-oath')
+  for(let i=0;i<10;i++) p.guard(buff)
+  assert.equal(p.buffs.length,buff.stacks)
+  p.update(8,[0,0]);assert.equal(p.buffs.length,0)
+}
+console.log('PASS spells | 45 ladders & ascensions, 15 kinds, '+params.size+' parameters, status and hit effects')
+
+assert.equal(G.Items.LIST.length,70)
+const hooks=new Set()
+for(const it of G.Items.LIST){
+  const p=start()
+  const before=p.S
+  assert(G.RunItems.add(p,it.id))
+  for(const [k,v] of Object.entries(it.stats)) {
+    if(k==='typeDmg') for(const [type,n] of Object.entries(v)) close(p.S.typeDmg[type],1+n)
+    else assert(Number.isFinite(p.S[k]) && p.S[k]!==before[k],it.id+' '+k)
+  }
+  if(!it.hook) continue
+  hooks.add(it.hook)
+  const tick=dt=>G.RunItems.tick(p,dt)
+  const hit=()=>p.hurt(10000)
+  const e=unit()
+  switch(it.hook){
+    case 'levels': assert.equal(game.st.grants,2);break
+    case 'revive':
+      hit();assert(!p.dead && !p.stacks(it.id));assert.equal(p.hp,Math.round(p.maxHp*it.revive));break
+    case 'superDmg':
+      close(G.RunItems.superK(p,1.6),1.3);close(G.RunItems.superK(p,.6),1);break
+    case 'calm':
+      tick(it.every);close(p.S.dmg,1+it.step);hit();assert(p.dead);close(p.S.dmg,1);break
+    case 'reserve': case 'restore': {
+      p.hp=3
+      tick(it.every);close(p.hp,3+p.maxHp*it.heal*p.S.heal)
+      p.hp=3;tick(.1);assert.equal(p.hp,3)
+      break
+    }
+    case 'smoke': fixed=0;p.hurt(1);close(p.invuln,it.dur);fixed=.99;break
+    case 'sash':
+      fixed=0;hit();assert.equal(p.hp,1);p.invuln=0;hit();assert(p.dead);fixed=.99;break
+    case 'unripe':
+      assert(p.S.hpPct>1 && p.armorK>1);p.form(11);close(p.S.hpPct,1);close(p.armorK,1);break
+    case 'burnBlast': case 'slowBlast': {
+      const other=unit()
+      e[it.hook==='burnBlast'?'burn':'slow']=1
+      e.hurt(1e4)
+      close(1000-other.hp,it.blast.base+it.blast.perLevel)
+      assert.equal(other.blastAt,game.st.time)
+      break
+    }
+    case 'barb': tick(it.tick);close(1000-e.hp,it.dps*it.tick);break
+    case 'reaper': p.kills=it.kills-1;e.hurt(1e4);close(p.S.dmg,1+it.per);break
+    default: assert.fail(it.hook)
+  }
+}
+assert.equal(hooks.size,13)
+console.log('PASS relics | 70 artifacts, all 13 hooks triggered, cooldowns, damage credit & revival')
+
+const bosses=G.DEX.filter(c=>c.boss)
+assert.equal(bosses.length,13)
+assert.equal(Object.keys(G.Bosses).length,13)
+assert.equal(slots.length,5)
+assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].name)).size,13)
+assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].phase1.join('/'))).size,13)
+const attacks=new Set()
+for(const c of bosses){
+  const b=G.Bosses[c.dex]
+  assert.equal(b.color,c.colors[0]);assert.equal(b.threshold,.5)
+  for(const phase of [1,2]){
+    const cycle=b['phase'+phase]
+    assert(new Set(cycle).size>=2)
+    for(const [idx,id] of cycle.entries()){
+      assert.equal(typeof G.BossCombat.patterns[id],'function')
+      attacks.add(id)
+      const p=start()
+      p.moves=[];p.maxHp=p.hp=5000
+      const e=unit(c.dex,135)
+      e.phase=phase;e.index=idx
+      e.special(p,135,Math.PI)
+      assert.equal(e.pattern,id)
+      assert(e.marks.length && e.marks.every(f=>f.t<0 && f.r>0 && f.wind>=.4),id)
+      // Freeze recasting, then let every delayed event and chained dash resolve.
+      e.cool=99
+      frames(330,(t,dt)=>{
+        game.st.time=t
+        p.update(dt,[0,0])
+        e.update(dt,p)
+        G.Combat.tick(dt,p,t)
+        finite(e,'age cool hp x y lock trail')
+        finite(p,'hp x y vx vy')
+        for(const f of e.marks) finite(f,'x y t r wind')
+        for(const shot of G.Projectiles.all()) finite(shot,'x y vx vy r dmg life')
+      })
+      assert(!e.marks.length && !e.dash,id+' unresolved')
+      if(['pack','raise','howl'].includes(id)) assert(G.EnemyMgr.list.some(o=>o.leader===e))
+      if(id==='rebirth') assert(e.shield===0)
+    }
+  }
+  const p=start(),e=unit(c.dex,155)
+  e.hp=e.maxHp*.51
+  e.hurt(.1);assert.equal(e.phase,1)
+  e.hurt(e.maxHp*.02);assert.equal(e.phase,2)
+  assert.equal(e.pattern,b.phase2[0])
+  if(e.dex===56) assert(e.shield>0)
+  e.hp=e.maxHp
+  e.hurt(1);assert.equal(e.phase,2)
+}
+assert.deepEqual(attacks,new Set(Object.keys(G.BossCombat.patterns)))
+console.log('PASS bosses | 13 signatures, '+attacks.size+' distinct attacks resolved, one-way half-health transitions')
+
+// Fixed-step run from starter through natural XP, ascension, first boss and loot.
+fixed=undefined
+seed=12345
+{
+  const p=start()
+  let first,shifted=false
+  for(let frame=0;frame<60*260 && !game.st.over && !chests.length;frame++){
+    const t=game.st.time
+    game.tick(1/60,[Math.cos(t*1.7),Math.sin(t*1.7)])
+    if(p.gold>=75 && !p.stacks('bastion-weave')) {
+      p.gold-=75;G.RunItems.add(p,'bastion-weave')
+    }
+    const e=G.EnemyMgr.list.find(x=>x.boss)
+    if(e && !first) {first=e;assert.equal(e.phase,1)}
+    if(e?.phase===2 && !e.dead) shifted=true
+    finite(p,'x y hp maxHp level xp gold need dmgDealt')
+  }
+  assert(first && shifted && first.dead && chests.length===1,'first boss progression')
+  assert.equal(chests[0],first.c.name)
+  assert(offers>=7 && p.dex===p.chain[2] && p.kills>50)
+  assert(game.st.drops.some(d=>d.bonus))
+  console.log('PASS progression | '+p.kills+' kills, level '+p.level+', '+first.c.name+' in '+first.age.toFixed(2)+' s, chest awarded')
+}
+for(const [i,slot] of slots.entries()){
+  const p=start(),st=game.st
+  st.time=slot.at
+  st.boss=i
+  st.spawn=10
+  game.tick(1/60,[0,0])
+  const e=G.EnemyMgr.list.find(x=>x.boss)
+  assert.equal(e.slot,i)
+  // Deal the finishing tick inside the game loop.
+  p.moves=[]
+  e.hp=1;e.burn=1;e.scorch=2;e.dot=0
+  game.tick(1/60,[0,0])
+  e.hurt(100)
+  assert.equal(p.gold,50+20*i)
+  assert.equal(st.drops.filter(d=>d.bonus).length,11)
+  close(st.drops.reduce((a,d)=>a+d.value,0),slot.xp*1.25)
+  assert.deepEqual(chests,[e.c.name]);assert.equal(won,undefined)
+  for(const r of [0,.3,.7,.99]){
+    const ids=G.RunItems.roll(p,3,{boost:2,minTier:2,rng:()=>r})
+    assert.equal(new Set(ids).size,3)
+    assert(ids.every(id=>G.Items.RARITIES.indexOf(G.Items.BY[id].rarity)>=2))
+  }
+  if(i===4){
+    assert(st.victory>0)
+    G.Projectiles.spawn({x:p.x,y:p.y,friendly:false,dmg:10000})
+    frames(90,(_,dt)=>game.tick(dt,[0,0]))
+    assert.equal(won,true)
+    assert(!st.drops.some(d=>d.bonus))
+  }
+}
+console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chests before victory')

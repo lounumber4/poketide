@@ -53,7 +53,25 @@
           "#a08c61"
         ]
       },
-      "flavor": "Wheat bends around the marble road to the high keep."
+      "flavor": "Wheat bends around the marble road to the high keep.",
+      "landmarks": [
+        "obelisk",
+        "arch",
+        "sheaves",
+        "standard"
+      ],
+      "ambient": [
+        "motes",
+        "petals"
+      ],
+      "blessing": {
+        "name": "Sunlit Grace",
+        "desc": "+12% healing and 6% less damage from all sources.",
+        "stats": {
+          "heal": 0.12,
+          "reduce": 0.06
+        }
+      }
     },
     {
       "id": "tides",
@@ -100,7 +118,25 @@
           "#a17c40"
         ]
       },
-      "flavor": "Brass gates rise from bright tidepools as the sea draws back."
+      "flavor": "Brass gates rise from bright tidepools as the sea draws back.",
+      "landmarks": [
+        "tidegate",
+        "coral",
+        "tidepool"
+      ],
+      "ambient": [
+        "spray",
+        "ripples"
+      ],
+      "blessing": {
+        "name": "Tidal Cadence",
+        "desc": "+10% cast speed and +8% pickup and spell range.",
+        "stats": {
+          "atkSpd": 0.1,
+          "pickup": 0.08,
+          "range": 0.08
+        }
+      }
     },
     {
       "id": "bog",
@@ -147,7 +183,26 @@
           "#806398"
         ]
       },
-      "flavor": "Violet moss lights a path between the drowned trees."
+      "flavor": "Violet moss lights a path between the drowned trees.",
+      "landmarks": [
+        "shrine",
+        "lantern",
+        "roots"
+      ],
+      "ambient": [
+        "wisps",
+        "spores"
+      ],
+      "blessing": {
+        "name": "Mire Potency",
+        "desc": "+20% burn, poison and slow potency. +10% XP.",
+        "stats": {
+          "burnPower": 0.2,
+          "poisonPower": 0.2,
+          "slowPower": 0.2,
+          "xp": 0.1
+        }
+      }
     },
     {
       "id": "peaks",
@@ -194,7 +249,24 @@
           "#e56523"
         ]
       },
-      "flavor": "Rivers of fire run below the basalt ridges."
+      "flavor": "Rivers of fire run below the basalt ridges.",
+      "landmarks": [
+        "vent",
+        "cairn",
+        "obsidian"
+      ],
+      "ambient": [
+        "embers",
+        "ash"
+      ],
+      "blessing": {
+        "name": "Caldera Fury",
+        "desc": "+8% critical chance and +15% critical damage.",
+        "stats": {
+          "crit": 0.08,
+          "critDmg": 0.15
+        }
+      }
     },
     {
       "id": "wilds",
@@ -241,7 +313,25 @@
           "#6c8242"
         ]
       },
-      "flavor": "Shafts of sunlight cross a trail of roots and emerald moss."
+      "flavor": "Shafts of sunlight cross a trail of roots and emerald moss.",
+      "landmarks": [
+        "runestone",
+        "heartwood",
+        "mushrooms"
+      ],
+      "ambient": [
+        "fireflies",
+        "leaves"
+      ],
+      "blessing": {
+        "name": "Heartwood Vigor",
+        "desc": "+12% max HP, +1 HP per second and +10% spell area.",
+        "stats": {
+          "hpPct": 0.12,
+          "regen": 1,
+          "area": 0.1
+        }
+      }
     }
   ],
   "waves": {
@@ -252,47 +342,47 @@
           180,
           330
         ],
-        "hp": 17,
-        "spd": 56,
-        "dmg": 6,
+        "hp": 16,
+        "spd": 55,
+        "dmg": 5,
         "xp": 3.5,
-        "cast": 7
+        "cast": 4.6
       },
       {
-        "from": 70,
+        "from": 65,
         "bst": [
           300,
           405
         ],
-        "hp": 32,
-        "spd": 62,
-        "dmg": 8.5,
+        "hp": 30,
+        "spd": 61,
+        "dmg": 7,
         "xp": 5,
-        "cast": 7
+        "cast": 4.3
       },
       {
-        "from": 160,
+        "from": 150,
         "bst": [
           385,
           465
         ],
-        "hp": 52,
-        "spd": 60,
-        "dmg": 11,
-        "xp": 8,
-        "cast": 7
+        "hp": 54,
+        "spd": 66,
+        "dmg": 10,
+        "xp": 7,
+        "cast": 4.1
       },
       {
-        "from": 260,
+        "from": 255,
         "bst": [
           445,
           515
         ],
-        "hp": 88,
-        "spd": 70,
-        "dmg": 14,
-        "xp": 13,
-        "cast": 7
+        "hp": 115,
+        "spd": 72,
+        "dmg": 13,
+        "xp": 10,
+        "cast": 3.9
       },
       {
         "from": 380,
@@ -300,75 +390,80 @@
           495,
           560
         ],
-        "hp": 150,
-        "spd": 66,
-        "dmg": 22,
-        "xp": 24,
-        "cast": 7
+        "hp": 240,
+        "spd": 78,
+        "dmg": 17,
+        "xp": 14,
+        "cast": 3.65
       },
       {
-        "from": 500,
+        "from": 540,
         "bst": [
           530,
           620
         ],
-        "hp": 250,
-        "spd": 72,
-        "dmg": 28,
-        "xp": 38,
-        "cast": 7
+        "hp": 510,
+        "spd": 94,
+        "dmg": 22,
+        "xp": 20,
+        "cast": 3.45
       }
     ],
     "BOSS_SLOTS": [
       {
         "at": 180,
-        "hp": 1400,
-        "dmg": 34,
-        "xp": 220,
+        "hp": 1750,
+        "dmg": 22,
+        "xp": 180,
         "bst": [
           490,
           545
-        ]
+        ],
+        "spd": 68
       },
       {
         "at": 360,
-        "hp": 3200,
-        "dmg": 42,
-        "xp": 420,
+        "hp": 5100,
+        "dmg": 29,
+        "xp": 310,
         "bst": [
           520,
           580
-        ]
+        ],
+        "spd": 73
       },
       {
         "at": 540,
-        "hp": 5600,
-        "dmg": 48,
-        "xp": 680,
+        "hp": 12000,
+        "dmg": 36,
+        "xp": 480,
         "bst": [
           540,
           600
-        ]
+        ],
+        "spd": 78
       },
       {
         "at": 720,
-        "hp": 9000,
-        "dmg": 56,
-        "xp": 1000,
+        "hp": 24000,
+        "dmg": 43,
+        "xp": 660,
         "bst": [
           580,
           700
-        ]
+        ],
+        "spd": 83
       },
       {
         "at": 900,
-        "hp": 16000,
-        "dmg": 68,
-        "xp": 1800,
+        "hp": 42000,
+        "dmg": 50,
+        "xp": 930,
         "bst": [
           600,
           700
-        ]
+        ],
+        "spd": 88
       }
     ]
   }

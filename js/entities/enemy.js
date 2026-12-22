@@ -5,7 +5,7 @@ G.EnemyMgr = {
 }
 
 G.Enemy = class {
-  constructor(c,x,y,tier,boss=false) {
+  constructor(c,x,y,tier,boss=false,slot=0) {
     this.c=c
     this.dex=c.dex
     this.x=x
@@ -23,30 +23,39 @@ G.Enemy = class {
     this.r=G.Sprites.bodyRadius(c.dex,this.scale)
     this.bodyH=G.Sprites.bodyHeight(c.dex,this.scale)
     this.cool=G.U.rand(1.3,3.4)
+    this.cast=tier.cast||3.8
     this.burn=this.poison=this.slow=this.stun=this.flash=this.shield=this.dot=0
     this.vx=this.vy=0
+    if(boss && G.Bosses[c.dex]) G.BossCombat.init(this,slot)
   }
   hurt(n,color,dx=0,dy=0,knock=0) {
-    if(this.dead) return
+    if(this.dead) return 0
+    const pl=G.Game.player
     const [u,v]=G.U.norm(dx,dy)
+    if(this.boss) knock*=this.marching?0:.18
     this.vx+=u*knock
     this.vy+=v*knock
-    this.hp-=n*(this.shield>0 ? .5 : 1)
+    const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
+    const dealt=Math.min(this.hp,this.signature?G.BossCombat.mitigate(this,incoming):incoming)
+    this.hp-=dealt
     this.flash=.09
-    if(this.hp>0) { this.anim.play('Hurt'); return }
+    if(this.hp>0) {
+      if(this.signature) G.BossCombat.shift(this,pl)
+      this.anim.play('Hurt')
+      return dealt
+    }
     this.dead=true
     this.anim.play('Faint',{hold:true})
-    const pl=G.Game.player
     pl.kills++
-    pl.earnGold(this.boss?40:2)
+    pl.earnGold(this.boss?50+(this.slot||0)*20:2)
     G.Eco.count('totalKills')
-    G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp})
+    G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})
     if(this.boss) {
       G.Eco.count('bossesTotal')
-      G.Game.st.rewards++
-      G.FX.sheet(this.x,this.y,'s3-boss-firework')
+      G.BossCombat.reward(this)
     }
     G.RunItems.onKill(pl,this)
+    return dealt
   }
   shoot(a,n) {
     for(let i=0;i<n;i++) {
@@ -58,7 +67,7 @@ G.Enemy = class {
   special(pl,d,a) {
     const x=this.x,y=this.y
     this.anim.play('Attack')
-    if(this.boss) this.shoot(a,7)
+    if(this.signature) return G.BossCombat.cast(this,pl)
     switch(this.role) {
       case 'ranged': this.shoot(a,1); break
       case 'fan': this.shoot(a,4); break
@@ -92,18 +101,20 @@ G.Enemy = class {
     for(const key of ['flash','stun','slow','shield','burn','poison']) this[key]=Math.max(0,this[key]-dt)
     if((this.dot-=dt)<=0) {
       this.dot=.5
-      const dmg=(this.burn?this.scorch*3:0)+(this.poison?this.venom*2:0)
-      if(dmg) this.hurt(dmg)
+      const dmg=(this.burn?this.scorch*3*pl.S.burnPower:0)+(this.poison?this.venom*2*pl.S.poisonPower:0)
+      if(dmg) pl.dmgDealt+=this.hurt(dmg*Math.sqrt(pl.atk))
       if(this.dead) return
     }
+    if(this.signature) G.BossCombat.update(this,pl,dt)
     const dx=pl.x-this.x,dy=pl.y-this.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
     this.anim.dir=G.Sprites.dirFromAngle(a)
     const far=['beamer','ranged','fan','zoner'].includes(this.role)
     let speed=this.speed*(this.slow?1-this.chill:1)
     if(far && d<155) speed=d<105?-speed*.6:0
+    if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     if(this.stun || this.wind>0) speed=0
-    if((this.cool-=dt)<=0 && d<320 && !this.stun){
-      this.cool=this.boss?2.3:3.8
+    if((this.cool-=dt)<=0 && d<(this.signature?390:320)){
+      this.cool=this.cast
       this.special(pl,d,a)
     }
     this.anim.loop(speed?'Walk':'Idle')
@@ -114,26 +125,30 @@ G.Enemy = class {
       this.y+=dt*this.charge[1]
     } else {
       const ox=this.x,oy=this.y
-      G.World.move(this,(Math.cos(a)*speed+this.vx)*dt,(Math.sin(a)*speed+this.vy)*dt)
+      if(!this.signature || (!this.dash && this.lock<=0))
+        G.World.move(this,(Math.cos(a)*speed+this.vx)*dt,(Math.sin(a)*speed+this.vy)*dt)
       if(speed && ox===this.x && oy===this.y) this.hover=true
       if(G.World.floor(this.x,this.y)) this.hover=this.c.hovering
     }
-    this.vx*=.85
-    this.vy*=.85
-    if(!this.dead && d<pl.r+this.r) pl.hurt(this.damage,this)
+    const drag=Math.exp(-6*dt)
+    this.vx*=drag
+    this.vy*=drag
+    if(!this.dead && !this.dash && d<pl.r+this.r) pl.hurt(this.damage,this)
   }
   draw(c) {
     G.Sprites.drawShadow(c,this.dex,this.x,this.y,this.scale)
-    const rise=this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
+    if(this.signature && !this.dead) G.BossCombat.aura(c,this)
+    const rise=this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
+      this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
     this.anim.draw(c,this.x,this.y-rise,{flash:this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
     G.FXMarker(c,this.x,this.y,this.r,'#ea5566aa')
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
-    if(this.hp<this.maxHp || this.boss) {
-      const w=this.boss?90:30,y=this.y-this.bodyH-5
+    if(!this.boss && this.hp<this.maxHp) {
+      const w=30,y=this.y-this.bodyH-5
       c.fillStyle='#0b0711'
       c.fillRect(this.x-w/2-1,y-1,w+2,6)
-      c.fillStyle=this.boss?'#ffd477':'#fc7384'
+      c.fillStyle='#fc7384'
       c.fillRect(this.x-w/2,y,w*this.hp/this.maxHp,4)
     }
   }

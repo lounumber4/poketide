@@ -1,0 +1,207 @@
+[
+  {
+    "dex": 10,
+    "name": "Keeper of the Briar Pass",
+    "color": "G",
+    "threshold": 0.5,
+    "phase1": [
+      "thornSweep",
+      "scales"
+    ],
+    "phase2": [
+      "splitBurst",
+      "scales",
+      "thornSweep"
+    ]
+  },
+  {
+    "dex": 11,
+    "name": "The Unbroken Halo",
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "cross",
+      "bastion"
+    ],
+    "phase2": [
+      "judgment",
+      "cross",
+      "bastion"
+    ]
+  },
+  {
+    "dex": 17,
+    "name": "Talon of the High Gale",
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "dive",
+      "feathers"
+    ],
+    "phase2": [
+      "vortex",
+      "twinDive",
+      "feathers",
+      "twinDive"
+    ]
+  },
+  {
+    "dex": 24,
+    "name": "Oracle of the Glass Sea",
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "runes",
+      "frostNova"
+    ],
+    "phase2": [
+      "mandala",
+      "runes",
+      "frostNova"
+    ]
+  },
+  {
+    "dex": 30,
+    "name": "Voice of the Squall",
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "lightning",
+      "cyclone"
+    ],
+    "phase2": [
+      "tempest",
+      "cyclone",
+      "lightning"
+    ]
+  },
+  {
+    "dex": 37,
+    "name": "Warden of the Drowned Court",
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "raise",
+      "mire"
+    ],
+    "phase2": [
+      "soulDrain",
+      "raise",
+      "mire",
+      "raise"
+    ]
+  },
+  {
+    "dex": 43,
+    "name": "Mistress of the Red Masque",
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "bloodLance",
+      "bats"
+    ],
+    "phase2": [
+      "ambush",
+      "siphon",
+      "bats",
+      "bloodLance"
+    ]
+  },
+  {
+    "dex": 50,
+    "name": "Furnace of the Deep",
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "breath",
+      "bombs"
+    ],
+    "phase2": [
+      "meteors",
+      "scorch",
+      "breath",
+      "bombs"
+    ]
+  },
+  {
+    "dex": 56,
+    "name": "Heart of the Solar Forge",
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "salvo",
+      "fireDive"
+    ],
+    "phase2": [
+      "rebirth",
+      "salvo",
+      "fireDive",
+      "salvo"
+    ]
+  },
+  {
+    "dex": 63,
+    "name": "The Walking Earthquake",
+    "color": "G",
+    "threshold": 0.5,
+    "phase1": [
+      "slam",
+      "venom"
+    ],
+    "phase2": [
+      "twinQuake",
+      "venom",
+      "slam"
+    ]
+  },
+  {
+    "dex": 69,
+    "name": "Fang of the First Hunt",
+    "color": "G",
+    "threshold": 0.5,
+    "phase1": [
+      "pack",
+      "fangs",
+      "leap"
+    ],
+    "phase2": [
+      "howl",
+      "leapChain",
+      "fangs",
+      "pack",
+      "leapChain"
+    ]
+  },
+  {
+    "dex": 113,
+    "name": "The Wandering Axis",
+    "color": "C",
+    "threshold": 0.5,
+    "phase1": [
+      "rails",
+      "gravity"
+    ],
+    "phase2": [
+      "matrix",
+      "shockwave",
+      "gravity",
+      "rails"
+    ]
+  },
+  {
+    "dex": 114,
+    "name": "Bearer of the Last Sky",
+    "color": "C",
+    "threshold": 0.5,
+    "phase1": [
+      "pillars",
+      "cosmic"
+    ],
+    "phase2": [
+      "constellation",
+      "resonance",
+      "cosmic",
+      "pillars"
+    ]
+  }
+]

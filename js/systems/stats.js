@@ -1,12 +1,13 @@
 G.Stats = (() => {
   // Percentage stats: each group contributes a fraction (0.25 = +25%); groups multiply.
-  const MUL = ['dmg', 'atkSpd', 'spd', 'area', 'dur', 'critDmg', 'gold', 'xp', 'pickup', 'heal', 'hpPct'];
+  const MUL = ['dmg', 'atkSpd', 'spd', 'area', 'dur', 'critDmg', 'gold', 'xp', 'pickup', 'heal', 'hpPct',
+               'armorPct', 'range', 'burnPower', 'poisonPower', 'slowPower', 'knock', 'decay'];
   // Reductions: each group contributes a fraction removed (0.08 = -8%); groups multiply (1 - a) * (1 - b).
   const LESS = ['cdr', 'reduce', 'orbCost', 'contactLess'];
   // Flat stats: plain sums across all groups.
   const ADD = ['crit', 'luck', 'dodge', 'armor', 'regen', 'hp', 'proj', 'thorns', 'lifesteal',
-               'burn', 'poison', 'slow', 'stun', 'choices'];
-  const GROUPS = ['sanctum', 'items', 'cards', 'buffs'];
+               'burn', 'poison', 'slow', 'stun', 'choices', 'ward', 'flight', 'execute'];
+  const GROUPS = ['sanctum', 'items', 'cards', 'buffs', 'plane', 'keywords'];
   const DODGE_MAX = 0.6, REDUCE_MAX = 0.8, ORB_COST_MAX = 0.4, ARMOR_K = 45;
 
   /* Add stat values b into group a (mutates a). typeDmg is a nested map by type. */
@@ -18,7 +19,7 @@ G.Stats = (() => {
     return a;
   }
 
-  /* Resolve totals from { sanctum, items, cards, buffs }; a missing group adds nothing. */
+  /* A missing group adds nothing. */
   function total(mods) {
     const out = { typeDmg: {} };
     for (const k of MUL) out[k] = 1;
@@ -33,6 +34,7 @@ G.Stats = (() => {
       if (m.typeDmg) for (const t in m.typeDmg) out.typeDmg[t] = (out.typeDmg[t] || 1) * (1 + m.typeDmg[t]);
     }
     out.dodge = Math.min(DODGE_MAX, Math.max(0, out.dodge));
+    out.armor *= out.armorPct;
     out.orbCost = Math.max(1 - ORB_COST_MAX, out.orbCost);
     return out;
   }
@@ -52,13 +54,18 @@ G.Stats = (() => {
     const key = pl.statsVer + ':' + m.lvl + ':' + (m.ascended ? 1 : 0);
     if (m._eff && m._effKey === key) return m._eff;
     const e = Object.assign({}, m);
-    delete e._eff; delete e._effKey;
-    if (S.typeDmg[m.type]) e.dmg = m.dmg * S.typeDmg[m.type];
-    if (S.area !== 1) {
-      if (m.radius) e.radius = m.radius * S.area;
-      if (m.width) e.width = m.width * S.area;
-      if (m.size) e.size = m.size * Math.sqrt(S.area);
-    }
+    delete e._eff; delete e._effKey; delete e.version;
+    if (m.dmg && S.typeDmg[m.type]) e.dmg = m.dmg * S.typeDmg[m.type];
+    // Length and footprint are separate. A range + area trait only applies once per dimension.
+    if (m.radius) e.radius *= ['beam','dash','chain','boomerang'].includes(m.kind) ? S.range : S.area;
+    if (m.width) e.width *= S.area;
+    if (m.size) e.size *= Math.sqrt(S.area);
+    if (m.range) e.range *= S.range;
+    if (m.life) e.life *= S.range;
+    if (m.knock) e.knock *= S.knock;
+    if (m.rate) e.rate /= S.atkSpd;
+    if (m.kind === 'orbit') e.speed *= S.atkSpd;
+    e.cd *= S.cdr / S.atkSpd;
     if (S.proj && PROJ_KINDS.has(m.kind) && m.count != null) e.count = (m.count | 0) + Math.round(S.proj);
     if (S.dur !== 1 && m.dur) e.dur = m.dur * S.dur;
     m._eff = e; m._effKey = key;

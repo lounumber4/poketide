@@ -35,6 +35,7 @@ G.Projectiles = (() => {
     for (let i = list.length - 1; i >= 0; i--) {
       const p = list[i];
       p.t += dt;
+      if (p.boss?.dead) { list.splice(i, 1); continue; }
 
       if (p.orb) {
         // Orbit around the owning player.
@@ -46,6 +47,17 @@ G.Projectiles = (() => {
       }
 
       if (p.t >= p.life) { list.splice(i, 1); continue; }
+      if (p.gravity) {
+        const angle=p.oa+p.t*1.85, radius=Math.min(180,45+p.t*58);
+        p.x=p.boss.x+Math.cos(angle)*radius;
+        p.y=p.boss.y+Math.sin(angle)*radius;
+        continue;
+      }
+      if (p.turn) {
+        const a=Math.atan2(p.vy,p.vx)+dt*p.turn, speed=Math.hypot(p.vx,p.vy);
+        p.vx=Math.cos(a)*speed;
+        p.vy=Math.sin(a)*speed;
+      }
 
       // A boomerang reverses after its boom delay and can hit targets again
       // while returning, then disappears on reaching its owner.

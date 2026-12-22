@@ -13,6 +13,6 @@
     "gen:art": "node tools/gen-placeholder-art.mjs",
     "serve": "node tools/serve.mjs",
     "test:smoke": "node tools/smoke-test.mjs",
-    "test": "node tools/build-data.mjs --check && node tools/catalog-report.mjs && node tools/check-originality.mjs && node tools/check-originality.mjs --strings && node tools/check-sprites.mjs && node tools/check-facing.mjs && node tools/test-processor.mjs && node tools/verify.mjs && node tools/smoke-test.mjs"
+    "test": "node tools/build-data.mjs --check && node tools/catalog-report.mjs && node tools/check-originality.mjs && node tools/check-originality.mjs --strings && node tools/check-sprites.mjs && node tools/check-facing.mjs && node tools/test-processor.mjs && node tools/verify.mjs && node tools/test-m3-balance.mjs && node tools/smoke-test.mjs"
   }
 }

@@ -19,9 +19,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 110,
-      "spd": 102,
-      "atk": 1.1
+      "hp": 114,
+      "spd": 100,
+      "atk": 1.08
     },
     "bst": 318,
     "starter": true,
@@ -405,9 +405,9 @@ G.Creatures = [
     ],
     "rarity": 2,
     "stats": {
-      "hp": 92,
-      "spd": 116,
-      "atk": 1.15
+      "hp": 90,
+      "spd": 115,
+      "atk": 1.18
     },
     "bst": 350,
     "starter": true,
@@ -772,9 +772,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 96,
-      "spd": 104,
-      "atk": 1.08
+      "hp": 94,
+      "spd": 102,
+      "atk": 1.12
     },
     "bst": 310,
     "starter": true,
@@ -1147,9 +1147,9 @@ G.Creatures = [
     ],
     "rarity": 2,
     "stats": {
-      "hp": 88,
-      "spd": 125,
-      "atk": 1.2
+      "hp": 86,
+      "spd": 120,
+      "atk": 1.19
     },
     "bst": 300,
     "starter": true,
@@ -1502,9 +1502,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 120,
-      "spd": 95,
-      "atk": 1.1
+      "hp": 124,
+      "spd": 92,
+      "atk": 1.08
     },
     "bst": 385,
     "starter": true,
@@ -2177,9 +2177,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 103,
-      "spd": 104,
-      "atk": 1.09
+      "hp": 112,
+      "spd": 106,
+      "atk": 1.1
     },
     "bst": 303,
     "starter": true,
@@ -2736,7 +2736,7 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 94,
+      "hp": 98,
       "spd": 111,
       "atk": 1.09
     },
@@ -4671,9 +4671,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 93,
+      "hp": 96,
       "spd": 107,
-      "atk": 1.12
+      "atk": 1.14
     },
     "bst": 303,
     "starter": true,
@@ -5258,9 +5258,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 103,
-      "spd": 104,
-      "atk": 1.09
+      "hp": 91,
+      "spd": 109,
+      "atk": 1.17
     },
     "bst": 303,
     "starter": true,
@@ -7156,9 +7156,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 103,
-      "spd": 104,
-      "atk": 1.09
+      "hp": 105,
+      "spd": 102,
+      "atk": 1.15
     },
     "bst": 303,
     "starter": true,
@@ -7728,9 +7728,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 91,
-      "spd": 113,
-      "atk": 1.11
+      "hp": 89,
+      "spd": 116,
+      "atk": 1.12
     },
     "bst": 303,
     "starter": true,
@@ -9661,8 +9661,8 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 103,
-      "spd": 104,
+      "hp": 100,
+      "spd": 110,
       "atk": 1.09
     },
     "bst": 303,
@@ -10298,9 +10298,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 94,
+      "hp": 92,
       "spd": 111,
-      "atk": 1.09
+      "atk": 1.13
     },
     "bst": 303,
     "starter": true,
@@ -12288,9 +12288,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 103,
-      "spd": 104,
-      "atk": 1.09
+      "hp": 97,
+      "spd": 108,
+      "atk": 1.16
     },
     "bst": 303,
     "starter": true,
@@ -12845,9 +12845,9 @@ G.Creatures = [
     ],
     "rarity": 1,
     "stats": {
-      "hp": 103,
-      "spd": 104,
-      "atk": 1.09
+      "hp": 110,
+      "spd": 114,
+      "atk": 1.06
     },
     "bst": 303,
     "starter": true,

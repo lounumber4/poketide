@@ -10,37 +10,39 @@ G.Combat = (() => {
     const s=pl.S, crit=Math.random()<s.crit+.05
     const mult=G.Types.mult(m.type,e.types)
     const base=m.dmg*pl.atk*k*mult*G.RunItems.superK(pl,mult)
-    const execute=!e.boss && Math.random()<m.execute
+    const execute=!e.boss && Math.random()<(m.execute||0)+s.execute
     const n=execute?e.hp*3:base*(crit?1.75*s.critDmg:1)*(m.hex&&(e.slow||e.poison||e.burn)?m.hex:1)
     for(const [status,stacks,seconds,counter] of [['burn','scorch',3,'burned'],['poison','venom',4,'poisoned']]){
       if(m[status] || Math.random()<s[status]){
-        e[stacks]=Math.min(8,(e[status]?e[stacks]:0)+1)
+        e[stacks]=Math.min(8,(e[status]?e[stacks]:0)+(m[status]||1))
         e[status]=seconds
         G.Eco.count(counter)
       }
     }
     if(m.slow || Math.random()<s.slow){
-      e.chill=Math.max(e.slow?e.chill:0,m.slow||.35)
-      e.slow=1.2
+      e.chill=Math.max(e.slow?e.chill:0,Math.min(.85,(m.slow||.35)*s.slowPower))
+      e.slow=Math.max(e.slow,1.2)
       G.Eco.count('slowed')
     }
-    if(!e.boss && Math.random()<s.stun) e.stun=.5
-    if(m.drain) pl.heal(m.drain)
+    if(!e.boss && Math.random()<s.stun) e.stun=Math.max(e.stun,G.Items.BY['still-hammer'].stunDur)
+    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock)
+    if(m.drain) pl.heal(m.drain*Math.sqrt(pl.atk))
     if(m.guard) pl.guard({amount:m.guard,dur:1.25,stacks:1,id:m.id})
-    const dealt=Math.min(n,e.hp)
     pl.dmgDealt+=dealt
-    if(m.kind!=='dash') pl.bank=Math.min(pl.maxHp*.08,pl.bank+s.lifesteal*dealt)
-    e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock)
-    G.FX.dmgText(e.x,e.y-e.bodyH,Math.ceil(n),crit?'#ffed82':'#fff5de')
+    const steal=m.kind==='dash'?pl.mods.keywords.lifesteal||0:s.lifesteal
+    pl.bank=Math.min(pl.maxHp*.08,pl.bank+steal*dealt)
+    G.FX.dmgText(e.x,e.y-e.bodyH,Math.ceil(dealt),crit?'#ffed82':'#fff5de')
     if(crit) G.FX.sheet(e.x,e.y-16,'crit')
   }
   function shoot(p,m,a) {
     const n=m.count
     for(let i=0;i<n;i++){
-      const offset=m.kind==='nova'?i*TAU/n:(i-(n-1)/2)*(m.arc?m.arc/Math.max(1,n-1):m.spread||.1)
+      // Leave one shot on target even with an even number of returning blades.
+      const offset=m.kind==='nova'?i*TAU/n:m.kind==='boomerang'?(i-Math.floor(n/2))*m.spread:
+        (i-(n-1)/2)*(m.arc?m.arc/Math.max(1,n-1):m.spread||.1)
       const speed=m.speed, boom=m.kind==='boomerang'?m.radius/speed:0
       G.Projectiles.spawn({m,x:p.x,y:p.y,vx:speed*Math.cos(a+offset),vy:speed*Math.sin(a+offset),
-        hits:new Set(),boom,bsp:speed*1.1,r:m.size,life:m.life||3,pierce:boom?Infinity:m.pierce||0,color:color(m)})
+        hits:new Set(),boom,bsp:speed*1.1,r:m.size,life:m.life||(m.range?m.range/speed:3),pierce:boom?Infinity:m.pierce||0,color:color(m)})
     }
   }
   function segment(p,q,e,width) {
@@ -57,8 +59,8 @@ G.Combat = (() => {
       case 'beam': case 'dash': {
         const q={x:pl.x,y:pl.y}
         for(let i=0;i<r;i+=5){
-          const x=q.x+5*Math.cos(a),y=q.y+5*Math.sin(a)
-          if(!G.World.floor(x,y) && !pl.hover) break
+          const x=pl.x+Math.min(i+5,r)*Math.cos(a),y=pl.y+Math.min(i+5,r)*Math.sin(a)
+          if(m.kind==='dash' && !pl.hover && !G.World.floor(x,y)) break
           q.x=x; q.y=y
         }
         G.FX.line(pl.x,pl.y-16,q.x,q.y-16,col,m.width)
@@ -89,8 +91,8 @@ G.Combat = (() => {
         G.FX.ring(pl.x,pl.y,50,18,col)
         break
       case 'mine': case 'meteor': case 'trail': case 'turret': {
-        const targets=near(pl,360)
         const meteor=m.kind==='meteor'
+        const targets=meteor?near(pl,360*pl.S.range):[]
         for(let i=0;i<(meteor||m.kind==='mine'?m.count:1);i++){
           const p=meteor?targets[i%targets.length]||pl:pl
           const d=m.kind==='mine'?32:0
@@ -126,7 +128,6 @@ G.Combat = (() => {
     }
   }
   function tick(dt,pl,now) {
-    const target=nearest(pl)
     for(const spell of pl.moves) {
       const m=G.Stats.moveFor(pl,spell)
       if(m.kind==='orbit') {
@@ -139,10 +140,12 @@ G.Combat = (() => {
         continue
       }
       if((spell.t-=dt)>0) continue
+      const reach=m.kind==='meteor'?360*pl.S.range:m.life?m.life*m.speed:m.kind==='boomerang'?m.radius:430*pl.S.range
+      const target=nearest(pl,reach)
       if(!['buff','aura','mine','turret','trail','nova'].includes(m.kind) && !target) continue
       if(['melee','beam','dash'].includes(m.kind) && distance(pl,target)>m.radius+target.r) continue
       cast(pl,m,target)
-      spell.t=m.cd*pl.S.cdr/pl.S.atkSpd
+      spell.t=m.cd
       if(!pl.anim.busy()) pl.anim.play('Attack')
     }
     tickFields(pl,dt)
@@ -151,7 +154,11 @@ G.Combat = (() => {
     for(let i=shots.length-1;i>=0;i--){
       const p=shots[i]
       if(!p.friendly) {
-        if(distance(p,pl)<p.r+pl.r) {pl.hurt(p.dmg); shots.splice(i,1)}
+        if(distance(p,pl)<p.r+pl.r) {
+          if(p.boss) G.BossCombat.strike(p.boss,pl,p.dmg,p.effect)
+          else pl.hurt(p.dmg)
+          shots.splice(i,1)
+        }
         continue
       }
       for(const e of near(p,p.r)){
@@ -175,11 +182,11 @@ G.Combat = (() => {
       if(f.m) G.VFX.draw(c,f.m.kind==='meteor'?'rock':'star',f.m.type,f.x,f.y-(f.m.kind==='meteor'?f.life*180:10))
     }
     for(const p of G.Projectiles.all()) {
-      const key=p.m?.type||'r'
+      const key=p.m?.type||p.boss?.types[0]||'r'
       G.VFX.draw(c,({w:'star',u:'drop',b:'shadow',r:'fire',g:'leaf',c:'shard'})[key],key,p.x,p.y-14,
         {scale:p.r/8,angle:Math.atan2(p.vy,p.vx),frame:Math.floor(p.t*10)})
-      if(!p.friendly) G.FXMarker(c,p.x,p.y-14,10,'#ff6363')
+      if(!p.friendly) G.FXMarker(c,p.x,p.y-14,p.r+3,'#ff6363')
     }
   }
-  return {tick,draw,danger,clear:()=>fields.length=0}
+  return {tick,draw,danger,segment,clear:()=>fields.length=0}
 })()

@@ -2,7 +2,7 @@ G.UI = (() => {
   const $=s=>document.querySelector(s)
   const main=$('main'), hud=$('#hud'), credits=$('#credits')
   const save=G.DB.save, game=G.Game
-  let screen, previews=[]
+  let screen, previews=[], bossPanel
   const color=id=>G.Colors.find(x=>x.id===id)
   const icons={heart:'♥',fist:'✊',boot:'➤',clock:'◷',shield:'⬟',sprout:'♧',magnet:'∩',book:'▤',coin:'◉',cards:'▥',star:'★',up:'↑',ban:'⊘',spark:'✦',flag:'⚑',vault:'▣'}
   const element=(tag,parent,text,cls)=>{
@@ -79,7 +79,17 @@ G.UI = (() => {
     element('span',b,c.title)
     element('p',b,G.Moves.BY_ID[c.starterSpell].name)
     if(fn) element('span',b,G.Moves.BY_ID[c.starterSpell].desc)
+    if(fn) element('small',b,c.hp+' HP · '+c.spd+' speed · ×'+c.atk)
+    traits(b,c)
     return b
+  }
+  function traits(parent,c) {
+    const group=element('div',parent,null,'traits')
+    for(const k of c.keywords) {
+      const row=element('div',group)
+      element('b',row,k+' ')
+      row.append(G.Keywords.traits[k].summary)
+    }
   }
   function pick(offsets=G.STARTER_POOLS.map(pool=>G.U.randInt(0,pool.length-1))) {
     const p=page('pick',G.L(save.owned.length?'pick':'choose'))
@@ -110,8 +120,11 @@ G.UI = (() => {
       card.alt=''
       card.src='assets/regions/'+plane.id+'.png'
       b.disabled=!G.Regions.open(i)
+      b.style.setProperty('--ink',color(plane.color).palette.primary)
       element('strong',b,plane.name)
       element('span',b,plane.flavor)
+      element('small',b,plane.blessing.name)
+      element('span',b,plane.blessing.desc)
       element('span',b,b.disabled?'Reach level '+G.Planes.unlockLevels[i]+' in '+G.Regions.ALL[i-1].name:'Enter')
     })
   }
@@ -140,7 +153,6 @@ G.UI = (() => {
         b.prepend(element('small',b,'#'+String(c.dex).padStart(3,'0')+' · '+(unlocked?'Unlocked':'Locked')))
         b.title=c.creatureTypes.join(' / ')+' · '+c.hp+' HP · '+c.spd+' speed · '+c.atk+' power'
         element('span',b,c.creatureTypes.join(' · '))
-        element('span',b,c.keywords.join(' · '))
         if(c.guild) element('small',b,G.GUILD_BY[c.guild].name)
         element('em',b,c.flavor)
         element('span',b,'Rank '+c.rarity+' · '+c.planes.map(id=>G.Regions.BY[id].name).join(' / '))
@@ -239,25 +251,79 @@ G.UI = (() => {
     main.replaceChildren()
     hud.hidden=false
     hud.replaceChildren()
-    element('div',hud,null,'vitals')
+    const vitals=element('div',hud,null,'vitals')
+    element('b',vitals)
+    element('div',vitals)
+    const plane=game.st.plane
+    const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name)
+    blessing.style.color=color(plane.color).palette.primary
+    blessing.title=plane.blessing.desc
+    bossPanel=null
     button(hud,'',()=>shop(false),'shop')
     button(hud,'Ⅱ Pause',pause,'pause')
     game.active=true
   }
-  function price(){return Math.ceil((12+game.st.orbs*5)*game.player.S.orbCost)}
+  function price(){
+    const n=game.st.orbs
+    return Math.ceil((12+8*n+1.35*n*n)*game.player.S.orbCost)
+  }
+  function bossHud() {
+    // When encounters overlap, announce the newcomer and return to the closest threat.
+    let focus,score=Infinity
+    for(const e of G.EnemyMgr.list) if(e.signature && !e.dead){
+      const d=e.age<2.6?e.age-3:G.U.dist(e.x,e.y,game.player.x,game.player.y)
+      if(d<score){score=d;focus=e}
+    }
+    if(focus!==bossPanel?.boss) {
+      bossPanel?.box.remove()
+      bossPanel=null
+      if(!focus) return
+      const box=element('div',hud,null,'boss-hud')
+      box.style.setProperty('--accent',focus.accent)
+      const img=element('img',box)
+      img.alt=''
+      img.src=G.Sprites.portraitSrc(focus.dex,false)
+      const text=element('div',box,null,'boss-title')
+      element('strong',text,focus.c.name)
+      element('span',text,focus.signature.name)
+      const badge=element('small',box)
+      const track=element('div',box,null,'boss-track')
+      element('i',track)
+      const pip=element('b',track,color(focus.signature.color).glyph)
+      pip.title=color(focus.signature.color).name
+      bossPanel={box,badge,boss:focus}
+    }
+    if(!focus) return
+    const {box,badge}=bossPanel
+    const entering=focus.age<2.6
+    box.classList.toggle('entrance',entering&&!G.Settings.get('reduceMotion'))
+    box.classList.toggle('enraged',focus.phase===2)
+    const label=focus.phase===2?'PHASE II':entering?'BOSS ARRIVAL':'PHASE I'
+    if(badge.textContent!==label) badge.textContent=label
+    const hp=focus.hp/focus.maxHp
+    box.style.setProperty('--life',100*hp+'%')
+    box.style.setProperty('--trail',100*Math.max(hp,focus.trail)+'%')
+  }
   function updateHud() {
     if(!game.active) return
     const p=game.player
     const box=$('.vitals')
-    box.textContent=p.creature.name+'   ♥ '+Math.ceil(p.hp)+' / '+p.maxHp+'   ·   Lv '+p.level+'   ·   '+G.U.mmss(game.st.time)+'   ·   '+p.kills+' foes'
+    box.firstChild.textContent=p.creature.name+' · Lv '+p.level
+    box.children[1].textContent='♥ '+Math.ceil(p.hp)+' / '+p.maxHp+' · '+G.U.mmss(game.st.time)+' · '+p.kills+' foes'
     box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
     box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
     $('#shop').textContent='Soul Orb · '+p.gold+' / '+price()
     $('#shop').disabled=p.gold<price()
+    bossHud()
   }
   function pause() {
     const panel=page('paused',G.L('pause'),null)
     element('p',panel,game.st.plane.name+' · '+G.U.mmss(game.st.time))
+    const blessing=game.st.plane.blessing
+    element('strong',panel,blessing.name)
+    element('p',panel,blessing.desc)
+    element('strong',panel,game.player.creature.name)
+    traits(panel,game.player.creature)
     button(panel,'Resume',resume,'resume','primary')
     button(panel,'End run',()=>game.finish(),'retire')
     for(const m of game.player.moves) element('p',panel,m.name+' · '+m.lvl)
@@ -282,10 +348,14 @@ G.UI = (() => {
     if(pl.bans && choices.some(c=>c.id)) button(panel,banning?'Cancel':'Ban · '+pl.bans,()=>level(choices,!banning))
   }
   function shop(free) {
-    const pl=game.player, panel=page('relics',G.L('shop'),null)
-    element('p',panel,free?'Boss reward · Choose one':'Ivelle offers a Soul Orb for '+price()+' gold.')
+    const pl=game.player, panel=page('relics',free?'Boss Relic Chest':G.L('shop'),null)
+    element('p',panel,free?game.st.slain+' defeated · Choose one free relic':'Ivelle offers a Soul Orb for '+price()+' gold.')
     const grid=element('div',panel,null,'grid')
-    for(const id of G.RunItems.roll(pl,3+pl.S.choices,{boost:free?2:0})){
+    const choices=G.RunItems.roll(pl,3+pl.S.choices,free?{boost:2,minTier:2}:{})
+    if(free && !choices.length) {
+      button(grid,'All rare relics claimed · Take 100 gold',()=>{pl.earnGold(100);resume()})
+    }
+    for(const id of choices){
       const it=G.Items.BY[id]
       const b=button(grid,null,()=>{
         if(!free) {pl.gold-=price(); game.st.orbs++; G.Eco.count('orbsOpened')}

@@ -25,7 +25,7 @@ G.RunItems = (() => {
 
   function roll(pl, n, opts = {}) {
     const save = opts.save !== undefined ? opts.save : G.DB.save, rng = opts.rng || Math.random;
-    const avail = pool(pl, save), out = [];
+    const avail = pool(pl, save).filter(it=>R.indexOf(it.rarity)>=(opts.minTier||0)), out = [];
     for (let k = 0; k < n && avail.length; k++) {
       const want = R.indexOf(rollRarity(pl.luck || 0, opts.boost || 0, rng));
 
@@ -51,7 +51,11 @@ G.RunItems = (() => {
     }
     const st = pl.itemState || (pl.itemState = {});
     if (st.metro) g.dmg = (g.dmg || 0) + st.metro;
-    if (st.reaper) g.dmg = (g.dmg || 0) + st.reaper;
+    if (pl.stacks(hooks.reaper.id)) {
+      const r=hooks.reaper;
+      st.reaper=Math.min(r.cap, r.per*Math.floor(pl.kills/r.kills));
+      g.dmg = (g.dmg || 0) + st.reaper;
+    }
     const shell = pl.stacks(hooks.unripe.id) > 0 && canAscend(pl);
     if (shell) g.hpPct = (g.hpPct || 0) + hooks.unripe.hpK;
     pl.armorK = shell ? 1 + hooks.unripe.armorK : 1;
@@ -121,13 +125,13 @@ G.RunItems = (() => {
     if (reserve) {
       const B = hooks.reserve;
       st.reserveT = Math.max(0, (st.reserveT || 0) - dt);
-      if (st.reserveT <= 0 && pl.hp < pl.maxHp * B.below) { pl.heal(pl.maxHp * B.heal); st.reserveT = B.every / reserve; }
+      if (st.reserveT <= 0 && pl.hp < pl.maxHp * B.below) { pl.heal(pl.maxHp * B.heal,true); st.reserveT = B.every / reserve; }
     }
     const mint = pl.stacks(hooks.restore.id);
     if (mint) {
       const B = hooks.restore;
       st.mintT = (st.mintT ?? B.every / mint) - dt;
-      if (st.mintT <= 0) { pl.heal(pl.maxHp * B.heal); st.mintT = B.every / mint; }
+      if (st.mintT <= 0) { pl.heal(pl.maxHp * B.heal,true); st.mintT = B.every / mint; }
     }
     const barb = pl.stacks(hooks.barb.id);
     if (barb) {
@@ -143,16 +147,12 @@ G.RunItems = (() => {
   }
 
   function itemHit(pl, e, dmg, id, col) {
-    e.hurt(dmg, col, e.x - pl.x, e.y - pl.y, 0);
-    pl.dmgDealt += dmg;
+    pl.dmgDealt += e.hurt(dmg, col, e.x - pl.x, e.y - pl.y, 0);
   }
 
   function onKill(pl, e) {
     const st = pl.itemState || (pl.itemState = {});
-    if (pl.stacks(hooks.reaper.id)) {
-      const R2 = hooks.reaper, v = Math.min(R2.cap, R2.per * Math.floor(pl.kills / R2.kills));
-      if (v !== (st.reaper || 0)) { st.reaper = v; rebuild(pl); }
-    }
+    if (pl.stacks(hooks.reaper.id) && pl.kills % hooks.reaper.kills === 0 && st.reaper<hooks.reaper.cap) rebuild(pl);
     const blast = (e.burn > 0 && pl.stacks(hooks.burnBlast.id)) ? [hooks.burnBlast.id, '#ff7b3d'] : (e.slow > 0 && pl.stacks(hooks.slowBlast.id)) ? [hooks.slowBlast.id, '#8fe3ff'] : null;
     const now = G.Game.st.time;
     if (blast && !(e.blastAt >= now - G.Items.BY[blast[0]].blast.lockout)) {

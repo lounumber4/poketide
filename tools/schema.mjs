@@ -27,7 +27,7 @@ export function load(){
     catch(e){throw Error(file+' '+e.message)}
   }
   const {colors,guilds}=read('colors'), creatures=read('creatures'), spells=read('spells')
-  const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes')
+  const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes'), bosses=read('bosses')
   const {planes,startOpen,unlockLevels,waves}=world
   function require(ok,file,id,field) {
     if(!ok) throw Error('content/'+file+'.json ['+id+'] invalid or missing '+field)
@@ -38,7 +38,7 @@ export function load(){
     for(const [index,x] of rows.entries()){
       const key=x.id??x.dex
       const check=(ok,field)=>require(ok,file,key??index,field)
-      check(!keys.has(key) && (file==='colors'?ids.includes(key):file==='creatures'?int(key,1,2147483647):slug(key)),'unique id or dex')
+      check(!keys.has(key) && (file==='colors'?ids.includes(key):['creatures','bosses'].includes(file)?int(key,1,2147483647):slug(key)),'unique id or dex')
       check(text(x.name)&&!names.has(x.name.toLowerCase()),'unique name')
       keys.add(key);names.add(x.name.toLowerCase())
       validate(x,check,index)
@@ -50,6 +50,12 @@ export function load(){
     check(['forest','coast','rivers','garden','crater','ruins','snow','streets','courts'].includes(p.shape),'shape')
     check(['ruin','reef','dead','basalt','tree'].includes(p.prop),'prop')
     check(text(p.flavor),'flavor')
+    check(list(p.landmarks,slug)&&unique(p.landmarks)&&p.landmarks.length>=3,'landmarks')
+    check(list(p.ambient,slug)&&unique(p.ambient)&&p.ambient.length===2,'ambient')
+    const b=p.blessing
+    check(text(b?.name)&&text(b.desc)&&b.stats&&Object.keys(b.stats).length>=2,'blessing')
+    for(const [k,v] of Object.entries(b.stats))
+      check([...statKeys,'range','burnPower','poisonPower','slowPower'].includes(k)&&positive(v),'blessing.'+k)
     for(const k of ['floor','dirt']) check(list(p[k],hex)&&p[k].length===3,k)
     for(const k of ['stone','grass','water','detail'])
       check(list(p.terrain?.[k],hex)&&p.terrain[k].length===3,'terrain.'+k)
@@ -59,11 +65,11 @@ export function load(){
   })
   worldCheck(int(startOpen,1,planes.length)&&unlockLevels.length===planes.length,'unlock settings')
   worldCheck(waves?.TIERS?.length===6 && waves.TIERS[0].from===0,'waves.TIERS')
-  worldCheck(list(waves.BOSS_SLOTS,x=>positive(x.at)),'waves.BOSS_SLOTS')
+  worldCheck(list(waves.BOSS_SLOTS,x=>positive(x.at))&&waves.BOSS_SLOTS.length===5,'waves.BOSS_SLOTS')
   for(const [k,rows] of Object.entries(waves)){
     const time=k==='TIERS'?'from':'at'
     rows.forEach((x,i)=>{
-      for(const key of ['hp','dmg','xp',...(time==='from'?['spd']:[])]) worldCheck(positive(x[key]),k+'['+i+'].'+key)
+      for(const key of ['hp','dmg','xp','spd',...(time==='from'?['cast']:[])]) worldCheck(positive(x[key]),k+'['+i+'].'+key)
       worldCheck(list(x.bst,positive)&&x.bst.length===2&&x.bst[0]<=x.bst[1],k+'['+i+'].bst')
       worldCheck(!i||x[time]>rows[i-1][time],k+'['+i+'].'+time)
     })
@@ -119,9 +125,14 @@ export function load(){
     check(roles.includes(c.role),'role')
     check(int(c.tier,0,5)&&range(c.bst,...waves.TIERS[c.tier].bst),'tier / bst bounds')
     check(typeof c.boss==='boolean' && c.boss===(c.rarity===5),'rarity-5 boss flag')
+    if(c.starter){
+      // First forms can trade durability for speed or power within a shared budget.
+      const {hp,spd,atk}=c.stats
+      check(int(hp,85,125)&&int(spd,90,120)&&range(atk,1.05,1.2)&&range(hp+spd+100*atk,305,335),'starter budget')
+    }
     if(c.dex>10){
       const expected=budget(c.rarity,c.role,c.tier,c.boss&&c.colors[0]==='C')
-      for(const [k,v] of Object.entries(expected.stats)) check(c.stats[k]===v,'budget stats.'+k+' (expected '+v+')')
+      if(!c.starter) for(const [k,v] of Object.entries(expected.stats)) check(c.stats[k]===v,'budget stats.'+k+' (expected '+v+')')
       check(c.bst===expected.bst,'budget bst (expected '+expected.bst+')')
     }
     check(list(c.planes,affinity)&&unique(c.planes),'planes')
@@ -179,6 +190,15 @@ export function load(){
     }
     check(c.art.fl===undefined||c.art.fl===0,'art.fl')
   })
+  require(unique(creatures.filter(c=>c.starter).map(c=>[c.stats.hp,c.stats.spd,c.stats.atk].join('/'))),'creatures','root','distinct starter stats')
+  rows('bosses',bosses,(b,check)=>{
+    const c=creatures.find(c=>c.dex===b.dex)
+    check(c?.boss&&b.color===c.colors[0],'boss and color')
+    check(b.threshold===.5,'threshold')
+    for(const k of ['phase1','phase2']) check(list(b[k],text)&&new Set(b[k]).size>=2,k)
+    check(b.phase2.some(id=>!b.phase1.includes(id)),'phase change')
+  })
+  require(bosses.length===creatures.filter(c=>c.boss).length,'bosses','root','coverage')
   for(const id of ids.slice(0,5)) require(creatures.some(c=>c.starter&&c.colors[0]===id),'creatures',id,'starter')
   for(const p of planes) require(creatures.some(c=>c.planes.includes(p.id)),'planes',p.id,'summoning pool')
   rows('artifacts',artifacts,(a,check)=>{
@@ -208,5 +228,5 @@ export function load(){
     check(icons.includes(u.icon),'icon')
     check(text(u.unit)&&positive(u.base)&&u.grow>=1&&int(u.max,1,100),'unit / price / max')
   })
-  return {colors,guilds,creatures,spells,artifacts,upgrades,world}
+  return {colors,guilds,creatures,spells,artifacts,upgrades,world,bosses}
 }

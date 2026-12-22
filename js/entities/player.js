@@ -1,10 +1,11 @@
 G.Player = class {
-  constructor(dex) {
+  constructor(dex,plane) {
     const perks=G.Upgrades.perks(G.DB.save.levels)
     Object.assign(this,{x:0,y:0,r:12,hp:0,maxHp:0,invuln:0,level:1,xp:0,need:7,
       gold:0,earned:0,kills:0,dmgDealt:0,statsVer:0,armorK:1,items:{},buffs:[],bank:0,
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
-      banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{}}})
+      banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
+      chill:0,venom:0,vx:0,vy:0})
     this.chain=G.EVOLUTIONS[dex]
     this.form(dex)
     this.moves=[G.Moves.instance(this.creature.starterSpell)]
@@ -15,7 +16,8 @@ G.Player = class {
     this.dex=dex
     this.creature=G.getCreature(dex)
     this.anim=new G.Sprites.Animator(dex,1,G.DB.save.foil.includes(dex))
-    this.hover=this.creature.hovering
+    this.mods.keywords=G.Keywords.bonuses(this.creature)
+    this.hover=this.creature.hovering || !!this.mods.keywords.flight
     this.bodyH=G.Sprites.bodyHeight(dex)
     G.RunItems.rebuild(this)
   }
@@ -33,13 +35,13 @@ G.Player = class {
     this.statsVer++
     this.luck=s.luck
     const max=Math.round((this.creature.hp+s.hp)*s.hpPct)
-    this.hp=G.U.clamp(this.hp+max-this.maxHp,1,max)
+    if(!this.maxHp || this.hp>0) this.hp=G.U.clamp(this.hp+max-this.maxHp,1,max)
     this.maxHp=max
-    this.atk=this.creature.atk*s.dmg*(1+.04*(this.level-1))
+    this.atk=this.creature.atk*s.dmg*(1+.032*(this.level-1))
   }
   levelUp() {
     this.level++
-    this.need=Math.ceil(7+4*(this.level-1)**1.22)
+    this.need=Math.ceil(7+3.1*(this.level-1)**1.95)
     const next=this.chain[this.chain.indexOf(this.dex)+1]
     if(next && this.level>=4*(this.chain.indexOf(this.dex)+1)){
       this.form(next)
@@ -50,33 +52,49 @@ G.Player = class {
     this.refreshStats()
     G.Audio.tone(880,.55)
   }
-  heal(n) { this.hp=Math.min(this.maxHp,this.hp+n*this.S.heal) }
+  heal(n,fromItem=false) {
+    // Mercy Cup affects relic heals only. Form and plane bonuses also affect drains.
+    const k=fromItem?this.S.heal:this.S.heal/(1+(this.mods.items.heal||0))
+    this.hp=Math.min(this.maxHp,this.hp+n*k)
+  }
   hurt(n,source) {
-    if(this.invuln>0 || this.dead || Math.random()<this.S.dodge+(this.hover ? .04 : 0)) return
+    if(this.invuln>0 || this.dead || Math.random()<this.S.dodge) return false
     this.hp-=n*G.Stats.taken(this.S)*(source?this.S.contactLess:1)
-    this.invuln=.55
+    this.invuln=.55+this.S.ward
+    if(this.S.ward) G.FX.ring(this.x,this.y,16,48,'#9deaff',this.S.ward)
     this.anim.play('Hurt')
     G.Audio.tone(100,.25)
     G.RunItems.onHurt(this,n)
     if(this.hp<=0 && !G.RunItems.onLethal(this)) this.dead=true
     if(source && this.S.thorns) G.RunItems.itemHit(this,source,this.S.thorns,'thorn-helm','#ffa27b')
+    return true
   }
   guard(m) {
     const same=this.buffs.filter(b=>b.id===m.id)
     if(same.length>=m.stacks) this.buffs.splice(this.buffs.indexOf(same[0]),1)
-    this.buffs.push({id:m.id,left:m.dur,amount:m.amount})
+    this.buffs.push({id:m.id,left:m.dur,amount:m.amount,stat:m.stat||'def'})
     this.refreshGuard()
   }
   refreshGuard() {
-    this.mods.buffs={reduce:this.buffs.reduce((s,b)=>s+b.amount,0)}
+    const reduce=1-this.buffs.reduce((k,b)=>b.stat==='def'?k*(1-b.amount):k,1)
+    if(this.mods.buffs?.reduce===reduce) return
+    this.mods.buffs={reduce}
     this.refreshStats()
   }
   update(dt,axis) {
-    const [dx,dy]=axis,step=dt*this.creature.spd*this.S.spd*1.6
+    const [dx,dy]=axis,step=this.creature.spd*this.S.spd*1.6*(this.chill>0?.68:1)
+    this.chill=Math.max(0,this.chill-dt)
+    if(this.venom>0){
+      this.venom=Math.max(0,this.venom-dt)
+      this.hp=Math.max(1,this.hp-this.venomRate*dt)
+    }
     this.invuln=Math.max(0,this.invuln-dt)
     this.anim.loop(dx||dy?'Walk':'Idle')
     if(dx||dy) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(dy,dx))
-    G.World.move(this,step*dx,step*dy)
+    const x=this.x,y=this.y
+    G.World.move(this,(step*dx+this.vx)*dt,(step*dy+this.vy)*dt)
+    this.motion={x:(this.x-x)/(dt||1),y:(this.y-y)/(dt||1)}
+    this.vx*=Math.exp(-7*dt); this.vy*=Math.exp(-7*dt)
     this.anim.update(dt)
     const n=this.buffs.length
     this.buffs=this.buffs.filter(b=>(b.left-=dt)>0)
@@ -89,7 +107,8 @@ G.Player = class {
   draw(c) {
     G.Sprites.drawShadow(c,this.dex,this.x,this.y)
     G.FXMarker(c,this.x,this.y,24,'#080810')
-    G.FXMarker(c,this.x,this.y,22,'#ffeb83')
+    G.FXMarker(c,this.x,this.y,22,this.chill?'#75e6ff':this.venom?'#cc82f6':'#ffeb83')
+    if(this.invuln>0 && this.S.ward) G.FXMarker(c,this.x,this.y,28,'#9deaff')
     const tip=this.y-this.bodyH-12
     c.fillStyle='#fff493'
     c.beginPath()

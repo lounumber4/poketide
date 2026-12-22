@@ -206,9 +206,40 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert(await ev('document.querySelector("#hud").scrollWidth<=innerWidth && [...document.querySelectorAll("#hud>*")].every(e=>e.scrollWidth<=e.clientWidth)'))
   await shot('touch-hud')
   await tap('#pause');await screen('paused')
+  assert(await ev(`document.querySelector('.paused').textContent.includes(G.Game.st.plane.blessing.desc) &&
+    G.Game.player.creature.keywords.every(k=>document.querySelector('.paused .traits').textContent.includes(G.Keywords.traits[k].summary))`))
   await tap('#retire');await screen('end')
   await tap('#home');await screen('menu')
   console.log('PASS touch | Credits, menu, starter, planes and HUD fit at 390 x 844')
+  current='boss presentation'
+  const name=await ev(`(()=>{
+    G.Game.start(3,G.Regions.BY.peaks)
+    const st=G.Game.st
+    st.spawn=10
+    st.boss=2
+    const boss=new G.Enemy(G.getCreature(56),180,0,G.Enemies.BOSS_SLOTS[1],true,1)
+    G.EnemyMgr.list.push(boss)
+    G.BossCombat.enter(boss)
+    return boss.c.name
+  })()`)
+  await until('document.querySelector(".boss-hud img")?.naturalWidth===40')
+  assert((await ev('document.querySelector(".boss-hud").textContent')).includes(name))
+  await ev('G.EnemyMgr.list[0].hp=G.EnemyMgr.list[0].maxHp/2;G.EnemyMgr.list[0].hurt(5)')
+  await until('document.querySelector(".boss-hud.enraged")?.textContent.includes("PHASE II")')
+  assert(await ev('[...document.querySelectorAll("#hud, #hud > *, .boss-title")].every(e=>e.scrollWidth<=e.clientWidth)'))
+  await shot('touch-boss')
+  await ev('G.EnemyMgr.list[0].hp=1;G.EnemyMgr.list[0].hurt(1000)')
+  await screen('relics')
+  assert.equal(await ev('document.querySelector(".relics h2").textContent'),'Boss Relic Chest')
+  assert((await ev('document.querySelector(".relics p").textContent')).includes(name))
+  assert(await ev(`document.querySelectorAll('.relics .grid button').length===3 &&
+    [...document.querySelectorAll('.relics .grid small')].every(e=>/^(rare|epic|legendary) /.test(e.textContent))`))
+  await tap('.relics .grid button')
+  await until('Object.keys(G.Game.player.items).length===1')
+  assert.equal(await ev('G.Game.player.gold'),70)
+  await ev('G.Game.finish()')
+  await tap('#home');await screen('menu')
+  console.log('PASS boss UI | portrait, mobile phase bar, named chest, rare-or-better loot and free choice')
   current='offline reload'
   await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
   await send('Page.reload')

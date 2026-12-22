@@ -54,7 +54,25 @@ G.Planes = {
           "#a08c61"
         ]
       },
-      "flavor": G.L('text.392ab8959c')
+      "flavor": G.L('text.392ab8959c'),
+      "landmarks": [
+        "obelisk",
+        "arch",
+        "sheaves",
+        "standard"
+      ],
+      "ambient": [
+        "motes",
+        "petals"
+      ],
+      "blessing": {
+        "name": G.L('text.24e33fd649'),
+        "desc": G.L('text.568aae6b89'),
+        "stats": {
+          "heal": 0.12,
+          "reduce": 0.06
+        }
+      }
     },
     {
       "id": "tides",
@@ -101,7 +119,25 @@ G.Planes = {
           "#a17c40"
         ]
       },
-      "flavor": G.L('text.4ed8378cf7')
+      "flavor": G.L('text.4ed8378cf7'),
+      "landmarks": [
+        "tidegate",
+        "coral",
+        "tidepool"
+      ],
+      "ambient": [
+        "spray",
+        "ripples"
+      ],
+      "blessing": {
+        "name": G.L('text.dac168c10f'),
+        "desc": G.L('text.938b7252ab'),
+        "stats": {
+          "atkSpd": 0.1,
+          "pickup": 0.08,
+          "range": 0.08
+        }
+      }
     },
     {
       "id": "bog",
@@ -148,7 +184,26 @@ G.Planes = {
           "#806398"
         ]
       },
-      "flavor": G.L('text.4a1282a93f')
+      "flavor": G.L('text.4a1282a93f'),
+      "landmarks": [
+        "shrine",
+        "lantern",
+        "roots"
+      ],
+      "ambient": [
+        "wisps",
+        "spores"
+      ],
+      "blessing": {
+        "name": G.L('text.f6b18768bc'),
+        "desc": G.L('text.d058841c2e'),
+        "stats": {
+          "burnPower": 0.2,
+          "poisonPower": 0.2,
+          "slowPower": 0.2,
+          "xp": 0.1
+        }
+      }
     },
     {
       "id": "peaks",
@@ -195,7 +250,24 @@ G.Planes = {
           "#e56523"
         ]
       },
-      "flavor": G.L('text.999e791aa0')
+      "flavor": G.L('text.999e791aa0'),
+      "landmarks": [
+        "vent",
+        "cairn",
+        "obsidian"
+      ],
+      "ambient": [
+        "embers",
+        "ash"
+      ],
+      "blessing": {
+        "name": G.L('text.a5a8c651ed'),
+        "desc": G.L('text.5696355459'),
+        "stats": {
+          "crit": 0.08,
+          "critDmg": 0.15
+        }
+      }
     },
     {
       "id": "wilds",
@@ -242,7 +314,25 @@ G.Planes = {
           "#6c8242"
         ]
       },
-      "flavor": G.L('text.5bf3b732c0')
+      "flavor": G.L('text.5bf3b732c0'),
+      "landmarks": [
+        "runestone",
+        "heartwood",
+        "mushrooms"
+      ],
+      "ambient": [
+        "fireflies",
+        "leaves"
+      ],
+      "blessing": {
+        "name": G.L('text.98e1c01f59'),
+        "desc": G.L('text.1360512f0c'),
+        "stats": {
+          "hpPct": 0.12,
+          "regen": 1,
+          "area": 0.1
+        }
+      }
     }
   ]
 };
