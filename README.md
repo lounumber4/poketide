@@ -18,7 +18,7 @@ Edit the six runtime catalogs and [theme rules](content/themes.json) under [cont
 
 For custom creature art, see the [processing guide](docs/ART-PIPELINE.md) and [style guide](docs/ART-STYLE.md). Processing and the synthetic tests use Python 3.12 with Pillow. Playing and rebuilding checked-in assets only require Node.
 
-The five opening champions are Radiant Seraph, Azure Sphinx, Crypt Lich, Obsidian Dragon and Emerald Hydra. The [source log](art-raw/README.md) tracks the pilot illustrations. The other 109 creatures use generated placeholders.
+The five opening champions are Radiant Seraph, Azure Sphinx, Crypt Lich, Obsidian Dragon and Emerald Hydra. See the [five action strips and portraits](docs/art/m2-classic-showcase.png), [battle on Sunlit Plains](docs/art/m2-classic-ingame.png) and [source log](art-raw/README.md). The other 109 creatures use generated placeholders.
 
 ## Licensing
 

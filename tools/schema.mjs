@@ -145,6 +145,8 @@ export function load(){
       check(['small','large'].includes(c.art.size),'art.size')
       check(int(o?.paletteSize,8,32)&&int(o.frame,24,128)&&o.frame%8===0,'art.options paletteSize / frame')
       check(o.subjectSize==null||int(o.subjectSize,12,o.frame),'art.options.subjectSize')
+      check(o.motion==null||['standard','flight','feathers','necks'].includes(o.motion),'art.options.motion')
+      check(o.exposure==null||range(o.exposure,.75,1.5),'art.options.exposure')
       check(o.bodyHeight==null||int(o.bodyHeight,1,o.frame+2),'art.options.bodyHeight')
       if(o.details) for(const [part,marks] of Object.entries(o.details)){
         const max=part==='body'?o.frame+2:38

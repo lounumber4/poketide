@@ -3,7 +3,7 @@ G.Creatures = [
   {
     "dex": 1,
     "name": G.L('text.560f1b7773'),
-    "slug": "cathedral-paladin",
+    "slug": "radiant-seraph",
     "title": G.L('text.31d38301d0'),
     "archetype": G.L('text.3f85097a6f'),
     "colors": [
@@ -46,54 +46,70 @@ G.Creatures = [
       "size": "small",
       "options": {
         "frame": 48,
-        "paletteSize": 30,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.29,
-          0.035,
-          0.705,
-          0.46
+          0.392,
+          0.08,
+          0.67,
+          0.36
         ],
-        "subjectSize": 36,
+        "subjectSize": 38,
+        "motion": "feathers",
+        "exposure": 0.98,
         "details": {
           "body": [
             [
               19,
-              5,
+              9,
               [
+                "..+.",
                 ".###",
-                "#+*+",
-                "###-",
-                ".###"
+                ".#*#",
+                "..##"
               ]
             ],
             [
-              23,
               21,
+              14,
               [
-                ".+.",
-                "+++",
-                ".+.",
-                ".+."
+                ".*.",
+                "*.*"
+              ]
+            ],
+            [
+              29,
+              15,
+              [
+                "*+",
+                "*"
               ]
             ]
           ],
           "portrait": [
             [
               19,
-              12,
+              19,
               [
-                ".######",
-                "##++**+",
-                "..####."
+                "..++....",
+                "#######.",
+                "..#*+###",
+                "...####."
+              ]
+            ],
+            [
+              23,
+              26,
+              [
+                ".##"
               ]
             ]
           ]
         },
-        "bodyHeight": 37
+        "bodyHeight": 40
       },
       "sheets": {
         "Idle": {
@@ -227,7 +243,7 @@ G.Creatures = [
   {
     "dex": 3,
     "name": G.L('text.46495278bc'),
-    "slug": "moonlit-gargoyle",
+    "slug": "azure-sphinx",
     "title": G.L('text.ee4c7fcf57'),
     "archetype": G.L('text.f2d11d6051'),
     "colors": [
@@ -275,54 +291,56 @@ G.Creatures = [
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.445,
-          0.17,
-          0.86,
-          0.6
+          0.64,
+          0.145,
+          0.97,
+          0.51
         ],
-        "subjectSize": 34,
+        "subjectSize": 35,
+        "motion": "flight",
+        "exposure": 1.04,
         "details": {
           "body": [
             [
-              24,
-              12,
+              29,
+              9,
               [
-                "###.",
-                "#+*#",
-                ".###"
+                ".###",
+                "#*+#",
+                "..#."
               ]
             ],
             [
-              11,
-              18,
+              28,
+              16,
               [
                 ".+.",
-                "+.#",
-                ".++"
-              ]
-            ],
-            [
-              18,
-              17,
-              [
-                ".++",
-                "++"
+                "+*+",
+                ".+."
               ]
             ]
           ],
           "portrait": [
             [
               22,
-              16,
+              11,
               [
-                "####.",
-                ".#++*",
-                "..###"
+                ".####..",
+                "...####",
+                "..#+*+#",
+                "....##."
+              ]
+            ],
+            [
+              28,
+              18,
+              [
+                ".##"
               ]
             ]
           ]
         },
-        "bodyHeight": 35
+        "bodyHeight": 33
       },
       "sheets": {
         "Idle": {
@@ -905,7 +923,7 @@ G.Creatures = [
   {
     "dex": 9,
     "name": G.L('text.9bb5b0729f'),
-    "slug": "rotwood-treant",
+    "slug": "emerald-hydra",
     "title": G.L('text.11878d07ab'),
     "archetype": G.L('text.8ca87c2a99'),
     "colors": [
@@ -947,23 +965,25 @@ G.Creatures = [
       "size": "small",
       "options": {
         "frame": 48,
-        "paletteSize": 28,
+        "paletteSize": 32,
         "minPixels": 64,
         "key": null,
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.295,
+          0.406,
           0,
-          0.81,
-          0.62
+          0.8,
+          0.275
         ],
-        "subjectSize": 35,
+        "subjectSize": 36,
+        "motion": "necks",
+        "exposure": 1.05,
         "details": {
           "body": [
             [
-              19,
-              8,
+              24,
+              4,
               [
                 "###.",
                 "#!*#",
@@ -971,28 +991,67 @@ G.Creatures = [
               ]
             ],
             [
-              20,
-              14,
+              9,
+              9,
               [
-                ".+.",
-                "+*+",
-                ".+."
+                "###",
+                "#!*",
+                ".##"
+              ]
+            ],
+            [
+              32,
+              13,
+              [
+                "###.",
+                "#!*#",
+                ".###"
+              ]
+            ],
+            [
+              27,
+              6,
+              [
+                "*"
+              ]
+            ],
+            [
+              35,
+              15,
+              [
+                "*"
+              ]
+            ],
+            [
+              11,
+              11,
+              [
+                "*"
               ]
             ]
           ],
           "portrait": [
             [
-              19,
-              15,
+              26,
+              9,
               [
-                "###..",
-                ".#!*#",
-                "..###"
+                "##....",
+                "####..",
+                ".#!*+#",
+                "..#!!#",
+                "...##."
+              ]
+            ],
+            [
+              33,
+              13,
+              [
+                "*"
               ]
             ]
           ]
         },
-        "bodyHeight": 31
+        "bodyHeight": 34
       },
       "sheets": {
         "Idle": {

@@ -80,9 +80,9 @@ G.SPRITE_META = {
       }
     },
     "sh": false,
-    "paletteSize": 30,
+    "paletteSize": 32,
     "bodySize": 32,
-    "bodyHeight": 37
+    "bodyHeight": 40
   },
   "2": {
     "s": 2,
@@ -242,7 +242,7 @@ G.SPRITE_META = {
     "sh": false,
     "paletteSize": 32,
     "bodySize": 32,
-    "bodyHeight": 38
+    "bodyHeight": 36
   },
   "4": {
     "s": 2,
@@ -720,9 +720,9 @@ G.SPRITE_META = {
       }
     },
     "sh": false,
-    "paletteSize": 28,
+    "paletteSize": 32,
     "bodySize": 32,
-    "bodyHeight": 31
+    "bodyHeight": 34
   },
   "10": {
     "s": 2,

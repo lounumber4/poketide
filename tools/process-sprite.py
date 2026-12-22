@@ -104,7 +104,7 @@ def cutout(raw, key, minimum):
     return rgba.crop(alpha.getbbox())
 
 
-def downsample(src, limit, exposure=1.22):
+def downsample(src, limit, exposure=1.22, highlight=.7):
     scale = limit / max(src.size)
     size = tuple(max(1, round(v * scale)) for v in src.size)
     # Premultiply so the transparent background never bleeds into a dark outline.
@@ -125,7 +125,7 @@ def downsample(src, limit, exposure=1.22):
                 center = block[12] if block[12][3] > 220 else solid[len(solid)//2]
                 high = solid[round(.82*(len(solid)-1))]
                 # Retain hard shadow seams between adjoining bright plates.
-                weight = .25 if value(center) < 40 and value(high) < 140 else .7
+                weight = .25 if value(center) < 40 and value(high) < 140 else highlight
                 rgb = [round(v*(1-weight)+h*weight) for v, h in zip(center[:3], high[:3])]
                 if value(rgb) > 60:
                     rgb = [min(255, round(v*exposure)) for v in rgb]
@@ -205,7 +205,7 @@ def paint(img, colors, outline, rim):
     return result
 
 
-def bust(src, box):
+def bust(src, box, highlight=.7):
     if box:
         l, t, r, b = box
         if not (0 <= l < r <= 1 and 0 <= t < b <= 1):
@@ -217,7 +217,7 @@ def bust(src, box):
         center = (x + right) // 2
         radius = min(src.width, math.ceil(src.height*.68)) // 2
         crop = src.crop((max(0, center-radius), 0, min(src.width, center+radius), top.height))
-    return downsample(crop, 36, 1.06)
+    return downsample(crop, 36, 1.06, highlight)
 
 
 def accents(img, marks, energy, rim, amber):
@@ -232,7 +232,25 @@ def accents(img, marks, energy, rim, amber):
                     img.putpixel((x+i, y+j), pigments[mark])
 
 
+def joint_offset(motion, beat, x, y, w, h):
+    """Pixel steps relative to the wing root or the three necks. Keep the feet fixed."""
+    u, v = x/w, y/h
+    if motion in ("feathers", "flight"):
+        # Move columns together. Stop above the tail or sword arm.
+        reach = .45 if motion == "feathers" else .60
+        edge = .57 if motion == "feathers" else (.51 if u < .25 else .62)
+        if u < reach and v < edge:
+            return 0, round(beat*(1-u/reach)*min(1, (edge-v)*5))
+    elif motion == "necks" and v < .55:
+        # The centre head leads. The side heads counterbalance its motion.
+        centre = u >= .36 and (v < .26 or u < .61)
+        travel = max(0, min(1, (.53-v)*5))
+        return round((beat if centre else -beat)*travel*.45), 0
+    return 0, 0
+
+
 def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1,
+         motion=None, beat=0,
          flash=0, erode=0, energy=LIGHT):
     """Work in foot-relative coordinates before choosing a common cell."""
     src = base
@@ -258,13 +276,17 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
             if erode and color != INK and (x*37 + y*71 + x*y*17) % 101 < erode * (1.25 - .7*y/h):
                 continue
             u, v = x - w//2 + offset, y - h - lift
+            if motion and beat:
+                dx, dy = joint_offset(motion, beat, x, y, w, h)
+                u += dx
+                v += dy
             # Separate the two lower weight-bearing groups at the centreline.
             if stride and y >= h*.78:
                 step = stride if x >= split else -stride
                 u += round(step*(y/h-.78)*5)
                 if step < 0 and y >= h*.88:
                     v -= 1
-            if color != INK and (flash == 2 or flash == 1 and value(color) > 170):
+            if color != INK and (flash == 2 or flash == 1 and value(color) > (214 if motion else 170)):
                 color = LIGHT if value(color) > 90 else energy
             pixels[u, v] = color
     if erode:
@@ -296,20 +318,21 @@ def slash(pixels, phase, energy, extent, height):
     return pixels
 
 
-def animate(base, hovering, energy):
+def animate(base, hovering, energy, motion=None):
     air = 3 if hovering else 0
-    fall = .32 if base.width > 1.15*base.height else 1
+    fall = .32 if motion == "flight" or base.width > 1.15*base.height else 1
     actions = {
-        "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean)
-                 for bob, stretch, lean in [(0, 0, 0), (0, 1, 0), (1, 1, 1), (0, 0, 1)]],
+        "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean, motion=motion, beat=beat)
+                 for bob, stretch, lean, beat in [(0, 0, 0, 0), (0, 1, 0, -2), (1, 1, 1, 0), (0, 0, 1, 2)]],
         "Walk": [pose(base, lift=air+bob, shift=dx, lean=lean, stride=0 if hovering else step,
-                      stretch=-1 if not bob else 0)
-                 for bob, dx, lean, step in [(0, 0, 2, 2), (1, 1, 1, 1), (2, 1, -1, 0),
-                                             (0, 0, -2, -2), (1, -1, -1, -1), (2, 0, 1, 0)]],
-        "Attack": [pose(base, lift=air+dy, shift=dx, stretch=dh, lean=lean, flash=lit, energy=energy)
-                   for dx, dy, dh, lean, lit in [(-1, 0, -2, -1, 0), (-2, 0, -3, -2, 0),
-                                                 (2, 1, 0, 2, 0), (3, 1, 1, 1, 1),
-                                                 (2, 0, -1, 1, 0), (0, 0, 0, 0, 0)]],
+                      stretch=-1 if not bob else 0, motion=motion, beat=beat)
+                 for bob, dx, lean, step, beat in [(0, 0, 2, 2, -3), (1, 1, 1, 1, -2), (2, 1, -1, 0, 1),
+                                                   (0, 0, -2, -2, 3), (1, -1, -1, -1, 2), (2, 0, 1, 0, -1)]],
+        "Attack": [pose(base, lift=air+dy, shift=dx, stretch=dh, lean=lean, flash=lit,
+                        energy=energy, motion=motion, beat=beat)
+                   for dx, dy, dh, lean, lit, beat in [(-1, 0, -2, -1, 0, -2), (-2, 0, -3, -2, 0, -3),
+                                                       (2, 1, 0, 2, 0, 2), (3, 1, 1, 1, 1, 3),
+                                                       (2, 0, -1, 1, 0, 2), (0, 0, 0, 0, 0, 0)]],
         "Hurt": [pose(base, lift=air+1, shift=-2, lean=-2, flash=2, energy=energy),
                  pose(base, lift=air, shift=-2, lean=-2, stretch=-2), pose(base, lift=air, lean=-1)],
         "Faint": [pose(base, lift=dy, tilt=round(tilt*fall), height=scale, erode=fade, energy=energy)
@@ -372,11 +395,16 @@ def process(c, args):
     options.update(previous.get("options", {}))
     options.pop("bodyHeight", None)
     details = options.pop("details", {})
-    for key in options:
-        value = getattr(args, key)
-        if value is not None:
+    for key, value in vars(args).items():
+        if value is not None and (key in options or key in ("motion", "exposure")):
             options[key] = value
     frame = options["frame"]
+    motion = options.get("motion")
+    if motion == "standard":
+        motion = None
+    exposure = options.get("exposure", 1.22)
+    if not .75 <= exposure <= 1.5:
+        raise ValueError("--exposure must be between 0.75 and 1.5")
     if not 24 <= frame <= 128 or frame % 8:
         raise ValueError("--frame must be a multiple of 8 from 24 to 128")
     if not 8 <= options["paletteSize"] <= 32 or options["minPixels"] < 1:
@@ -391,10 +419,11 @@ def process(c, args):
     limit = frame-8 if options["subjectSize"] is None else options["subjectSize"]
     if not 12 <= limit <= frame:
         raise ValueError("--subject-size needs 12..frame")
-    body = downsample(src, limit)
+    highlight = .45 if "exposure" in options else .7
+    body = downsample(src, limit, exposure, highlight)
     energy = (*ImageColor.getrgb(ENERGY[previous.get("palette", "C")]), 255)
     rim = (*(round(v*.59+35) for v in energy[:3]), 255)
-    head = bust(src, options["portraitBox"])
+    head = bust(src, options["portraitBox"], highlight)
     colors = palette_for([body, head], options["paletteSize"])
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
     if details:
@@ -405,7 +434,7 @@ def process(c, args):
     portrait = Image.new("RGBA", (40, 40))
     portrait.paste(face, ((40-face.width)//2, (40-face.height)//2))
     ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
-    sheets, meta = bake(animate(base, c["hovering"], energy), frame)
+    sheets, meta = bake(animate(base, c["hovering"], energy, motion), frame)
     options["bodyHeight"] = base.height
     dest = Path("assets/creatures")/str(c["dex"])
     dest.mkdir(parents=True, exist_ok=True)
@@ -435,6 +464,8 @@ def main():
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
     parser.add_argument("--frame", type=int)
     parser.add_argument("--subject-size", dest="subjectSize", type=int)
+    parser.add_argument("--motion", choices=["feathers", "flight", "necks", "standard"])
+    parser.add_argument("--exposure", type=float)
     parser.add_argument("--palette-size", dest="paletteSize", type=int)
     parser.add_argument("--min-pixels", dest="minPixels", type=int)
     parser.add_argument("--portrait-box", dest="portraitBox", nargs=4, type=float,

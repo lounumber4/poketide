@@ -151,6 +151,31 @@ class Processor(unittest.TestCase):
         self.catalog.write_text(json.dumps(cast), encoding="utf8")
         self.run_cli("--all-bespoke", success=False)
 
+    def test_articulation_and_light(self):
+        self.fixture()
+        self.run_cli("--dex", "17", "--subject-size", "32", "--exposure", "1.01")
+        def frames():
+            with Image.open(self.dest/"Idle.png") as sheet:
+                self.assertEqual(sheet.height, 48)
+                return [sheet.crop((x, 0, x+48, 48)) for x in range(0, sheet.width, 48)]
+        standard = frames()
+        for mode in ("feathers", "flight", "necks"):
+            self.run_cli("--dex", "17", "--motion", mode)
+            current = frames()
+            self.assertEqual(standard[0].tobytes(), current[0].tobytes())
+            for index in (1, 3):
+                self.assertNotEqual(standard[index].tobytes(), current[index].tobytes())
+                feet = (0, 36, 48, 48)
+                self.assertEqual(standard[index].crop(feet).tobytes(), current[index].crop(feet).tobytes())
+            self.validate()
+            before = {p: p.read_bytes() for p in [*self.dest.glob("*.png"), self.catalog]}
+            self.run_cli("--all-bespoke")
+            self.assertEqual(before, {p: p.read_bytes() for p in before})
+        self.run_cli("--dex", "17", "--motion", "standard")
+        self.assertEqual(standard[1].tobytes(), frames()[1].tobytes())
+        self.run_cli("--dex", "17", "--exposure", "0", success=False)
+        self.run_cli("--dex", "17", "--motion", "typo", success=False)
+
     def test_reject_blank_and_invalid_size(self):
         Image.new("RGB", (40, 40), "magenta").save(self.source)
         self.run_cli("--dex", "17", success=False)

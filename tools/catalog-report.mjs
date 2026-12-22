@@ -22,12 +22,12 @@ function checkThemes(){
     const tags=normalize(c.archetype).split(' ')
     assert(rules.some(r=>r.allowed.includes(type))&&tags.includes(type),
       '#'+c.dex+' invalid '+c.colors.join('')+' archetype '+c.archetype+' / '+type)
-    const words=normalize([c.name,c.title,c.archetype,...c.creatureTypes,...c.keywords,
+    const words=normalize([c.slug,c.name,c.title,c.archetype,...c.creatureTypes,...c.keywords,
       c.flavor,c.art.silhouette].join(' ')).split(' ')
     const mentions=term=>term.includes(' ')?words.join(' ').includes(term):
       words.some(w=>w===term||w===term+'s'||term.length>=4&&w.includes(term))
     const dark=c.colors.includes('B')
-    const forbidden=[...rules.flatMap(r=>r.forbidden),...dark?[]:themes.horror]
+    const forbidden=[...rules.flatMap(r=>r.forbidden),...(dark?[]:themes.horror)]
     for(const term of forbidden){
       if(term==='gargoyl'&&c.colors[0]==='C'&&c.creatureTypes.includes('Construct'))continue
       assert(!mentions(term),'#'+c.dex+' '+c.name+' forbidden theme '+term)

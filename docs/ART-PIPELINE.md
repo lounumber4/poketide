@@ -12,7 +12,7 @@ Use Python 3.12 with Pillow and Node 24. Run from the repo root. Single-dex mode
 
 ```sh
 python tools/process-sprite.py --dex 1 --preview
-python tools/process-sprite.py --dex 1 --frame 48 --subject-size 36 --palette-size 30 --outline --portrait-box 0.29 0.035 0.705 0.46 --preview
+python tools/process-sprite.py --dex 1 --frame 48 --subject-size 38 --palette-size 32 --outline --portrait-box 0.392 0.08 0.67 0.36 --motion feathers --exposure 0.98 --preview
 python tools/process-sprite.py --all-bespoke --preview
 npm run build
 npm run test
@@ -30,6 +30,10 @@ For fine adjustments, add `art.options.details.body` or `art.options.details.por
 
 The five single-row actions use foot-relative coordinates. Ground stride alternates the lower halves. Flying bodies bob and lean. Two wind-up beats lead into a lunge and a three-frame coloured crescent. Hurt lights the fill and leaves the ink intact. Faint slumps, tips and sheds sparks above a held body. Broad beasts tip less to keep the head above the ground. The game uses the authored Hurt and Faint cells without a second white overlay.
 
+For sunlit art, `--exposure` (0.75–1.5) gives the centre of each sampled pixel more weight than the highlight, then scales the lit body colours. The portrait uses the same sampling weight at a fixed exposure of 1.06. Leaving the option absent keeps the original highlight bias and 1.22 body exposure. Compare bright armour and the small gaps between heads before placing accents.
+
+Choose `--motion feathers` for an upright figure with wings trailing left, `flight` for a low winged quadruped with a tail, or `necks` for three staggered heads with the tallest at centre. The wing offset diminishes at the shoulder. The outside heads lean against the middle head. Both leave the feet alone. These presets assume the same anatomy and framing as the three starters. Use `--motion standard` for a neutral pose. Check every Idle, Walk and Attack frame for seams after changing the framing.
+
 ## Review before commit
 
 1. Inspect `artifacts/previews/<slug>.png` at 100%. Check the native strips, enlarged portrait and 4× checker rows. Compare the printed pixel counts, silhouette bounds, palette and anchor. Check for a smooth loop, a readable attack and an intact last Faint image.
@@ -43,7 +47,7 @@ Review 10 remaining starter families in colour groups, 30 creatures. Extend the 
 
 ## Pilot findings and evidence
 
-Review the [five source decisions](../art-raw/README.md), [action strips](art/m2-gothic-showcase.png) and [battle](art/m2-gothic-ingame.png). Keep empty space around every extremity. Separate weapons, books and fingers from the body with gaps wide enough to survive a 34–37 px reduction. Budget distinct drawings for wing joints, a changing weapon angle and independent footfalls. One source pose limits all three.
+Review the [five source decisions](../art-raw/README.md), [action strips](art/m2-classic-showcase.png) and [Sunlit Plains battle](art/m2-classic-ingame.png). Keep empty space around every extremity. Separate weapons, wings and heads with gaps wide enough to survive a 35–38 px reduction. Budget distinct drawings for folding wings, a changing weapon angle and independent footfalls. One source pose limits all three.
 
 Run `node tools/pilot-captures.mjs` with local headless Chrome. It checks mirrored pixels and vertical facing, then captures one live encounter per plane and a 48 px strip layout. The harness seeds enemy selection, applies two rewards through the level-up system, advances the clock to 164 seconds, spawns ranks and steps the game at 60 ticks per second. The game supplies the casts, hits, drops, numbers and HUD. The encounter is staged for legibility and cannot establish full-run balance.
 

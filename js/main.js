@@ -35,16 +35,18 @@ G.UI = (() => {
   function portrait(parent,c,scale=1) {
     const cv=element('canvas',parent)
     cv.width=96; cv.height=96
-    previews.push({cv,anim:new G.Sprites.Animator(c.dex,scale,save.foil.includes(c.dex))})
+    // Leave room for the Seraph's highest wing beat in the 96 px preview.
+    const foot=c.art.source==='bespoke' ? 88 : 81
+    previews.push({cv,foot,anim:new G.Sprites.Animator(c.dex,scale,save.foil.includes(c.dex))})
   }
   function animate(dt) {
-    for(const {cv,anim} of previews){
+    for(const {cv,foot,anim} of previews){
       const ctx=cv.getContext('2d')
       ctx.clearRect(0,0,96,96)
       ctx.imageSmoothingEnabled=false
       anim.update(dt)
-      G.Sprites.drawShadow(ctx,anim.dex,48,81)
-      anim.draw(ctx,48,81,{color:G.U.TYPE_COLOR[G.getCreature(anim.dex).types[0]]})
+      G.Sprites.drawShadow(ctx,anim.dex,48,Math.min(foot,85),anim.scale)
+      anim.draw(ctx,48,foot,{color:G.U.TYPE_COLOR[G.getCreature(anim.dex).types[0]]})
     }
   }
   function balance(parent) {element('p',parent,'✦ '+save.shards+' Mana Shards','gold')}

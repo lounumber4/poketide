@@ -71,7 +71,7 @@ function showcase(){
     i+i{transform:scaleX(-1)}
     .turn{background:#272633}
   </style>
-  <header><h1>ManaTide &nbsp; / &nbsp; Gothic bestiary</h1>
+  <header><h1>ManaTide &nbsp; / &nbsp; Champions of the Five</h1>
   <div><p>Five champions &nbsp; · &nbsp; 120 frames &nbsp; · &nbsp; 5 actions</p>
   <small>48 × 48 cells &nbsp; / &nbsp; 2× strips &nbsp; / &nbsp; frame holds in ticks at 60 Hz</small></div></header>
   ${pilots.map(panel).join('')}</html>`
@@ -81,7 +81,7 @@ await browser(async({send,evaluate,wait})=>{
   const size=(width,height,deviceScaleFactor=2)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor,mobile:false})
   async function capture(name,proof=false){
     const {data}=await send('Page.captureScreenshot',{format:'png',fromSurface:true})
-    const file='m2-gothic-'+name+'.png',path='artifacts/'+file
+    const file='m2-classic-'+name+'.png',path='artifacts/'+file
     const bytes=Buffer.from(data,'base64')
     writeFileSync(path,bytes)
     if(!proof){
@@ -119,13 +119,13 @@ await browser(async({send,evaluate,wait})=>{
   // The harness controls the initial encounter and the clock. The live game
   // generates every damage number, drop, cast and sprite via its normal loop.
   const runs=[
-    ['plains',1,'chancel-keys','bell-relay',1.08,1561],
+    ['plains',1,'chancel-keys','bell-relay',1.08,1561,-1],
     ['tides',3,'borrowed-moons','sleet-shuttle',1.25,1737],
     ['bog',5,'borrowed-moons','debt-needle',1.01,1886],
-    ['peaks',7,'borrowed-moons','cracklewire',1.035,2052],
+    ['peaks',7,'borrowed-moons','cracklewire',1.035,2052,-1],
     ['wilds',9,'borrowed-moons','burr-lance',1.12,2220]
   ]
-  for(const [id,dex,orbit,spell,elapsed,seed] of runs){
+  for(const [id,dex,orbit,spell,elapsed,seed,direction=1] of runs){
     await size(1440,912)
     const state=await evaluate(`(async()=>{
       const plane=G.Regions.BY.${id}
@@ -155,7 +155,9 @@ await browser(async({send,evaluate,wait})=>{
           for(let i=0;i<n;i++){
             const a=i*2*Math.PI/n+radius*.02
             const r=radius+Math.random()*27
-            const x=Math.cos(a)*r*1.13,y=Math.sin(a)*r*.81
+            // Approach from either side of the road to keep the initial
+            // chain cast from hiding the champion behind its own beam.
+            const x=Math.cos(a)*r*1.13,y=Math.sin(a)*r*.81*${direction}
             if(Math.abs(y)>244||Math.abs(x)>429) continue
             G.Spawner.spawn(x,y,tier)
           }
