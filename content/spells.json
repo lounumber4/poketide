@@ -57,7 +57,10 @@
         "size": 1.3,
         "spread": 1.1
       }
-    }
+    },
+    "colors": [
+      "W"
+    ]
   },
   {
     "id": "chapel-oath",
@@ -108,7 +111,10 @@
         "amount": 1.5,
         "stacks": 2
       }
-    }
+    },
+    "colors": [
+      "W"
+    ]
   },
   {
     "id": "bell-relay",
@@ -159,7 +165,10 @@
         "count": 3,
         "radius": 1.2
       }
-    }
+    },
+    "colors": [
+      "W"
+    ]
   },
   {
     "id": "rimewake",
@@ -212,7 +221,10 @@
         "radius": 1.2,
         "cd": 0.85
       }
-    }
+    },
+    "colors": [
+      "U"
+    ]
   },
   {
     "id": "foam-spiral",
@@ -267,7 +279,10 @@
         "dmg": 1.6,
         "pierce": 1
       }
-    }
+    },
+    "colors": [
+      "U"
+    ]
   },
   {
     "id": "skyshells",
@@ -321,7 +336,10 @@
         "dmg": 1.7,
         "radius": 1.15
       }
-    }
+    },
+    "colors": [
+      "U"
+    ]
   },
   {
     "id": "murk-siphon",
@@ -375,7 +393,10 @@
         "count": 3,
         "radius": 1.2
       }
-    }
+    },
+    "colors": [
+      "B"
+    ]
   },
   {
     "id": "mire-choir",
@@ -425,7 +446,10 @@
         "dmg": 1.8,
         "radius": 1.35
       }
-    }
+    },
+    "colors": [
+      "B"
+    ]
   },
   {
     "id": "inkfoot",
@@ -477,7 +501,10 @@
         "radius": 1.25,
         "dur": 1.3
       }
-    }
+    },
+    "colors": [
+      "B"
+    ]
   },
   {
     "id": "kiln-spark",
@@ -537,7 +564,10 @@
         "size": 1.3,
         "spread": 1.1
       }
-    }
+    },
+    "colors": [
+      "R"
+    ]
   },
   {
     "id": "coal-fan",
@@ -593,7 +623,10 @@
         "count": 4,
         "pierce": 1
       }
-    }
+    },
+    "colors": [
+      "R"
+    ]
   },
   {
     "id": "flashstride",
@@ -645,7 +678,10 @@
         "radius": 1.25,
         "cd": 0.8
       }
-    }
+    },
+    "colors": [
+      "R"
+    ]
   },
   {
     "id": "briar-loop",
@@ -700,11 +736,14 @@
         "radius": 1.2,
         "size": 1.2
       }
-    }
+    },
+    "colors": [
+      "G"
+    ]
   },
   {
     "id": "rootsnare",
-    "name": "Rootsnare",
+    "name": "Burr Knot",
     "color": "G",
     "learn": [
       "G"
@@ -752,7 +791,10 @@
         "count": 2,
         "radius": 1.25
       }
-    }
+    },
+    "colors": [
+      "G"
+    ]
   },
   {
     "id": "budwatch",
@@ -807,7 +849,10 @@
         "count": 1,
         "rate": 0.8
       }
-    }
+    },
+    "colors": [
+      "G"
+    ]
   },
   {
     "id": "flint-sweep",
@@ -859,7 +904,10 @@
         "radius": 1.3,
         "arc": 9
       }
-    }
+    },
+    "colors": [
+      "C"
+    ]
   },
   {
     "id": "vaultfall",
@@ -911,7 +959,10 @@
         "count": 2,
         "radius": 1.2
       }
-    }
+    },
+    "colors": [
+      "C"
+    ]
   },
   {
     "id": "prism-post",
@@ -924,13 +975,14 @@
     "desc": "Raise a prism that fires on its own.",
     "params": {
       "cd": 3.5,
-      "dmg": 15,
-      "rate": 0.55,
+      "dmg": 13,
+      "rate": 0.6,
       "dur": 6,
       "count": 1,
-      "range": 300,
+      "range": 330,
       "speed": 300,
-      "size": 7
+      "size": 7,
+      "pierce": 1
     },
     "ladder": [
       {
@@ -965,6 +1017,1584 @@
         "dmg": 1.8,
         "count": 1,
         "rate": 0.8
+      }
+    },
+    "colors": [
+      "C"
+    ]
+  },
+  {
+    "id": "vowcleaver",
+    "name": "Vowcleaver",
+    "color": "W",
+    "colors": [
+      "W"
+    ],
+    "learn": [
+      "W"
+    ],
+    "kind": "melee",
+    "desc": "Sweep attackers aside and mend small wounds.",
+    "params": {
+      "cd": 0.5,
+      "dmg": 16,
+      "radius": 72,
+      "arc": 2.13,
+      "knock": 65,
+      "drain": 0.35
+    },
+    "ladder": [
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "+25% range",
+        "m": {
+          "radius": 1.25
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "Hits in 360° and +50% damage",
+        "m": {
+          "arc": 9,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Golden Transept",
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.3,
+        "arc": 9
+      }
+    }
+  },
+  {
+    "id": "chancel-keys",
+    "name": "Chancel Keys",
+    "color": "W",
+    "colors": [
+      "W"
+    ],
+    "learn": [
+      "W"
+    ],
+    "kind": "orbit",
+    "desc": "Keys turn in a tight defensive ring.",
+    "params": {
+      "cd": 0.26,
+      "dmg": 14,
+      "count": 3,
+      "radius": 58,
+      "speed": 3.1,
+      "size": 8,
+      "knock": 45
+    },
+    "ladder": [
+      {
+        "t": "+1 orb",
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": "+55% damage",
+        "m": {
+          "dmg": 1.55
+        }
+      },
+      {
+        "t": "+25% radius and spins faster",
+        "m": {
+          "radius": 1.25,
+          "speed": 1.35
+        }
+      },
+      {
+        "t": "+1 orb and +55% damage",
+        "m": {
+          "count": 1,
+          "dmg": 1.55
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Ninefold Lock",
+      "mods": {
+        "count": 2,
+        "dmg": 1.7,
+        "radius": 1.15
+      }
+    }
+  },
+  {
+    "id": "noon-stitch",
+    "name": "Noon Stitch",
+    "color": "W",
+    "colors": [
+      "W"
+    ],
+    "learn": [
+      "W"
+    ],
+    "kind": "beam",
+    "desc": "Sew a line of light through foes to heal.",
+    "params": {
+      "cd": 0.95,
+      "dmg": 18,
+      "radius": 220,
+      "width": 26,
+      "drain": 0.6
+    },
+    "ladder": [
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "+30% range and width",
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+50% damage",
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Sunspool",
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "sleet-shuttle",
+    "name": "Sleet Shuttle",
+    "color": "U",
+    "colors": [
+      "U"
+    ],
+    "learn": [
+      "U"
+    ],
+    "kind": "projectile",
+    "desc": "A quick sliver of ice pins the front rank.",
+    "params": {
+      "cd": 0.44,
+      "dmg": 13,
+      "speed": 380,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 1,
+      "life": 1.5,
+      "size": 6,
+      "slow": 0.55
+    },
+    "ladder": [
+      {
+        "t": "+1 projectile",
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+1 projectile and +1 pierce",
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Winter Loom",
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "glass-shoal",
+    "name": "Glass Shoal",
+    "color": "U",
+    "colors": [
+      "U"
+    ],
+    "learn": [
+      "U"
+    ],
+    "kind": "cone",
+    "desc": "Fan out a school of biting icefish.",
+    "params": {
+      "cd": 0.7,
+      "dmg": 6,
+      "count": 7,
+      "arc": 1.1,
+      "speed": 380,
+      "life": 0.52,
+      "size": 6,
+      "pierce": 1,
+      "slow": 0.45
+    },
+    "ladder": [
+      {
+        "t": "+3 shots",
+        "m": {
+          "count": 3
+        }
+      },
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "+30% range",
+        "m": {
+          "life": 1.3
+        }
+      },
+      {
+        "t": "+3 shots and +1 pierce",
+        "m": {
+          "count": 3,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Shoal of Mirrors",
+      "mods": {
+        "dmg": 1.7,
+        "count": 4,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "fjord-knot",
+    "name": "Fjord Knot",
+    "color": "U",
+    "colors": [
+      "U"
+    ],
+    "learn": [
+      "U"
+    ],
+    "kind": "mine",
+    "desc": "Tie a knot of frost beneath your feet.",
+    "params": {
+      "cd": 1.1,
+      "dmg": 15,
+      "count": 2,
+      "radius": 66,
+      "dur": 8,
+      "slow": 0.7
+    },
+    "ladder": [
+      {
+        "t": "+1 mine",
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": "+50% damage",
+        "m": {
+          "dmg": 1.5
+        }
+      },
+      {
+        "t": "+30% blast radius",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "+1 mine and -25% cooldown",
+        "m": {
+          "count": 1,
+          "cd": 0.75
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Frozen Anchorage",
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "radius": 1.25
+      }
+    }
+  },
+  {
+    "id": "ribwheel",
+    "name": "Ribwheel",
+    "color": "B",
+    "colors": [
+      "B"
+    ],
+    "learn": [
+      "B"
+    ],
+    "kind": "nova",
+    "desc": "Fling splinters of poisoned bone in all directions.",
+    "params": {
+      "cd": 1,
+      "dmg": 8,
+      "speed": 210,
+      "count": 9,
+      "pierce": 0,
+      "life": 1.3,
+      "size": 8,
+      "poison": 1
+    },
+    "ladder": [
+      {
+        "t": "+4 projectiles",
+        "m": {
+          "count": 4
+        }
+      },
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+4 projectiles and +1 pierce",
+        "m": {
+          "count": 4,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Marrow Carnival",
+      "mods": {
+        "count": 6,
+        "dmg": 1.6,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "debt-needle",
+    "name": "Debt Needle",
+    "color": "B",
+    "colors": [
+      "B"
+    ],
+    "learn": [
+      "B"
+    ],
+    "kind": "projectile",
+    "desc": "Steal life with a dart that may finish its prey.",
+    "params": {
+      "cd": 0.51,
+      "dmg": 16,
+      "speed": 350,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 1,
+      "life": 1.5,
+      "size": 6,
+      "drain": 0.7,
+      "execute": 0.04
+    },
+    "ladder": [
+      {
+        "t": "+1 projectile",
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+1 projectile and +1 pierce",
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Final Invoice",
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "widowglass",
+    "name": "Widowglass",
+    "color": "B",
+    "colors": [
+      "B"
+    ],
+    "learn": [
+      "B"
+    ],
+    "kind": "beam",
+    "desc": "Venom streaks a narrow ray that punishes afflictions.",
+    "params": {
+      "cd": 1.1,
+      "dmg": 20,
+      "radius": 220,
+      "width": 24,
+      "poison": 1,
+      "hex": 1.45
+    },
+    "ladder": [
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "+30% range and width",
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+50% damage",
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Mourning Window",
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "cracklewire",
+    "name": "Cracklewire",
+    "color": "R",
+    "colors": [
+      "R"
+    ],
+    "learn": [
+      "R"
+    ],
+    "kind": "chain",
+    "desc": "Send fire skipping along a row of foes.",
+    "params": {
+      "cd": 0.95,
+      "dmg": 16,
+      "count": 5,
+      "radius": 124,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": "+2 jumps",
+        "m": {
+          "count": 2
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+2 jumps and +40% damage",
+        "m": {
+          "count": 2,
+          "dmg": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Copper Tempest",
+      "mods": {
+        "dmg": 1.7,
+        "count": 3,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "slag-peal",
+    "name": "Slag Peal",
+    "color": "R",
+    "colors": [
+      "R"
+    ],
+    "learn": [
+      "R"
+    ],
+    "kind": "meteor",
+    "desc": "Hammer the ground with molten slag.",
+    "params": {
+      "cd": 1.4,
+      "dmg": 29,
+      "count": 2,
+      "radius": 60,
+      "knock": 80,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": "+1 meteor",
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "+30% radius",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "+2 meteors and -20% cooldown",
+        "m": {
+          "count": 2,
+          "cd": 0.8
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Bellows of Ruin",
+      "mods": {
+        "dmg": 1.7,
+        "count": 2,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "caldera-skirt",
+    "name": "Caldera Skirt",
+    "color": "R",
+    "colors": [
+      "R"
+    ],
+    "learn": [
+      "R"
+    ],
+    "kind": "nova",
+    "desc": "Unfurl a burning circle of sparks.",
+    "params": {
+      "cd": 0.92,
+      "dmg": 10,
+      "speed": 250,
+      "count": 8,
+      "pierce": 0,
+      "life": 1.3,
+      "size": 8,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": "+4 projectiles",
+        "m": {
+          "count": 4
+        }
+      },
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+4 projectiles and +1 pierce",
+        "m": {
+          "count": 4,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Mountain Unbound",
+      "mods": {
+        "count": 6,
+        "dmg": 1.6,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "ramroot",
+    "name": "Ramroot",
+    "color": "G",
+    "colors": [
+      "G"
+    ],
+    "learn": [
+      "G"
+    ],
+    "kind": "melee",
+    "desc": "A broad sweep of roots shoves attackers away.",
+    "params": {
+      "cd": 0.5,
+      "dmg": 17,
+      "radius": 60,
+      "arc": 2.4,
+      "knock": 105
+    },
+    "ladder": [
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "+25% range",
+        "m": {
+          "radius": 1.25
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "Hits in 360° and +50% damage",
+        "m": {
+          "arc": 9,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Greatwood Heave",
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.3,
+        "arc": 9
+      }
+    }
+  },
+  {
+    "id": "pack-chorus",
+    "name": "Pack Chorus",
+    "color": "G",
+    "colors": [
+      "G"
+    ],
+    "learn": [
+      "G"
+    ],
+    "kind": "aura",
+    "desc": "A low howl makes space for the pack.",
+    "params": {
+      "cd": 0.55,
+      "dmg": 11,
+      "radius": 84,
+      "knock": 54
+    },
+    "ladder": [
+      {
+        "t": "+30% radius",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "Hits 40% more often",
+        "m": {
+          "cd": 0.7
+        }
+      },
+      {
+        "t": "+30% radius and +50% damage",
+        "m": {
+          "radius": 1.3,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Hundred Throats",
+      "mods": {
+        "dmg": 1.8,
+        "radius": 1.35
+      }
+    }
+  },
+  {
+    "id": "burr-lance",
+    "name": "Burr Lance",
+    "color": "G",
+    "colors": [
+      "G"
+    ],
+    "learn": [
+      "G"
+    ],
+    "kind": "projectile",
+    "desc": "Drive a heavy thorn through two ranks.",
+    "params": {
+      "cd": 0.55,
+      "dmg": 17,
+      "speed": 350,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 2,
+      "life": 1.5,
+      "size": 6,
+      "knock": 50
+    },
+    "ladder": [
+      {
+        "t": "+1 projectile",
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+1 projectile and +1 pierce",
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Briar Stampede",
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "axis-chisel",
+    "name": "Axis Chisel",
+    "color": "C",
+    "colors": [
+      "C"
+    ],
+    "learn": [
+      "C"
+    ],
+    "kind": "beam",
+    "desc": "Score a long line through the horde.",
+    "params": {
+      "cd": 1.1,
+      "dmg": 24,
+      "radius": 245,
+      "width": 22
+    },
+    "ladder": [
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "+30% range and width",
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+50% damage",
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "World Lathe",
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "borrowed-moons",
+    "name": "Borrowed Moons",
+    "color": "C",
+    "colors": [
+      "C"
+    ],
+    "learn": [
+      "C"
+    ],
+    "kind": "orbit",
+    "desc": "Massive beads turn in a wide orbit.",
+    "params": {
+      "cd": 0.26,
+      "dmg": 16,
+      "count": 3,
+      "radius": 92,
+      "speed": 2.3,
+      "size": 10
+    },
+    "ladder": [
+      {
+        "t": "+1 orb",
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": "+55% damage",
+        "m": {
+          "dmg": 1.55
+        }
+      },
+      {
+        "t": "+25% radius and spins faster",
+        "m": {
+          "radius": 1.25,
+          "speed": 1.35
+        }
+      },
+      {
+        "t": "+1 orb and +55% damage",
+        "m": {
+          "count": 1,
+          "dmg": 1.55
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Distant Orrery",
+      "mods": {
+        "count": 2,
+        "dmg": 1.7,
+        "radius": 1.15
+      }
+    }
+  },
+  {
+    "id": "harbour-sutra",
+    "name": "Harbour Sutra",
+    "color": "W",
+    "colors": [
+      "W",
+      "U"
+    ],
+    "learn": [
+      "W",
+      "U"
+    ],
+    "kind": "projectile",
+    "desc": "Restorative ice needles slow each foe they pierce.",
+    "params": {
+      "cd": 0.44,
+      "dmg": 12,
+      "speed": 350,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 2,
+      "life": 1.5,
+      "size": 6,
+      "drain": 0.45,
+      "slow": 0.5
+    },
+    "ladder": [
+      {
+        "t": "+1 projectile",
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+1 projectile and +1 pierce",
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Quiet Breakwater",
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "drowned-letters",
+    "name": "Drowned Letters",
+    "color": "U",
+    "colors": [
+      "U",
+      "B"
+    ],
+    "learn": [
+      "U",
+      "B"
+    ],
+    "kind": "chain",
+    "desc": "Chill a chain of foes and draw life from each.",
+    "params": {
+      "cd": 0.95,
+      "dmg": 16,
+      "count": 4,
+      "radius": 140,
+      "slow": 0.45,
+      "drain": 0.65
+    },
+    "ladder": [
+      {
+        "t": "+2 jumps",
+        "m": {
+          "count": 2
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+2 jumps and +40% damage",
+        "m": {
+          "count": 2,
+          "dmg": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Undertow Script",
+      "mods": {
+        "dmg": 1.7,
+        "count": 3,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "pyre-grin",
+    "name": "Pyre Grin",
+    "color": "B",
+    "colors": [
+      "B",
+      "R"
+    ],
+    "learn": [
+      "B",
+      "R"
+    ],
+    "kind": "cone",
+    "desc": "A burning fan can execute lesser foes.",
+    "params": {
+      "cd": 0.7,
+      "dmg": 7,
+      "count": 7,
+      "arc": 1.08,
+      "speed": 380,
+      "life": 0.42,
+      "size": 6,
+      "pierce": 1,
+      "burn": 1,
+      "execute": 0.035
+    },
+    "ladder": [
+      {
+        "t": "+3 shots",
+        "m": {
+          "count": 3
+        }
+      },
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "+30% range",
+        "m": {
+          "life": 1.3
+        }
+      },
+      {
+        "t": "+3 shots and +1 pierce",
+        "m": {
+          "count": 3,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Last Ovation",
+      "mods": {
+        "dmg": 1.7,
+        "count": 4,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "flintstamp",
+    "name": "Flintstamp",
+    "color": "R",
+    "colors": [
+      "R",
+      "G"
+    ],
+    "learn": [
+      "R",
+      "G"
+    ],
+    "kind": "meteor",
+    "desc": "Flaming boulders blast foes apart.",
+    "params": {
+      "cd": 1.4,
+      "dmg": 30,
+      "count": 2,
+      "radius": 57,
+      "knock": 106,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": "+1 meteor",
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "+30% radius",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "+2 meteors and -20% cooldown",
+        "m": {
+          "count": 2,
+          "cd": 0.8
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Ridgebreaker Song",
+      "mods": {
+        "dmg": 1.7,
+        "count": 2,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "clover-refuge",
+    "name": "Clover Refuge",
+    "color": "G",
+    "colors": [
+      "G",
+      "W"
+    ],
+    "learn": [
+      "G",
+      "W"
+    ],
+    "kind": "aura",
+    "desc": "Healing pulses drive trespassers out of your garden.",
+    "params": {
+      "cd": 0.55,
+      "dmg": 9,
+      "radius": 80,
+      "drain": 0.55,
+      "knock": 65
+    },
+    "ladder": [
+      {
+        "t": "+30% radius",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "Hits 40% more often",
+        "m": {
+          "cd": 0.7
+        }
+      },
+      {
+        "t": "+30% radius and +50% damage",
+        "m": {
+          "radius": 1.3,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Meadow Citadel",
+      "mods": {
+        "dmg": 1.8,
+        "radius": 1.35
+      }
+    }
+  },
+  {
+    "id": "bone-tithe",
+    "name": "Bone Tithe",
+    "color": "W",
+    "colors": [
+      "W",
+      "B"
+    ],
+    "learn": [
+      "W",
+      "B"
+    ],
+    "kind": "melee",
+    "desc": "Drain on hit and gain a brief 8% guard.",
+    "params": {
+      "cd": 0.5,
+      "dmg": 15,
+      "radius": 60,
+      "arc": 2.13,
+      "knock": 32,
+      "drain": 0.55,
+      "guard": 0.08
+    },
+    "ladder": [
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "+25% range",
+        "m": {
+          "radius": 1.25
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "Hits in 360° and +50% damage",
+        "m": {
+          "arc": 9,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Ivory Dividend",
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.3,
+        "arc": 9
+      }
+    }
+  },
+  {
+    "id": "quenchline",
+    "name": "Quenchline",
+    "color": "U",
+    "colors": [
+      "U",
+      "R"
+    ],
+    "learn": [
+      "U",
+      "R"
+    ],
+    "kind": "beam",
+    "desc": "A jet of hot glass burns and chills.",
+    "params": {
+      "cd": 1.1,
+      "dmg": 17,
+      "radius": 230,
+      "width": 30,
+      "slow": 0.5,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "+30% range and width",
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+50% damage",
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Tempest Crucible",
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "mould-supper",
+    "name": "Mould Supper",
+    "color": "B",
+    "colors": [
+      "B",
+      "G"
+    ],
+    "learn": [
+      "B",
+      "G"
+    ],
+    "kind": "mine",
+    "desc": "Venomous tubers restore life when they burst.",
+    "params": {
+      "cd": 1.2,
+      "dmg": 18,
+      "count": 2,
+      "radius": 63,
+      "dur": 8,
+      "poison": 1,
+      "drain": 0.8
+    },
+    "ladder": [
+      {
+        "t": "+1 mine",
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": "+50% damage",
+        "m": {
+          "dmg": 1.5
+        }
+      },
+      {
+        "t": "+30% blast radius",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "+1 mine and -25% cooldown",
+        "m": {
+          "count": 1,
+          "cd": 0.75
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Banquet Below",
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "radius": 1.25
+      }
+    }
+  },
+  {
+    "id": "pennon-rush",
+    "name": "Pennon Rush",
+    "color": "R",
+    "colors": [
+      "R",
+      "W"
+    ],
+    "learn": [
+      "R",
+      "W"
+    ],
+    "kind": "dash",
+    "desc": "A swift charge restores health on impact.",
+    "params": {
+      "cd": 0.75,
+      "dmg": 17,
+      "radius": 120,
+      "width": 40,
+      "knock": 55,
+      "drain": 1
+    },
+    "ladder": [
+      {
+        "t": "+40% damage",
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": "+30% distance",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "-25% cooldown",
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": "+60% damage and wider",
+        "m": {
+          "dmg": 1.6,
+          "width": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Triumph Lap",
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.25,
+        "cd": 0.8
+      }
+    }
+  },
+  {
+    "id": "tanglefin",
+    "name": "Tanglefin",
+    "color": "G",
+    "colors": [
+      "G",
+      "U"
+    ],
+    "learn": [
+      "G",
+      "U"
+    ],
+    "kind": "boomerang",
+    "desc": "Returning fronds slow their prey on both passes.",
+    "params": {
+      "cd": 0.9,
+      "dmg": 9,
+      "speed": 330,
+      "count": 2,
+      "spread": 0.38,
+      "radius": 210,
+      "size": 6,
+      "slow": 0.55
+    },
+    "ladder": [
+      {
+        "t": "+1 boomerang",
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": "+45% damage",
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": "+30% range",
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": "+1 boomerang and +40% damage",
+        "m": {
+          "count": 1,
+          "dmg": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": "Winter Canopy",
+      "mods": {
+        "dmg": 1.8,
+        "count": 1,
+        "radius": 1.2,
+        "size": 1.2
       }
     }
   }

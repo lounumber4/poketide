@@ -43,6 +43,7 @@ G.Player = class {
     const next=this.chain[this.chain.indexOf(this.dex)+1]
     if(next && this.level>=4*(this.chain.indexOf(this.dex)+1)){
       this.form(next)
+      if(!G.DB.save.owned.includes(next)) G.DB.save.owned.push(next)
       G.Eco.count('ascensions')
       G.FX.sheet(this.x,this.y,'evo')
     } else G.FX.sheet(this.x,this.y,'levelup')
@@ -61,8 +62,9 @@ G.Player = class {
     if(source && this.S.thorns) G.RunItems.itemHit(this,source,this.S.thorns,'thorn-helm','#ffa27b')
   }
   guard(m) {
-    if(this.buffs.length>=m.stacks) this.buffs.shift()
-    this.buffs.push({left:m.dur,amount:m.amount})
+    const same=this.buffs.filter(b=>b.id===m.id)
+    if(same.length>=m.stacks) this.buffs.splice(this.buffs.indexOf(same[0]),1)
+    this.buffs.push({id:m.id,left:m.dur,amount:m.amount})
     this.refreshGuard()
   }
   refreshGuard() {

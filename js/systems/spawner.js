@@ -1,13 +1,14 @@
 G.Spawner = {
+  ROLE_CAP:{healer:3,shielder:3,summoner:3},
   spawn(x,y,tier,minor=false,boss=null){
     const list=G.EnemyMgr.list
     if(list.length>=120 && !boss) return
-    const pool=G.Enemies.tiers[tier]
-    const local=pool.filter(c=>c.planes.includes(G.Game.st.plane.id))
-    const eligible=boss?G.DEX.filter(c=>c.bst>=boss.bst[0] && c.bst<=boss.bst[1]):[]
-    const c=G.U.pick(eligible.length?eligible:local.length && Math.random()<.32?local:pool)
+    const local=G.Enemies.enemies[G.Game.st.plane.id]
+    const pool=boss?local.bosses[G.Enemies.BOSS_SLOTS.indexOf(boss)]:local.tiers[tier]
+    const c=G.getCreature(G.U.pick(pool))
     const e=new G.Enemy(c,x,y,boss||G.Enemies.TIERS[tier],!!boss)
-    if(minor || (!boss && list.filter(o=>o.role===c.role).length>=3)) e.role='chase'
+    const cap=this.ROLE_CAP[c.role]??(boss?Infinity:3)
+    if(minor || list.filter(o=>!o.dead&&o.role===c.role).length>=cap) e.role='chase'
     if(e.role==='tank') { e.maxHp*=1.4; e.hp=e.maxHp; e.speed*=.8 }
     list.push(e)
     return e

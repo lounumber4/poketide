@@ -36,7 +36,7 @@ Replace the files and change the art object in creatures.json before running a g
 
 Use one positive duration per frame. An optional `art.foil` map has the same structure as sheets and requires its own portrait. Supply matching animation names. Foil files are never generated. The renderer can show a silhouette while a portrait is unavailable. A missing declared file still fails validation.
 
-For generated art choose source `placeholder`, size `small` or `large`, a palette ID and one of fox, sentinel, ray, drake, wisp, oracle, raptor, brute, stag or ancient. The generator skips bespoke records entirely. Remove any superseded image files when changing sets. Document the creator, usage rights, edits and source of replacement assets separately. The generated manifest describes only files produced by the two local scripts.
+For generated art choose source `placeholder`, size `small` or `large`, the primary palette ID and a silhouette. Available shapes are fox, sentinel, ray, drake, wisp, oracle, raptor, brute, stag, ancient, knight, mage, skull, imp, mer, bird, bat, horse, lion, spider, shell, hydra, serpent, titan and colossus. The generator skips bespoke records entirely. Remove superseded files when changing sets. Document the creator, usage rights, edits and source of replacement assets separately.
 
 ## Review
 

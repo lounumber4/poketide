@@ -1,4 +1,6 @@
 import {readFileSync} from 'node:fs'
+import {budget} from './budget.mjs'
+export const pairs='WU UB BR RG GW WB UR BG RW GU'.split(' ')
 const ids=[...'WUBRGC']
 const hex=v=>/^#[0-9a-f]{6}$/i.test(v)
 const text=v=>typeof v==='string' && v.trim().length>0
@@ -14,7 +16,7 @@ const kinds={
   chain:'count radius', mine:'count radius dur', meteor:'count radius', turret:'rate range speed size count dur',
   dash:'radius width', trail:'radius dur', cone:'count arc speed life size'
 }
-const roles='chase charger ranged tank healer shielder bomber summoner beamer zoner fan jumper'.split(' ')
+export const roles='chase charger ranged tank healer shielder bomber summoner beamer zoner fan jumper'.split(' ')
 const statKeys='dmg atkSpd spd area dur critDmg gold xp pickup heal hpPct cdr reduce orbCost contactLess crit luck dodge armor regen hp proj thorns lifesteal burn poison slow stun choices'.split(' ')
 const hooks='levels revive superDmg calm reserve smoke sash restore unripe burnBlast slowBlast barb reaper'.split(' ')
 const icons='heart fist boot clock shield sprout magnet book coin cards star up ban spark flag vault'.split(' ')
@@ -24,7 +26,7 @@ export function load(){
     try{return JSON.parse(readFileSync(file,'utf8'))}
     catch(e){throw Error(file+' '+e.message)}
   }
-  const colors=read('colors'), creatures=read('creatures'), spells=read('spells')
+  const {colors,guilds}=read('colors'), creatures=read('creatures'), spells=read('spells')
   const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes')
   const {planes,startOpen,unlockLevels,waves}=world
   function require(ok,file,id,field) {
@@ -73,15 +75,25 @@ export function load(){
     const edges=i===5?[]:[ids[(i+1)%5],ids[(i+2)%5]]
     check(c.strong && Object.keys(c.strong).length===edges.length && edges.every(id=>text(c.strong[id])),'strong edges')
   })
+  require(list(guilds,g=>pairs.includes(g?.id)&&text(g.name)&&text(g.motto)&&text(g.mechanic)) &&
+    guilds.length===pairs.length && unique(guilds.map(g=>g.id)) && unique(guilds.map(g=>g.name)),'colors','guilds','ten distinct pairs, names, mottos and mechanics')
+  const spellNames=spells.flatMap(s=>[s.name,s.ascended?.name])
+  require(unique(spellNames),'spells','root','unique base and ascended names')
   rows('spells',spells,(s,check)=>{
-    check(ids.includes(s.color)&&list(s.learn,x=>ids.includes(x)),'color / learn')
+    check(list(s.colors,x=>ids.includes(x)) && (s.colors.length===1||pairs.includes(s.colors.join(''))) &&
+      s.color===s.colors[0] && JSON.stringify(s.colors)===JSON.stringify(s.learn),'colors / primary color / learn')
     check(Object.hasOwn(kinds,s.kind),'kind')
     check(text(s.desc)&&text(s.ascended?.name),'description or ascended name')
     const fields=['cd',...kinds[s.kind].split(' ')]
     if(s.kind!=='buff') fields.push('dmg')
     else check(s.params?.stat==='def','params.stat')
     for(const k of fields) check(positive(s.params?.[k]),'params.'+k)
-    for(const [k,v] of Object.entries(s.params)) if(k!=='stat') check(range(v,0,10000),'params.'+k)
+    for(const [k,v] of Object.entries(s.params)) if(k!=='stat'){
+      check((fields.includes(k)||'spread pierce knock slow drain guard poison burn execute hex'.split(' ').includes(k)) &&
+        range(v,0,10000),'params.'+k)
+      if(['pierce','count','stacks'].includes(k)) check(Number.isInteger(v),'integer '+k)
+      if(['slow','execute','guard'].includes(k)) check(v<1,'fraction '+k)
+    }
     check(list(s.ladder,l=>text(l?.t))&&s.ladder.length===4,'ladder')
     for(const [i,mods] of [...s.ladder.map(l=>l.m),s.ascended.mods].entries()){
       check(mods && Object.keys(mods).length,'modifiers '+i)
@@ -102,16 +114,28 @@ export function load(){
     check(typeof c.starter==='boolean'&&typeof c.hovering==='boolean'&&int(c.shadow,0,2),'starter / hovering / shadow')
     check(c.legendary===undefined||typeof c.legendary==='boolean','legendary')
     check(roles.includes(c.role),'role')
-    check(c.tier===undefined||int(c.tier,0,5),'tier')
-    check(list(c.planes,affinity),'planes')
+    check(int(c.tier,0,5)&&range(c.bst,...waves.TIERS[c.tier].bst),'tier / bst bounds')
+    check(typeof c.boss==='boolean' && c.boss===(c.rarity===5),'rarity-5 boss flag')
+    if(c.dex>10){
+      const expected=budget(c.rarity,c.role,c.tier,c.boss&&c.colors[0]==='C')
+      for(const [k,v] of Object.entries(expected.stats)) check(c.stats[k]===v,'budget stats.'+k+' (expected '+v+')')
+      check(c.bst===expected.bst,'budget bst (expected '+expected.bst+')')
+    }
+    check(list(c.planes,affinity)&&unique(c.planes),'planes')
+    const identity=c.colors.join('')
+    check(c.colors.length===2?pairs.includes(identity)&&c.guild===identity:c.guild===undefined,'guild')
+    if(c.guild) for(const id of c.colors)
+      check(colors.find(x=>x.id===id).keywords.some(k=>c.keywords.includes(k)),'guild keyword from '+id)
     const spell=spells.find(s=>s.id===c.starterSpell)
-    check(spell && spell.learn.some(x=>x==='C'||c.colors.includes(x)) && spell.kind!=='buff','starterSpell')
+    check(spell && spell.colors.join('')===identity && spell.kind!=='buff','matching damaging starterSpell')
     const chain=c.ascension
     check(list(chain,Number.isInteger)&&unique(chain)&&chain.length<=3&&chain.includes(c.dex)&&
       chain.every(id=>JSON.stringify(creatures.find(x=>x.dex===id)?.ascension)===JSON.stringify(chain)),'reciprocal ascension chain')
+    check(chain.every(id=>creatures.find(x=>x.dex===id).colors.join('')===identity),'ascension colors')
+    check(!c.starter||(chain.length===3&&chain[0]===c.dex&&identity.length===1&&identity!=='C'),'first-stage mono starter')
     check(['placeholder','bespoke'].includes(c.art?.source),'art.source')
     if(c.art.source==='placeholder'){
-      check(ids.includes(c.art.palette),'art.palette')
+      check(c.art.palette===c.colors[0],'art.palette')
       check(['small','large'].includes(c.art.size)&&text(c.art.silhouette),'art.size / silhouette')
     } else check(!!c.art.sheets,'art.sheets')
     check(c.art.fl===undefined||c.art.fl===0,'art.fl')
@@ -145,5 +169,5 @@ export function load(){
     check(icons.includes(u.icon),'icon')
     check(text(u.unit)&&positive(u.base)&&u.grow>=1&&int(u.max,1,100),'unit / price / max')
   })
-  return {colors,creatures,spells,artifacts,upgrades,world}
+  return {colors,guilds,creatures,spells,artifacts,upgrades,world}
 }

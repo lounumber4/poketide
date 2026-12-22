@@ -26,6 +26,7 @@ G.Combat = (() => {
     }
     if(!e.boss && Math.random()<s.stun) e.stun=.5
     if(m.drain) pl.heal(m.drain)
+    if(m.guard) pl.guard({amount:m.guard,dur:1.25,stacks:1,id:m.id})
     const dealt=Math.min(n,e.hp)
     pl.dmgDealt+=dealt
     if(m.kind!=='dash') pl.bank=Math.min(pl.maxHp*.08,pl.bank+s.lifesteal*dealt)
@@ -130,7 +131,7 @@ G.Combat = (() => {
       const m=G.Stats.moveFor(pl,spell)
       if(m.kind==='orbit') {
         if(spell.version!==m){
-          G.Projectiles.clearOrbs(pl)
+          G.Projectiles.clearOrbs(pl,m.id)
           for(let i=0;i<m.count;i++) G.Projectiles.spawnOrb({owner:pl,m,oa:i*TAU/m.count,
             ospeed:m.speed,orad:m.radius,r:m.size,color:color(m),rehit:m.cd})
           spell.version=m

@@ -54,8 +54,17 @@ async function test({send,evaluate:ev,wait,origin}) {
   await until('!document.querySelector("dialog").open')
   await click('#best')
   await screen('bestiary')
-  await until('document.querySelectorAll(".portrait").length===10 && [...document.querySelectorAll(".portrait")].every(i=>i.naturalWidth===40 && i.naturalHeight===40 && i.src.startsWith(location.origin))')
+  await until('document.querySelectorAll(".portrait").length===G.DEX.length && [...document.querySelectorAll(".portrait")].every(i=>i.naturalWidth===40 && i.naturalHeight===40 && i.src.startsWith(location.origin))')
+  const total=await ev('G.DEX.length')
+  assert.equal(await ev('document.querySelectorAll(".locked").length'),total)
   await shot('bestiary')
+  assert(await ev(`[...document.querySelector('select').options].every(({value})=>{
+    const select=document.querySelector('select')
+    select.value=value
+    select.dispatchEvent(new Event('change'))
+    const ids=[...document.querySelectorAll('article')].map(b=>+b.dataset.dex)
+    return ids.length && ids.join()===G.DEX.filter(c=>!value||c.colors.includes(value)||c.guild===value).map(c=>c.dex).join()
+  })`))
   await click('#back')
   await click('#sanctum'); await screen('upgrades')
   await click('#upgrade-hp')
@@ -71,7 +80,10 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert.equal(await ev('G.DB.save.owned.length'),1)
   await click('#back'); await click('#back')
   assert.equal(await ev('location.origin'),origin)
-  console.log('PASS menu | credit bytes + links, Esc + click, 10 portraits, Sanctum, 70 icons, settings, missions, summon')
+  await click('#best')
+  assert.equal(await ev('document.querySelectorAll(".owned").length'),1)
+  await click('#back')
+  console.log('PASS menu | credit bytes + links, Esc + click, '+total+' portraits, filters, unlock, Sanctum, 70 icons, settings, missions, summon')
   console.log('Colour | Starter    | Move/flip | Spawn/hit | XP/Faint | Choice | Pause | Timer/menu')
   for(const [index,id] of colors.entries()){
     current=id
@@ -84,6 +96,25 @@ async function test({send,evaluate:ev,wait,origin}) {
     await screen('pick')
     assert(await ev('document.querySelectorAll(".pick .grid button").length===6 && document.querySelector("h2").textContent===G.L("choose")'))
     const dex=await ev('G.FIRST_PARTNER['+index+']')
+    const offered=new Set()
+    for(let j=0;j<3;j++){
+      const picks=await ev('[...document.querySelectorAll(".pick [data-dex]")].map(b=>+b.dataset.dex)')
+      assert.deepEqual(await ev('['+picks+'].map(d=>G.getCreature(d).colors.join(""))'),colors)
+      picks.forEach(d=>offered.add(d))
+      await click('#cycle')
+    }
+    assert.equal(offered.size,await ev('G.STARTERS.length'))
+    if(!index){
+      const faceUp=await ev('[...document.querySelectorAll(".pick [data-dex]")].map(b=>+b.dataset.dex)')
+      await click('#random')
+      await screen('planes')
+      assert(await ev(`G.STARTERS.some(c=>![${faceUp}].includes(c.dex)&&document.querySelector(".planes p").textContent.startsWith(c.name+" "))`))
+      await click('#back')
+    }
+    for(let j=0;j<2;j++){
+      if(await ev(`!!document.querySelector('[data-dex="${dex}"]')`)) break
+      await click('#cycle')
+    }
     await click('[data-dex="'+dex+'"]')
     await screen('planes')
     await until('[...document.images].every(i=>i.naturalWidth===720)')
@@ -121,7 +152,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     // a boss and closes the run at the end of the final overtime window.
     for(let i=0;i<5;i++){
       await ev('G.Game.st.time=G.Enemies.BOSS_SLOTS['+i+'].at')
-      await until('G.Game.st.boss==='+(i+1)+' && G.EnemyMgr.list.some(e=>e.boss && e.hp>0)')
+      await until('G.Game.st.boss==='+(i+1)+' && G.EnemyMgr.list.filter(e=>e.boss && e.hp>0 && e.c.boss && e.c.rarity===5).length==='+(i+1))
     }
     await ev('G.Game.st.time=G.Enemies.BOSS_SLOTS.at(-1).at+60')
     await screen('end')
@@ -137,9 +168,9 @@ async function test({send,evaluate:ev,wait,origin}) {
     await ev('G.Game.finish()')
     await click('#home')
   }
-  await ev('G.Game.start(G.FIRST_PARTNER[0],G.Regions.ALL[0]); G.Game.player.gold=50; G.Game.grantLevels(3)')
-  for(let i=0;i<3;i++){await screen('levelup'); await click('.choice')}
-  await until('G.Game.player.dex===G.Game.player.chain[1]')
+  await ev('G.Game.start(G.FIRST_PARTNER[0],G.Regions.ALL[0]); G.Game.player.gold=50; G.Game.grantLevels(7)')
+  for(let i=0;i<7;i++){await screen('levelup'); await click('.choice')}
+  await until('G.Game.player.dex===G.Game.player.chain[2] && G.Game.player.chain.slice(1).every(d=>G.DB.save.owned.includes(d))')
   await click('#shop'); await screen('relics')
   await click('.relics .grid button')
   assert.equal(await ev('Object.keys(G.Game.player.items).length'),1)
@@ -167,7 +198,8 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert(await ev('!!navigator.serviceWorker.controller && !navigator.onLine'))
   await tap('#best')
   await screen('bestiary')
-  await until('document.images.length===10 && [...document.images].every(i=>i.naturalWidth===40)')
+  await until('document.images.length===G.DEX.length && [...document.images].every(i=>i.naturalWidth===40)')
+  assert(await ev('document.querySelector(".owned") && document.querySelector(".locked") && document.querySelector("main").scrollWidth<=innerWidth'))
   console.log('PASS offline | reload, saved progress and Bestiary')
 }
 try { await browser(test) } catch(e) {console.error('FAIL '+current); throw e}

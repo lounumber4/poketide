@@ -27,7 +27,9 @@ G.Projectiles = (() => {
   }
 
   /* Remove one player's or all players' orbs when move state changes. */
-  function clearOrbs(owner) { list = list.filter(p => !p.orb || (owner && p.owner !== owner)); }
+  function clearOrbs(owner,id) {
+    list = list.filter(p => !p.orb || (owner && p.owner !== owner) || (id && p.m.id !== id));
+  }
 
   function update(dt, player, enemies) {
     for (let i = list.length - 1; i >= 0; i--) {

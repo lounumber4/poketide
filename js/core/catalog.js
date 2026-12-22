@@ -5,6 +5,8 @@
   G.DEX_BY = by(G.DEX, 'dex')
   G.getCreature = id => G.DEX_BY[id]
   G.STARTERS = G.DEX.filter(c => c.starter)
+  G.FIRST_PARTNER = G.STARTER_POOLS.map(pool=>pool[0])
+  G.GUILD_BY = by(G.Guilds)
   G.U.TYPE_COLOR = Object.fromEntries(G.Colors.map(c=>[c.id.toLowerCase(), c.palette.primary]))
   const CHART = {}
   for (const a of G.Colors) {
@@ -25,7 +27,7 @@
   G.Moves = {
     ALL:G.Spells, BY_ID:spells,
     POOL:Object.fromEntries(G.Colors.map(c=>[c.id.toLowerCase(),G.Spells.filter(s=>s.learn.includes(c.id)).map(s=>s.id)])), EVO:Object.fromEntries(G.Spells.map(s=>[s.id,s.ascended])),
-    poolFor(c) { return G.Spells.filter(s=>s.learn.some(id=>id==='C'||c.colors.includes(id))) },
+    poolFor(c) { return G.Spells.filter(s=>s.learn.every(id=>id==='C'||c.colors.includes(id))) },
     instance(id) {
       const def = spells[id]
       return {...def.params, id, def, name:def.name, type:def.color.toLowerCase(), kind:def.kind, t:0, lvl:1}
@@ -46,6 +48,7 @@
     open(i) { return i<G.Planes.startOpen || G.DB.save.best[this.ALL[i-1].id]>=G.Planes.unlockLevels[i] }}
   const tiers = G.Waves.TIERS.map(()=>[])
   for (const c of G.DEX) {
+    if(c.boss) continue
     const tier = c.tier ?? Math.max(0,G.Waves.TIERS.findLastIndex(t=>c.bst>=t.bst[0]))
     tiers[tier].push(c)
   }

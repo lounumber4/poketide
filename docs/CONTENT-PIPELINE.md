@@ -12,7 +12,7 @@ The full build generates sprites, generates other art, then compiles the six JSO
 
 |Source in content/|Runtime data|Editing guidance|
 |---|---|---|
-|colors.json|types.js|Keep W, U, B, R, G, C order. Include both winning edges and the reasons. Reverse edges are weaknesses.|
+|colors.json|types.js, guilds.js|Keep W, U, B, R, G, C order in colors. Include both winning edges and the reasons. Reverse edges are weaknesses. Give each guild a canonical pair ID, motto and mechanic.|
 |creatures.json|creatures.js, starters.js, evolutions.js, region-dex.js, sprites-meta.js|Add an unused positive integer dex, unique slug, original text, colours, stats, role, plane affinities and art contract.|
 |spells.json|moves.js|Specify the spell colour, allowed learners, kind, numeric parameters, four ordered upgrades and ascended name and modifiers. C in learn makes a spell universal.|
 |artifacts.json|items.js|Provide a stable ID, type, rarity, stack cap, description, flavour and stat deltas. Special effects have named hooks.|
@@ -22,9 +22,25 @@ The full build generates sprites, generates other art, then compiles the six JSO
 ### Add a familiar
 
 1. Copy a record in creatures.json. Assign the next unused dex and keep existing numbers stable across releases. Numeric keys are saved, used as art folder names and indexed through G.DEX_BY. G.DEX remains the array for compatibility with engine code. G.getCreature reads by ID.
-2. Give every member the same ordered ascension array, including itself. A solo record has one ID. A two- or three-stage line changes form at levels four and eight. Use a damaging starting spell that the creature can learn. One starter for each main colour appears in the first five choices. The last choice takes a random member.
-3. Choose one of chase, charger, ranged, tank, healer, shielder, bomber, summoner, beamer, zoner, fan or jumper. Assign an optional tier from zero to five. Without a tier, the highest qualifying lower BST bound wins. An empty tier borrows the nearest available cast, preferring the lower tier on ties. Plane affinity influences both spawns and summoning pools.
-4. Follow [the art contract](ART-SPEC.md). Build and inspect the familiar in the Bestiary and in a run. The M1 verification fixture deliberately expects ten entries. Update the fixture and smoke checks when increasing the release roster.
+2. Give every member the same ordered ascension array, including itself. A solo record has one ID. Each starter begins a three-stage line that changes form at levels four and eight. Use a damaging starting spell with the same colours. Each of five cards draws from its colour pool. Cycle through the pool in order or choose a random unshown starter. Starting a run, ascending and summoning add partners to the collection. The Bestiary uses saved ownership, static portraits and a sticky colour or guild filter.
+3. Choose a role from tools/budget.mjs and a tier from zero to five. Use the stat budget below. Mark every rank 5 creature as a boss. Give each guild creature its pair ID, a keyword from each colour and its guild spell. A gold spell requires both colours to learn. Its first colour determines the attacking matchup and effect tint. Both defending colours enter the usual multiplication. A guild partner also learns each constituent colour's spells.
+4. Follow [the art contract](ART-SPEC.md). Build and inspect the familiar in the Bestiary and in a run. Run `node tools/catalog-report.mjs` to check coverage, name distance, boss slots and reachability against the same pools the compiler uses.
+
+### Stat budget and distribution
+
+The schema enforces `budget(rarity,role,tier,titan)` for IDs above 10. The ten original builds keep their tuned attributes. Mossprig's tier score rises from 384 to 385 to meet the lower bound of tier 2.
+
+|Rank|HP|Speed|Power|
+|---|---:|---:|---:|
+|1|100|104|1.09|
+|2|109|108|1.17|
+|3|122|110|1.29|
+|4|133|114|1.40|
+|5|149|116|1.49|
+
+Add the role vector from tools/budget.mjs. For example a charger trades 9 HP for 9 speed and 0.02 power. Rank 5 tanks use 1.53 final power so the last form improves on Bramblehold. BST is a tier score. Start at 302, 341, 393, 451, 496 or 533, add 11 per rank after the first, then add the rounded tenths of role-adjusted power above 1 before the tank adjustment. Colorless titans gain 30. The schema checks the result against the plane wave interval. Enemy HP, speed and damage still come from the wave.
+
+The compiler selects regular enemies by tier and affinity or matching colour. An empty local pool borrows from neighbouring planes in wheel order. Rank 5 encounters use the same local rule within the five timed BST windows. Only the two astral titans qualify at minute 15. Three live specialists per role can act at once, including healers, shielders and summoners. Extra regulars chase. Each affiliated creature has summon weight 12, 8, 5, 2 or 1 by rank. After seven misses in one plane the next paid draw there restricts the pool to ranks 4 and 5. A qualifying draw resets that plane's counter, including duplicates.
 
 ### Balance a run
 

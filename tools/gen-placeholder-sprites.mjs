@@ -6,7 +6,10 @@ const {save,finish}=output('gen-placeholder-sprites.mjs')
 const ink='#18132e',glint='#fffde4',gold='#ffcf5a'
 
 function frame(c,size,action,i) {
-  const {primary:p,secondary:s,accent:a,dark:d}=colors.find(x=>x.id===c.art.palette).palette
+  const palette=colors.find(x=>x.id===c.art.palette).palette
+  const trim=colors.find(x=>x.id===c.colors[1])?.palette
+  const p=mix(palette.primary,palette.accent,(c.dex%5)*.085),s=trim?.secondary||palette.secondary
+  const a=trim?.primary||palette.accent,d=palette.dark
   const kind=c.art.silhouette, large=size===48
   const b=canvas(size,size),{oval:o,rect:r,line:l,dot,poly}=b
   const step=action==='Walk'?[0,2,0,-2][i]:0
@@ -49,6 +52,112 @@ function frame(c,size,action,i) {
     l(u+side*2,v-5,u+side*(len-2),v-8,p)
   }
   switch(kind) {
+    case 'knight': case 'mage': case 'skull': case 'imp': case 'mer': {
+      const v=y-(large?21:13),k=large?9:6
+      if(kind==='mer'){
+        l(x,v+5,x-6,y-2,s,3)
+        plume(x-7,y-2,1,6+step)
+      } else feet(x,y,4,y-v-2)
+      poly([[x-k,v+1],[x+k-2,v+3],[x+k,y-2],[x-k-3,y-2]],s)
+      l(x,v+3,x-2,y-4,a,1)
+      if(kind==='imp'||kind==='mer') for(const sign of [-1,1]) plume(x+sign*4,v,-sign,k+3)
+      gem(x+1,v,k+1,k,kind==='skull'?glint:p)
+      if(kind==='mage'){
+        poly([[x-k-3,v-2],[x-4,v-k-4],[x+3,v-k-6],[x+k+3,v-2]],s)
+        l(x-k-3,v-2,x+k+2,v-2,a,1)
+      }
+      if(kind==='knight'||kind==='skull'){
+        r(x-2,v-1,k+4,4,d)
+        if(kind==='knight') {
+          plume(x,v-k+1,1,k)
+          gem(x-6,v+7,k,k+1,s,d,p)
+          jewel(x-6,v+7)
+        } else for(let j=0;j<3;j++) l(x+j*2,v+4,x+j*2,v+5,d)
+      }
+      eye(x+4,v,true)
+      const u=x+k+4
+      l(u,v-4,u,y-2,d,1);l(u,v-4,u,y-2,gold)
+      jewel(u,v-4+step)
+      break
+    }
+    case 'bird': case 'bat': {
+      const v=y-(large?15:9),k=large?9:6
+      for(const sign of [1,-1]){
+        const u=x+sign*(k+5),top=v-k-2+step
+        poly([[x,v+3],[u,v],[u,top],[x,v-2]],kind==='bat'?d:s)
+        for(let j=0;j<3;j++){
+          l(x+sign*3,v+j,u-sign*j,top+j*3,j===0?a:p,1)
+          if(kind==='bat') l(u-sign*j,top+j*3,u-sign*j,v+1,s)
+        }
+      }
+      gem(x,v+2,k-1,k)
+      if(kind==='bat') for(const j of [-2,3]) plume(x+j,v-3,j<0?1:-1,k+2)
+      else plume(x+1,v-4,1,k+1)
+      gem(x+3,v-2,k,k-1)
+      poly([[x+6,v-3],[x+k+6,v],[x+6,v+2]],kind==='bat'?glint:gold)
+      eye(x+5,v-3)
+      jewel(x,v+k)
+      break
+    }
+    case 'horse': case 'lion': {
+      const k=large?10:7,v=y-k-3
+      feet(x,y,k-2,k+2)
+      plume(x-k,v,1,k+step)
+      gem(x-2,v+2,k+2,k-2)
+      if(kind==='lion') for(let j=0;j<5;j++)gem(x+1,v-8+j*3,k-2,4,s,d)
+      else l(x+3,v,x+4,v-k,p,3)
+      const top=v-k+2
+      gem(x+5,top,k-1,k-2)
+      o(x+k+2,top+2,3,2,a)
+      if(kind==='horse') l(x+6,top-3,x+k+4,top-k-2,gold,1)
+      eye(x+6,top)
+      break
+    }
+    case 'spider': case 'shell': {
+      const k=large?10:6,v=y-k-2
+      for(const sign of [-1,1]) for(let j=0;j<4;j++){
+        const u=x+sign*(k+j+2)
+        l(x,v,u,v-j*2,p,1)
+        l(u,v-j*2,u+sign,y-Math.max(0,sign*step),s,1)
+      }
+      gem(x-2,v-2,k+1,k+1)
+      if(kind==='shell') for(const j of [-4,0,4]) jewel(x+j-1,v-k)
+      else plume(x-2,v-6,1,k)
+      gem(x+5,v+1,k-1,k-2,s,d,p)
+      eye(x+7,v,true);eye(x+3,v,true)
+      break
+    }
+    case 'hydra': case 'serpent': {
+      const v=y-(large?10:6),k=large?6:4
+      for(let j=0;j<7;j++) gem(x+(j-4)*(k-1),v+Math.round(Math.sin(j+step*.4)*3),k,k)
+      for(const j of kind==='hydra'?[-1,0,1]:[1]){
+        const u=x+j*(k+3),top=v-2*k-(j===0?9:1)
+        l(x,v,u,top,s,k-2)
+        l(x+1,v,u+1,top,p,1)
+        plume(u,top,1,k+1)
+        gem(u,top,k,k-1)
+        eye(u+2,top-1)
+      }
+      break
+    }
+    case 'titan': case 'colossus': {
+      const k=large?10:6,v=y-k*2
+      if(!c.hovering) feet(x,y,k-1,k+3)
+      for(const sign of [-1,1]){
+        const u=x+sign*(k+3)
+        r(u-3,v+step*sign,7,k+4,d)
+        gem(u,v,k-2,k-2,s,d,p)
+        jewel(u,v+k+step*sign)
+      }
+      poly([[x-k,v-4],[x+k,v-4],[x+k-2,v+k],[x,v+k+4],[x-k+2,v+k]],s)
+      r(x-k+1,v-2,k*2-2,k,p)
+      jewel(x,v+3)
+      gem(x+1,v-k,k-1,k-2)
+      r(x-1,v-k-2,k+1,5,ink)
+      eye(x+4,v-k)
+      if(kind==='titan') for(const j of [-1,1])plume(x+5*j,v-k,-j,k-1)
+      break
+    }
     case 'fox': {
       plume(x-5,y-7,1,10)
       o(x-10,y-16,2,2,a)
@@ -181,6 +290,15 @@ function frame(c,size,action,i) {
     }
     default: throw Error('Unknown silhouette '+kind)
   }
+  if(c.dex>10){
+    const u=x-(large?10:6),v=y-(large?17:10)
+    if(c.guild) jewel(u,v,gold)
+    else if(c.art.palette==='G') leaf(u,v,-1,6)
+    else if(c.art.palette==='B') l(u,v,u-4,v+6,a,1)
+    else if(c.art.palette==='R') plume(u,v,1,8)
+    else if(c.art.palette==='U') o(u,v,2,2,a)
+    else jewel(u,v)
+  }
   if(cast && i===2){
     const u=size-4,v=y-12
     l(u-3,v,u+2,v,glint)
@@ -200,7 +318,7 @@ for(const c of creatures){
     for(let i=0;i<n;i++){
       const f=frame(c,w,action,i)
       const k=action==='Faint'?[1,.75,.48,.2][i]:1
-      sheet.blit(f,w*i,Math.round((h-3)*(1-k)),1,k,k)
+      sheet.blit(f,w*i,Math.round((h-3)*(1-k)),1,k)
     }
     save(path+action+'.png',sheet)
   }

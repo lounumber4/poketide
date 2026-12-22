@@ -54,32 +54,44 @@ G.UI = (() => {
     element('small',p,'✦   FIVE COLOURS   ·   ONE TIDE   ✦')
     element('h1',p,'ManaTide')
     const cast=element('div',p,null,'cast')
-    for(const c of G.STARTERS.slice(0,5)) portrait(cast,c)
+    for(const id of G.FIRST_PARTNER) portrait(cast,G.getCreature(id))
     button(p,'Play locally',pick,'play','primary')
     const nav=element('nav',p)
     for(const [id,fn] of Object.entries({best,summon,sanctum,missions,settings,credits:()=>credits.showModal()}))
       button(nav,G.L(id),fn,id)
     balance(p)
   }
-  function familiar(parent,c,fn) {
+  function familiar(parent,c,fn,still=false) {
     const b=element(fn?'button':'article',parent)
     if(fn) b.onclick=fn
     b.dataset.dex=c.dex
     b.style.setProperty('--ink',color(c.colors[0]).palette.primary)
     element('small',b,c.colors.map(id=>color(id).name).join(' / ')+' · '+c.role)
-    portrait(b,c,c.art.size==='large' ? .85 : 1)
+    if(still){
+      const img=element('img',b,null,'portrait')
+      img.alt=''
+      img.decoding='async'
+      img.src=G.Sprites.portraitSrc(c.dex,save.foil.includes(c.dex))
+    } else portrait(b,c,c.art.size==='large' ? .85 : 1)
     element('strong',b,c.name)
     element('span',b,c.title)
     element('p',b,G.Moves.BY_ID[c.starterSpell].name)
     if(fn) element('span',b,G.Moves.BY_ID[c.starterSpell].desc)
     return b
   }
-  function pick() {
+  function pick(offsets=G.STARTER_POOLS.map(pool=>G.U.randInt(0,pool.length-1))) {
     const p=page('pick',G.L(save.owned.length?'pick':'choose'))
+    button(p,'Cycle starters',()=>pick(offsets.map(i=>i+1)),'cycle')
     const grid=element('div',p,null,'grid')
-    const ids=[...new Set([...G.FIRST_PARTNER,...save.owned])]
+    const ids=G.STARTER_POOLS.map((pool,i)=>pool[offsets[i]%pool.length])
     for(const id of ids) familiar(grid,G.getCreature(id),()=>planes(id))
-    if(ids.length<6) button(grid,'✦ Surprise me',()=>planes(G.U.pick(ids)),'random')
+    button(grid,'✦ Surprise me',()=>planes(G.U.pick(G.STARTERS.filter(c=>!ids.includes(c.dex))).dex),'random')
+    const owned=save.owned.filter(id=>!ids.includes(id)&&G.getCreature(id))
+    if(owned.length){
+      element('h3',p,'Your collection')
+      const extra=element('div',p,null,'grid')
+      for(const id of owned) familiar(extra,G.getCreature(id),()=>planes(id),true)
+    }
     element('p',p,G.L('hint'))
   }
   function planes(id) {
@@ -102,25 +114,46 @@ G.UI = (() => {
   }
   function best() {
     const p=page('bestiary',G.L('best'))
+    const bar=element('div',p,null,'filters')
+    const select=element('select',bar)
+    select.setAttribute('aria-label','Colour or guild')
+    select.add(new Option('All colours and guilds',''))
+    for(const c of G.Colors) select.add(new Option(c.name,c.id))
+    for(const g of G.Guilds) select.add(new Option(g.id+' · '+g.name,g.id))
+    const tally=element('small',bar)
+    tally.setAttribute('aria-live','polite')
+    const note=element('p',p)
     const grid=element('div',p,null,'grid')
-    for(const c of G.DEX) {
-      const b=familiar(grid,c)
-      const image=G.Sprites.portrait(c.dex,save.foil.includes(c.dex)).img
-      image.alt=c.name
-      image.className="portrait"
-      b.prepend(image)
-      b.title=c.creatureTypes.join(' / ')+' ? '+c.hp+' HP ? '+c.spd+' speed ? '+c.atk+' power'
-      element('span',b,c.keywords.join(' · '))
-      element('p',b,c.flavor)
+    function render(){
+      const id=select.value,guild=G.GUILD_BY[id]
+      const rows=G.DEX.filter(c=>!id||c.colors.includes(id)||c.guild===id)
+      tally.textContent=rows.filter(c=>save.owned.includes(c.dex)).length+' / '+rows.length+' unlocked'
+      note.textContent=guild?'“'+guild.motto+'” '+guild.mechanic:'Choose a starter, ascend or summon to unlock a familiar.'
+      const frag=document.createDocumentFragment()
+      for(const c of rows){
+        const unlocked=save.owned.includes(c.dex)
+        const b=familiar(frag,c,null,true)
+        b.className=unlocked?'owned':'locked'
+        b.prepend(element('small',b,'#'+String(c.dex).padStart(3,'0')+' · '+(unlocked?'Unlocked':'Locked')))
+        b.title=c.creatureTypes.join(' / ')+' · '+c.hp+' HP · '+c.spd+' speed · '+c.atk+' power'
+        element('span',b,c.keywords.join(' · '))
+        if(c.guild) element('small',b,G.GUILD_BY[c.guild].name)
+        element('em',b,c.flavor)
+        element('span',b,'Rank '+c.rarity+' · '+c.planes.map(id=>G.Regions.BY[id].name).join(' / '))
+      }
+      grid.replaceChildren(frag)
+      main.scrollTop=0
     }
+    select.onchange=render
+    render()
   }
   function summon() {
     const p=page('pools',G.L('summon'))
     balance(p)
-    element('p',p,'Summon a familiar for 60 shards. Duplicates return 25.')
+    element('p',p,'Summon for 60 shards. Duplicates return 25. Each plane guarantees rank 4 or higher within 8 pulls.')
     for(const [i,plane] of G.Regions.ALL.entries()) {
       if(!G.Regions.open(i)) continue
-      button(p,plane.name,()=>{
+      button(p,plane.name+' · '+(G.Summon.guarantee-(save.pity[plane.id]||0))+' to guarantee',()=>{
         const r=G.Summon.pull(plane)
         if(!r) return
         const view=page('reveal',r.foil?'Foil familiar':r.duplicate?'Familiar echo · +25':'New familiar',summon)
@@ -191,7 +224,7 @@ G.UI = (() => {
     for(const [key,label] of [['sound','Sound'],['reduceMotion','Reduce motion']])
       button(p,label+' · '+(G.Settings.get(key)?'On':'Off'),()=>{G.Settings.toggle(key); settings()},key)
     element('p',p,G.L('hint'))
-    element('small',p,'ManaTide 0.1 · Local saves · English')
+    element('small',p,'ManaTide 0.2 · Local saves · English')
     button(p,G.L('credits'),()=>credits.showModal())
   }
   function resume() {

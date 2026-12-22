@@ -28,7 +28,8 @@ G.Creatures = [
     "role": "healer",
     "ascension": [
       1,
-      2
+      2,
+      11
     ],
     "planes": [
       "plains",
@@ -43,7 +44,8 @@ G.Creatures = [
       "silhouette": "fox",
       "size": "small"
     },
-    "tier": 0
+    "tier": 0,
+    "boss": false
   },
   {
     "dex": 2,
@@ -73,7 +75,8 @@ G.Creatures = [
     "role": "shielder",
     "ascension": [
       1,
-      2
+      2,
+      11
     ],
     "planes": [
       "plains",
@@ -89,7 +92,8 @@ G.Creatures = [
       "size": "large"
     },
     "tier": 3,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 3,
@@ -119,7 +123,8 @@ G.Creatures = [
     "role": "ranged",
     "ascension": [
       3,
-      4
+      4,
+      24
     ],
     "planes": [
       "tides",
@@ -134,7 +139,8 @@ G.Creatures = [
       "silhouette": "ray",
       "size": "small"
     },
-    "tier": 1
+    "tier": 1,
+    "boss": false
   },
   {
     "dex": 4,
@@ -164,7 +170,8 @@ G.Creatures = [
     "role": "beamer",
     "ascension": [
       3,
-      4
+      4,
+      24
     ],
     "planes": [
       "tides",
@@ -180,7 +187,8 @@ G.Creatures = [
       "size": "large"
     },
     "tier": 4,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 5,
@@ -210,7 +218,8 @@ G.Creatures = [
     "role": "summoner",
     "ascension": [
       5,
-      6
+      6,
+      37
     ],
     "planes": [
       "bog",
@@ -225,7 +234,8 @@ G.Creatures = [
       "silhouette": "wisp",
       "size": "small"
     },
-    "tier": 1
+    "tier": 1,
+    "boss": false
   },
   {
     "dex": 6,
@@ -255,7 +265,8 @@ G.Creatures = [
     "role": "zoner",
     "ascension": [
       5,
-      6
+      6,
+      37
     ],
     "planes": [
       "bog",
@@ -271,7 +282,8 @@ G.Creatures = [
       "size": "large"
     },
     "tier": 4,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 7,
@@ -301,7 +313,8 @@ G.Creatures = [
     "role": "charger",
     "ascension": [
       7,
-      8
+      8,
+      50
     ],
     "planes": [
       "peaks",
@@ -316,7 +329,8 @@ G.Creatures = [
       "silhouette": "raptor",
       "size": "small"
     },
-    "tier": 0
+    "tier": 0,
+    "boss": false
   },
   {
     "dex": 8,
@@ -346,7 +360,8 @@ G.Creatures = [
     "role": "bomber",
     "ascension": [
       7,
-      8
+      8,
+      50
     ],
     "planes": [
       "peaks",
@@ -362,7 +377,8 @@ G.Creatures = [
       "size": "large"
     },
     "tier": 5,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 9,
@@ -386,13 +402,14 @@ G.Creatures = [
       "spd": 95,
       "atk": 1.1
     },
-    "bst": 384,
+    "bst": 385,
     "starter": true,
     "starterSpell": "briar-loop",
     "role": "chase",
     "ascension": [
       9,
-      10
+      10,
+      63
     ],
     "planes": [
       "wilds",
@@ -407,7 +424,8 @@ G.Creatures = [
       "silhouette": "stag",
       "size": "small"
     },
-    "tier": 2
+    "tier": 2,
+    "boss": false
   },
   {
     "dex": 10,
@@ -437,7 +455,8 @@ G.Creatures = [
     "role": "tank",
     "ascension": [
       9,
-      10
+      10,
+      63
     ],
     "planes": [
       "wilds",
@@ -453,6 +472,4886 @@ G.Creatures = [
       "size": "large"
     },
     "tier": 5,
-    "legendary": true
+    "legendary": true,
+    "boss": true
+  },
+  {
+    "dex": 11,
+    "name": G.L('text.89195f60fb'),
+    "slug": "campanora",
+    "title": G.L('text.6b50fec500'),
+    "archetype": G.L('text.e8267b8eaf'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.098aa9ff70'),
+      G.L('text.2e1a5c49dc')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 159,
+      "spd": 110,
+      "atk": 1.47
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "shielder",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      1,
+      2,
+      11
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.a219b1c171'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "sentinel",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 12,
+    "name": G.L('text.47bc58f01b'),
+    "slug": "pellwick",
+    "title": G.L('text.ac5a451997'),
+    "archetype": G.L('text.79ab904634'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.fe6a14def2')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "vowcleaver",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      12,
+      13,
+      14
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.08d676c373'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "knight",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 13,
+    "name": G.L('text.e3fd442ff7'),
+    "slug": "halberin",
+    "title": G.L('text.c95054ea14'),
+    "archetype": G.L('text.8f2174c83b'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.2352a22b9f')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "vowcleaver",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      12,
+      13,
+      14
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.e9548452bb'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "knight",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 14,
+    "name": G.L('text.4e801845bf'),
+    "slug": "vowspire",
+    "title": G.L('text.1e2199b998'),
+    "archetype": G.L('text.404bc22088'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.1ac85b7c33')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "chancel-keys",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      12,
+      13,
+      14
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.755df19f08'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "sentinel",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 15,
+    "name": G.L('text.9840bb47c6'),
+    "slug": "quillop",
+    "title": G.L('text.16c7b11006'),
+    "archetype": G.L('text.38d889b4f1'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.d3cb68d356')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 94,
+      "spd": 111,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "helio-thread",
+    "role": "jumper",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      15,
+      16,
+      17
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.30d1169e11'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 16,
+    "name": G.L('text.3df933755f'),
+    "slug": "talavane",
+    "title": G.L('text.608308489e'),
+    "archetype": G.L('text.38d889b4f1'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.d3cb68d356')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "bell-relay",
+    "role": "fan",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      15,
+      16,
+      17
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.cad815d3ee'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 17,
+    "name": G.L('text.3019c4a9db'),
+    "slug": "eyranth",
+    "title": G.L('text.720ad4dbd1'),
+    "archetype": G.L('text.38d889b4f1'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.d3cb68d356')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "beamer",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      15,
+      16,
+      17
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.27bb7e098e'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 18,
+    "name": G.L('text.ffbf03c054'),
+    "slug": "milkburr",
+    "title": G.L('text.fe2ff17fc5'),
+    "archetype": G.L('text.bb3b010cf5'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.9785654652'),
+      G.L('text.449be36f4c')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "vowcleaver",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      18
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.7617c6b509'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 19,
+    "name": G.L('text.852eb562d0'),
+    "slug": "lumenna",
+    "title": G.L('text.fe7363b5d5'),
+    "archetype": G.L('text.c244328b71'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.37bbfff916')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 115,
+      "spd": 104,
+      "atk": 1.14
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "helio-thread",
+    "role": "healer",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      19
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.a4db800d71'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 20,
+    "name": G.L('text.0545fe5f41'),
+    "slug": "brixel",
+    "title": G.L('text.c10249bb9f'),
+    "archetype": G.L('text.32b78f5244'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.11843e4d40')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 100,
+      "spd": 117,
+      "atk": 1.19
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "chancel-keys",
+    "role": "charger",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      20
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.f5f5a136c9'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "fox",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 21,
+    "name": G.L('text.c9eb278110'),
+    "slug": "censeroot",
+    "title": G.L('text.c9cde9eaa5'),
+    "archetype": G.L('text.d08e1391c6'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.fa90e82f42')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 124,
+      "spd": 107,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "bell-relay",
+    "role": "zoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      21
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.201f62b255'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "mage",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 22,
+    "name": G.L('text.6d3f8312bc'),
+    "slug": "sablisse",
+    "title": G.L('text.264a99b97c'),
+    "archetype": G.L('text.84de6753b2'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.c04888dcb0')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 127,
+      "spd": 121,
+      "atk": 1.4
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "jumper",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      22
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.3ff25cf111'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "horse",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 23,
+    "name": G.L('text.ea0080c290'),
+    "slug": "rookmantle",
+    "title": G.L('text.7d70dc5e49'),
+    "archetype": G.L('text.dff2bb5279'),
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      G.L('text.1b723f9a07')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 130,
+      "spd": 113,
+      "atk": 1.41
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "chancel-keys",
+    "role": "summoner",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      23
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.906720a601'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 24,
+    "name": G.L('text.772f4f07aa'),
+    "slug": "pelagorith",
+    "title": G.L('text.73f1c2fd2c'),
+    "archetype": G.L('text.2e40a123ef'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.d5f1a12456')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "rimewake",
+    "role": "beamer",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      3,
+      4,
+      24
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.31acbaccdf'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 25,
+    "name": G.L('text.107521ab73'),
+    "slug": "nimbril",
+    "title": G.L('text.9e779ab051'),
+    "archetype": G.L('text.e98ab4e270'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.5e0df716b3')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 93,
+      "spd": 107,
+      "atk": 1.12
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "sleet-shuttle",
+    "role": "ranged",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      25,
+      26,
+      27
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.a8403c5809'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 26,
+    "name": G.L('text.516b8b1253'),
+    "slug": "oarwyn",
+    "title": G.L('text.aa0acb76e3'),
+    "archetype": G.L('text.982621b43f'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.5e0df716b3'),
+      G.L('text.56be36a0f8')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "glass-shoal",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      25,
+      26,
+      27
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.496c29e536'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 27,
+    "name": G.L('text.1f5c1ab08a'),
+    "slug": "velisar",
+    "title": G.L('text.974c674aec'),
+    "archetype": G.L('text.3a329cccab'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.5e0df716b3'),
+      G.L('text.c3bd776c44')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 115,
+      "atk": 1.42
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "glass-shoal",
+    "role": "fan",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      25,
+      26,
+      27
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.a0bad8ee64'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 28,
+    "name": G.L('text.02c807c94e'),
+    "slug": "drizlet",
+    "title": G.L('text.578f90bf92'),
+    "archetype": G.L('text.924b88ebf7'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.48591bc083'),
+      G.L('text.fe1e1fc935')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "foam-spiral",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      28,
+      29,
+      30
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.6d899cc063'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "wisp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 29,
+    "name": G.L('text.0626917a54'),
+    "slug": "mirravel",
+    "title": G.L('text.8dd8b60e79'),
+    "archetype": G.L('text.e7f74fadce'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.aba6b498bf')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "fjord-knot",
+    "role": "summoner",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      28,
+      29,
+      30
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.6c65bfde57'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 30,
+    "name": G.L('text.3398ca1128'),
+    "slug": "isothene",
+    "title": G.L('text.d6badad942'),
+    "archetype": G.L('text.b9aaf35e80'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.a8bbd38a4f')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "skyshells",
+    "role": "zoner",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      28,
+      29,
+      30
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.41ef84fb92'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "lion",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 31,
+    "name": G.L('text.f3f99abdc0'),
+    "slug": "brinickle",
+    "title": G.L('text.f76fc44c33'),
+    "archetype": G.L('text.fed92ff3d4'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.0b7eaa708b'),
+      G.L('text.186a5f6d3d')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "sleet-shuttle",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      31
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.46cecd5052'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 32,
+    "name": G.L('text.ffa8ccbe9c'),
+    "slug": "tollusk",
+    "title": G.L('text.860c078089'),
+    "archetype": G.L('text.c2d8ec9cc1'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.bdc1fd5d3c'),
+      G.L('text.10c4f2dbd6')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 124,
+      "spd": 99,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "skyshells",
+    "role": "tank",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      32
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.3544795b1c'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "shell",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 33,
+    "name": G.L('text.f124c46f05'),
+    "slug": "glissail",
+    "title": G.L('text.50b4613c65'),
+    "archetype": G.L('text.3ce9ca894a'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.0a26857bc1'),
+      G.L('text.eb23efbb26')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "glass-shoal",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      33
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.468fe4f28b'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "ray",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 34,
+    "name": G.L('text.8a379c79da'),
+    "slug": "vaporiel",
+    "title": G.L('text.85a688078a'),
+    "archetype": G.L('text.43acffd50f'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.609d729838'),
+      G.L('text.c3bd776c44')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 132,
+      "spd": 104,
+      "atk": 1.27
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "rimewake",
+    "role": "shielder",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      34
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.f2b2b21942'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 35,
+    "name": G.L('text.384c20e670'),
+    "slug": "velafoam",
+    "title": G.L('text.76b9102e5c'),
+    "archetype": G.L('text.c01e630093'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.58c23f670b'),
+      G.L('text.d6b1aa04a9')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 117,
+      "atk": 1.43
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "sleet-shuttle",
+    "role": "ranged",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      35
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.7e801afc74'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 36,
+    "name": G.L('text.ff5e735ebe'),
+    "slug": "rillquake",
+    "title": G.L('text.361da56679'),
+    "archetype": G.L('text.ec6232e9b3'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.39cacc0494'),
+      G.L('text.5871bb3619')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 133,
+      "spd": 116,
+      "atk": 1.43
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "foam-spiral",
+    "role": "bomber",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      36
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.1f4c77a5c6'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 37,
+    "name": G.L('text.55b204e2fb'),
+    "slug": "candelorn",
+    "title": G.L('text.08bdb509bf'),
+    "archetype": G.L('text.fcd399bc94'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.158303ef19'),
+      G.L('text.7f9ec0ed23')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "summoner",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      5,
+      6,
+      37
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.f8349b3757'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 38,
+    "name": G.L('text.e9ff9de807'),
+    "slug": "clatterpip",
+    "title": G.L('text.4dc28b7bc4'),
+    "archetype": G.L('text.260916a2dc'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.4337ef337e')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "ribwheel",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      38,
+      39,
+      40
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.25677756b2'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "skull",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 39,
+    "name": G.L('text.29f2482149'),
+    "slug": "marrotin",
+    "title": G.L('text.2d09752680'),
+    "archetype": G.L('text.d556b87fad'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.4337ef337e'),
+      G.L('text.fa4fe5be9e')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 115,
+      "spd": 113,
+      "atk": 1.32
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "debt-needle",
+    "role": "ranged",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      38,
+      39,
+      40
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.38001d8a06'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "skull",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 40,
+    "name": G.L('text.6812722d08'),
+    "slug": "ossuvel",
+    "title": G.L('text.78135dc824'),
+    "archetype": G.L('text.0198e38cba'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.bcf605d6bb'),
+      G.L('text.46b4a42ed2')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "mire-choir",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      38,
+      39,
+      40
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.2a6ebbd02b'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "knight",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 41,
+    "name": G.L('text.d937b01046'),
+    "slug": "veilbat",
+    "title": G.L('text.dfe8c2d0fd'),
+    "archetype": G.L('text.9b64d4ad2e'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.acdf41b2a8')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 91,
+      "spd": 113,
+      "atk": 1.11
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "debt-needle",
+    "role": "charger",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      41,
+      42,
+      43
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.b3a742e875'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 42,
+    "name": G.L('text.26220c43ba'),
+    "slug": "redsilk",
+    "title": G.L('text.b45c8b3132'),
+    "archetype": G.L('text.d30d77bc84'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.729c85d6be')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "murk-siphon",
+    "role": "healer",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      41,
+      42,
+      43
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.608fe540e2'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 43,
+    "name": G.L('text.c9975e29dd'),
+    "slug": "vathrienne",
+    "title": G.L('text.b3ab12ae21'),
+    "archetype": G.L('text.e7336c4ca4'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.729c85d6be'),
+      G.L('text.6911adcc6c')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "widowglass",
+    "role": "beamer",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      41,
+      42,
+      43
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.ceacc78490'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 44,
+    "name": G.L('text.b5b7bcb14b'),
+    "slug": "loamjaw",
+    "title": G.L('text.61c7aeeca2'),
+    "archetype": G.L('text.894156834d'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.24caf6ba79')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "inkfoot",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      44
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.dc9d9caef1'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "raptor",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 45,
+    "name": G.L('text.43778448c5'),
+    "slug": "nettleye",
+    "title": G.L('text.fed8d0b06f'),
+    "archetype": G.L('text.25846fff73'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.96433896e4')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 109,
+      "spd": 110,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "bomber",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      45
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.87796adc3b'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "wisp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 46,
+    "name": G.L('text.d5bf053c7b'),
+    "slug": "grimblet",
+    "title": G.L('text.d65c63f9ad'),
+    "archetype": G.L('text.7ebbccbf2a'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.5a205de467')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "debt-needle",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      46
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.b533aae926'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 47,
+    "name": G.L('text.161cf5b5b4'),
+    "slug": "threnovar",
+    "title": G.L('text.f6417d0806'),
+    "archetype": G.L('text.73a3107d6a'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.86a6cd1d65')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "murk-siphon",
+    "role": "summoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      47
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.70161d1765'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 48,
+    "name": G.L('text.0856035210'),
+    "slug": "dregveil",
+    "title": G.L('text.b72d74884d'),
+    "archetype": G.L('text.25846fff73'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.96433896e4')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "inkfoot",
+    "role": "zoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      48
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.2f01c3dab2'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 49,
+    "name": G.L('text.726c9e2c41'),
+    "slug": "gorveth",
+    "title": G.L('text.d7cec4665b'),
+    "archetype": G.L('text.79637a0f6e'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.7f9ec0ed23')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 115,
+      "atk": 1.42
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "fan",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      49
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.78d841e6d2'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 50,
+    "name": G.L('text.af6ef184dd'),
+    "slug": "kragmirth",
+    "title": G.L('text.c2c44b50cf'),
+    "archetype": G.L('text.21bb2a2d5e'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.c0d388da80'),
+      G.L('text.eb22c5e28a')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 149,
+      "spd": 118,
+      "atk": 1.52
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "bomber",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      7,
+      8,
+      50
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.b9a7ab6810'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 51,
+    "name": G.L('text.5cd9ea10ca'),
+    "slug": "tinksnap",
+    "title": G.L('text.ff1654f15e'),
+    "archetype": G.L('text.13468a7fc8'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.42a2711c82')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "kiln-spark",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      51,
+      52,
+      53
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.ce826a6752'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 52,
+    "name": G.L('text.be72687a99'),
+    "slug": "popgrin",
+    "title": G.L('text.fd9704a53e'),
+    "archetype": G.L('text.9c8084e672'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.42a2711c82'),
+      G.L('text.2c657737fc')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 122,
+      "spd": 112,
+      "atk": 1.32
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "slag-peal",
+    "role": "bomber",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      51,
+      52,
+      53
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.f801df1e4d'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 53,
+    "name": G.L('text.64a97b1aa7'),
+    "slug": "rackaboom",
+    "title": G.L('text.79c0b475bf'),
+    "archetype": G.L('text.0ce6f21c6f'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.42a2711c82'),
+      G.L('text.05fc94b014')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 130,
+      "spd": 113,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "cracklewire",
+    "role": "summoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      51,
+      52,
+      53
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.f3f35be78b'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 54,
+    "name": G.L('text.12c314c015'),
+    "slug": "ashpeep",
+    "title": G.L('text.4c9eff6c90'),
+    "archetype": G.L('text.7891b121ad'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.e427d7820c')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 94,
+      "spd": 111,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "coal-fan",
+    "role": "jumper",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      54,
+      55,
+      56
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.e6369237cf'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 55,
+    "name": G.L('text.8a1790bf0d'),
+    "slug": "flaroque",
+    "title": G.L('text.b58eacd759'),
+    "archetype": G.L('text.7891b121ad'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.e427d7820c')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "coal-fan",
+    "role": "fan",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      54,
+      55,
+      56
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.008adfcffa'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 56,
+    "name": G.L('text.7189670a77'),
+    "slug": "oriferno",
+    "title": G.L('text.d0ebecdd31'),
+    "archetype": G.L('text.7891b121ad'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.e427d7820c')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 142,
+      "spd": 119,
+      "atk": 1.52
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "cracklewire",
+    "role": "ranged",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      54,
+      55,
+      56
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.3b0927086d'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 57,
+    "name": G.L('text.e24a271ca9'),
+    "slug": "scampcoal",
+    "title": G.L('text.c4e347ad84'),
+    "archetype": G.L('text.7ebbccbf2a'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.5a205de467')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "kiln-spark",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      57
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.2286ba4c17'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 58,
+    "name": G.L('text.7fa13203d5'),
+    "slug": "brashorn",
+    "title": G.L('text.ada50f04db'),
+    "archetype": G.L('text.77c7960e89'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.c06b087876')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 100,
+      "spd": 117,
+      "atk": 1.19
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "flashstride",
+    "role": "charger",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      58
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.2b217c8848'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 59,
+    "name": G.L('text.45662be780'),
+    "slug": "dumvolt",
+    "title": G.L('text.369e21dcc1'),
+    "archetype": G.L('text.94cea25a58'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.105bd2ca28')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 124,
+      "spd": 99,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "slag-peal",
+    "role": "tank",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      59
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.18798b332b'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 60,
+    "name": G.L('text.7cee3ec11d'),
+    "slug": "razecap",
+    "title": G.L('text.1361b48125'),
+    "archetype": G.L('text.c2923a9dc1'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.7d812b6c0c')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "flashstride",
+    "role": "charger",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      60
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.62544558e6'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "knight",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 61,
+    "name": G.L('text.3e77ae1f50'),
+    "slug": "pyrolisk",
+    "title": G.L('text.138eb8bb28'),
+    "archetype": G.L('text.c1f89dc2c6'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.b9a3fb9ac6'),
+      G.L('text.2602590405')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "zoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      61
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.f2974ea287'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 62,
+    "name": G.L('text.0d29fc7a22'),
+    "slug": "fulgrit",
+    "title": G.L('text.29919fdca4'),
+    "archetype": G.L('text.65071c4638'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.3749c8439c'),
+      G.L('text.5871bb3619')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "cracklewire",
+    "role": "beamer",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      62
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.64bf4d9bba'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "titan",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 63,
+    "name": G.L('text.cb3321cedf'),
+    "slug": "sylvarbor",
+    "title": G.L('text.c167098491'),
+    "archetype": G.L('text.42680e182b'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.46ecac019a'),
+      G.L('text.71cc6a267b')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 164,
+      "spd": 107,
+      "atk": 1.53
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "pack-chorus",
+    "role": "tank",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      9,
+      10,
+      63
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.7f37c93ab4'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "ancient",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 64,
+    "name": G.L('text.0b938e9b7a'),
+    "slug": "pipfern",
+    "title": G.L('text.097cec12f3'),
+    "archetype": G.L('text.36ae9bb270'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.234ac699c9'),
+      G.L('text.56be36a0f8')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "burr-lance",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      64,
+      65,
+      66
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.fc20f6018a'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 65,
+    "name": G.L('text.58746ca596'),
+    "slug": "hazelkith",
+    "title": G.L('text.a035345a48'),
+    "archetype": G.L('text.aa02eb34b1'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.234ac699c9'),
+      G.L('text.6eb9532f38')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 115,
+      "spd": 113,
+      "atk": 1.32
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "burr-lance",
+    "role": "ranged",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      64,
+      65,
+      66
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.629b86b32b'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 66,
+    "name": G.L('text.c770eec093'),
+    "slug": "verdalune",
+    "title": G.L('text.4588ca69a7'),
+    "archetype": G.L('text.fb41b7c917'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.234ac699c9'),
+      G.L('text.cd770cb0f1')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 139,
+      "spd": 110,
+      "atk": 1.37
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "budwatch",
+    "role": "healer",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      64,
+      65,
+      66
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.68c9606e0e'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 67,
+    "name": G.L('text.b9f7a6065a'),
+    "slug": "tuftusk",
+    "title": G.L('text.d25211267b'),
+    "archetype": G.L('text.957f554c34'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.30efd20f54')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "ramroot",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      67,
+      68,
+      69
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.0907d9a795'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "lion",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 68,
+    "name": G.L('text.324a78fc72'),
+    "slug": "boulderbrist",
+    "title": G.L('text.2da59ff9a2'),
+    "archetype": G.L('text.957f554c34'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.30efd20f54')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "ramroot",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      67,
+      68,
+      69
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.aa58928ce0'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "lion",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 69,
+    "name": G.L('text.1a8954d9f8'),
+    "slug": "tarnmaw",
+    "title": G.L('text.c180d7dc22'),
+    "archetype": G.L('text.a9bb669e86'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.f291f63813')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 145,
+      "spd": 117,
+      "atk": 1.51
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "fan",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      67,
+      68,
+      69
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.6521af3ce1'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "hydra",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 70,
+    "name": G.L('text.b2775d1803'),
+    "slug": "hopthorn",
+    "title": G.L('text.ae4f030c80'),
+    "archetype": G.L('text.b0d1e9e4a4'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.b8c91126e2')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 94,
+      "spd": 111,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "jumper",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      70
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.d7cc119751'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "fox",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 71,
+    "name": G.L('text.bb69d82b8d'),
+    "slug": "rindle",
+    "title": G.L('text.0861adc1e8'),
+    "archetype": G.L('text.23668cd2cd'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.380e170e9c')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 119,
+      "spd": 102,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "pack-chorus",
+    "role": "shielder",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      71
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.6dc101959c'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "shell",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 72,
+    "name": G.L('text.65ca3962b2'),
+    "slug": "webwhorl",
+    "title": G.L('text.46a25c9246'),
+    "archetype": G.L('text.640fb06193'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.7d09d488b5')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 111,
+      "spd": 105,
+      "atk": 1.18
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "rootsnare",
+    "role": "zoner",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      72
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.40a459d4ef'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 73,
+    "name": G.L('text.23efc8dbc2'),
+    "slug": "sorrelkin",
+    "title": G.L('text.e5e96aa93b'),
+    "archetype": G.L('text.54adbfe93f'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.cd770cb0f1')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "budwatch",
+    "role": "summoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      73
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.5339261e81'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mage",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 74,
+    "name": G.L('text.e9a72d958f'),
+    "slug": "coilgrove",
+    "title": G.L('text.420d530cf3'),
+    "archetype": G.L('text.db4bc08e68'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.9a1ad30301')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "ramroot",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      74
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.76de6cd538'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 75,
+    "name": G.L('text.5402093dfb'),
+    "slug": "rainmender",
+    "title": G.L('text.b03aae1dee'),
+    "archetype": G.L('text.9c0f43c284'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.e801dc9e2c')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 139,
+      "spd": 110,
+      "atk": 1.37
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "pack-chorus",
+    "role": "healer",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      75
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.caf00bf8d9'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "ancient",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 76,
+    "name": G.L('text.79080a1095'),
+    "slug": "mistwarden",
+    "title": G.L('text.952a01a19a'),
+    "archetype": G.L('text.ecdedb8538'),
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      G.L('text.1f5afebf8f'),
+      G.L('text.2352a22b9f')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.03f0feecec')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 119,
+      "spd": 102,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "shielder",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      76
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.39b1ef1b2f'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "knight",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 77,
+    "name": G.L('text.233247a929'),
+    "slug": "frostell",
+    "title": G.L('text.f3f8efbd8f'),
+    "archetype": G.L('text.a00dba1279'),
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      G.L('text.58c23f670b'),
+      G.L('text.17e7aa702e')
+    ],
+    "keywords": [
+      G.L('text.31d20079cb'),
+      G.L('text.03f0feecec')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "healer",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      77
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.aeb95df277'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 78,
+    "name": G.L('text.1b49029371'),
+    "slug": "argosail",
+    "title": G.L('text.7425b0f469'),
+    "archetype": G.L('text.7ed0fb7ada'),
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      G.L('text.4d67d97c3e'),
+      G.L('text.a8bbd38a4f')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "beamer",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      78
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.433c5e2b15'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "lion",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 79,
+    "name": G.L('text.b7858db7ed'),
+    "slug": "moondavit",
+    "title": G.L('text.d73141afa2'),
+    "archetype": G.L('text.93e68087d0'),
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      G.L('text.e8b5cbf904'),
+      G.L('text.1b723f9a07')
+    ],
+    "keywords": [
+      G.L('text.31d20079cb'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "tank",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      79
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.4a85fac107'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 80,
+    "name": G.L('text.15a80eb68d'),
+    "slug": "eelquill",
+    "title": G.L('text.006d32f97e'),
+    "archetype": G.L('text.78b5c215e7'),
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      G.L('text.c53504ed5e')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.21e5265443')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 112,
+      "spd": 108,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "chase",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      80
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.193f6ed58d'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "serpent",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 81,
+    "name": G.L('text.a3df1df628'),
+    "slug": "nacreve",
+    "title": G.L('text.5547b2cd2e'),
+    "archetype": G.L('text.1d56e220b6'),
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      G.L('text.5e0df716b3'),
+      G.L('text.97389d1a0f')
+    ],
+    "keywords": [
+      G.L('text.6032a672e3'),
+      G.L('text.21e5265443')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "summoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      81
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.20c3a6d42d'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 82,
+    "name": G.L('text.efee4be729'),
+    "slug": "siltcipher",
+    "title": G.L('text.e3a303c847'),
+    "archetype": G.L('text.15c30bdea5'),
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      G.L('text.030d9312f3'),
+      G.L('text.8a1681e612')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "zoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      82
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.b2757d97e6'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 83,
+    "name": G.L('text.eb4bff98d1'),
+    "slug": "vaultangler",
+    "title": G.L('text.9e82f06d4f'),
+    "archetype": G.L('text.d2db5c6246'),
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      G.L('text.93e720cf54'),
+      G.L('text.3030e8ec76')
+    ],
+    "keywords": [
+      G.L('text.6032a672e3'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 117,
+      "atk": 1.43
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "ranged",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      83
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.c29fac5484'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "ray",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 84,
+    "name": G.L('text.532b599ace'),
+    "slug": "sootleap",
+    "title": G.L('text.2be52bc65a'),
+    "archetype": G.L('text.4ba094232e'),
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      G.L('text.42a2711c82'),
+      G.L('text.5a205de467')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.27b44b7bcf')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      84
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.a6b6b27239'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 85,
+    "name": G.L('text.31b84746f3'),
+    "slug": "velvetmaw",
+    "title": G.L('text.71079d05ee'),
+    "archetype": G.L('text.d30d77bc84'),
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      G.L('text.729c85d6be')
+    ],
+    "keywords": [
+      G.L('text.d5f383ef18'),
+      G.L('text.27b44b7bcf')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "fan",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      85
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.bff5272403'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 86,
+    "name": G.L('text.b947502ef5'),
+    "slug": "cacklevat",
+    "title": G.L('text.339d9599c2'),
+    "archetype": G.L('text.286b4ae37d'),
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      G.L('text.1273827574'),
+      G.L('text.7f9ec0ed23')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 133,
+      "spd": 116,
+      "atk": 1.43
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "bomber",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      86
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.1a82f86a0b'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 87,
+    "name": G.L('text.87f5e68fc1'),
+    "slug": "griefbrand",
+    "title": G.L('text.f1922e6daa'),
+    "archetype": G.L('text.fb517e4b84'),
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      G.L('text.78baebfcb4'),
+      G.L('text.96433896e4')
+    ],
+    "keywords": [
+      G.L('text.d5f383ef18'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 124,
+      "spd": 123,
+      "atk": 1.42
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "charger",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      87
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.123f241fdc'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "wisp",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 88,
+    "name": G.L('text.1ae512ddf1'),
+    "slug": "gritbelly",
+    "title": G.L('text.4cdc8d4241'),
+    "archetype": G.L('text.a812aec940'),
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      G.L('text.b9a3fb9ac6'),
+      G.L('text.faebaced92')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.665c6db821')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      88
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.972b047697'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "shell",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 89,
+    "name": G.L('text.9991340c33'),
+    "slug": "craghoof",
+    "title": G.L('text.d6541b98b7'),
+    "archetype": G.L('text.50aa823b20'),
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      G.L('text.9785654652'),
+      G.L('text.10c4f2dbd6')
+    ],
+    "keywords": [
+      G.L('text.b96d6af117'),
+      G.L('text.665c6db821')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      89
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.8f2c2de079'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 90,
+    "name": G.L('text.78051fc619'),
+    "slug": "furnoak",
+    "title": G.L('text.e13d102790'),
+    "archetype": G.L('text.96a24de15e'),
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      G.L('text.929bb3a1ab'),
+      G.L('text.e801dc9e2c')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      90
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.9ae0b40605'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "ancient",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 91,
+    "name": G.L('text.ca9b734f7e'),
+    "slug": "rumblescale",
+    "title": G.L('text.788c8779f2'),
+    "archetype": G.L('text.db4bc08e68'),
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      G.L('text.9a1ad30301')
+    ],
+    "keywords": [
+      G.L('text.b96d6af117'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "zoner",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      91
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.9cf378134f'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 92,
+    "name": G.L('text.b60ab8b502'),
+    "slug": "bowerlyn",
+    "title": G.L('text.a19bca6b48'),
+    "archetype": G.L('text.adc9d4a0fc'),
+    "colors": [
+      "G",
+      "W"
+    ],
+    "guild": "GW",
+    "creatureTypes": [
+      G.L('text.714d913bba'),
+      G.L('text.b8c91126e2')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.5a1d5c2401')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 112,
+      "spd": 108,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "clover-refuge",
+    "role": "chase",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      92
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.0b3fc06419'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "fox",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 93,
+    "name": G.L('text.d0e994abc2'),
+    "slug": "honeyvow",
+    "title": G.L('text.e9c18fee1d'),
+    "archetype": G.L('text.ddedffbe3f'),
+    "colors": [
+      "G",
+      "W"
+    ],
+    "guild": "GW",
+    "creatureTypes": [
+      G.L('text.6304f0d269'),
+      G.L('text.37bbfff916')
+    ],
+    "keywords": [
+      G.L('text.506eb98f49'),
+      G.L('text.5a1d5c2401')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "clover-refuge",
+    "role": "healer",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      93
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.1adc7c2f76'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 94,
+    "name": G.L('text.4ba0789c1f'),
+    "slug": "orchardail",
+    "title": G.L('text.87ef1012b7'),
+    "archetype": G.L('text.644ff82f22'),
+    "colors": [
+      "G",
+      "W"
+    ],
+    "guild": "GW",
+    "creatureTypes": [
+      G.L('text.611ce88855'),
+      G.L('text.23e80ac801')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 143,
+      "spd": 108,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "clover-refuge",
+    "role": "shielder",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      94
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.6f525b73a5'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "stag",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 95,
+    "name": G.L('text.8e096d9a90'),
+    "slug": "farthin",
+    "title": G.L('text.2c772f5ed5'),
+    "archetype": G.L('text.4d74879ef2'),
+    "colors": [
+      "W",
+      "B"
+    ],
+    "guild": "WB",
+    "creatureTypes": [
+      G.L('text.bcf605d6bb'),
+      G.L('text.89747fe070')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.21e5265443')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 102,
+      "spd": 111,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "bone-tithe",
+    "role": "ranged",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      95
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.0645f2dca6'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "skull",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 96,
+    "name": G.L('text.8d05c3c0e6'),
+    "slug": "widowscale",
+    "title": G.L('text.4b1c984a11'),
+    "archetype": G.L('text.4215ae52fa'),
+    "colors": [
+      "W",
+      "B"
+    ],
+    "guild": "WB",
+    "creatureTypes": [
+      G.L('text.17e7aa702e'),
+      G.L('text.90f3c4a018')
+    ],
+    "keywords": [
+      G.L('text.31d20079cb'),
+      G.L('text.21e5265443')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 132,
+      "spd": 104,
+      "atk": 1.27
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "bone-tithe",
+    "role": "shielder",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      96
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.9eb61b6d38'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 97,
+    "name": G.L('text.415b65166d'),
+    "slug": "tollgrave",
+    "title": G.L('text.631fa4ac65'),
+    "archetype": G.L('text.656a929c80'),
+    "colors": [
+      "W",
+      "B"
+    ],
+    "guild": "WB",
+    "creatureTypes": [
+      G.L('text.029690b00b'),
+      G.L('text.96e0accc6e')
+    ],
+    "keywords": [
+      G.L('text.5a1d5c2401'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "bone-tithe",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      97
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.0a594a16f0'),
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 98,
+    "name": G.L('text.4bb8a4462a'),
+    "slug": "whistcoil",
+    "title": G.L('text.4db2422051'),
+    "archetype": G.L('text.71aade8158'),
+    "colors": [
+      "U",
+      "R"
+    ],
+    "guild": "UR",
+    "creatureTypes": [
+      G.L('text.4ebc18247e'),
+      G.L('text.fe1e1fc935')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.27b44b7bcf')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 109,
+      "spd": 110,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "quenchline",
+    "role": "bomber",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      98
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": G.L('text.23c8566430'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "wisp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 99,
+    "name": G.L('text.07bfbbee98'),
+    "slug": "blazefin",
+    "title": G.L('text.c4d25ca044'),
+    "archetype": G.L('text.06a60dd4da'),
+    "colors": [
+      "U",
+      "R"
+    ],
+    "guild": "UR",
+    "creatureTypes": [
+      G.L('text.745b5a4818'),
+      G.L('text.d6b1aa04a9')
+    ],
+    "keywords": [
+      G.L('text.6032a672e3'),
+      G.L('text.27b44b7bcf')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "quenchline",
+    "role": "fan",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      99
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.9dec19a5fb'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 100,
+    "name": G.L('text.bb3a15f0da'),
+    "slug": "vitrossa",
+    "title": G.L('text.7c288979dd'),
+    "archetype": G.L('text.4c02cab827'),
+    "colors": [
+      "U",
+      "R"
+    ],
+    "guild": "UR",
+    "creatureTypes": [
+      G.L('text.3749c8439c'),
+      G.L('text.d14e0b7b71')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "quenchline",
+    "role": "beamer",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      100
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.f6e5e86c4f'),
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mage",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 101,
+    "name": G.L('text.c8ba937511'),
+    "slug": "trufflejaw",
+    "title": G.L('text.b0efcc2e3b'),
+    "archetype": G.L('text.8ddb937aa9'),
+    "colors": [
+      "B",
+      "G"
+    ],
+    "guild": "BG",
+    "creatureTypes": [
+      G.L('text.452bc2555f'),
+      G.L('text.11843e4d40')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.665c6db821')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 112,
+      "spd": 108,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "mould-supper",
+    "role": "chase",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      101
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.245f6ed4b4'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "lion",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 102,
+    "name": G.L('text.fcc623e8b2'),
+    "slug": "mouldlace",
+    "title": G.L('text.7c3ea4950e'),
+    "archetype": G.L('text.9299f4a667'),
+    "colors": [
+      "B",
+      "G"
+    ],
+    "guild": "BG",
+    "creatureTypes": [
+      G.L('text.67b782e4b8'),
+      G.L('text.7d09d488b5')
+    ],
+    "keywords": [
+      G.L('text.d5f383ef18'),
+      G.L('text.665c6db821')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 124,
+      "spd": 107,
+      "atk": 1.3
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "mould-supper",
+    "role": "zoner",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      102
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.56ceeedfa0'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 103,
+    "name": G.L('text.c75322099e'),
+    "slug": "fellmorrow",
+    "title": G.L('text.bc70a80ee0'),
+    "archetype": G.L('text.0f3c3f6a9f'),
+    "colors": [
+      "B",
+      "G"
+    ],
+    "guild": "BG",
+    "creatureTypes": [
+      G.L('text.aa146572ca'),
+      G.L('text.cd770cb0f1')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.506eb98f49')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 130,
+      "spd": 113,
+      "atk": 1.41
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "mould-supper",
+    "role": "summoner",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      103
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.d9bbe2cebd'),
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 104,
+    "name": G.L('text.a066dadd05'),
+    "slug": "pennabuck",
+    "title": G.L('text.dbf7dfd093'),
+    "archetype": G.L('text.cfb2d3b342'),
+    "colors": [
+      "R",
+      "W"
+    ],
+    "guild": "RW",
+    "creatureTypes": [
+      G.L('text.c8af83fb4c'),
+      G.L('text.0e3f5fc258')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.5a1d5c2401')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 100,
+      "spd": 117,
+      "atk": 1.19
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "pennon-rush",
+    "role": "charger",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      104
+    ],
+    "planes": [
+      "peaks",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.bd7bdb3601'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 105,
+    "name": G.L('text.96bbe4db2c'),
+    "slug": "torchmarshal",
+    "title": G.L('text.5284895112'),
+    "archetype": G.L('text.38f5eeb99d'),
+    "colors": [
+      "R",
+      "W"
+    ],
+    "guild": "RW",
+    "creatureTypes": [
+      G.L('text.d3cb68d356'),
+      G.L('text.2352a22b9f')
+    ],
+    "keywords": [
+      G.L('text.b96d6af117'),
+      G.L('text.5a1d5c2401')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 116,
+      "spd": 117,
+      "atk": 1.29
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "pennon-rush",
+    "role": "jumper",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      105
+    ],
+    "planes": [
+      "peaks",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.353206e76e'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 106,
+    "name": G.L('text.bd4c24787f'),
+    "slug": "oathforge",
+    "title": G.L('text.8e941508f1'),
+    "archetype": G.L('text.7d871dd6e9'),
+    "colors": [
+      "R",
+      "W"
+    ],
+    "guild": "RW",
+    "creatureTypes": [
+      G.L('text.80c6700e9f'),
+      G.L('text.105bd2ca28')
+    ],
+    "keywords": [
+      G.L('text.27b44b7bcf'),
+      G.L('text.31d20079cb')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 115,
+      "atk": 1.42
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "pennon-rush",
+    "role": "fan",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      106
+    ],
+    "planes": [
+      "peaks",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.d0ba0c3255'),
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 107,
+    "name": G.L('text.bd8c7106f9'),
+    "slug": "pondweft",
+    "title": G.L('text.af56517e44'),
+    "archetype": G.L('text.3226f6fedd'),
+    "colors": [
+      "G",
+      "U"
+    ],
+    "guild": "GU",
+    "creatureTypes": [
+      G.L('text.59ff3b42cd'),
+      G.L('text.7d09d488b5')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.03f0feecec')
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 102,
+      "spd": 111,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "tanglefin",
+    "role": "ranged",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      107
+    ],
+    "planes": [
+      "wilds",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.09507dedb1'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 108,
+    "name": G.L('text.c6d45b860b'),
+    "slug": "finsage",
+    "title": G.L('text.21bde32b57'),
+    "archetype": G.L('text.9f98295469'),
+    "colors": [
+      "G",
+      "U"
+    ],
+    "guild": "GU",
+    "creatureTypes": [
+      G.L('text.de019a901d'),
+      G.L('text.d14e0b7b71')
+    ],
+    "keywords": [
+      G.L('text.506eb98f49'),
+      G.L('text.03f0feecec')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "tanglefin",
+    "role": "healer",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      108
+    ],
+    "planes": [
+      "wilds",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": G.L('text.73f2781ac2'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mer",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 109,
+    "name": G.L('text.6f4dd887c6'),
+    "slug": "estuarok",
+    "title": G.L('text.9a10172ed1'),
+    "archetype": G.L('text.ef1db40f4a'),
+    "colors": [
+      "G",
+      "U"
+    ],
+    "guild": "GU",
+    "creatureTypes": [
+      G.L('text.bad60f659c'),
+      G.L('text.f291f63813')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.6032a672e3')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "tanglefin",
+    "role": "beamer",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      109
+    ],
+    "planes": [
+      "wilds",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.e34d92d8dd'),
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "hydra",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 110,
+    "name": G.L('text.28f8db1589'),
+    "slug": "cogrook",
+    "title": G.L('text.774b1a9a7d'),
+    "archetype": G.L('text.ef9a49d27e'),
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      G.L('text.4a752f6bc8'),
+      G.L('text.f3dbbafc2b')
+    ],
+    "keywords": [
+      G.L('text.1b02fc48cb')
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 132,
+      "spd": 104,
+      "atk": 1.27
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "prism-post",
+    "role": "shielder",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      110
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.a9fdea1c07'),
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 111,
+    "name": G.L('text.22bd2752f4'),
+    "slug": "spindlevoid",
+    "title": G.L('text.1bd20a87da'),
+    "archetype": G.L('text.e4fd413a63'),
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      G.L('text.2629d0856e'),
+      G.L('text.f3dbbafc2b')
+    ],
+    "keywords": [
+      G.L('text.1b02fc48cb')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 117,
+      "atk": 1.43
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "borrowed-moons",
+    "role": "ranged",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      111
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.30a38988c7'),
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "titan",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 112,
+    "name": G.L('text.e35ba32544'),
+    "slug": "saltbasalt",
+    "title": G.L('text.a1c52a383c'),
+    "archetype": G.L('text.5e5517aaca'),
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      G.L('text.029690b00b'),
+      G.L('text.ce1c631db4')
+    ],
+    "keywords": [
+      G.L('text.1b02fc48cb')
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "flint-sweep",
+    "role": "tank",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      112
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.56bb4f3cb1'),
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 113,
+    "name": G.L('text.d3479d3202'),
+    "slug": "asterhusk",
+    "title": G.L('text.87d2724859'),
+    "archetype": G.L('text.1c3015e854'),
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      G.L('text.2629d0856e'),
+      G.L('text.0ce8e5dac8')
+    ],
+    "keywords": [
+      G.L('text.1b02fc48cb')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 612,
+    "starter": false,
+    "starterSpell": "axis-chisel",
+    "role": "beamer",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      113
+    ],
+    "planes": [
+      "plains",
+      "tides",
+      "bog",
+      "peaks",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.3303c4edea'),
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "titan",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 114,
+    "name": G.L('text.e6d0484282'),
+    "slug": "nullwhale",
+    "title": G.L('text.b9ce3ac8e4'),
+    "archetype": G.L('text.1c3015e854'),
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      G.L('text.2629d0856e'),
+      G.L('text.0ce8e5dac8')
+    ],
+    "keywords": [
+      G.L('text.1b02fc48cb')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 612,
+    "starter": false,
+    "starterSpell": "vaultfall",
+    "role": "zoner",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      114
+    ],
+    "planes": [
+      "plains",
+      "tides",
+      "bog",
+      "peaks",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.88b2c920d9'),
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "serpent",
+      "size": "large"
+    }
   }
 ];

@@ -58,7 +58,10 @@ G.Spells = [
         "size": 1.3,
         "spread": 1.1
       }
-    }
+    },
+    "colors": [
+      "W"
+    ]
   },
   {
     "id": "chapel-oath",
@@ -109,7 +112,10 @@ G.Spells = [
         "amount": 1.5,
         "stacks": 2
       }
-    }
+    },
+    "colors": [
+      "W"
+    ]
   },
   {
     "id": "bell-relay",
@@ -160,7 +166,10 @@ G.Spells = [
         "count": 3,
         "radius": 1.2
       }
-    }
+    },
+    "colors": [
+      "W"
+    ]
   },
   {
     "id": "rimewake",
@@ -213,7 +222,10 @@ G.Spells = [
         "radius": 1.2,
         "cd": 0.85
       }
-    }
+    },
+    "colors": [
+      "U"
+    ]
   },
   {
     "id": "foam-spiral",
@@ -268,7 +280,10 @@ G.Spells = [
         "dmg": 1.6,
         "pierce": 1
       }
-    }
+    },
+    "colors": [
+      "U"
+    ]
   },
   {
     "id": "skyshells",
@@ -322,7 +337,10 @@ G.Spells = [
         "dmg": 1.7,
         "radius": 1.15
       }
-    }
+    },
+    "colors": [
+      "U"
+    ]
   },
   {
     "id": "murk-siphon",
@@ -376,7 +394,10 @@ G.Spells = [
         "count": 3,
         "radius": 1.2
       }
-    }
+    },
+    "colors": [
+      "B"
+    ]
   },
   {
     "id": "mire-choir",
@@ -426,7 +447,10 @@ G.Spells = [
         "dmg": 1.8,
         "radius": 1.35
       }
-    }
+    },
+    "colors": [
+      "B"
+    ]
   },
   {
     "id": "inkfoot",
@@ -478,7 +502,10 @@ G.Spells = [
         "radius": 1.25,
         "dur": 1.3
       }
-    }
+    },
+    "colors": [
+      "B"
+    ]
   },
   {
     "id": "kiln-spark",
@@ -538,7 +565,10 @@ G.Spells = [
         "size": 1.3,
         "spread": 1.1
       }
-    }
+    },
+    "colors": [
+      "R"
+    ]
   },
   {
     "id": "coal-fan",
@@ -594,7 +624,10 @@ G.Spells = [
         "count": 4,
         "pierce": 1
       }
-    }
+    },
+    "colors": [
+      "R"
+    ]
   },
   {
     "id": "flashstride",
@@ -646,7 +679,10 @@ G.Spells = [
         "radius": 1.25,
         "cd": 0.8
       }
-    }
+    },
+    "colors": [
+      "R"
+    ]
   },
   {
     "id": "briar-loop",
@@ -701,11 +737,14 @@ G.Spells = [
         "radius": 1.2,
         "size": 1.2
       }
-    }
+    },
+    "colors": [
+      "G"
+    ]
   },
   {
     "id": "rootsnare",
-    "name": G.L('text.69b8e767e0'),
+    "name": G.L('text.b2acfd557f'),
     "color": "G",
     "learn": [
       "G"
@@ -753,7 +792,10 @@ G.Spells = [
         "count": 2,
         "radius": 1.25
       }
-    }
+    },
+    "colors": [
+      "G"
+    ]
   },
   {
     "id": "budwatch",
@@ -808,7 +850,10 @@ G.Spells = [
         "count": 1,
         "rate": 0.8
       }
-    }
+    },
+    "colors": [
+      "G"
+    ]
   },
   {
     "id": "flint-sweep",
@@ -860,7 +905,10 @@ G.Spells = [
         "radius": 1.3,
         "arc": 9
       }
-    }
+    },
+    "colors": [
+      "C"
+    ]
   },
   {
     "id": "vaultfall",
@@ -912,7 +960,10 @@ G.Spells = [
         "count": 2,
         "radius": 1.2
       }
-    }
+    },
+    "colors": [
+      "C"
+    ]
   },
   {
     "id": "prism-post",
@@ -925,13 +976,14 @@ G.Spells = [
     "desc": G.L('text.944f0900a4'),
     "params": {
       "cd": 3.5,
-      "dmg": 15,
-      "rate": 0.55,
+      "dmg": 13,
+      "rate": 0.6,
       "dur": 6,
       "count": 1,
-      "range": 300,
+      "range": 330,
       "speed": 300,
-      "size": 7
+      "size": 7,
+      "pierce": 1
     },
     "ladder": [
       {
@@ -966,6 +1018,1584 @@ G.Spells = [
         "dmg": 1.8,
         "count": 1,
         "rate": 0.8
+      }
+    },
+    "colors": [
+      "C"
+    ]
+  },
+  {
+    "id": "vowcleaver",
+    "name": G.L('text.0571091d29'),
+    "color": "W",
+    "colors": [
+      "W"
+    ],
+    "learn": [
+      "W"
+    ],
+    "kind": "melee",
+    "desc": G.L('text.973a167e3b'),
+    "params": {
+      "cd": 0.5,
+      "dmg": 16,
+      "radius": 72,
+      "arc": 2.13,
+      "knock": 65,
+      "drain": 0.35
+    },
+    "ladder": [
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.8613404392'),
+        "m": {
+          "radius": 1.25
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.04675629f0'),
+        "m": {
+          "arc": 9,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.f917ebd0c7'),
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.3,
+        "arc": 9
+      }
+    }
+  },
+  {
+    "id": "chancel-keys",
+    "name": G.L('text.a051ba9ec5'),
+    "color": "W",
+    "colors": [
+      "W"
+    ],
+    "learn": [
+      "W"
+    ],
+    "kind": "orbit",
+    "desc": G.L('text.475b389f00'),
+    "params": {
+      "cd": 0.26,
+      "dmg": 14,
+      "count": 3,
+      "radius": 58,
+      "speed": 3.1,
+      "size": 8,
+      "knock": 45
+    },
+    "ladder": [
+      {
+        "t": G.L('text.c58ed2b0e4'),
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": G.L('text.632836187e'),
+        "m": {
+          "dmg": 1.55
+        }
+      },
+      {
+        "t": G.L('text.870747e8e0'),
+        "m": {
+          "radius": 1.25,
+          "speed": 1.35
+        }
+      },
+      {
+        "t": G.L('text.578eeb6380'),
+        "m": {
+          "count": 1,
+          "dmg": 1.55
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.27c04eefab'),
+      "mods": {
+        "count": 2,
+        "dmg": 1.7,
+        "radius": 1.15
+      }
+    }
+  },
+  {
+    "id": "noon-stitch",
+    "name": G.L('text.fd0e466780'),
+    "color": "W",
+    "colors": [
+      "W"
+    ],
+    "learn": [
+      "W"
+    ],
+    "kind": "beam",
+    "desc": G.L('text.ec4233d727'),
+    "params": {
+      "cd": 0.95,
+      "dmg": 18,
+      "radius": 220,
+      "width": 26,
+      "drain": 0.6
+    },
+    "ladder": [
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.06a92f2acb'),
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.60870569ec'),
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.e4b2eaec33'),
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "sleet-shuttle",
+    "name": G.L('text.8067838ce7'),
+    "color": "U",
+    "colors": [
+      "U"
+    ],
+    "learn": [
+      "U"
+    ],
+    "kind": "projectile",
+    "desc": G.L('text.b78da9e213'),
+    "params": {
+      "cd": 0.44,
+      "dmg": 13,
+      "speed": 380,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 1,
+      "life": 1.5,
+      "size": 6,
+      "slow": 0.55
+    },
+    "ladder": [
+      {
+        "t": G.L('text.2eb8948fa6'),
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.0a60ac08aa'),
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.bb8f13d018'),
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "glass-shoal",
+    "name": G.L('text.2977ac494c'),
+    "color": "U",
+    "colors": [
+      "U"
+    ],
+    "learn": [
+      "U"
+    ],
+    "kind": "cone",
+    "desc": G.L('text.4d29f5fe2a'),
+    "params": {
+      "cd": 0.7,
+      "dmg": 6,
+      "count": 7,
+      "arc": 1.1,
+      "speed": 380,
+      "life": 0.52,
+      "size": 6,
+      "pierce": 1,
+      "slow": 0.45
+    },
+    "ladder": [
+      {
+        "t": G.L('text.2a7ae31188'),
+        "m": {
+          "count": 3
+        }
+      },
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.4aa85d2e22'),
+        "m": {
+          "life": 1.3
+        }
+      },
+      {
+        "t": G.L('text.0832169d96'),
+        "m": {
+          "count": 3,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.08bad273fc'),
+      "mods": {
+        "dmg": 1.7,
+        "count": 4,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "fjord-knot",
+    "name": G.L('text.7e77472b67'),
+    "color": "U",
+    "colors": [
+      "U"
+    ],
+    "learn": [
+      "U"
+    ],
+    "kind": "mine",
+    "desc": G.L('text.d5caadacd3'),
+    "params": {
+      "cd": 1.1,
+      "dmg": 15,
+      "count": 2,
+      "radius": 66,
+      "dur": 8,
+      "slow": 0.7
+    },
+    "ladder": [
+      {
+        "t": G.L('text.e4bb598beb'),
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": G.L('text.60870569ec'),
+        "m": {
+          "dmg": 1.5
+        }
+      },
+      {
+        "t": G.L('text.11170595db'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.991311e743'),
+        "m": {
+          "count": 1,
+          "cd": 0.75
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.8565dfef5a'),
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "radius": 1.25
+      }
+    }
+  },
+  {
+    "id": "ribwheel",
+    "name": G.L('text.8ebc052903'),
+    "color": "B",
+    "colors": [
+      "B"
+    ],
+    "learn": [
+      "B"
+    ],
+    "kind": "nova",
+    "desc": G.L('text.7a40222479'),
+    "params": {
+      "cd": 1,
+      "dmg": 8,
+      "speed": 210,
+      "count": 9,
+      "pierce": 0,
+      "life": 1.3,
+      "size": 8,
+      "poison": 1
+    },
+    "ladder": [
+      {
+        "t": G.L('text.c8bb248417'),
+        "m": {
+          "count": 4
+        }
+      },
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.dda92dbded'),
+        "m": {
+          "count": 4,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.9b329a923d'),
+      "mods": {
+        "count": 6,
+        "dmg": 1.6,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "debt-needle",
+    "name": G.L('text.1c9bedb4a9'),
+    "color": "B",
+    "colors": [
+      "B"
+    ],
+    "learn": [
+      "B"
+    ],
+    "kind": "projectile",
+    "desc": G.L('text.b7a9c17a73'),
+    "params": {
+      "cd": 0.51,
+      "dmg": 16,
+      "speed": 350,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 1,
+      "life": 1.5,
+      "size": 6,
+      "drain": 0.7,
+      "execute": 0.04
+    },
+    "ladder": [
+      {
+        "t": G.L('text.2eb8948fa6'),
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.0a60ac08aa'),
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.6e77781a24'),
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "widowglass",
+    "name": G.L('text.34f96cef96'),
+    "color": "B",
+    "colors": [
+      "B"
+    ],
+    "learn": [
+      "B"
+    ],
+    "kind": "beam",
+    "desc": G.L('text.c69f61571e'),
+    "params": {
+      "cd": 1.1,
+      "dmg": 20,
+      "radius": 220,
+      "width": 24,
+      "poison": 1,
+      "hex": 1.45
+    },
+    "ladder": [
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.06a92f2acb'),
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.60870569ec'),
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.8c1d8cd385'),
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "cracklewire",
+    "name": G.L('text.8f84df22b4'),
+    "color": "R",
+    "colors": [
+      "R"
+    ],
+    "learn": [
+      "R"
+    ],
+    "kind": "chain",
+    "desc": G.L('text.b041064f08'),
+    "params": {
+      "cd": 0.95,
+      "dmg": 16,
+      "count": 5,
+      "radius": 124,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": G.L('text.4e9943761f'),
+        "m": {
+          "count": 2
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.a95d1990ac'),
+        "m": {
+          "count": 2,
+          "dmg": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.f50e14291d'),
+      "mods": {
+        "dmg": 1.7,
+        "count": 3,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "slag-peal",
+    "name": G.L('text.1466c1ef82'),
+    "color": "R",
+    "colors": [
+      "R"
+    ],
+    "learn": [
+      "R"
+    ],
+    "kind": "meteor",
+    "desc": G.L('text.2c93415913'),
+    "params": {
+      "cd": 1.4,
+      "dmg": 29,
+      "count": 2,
+      "radius": 60,
+      "knock": 80,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": G.L('text.e3b6bdac06'),
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.f4724f0ea8'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.a0111a6923'),
+        "m": {
+          "count": 2,
+          "cd": 0.8
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.8697e05ea2'),
+      "mods": {
+        "dmg": 1.7,
+        "count": 2,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "caldera-skirt",
+    "name": G.L('text.9dbd1d3628'),
+    "color": "R",
+    "colors": [
+      "R"
+    ],
+    "learn": [
+      "R"
+    ],
+    "kind": "nova",
+    "desc": G.L('text.1960228903'),
+    "params": {
+      "cd": 0.92,
+      "dmg": 10,
+      "speed": 250,
+      "count": 8,
+      "pierce": 0,
+      "life": 1.3,
+      "size": 8,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": G.L('text.c8bb248417'),
+        "m": {
+          "count": 4
+        }
+      },
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.dda92dbded'),
+        "m": {
+          "count": 4,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.715fd37765'),
+      "mods": {
+        "count": 6,
+        "dmg": 1.6,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "ramroot",
+    "name": G.L('text.85461a0784'),
+    "color": "G",
+    "colors": [
+      "G"
+    ],
+    "learn": [
+      "G"
+    ],
+    "kind": "melee",
+    "desc": G.L('text.b91ea364a1'),
+    "params": {
+      "cd": 0.5,
+      "dmg": 17,
+      "radius": 60,
+      "arc": 2.4,
+      "knock": 105
+    },
+    "ladder": [
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.8613404392'),
+        "m": {
+          "radius": 1.25
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.04675629f0'),
+        "m": {
+          "arc": 9,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.fce6176eec'),
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.3,
+        "arc": 9
+      }
+    }
+  },
+  {
+    "id": "pack-chorus",
+    "name": G.L('text.8e6a699824'),
+    "color": "G",
+    "colors": [
+      "G"
+    ],
+    "learn": [
+      "G"
+    ],
+    "kind": "aura",
+    "desc": G.L('text.a533fa64a7'),
+    "params": {
+      "cd": 0.55,
+      "dmg": 11,
+      "radius": 84,
+      "knock": 54
+    },
+    "ladder": [
+      {
+        "t": G.L('text.f4724f0ea8'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.5340eb1f80'),
+        "m": {
+          "cd": 0.7
+        }
+      },
+      {
+        "t": G.L('text.b7440198b0'),
+        "m": {
+          "radius": 1.3,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.28581c0866'),
+      "mods": {
+        "dmg": 1.8,
+        "radius": 1.35
+      }
+    }
+  },
+  {
+    "id": "burr-lance",
+    "name": G.L('text.fa0324b4d7'),
+    "color": "G",
+    "colors": [
+      "G"
+    ],
+    "learn": [
+      "G"
+    ],
+    "kind": "projectile",
+    "desc": G.L('text.032a50ed01'),
+    "params": {
+      "cd": 0.55,
+      "dmg": 17,
+      "speed": 350,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 2,
+      "life": 1.5,
+      "size": 6,
+      "knock": 50
+    },
+    "ladder": [
+      {
+        "t": G.L('text.2eb8948fa6'),
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.0a60ac08aa'),
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.fd2a4f0c25'),
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "axis-chisel",
+    "name": G.L('text.3c146d3e92'),
+    "color": "C",
+    "colors": [
+      "C"
+    ],
+    "learn": [
+      "C"
+    ],
+    "kind": "beam",
+    "desc": G.L('text.18a8167c06'),
+    "params": {
+      "cd": 1.1,
+      "dmg": 24,
+      "radius": 245,
+      "width": 22
+    },
+    "ladder": [
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.06a92f2acb'),
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.60870569ec'),
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.5366730530'),
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "borrowed-moons",
+    "name": G.L('text.2a48e963b7'),
+    "color": "C",
+    "colors": [
+      "C"
+    ],
+    "learn": [
+      "C"
+    ],
+    "kind": "orbit",
+    "desc": G.L('text.dc1f4b2e89'),
+    "params": {
+      "cd": 0.26,
+      "dmg": 16,
+      "count": 3,
+      "radius": 92,
+      "speed": 2.3,
+      "size": 10
+    },
+    "ladder": [
+      {
+        "t": G.L('text.c58ed2b0e4'),
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": G.L('text.632836187e'),
+        "m": {
+          "dmg": 1.55
+        }
+      },
+      {
+        "t": G.L('text.870747e8e0'),
+        "m": {
+          "radius": 1.25,
+          "speed": 1.35
+        }
+      },
+      {
+        "t": G.L('text.578eeb6380'),
+        "m": {
+          "count": 1,
+          "dmg": 1.55
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.848706fb86'),
+      "mods": {
+        "count": 2,
+        "dmg": 1.7,
+        "radius": 1.15
+      }
+    }
+  },
+  {
+    "id": "harbour-sutra",
+    "name": G.L('text.7e6796661a'),
+    "color": "W",
+    "colors": [
+      "W",
+      "U"
+    ],
+    "learn": [
+      "W",
+      "U"
+    ],
+    "kind": "projectile",
+    "desc": G.L('text.a2b557bcd5'),
+    "params": {
+      "cd": 0.44,
+      "dmg": 12,
+      "speed": 350,
+      "count": 1,
+      "spread": 0.1,
+      "pierce": 2,
+      "life": 1.5,
+      "size": 6,
+      "drain": 0.45,
+      "slow": 0.5
+    },
+    "ladder": [
+      {
+        "t": G.L('text.2eb8948fa6'),
+        "m": {
+          "count": 1,
+          "spread": 1.4
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.0a60ac08aa'),
+        "m": {
+          "count": 1,
+          "pierce": 1,
+          "spread": 1.2
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.53893d5da5'),
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "pierce": 2,
+        "size": 1.3,
+        "spread": 1.1
+      }
+    }
+  },
+  {
+    "id": "drowned-letters",
+    "name": G.L('text.1328e298fa'),
+    "color": "U",
+    "colors": [
+      "U",
+      "B"
+    ],
+    "learn": [
+      "U",
+      "B"
+    ],
+    "kind": "chain",
+    "desc": G.L('text.5500f6f414'),
+    "params": {
+      "cd": 0.95,
+      "dmg": 16,
+      "count": 4,
+      "radius": 140,
+      "slow": 0.45,
+      "drain": 0.65
+    },
+    "ladder": [
+      {
+        "t": G.L('text.4e9943761f'),
+        "m": {
+          "count": 2
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.a95d1990ac'),
+        "m": {
+          "count": 2,
+          "dmg": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.f362951f18'),
+      "mods": {
+        "dmg": 1.7,
+        "count": 3,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "pyre-grin",
+    "name": G.L('text.5f5db58e63'),
+    "color": "B",
+    "colors": [
+      "B",
+      "R"
+    ],
+    "learn": [
+      "B",
+      "R"
+    ],
+    "kind": "cone",
+    "desc": G.L('text.54076e9054'),
+    "params": {
+      "cd": 0.7,
+      "dmg": 7,
+      "count": 7,
+      "arc": 1.08,
+      "speed": 380,
+      "life": 0.42,
+      "size": 6,
+      "pierce": 1,
+      "burn": 1,
+      "execute": 0.035
+    },
+    "ladder": [
+      {
+        "t": G.L('text.2a7ae31188'),
+        "m": {
+          "count": 3
+        }
+      },
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.4aa85d2e22'),
+        "m": {
+          "life": 1.3
+        }
+      },
+      {
+        "t": G.L('text.0832169d96'),
+        "m": {
+          "count": 3,
+          "pierce": 1
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.0d9a954637'),
+      "mods": {
+        "dmg": 1.7,
+        "count": 4,
+        "pierce": 1
+      }
+    }
+  },
+  {
+    "id": "flintstamp",
+    "name": G.L('text.bbd9a5b594'),
+    "color": "R",
+    "colors": [
+      "R",
+      "G"
+    ],
+    "learn": [
+      "R",
+      "G"
+    ],
+    "kind": "meteor",
+    "desc": G.L('text.19bf0f3ad2'),
+    "params": {
+      "cd": 1.4,
+      "dmg": 30,
+      "count": 2,
+      "radius": 57,
+      "knock": 106,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": G.L('text.e3b6bdac06'),
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.f4724f0ea8'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.a0111a6923'),
+        "m": {
+          "count": 2,
+          "cd": 0.8
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.8306b17500'),
+      "mods": {
+        "dmg": 1.7,
+        "count": 2,
+        "radius": 1.2
+      }
+    }
+  },
+  {
+    "id": "clover-refuge",
+    "name": G.L('text.abc4d52fc2'),
+    "color": "G",
+    "colors": [
+      "G",
+      "W"
+    ],
+    "learn": [
+      "G",
+      "W"
+    ],
+    "kind": "aura",
+    "desc": G.L('text.c06baa4d4e'),
+    "params": {
+      "cd": 0.55,
+      "dmg": 9,
+      "radius": 80,
+      "drain": 0.55,
+      "knock": 65
+    },
+    "ladder": [
+      {
+        "t": G.L('text.f4724f0ea8'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.5340eb1f80'),
+        "m": {
+          "cd": 0.7
+        }
+      },
+      {
+        "t": G.L('text.b7440198b0'),
+        "m": {
+          "radius": 1.3,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.49425ac77d'),
+      "mods": {
+        "dmg": 1.8,
+        "radius": 1.35
+      }
+    }
+  },
+  {
+    "id": "bone-tithe",
+    "name": G.L('text.269b8642ab'),
+    "color": "W",
+    "colors": [
+      "W",
+      "B"
+    ],
+    "learn": [
+      "W",
+      "B"
+    ],
+    "kind": "melee",
+    "desc": G.L('text.22d3757f25'),
+    "params": {
+      "cd": 0.5,
+      "dmg": 15,
+      "radius": 60,
+      "arc": 2.13,
+      "knock": 32,
+      "drain": 0.55,
+      "guard": 0.08
+    },
+    "ladder": [
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.8613404392'),
+        "m": {
+          "radius": 1.25
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.04675629f0'),
+        "m": {
+          "arc": 9,
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.144cd6fc51'),
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.3,
+        "arc": 9
+      }
+    }
+  },
+  {
+    "id": "quenchline",
+    "name": G.L('text.5997b66b3e'),
+    "color": "U",
+    "colors": [
+      "U",
+      "R"
+    ],
+    "learn": [
+      "U",
+      "R"
+    ],
+    "kind": "beam",
+    "desc": G.L('text.4516d333a6'),
+    "params": {
+      "cd": 1.1,
+      "dmg": 17,
+      "radius": 230,
+      "width": 30,
+      "slow": 0.5,
+      "burn": 1
+    },
+    "ladder": [
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.06a92f2acb'),
+        "m": {
+          "radius": 1.3,
+          "width": 1.3
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.60870569ec'),
+        "m": {
+          "dmg": 1.5
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.c0b0e80853'),
+      "mods": {
+        "dmg": 1.8,
+        "width": 1.5,
+        "radius": 1.2,
+        "cd": 0.85
+      }
+    }
+  },
+  {
+    "id": "mould-supper",
+    "name": G.L('text.2b2145f594'),
+    "color": "B",
+    "colors": [
+      "B",
+      "G"
+    ],
+    "learn": [
+      "B",
+      "G"
+    ],
+    "kind": "mine",
+    "desc": G.L('text.bd3a7b871c'),
+    "params": {
+      "cd": 1.2,
+      "dmg": 18,
+      "count": 2,
+      "radius": 63,
+      "dur": 8,
+      "poison": 1,
+      "drain": 0.8
+    },
+    "ladder": [
+      {
+        "t": G.L('text.e4bb598beb'),
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": G.L('text.60870569ec'),
+        "m": {
+          "dmg": 1.5
+        }
+      },
+      {
+        "t": G.L('text.11170595db'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.991311e743'),
+        "m": {
+          "count": 1,
+          "cd": 0.75
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.69cf02cf6a'),
+      "mods": {
+        "dmg": 1.8,
+        "count": 2,
+        "radius": 1.25
+      }
+    }
+  },
+  {
+    "id": "pennon-rush",
+    "name": G.L('text.6a37023122'),
+    "color": "R",
+    "colors": [
+      "R",
+      "W"
+    ],
+    "learn": [
+      "R",
+      "W"
+    ],
+    "kind": "dash",
+    "desc": G.L('text.a551578637'),
+    "params": {
+      "cd": 0.75,
+      "dmg": 17,
+      "radius": 120,
+      "width": 40,
+      "knock": 55,
+      "drain": 1
+    },
+    "ladder": [
+      {
+        "t": G.L('text.a79d55e051'),
+        "m": {
+          "dmg": 1.4
+        }
+      },
+      {
+        "t": G.L('text.f6cdabe1c2'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.7e63b30b15'),
+        "m": {
+          "cd": 0.75
+        }
+      },
+      {
+        "t": G.L('text.9791c88121'),
+        "m": {
+          "dmg": 1.6,
+          "width": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.ee758cbe73'),
+      "mods": {
+        "dmg": 1.9,
+        "radius": 1.25,
+        "cd": 0.8
+      }
+    }
+  },
+  {
+    "id": "tanglefin",
+    "name": G.L('text.a4d15a8e8b'),
+    "color": "G",
+    "colors": [
+      "G",
+      "U"
+    ],
+    "learn": [
+      "G",
+      "U"
+    ],
+    "kind": "boomerang",
+    "desc": G.L('text.4783142feb'),
+    "params": {
+      "cd": 0.9,
+      "dmg": 9,
+      "speed": 330,
+      "count": 2,
+      "spread": 0.38,
+      "radius": 210,
+      "size": 6,
+      "slow": 0.55
+    },
+    "ladder": [
+      {
+        "t": G.L('text.1ec8c96175'),
+        "m": {
+          "count": 1
+        }
+      },
+      {
+        "t": G.L('text.94f15a8445'),
+        "m": {
+          "dmg": 1.45
+        }
+      },
+      {
+        "t": G.L('text.4aa85d2e22'),
+        "m": {
+          "radius": 1.3
+        }
+      },
+      {
+        "t": G.L('text.ff3fe79fbf'),
+        "m": {
+          "count": 1,
+          "dmg": 1.4
+        }
+      }
+    ],
+    "ascended": {
+      "name": G.L('text.da773f4df4'),
+      "mods": {
+        "dmg": 1.8,
+        "count": 1,
+        "radius": 1.2,
+        "size": 1.2
       }
     }
   }

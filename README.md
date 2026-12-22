@@ -4,6 +4,8 @@ PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original rep
 
 Choose a familiar and dodge a growing horde while your spells fire automatically. Bring Mana Shards home to unlock Sanctum upgrades and summon more companions. The game is single-player and saves progress in this browser.
 
+Version 0.2 includes 114 familiars, 15 three-stage starter lines, ten guilds and 45 spells. Cycle the five starter cards or choose a surprise. Ascend at levels four and eight to collect new forms. Find the home planes of all 34 guild members and five Colorless companions in the Bestiary. Each plane guarantees a rank 4 or higher summon within eight pulls.
+
 ## Play locally
 
 With Node 24, run `node tools/serve.mjs` and open http://127.0.0.1:8000/. Move with WASD, arrows, a controller or a drag. Press Escape to pause. The static client needs no dependencies. English is the only included locale.

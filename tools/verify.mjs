@@ -7,7 +7,8 @@ import {dimensions} from './check-sprites.mjs'
 
 const read=f=>readFileSync(f,'utf8')
 const digest=f=>createHash('sha256').update(readFileSync(f)).digest('hex')
-const files=dir=>readdirSync(dir,{recursive:true}).map(f=>dir+'/'+f.replaceAll('\\','/'))
+const files=dir=>readdirSync(dir,{recursive:true,withFileTypes:true}).filter(e=>e.isFile())
+  .map(e=>e.parentPath.replaceAll('\\','/')+'/'+e.name)
 const js=files('js').filter(f=>f.endsWith('.js')).concat('sw.js','offline.js')
 for(const f of js) new Script(read(f),{filename:f})
 const outputs=build(true)
@@ -25,6 +26,7 @@ assert(html.includes('<meta charset="utf-8">'))
 const textFiles=[...js,...files('content'),...files('tools'),...files('docs'),'index.html','README.md','CREDITS.md',
   'manifest.webmanifest','version.json','css/game.css','package.json','assets/provenance-manatide.json']
 for(const path of textFiles){
+  if(path.endsWith('.png')) continue
   const buf=readFileSync(path)
   assert(!buf.subarray(0,3).equals(Buffer.from([239,187,191])),path+' BOM')
   new TextDecoder('utf-8',{fatal:true}).decode(buf)
@@ -39,7 +41,7 @@ console.log('PASS attribution | README, pipeline, UTF-8, '+records.length+' asse
 
 // Load real data and systems with just the browser storage and language boundary.
 const G={}
-const ctx=createContext({G,document:{documentElement:{lang:'en'}},localStorage:{getItem(){return null}}})
+const ctx=createContext({G,document:{documentElement:{lang:'en'}},localStorage:{getItem(){return null},setItem(){}}})
 for(const [,f] of html.matchAll(/<script defer src="(js\/[^"]+)"/g)){
   if(!['js/core/input.js','js/main.js','js/game.js'].includes(f)) runInContext(read(f),ctx,{filename:f})
 }
@@ -52,7 +54,12 @@ for(const a of 'wubrg'){
 }
 assert.equal(Types.mult('w',['u','b']),2.4)
 assert.equal(Types.mult('w',['r','g']),.36)
-assert.equal(G.DEX.length,10)
+assert(G.DEX.length>=110 && G.DEX.length<=120)
+for(const c of G.DEX){
+  const pool=G.Moves.poolFor(c)
+  assert(pool.some(s=>s.id===c.starterSpell))
+  assert(pool.every(s=>s.colors.length===1||s.colors.join('')===c.guild))
+}
 assert.equal(G.FIRST_PARTNER.length,5)
 assert.equal(Enemies.BOSS_SLOTS.length,5)
 assert(Enemies.tiers.every(t=>t.length))
@@ -61,7 +68,7 @@ new Script(read('js/core/catalog.js')).runInNewContext({G:sparse})
 assert(sparse.Enemies.tiers.every(t=>t[0].dex===G.Creatures[0].dex))
 const first=G.FIRST_PARTNER[0]
 const chain=G.EVOLUTIONS[first]
-for(const ids of [[first],chain,[...chain,G.FIRST_PARTNER[1]]]){
+for(const ids of [[first],chain.slice(0,2),chain]){
   G.EVOLUTIONS[first]=ids
   const p=new G.Player(first)
   for(let i=0;i<9;i++) p.levelUp()
@@ -111,4 +118,28 @@ for(const c of G.DEX){
   e.special(pl,70,Math.PI)
   assert(Number.isFinite(e.hp))
 }
-console.log('PASS combat | 18 ascended spells, 15 kinds, 70 stack caps, gold, revival and 10 boss roles')
+console.log('PASS combat | '+G.Spells.length+' ascended spells, 15 kinds, 70 stack caps, gold, revival and '+G.DEX.length+' enemy specials')
+G.Projectiles.clear()
+pl.moves=['chancel-keys','borrowed-moons'].map(G.Moves.instance)
+G.Combat.tick(1/60,pl,0)
+assert.equal(new Set(G.Projectiles.all().filter(p=>p.orb).map(p=>p.m.id)).size,2)
+const save=G.DB.save
+for(const plane of G.Regions.ALL){
+  save.pity[plane.id]=7
+  save.shards=0
+  assert(!G.Summon.pull(plane))
+  assert.equal(save.pity[plane.id],7)
+  save.shards=60
+  const {creature}=G.Summon.pull(plane)
+  assert(creature.rarity>=4&&creature.planes.includes(plane.id))
+  assert.equal(save.pity[plane.id],0)
+  G.Game.st.plane=plane
+  for(let i=0;i<6;i++){
+    G.EnemyMgr.list=[]
+    for(let j=0;j<40;j++) G.Spawner.spawn(10,10,i)
+    assert(G.EnemyMgr.list.every(e=>!e.boss&&e.c.tier===i))
+    for(const [role,cap] of Object.entries(G.Spawner.ROLE_CAP))
+      assert(G.EnemyMgr.list.filter(e=>e.role===role).length<=cap)
+  }
+}
+console.log('PASS pools | dual learning, simultaneous orbits, pity and live role caps across 30 waves')

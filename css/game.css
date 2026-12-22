@@ -51,8 +51,15 @@ a{color:#a4e8ff}
  .levelup section,.relics section{padding:8px}
 }
 
-.bestiary article{position:relative}
-.portrait{width:40px;height:40px;position:absolute;top:42px;left:8px;background:#121831;border:1px solid #496080;border-radius:6px}
+.bestiary,.pick{align-items:start;grid-template-columns:minmax(0,1fr)}
+.filters{position:sticky;top:0;z-index:2;background:#151d37;box-shadow:0 6px 12px #111730aa;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;padding:10px;border-radius:8px}
+.filters select{font:inherit;font-weight:700;color:#fff5d3;border:1px solid #627299;background:#263152;padding:9px;border-radius:6px;max-width:100%}
+.portrait{width:80px;height:80px;background:#121831;outline:1px solid #496080;border-radius:6px;margin:7px auto}
+.bestiary .owned small:first-child{color:#93f5b3}
+.bestiary .locked small:first-child{color:#b8bed8}
+.bestiary .grid article{justify-content:flex-start;content-visibility:auto;contain-intrinsic-size:auto 384px;min-width:0;overflow-wrap:anywhere}
+.bestiary em{font:italic .9rem Text;color:#f2dcb1;margin:6px 0 auto}
+@media(min-width:1160px){.pick .grid{grid-template-columns:repeat(6,minmax(0,1fr))}.pick .grid>*{padding:10px}}
 
 .menu{background:linear-gradient(#1015332b,#14112512 48%,#0b102bb0 82%),url(../assets/icons/horizon.png) center/cover;image-rendering:pixelated}
 .menu small,.menu .gold{text-shadow:1px 2px 0 #172043,0 0 14px #0e1635;color:#fff2bc}

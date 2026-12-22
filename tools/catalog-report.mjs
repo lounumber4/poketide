@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict'
+import {load,pairs,roles} from './schema.mjs'
+import {pools} from './pools.mjs'
+
+const data=load()
+const {creatures:cast,guilds,spells,world}=data
+const {regions,enemies}=pools(data)
+const range=(n,a,b,label)=>assert(n>=a&&n<=b,label+' expected '+a+'..'+b+', got '+n)
+const mono=[...'WUBRG']
+const group=(rows,id)=>rows.filter(c=>c.colors.join('')===id)
+const count=(rows,keys,fn)=>keys.map(k=>k+'='+rows.filter(c=>fn(c)===k).length).join(' ')
+const byColor=(rows,keys)=>count(rows,keys,c=>c.colors.join(''))
+function distance(a,b) {
+  let row=Array.from({length:b.length+1},(_,i)=>i)
+  for(const x of a){
+    const prev=row
+    row=[prev[0]+1]
+    for(let j=0;j<b.length;j++)
+      row.push(Math.min(row[j]+1,prev[j+1]+1,prev[j]+Number(x!==b[j])))
+  }
+  return row.at(-1)
+}
+range(cast.length,110,120,'catalog')
+const original='Aurellin Solvayne Skelune Orivelle Vesperlit Nocturnil Kivrax Vorrusk Mossprig Bramblehold'.split(' ')
+original.forEach((name,i)=>assert.equal(cast.find(c=>c.dex===i+1)?.name,name,'stable dex '+(i+1)))
+for(const [i,a] of cast.entries()) for(const b of cast.slice(i+1))
+  assert(distance(a.name.toLowerCase(),b.name.toLowerCase())>2,a.name+' too close to '+b.name)
+console.log('Catalog | '+cast.length+' | '+byColor(cast,[...mono,'C']))
+range(group(cast,'C').length,5,6,'colorless')
+range(cast.filter(c=>c.guild).length,30,38,'guild total')
+for(const id of mono){
+  const members=group(cast,id)
+  range(members.length,14,16,id)
+  range(members.filter(c=>c.boss).length,2,3,id+' bosses')
+  for(const r of [1,2,3,4,5]) assert(members.some(c=>c.rarity===r),id+' missing rarity '+r)
+  assert(members.some(c=>c.rarity===1&&c.role==='chase'),id+' needs swarmers')
+  assert(group(spells,id).length>=6,id+' spells')
+  const lines=members.filter(c=>c.starter)
+  assert(lines.length>=3,id+' starter lines')
+  console.log(id+' starters | '+lines.map(c=>c.ascension.join('>')).join(' '))
+}
+for(const {id,name} of guilds){
+  range(group(cast,id).length,3,4,id)
+  assert(group(spells,id).length,id+' spell')
+  console.log(id+' '+name+' | '+group(cast,id).length+' creatures | spells '+group(spells,id).length)
+}
+console.log('Rarity | '+count(cast,[1,2,3,4,5],c=>c.rarity))
+console.log('Roles | '+count(cast,roles,c=>c.role))
+for(const role of roles) assert(cast.some(c=>c.role===role),'missing role '+role)
+console.log('Tiers | '+count(cast,[0,1,2,3,4,5],c=>c.tier))
+const byDex=new Map(cast.map(c=>[c.dex,c]))
+const reached=new Set(),bosses=new Set()
+assert.deepEqual(world.waves.BOSS_SLOTS.map(s=>s.at),[180,360,540,720,900])
+for(const {id} of world.planes){
+  const {tiers,bosses:slots}=enemies[id]
+  assert(regions[id].some(d=>byDex.get(d).rarity>=4),id+' pity pool empty')
+  for(const d of regions[id]) reached.add(d)
+  for(const [i,t] of tiers.entries()){
+    assert(t.length,id+' has empty tier '+i)
+    for(const d of t) reached.add(d)
+  }
+  for(const [i,s] of slots.entries()){
+    assert(s.length,id+' has empty boss slot '+i)
+    for(const d of s){
+      assert.equal(byDex.get(d).rarity,5,'boss '+d)
+      reached.add(d)
+      bosses.add(d)
+    }
+  }
+  const counts=lists=>lists.map(a=>a.length).join('/')
+  console.log(id+' | summon '+regions[id].length+' | tiers '+counts(tiers)+' | bosses '+counts(slots))
+}
+for(const c of cast) {
+  assert(reached.has(c.dex),'unreachable '+c.name)
+  assert(!c.boss||bosses.has(c.dex),'ineligible boss '+c.name)
+}
+console.log('Reachable '+reached.size+'/'+cast.length+' | boss pool '+bosses.size+' | '+cast.filter(c=>c.boss).map(c=>c.name).join(', '))
+const kinds=new Set(spells.map(s=>s.kind))
+assert(spells.length>=45 && group(spells,'C').length>=3 && kinds.size===15,'spell coverage')
+console.log('Spells '+spells.length+' | '+byColor(spells,[...mono,...pairs,'C']))
+console.log('Kinds '+kinds.size+' | '+[...kinds].join(' '))

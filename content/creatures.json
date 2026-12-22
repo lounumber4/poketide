@@ -27,7 +27,8 @@
     "role": "healer",
     "ascension": [
       1,
-      2
+      2,
+      11
     ],
     "planes": [
       "plains",
@@ -42,7 +43,8 @@
       "silhouette": "fox",
       "size": "small"
     },
-    "tier": 0
+    "tier": 0,
+    "boss": false
   },
   {
     "dex": 2,
@@ -72,7 +74,8 @@
     "role": "shielder",
     "ascension": [
       1,
-      2
+      2,
+      11
     ],
     "planes": [
       "plains",
@@ -88,7 +91,8 @@
       "size": "large"
     },
     "tier": 3,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 3,
@@ -118,7 +122,8 @@
     "role": "ranged",
     "ascension": [
       3,
-      4
+      4,
+      24
     ],
     "planes": [
       "tides",
@@ -133,7 +138,8 @@
       "silhouette": "ray",
       "size": "small"
     },
-    "tier": 1
+    "tier": 1,
+    "boss": false
   },
   {
     "dex": 4,
@@ -163,7 +169,8 @@
     "role": "beamer",
     "ascension": [
       3,
-      4
+      4,
+      24
     ],
     "planes": [
       "tides",
@@ -179,7 +186,8 @@
       "size": "large"
     },
     "tier": 4,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 5,
@@ -209,7 +217,8 @@
     "role": "summoner",
     "ascension": [
       5,
-      6
+      6,
+      37
     ],
     "planes": [
       "bog",
@@ -224,7 +233,8 @@
       "silhouette": "wisp",
       "size": "small"
     },
-    "tier": 1
+    "tier": 1,
+    "boss": false
   },
   {
     "dex": 6,
@@ -254,7 +264,8 @@
     "role": "zoner",
     "ascension": [
       5,
-      6
+      6,
+      37
     ],
     "planes": [
       "bog",
@@ -270,7 +281,8 @@
       "size": "large"
     },
     "tier": 4,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 7,
@@ -300,7 +312,8 @@
     "role": "charger",
     "ascension": [
       7,
-      8
+      8,
+      50
     ],
     "planes": [
       "peaks",
@@ -315,7 +328,8 @@
       "silhouette": "raptor",
       "size": "small"
     },
-    "tier": 0
+    "tier": 0,
+    "boss": false
   },
   {
     "dex": 8,
@@ -345,7 +359,8 @@
     "role": "bomber",
     "ascension": [
       7,
-      8
+      8,
+      50
     ],
     "planes": [
       "peaks",
@@ -361,7 +376,8 @@
       "size": "large"
     },
     "tier": 5,
-    "legendary": false
+    "legendary": false,
+    "boss": false
   },
   {
     "dex": 9,
@@ -385,13 +401,14 @@
       "spd": 95,
       "atk": 1.1
     },
-    "bst": 384,
+    "bst": 385,
     "starter": true,
     "starterSpell": "briar-loop",
     "role": "chase",
     "ascension": [
       9,
-      10
+      10,
+      63
     ],
     "planes": [
       "wilds",
@@ -406,7 +423,8 @@
       "silhouette": "stag",
       "size": "small"
     },
-    "tier": 2
+    "tier": 2,
+    "boss": false
   },
   {
     "dex": 10,
@@ -436,7 +454,8 @@
     "role": "tank",
     "ascension": [
       9,
-      10
+      10,
+      63
     ],
     "planes": [
       "wilds",
@@ -452,6 +471,4886 @@
       "size": "large"
     },
     "tier": 5,
-    "legendary": true
+    "legendary": true,
+    "boss": true
+  },
+  {
+    "dex": 11,
+    "name": "Campanora",
+    "slug": "campanora",
+    "title": "Voice of the High Bells",
+    "archetype": "giltpaw archon",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Giltpaw",
+      "Archon"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 159,
+      "spd": 110,
+      "atk": 1.47
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "shielder",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      1,
+      2,
+      11
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Its toll reaches the far side of a closed gate.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "sentinel",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 12,
+    "name": "Pellwick",
+    "slug": "pellwick",
+    "title": "Lantern Page",
+    "archetype": "squire",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Squire"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "vowcleaver",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      12,
+      13,
+      14
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "He polishes his buckler until it can light the stairs.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "knight",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 13,
+    "name": "Halberin",
+    "slug": "halberin",
+    "title": "Marshal of the Steps",
+    "archetype": "knight",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Knight"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "vowcleaver",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      12,
+      13,
+      14
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Her lance bears the dents of a hundred shields.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "knight",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 14,
+    "name": "Vowspire",
+    "slug": "vowspire",
+    "title": "Rampart on Foot",
+    "archetype": "paladin",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Paladin"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "chancel-keys",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      12,
+      13,
+      14
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "An entire watch can shelter behind that shield.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "sentinel",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 15,
+    "name": "Quillop",
+    "slug": "quillop",
+    "title": "Nestling of Dawn",
+    "archetype": "griffin",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Griffin"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 94,
+      "spd": 111,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "helio-thread",
+    "role": "jumper",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      15,
+      16,
+      17
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "It hunts the first glint of dew in the barley.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 16,
+    "name": "Talavane",
+    "slug": "talavane",
+    "title": "Keeper of the Updraft",
+    "archetype": "griffin",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Griffin"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "bell-relay",
+    "role": "fan",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      15,
+      16,
+      17
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "Each feather turns to follow a distant call for aid.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 17,
+    "name": "Eyranth",
+    "slug": "eyranth",
+    "title": "High Roost Regent",
+    "archetype": "griffin",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Griffin"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "beamer",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      15,
+      16,
+      17
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "At dawn its wings cast the shape of a city.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 18,
+    "name": "Milkburr",
+    "slug": "milkburr",
+    "title": "Pasture Scout",
+    "archetype": "horned foal",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Horned",
+      "Foal"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "vowcleaver",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      18
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "A curl of milkweed always catches on its horn.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 19,
+    "name": "Lumenna",
+    "slug": "lumenna",
+    "title": "Mender of Banners",
+    "archetype": "cleric",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Cleric"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 115,
+      "spd": 104,
+      "atk": 1.14
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "helio-thread",
+    "role": "healer",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      19
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "The patches glow where she has sewn in a prayer.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 20,
+    "name": "Brixel",
+    "slug": "brixel",
+    "title": "Brass Watchdog",
+    "archetype": "hound",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Hound"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 100,
+      "spd": 117,
+      "atk": 1.19
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "chancel-keys",
+    "role": "charger",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      20
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "One sharp bark wakes the whole garrison.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "fox",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 21,
+    "name": "Censeroot",
+    "slug": "censeroot",
+    "title": "Incense Bearer",
+    "archetype": "pilgrim",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Pilgrim"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 124,
+      "spd": 107,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "bell-relay",
+    "role": "zoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      21
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "White smoke draws the safe way across the flats.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "mage",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 22,
+    "name": "Sablisse",
+    "slug": "sablisse",
+    "title": "Pearl Courser",
+    "archetype": "unicorn",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Unicorn"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 127,
+      "spd": 121,
+      "atk": 1.4
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "jumper",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      22
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Its hoofprints fill with pearls after a storm.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "horse",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 23,
+    "name": "Rookmantle",
+    "slug": "rookmantle",
+    "title": "Living Belfry",
+    "archetype": "sentinel",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Sentinel"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 130,
+      "spd": 113,
+      "atk": 1.41
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "chancel-keys",
+    "role": "summoner",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      23
+    ],
+    "planes": [
+      "plains",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Small brass guards march out between its ribs.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 24,
+    "name": "Pelagorith",
+    "slug": "pelagorith",
+    "title": "Sky Beneath the Surf",
+    "archetype": "leviathan",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Leviathan"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "rimewake",
+    "role": "beamer",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      3,
+      4,
+      24
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Islands rise and fall with its breathing.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 25,
+    "name": "Nimbril",
+    "slug": "nimbril",
+    "title": "Pool Courier",
+    "archetype": "merfolk",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Merfolk"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 93,
+      "spd": 107,
+      "atk": 1.12
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "sleet-shuttle",
+    "role": "ranged",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      25,
+      26,
+      27
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "She delivers the news inside a bubble.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 26,
+    "name": "Oarwyn",
+    "slug": "oarwyn",
+    "title": "Strait Pilot",
+    "archetype": "merfolk scout",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Merfolk",
+      "Scout"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "glass-shoal",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      25,
+      26,
+      27
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "He charts the channels by the taste of the spray.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 27,
+    "name": "Velisar",
+    "slug": "velisar",
+    "title": "Admiral of Fins",
+    "archetype": "merfolk sage",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Merfolk",
+      "Sage"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 115,
+      "atk": 1.42
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "glass-shoal",
+    "role": "fan",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      25,
+      26,
+      27
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "One turn of her staff reverses a fleet.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 28,
+    "name": "Drizlet",
+    "slug": "drizlet",
+    "title": "Puddle Mimic",
+    "archetype": "tide spirit",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Tide",
+      "Spirit"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "foam-spiral",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      28,
+      29,
+      30
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "It learns a face by sitting in a footprint.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "wisp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 29,
+    "name": "Mirravel",
+    "slug": "mirravel",
+    "title": "Canal Trickster",
+    "archetype": "illusionist",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Illusionist"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "fjord-knot",
+    "role": "summoner",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      28,
+      29,
+      30
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "A second moon follows him along the canals.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 30,
+    "name": "Isothene",
+    "slug": "isothene",
+    "title": "Question of the Sea",
+    "archetype": "sphinx",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Sphinx"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "skyshells",
+    "role": "zoner",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      28,
+      29,
+      30
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Sailors who answer correctly find the wind at their backs.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "lion",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 31,
+    "name": "Brinickle",
+    "slug": "brinickle",
+    "title": "Salt Thief",
+    "archetype": "shore crab",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Shore",
+      "Crab"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "sleet-shuttle",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      31
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "It pinches the salt from a sailor's breakfast.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 32,
+    "name": "Tollusk",
+    "slug": "tollusk",
+    "title": "Reef Drummer",
+    "archetype": "shell beast",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Shell",
+      "Beast"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 124,
+      "spd": 99,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "skyshells",
+    "role": "tank",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      32
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "The reef answers every knock in a lower key.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "shell",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 33,
+    "name": "Glissail",
+    "slug": "glissail",
+    "title": "Kite of the Narrows",
+    "archetype": "kite ray",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Kite",
+      "Ray"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "glass-shoal",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      33
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "A flick of its tail cuts the fog into ribbons.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "ray",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 34,
+    "name": "Vaporiel",
+    "slug": "vaporiel",
+    "title": "Navigator of Echoes",
+    "archetype": "mist sage",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Mist",
+      "Sage"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 132,
+      "spd": 104,
+      "atk": 1.27
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "rimewake",
+    "role": "shielder",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      34
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Her charts mark the places where sound bends.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 35,
+    "name": "Velafoam",
+    "slug": "velafoam",
+    "title": "Wake Surfer",
+    "archetype": "sea drake",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Sea",
+      "Drake"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 117,
+      "atk": 1.43
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "sleet-shuttle",
+    "role": "ranged",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      35
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "At sunset it races the gold across the water.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 36,
+    "name": "Rillquake",
+    "slug": "rillquake",
+    "title": "Breaker of Jetties",
+    "archetype": "surge elemental",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Surge",
+      "Elemental"
+    ],
+    "keywords": [
+      "Flying",
+      "Frost"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 133,
+      "spd": 116,
+      "atk": 1.43
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "foam-spiral",
+    "role": "bomber",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      36
+    ],
+    "planes": [
+      "tides",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Every seventh wave carries a mouthful of stones.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 37,
+    "name": "Candelorn",
+    "slug": "candelorn",
+    "title": "Abbot of Empty Rooms",
+    "archetype": "candlekin demon",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Candlekin",
+      "Demon"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "summoner",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      5,
+      6,
+      37
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "All the candles go out when he opens his eyes.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 38,
+    "name": "Clatterpip",
+    "slug": "clatterpip",
+    "title": "Rib Picker",
+    "archetype": "skeleton",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Skeleton"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "ribwheel",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      38,
+      39,
+      40
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "It sorts the graveyard by pitch.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "skull",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 39,
+    "name": "Marrotin",
+    "slug": "marrotin",
+    "title": "Fiddler in the Crypt",
+    "archetype": "skeleton bard",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Skeleton",
+      "Bard"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 115,
+      "spd": 113,
+      "atk": 1.32
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "debt-needle",
+    "role": "ranged",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      38,
+      39,
+      40
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "A horsehair bow draws a tune from his ribs.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "skull",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 40,
+    "name": "Ossuvel",
+    "slug": "ossuvel",
+    "title": "Reeve of the Ossuary",
+    "archetype": "bone lord",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Bone",
+      "Lord"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "mire-choir",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      38,
+      39,
+      40
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "He counts his tenants twice each winter.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "knight",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 41,
+    "name": "Veilbat",
+    "slug": "veilbat",
+    "title": "Gutter Baron",
+    "archetype": "bat",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Bat"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 91,
+      "spd": 113,
+      "atk": 1.11
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "debt-needle",
+    "role": "charger",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      41,
+      42,
+      43
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "It demands one drop for the use of its alley.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 42,
+    "name": "Redsilk",
+    "slug": "redsilk",
+    "title": "Court Physician",
+    "archetype": "vampire",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Vampire"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "murk-siphon",
+    "role": "healer",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      41,
+      42,
+      43
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "She can hear a pulse through a stone wall.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 43,
+    "name": "Vathrienne",
+    "slug": "vathrienne",
+    "title": "Guest at Every Wake",
+    "archetype": "vampire queen",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Vampire",
+      "Queen"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "widowglass",
+    "role": "beamer",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      41,
+      42,
+      43
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "The mirror remembers all her former faces.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 44,
+    "name": "Loamjaw",
+    "slug": "loamjaw",
+    "title": "Cellar Digger",
+    "archetype": "ghoul",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Ghoul"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "inkfoot",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      44
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Its teeth meet under the floorboards.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "raptor",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 45,
+    "name": "Nettleye",
+    "slug": "nettleye",
+    "title": "Wick Watcher",
+    "archetype": "wraith",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Wraith"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 109,
+      "spd": 110,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "bomber",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      45
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "The brighter it burns the shorter the night.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "wisp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 46,
+    "name": "Grimblet",
+    "slug": "grimblet",
+    "title": "Barrow Jumper",
+    "archetype": "imp",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Imp"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "debt-needle",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      46
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "It hides a stolen coin under each wing.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 47,
+    "name": "Threnovar",
+    "slug": "threnovar",
+    "title": "Singer of Spare Bones",
+    "archetype": "necromancer",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Necromancer"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "murk-siphon",
+    "role": "summoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      47
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "One low note brings the spare hands crawling.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 48,
+    "name": "Dregveil",
+    "slug": "dregveil",
+    "title": "The Widow in Smoke",
+    "archetype": "wraith",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Wraith"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "inkfoot",
+    "role": "zoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      48
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Her veil leaves a stain on the air.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 49,
+    "name": "Gorveth",
+    "slug": "gorveth",
+    "title": "Collector of Teeth",
+    "archetype": "demon",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Demon"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 115,
+      "atk": 1.42
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "fan",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      49
+    ],
+    "planes": [
+      "bog",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A full grin buys passage across his bridge.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 50,
+    "name": "Kragmirth",
+    "slug": "kragmirth",
+    "title": "Heart of the Foundry",
+    "archetype": "coalcrest dragon",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Coalcrest",
+      "Dragon"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 149,
+      "spd": 118,
+      "atk": 1.52
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "bomber",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      7,
+      8,
+      50
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "A hiccup once sealed a mountain pass for a year.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 51,
+    "name": "Tinksnap",
+    "slug": "tinksnap",
+    "title": "Fuse Tender",
+    "archetype": "goblin",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Goblin"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "kiln-spark",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      51,
+      52,
+      53
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "She measures a fuse in running steps.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 52,
+    "name": "Popgrin",
+    "slug": "popgrin",
+    "title": "Mortar Captain",
+    "archetype": "goblin sapper",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Goblin",
+      "Sapper"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 122,
+      "spd": 112,
+      "atk": 1.32
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "slag-peal",
+    "role": "bomber",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      51,
+      52,
+      53
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "His crew plugs its ears when he smiles.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 53,
+    "name": "Rackaboom",
+    "slug": "rackaboom",
+    "title": "Lord of Loose Nails",
+    "archetype": "goblin engineer",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Goblin",
+      "Engineer"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 130,
+      "spd": 113,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "cracklewire",
+    "role": "summoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      51,
+      52,
+      53
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Every nail in town answers his whistle.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 54,
+    "name": "Ashpeep",
+    "slug": "ashpeep",
+    "title": "Hatchling of the Hearth",
+    "archetype": "firebird",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Firebird"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 94,
+      "spd": 111,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "coal-fan",
+    "role": "jumper",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      54,
+      55,
+      56
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "It hatches each morning in a new chimney.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 55,
+    "name": "Flaroque",
+    "slug": "flaroque",
+    "title": "Spiral of Sparks",
+    "archetype": "firebird",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Firebird"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "coal-fan",
+    "role": "fan",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      54,
+      55,
+      56
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "The fireworks begin when it banks for home.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 56,
+    "name": "Oriferno",
+    "slug": "oriferno",
+    "title": "Daybreak Reborn",
+    "archetype": "firebird",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Firebird"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 142,
+      "spd": 119,
+      "atk": 1.52
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "cracklewire",
+    "role": "ranged",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      54,
+      55,
+      56
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Its old nest burns as the horizon brightens.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 57,
+    "name": "Scampcoal",
+    "slug": "scampcoal",
+    "title": "Stove Stowaway",
+    "archetype": "imp",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Imp"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "kiln-spark",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      57
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "It rides to market in the baker's oven.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 58,
+    "name": "Brashorn",
+    "slug": "brashorn",
+    "title": "Rush of Cinders",
+    "archetype": "ram",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Ram"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 100,
+      "spd": 117,
+      "atk": 1.19
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "flashstride",
+    "role": "charger",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      58
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "The sparks fly well before the horns arrive.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 59,
+    "name": "Dumvolt",
+    "slug": "dumvolt",
+    "title": "The Kettle Drum",
+    "archetype": "ogre",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Ogre"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 124,
+      "spd": 99,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "slag-peal",
+    "role": "tank",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      59
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A dent in his belly plate marks the beat.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 60,
+    "name": "Razecap",
+    "slug": "razecap",
+    "title": "Ridge Howler",
+    "archetype": "berserker",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Berserker"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "flashstride",
+    "role": "charger",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      60
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "The canyon roars his battle cry back at him.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "knight",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 61,
+    "name": "Pyrolisk",
+    "slug": "pyrolisk",
+    "title": "Vent Stalker",
+    "archetype": "lava serpent",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Lava",
+      "Serpent"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "zoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      61
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "It listens for boots through the basalt.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 62,
+    "name": "Fulgrit",
+    "slug": "fulgrit",
+    "title": "Fork in the Sky",
+    "archetype": "storm elemental",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Storm",
+      "Elemental"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "cracklewire",
+    "role": "beamer",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      62
+    ],
+    "planes": [
+      "peaks",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "The thunder trails a full mile behind it.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "titan",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 63,
+    "name": "Sylvarbor",
+    "slug": "sylvarbor",
+    "title": "The Walking Valley",
+    "archetype": "rootback elder",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Rootback",
+      "Elder"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 164,
+      "spd": 107,
+      "atk": 1.53
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "pack-chorus",
+    "role": "tank",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      9,
+      10,
+      63
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Its antlers part the clouds to water the valley.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "ancient",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 64,
+    "name": "Pipfern",
+    "slug": "pipfern",
+    "title": "Acorn Runner",
+    "archetype": "elf scout",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Elf",
+      "Scout"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "burr-lance",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      64,
+      65,
+      66
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "She knows where every squirrel keeps a spare.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 65,
+    "name": "Hazelkith",
+    "slug": "hazelkith",
+    "title": "Orchard Sling",
+    "archetype": "elf ranger",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Elf",
+      "Ranger"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 115,
+      "spd": 113,
+      "atk": 1.32
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "burr-lance",
+    "role": "ranged",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      64,
+      65,
+      66
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "A peach stone flies straighter than an arrow in her hands.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mage",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 66,
+    "name": "Verdalune",
+    "slug": "verdalune",
+    "title": "Voice in the Rings",
+    "archetype": "elf druid",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Elf",
+      "Druid"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 139,
+      "spd": 110,
+      "atk": 1.37
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "budwatch",
+    "role": "healer",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      64,
+      65,
+      66
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "She reads old storms in the rings of a stump.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 67,
+    "name": "Tuftusk",
+    "slug": "tuftusk",
+    "title": "Fern Grubber",
+    "archetype": "boar",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Boar"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 103,
+      "spd": 104,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": true,
+    "starterSpell": "ramroot",
+    "role": "chase",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      67,
+      68,
+      69
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "It unearths truffles with a single sneeze.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "lion",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 68,
+    "name": "Boulderbrist",
+    "slug": "boulderbrist",
+    "title": "Stonehide Grazer",
+    "archetype": "boar",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Boar"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "ramroot",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      67,
+      68,
+      69
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Broken milestones rattle in its coat.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "lion",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 69,
+    "name": "Tarnmaw",
+    "slug": "tarnmaw",
+    "title": "Three Thirsts",
+    "archetype": "hydra",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Hydra"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 145,
+      "spd": 117,
+      "atk": 1.51
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "fan",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      67,
+      68,
+      69
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "One head drinks while two argue over the bank.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "hydra",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 70,
+    "name": "Hopthorn",
+    "slug": "hopthorn",
+    "title": "Hedge Acrobat",
+    "archetype": "hare",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Hare"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 1,
+    "stats": {
+      "hp": 94,
+      "spd": 111,
+      "atk": 1.09
+    },
+    "bst": 303,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "jumper",
+    "tier": 0,
+    "boss": false,
+    "ascension": [
+      70
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Its ears fold flat just before the leap.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "fox",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 71,
+    "name": "Rindle",
+    "slug": "rindle",
+    "title": "Bark Shield",
+    "archetype": "beetle",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Beetle"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 119,
+      "spd": 102,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "pack-chorus",
+    "role": "shielder",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      71
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "It wears the outer ring of an ancient oak.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "shell",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 72,
+    "name": "Webwhorl",
+    "slug": "webwhorl",
+    "title": "Spinner of Dew",
+    "archetype": "spider",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Spider"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 111,
+      "spd": 105,
+      "atk": 1.18
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "rootsnare",
+    "role": "zoner",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      72
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Dew reveals a spiral as wide as the trail.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 73,
+    "name": "Sorrelkin",
+    "slug": "sorrelkin",
+    "title": "Keeper of Burrows",
+    "archetype": "druid",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Druid"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "budwatch",
+    "role": "summoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      73
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "His tapping staff wakes every den on the hillside.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mage",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 74,
+    "name": "Coilgrove",
+    "slug": "coilgrove",
+    "title": "Tunnel Orchard",
+    "archetype": "wurm",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Wurm"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "ramroot",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      74
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Apple trees mark the path of its buried spine.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 75,
+    "name": "Rainmender",
+    "slug": "rainmender",
+    "title": "Woodland Midwife",
+    "archetype": "treefolk",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Treefolk"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 139,
+      "spd": 110,
+      "atk": 1.37
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "pack-chorus",
+    "role": "healer",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      75
+    ],
+    "planes": [
+      "wilds",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A single drop from its palms opens a hundred buds.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "ancient",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 76,
+    "name": "Mistwarden",
+    "slug": "mistwarden",
+    "title": "Bell of Safe Return",
+    "archetype": "harbour knight",
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      "Harbour",
+      "Knight"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Flying"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 119,
+      "spd": 102,
+      "atk": 1.15
+    },
+    "bst": 353,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "shielder",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      76
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "The ice at her feet holds a lantern upright.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "knight",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 77,
+    "name": "Frostell",
+    "slug": "frostell",
+    "title": "Keeper of Buoys",
+    "archetype": "sea angel",
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      "Sea",
+      "Angel"
+    ],
+    "keywords": [
+      "Ward",
+      "Flying"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "healer",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      77
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "Her wings leave a trail of floating lights.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 78,
+    "name": "Argosail",
+    "slug": "argosail",
+    "title": "Lookout of Glass",
+    "archetype": "crystal sphinx",
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      "Crystal",
+      "Sphinx"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Frost"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "beamer",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      78
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "One clear eye watches each shipping lane.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "lion",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 79,
+    "name": "Moondavit",
+    "slug": "moondavit",
+    "title": "Watcher over the Quay",
+    "archetype": "dock sentinel",
+    "colors": [
+      "W",
+      "U"
+    ],
+    "guild": "WU",
+    "creatureTypes": [
+      "Dock",
+      "Sentinel"
+    ],
+    "keywords": [
+      "Ward",
+      "Frost"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "harbour-sutra",
+    "role": "tank",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      79
+    ],
+    "planes": [
+      "plains",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Its great arms can lift a ship by the keel.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 80,
+    "name": "Eelquill",
+    "slug": "eelquill",
+    "title": "The Letter Opener",
+    "archetype": "lamprey",
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      "Lamprey"
+    ],
+    "keywords": [
+      "Flying",
+      "Deathtouch"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 112,
+      "spd": 108,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "chase",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      80
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "A bite breaks the seal on a drowned thought.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "serpent",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 81,
+    "name": "Nacreve",
+    "slug": "nacreve",
+    "title": "Pearl of Forgetting",
+    "archetype": "merfolk shade",
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      "Merfolk",
+      "Shade"
+    ],
+    "keywords": [
+      "Frost",
+      "Deathtouch"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 119,
+      "spd": 109,
+      "atk": 1.3
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "summoner",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      81
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Her pupils are two missing words.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mer",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 82,
+    "name": "Siltcipher",
+    "slug": "siltcipher",
+    "title": "Last Reader",
+    "archetype": "abyss oracle",
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      "Abyss",
+      "Oracle"
+    ],
+    "keywords": [
+      "Flying",
+      "Lifelink"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "zoner",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      82
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "He can read a page after the ink has drifted off.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 83,
+    "name": "Vaultangler",
+    "slug": "vaultangler",
+    "title": "Lure of the Archive",
+    "archetype": "lantern fish",
+    "colors": [
+      "U",
+      "B"
+    ],
+    "guild": "UB",
+    "creatureTypes": [
+      "Lantern",
+      "Fish"
+    ],
+    "keywords": [
+      "Frost",
+      "Lifelink"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 117,
+      "atk": 1.43
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "drowned-letters",
+    "role": "ranged",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      83
+    ],
+    "planes": [
+      "tides",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "It baits its line with a familiar voice.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "ray",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 84,
+    "name": "Sootleap",
+    "slug": "sootleap",
+    "title": "Torch Juggler",
+    "archetype": "goblin imp",
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      "Goblin",
+      "Imp"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Haste"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      84
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "A missed catch is the best part of the act.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "imp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 85,
+    "name": "Velvetmaw",
+    "slug": "velvetmaw",
+    "title": "Ember Host",
+    "archetype": "vampire",
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      "Vampire"
+    ],
+    "keywords": [
+      "Lifelink",
+      "Haste"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "fan",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      85
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "A line of coals marks the edge of his stage.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "bat",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 86,
+    "name": "Cacklevat",
+    "slug": "cacklevat",
+    "title": "The Final Toast",
+    "archetype": "ash demon",
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      "Ash",
+      "Demon"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Burn"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 133,
+      "spd": 116,
+      "atk": 1.43
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "bomber",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      86
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A toast from his cauldron lights the rafters.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 87,
+    "name": "Griefbrand",
+    "slug": "griefbrand",
+    "title": "Master of Curtains",
+    "archetype": "fire wraith",
+    "colors": [
+      "B",
+      "R"
+    ],
+    "guild": "BR",
+    "creatureTypes": [
+      "Fire",
+      "Wraith"
+    ],
+    "keywords": [
+      "Lifelink",
+      "Burn"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 124,
+      "spd": 123,
+      "atk": 1.42
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "pyre-grin",
+    "role": "charger",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      87
+    ],
+    "planes": [
+      "bog",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Each performance ends in a shower of black petals.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "wisp",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 88,
+    "name": "Gritbelly",
+    "slug": "gritbelly",
+    "title": "First Bass",
+    "archetype": "lava toad",
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      "Lava",
+      "Toad"
+    ],
+    "keywords": [
+      "Haste",
+      "Trample"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 103,
+      "spd": 115,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "jumper",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      88
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Its throat swells with the sound of rolling rocks.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "shell",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 89,
+    "name": "Craghoof",
+    "slug": "craghoof",
+    "title": "Drummer of Trails",
+    "archetype": "horned beast",
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      "Horned",
+      "Beast"
+    ],
+    "keywords": [
+      "Burn",
+      "Trample"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 113,
+      "spd": 119,
+      "atk": 1.31
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "charger",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      89
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "The front hooves set the pace for the landslide.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 90,
+    "name": "Furnoak",
+    "slug": "furnoak",
+    "title": "Choir of One",
+    "archetype": "charred treefolk",
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      "Charred",
+      "Treefolk"
+    ],
+    "keywords": [
+      "Haste",
+      "Regeneration"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      90
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A dozen voices sound in its hollow trunk.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "ancient",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 91,
+    "name": "Rumblescale",
+    "slug": "rumblescale",
+    "title": "Song under Stone",
+    "archetype": "wurm",
+    "colors": [
+      "R",
+      "G"
+    ],
+    "guild": "RG",
+    "creatureTypes": [
+      "Wurm"
+    ],
+    "keywords": [
+      "Burn",
+      "Regeneration"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 135,
+      "spd": 111,
+      "atk": 1.41
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "flintstamp",
+    "role": "zoner",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      91
+    ],
+    "planes": [
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "The earth hums for hours after it passes.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "serpent",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 92,
+    "name": "Bowerlyn",
+    "slug": "bowerlyn",
+    "title": "Courier of Cuttings",
+    "archetype": "garden hare",
+    "colors": [
+      "G",
+      "W"
+    ],
+    "guild": "GW",
+    "creatureTypes": [
+      "Garden",
+      "Hare"
+    ],
+    "keywords": [
+      "Trample",
+      "Vigilance"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 112,
+      "spd": 108,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "clover-refuge",
+    "role": "chase",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      92
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Passengers cling to the burrs in her tail.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "fox",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 93,
+    "name": "Honeyvow",
+    "slug": "honeyvow",
+    "title": "Nurse of the Hive",
+    "archetype": "bee cleric",
+    "colors": [
+      "G",
+      "W"
+    ],
+    "guild": "GW",
+    "creatureTypes": [
+      "Bee",
+      "Cleric"
+    ],
+    "keywords": [
+      "Regeneration",
+      "Vigilance"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "clover-refuge",
+    "role": "healer",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      93
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "She treats a scraped knee with honey and a song.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 94,
+    "name": "Orchardail",
+    "slug": "orchardail",
+    "title": "Shelter of the Herd",
+    "archetype": "canopy stag",
+    "colors": [
+      "G",
+      "W"
+    ],
+    "guild": "GW",
+    "creatureTypes": [
+      "Canopy",
+      "Stag"
+    ],
+    "keywords": [
+      "Trample",
+      "Ward"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 143,
+      "spd": 108,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "clover-refuge",
+    "role": "shielder",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      94
+    ],
+    "planes": [
+      "wilds",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Birds weave a roof between his antlers.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "stag",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 95,
+    "name": "Farthin",
+    "slug": "farthin",
+    "title": "Pale Cashier",
+    "archetype": "bone clerk",
+    "colors": [
+      "W",
+      "B"
+    ],
+    "guild": "WB",
+    "creatureTypes": [
+      "Bone",
+      "Clerk"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Deathtouch"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 102,
+      "spd": 111,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "bone-tithe",
+    "role": "ranged",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      95
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "He weighs coins against the sound of breathing.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "skull",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 96,
+    "name": "Widowscale",
+    "slug": "widowscale",
+    "title": "Keeper of the Balance",
+    "archetype": "angel judge",
+    "colors": [
+      "W",
+      "B"
+    ],
+    "guild": "WB",
+    "creatureTypes": [
+      "Angel",
+      "Judge"
+    ],
+    "keywords": [
+      "Ward",
+      "Deathtouch"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 132,
+      "spd": 104,
+      "atk": 1.27
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "bone-tithe",
+    "role": "shielder",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      96
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Her left wing grows heavier with each unpaid debt.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 97,
+    "name": "Tollgrave",
+    "slug": "tollgrave",
+    "title": "Gate of Teeth",
+    "archetype": "stone gargoyle",
+    "colors": [
+      "W",
+      "B"
+    ],
+    "guild": "WB",
+    "creatureTypes": [
+      "Stone",
+      "Gargoyle"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Lifelink"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "bone-tithe",
+    "role": "tank",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      97
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "The gate chews each coin before it opens.",
+    "art": {
+      "source": "placeholder",
+      "palette": "W",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 98,
+    "name": "Whistcoil",
+    "slug": "whistcoil",
+    "title": "Boiler Sprite",
+    "archetype": "steam spirit",
+    "colors": [
+      "U",
+      "R"
+    ],
+    "guild": "UR",
+    "creatureTypes": [
+      "Steam",
+      "Spirit"
+    ],
+    "keywords": [
+      "Flying",
+      "Haste"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 109,
+      "spd": 110,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "quenchline",
+    "role": "bomber",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      98
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 1,
+    "flavor": "It sings one note too high for safe pressure.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "wisp",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 99,
+    "name": "Blazefin",
+    "slug": "blazefin",
+    "title": "Furnace Swimmer",
+    "archetype": "glass drake",
+    "colors": [
+      "U",
+      "R"
+    ],
+    "guild": "UR",
+    "creatureTypes": [
+      "Glass",
+      "Drake"
+    ],
+    "keywords": [
+      "Frost",
+      "Haste"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 118,
+      "spd": 111,
+      "atk": 1.31
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "quenchline",
+    "role": "fan",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      99
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "It swims between the hot and cold sides of the pane.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "drake",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 100,
+    "name": "Vitrossa",
+    "slug": "vitrossa",
+    "title": "Queen of Conductors",
+    "archetype": "storm mage",
+    "colors": [
+      "U",
+      "R"
+    ],
+    "guild": "UR",
+    "creatureTypes": [
+      "Storm",
+      "Mage"
+    ],
+    "keywords": [
+      "Flying",
+      "Burn"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "quenchline",
+    "role": "beamer",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      100
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Her glass baton can split a bolt in two.",
+    "art": {
+      "source": "placeholder",
+      "palette": "U",
+      "silhouette": "mage",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 101,
+    "name": "Trufflejaw",
+    "slug": "trufflejaw",
+    "title": "Picker of Spores",
+    "archetype": "fungus hound",
+    "colors": [
+      "B",
+      "G"
+    ],
+    "guild": "BG",
+    "creatureTypes": [
+      "Fungus",
+      "Hound"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Trample"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 112,
+      "spd": 108,
+      "atk": 1.17
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "mould-supper",
+    "role": "chase",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      101
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "The fruiting caps grow in the tracks it leaves.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "lion",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 102,
+    "name": "Mouldlace",
+    "slug": "mouldlace",
+    "title": "Hostess of Flies",
+    "archetype": "spore spider",
+    "colors": [
+      "B",
+      "G"
+    ],
+    "guild": "BG",
+    "creatureTypes": [
+      "Spore",
+      "Spider"
+    ],
+    "keywords": [
+      "Lifelink",
+      "Trample"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 124,
+      "spd": 107,
+      "atk": 1.3
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "mould-supper",
+    "role": "zoner",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      102
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "She sets a place for every wingbeat.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 103,
+    "name": "Fellmorrow",
+    "slug": "fellmorrow",
+    "title": "The Patient Cook",
+    "archetype": "mushroom druid",
+    "colors": [
+      "B",
+      "G"
+    ],
+    "guild": "BG",
+    "creatureTypes": [
+      "Mushroom",
+      "Druid"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Regeneration"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 130,
+      "spd": 113,
+      "atk": 1.41
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "mould-supper",
+    "role": "summoner",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      103
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A stew of giants needs a winter to simmer.",
+    "art": {
+      "source": "placeholder",
+      "palette": "B",
+      "silhouette": "oracle",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 104,
+    "name": "Pennabuck",
+    "slug": "pennabuck",
+    "title": "First to the Flag",
+    "archetype": "banner goat",
+    "colors": [
+      "R",
+      "W"
+    ],
+    "guild": "RW",
+    "creatureTypes": [
+      "Banner",
+      "Goat"
+    ],
+    "keywords": [
+      "Haste",
+      "Vigilance"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 100,
+      "spd": 117,
+      "atk": 1.19
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "pennon-rush",
+    "role": "charger",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      104
+    ],
+    "planes": [
+      "peaks",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "A ribbon from each race winds around its horns.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "horse",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 105,
+    "name": "Torchmarshal",
+    "slug": "torchmarshal",
+    "title": "Sunset Escort",
+    "archetype": "griffin knight",
+    "colors": [
+      "R",
+      "W"
+    ],
+    "guild": "RW",
+    "creatureTypes": [
+      "Griffin",
+      "Knight"
+    ],
+    "keywords": [
+      "Burn",
+      "Vigilance"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 116,
+      "spd": 117,
+      "atk": 1.29
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "pennon-rush",
+    "role": "jumper",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      105
+    ],
+    "planes": [
+      "peaks",
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "A wingbeat scatters the sparks across the road.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "bird",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 106,
+    "name": "Oathforge",
+    "slug": "oathforge",
+    "title": "Captain of Brass",
+    "archetype": "armoured ogre",
+    "colors": [
+      "R",
+      "W"
+    ],
+    "guild": "RW",
+    "creatureTypes": [
+      "Armoured",
+      "Ogre"
+    ],
+    "keywords": [
+      "Haste",
+      "Ward"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 129,
+      "spd": 115,
+      "atk": 1.42
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "pennon-rush",
+    "role": "fan",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      106
+    ],
+    "planes": [
+      "peaks",
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Her hammer rings the order to advance.",
+    "art": {
+      "source": "placeholder",
+      "palette": "R",
+      "silhouette": "brute",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 107,
+    "name": "Pondweft",
+    "slug": "pondweft",
+    "title": "Pearl Gardener",
+    "archetype": "reef spider",
+    "colors": [
+      "G",
+      "U"
+    ],
+    "guild": "GU",
+    "creatureTypes": [
+      "Reef",
+      "Spider"
+    ],
+    "keywords": [
+      "Trample",
+      "Flying"
+    ],
+    "rarity": 2,
+    "stats": {
+      "hp": 102,
+      "spd": 111,
+      "atk": 1.2
+    },
+    "bst": 354,
+    "starter": false,
+    "starterSpell": "tanglefin",
+    "role": "ranged",
+    "tier": 1,
+    "boss": false,
+    "ascension": [
+      107
+    ],
+    "planes": [
+      "wilds",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "Its nets catch the seeds of underwater trees.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "spider",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 108,
+    "name": "Finsage",
+    "slug": "finsage",
+    "title": "Raft Architect",
+    "archetype": "river mage",
+    "colors": [
+      "G",
+      "U"
+    ],
+    "guild": "GU",
+    "creatureTypes": [
+      "River",
+      "Mage"
+    ],
+    "keywords": [
+      "Regeneration",
+      "Flying"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 128,
+      "spd": 106,
+      "atk": 1.26
+    },
+    "bst": 418,
+    "starter": false,
+    "starterSpell": "tanglefin",
+    "role": "healer",
+    "tier": 2,
+    "boss": false,
+    "ascension": [
+      108
+    ],
+    "planes": [
+      "wilds",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 1,
+    "flavor": "He braids a raft while it is still growing.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "mer",
+      "size": "small"
+    }
+  },
+  {
+    "dex": 109,
+    "name": "Estuarok",
+    "slug": "estuarok",
+    "title": "Bridge of Necks",
+    "archetype": "kelp hydra",
+    "colors": [
+      "G",
+      "U"
+    ],
+    "guild": "GU",
+    "creatureTypes": [
+      "Kelp",
+      "Hydra"
+    ],
+    "keywords": [
+      "Trample",
+      "Frost"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 128,
+      "spd": 112,
+      "atk": 1.44
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "tanglefin",
+    "role": "beamer",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      109
+    ],
+    "planes": [
+      "wilds",
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "One neck stays above the tide for the night crossing.",
+    "art": {
+      "source": "placeholder",
+      "palette": "G",
+      "silhouette": "hydra",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 110,
+    "name": "Cogrook",
+    "slug": "cogrook",
+    "title": "Keeper of the Ratchet",
+    "archetype": "clockwork construct",
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      "Clockwork",
+      "Construct"
+    ],
+    "keywords": [
+      "Pierce"
+    ],
+    "rarity": 3,
+    "stats": {
+      "hp": 132,
+      "spd": 104,
+      "atk": 1.27
+    },
+    "bst": 476,
+    "starter": false,
+    "starterSpell": "prism-post",
+    "role": "shielder",
+    "tier": 3,
+    "boss": false,
+    "ascension": [
+      110
+    ],
+    "planes": [
+      "plains",
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A key turns in its chest once a century.",
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 111,
+    "name": "Spindlevoid",
+    "slug": "spindlevoid",
+    "title": "Counter of Sparks",
+    "archetype": "astral construct",
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      "Astral",
+      "Construct"
+    ],
+    "keywords": [
+      "Pierce"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 126,
+      "spd": 117,
+      "atk": 1.43
+    },
+    "bst": 533,
+    "starter": false,
+    "starterSpell": "borrowed-moons",
+    "role": "ranged",
+    "tier": 4,
+    "boss": false,
+    "ascension": [
+      111
+    ],
+    "planes": [
+      "tides",
+      "peaks"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "It counts the lights behind closed eyes.",
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "titan",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 112,
+    "name": "Saltbasalt",
+    "slug": "saltbasalt",
+    "title": "The Empty Quarry",
+    "archetype": "stone colossus",
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      "Stone",
+      "Colossus"
+    ],
+    "keywords": [
+      "Pierce"
+    ],
+    "rarity": 4,
+    "stats": {
+      "hp": 148,
+      "spd": 105,
+      "atk": 1.38
+    },
+    "bst": 570,
+    "starter": false,
+    "starterSpell": "flint-sweep",
+    "role": "tank",
+    "tier": 5,
+    "boss": false,
+    "ascension": [
+      112
+    ],
+    "planes": [
+      "bog",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A distant chisel still shapes its shoulders.",
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "colossus",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 113,
+    "name": "Asterhusk",
+    "slug": "asterhusk",
+    "title": "Shell of the Zenith",
+    "archetype": "astral titan",
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      "Astral",
+      "Titan"
+    ],
+    "keywords": [
+      "Pierce"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 612,
+    "starter": false,
+    "starterSpell": "axis-chisel",
+    "role": "beamer",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      113
+    ],
+    "planes": [
+      "plains",
+      "tides",
+      "bog",
+      "peaks",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "The sky inside its ribs follows a different season.",
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "titan",
+      "size": "large"
+    }
+  },
+  {
+    "dex": 114,
+    "name": "Nullwhale",
+    "slug": "nullwhale",
+    "title": "Devourer of Distance",
+    "archetype": "astral titan",
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      "Astral",
+      "Titan"
+    ],
+    "keywords": [
+      "Pierce"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 612,
+    "starter": false,
+    "starterSpell": "vaultfall",
+    "role": "zoner",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      114
+    ],
+    "planes": [
+      "plains",
+      "tides",
+      "bog",
+      "peaks",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Two distant stars touch when it closes its mouth.",
+    "art": {
+      "source": "placeholder",
+      "palette": "C",
+      "silhouette": "serpent",
+      "size": "large"
+    }
   }
 ]
