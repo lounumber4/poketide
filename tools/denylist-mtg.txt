@@ -936,3 +936,475 @@ Guilds of Ravnica
 Core Set 2021
 The Brothers' War
 Lost Caverns of Ixalan
+Hill Giant
+Cloud Pirates
+Prodigal Sorcerer
+Dread Reaper
+Benalish Hero
+Mesa Pegasus
+Northern Paladin
+Pearled Unicorn
+Personal Incarnation
+Samite Healer
+Veteran Bodyguard
+Wall of Swords
+White Ward
+Castle
+Karma
+Animate Wall
+Guardian Angel
+Blessing
+Clone
+Vesuvan Doppelganger
+Water Elemental
+Wall of Air
+Wall of Water
+Phantasmal Forces
+Phantom Monster
+Sea Serpent
+Pirate Ship
+Merfolk of the Pearl Trident
+Creature Bond
+Psionic Blast
+Control Magic
+Unsummon
+Braingeyser
+Demonic Hordes
+Drudge Skeletons
+Frozen Shade
+Bog Wraith
+Nether Shadow
+Nightmare
+Plague Rats
+Scathe Zombies
+Will-o'-the-Wisp
+Zombie Master
+Wall of Bone
+Black Ward
+Bad Moon
+Evil Presence
+Unholy Strength
+Drain Life
+Earth Elemental
+Fire Elemental
+Wall of Fire
+Wall of Stone
+Orcish Artillery
+Orcish Oriflamme
+Goblin Balloon Brigade
+Dwarven Warriors
+Dwarven Demolition Team
+Dragon Engine
+Ironclaw Orcs
+Mons's Goblin Raiders
+Sedge Troll
+Two-Headed Giant of Foriys
+Gray Ogre
+Hurloon Minotaur
+Keldon Warlord
+Rock Hydra
+Stone Giant
+Stone Rain
+Earthquake
+Fungusaur
+Cockatrice
+Force of Nature
+Elvish Archers
+Gaea's Liege
+Living Wall
+Scryb Sprites
+Timber Wolves
+Thicket Basilisk
+Verduran Enchantress
+War Mammoth
+Wall of Wood
+Wanderlust
+Wooden Sphere
+Green Ward
+Wild Instincts
+Regeneration
+Hurricane
+Clockwork Beast
+Obsianus Golem
+Wall of Ice
+Granite Gargoyle
+Dingus Egg
+Disrupting Scepter
+Nevinyrral's Disk
+Jade Statue
+Ali Baba
+Aladdin
+Arabian Nights
+Bird Maiden
+Erg Raiders
+Desert Nomads
+Kird Ape
+Rukh Egg
+Ghazban Ogre
+Sorceress Queen
+Old Man of the Sea
+Serendib Djinn
+Singing Tree
+Flying Men
+Unstable Mutation
+Yotian Soldier
+Triskelion
+Tetravus
+Su-Chi
+Colossus of Sardia
+Primal Clay
+Onulet
+Atog
+Argivian Archaeologist
+Argivian Blacksmith
+Mishra's War Machine
+The Hive
+Carrion Ants
+Black Mana Battery
+Clergy of the Holy Nimbus
+Cosmic Horror
+Durkwood Boars
+Fallen Angel
+Giant Slug
+Giant Turtle
+Heaven's Gate
+Ivory Guardians
+Land Leeches
+Lesser Werewolf
+Lost Soul
+Marsh Viper
+Mountain Yeti
+Radjan Spirit
+Ramirez DePietro
+Reverberation
+Segovian Leviathan
+Silhouette
+Spirit Shackle
+Sylvan Paradise
+Uncle Istvan
+Vampire Bats
+Wall of Dust
+Wall of Light
+Wall of Putrid Flesh
+Wall of Shadows
+Wall of Spears
+Wall of Vapor
+Wall of Wonder
+Zephyr Falcon
+Angry Mob
+Bog Imp
+Brothers of Fire
+Carnivorous Plant
+Cave People
+Drowned
+Eater of the Dead
+Electric Eel
+Exorcist
+Goblins of the Flarg
+Goblin Wizard
+Goblin Rock Sled
+Goblin Digging Team
+Goblin Hero
+Goblin Shrine
+Grave Robbers
+Leviathan
+Lurker
+Marsh Gas
+Merfolk Assassin
+Orc General
+People of the Woods
+Rag Man
+Scarwood Bandits
+Scarwood Goblins
+Scarwood Hag
+Scavenger Folk
+Sisters of the Flame
+Spitting Slug
+The Fallen
+Tracker
+Water Wurm
+Witch Hunter
+Amrou Kithkin
+Angelic Page
+Angelic Protector
+Ardent Militia
+Archangel
+Armored Pegasus
+Aven Cloudchaser
+Benthic Behemoth
+Blanchwood Treefolk
+Blind Seer
+Blinding Angel
+Bog Raiders
+Bog Rats
+Bog Witch
+Boros Recruit
+Bottle Gnomes
+Canopy Spider
+Castle Raptors
+Cave Tiger
+Charging Bandits
+Charging Paladin
+Charging Rhino
+Cloud Elemental
+Cloud Sprite
+Cloudchaser Eagle
+Cloudchaser Kestrel
+Coastal Drake
+Coral Eel
+Coral Merfolk
+Craw Giant
+Crimson Hellkite
+Crossbow Infantry
+Cyclopean Mummy
+Dakmor Lancer
+Dark Banishing
+Darkling Stalker
+Dauthi Slayer
+Dazzling Beauty
+Deathgaze Cockatrice
+Death Pits of Rath
+Devouring Strossus
+Disruptive Pitmage
+Djinn of Wishes
+Dragon Mage
+Dusk Imp
+Eastern Paladin
+Elvish Bard
+Elvish Piper
+Elvish Ranger
+Elvish Scout
+Elvish Warrior
+Emperor Crocodile
+Enormous Baloth
+Feral Shadow
+Fire Ants
+Fire Drake
+Fire Imp
+Firewing Phoenix
+Fleeting Image
+Flowstone Sculpture
+Fog Bank
+Forest Bear
+Fugitive Wizard
+Giant Cockroach
+Giant Octopus
+Giant Scorpion
+Glacial Wall
+Glory Seeker
+Goblin Brigand
+Goblin Cavaliers
+Goblin Chariot
+Goblin Elite Infantry
+Goblin Glider
+Goblin Mountaineer
+Goblin Piker
+Goblin Sky Raider
+Goblin War Buggy
+Goblin War Drums
+Gorilla Chieftain
+Gravedigger
+Grizzly Fate
+Hillcomber Giant
+Horned Turtle
+Horseshoe Crab
+Hulking Cyclops
+Hunted Wumpus
+Infantry Veteran
+Inferno Elemental
+Iridescent Angel
+Iron Star
+Ironroot Treefolk
+Island Fish Jasconius
+Ivory Tower
+Jungle Lion
+Lava Hounds
+Lava Serpent
+Lesser Gargadon
+Lightbringer
+Lightning Elemental
+Lone Wolf
+Longbow Archer
+Lord of the Undead
+Master Decoy
+Master Healer
+Master of Arms
+Merfolk Seer
+Merfolk Spy
+Midnight Guard
+Mischievous Quanar
+Mogg Sentry
+Monstrous Growth
+Moss Monster
+Mossbridge Troll
+Mountain Goat
+Nantuko Husk
+Naturalize
+Nekrataal
+Norwood Ranger
+Orcish Captain
+Orcish Spy
+Paladin en-Vec
+Panther Warriors
+Patagia Golem
+Phantom Warrior
+Phantom Wings
+Pillaging Horde
+Pit Scorpion
+Plague Beetle
+Primeval Force
+Prodigal Pyromancer
+Raging Cougar
+Raging Kavu
+Ravenous Rats
+Razormane Masticore
+Reassembling Skeleton
+Reckless Embermage
+Reckless Ogre
+Redwood Treefolk
+Regal Unicorn
+River Boa
+Rootbreaker Wurm
+Rootwater Commando
+Royal Trooper
+Sacred Wolf
+Samite Pilgrim
+Savage Gorilla
+Scaled Wurm
+Scavenging Scarab
+Sea Eagle
+Sea Monster
+Sea Snidd
+Seismic Mage
+Sengir Autocrat
+Serra Advocate
+Serra's Embrace
+Shanodin Dryads
+Shivan Hellkite
+Shoreline Ranger
+Silvercoat Lion
+Snapping Drake
+Soul Warden
+Southern Paladin
+Spined Wurm
+Spitting Earth
+Squall Drifter
+Standing Troops
+Staunch Shieldmate
+Steadfast Guard
+Storm Crow
+Stormfront Pegasus
+Stronghold Assassin
+Sunweb
+Sylvan Basilisk
+Talas Air Ship
+Thieving Magpie
+Thorn Elemental
+Thundering Giant
+Tidal Kraken
+Timberwatch Elf
+Tundra Wolves
+Two-Headed Dragon
+Uktabi Orangutan
+Unworthy Dead
+Venerable Monk
+Viashino Sandstalker
+Vizzerdrix
+Wall of Blossoms
+Wall of Glare
+Wall of Roots
+Wall of Souls
+War Elephant
+Warrior Angel
+Western Paladin
+Wild Griffin
+Wild Wurm
+Wind Drake
+Wind Spirit
+Windborn Muse
+Wood Elves
+Wooden Stake
+Woolly Mammoths
+Wrath of Marit Lage
+Youthful Knight
+Zombie Goliath
+Zombie Musher
+Air Servant
+Ajani's Pridemate
+Angel of Mercy
+Angel of Salvation
+Angelic Arbiter
+Angelic Wall
+Archon of Justice
+Armored Ascension
+Assault Griffin
+Azure Drake
+Blinding Mage
+Blood Ogre
+Blood Seeker
+Bloodthrone Vampire
+Captivating Vampire
+Cemetery Reaper
+Child of Night
+Chimeric Mass
+Chimeric Staff
+Cudgel Troll
+Cyclops Gladiator
+Doomed Traveler
+Dragonskull Summit
+Dungrove Elder
+Elite Vanguard
+Elvish Visionary
+Emerald Oryx
+Faerie Miscreant
+Fire Servant
+Flameblast Dragon
+Garruk's Companion
+Giant Badger
+Goblin Arsonist
+Goblin Fireslinger
+Griffin Rider
+Griffin Sentinel
+Harbor Serpent
+Honor of the Pure
+Illusionary Servant
+Jace's Phantasm
+Knight Exemplar
+Knight of the White Orchid
+Lifelink
+Lightning Angel
+Master of the Wild Hunt
+Merfolk Sovereign
+Mind Control
+Mitotic Slime
+Overwhelming Stampede
+Palace Guard
+Pegasus Courser
+Phantasmal Bear
+Phantasmal Dragon
+Platinum Angel
+Prized Unicorn
+Protean Hydra
+Rune-Scarred Demon
+Runeclaw Bear
+Serra Avenger
+Serra's Guardian
+Siege Mastodon
+Siege-Gang Commander
+Silverback Ape
+Spark Elemental
+Stormtide Leviathan
+Sunpetal Grove
+Territorial Baloth
+Thraben Inspector
+Trained Armodon
+Vampire Nocturnus
+Vampire Outcasts
+Vampire Sovereign
+Voracious Wurm
+Wall of Frost
+Wall of Omens
+Water Servant
+Wildfire
+Yavimaya Wurm
+Zephyr Sprite

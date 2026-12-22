@@ -1,16 +1,16 @@
 [
   {
     "dex": 1,
-    "name": "Cathedral Paladin",
+    "name": "Radiant Seraph",
     "slug": "cathedral-paladin",
-    "title": "Warden of the Nave",
-    "archetype": "armoured cathedral knight",
+    "title": "Herald of First Light",
+    "archetype": "sunlit healing angel",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Human",
-      "Paladin"
+      "Angel",
+      "Seraph"
     ],
     "keywords": [
       "Vigilance",
@@ -37,11 +37,11 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Light runs down his halberd and seals the wounds of the rear guard.",
+    "flavor": "Where her golden wings touch the field, the wounded rise to meet the dawn.",
     "art": {
       "source": "bespoke",
       "palette": "W",
-      "silhouette": "knight",
+      "silhouette": "angel",
       "size": "small",
       "options": {
         "frame": 48,
@@ -176,20 +176,20 @@
   },
   {
     "dex": 2,
-    "name": "Cathedral High Templar",
-    "slug": "cathedral-high-templar",
-    "title": "Keeper of the Breach",
-    "archetype": "human templar",
+    "name": "Radiant High Seraph",
+    "slug": "radiant-high-seraph",
+    "title": "Shield of the Vanguard",
+    "archetype": "angel",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Human",
-      "Templar"
+      "Angel",
+      "Seraph"
     ],
     "keywords": [
       "Ward",
-      "First strike"
+      "Vigilance"
     ],
     "rarity": 3,
     "stats": {
@@ -212,11 +212,11 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "Her shield bears the last door of the fallen nave.",
+    "flavor": "She turns her wings edge to edge. A thousand arrows fall like wheat.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "knight",
+      "silhouette": "angel",
       "size": "large"
     },
     "tier": 3,
@@ -225,15 +225,15 @@
   },
   {
     "dex": 3,
-    "name": "Moonlit Gargoyle",
+    "name": "Azure Sphinx",
     "slug": "moonlit-gargoyle",
-    "title": "Watcher of the Drowned Spire",
-    "archetype": "winged arcane gargoyle",
+    "title": "Keeper of the Sky Map",
+    "archetype": "winged sapphire sphinx",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Gargoyle"
+      "Sphinx"
     ],
     "keywords": [
       "Flying",
@@ -260,11 +260,11 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "Frost gathers in its stone jaws before the tide turns to glass.",
+    "flavor": "A single word from her lips draws a line of frost from mast to mast.",
     "art": {
       "source": "bespoke",
       "palette": "U",
-      "silhouette": "gargoyle",
+      "silhouette": "sphinx",
       "size": "small",
       "options": {
         "frame": 48,
@@ -405,19 +405,20 @@
   },
   {
     "dex": 4,
-    "name": "Tempest Gargoyle",
-    "slug": "tempest-gargoyle",
-    "title": "The Storm Unchained",
-    "archetype": "gargoyle",
+    "name": "Azure Crown Sphinx",
+    "slug": "azure-crown-sphinx",
+    "title": "Reader of the Winds",
+    "archetype": "sphinx",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Gargoyle"
+      "Sphinx",
+      "Wizard"
     ],
     "keywords": [
       "Flying",
-      "Control"
+      "Frost"
     ],
     "rarity": 4,
     "stats": {
@@ -440,11 +441,11 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Lightning rends its stone wings and cold light pours through the cracks.",
+    "flavor": "Her crown bends the winter sun into a lance of blue light.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "gargoyle",
+      "silhouette": "sphinx",
       "size": "large"
     },
     "tier": 4,
@@ -456,13 +457,13 @@
     "name": "Crypt Lich",
     "slug": "crypt-lich",
     "title": "Bearer of the Last Soul",
-    "archetype": "skeletal ossuary lich",
+    "archetype": "skeletal crypt lich",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Lich"
+      "Lich",
+      "Undead"
     ],
     "keywords": [
       "Deathtouch",
@@ -638,13 +639,13 @@
     "name": "Crypt Hierophant",
     "slug": "crypt-hierophant",
     "title": "Abbot of Hollow Bones",
-    "archetype": "undead lich",
+    "archetype": "lich",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Lich"
+      "Lich",
+      "Undead"
     ],
     "keywords": [
       "Lifelink",
@@ -671,7 +672,7 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "He consecrates the ground with the names of the newly dead.",
+    "flavor": "He draws a circle in the mud with the names of the newly dead.",
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -687,7 +688,7 @@
     "name": "Obsidian Dragon",
     "slug": "obsidian-dragon",
     "title": "Fang of the Furnace",
-    "archetype": "obsidian ash dragon",
+    "archetype": "obsidian fire dragon",
     "colors": [
       "R"
     ],
@@ -854,20 +855,19 @@
   },
   {
     "dex": 8,
-    "name": "Obsidian Hellkite",
-    "slug": "obsidian-hellkite",
+    "name": "Obsidian Siege Dragon",
+    "slug": "obsidian-siege-dragon",
     "title": "The Splintered Crater",
-    "archetype": "dragon hellkite",
+    "archetype": "dragon",
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      "Dragon",
-      "Hellkite"
+      "Dragon"
     ],
     "keywords": [
       "Haste",
-      "Chaos"
+      "Burn"
     ],
     "rarity": 4,
     "stats": {
@@ -903,16 +903,15 @@
   },
   {
     "dex": 9,
-    "name": "Rotwood Treant",
+    "name": "Emerald Hydra",
     "slug": "rotwood-treant",
-    "title": "Warden of the Thorn Gate",
-    "archetype": "briar-crowned elderwood warden",
+    "title": "Guardian of the Spring",
+    "archetype": "three-headed forest hydra",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Tree",
-      "Treant"
+      "Hydra"
     ],
     "keywords": [
       "Trample",
@@ -939,11 +938,11 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "He tears a thorn from his crown. It returns soaked in blood.",
+    "flavor": "Three heads follow the same trail. Each can taste a footstep through the roots.",
     "art": {
       "source": "bespoke",
       "palette": "G",
-      "silhouette": "ancient",
+      "silhouette": "hydra",
       "size": "small",
       "options": {
         "frame": 48,
@@ -1076,20 +1075,19 @@
   },
   {
     "dex": 10,
-    "name": "Rotwood Elder",
-    "slug": "rotwood-elder",
-    "title": "The Walking Grove",
-    "archetype": "tree treant",
+    "name": "Emerald Ridge Hydra",
+    "slug": "emerald-ridge-hydra",
+    "title": "The Living Rampart",
+    "archetype": "hydra",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Tree",
-      "Treant"
+      "Hydra"
     ],
     "keywords": [
       "Regeneration",
-      "Trample"
+      "Ward"
     ],
     "rarity": 5,
     "stats": {
@@ -1112,11 +1110,11 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "Each thorn has grown into the spine of a living barricade.",
+    "flavor": "A ridge of overlapping scales turns aside the woodcutters’ axes.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "ancient",
+      "silhouette": "hydra",
       "size": "large"
     },
     "tier": 5,
@@ -1125,10 +1123,10 @@
   },
   {
     "dex": 11,
-    "name": "Cathedral Archangel",
-    "slug": "cathedral-archangel",
-    "title": "The Seventh Vow",
-    "archetype": "angel paladin",
+    "name": "Radiant Archangel",
+    "slug": "radiant-archangel",
+    "title": "Keeper of the High Sun",
+    "archetype": "angel",
     "colors": [
       "W"
     ],
@@ -1137,7 +1135,7 @@
       "Paladin"
     ],
     "keywords": [
-      "Vigilance",
+      "Flying",
       "Ward"
     ],
     "rarity": 5,
@@ -1163,7 +1161,7 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Six wings unfold where the standard tore. The seventh vow holds the gate.",
+    "flavor": "At noon her shadow shelters the whole army.",
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1173,20 +1171,20 @@
   },
   {
     "dex": 12,
-    "name": "Gilded Squire",
-    "slug": "gilded-squire",
-    "title": "Under the Portcullis",
-    "archetype": "human squire",
+    "name": "Sunfield Squire",
+    "slug": "sunfield-squire",
+    "title": "Runner of the Relay",
+    "archetype": "soldier",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Human",
+      "Soldier",
       "Squire"
     ],
     "keywords": [
       "Vigilance",
-      "Ward"
+      "Haste"
     ],
     "rarity": 1,
     "stats": {
@@ -1211,30 +1209,30 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "He swore to take the stair one bloodied step at a time.",
+    "flavor": "He carries the prince’s colours over the hill before the horns sound.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "knight",
+      "silhouette": "soldier",
       "size": "small"
     }
   },
   {
     "dex": 13,
-    "name": "Lancer of the Vigil",
-    "slug": "lancer-of-the-vigil",
-    "title": "First Through the Gate",
-    "archetype": "human lancer",
+    "name": "Sunfield Knight",
+    "slug": "sunfield-knight",
+    "title": "First Lance of the Guard",
+    "archetype": "knight",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Human",
-      "Lancer"
+      "Knight",
+      "Soldier"
     ],
     "keywords": [
       "Vigilance",
-      "Ward"
+      "Charge"
     ],
     "rarity": 3,
     "stats": {
@@ -1259,30 +1257,30 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Her lance finds the space between a visor and a prayer.",
+    "flavor": "She lowers her lance and the line of gold behind her bends as one.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "knight",
+      "silhouette": "lancer",
       "size": "small"
     }
   },
   {
     "dex": 14,
-    "name": "Ironbound Castellan",
-    "slug": "ironbound-castellan",
+    "name": "Sunfield High Paladin",
+    "slug": "sunfield-high-paladin",
     "title": "The Walking Rampart",
-    "archetype": "human knight",
+    "archetype": "paladin",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Human",
+      "Paladin",
       "Knight"
     ],
     "keywords": [
-      "Vigilance",
-      "Ward"
+      "Ward",
+      "Vigilance"
     ],
     "rarity": 4,
     "stats": {
@@ -1307,7 +1305,7 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "Each link of his mantle once barred a city gate.",
+    "flavor": "Every dent in his shield marks a soldier who came home.",
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1317,9 +1315,9 @@
   },
   {
     "dex": 15,
-    "name": "Vesper Griffin",
-    "slug": "vesper-griffin",
-    "title": "Hunter of the Eaves",
+    "name": "Wheatcrest Griffin",
+    "slug": "wheatcrest-griffin",
+    "title": "Hunter of the Tall Grass",
     "archetype": "griffin",
     "colors": [
       "W"
@@ -1328,8 +1326,8 @@
       "Griffin"
     ],
     "keywords": [
-      "Vigilance",
-      "Ward"
+      "Flying",
+      "Vigilance"
     ],
     "rarity": 1,
     "stats": {
@@ -1354,19 +1352,19 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "Its hooked beak prises raiders from the parapet.",
+    "flavor": "The wheat bows a moment before the talons strike.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "bird",
+      "silhouette": "griffin",
       "size": "small"
     }
   },
   {
     "dex": 16,
-    "name": "Griffin of the Spire",
-    "slug": "griffin-of-the-spire",
-    "title": "Scourge of the Siege",
+    "name": "Goldpinion Griffin",
+    "slug": "goldpinion-griffin",
+    "title": "Captain of the Eyrie",
     "archetype": "griffin",
     "colors": [
       "W"
@@ -1375,7 +1373,7 @@
       "Griffin"
     ],
     "keywords": [
-      "Vigilance",
+      "Flying",
       "Ward"
     ],
     "rarity": 3,
@@ -1405,7 +1403,7 @@
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "bird",
+      "silhouette": "griffin",
       "size": "small"
     }
   },
@@ -1422,8 +1420,8 @@
       "Griffin"
     ],
     "keywords": [
-      "Vigilance",
-      "Ward"
+      "Flying",
+      "Radiance"
     ],
     "rarity": 5,
     "stats": {
@@ -1452,25 +1450,25 @@
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "bird",
+      "silhouette": "griffin",
       "size": "large"
     }
   },
   {
     "dex": 18,
-    "name": "Sepulchral Warhorse",
-    "slug": "sepulchral-warhorse",
-    "title": "Riderless at Dusk",
-    "archetype": "horse",
+    "name": "Silverstride Pegasus",
+    "slug": "silverstride-pegasus",
+    "title": "Courier of the Open Sky",
+    "archetype": "pegasus",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Horse"
+      "Pegasus"
     ],
     "keywords": [
       "Vigilance",
-      "Ward"
+      "Pursuit"
     ],
     "rarity": 1,
     "stats": {
@@ -1493,30 +1491,30 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "The knight has lain beneath the chapel for centuries. His charge continues.",
+    "flavor": "It folds its wings to race the fastest horses of the plain.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "horse",
+      "silhouette": "pegasus",
       "size": "small"
     }
   },
   {
     "dex": 19,
-    "name": "Penitent Cleric",
-    "slug": "penitent-cleric",
-    "title": "Surgeon of the Watch",
-    "archetype": "human cleric",
+    "name": "Daybreak Field Cleric",
+    "slug": "daybreak-field-cleric",
+    "title": "Keeper of the Wells",
+    "archetype": "cleric",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Human",
-      "Cleric"
+      "Cleric",
+      "Human"
     ],
     "keywords": [
-      "Vigilance",
-      "Ward"
+      "Ward",
+      "Healing"
     ],
     "rarity": 2,
     "stats": {
@@ -1539,29 +1537,29 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Each wound she closes opens a scar beneath her sleeve.",
+    "flavor": "A drop of water from her staff restores the strength of a weary guard.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "mage",
+      "silhouette": "cleric",
       "size": "small"
     }
   },
   {
     "dex": 20,
-    "name": "Ivory Dire Wolf",
-    "slug": "ivory-dire-wolf",
-    "title": "Hound of the Inquest",
-    "archetype": "wolf",
+    "name": "Ivory Plains Lion",
+    "slug": "ivory-plains-lion",
+    "title": "Pride of the East Road",
+    "archetype": "lion",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Wolf"
+      "Lion"
     ],
     "keywords": [
       "Vigilance",
-      "Ward"
+      "Charge"
     ],
     "rarity": 2,
     "stats": {
@@ -1584,26 +1582,26 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Armoured jaws close on the scent of a broken oath.",
+    "flavor": "Its roar sends the outriders scattering into the long grass.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "beast",
+      "silhouette": "lion",
       "size": "small"
     }
   },
   {
     "dex": 21,
-    "name": "Censer Inquisitor",
-    "slug": "censer-inquisitor",
-    "title": "The Pale Tribunal",
-    "archetype": "human inquisitor",
+    "name": "Sunwheel Sentinel",
+    "slug": "sunwheel-sentinel",
+    "title": "Keeper of the Boundary",
+    "archetype": "sentinel",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Human",
-      "Inquisitor"
+      "Sentinel",
+      "Soldier"
     ],
     "keywords": [
       "Vigilance",
@@ -1630,19 +1628,19 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "Incense fills the hall. Outside its circle the guilty choke.",
+    "flavor": "A circle of bright shields turns with the sun around his post.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "mage",
+      "silhouette": "sentinel",
       "size": "large"
     }
   },
   {
     "dex": 22,
-    "name": "Unicorn of the Veil",
-    "slug": "unicorn-of-the-veil",
-    "title": "Lance of the Last Rite",
+    "name": "Skydale Unicorn",
+    "slug": "skydale-unicorn",
+    "title": "Lance of the Wind",
     "archetype": "unicorn",
     "colors": [
       "W"
@@ -1651,8 +1649,8 @@
       "Unicorn"
     ],
     "keywords": [
-      "Vigilance",
-      "Ward"
+      "Ward",
+      "Leap"
     ],
     "rarity": 4,
     "stats": {
@@ -1675,7 +1673,7 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "It clears a funeral pyre in one leap and lands horn first.",
+    "flavor": "A single bound carries it across the moat and over the battlements.",
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -1685,20 +1683,20 @@
   },
   {
     "dex": 23,
-    "name": "Belfry Colossus",
-    "slug": "belfry-colossus",
-    "title": "The Hollow Garrison",
-    "archetype": "construct colossus",
+    "name": "Bannerhold Marshal",
+    "slug": "bannerhold-marshal",
+    "title": "Voice of the White Host",
+    "archetype": "soldier",
     "colors": [
       "W"
     ],
     "creatureTypes": [
-      "Construct",
-      "Colossus"
+      "Soldier",
+      "Knight"
     ],
     "keywords": [
       "Vigilance",
-      "Ward"
+      "Rally"
     ],
     "rarity": 4,
     "stats": {
@@ -1721,29 +1719,30 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "An iron legion marches from the vault beneath its ribs.",
+    "flavor": "A single pennant rises. Ten companies answer.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "colossus",
+      "silhouette": "marshal",
       "size": "large"
     }
   },
   {
     "dex": 24,
-    "name": "Leviathan of the Spires",
-    "slug": "leviathan-of-the-spires",
-    "title": "The Sunken Cathedral",
-    "archetype": "leviathan",
+    "name": "Azure Sphinx Sovereign",
+    "slug": "azure-sphinx-sovereign",
+    "title": "Mistress of the Upper Sea",
+    "archetype": "sphinx",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Leviathan"
+      "Sphinx",
+      "Wizard"
     ],
     "keywords": [
       "Flying",
-      "Frost"
+      "Control"
     ],
     "rarity": 5,
     "stats": {
@@ -1768,11 +1767,11 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "The cathedral rises with the tide. The gargoyles were only its teeth.",
+    "flavor": "Her wings unfold across the strait. Every current holds its course until she speaks.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "serpent",
+      "silhouette": "sphinx",
       "size": "large"
     }
   },
@@ -1780,17 +1779,18 @@
     "dex": 25,
     "name": "Tide Merfolk",
     "slug": "tide-merfolk",
-    "title": "Spearfisher of the Wrecks",
+    "title": "Spear of the Coral Banks",
     "archetype": "merfolk",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Merfolk"
+      "Merfolk",
+      "Scout"
     ],
     "keywords": [
-      "Flying",
-      "Frost"
+      "Frost",
+      "Reach"
     ],
     "rarity": 1,
     "stats": {
@@ -1815,7 +1815,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "A spear of salt ice keeps the last survivors below.",
+    "flavor": "She takes aim where the light breaks on a passing sail.",
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -1828,16 +1828,17 @@
     "name": "Riptide Triton",
     "slug": "riptide-triton",
     "title": "Hunter of the Strait",
-    "archetype": "triton",
+    "archetype": "merfolk",
     "colors": [
       "U"
     ],
     "creatureTypes": [
+      "Merfolk",
       "Triton"
     ],
     "keywords": [
-      "Flying",
-      "Frost"
+      "Frost",
+      "Leap"
     ],
     "rarity": 2,
     "stats": {
@@ -1862,7 +1863,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "He vaults the breakers with a trident cut from the drowned moon.",
+    "flavor": "He plants his trident in a crest of foam and vaults the fleet.",
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -1874,17 +1875,18 @@
     "dex": 27,
     "name": "Triton High Admiral",
     "slug": "triton-high-admiral",
-    "title": "Scourge of Nine Fleets",
-    "archetype": "triton",
+    "title": "Master of Nine Fleets",
+    "archetype": "merfolk",
     "colors": [
       "U"
     ],
     "creatureTypes": [
+      "Merfolk",
       "Triton"
     ],
     "keywords": [
-      "Flying",
-      "Frost"
+      "Frost",
+      "Command"
     ],
     "rarity": 4,
     "stats": {
@@ -1919,19 +1921,20 @@
   },
   {
     "dex": 28,
-    "name": "Mist Specter",
-    "slug": "mist-specter",
-    "title": "The Borrowed Face",
-    "archetype": "specter",
+    "name": "Cloudwake Wizard",
+    "slug": "cloudwake-wizard",
+    "title": "Rider of the West Wind",
+    "archetype": "wizard",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Specter"
+      "Wizard",
+      "Human"
     ],
     "keywords": [
       "Flying",
-      "Frost"
+      "Pursuit"
     ],
     "rarity": 1,
     "stats": {
@@ -1956,30 +1959,30 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "It wears the face of the last sailor to go overboard.",
+    "flavor": "He skips from gust to gust, matching the pace of the swiftest ship.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "wraith",
+      "silhouette": "wizard",
       "size": "small"
     }
   },
   {
     "dex": 29,
-    "name": "Veiled Illusionist",
-    "slug": "veiled-illusionist",
+    "name": "Cloudwake Illusionist",
+    "slug": "cloudwake-illusionist",
     "title": "Binder of Reflections",
-    "archetype": "specter illusionist",
+    "archetype": "illusionist",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Specter",
-      "Illusionist"
+      "Illusionist",
+      "Wizard"
     ],
     "keywords": [
       "Flying",
-      "Frost"
+      "Illusion"
     ],
     "rarity": 3,
     "stats": {
@@ -2004,29 +2007,30 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "One pale face becomes a hundred on the still water.",
+    "flavor": "One raised hand becomes a hundred in the mirrors of the bay.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "mage",
+      "silhouette": "wizard",
       "size": "small"
     }
   },
   {
     "dex": 30,
-    "name": "Abyssal Sphinx",
-    "slug": "abyssal-sphinx",
-    "title": "The Question Below",
-    "archetype": "sphinx",
+    "name": "Cloudwake Djinn",
+    "slug": "cloudwake-djinn",
+    "title": "Prince of the Jetstream",
+    "archetype": "djinn",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Sphinx"
+      "Djinn",
+      "Illusionist"
     ],
     "keywords": [
       "Flying",
-      "Frost"
+      "Control"
     ],
     "rarity": 5,
     "stats": {
@@ -2051,29 +2055,30 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Every false answer adds a face to the mist beneath its wings.",
+    "flavor": "He folds the horizon twice and traps a fleet in a league of sky.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "sphinx",
+      "silhouette": "djinn",
       "size": "large"
     }
   },
   {
     "dex": 31,
-    "name": "Reef Ghoul",
-    "slug": "reef-ghoul",
-    "title": "Scavenger of the Keel",
-    "archetype": "ghoul",
+    "name": "Reefcrest Elemental",
+    "slug": "reefcrest-elemental",
+    "title": "Fin of the Shallows",
+    "archetype": "water elemental",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Ghoul"
+      "Elemental",
+      "Water"
     ],
     "keywords": [
-      "Flying",
-      "Frost"
+      "Frost",
+      "Pursuit"
     ],
     "rarity": 1,
     "stats": {
@@ -2096,18 +2101,18 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Its claws scrape names from the hull before the ship goes down.",
+    "flavor": "Its blue crest traces a narrowing circle in the surf.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "claw",
+      "silhouette": "wave",
       "size": "small"
     }
   },
   {
     "dex": 32,
-    "name": "Barnacled Kraken",
-    "slug": "barnacled-kraken",
+    "name": "Brassback Kraken",
+    "slug": "brassback-kraken",
     "title": "Anchor of the Strait",
     "archetype": "kraken",
     "colors": [
@@ -2117,7 +2122,7 @@
       "Kraken"
     ],
     "keywords": [
-      "Flying",
+      "Ward",
       "Frost"
     ],
     "rarity": 2,
@@ -2141,29 +2146,29 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Iron anchors vanish into the armour of its mantle.",
+    "flavor": "The anchors of seven fleets lie tangled in its arms.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "spider",
+      "silhouette": "kraken",
       "size": "small"
     }
   },
   {
     "dex": 33,
-    "name": "Gale Harpy",
-    "slug": "gale-harpy",
-    "title": "Talon of the Squall",
-    "archetype": "harpy",
+    "name": "Squallfin Drake",
+    "slug": "squallfin-drake",
+    "title": "Talon of the Trade Winds",
+    "archetype": "drake",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Harpy"
+      "Drake"
     ],
     "keywords": [
       "Flying",
-      "Frost"
+      "Charge"
     ],
     "rarity": 3,
     "stats": {
@@ -2186,30 +2191,30 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "She stoops through the rigging and leaves a ship without sails.",
+    "flavor": "It dives through the rigging and leaves a ship without sails.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "bird",
+      "silhouette": "drake",
       "size": "small"
     }
   },
   {
     "dex": 34,
-    "name": "Oracle of the Maelstrom",
-    "slug": "oracle-of-the-maelstrom",
-    "title": "Eye of the Breaker",
-    "archetype": "human oracle",
+    "name": "Pearlcrest Siren",
+    "slug": "pearlcrest-siren",
+    "title": "Voice of the Breakwater",
+    "archetype": "siren",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Human",
-      "Oracle"
+      "Siren",
+      "Wizard"
     ],
     "keywords": [
       "Flying",
-      "Frost"
+      "Ward"
     ],
     "rarity": 3,
     "stats": {
@@ -2232,25 +2237,26 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Her blindfold stays dry inside the fiercest storm.",
+    "flavor": "The tide curls into a shining wall at her highest note.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "mage",
+      "silhouette": "siren",
       "size": "large"
     }
   },
   {
     "dex": 35,
-    "name": "Sleet Wyvern",
-    "slug": "sleet-wyvern",
-    "title": "Fang of the Fjord",
-    "archetype": "wyvern",
+    "name": "Frostwind Elemental",
+    "slug": "frostwind-elemental",
+    "title": "Archer of the North Wind",
+    "archetype": "elemental",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Wyvern"
+      "Elemental",
+      "Air"
     ],
     "keywords": [
       "Flying",
@@ -2277,30 +2283,30 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "A ridge of ice marks the path of its hunting dive.",
+    "flavor": "It gathers winter from the clouds and looses it in shafts of ice.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "dragon",
+      "silhouette": "wind",
       "size": "large"
     }
   },
   {
     "dex": 36,
-    "name": "Undertow Elemental",
-    "slug": "undertow-elemental",
-    "title": "The Seventh Breaker",
-    "archetype": "water elemental",
+    "name": "Shoalbreaker Leviathan",
+    "slug": "shoalbreaker-leviathan",
+    "title": "The Seventh Wave",
+    "archetype": "leviathan",
     "colors": [
       "U"
     ],
     "creatureTypes": [
-      "Water",
-      "Elemental"
+      "Leviathan",
+      "Sea"
     ],
     "keywords": [
-      "Flying",
-      "Frost"
+      "Frost",
+      "Surge"
     ],
     "rarity": 4,
     "stats": {
@@ -2323,26 +2329,26 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "The tide draws back to gather stones for its next blow.",
+    "flavor": "The surf draws back. A moment later the sky is full of stones.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "titan",
+      "silhouette": "leviathan",
       "size": "large"
     }
   },
   {
     "dex": 37,
-    "name": "Lich Sovereign",
-    "slug": "lich-sovereign",
+    "name": "Crypt Lich Sovereign",
+    "slug": "crypt-lich-sovereign",
     "title": "The Choir of Skulls",
-    "archetype": "undead lich",
+    "archetype": "lich",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Lich"
+      "Lich",
+      "Undead"
     ],
     "keywords": [
       "Deathtouch",
@@ -2384,17 +2390,17 @@
     "name": "Barrow Skeleton",
     "slug": "barrow-skeleton",
     "title": "The Restless Levy",
-    "archetype": "undead skeleton",
+    "archetype": "skeleton",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Skeleton"
+      "Skeleton",
+      "Undead"
     ],
     "keywords": [
       "Deathtouch",
-      "Lifelink"
+      "Pursuit"
     ],
     "rarity": 1,
     "stats": {
@@ -2432,17 +2438,17 @@
     "name": "Barrow Skeleton Archer",
     "slug": "barrow-skeleton-archer",
     "title": "Bow of the Ossuary",
-    "archetype": "undead skeleton",
+    "archetype": "skeleton",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Skeleton"
+      "Skeleton",
+      "Archer"
     ],
     "keywords": [
       "Deathtouch",
-      "Lifelink"
+      "Reach"
     ],
     "rarity": 3,
     "stats": {
@@ -2477,20 +2483,20 @@
   },
   {
     "dex": 40,
-    "name": "Marrow Death Knight",
-    "slug": "marrow-death-knight",
+    "name": "Barrow Death Knight",
+    "slug": "barrow-death-knight",
     "title": "Marshal of the Dead",
-    "archetype": "undead knight",
+    "archetype": "armoured death knight",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Knight"
+      "Knight",
+      "Skeleton"
     ],
     "keywords": [
       "Deathtouch",
-      "Lifelink"
+      "Ward"
     ],
     "rarity": 4,
     "stats": {
@@ -2525,20 +2531,20 @@
   },
   {
     "dex": 41,
-    "name": "Crimson Thrall",
-    "slug": "crimson-thrall",
-    "title": "Hunger of the Alley",
-    "archetype": "undead vampire",
+    "name": "Crimson Court Shade",
+    "slug": "crimson-court-shade",
+    "title": "Shadow of the Heir",
+    "archetype": "shade",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Vampire"
+      "Shade",
+      "Undead"
     ],
     "keywords": [
-      "Deathtouch",
-      "Lifelink"
+      "Flying",
+      "Deathtouch"
     ],
     "rarity": 1,
     "stats": {
@@ -2563,30 +2569,30 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "His first draught buys a moment of his master's speed.",
+    "flavor": "It crosses the hall before the first candle gutters.",
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "bat",
+      "silhouette": "wraith",
       "size": "small"
     }
   },
   {
     "dex": 42,
-    "name": "Blood Vampire",
-    "slug": "blood-vampire",
+    "name": "Crimson Court Vampire",
+    "slug": "crimson-court-vampire",
     "title": "Physician of the Court",
-    "archetype": "undead vampire",
+    "archetype": "vampire",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Vampire"
+      "Vampire",
+      "Healer"
     ],
     "keywords": [
-      "Deathtouch",
-      "Lifelink"
+      "Lifelink",
+      "Healing"
     ],
     "rarity": 3,
     "stats": {
@@ -2611,7 +2617,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "She can hear a pulse through the chapel wall.",
+    "flavor": "She takes a year from each visitor to buy the queen another night.",
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -2621,19 +2627,19 @@
   },
   {
     "dex": 43,
-    "name": "Vampire Matriarch",
-    "slug": "vampire-matriarch",
+    "name": "Crimson Vampire Queen",
+    "slug": "crimson-vampire-queen",
     "title": "The Red Succession",
-    "archetype": "undead vampire",
+    "archetype": "vampire",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Vampire"
+      "Vampire",
+      "Noble"
     ],
     "keywords": [
-      "Deathtouch",
+      "Flying",
       "Lifelink"
     ],
     "rarity": 5,
@@ -2663,26 +2669,26 @@
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "angel",
+      "silhouette": "vampire",
       "size": "large"
     }
   },
   {
     "dex": 44,
-    "name": "Plague Ghoul",
-    "slug": "plague-ghoul",
-    "title": "Digger of Shallow Graves",
-    "archetype": "undead ghoul",
+    "name": "Marshland Zombie",
+    "slug": "marshland-zombie",
+    "title": "The Endless March",
+    "archetype": "zombie",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Ghoul"
+      "Zombie",
+      "Undead"
     ],
     "keywords": [
       "Deathtouch",
-      "Lifelink"
+      "Pursuit"
     ],
     "rarity": 1,
     "stats": {
@@ -2705,11 +2711,11 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Its teeth meet beneath the floorboards of the pesthouse.",
+    "flavor": "It has followed the same drumbeat through three centuries of mud.",
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "claw",
+      "silhouette": "zombie",
       "size": "small"
     }
   },
@@ -2718,17 +2724,17 @@
     "name": "Tallow Wraith",
     "slug": "tallow-wraith",
     "title": "The Burning Shroud",
-    "archetype": "undead wraith",
+    "archetype": "wraith",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Wraith"
+      "Wraith",
+      "Undead"
     ],
     "keywords": [
-      "Deathtouch",
-      "Lifelink"
+      "Flying",
+      "Decay"
     ],
     "rarity": 2,
     "stats": {
@@ -2761,20 +2767,20 @@
   },
   {
     "dex": 46,
-    "name": "Gallows Imp",
-    "slug": "gallows-imp",
-    "title": "Cutthroat of the Scaffold",
-    "archetype": "demon imp",
+    "name": "Bogfire Imp",
+    "slug": "bogfire-imp",
+    "title": "Thief of Lanterns",
+    "archetype": "imp",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Demon",
-      "Imp"
+      "Imp",
+      "Demon"
     ],
     "keywords": [
       "Deathtouch",
-      "Lifelink"
+      "Leap"
     ],
     "rarity": 2,
     "stats": {
@@ -2797,7 +2803,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "A leap from the gibbet brings its knife to throat height.",
+    "flavor": "Watch the lights above the reeds. When they go out, it jumps.",
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -2810,17 +2816,17 @@
     "name": "Charnel Necromancer",
     "slug": "charnel-necromancer",
     "title": "Cantor of the Pit",
-    "archetype": "human necromancer",
+    "archetype": "necromancer",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Human",
-      "Necromancer"
+      "Necromancer",
+      "Human"
     ],
     "keywords": [
       "Deathtouch",
-      "Lifelink"
+      "Summon"
     ],
     "rarity": 3,
     "stats": {
@@ -2847,26 +2853,26 @@
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "lich",
+      "silhouette": "mage",
       "size": "large"
     }
   },
   {
     "dex": 48,
-    "name": "Banshee of the Fen",
-    "slug": "banshee-of-the-fen",
+    "name": "Fenmist Banshee",
+    "slug": "fenmist-banshee",
     "title": "The Widow in Smoke",
-    "archetype": "undead banshee",
+    "archetype": "banshee",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Undead",
-      "Banshee"
+      "Banshee",
+      "Undead"
     ],
     "keywords": [
-      "Deathtouch",
-      "Lifelink"
+      "Flying",
+      "Decay"
     ],
     "rarity": 4,
     "stats": {
@@ -2934,11 +2940,11 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "It spits a fan of teeth through the iron grille.",
+    "flavor": "It scatters its trophies in a fan of poisoned ivory.",
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "brute",
+      "silhouette": "demon",
       "size": "large"
     }
   },
@@ -2955,7 +2961,7 @@
       "Dragon"
     ],
     "keywords": [
-      "Haste",
+      "Flying",
       "Burn"
     ],
     "rarity": 5,
@@ -2999,7 +3005,8 @@
       "R"
     ],
     "creatureTypes": [
-      "Goblin"
+      "Goblin",
+      "Scout"
     ],
     "keywords": [
       "Haste",
@@ -3032,7 +3039,7 @@
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "imp",
+      "silhouette": "goblin",
       "size": "small"
     }
   },
@@ -3041,7 +3048,7 @@
     "name": "Goblin Siege Sapper",
     "slug": "goblin-siege-sapper",
     "title": "Breaker of Chains",
-    "archetype": "goblin sapper",
+    "archetype": "goblin",
     "colors": [
       "R"
     ],
@@ -3080,7 +3087,7 @@
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "imp",
+      "silhouette": "goblin",
       "size": "small"
     }
   },
@@ -3089,7 +3096,7 @@
     "name": "Goblin War Tyrant",
     "slug": "goblin-war-tyrant",
     "title": "Lord of the Siege Train",
-    "archetype": "goblin warlord",
+    "archetype": "goblin",
     "colors": [
       "R"
     ],
@@ -3099,7 +3106,7 @@
     ],
     "keywords": [
       "Haste",
-      "Burn"
+      "Rally"
     ],
     "rarity": 4,
     "stats": {
@@ -3124,29 +3131,29 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "Every furnace in the pass answers his iron horn.",
+    "flavor": "Every company in the pass answers his iron horn.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "brute",
+      "silhouette": "goblin",
       "size": "large"
     }
   },
   {
     "dex": 54,
-    "name": "Ashen Firebird",
-    "slug": "ashen-firebird",
-    "title": "Hunger in the Smoke",
-    "archetype": "firebird",
+    "name": "Sparkwing Phoenix",
+    "slug": "sparkwing-phoenix",
+    "title": "Ember of the Heights",
+    "archetype": "phoenix",
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      "Firebird"
+      "Phoenix"
     ],
     "keywords": [
-      "Haste",
-      "Burn"
+      "Flying",
+      "Haste"
     ],
     "rarity": 1,
     "stats": {
@@ -3171,7 +3178,7 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "It claws its way out of a soldier's pyre.",
+    "flavor": "It springs from a glowing seam in the side of the mountain.",
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3181,8 +3188,8 @@
   },
   {
     "dex": 55,
-    "name": "Pyre Phoenix",
-    "slug": "pyre-phoenix",
+    "name": "Flarecrest Phoenix",
+    "slug": "flarecrest-phoenix",
     "title": "Fan of the Inferno",
     "archetype": "phoenix",
     "colors": [
@@ -3192,7 +3199,7 @@
       "Phoenix"
     ],
     "keywords": [
-      "Haste",
+      "Flying",
       "Burn"
     ],
     "rarity": 3,
@@ -3228,8 +3235,8 @@
   },
   {
     "dex": 56,
-    "name": "Phoenix of the Eclipse",
-    "slug": "phoenix-of-the-eclipse",
+    "name": "Sunforge Phoenix",
+    "slug": "sunforge-phoenix",
     "title": "The Second Sunrise",
     "archetype": "phoenix",
     "colors": [
@@ -3239,7 +3246,7 @@
       "Phoenix"
     ],
     "keywords": [
-      "Haste",
+      "Flying",
       "Burn"
     ],
     "rarity": 5,
@@ -3265,7 +3272,7 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Its funeral blaze lights the underside of a dead sun.",
+    "flavor": "On the morning it returns, the mountain casts two shadows.",
     "art": {
       "source": "placeholder",
       "palette": "R",
@@ -3275,20 +3282,20 @@
   },
   {
     "dex": 57,
-    "name": "Slag Imp",
-    "slug": "slag-imp",
-    "title": "The Furnace Rat",
-    "archetype": "demon imp",
+    "name": "Redforge Dwarf",
+    "slug": "redforge-dwarf",
+    "title": "Hammer of the Lower Pass",
+    "archetype": "dwarf",
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      "Demon",
-      "Imp"
+      "Dwarf",
+      "Warrior"
     ],
     "keywords": [
       "Haste",
-      "Burn"
+      "Pursuit"
     ],
     "rarity": 1,
     "stats": {
@@ -3311,11 +3318,11 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Through a crack in the crucible it reaches for the smith.",
+    "flavor": "She chases raiders down the slope with a hammer still hot from the forge.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "imp",
+      "silhouette": "dwarf",
       "size": "small"
     }
   },
@@ -3333,7 +3340,7 @@
     ],
     "keywords": [
       "Haste",
-      "Burn"
+      "Charge"
     ],
     "rarity": 2,
     "stats": {
@@ -3366,20 +3373,20 @@
   },
   {
     "dex": 59,
-    "name": "Forge Cyclops",
-    "slug": "forge-cyclops",
+    "name": "Ironpeak Giant",
+    "slug": "ironpeak-giant",
     "title": "Anvil of the Pass",
-    "archetype": "giant cyclops",
+    "archetype": "giant",
     "colors": [
       "R"
     ],
     "creatureTypes": [
       "Giant",
-      "Cyclops"
+      "Warrior"
     ],
     "keywords": [
-      "Haste",
-      "Burn"
+      "Burn",
+      "Ward"
     ],
     "rarity": 2,
     "stats": {
@@ -3402,30 +3409,30 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "A hundred blades have bent against the plate beneath his eye.",
+    "flavor": "A hundred blades have bent against the plate upon his chest.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "brute",
+      "silhouette": "giant",
       "size": "large"
     }
   },
   {
     "dex": 60,
-    "name": "Cinder Berserker",
-    "slug": "cinder-berserker",
-    "title": "Voice of the Ravine",
-    "archetype": "human berserker",
+    "name": "Ravine Orc",
+    "slug": "ravine-orc",
+    "title": "Voice of the Charge",
+    "archetype": "orc",
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      "Human",
-      "Berserker"
+      "Orc",
+      "Warrior"
     ],
     "keywords": [
       "Haste",
-      "Burn"
+      "Charge"
     ],
     "rarity": 3,
     "stats": {
@@ -3452,25 +3459,26 @@
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "knight",
+      "silhouette": "orc",
       "size": "large"
     }
   },
   {
     "dex": 61,
-    "name": "Magma Basilisk",
-    "slug": "magma-basilisk",
-    "title": "Stalker of the Vents",
-    "archetype": "basilisk",
+    "name": "Lavaflow Elemental",
+    "slug": "lavaflow-elemental",
+    "title": "Keeper of the Vents",
+    "archetype": "elemental",
     "colors": [
       "R"
     ],
     "creatureTypes": [
-      "Basilisk"
+      "Elemental",
+      "Fire"
     ],
     "keywords": [
-      "Haste",
-      "Burn"
+      "Burn",
+      "Control"
     ],
     "rarity": 4,
     "stats": {
@@ -3493,11 +3501,11 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "It waits for the tread of iron boots above its lair.",
+    "flavor": "Each step opens another glowing crack across the road.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "serpent",
+      "silhouette": "flame",
       "size": "large"
     }
   },
@@ -3514,7 +3522,7 @@
       "Efreet"
     ],
     "keywords": [
-      "Haste",
+      "Flying",
       "Burn"
     ],
     "rarity": 4,
@@ -3542,22 +3550,21 @@
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "titan",
+      "silhouette": "djinn",
       "size": "large"
     }
   },
   {
     "dex": 63,
-    "name": "Rotwood Treant King",
-    "slug": "rotwood-treant-king",
-    "title": "The Forest Enthroned",
-    "archetype": "tree treant",
+    "name": "Emerald Hydra Monarch",
+    "slug": "emerald-hydra-monarch",
+    "title": "Crown of the Canopy",
+    "archetype": "hydra",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Tree",
-      "Treant"
+      "Hydra"
     ],
     "keywords": [
       "Trample",
@@ -3586,20 +3593,20 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "A valley hangs between his antlers. Its roots drink from the fallen.",
+    "flavor": "The forest grows a second canopy when it raises its heads.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "ancient",
+      "silhouette": "hydra",
       "size": "large"
     }
   },
   {
     "dex": 64,
-    "name": "Briar Elf",
-    "slug": "briar-elf",
-    "title": "Knife in the Brake",
-    "archetype": "elf scout",
+    "name": "Elmvale Elf",
+    "slug": "elmvale-elf",
+    "title": "Scout of the Long Trail",
+    "archetype": "elf",
     "colors": [
       "G"
     ],
@@ -3608,8 +3615,8 @@
       "Scout"
     ],
     "keywords": [
-      "Trample",
-      "Regeneration"
+      "Pursuit",
+      "Reach"
     ],
     "rarity": 1,
     "stats": {
@@ -3634,20 +3641,20 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Her knife leaves a thorn that blooms beneath the skin.",
+    "flavor": "She can follow the bend of a single fern for half a league.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "imp",
+      "silhouette": "elf",
       "size": "small"
     }
   },
   {
     "dex": 65,
-    "name": "Briar Longbowman",
-    "slug": "briar-longbowman",
-    "title": "The Green Ambush",
-    "archetype": "elf archer",
+    "name": "Elmvale Archer",
+    "slug": "elmvale-archer",
+    "title": "Bow of the Green Host",
+    "archetype": "elf",
     "colors": [
       "G"
     ],
@@ -3656,8 +3663,8 @@
       "Archer"
     ],
     "keywords": [
-      "Trample",
-      "Regeneration"
+      "Reach",
+      "Precision"
     ],
     "rarity": 3,
     "stats": {
@@ -3682,7 +3689,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "He draws a bow strung with the sinew of the last invader.",
+    "flavor": "He listens for the wind in the upper branches before he draws.",
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -3692,10 +3699,10 @@
   },
   {
     "dex": 66,
-    "name": "Archdruid of the Briars",
-    "slug": "archdruid-of-the-briars",
+    "name": "Elmvale Archdruid",
+    "slug": "elmvale-archdruid",
     "title": "Voice of the Rings",
-    "archetype": "elf druid",
+    "archetype": "elf",
     "colors": [
       "G"
     ],
@@ -3704,8 +3711,8 @@
       "Druid"
     ],
     "keywords": [
-      "Trample",
-      "Regeneration"
+      "Regeneration",
+      "Healing"
     ],
     "rarity": 4,
     "stats": {
@@ -3734,25 +3741,26 @@
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "mage",
+      "silhouette": "druid",
       "size": "large"
     }
   },
   {
     "dex": 67,
-    "name": "Mire Naga",
-    "slug": "mire-naga",
-    "title": "Fang in the Ferns",
-    "archetype": "naga",
+    "name": "Oakrun Wolf",
+    "slug": "oakrun-wolf",
+    "title": "Tracker of the Glade",
+    "archetype": "wolf",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Naga"
+      "Wolf",
+      "Beast"
     ],
     "keywords": [
-      "Trample",
-      "Regeneration"
+      "Pursuit",
+      "Haste"
     ],
     "rarity": 1,
     "stats": {
@@ -3777,29 +3785,30 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "The skin it leaves on the trail has two shadows.",
+    "flavor": "A flick of its tail sends the pack racing along the ridge.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "serpent",
+      "silhouette": "wolf",
       "size": "small"
     }
   },
   {
     "dex": 68,
-    "name": "Forked Mire Serpent",
-    "slug": "forked-mire-serpent",
-    "title": "The Divided Hunger",
-    "archetype": "serpent",
+    "name": "Oakrun Dire Wolf",
+    "slug": "oakrun-dire-wolf",
+    "title": "Fang of the Vanguard",
+    "archetype": "dire wolf",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Serpent"
+      "Wolf",
+      "Beast"
     ],
     "keywords": [
       "Trample",
-      "Regeneration"
+      "Charge"
     ],
     "rarity": 3,
     "stats": {
@@ -3824,29 +3833,30 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Its two jaws drive prey towards the same dark pool.",
+    "flavor": "It breaks the line where the shields meet, opening a path for the pack.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "hydra",
+      "silhouette": "wolf",
       "size": "small"
     }
   },
   {
     "dex": 69,
-    "name": "Briar Hydra",
-    "slug": "briar-hydra",
-    "title": "The Endless Thirst",
-    "archetype": "hydra",
+    "name": "Oakrun Packlord",
+    "slug": "oakrun-packlord",
+    "title": "Howl of the High Forest",
+    "archetype": "dire wolf pack leader",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Hydra"
+      "Wolf",
+      "Beast"
     ],
     "keywords": [
       "Trample",
-      "Regeneration"
+      "Command"
     ],
     "rarity": 5,
     "stats": {
@@ -3871,29 +3881,30 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "The hunter cut down a thicket. Every stump grew teeth.",
+    "flavor": "Leaves fly before its call in a sweeping arc of green.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "hydra",
+      "silhouette": "wolf",
       "size": "large"
     }
   },
   {
     "dex": 70,
-    "name": "Moonlit Werewolf",
-    "slug": "moonlit-werewolf",
-    "title": "The Leaping Curse",
-    "archetype": "werewolf",
+    "name": "Coppercoat Boar",
+    "slug": "coppercoat-boar",
+    "title": "Tusk of the Thicket",
+    "archetype": "boar",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Werewolf"
+      "Boar",
+      "Beast"
     ],
     "keywords": [
       "Trample",
-      "Regeneration"
+      "Leap"
     ],
     "rarity": 1,
     "stats": {
@@ -3916,29 +3927,30 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Its shadow clears the stockade a heartbeat before its claws.",
+    "flavor": "It clears the fallen oak with room to spare.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "claw",
+      "silhouette": "boar",
       "size": "small"
     }
   },
   {
     "dex": 71,
-    "name": "Ironbark Troll",
-    "slug": "ironbark-troll",
-    "title": "Shield of the Hollow",
-    "archetype": "troll",
+    "name": "Crownleaf Treant",
+    "slug": "crownleaf-treant",
+    "title": "Shield of the Saplings",
+    "archetype": "treant",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Troll"
+      "Treant",
+      "Tree"
     ],
     "keywords": [
-      "Trample",
-      "Regeneration"
+      "Regeneration",
+      "Ward"
     ],
     "rarity": 2,
     "stats": {
@@ -3961,29 +3973,30 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Each axe wound hardens into another plate of bark.",
+    "flavor": "He bends his broadest bough to shelter a grove of young oaks.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "brute",
+      "silhouette": "ancient",
       "size": "small"
     }
   },
   {
     "dex": 72,
-    "name": "Catacomb Spider",
-    "slug": "catacomb-spider",
+    "name": "Canopy Giant Spider",
+    "slug": "canopy-giant-spider",
     "title": "Weaver of the Underbrush",
-    "archetype": "spider",
+    "archetype": "giant woodland spider",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Spider"
+      "Spider",
+      "Beast"
     ],
     "keywords": [
-      "Trample",
-      "Regeneration"
+      "Reach",
+      "Control"
     ],
     "rarity": 2,
     "stats": {
@@ -4006,7 +4019,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Roots disguise the strands leading down to its nest.",
+    "flavor": "Dew reveals a net strung between the tallest pines.",
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -4016,20 +4029,20 @@
   },
   {
     "dex": 73,
-    "name": "Druid of the Dire Hunt",
-    "slug": "druid-of-the-dire-hunt",
-    "title": "The Horn Beneath the Hill",
-    "archetype": "human druid",
+    "name": "Meadowhorn Centaur",
+    "slug": "meadowhorn-centaur",
+    "title": "Caller of the Herd",
+    "archetype": "centaur",
     "colors": [
       "G"
     ],
     "creatureTypes": [
-      "Human",
+      "Centaur",
       "Druid"
     ],
     "keywords": [
       "Trample",
-      "Regeneration"
+      "Rally"
     ],
     "rarity": 3,
     "stats": {
@@ -4052,29 +4065,30 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "One blast from his horn empties every den for miles.",
+    "flavor": "One blast from his horn sets the whole valley thundering.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "mage",
+      "silhouette": "centaur",
       "size": "large"
     }
   },
   {
     "dex": 74,
-    "name": "Rootbound Behemoth",
-    "slug": "rootbound-behemoth",
-    "title": "The Buried Rampart",
-    "archetype": "beast",
+    "name": "Mossback Behemoth",
+    "slug": "mossback-behemoth",
+    "title": "The Wandering Hill",
+    "archetype": "behemoth",
     "colors": [
       "G"
     ],
     "creatureTypes": [
+      "Behemoth",
       "Beast"
     ],
     "keywords": [
       "Trample",
-      "Regeneration"
+      "Ward"
     ],
     "rarity": 4,
     "stats": {
@@ -4107,8 +4121,8 @@
   },
   {
     "dex": 75,
-    "name": "Thornveil Dryad",
-    "slug": "thornveil-dryad",
+    "name": "Summerwell Dryad",
+    "slug": "summerwell-dryad",
     "title": "Keeper of the Sap",
     "archetype": "dryad",
     "colors": [
@@ -4118,8 +4132,8 @@
       "Dryad"
     ],
     "keywords": [
-      "Trample",
-      "Regeneration"
+      "Regeneration",
+      "Healing"
     ],
     "rarity": 4,
     "stats": {
@@ -4142,32 +4156,32 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "From the stump of a felled elder she draws a living salve.",
+    "flavor": "A handful of her leaves holds the warmth of midsummer.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "ancient",
+      "silhouette": "dryad",
       "size": "large"
     }
   },
   {
     "dex": 76,
-    "name": "Frostbound Templar",
-    "slug": "frostbound-templar",
-    "title": "The Harbour Ward",
-    "archetype": "human templar",
+    "name": "Skycourt Knight",
+    "slug": "skycourt-knight",
+    "title": "Guardian of the High Pier",
+    "archetype": "knight",
     "colors": [
       "W",
       "U"
     ],
     "guild": "WU",
     "creatureTypes": [
-      "Human",
-      "Templar"
+      "Knight",
+      "Wizard"
     ],
     "keywords": [
-      "Vigilance",
-      "Flying"
+      "Ward",
+      "Frost"
     ],
     "rarity": 2,
     "stats": {
@@ -4200,8 +4214,8 @@
   },
   {
     "dex": 77,
-    "name": "Angel of the Cold Dawn",
-    "slug": "angel-of-the-cold-dawn",
+    "name": "Skycourt Angel",
+    "slug": "skycourt-angel",
     "title": "Mercy Above the Shoals",
     "archetype": "angel",
     "colors": [
@@ -4210,7 +4224,8 @@
     ],
     "guild": "WU",
     "creatureTypes": [
-      "Angel"
+      "Angel",
+      "Cleric"
     ],
     "keywords": [
       "Ward",
@@ -4237,7 +4252,7 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "Salt burns in the wound before her feathers knit it shut.",
+    "flavor": "Her feathers carry healing rain to the farthest sail.",
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -4247,8 +4262,8 @@
   },
   {
     "dex": 78,
-    "name": "Glacial Sphinx",
-    "slug": "glacial-sphinx",
+    "name": "Sunprism Sphinx",
+    "slug": "sunprism-sphinx",
     "title": "Judge of the Sound",
     "archetype": "sphinx",
     "colors": [
@@ -4257,11 +4272,12 @@
     ],
     "guild": "WU",
     "creatureTypes": [
-      "Sphinx"
+      "Sphinx",
+      "Sentinel"
     ],
     "keywords": [
       "Vigilance",
-      "Frost"
+      "Flying"
     ],
     "rarity": 4,
     "stats": {
@@ -4284,7 +4300,7 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Its gaze holds a mutinous fleet in place until the trial ends.",
+    "flavor": "A shaft of light from its circlet guides the fleet through fog.",
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -4296,18 +4312,19 @@
     "dex": 79,
     "name": "Breakwater Sentinel",
     "slug": "breakwater-sentinel",
-    "title": "The Last Sea Wall",
-    "archetype": "construct",
+    "title": "Pillar of the Port",
+    "archetype": "sentinel",
     "colors": [
       "W",
       "U"
     ],
     "guild": "WU",
     "creatureTypes": [
+      "Sentinel",
       "Construct"
     ],
     "keywords": [
-      "Ward",
+      "Vigilance",
       "Frost"
     ],
     "rarity": 4,
@@ -4331,7 +4348,7 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "A drowned city still stands between its hands.",
+    "flavor": "The harbour gates hang from its outstretched arms.",
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -4341,21 +4358,21 @@
   },
   {
     "dex": 80,
-    "name": "Drowned Revenant",
-    "slug": "drowned-revenant",
-    "title": "The Keelbound Oath",
-    "archetype": "undead revenant",
+    "name": "Blackwake Merfolk",
+    "slug": "blackwake-merfolk",
+    "title": "Scout of the Last Fleet",
+    "archetype": "merfolk",
     "colors": [
       "U",
       "B"
     ],
     "guild": "UB",
     "creatureTypes": [
-      "Undead",
-      "Revenant"
+      "Merfolk",
+      "Scout"
     ],
     "keywords": [
-      "Flying",
+      "Frost",
       "Deathtouch"
     ],
     "rarity": 2,
@@ -4379,28 +4396,28 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "It drags the weight of a wreck behind its harpoon.",
+    "flavor": "He follows the chill of a keel through a moonless sea.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "skull",
+      "silhouette": "mer",
       "size": "small"
     }
   },
   {
     "dex": 81,
-    "name": "Merfolk Death Priest",
-    "slug": "merfolk-death-priest",
-    "title": "Keeper of the Sunken Choir",
-    "archetype": "merfolk priest",
+    "name": "Reef Necromancer",
+    "slug": "reef-necromancer",
+    "title": "Pilot of the Drowned",
+    "archetype": "necromancer",
     "colors": [
       "U",
       "B"
     ],
     "guild": "UB",
     "creatureTypes": [
-      "Merfolk",
-      "Priest"
+      "Necromancer",
+      "Merfolk"
     ],
     "keywords": [
       "Frost",
@@ -4427,7 +4444,7 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "She summons the drowned by breathing their last words into a shell.",
+    "flavor": "She blows a conch and a lost crew takes the oars.",
     "art": {
       "source": "placeholder",
       "palette": "U",
@@ -4437,18 +4454,18 @@
   },
   {
     "dex": 82,
-    "name": "Oracle of Black Ice",
-    "slug": "oracle-of-black-ice",
-    "title": "The Sealed Mouth",
-    "archetype": "undead oracle",
+    "name": "Inkchart Wizard",
+    "slug": "inkchart-wizard",
+    "title": "Navigator of the Narrows",
+    "archetype": "wizard",
     "colors": [
       "U",
       "B"
     ],
     "guild": "UB",
     "creatureTypes": [
-      "Undead",
-      "Oracle"
+      "Wizard",
+      "Warlock"
     ],
     "keywords": [
       "Flying",
@@ -4475,19 +4492,19 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "He reads tomorrow in the cracks above a frozen corpse.",
+    "flavor": "A line of black ink on his chart closes a channel to the living.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "lich",
+      "silhouette": "wizard",
       "size": "large"
     }
   },
   {
     "dex": 83,
-    "name": "Siren of the Trench",
-    "slug": "siren-of-the-trench",
-    "title": "Voice of the Abyss",
+    "name": "Trenchsong Siren",
+    "slug": "trenchsong-siren",
+    "title": "Voice of the Undertow",
     "archetype": "siren",
     "colors": [
       "U",
@@ -4498,7 +4515,7 @@
       "Siren"
     ],
     "keywords": [
-      "Frost",
+      "Flying",
       "Lifelink"
     ],
     "rarity": 4,
@@ -4526,23 +4543,23 @@
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "bird",
+      "silhouette": "siren",
       "size": "large"
     }
   },
   {
     "dex": 84,
-    "name": "Pyre Gremlin",
-    "slug": "pyre-gremlin",
+    "name": "Pitforge Imp",
+    "slug": "pitforge-imp",
     "title": "The Leaping Brand",
-    "archetype": "gremlin",
+    "archetype": "imp",
     "colors": [
       "B",
       "R"
     ],
     "guild": "BR",
     "creatureTypes": [
-      "Gremlin"
+      "Imp"
     ],
     "keywords": [
       "Deathtouch",
@@ -4569,7 +4586,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "It springs from one funeral pyre to light the next.",
+    "flavor": "It vaults the shield wall to light the powder train.",
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -4579,8 +4596,8 @@
   },
   {
     "dex": 85,
-    "name": "Sanguine Harpy",
-    "slug": "sanguine-harpy",
+    "name": "Emberwing Harpy",
+    "slug": "emberwing-harpy",
     "title": "The Crimson Updraft",
     "archetype": "harpy",
     "colors": [
@@ -4616,7 +4633,7 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "Hot blood rises in a veil beneath her wings.",
+    "flavor": "She fans the siege fires until they lift her above the towers.",
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -4626,9 +4643,9 @@
   },
   {
     "dex": 86,
-    "name": "Crematory Demon",
-    "slug": "crematory-demon",
-    "title": "Warden of the Kilns",
+    "name": "Ironmaw Demon",
+    "slug": "ironmaw-demon",
+    "title": "Warlord of the Kilns",
     "archetype": "demon",
     "colors": [
       "B",
@@ -4636,7 +4653,8 @@
     ],
     "guild": "BR",
     "creatureTypes": [
-      "Demon"
+      "Demon",
+      "Warlord"
     ],
     "keywords": [
       "Deathtouch",
@@ -4663,32 +4681,32 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "His iron belly holds the ashes of a city under siege.",
+    "flavor": "He flings molten iron from the ladle of a conquered forge.",
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "brute",
+      "silhouette": "demon",
       "size": "large"
     }
   },
   {
     "dex": 87,
-    "name": "Cinder Wraith",
-    "slug": "cinder-wraith",
-    "title": "The Burning Funeral",
-    "archetype": "undead wraith",
+    "name": "Ashmane Nightmare",
+    "slug": "ashmane-nightmare",
+    "title": "Charger of the Rift",
+    "archetype": "nightmare",
     "colors": [
       "B",
       "R"
     ],
     "guild": "BR",
     "creatureTypes": [
-      "Undead",
-      "Wraith"
+      "Nightmare",
+      "Horse"
     ],
     "keywords": [
       "Lifelink",
-      "Burn"
+      "Haste"
     ],
     "rarity": 4,
     "stats": {
@@ -4711,11 +4729,11 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "It races through the mourners in search of its murderer.",
+    "flavor": "Its hooves strike sparks a hand above the ground.",
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "wraith",
+      "silhouette": "horse",
       "size": "large"
     }
   },
@@ -4731,7 +4749,8 @@
     ],
     "guild": "RG",
     "creatureTypes": [
-      "Manticore"
+      "Manticore",
+      "Beast"
     ],
     "keywords": [
       "Haste",
@@ -4778,7 +4797,8 @@
     ],
     "guild": "RG",
     "creatureTypes": [
-      "Boar"
+      "Boar",
+      "Beast"
     ],
     "keywords": [
       "Burn",
@@ -4805,28 +4825,28 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "The first charge strips the hillside to the bone.",
+    "flavor": "The first charge strips the hillside down to bare rock.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "beast",
+      "silhouette": "boar",
       "size": "small"
     }
   },
   {
     "dex": 90,
-    "name": "Charred Treant",
-    "slug": "charred-treant",
-    "title": "The Unburnt Heart",
-    "archetype": "tree treant",
+    "name": "Pinecrest Giant",
+    "slug": "pinecrest-giant",
+    "title": "Shield of the Foothills",
+    "archetype": "giant",
     "colors": [
       "R",
       "G"
     ],
     "guild": "RG",
     "creatureTypes": [
-      "Tree",
-      "Treant"
+      "Giant",
+      "Warrior"
     ],
     "keywords": [
       "Haste",
@@ -4853,18 +4873,18 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "A green heart beats inside the hollow left by wildfire.",
+    "flavor": "He plants his feet among the pines and braces for the avalanche.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "ancient",
+      "silhouette": "giant",
       "size": "large"
     }
   },
   {
     "dex": 91,
-    "name": "Serpent of the Fault",
-    "slug": "serpent-of-the-fault",
+    "name": "Faultline Serpent",
+    "slug": "faultline-serpent",
     "title": "Wrath Under Stone",
     "archetype": "serpent",
     "colors": [
@@ -4873,7 +4893,8 @@
     ],
     "guild": "RG",
     "creatureTypes": [
-      "Serpent"
+      "Serpent",
+      "Beast"
     ],
     "keywords": [
       "Burn",
@@ -4910,17 +4931,18 @@
   },
   {
     "dex": 92,
-    "name": "Abbey Dire Stag",
-    "slug": "abbey-dire-stag",
-    "title": "The Ivory Hunt",
-    "archetype": "stag",
+    "name": "Oakbanner Paladin",
+    "slug": "oakbanner-paladin",
+    "title": "Rider of the Green Road",
+    "archetype": "paladin",
     "colors": [
       "G",
       "W"
     ],
     "guild": "GW",
     "creatureTypes": [
-      "Stag"
+      "Paladin",
+      "Elf"
     ],
     "keywords": [
       "Trample",
@@ -4947,11 +4969,11 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "It tracks oathbreakers by the ash of their broken seals.",
+    "flavor": "She follows the invaders through the woods by the sound of their armour.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "stag",
+      "silhouette": "knight",
       "size": "small"
     }
   },
@@ -4959,8 +4981,8 @@
     "dex": 93,
     "name": "Verdant Seraph",
     "slug": "verdant-seraph",
-    "title": "The Grafted Wings",
-    "archetype": "angel seraph",
+    "title": "Wings of Spring",
+    "archetype": "angel",
     "colors": [
       "G",
       "W"
@@ -4995,7 +5017,7 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Living vines stitch her severed wings to gilded armour.",
+    "flavor": "Green shoots rise wherever a golden feather brushes the soil.",
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -5005,17 +5027,17 @@
   },
   {
     "dex": 94,
-    "name": "Stag of the Reliquary",
-    "slug": "stag-of-the-reliquary",
-    "title": "The Crowned Sanctuary",
-    "archetype": "stag",
+    "name": "Goldleaf Unicorn",
+    "slug": "goldleaf-unicorn",
+    "title": "Crown of the Sanctuary",
+    "archetype": "unicorn",
     "colors": [
       "G",
       "W"
     ],
     "guild": "GW",
     "creatureTypes": [
-      "Stag"
+      "Unicorn"
     ],
     "keywords": [
       "Trample",
@@ -5042,28 +5064,28 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "His antlers close like a vault above the wounded.",
+    "flavor": "Its horn weaves the branches into an arch above the wounded.",
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "stag",
+      "silhouette": "horse",
       "size": "large"
     }
   },
   {
     "dex": 95,
-    "name": "Pale Inquisitor",
-    "slug": "pale-inquisitor",
-    "title": "The Final Levy",
-    "archetype": "undead inquisitor",
+    "name": "Pale War Cleric",
+    "slug": "pale-war-cleric",
+    "title": "Keeper of the Muster",
+    "archetype": "war cleric",
     "colors": [
       "W",
       "B"
     ],
     "guild": "WB",
     "creatureTypes": [
-      "Undead",
-      "Inquisitor"
+      "Cleric",
+      "Soldier"
     ],
     "keywords": [
       "Vigilance",
@@ -5090,11 +5112,11 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "She names the price of a soul and collects it with a single bolt.",
+    "flavor": "Each name on her roll grants a single silver bolt.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "skull",
+      "silhouette": "cleric",
       "size": "small"
     }
   },
@@ -5102,7 +5124,7 @@
     "dex": 96,
     "name": "Angel of the Scales",
     "slug": "angel-of-the-scales",
-    "title": "The Black Verdict",
+    "title": "The Ivory Verdict",
     "archetype": "angel",
     "colors": [
       "W",
@@ -5137,7 +5159,7 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Her left wing grows heavier with each unpaid debt.",
+    "flavor": "She weighs the strength of the enemy and grants it to the guard.",
     "art": {
       "source": "placeholder",
       "palette": "W",
@@ -5147,17 +5169,18 @@
   },
   {
     "dex": 97,
-    "name": "Mortuary Gargoyle",
-    "slug": "mortuary-gargoyle",
-    "title": "The Gate of Teeth",
-    "archetype": "gargoyle",
+    "name": "Onyxguard Knight",
+    "slug": "onyxguard-knight",
+    "title": "Shield of the Border",
+    "archetype": "knight",
     "colors": [
       "W",
       "B"
     ],
     "guild": "WB",
     "creatureTypes": [
-      "Gargoyle"
+      "Knight",
+      "Soldier"
     ],
     "keywords": [
       "Vigilance",
@@ -5184,19 +5207,19 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "The chapel gate closes its jaws at the scent of a debtor.",
+    "flavor": "Each blow upon his shield adds another layer of black glass.",
     "art": {
       "source": "placeholder",
       "palette": "W",
-      "silhouette": "gargoyle",
+      "silhouette": "knight",
       "size": "large"
     }
   },
   {
     "dex": 98,
-    "name": "Boiler Djinn",
-    "slug": "boiler-djinn",
-    "title": "Prisoner of the Retort",
+    "name": "Thundercoil Djinn",
+    "slug": "thundercoil-djinn",
+    "title": "Rider of the Front",
     "archetype": "djinn",
     "colors": [
       "U",
@@ -5231,11 +5254,11 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "A hairline fracture sets a century of pressure free.",
+    "flavor": "He twists two winds together until the sky breaks open.",
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "wraith",
+      "silhouette": "djinn",
       "size": "small"
     }
   },
@@ -5254,7 +5277,7 @@
       "Drake"
     ],
     "keywords": [
-      "Frost",
+      "Flying",
       "Haste"
     ],
     "rarity": 3,
@@ -5282,27 +5305,27 @@
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "dragon",
+      "silhouette": "drake",
       "size": "large"
     }
   },
   {
     "dex": 100,
-    "name": "Sorceress of the Storm",
-    "slug": "sorceress-of-the-storm",
+    "name": "Arcflash Wizard",
+    "slug": "arcflash-wizard",
     "title": "Mistress of the Crucible",
-    "archetype": "human sorceress",
+    "archetype": "wizard",
     "colors": [
       "U",
       "R"
     ],
     "guild": "UR",
     "creatureTypes": [
-      "Human",
-      "Sorceress"
+      "Wizard",
+      "Human"
     ],
     "keywords": [
-      "Flying",
+      "Frost",
       "Burn"
     ],
     "rarity": 4,
@@ -5330,23 +5353,23 @@
     "art": {
       "source": "placeholder",
       "palette": "U",
-      "silhouette": "mage",
+      "silhouette": "wizard",
       "size": "large"
     }
   },
   {
     "dex": 101,
-    "name": "Carrion Werewolf",
-    "slug": "carrion-werewolf",
-    "title": "The Festering Hunt",
-    "archetype": "werewolf",
+    "name": "Fenrunner Beast",
+    "slug": "fenrunner-beast",
+    "title": "Hunter of the Reedbeds",
+    "archetype": "beast",
     "colors": [
       "B",
       "G"
     ],
     "guild": "BG",
     "creatureTypes": [
-      "Werewolf"
+      "Beast"
     ],
     "keywords": [
       "Deathtouch",
@@ -5373,7 +5396,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "Spores rise from its hide as it closes on the last survivor.",
+    "flavor": "A line of flattened reeds gives the herd three breaths to scatter.",
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -5383,9 +5406,9 @@
   },
   {
     "dex": 102,
-    "name": "Blight Widow",
-    "slug": "blight-widow",
-    "title": "The Hanging Tombs",
+    "name": "Boglace Spider",
+    "slug": "boglace-spider",
+    "title": "Weaver of the Causeway",
     "archetype": "spider",
     "colors": [
       "B",
@@ -5420,7 +5443,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "She hangs her dead above the orchard to ripen.",
+    "flavor": "She ties the island roots together with strands of venomous silk.",
     "art": {
       "source": "placeholder",
       "palette": "B",
@@ -5430,18 +5453,18 @@
   },
   {
     "dex": 103,
-    "name": "Fungal Warlock",
-    "slug": "fungal-warlock",
-    "title": "The Grave Orchard",
-    "archetype": "human warlock",
+    "name": "Blackreed Druid",
+    "slug": "blackreed-druid",
+    "title": "Caller of the Marsh",
+    "archetype": "druid",
     "colors": [
       "B",
       "G"
     ],
     "guild": "BG",
     "creatureTypes": [
-      "Human",
-      "Warlock"
+      "Druid",
+      "Human"
     ],
     "keywords": [
       "Deathtouch",
@@ -5468,27 +5491,28 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "He buries a finger in each furrow and waits for the hands.",
+    "flavor": "A cloud of green spores rises at his call and takes the shape of beasts.",
     "art": {
       "source": "placeholder",
       "palette": "B",
-      "silhouette": "lich",
+      "silhouette": "druid",
       "size": "large"
     }
   },
   {
     "dex": 104,
-    "name": "Siege Minotaur",
-    "slug": "siege-minotaur",
+    "name": "Forgeguard Lancer",
+    "slug": "forgeguard-lancer",
     "title": "The Brazen Charge",
-    "archetype": "minotaur",
+    "archetype": "soldier",
     "colors": [
       "R",
       "W"
     ],
     "guild": "RW",
     "creatureTypes": [
-      "Minotaur"
+      "Soldier",
+      "Knight"
     ],
     "keywords": [
       "Haste",
@@ -5515,19 +5539,19 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "He carries the broken gate into the next assault.",
+    "flavor": "She strikes the gate as the forge bell rings.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "brute",
+      "silhouette": "lancer",
       "size": "small"
     }
   },
   {
     "dex": 105,
-    "name": "Pyre Cavalry Griffin",
-    "slug": "pyre-cavalry-griffin",
-    "title": "Escort of the Fallen",
+    "name": "Redbanner Griffin",
+    "slug": "redbanner-griffin",
+    "title": "Escort of the Vanguard",
     "archetype": "griffin",
     "colors": [
       "R",
@@ -5562,27 +5586,28 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "It dives from the smoke with a burning standard in its talons.",
+    "flavor": "It dives from the smoke with a scarlet standard in its talons.",
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "bird",
+      "silhouette": "griffin",
       "size": "large"
     }
   },
   {
     "dex": 106,
-    "name": "Ogre High Marshal",
-    "slug": "ogre-high-marshal",
+    "name": "Dwarven Shieldmaster",
+    "slug": "dwarven-shieldmaster",
     "title": "Captain of Brass",
-    "archetype": "ogre",
+    "archetype": "dwarf",
     "colors": [
       "R",
       "W"
     ],
     "guild": "RW",
     "creatureTypes": [
-      "Ogre"
+      "Dwarf",
+      "Soldier"
     ],
     "keywords": [
       "Haste",
@@ -5613,27 +5638,28 @@
     "art": {
       "source": "placeholder",
       "palette": "R",
-      "silhouette": "brute",
+      "silhouette": "dwarf",
       "size": "large"
     }
   },
   {
     "dex": 107,
-    "name": "Reef Arachnid",
-    "slug": "reef-arachnid",
+    "name": "Reefthorn Kraken",
+    "slug": "reefthorn-kraken",
     "title": "The Tidal Snare",
-    "archetype": "spider",
+    "archetype": "kraken",
     "colors": [
       "G",
       "U"
     ],
     "guild": "GU",
     "creatureTypes": [
-      "Spider"
+      "Kraken",
+      "Beast"
     ],
     "keywords": [
       "Trample",
-      "Flying"
+      "Frost"
     ],
     "rarity": 2,
     "stats": {
@@ -5660,27 +5686,28 @@
     "art": {
       "source": "placeholder",
       "palette": "G",
-      "silhouette": "spider",
+      "silhouette": "kraken",
       "size": "small"
     }
   },
   {
     "dex": 108,
-    "name": "Marsh Triton",
-    "slug": "marsh-triton",
-    "title": "Binder of Wounds",
-    "archetype": "triton",
+    "name": "Kelpwood Merfolk",
+    "slug": "kelpwood-merfolk",
+    "title": "Druid of the Delta",
+    "archetype": "merfolk",
     "colors": [
       "G",
       "U"
     ],
     "guild": "GU",
     "creatureTypes": [
-      "Triton"
+      "Merfolk",
+      "Druid"
     ],
     "keywords": [
       "Regeneration",
-      "Flying"
+      "Frost"
     ],
     "rarity": 3,
     "stats": {
@@ -5703,7 +5730,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "He weaves a net of cold roots through torn flesh.",
+    "flavor": "He binds a sailor’s wounds with fronds that breathe beneath the sea.",
     "art": {
       "source": "placeholder",
       "palette": "G",
@@ -5723,7 +5750,8 @@
     ],
     "guild": "GU",
     "creatureTypes": [
-      "Hydra"
+      "Hydra",
+      "Sea"
     ],
     "keywords": [
       "Trample",
@@ -5763,16 +5791,17 @@
     "name": "Stone Automaton",
     "slug": "stone-automaton",
     "title": "Keeper of the Ratchet",
-    "archetype": "construct automaton",
+    "archetype": "automaton",
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      "Construct",
-      "Automaton"
+      "Automaton",
+      "Construct"
     ],
     "keywords": [
-      "Pierce"
+      "Pierce",
+      "Ward"
     ],
     "rarity": 3,
     "stats": {
@@ -5795,7 +5824,7 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "A key turns in its chest each time an empire falls.",
+    "flavor": "A key turns in its chest each time the gates come under siege.",
     "art": {
       "source": "placeholder",
       "palette": "C",
@@ -5807,16 +5836,18 @@
     "dex": 111,
     "name": "Astral Watcher",
     "slug": "astral-watcher",
-    "title": "The Lidless Orbit",
+    "title": "Keeper of the Meridian",
     "archetype": "construct",
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      "Construct"
+      "Construct",
+      "Astral"
     ],
     "keywords": [
-      "Pierce"
+      "Pierce",
+      "Reach"
     ],
     "rarity": 4,
     "stats": {
@@ -5839,11 +5870,11 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "The lights behind its mask follow the orbits of vanished moons.",
+    "flavor": "At the crossing of two orbits it releases a single silver dart.",
     "art": {
       "source": "placeholder",
       "palette": "C",
-      "silhouette": "titan",
+      "silhouette": "orrery",
       "size": "large"
     }
   },
@@ -5851,17 +5882,18 @@
     "dex": 112,
     "name": "Clay Colossus",
     "slug": "clay-colossus",
-    "title": "The Empty Quarry",
-    "archetype": "construct colossus",
+    "title": "The Walking Quarry",
+    "archetype": "statue",
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      "Construct",
-      "Colossus"
+      "Statue",
+      "Construct"
     ],
     "keywords": [
-      "Pierce"
+      "Pierce",
+      "Ward"
     ],
     "rarity": 4,
     "stats": {
@@ -5884,11 +5916,11 @@
     ],
     "hovering": false,
     "shadow": 2,
-    "flavor": "Each footprint fills with the dust of a buried city.",
+    "flavor": "The potters built a kiln around it. On the seventh day it stepped outside.",
     "art": {
       "source": "placeholder",
       "palette": "C",
-      "silhouette": "colossus",
+      "silhouette": "statue",
       "size": "large"
     }
   },
@@ -5896,17 +5928,18 @@
     "dex": 113,
     "name": "Sidereal Titan",
     "slug": "sidereal-titan",
-    "title": "Shell of the Zenith",
-    "archetype": "astral titan",
+    "title": "Keeper of the Zenith",
+    "archetype": "titan",
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      "Astral",
-      "Titan"
+      "Titan",
+      "Astral"
     ],
     "keywords": [
-      "Pierce"
+      "Pierce",
+      "Radiance"
     ],
     "rarity": 5,
     "stats": {
@@ -5932,7 +5965,7 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "The stars inside its ribs obey a different law of time.",
+    "flavor": "The stars within its armour obey a different law of time.",
     "art": {
       "source": "placeholder",
       "palette": "C",
@@ -5942,19 +5975,20 @@
   },
   {
     "dex": 114,
-    "name": "Void Leviathan",
-    "slug": "void-leviathan",
-    "title": "Devourer of Distance",
-    "archetype": "astral leviathan",
+    "name": "Firmament Titan",
+    "slug": "firmament-titan",
+    "title": "Warden of Distance",
+    "archetype": "titan",
     "colors": [
       "C"
     ],
     "creatureTypes": [
-      "Astral",
-      "Leviathan"
+      "Titan",
+      "Astral"
     ],
     "keywords": [
-      "Pierce"
+      "Pierce",
+      "Control"
     ],
     "rarity": 5,
     "stats": {
@@ -5980,11 +6014,11 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "Two distant stars touch when it closes its mouth.",
+    "flavor": "Two distant stars touch when its great hands close.",
     "art": {
       "source": "placeholder",
       "palette": "C",
-      "silhouette": "serpent",
+      "silhouette": "orrery",
       "size": "large"
     }
   }

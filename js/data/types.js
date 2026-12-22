@@ -5,13 +5,13 @@ G.Colors = [
     "name": G.L('text.37619fc130'),
     "mana": "plains",
     "palette": {
-      "primary": "#e3c88e",
-      "secondary": "#947347",
-      "accent": "#fff9df",
-      "dark": "#252438"
+      "primary": "#ffe6a2",
+      "secondary": "#88704a",
+      "accent": "#fffbea",
+      "dark": "#293955"
     },
     "glyph": "✦",
-    "tagline": G.L('text.d2ffd29685'),
+    "tagline": G.L('text.17d3dc76e9'),
     "plane": "plains",
     "keywords": [
       G.L('text.5a1d5c2401'),
@@ -19,7 +19,7 @@ G.Colors = [
     ],
     "strong": {
       "U": "Breakwaters contain the tide",
-      "B": "Holy light sears the restless dead"
+      "B": "Sunlight scatters the shadows"
     }
   },
   {
@@ -27,20 +27,20 @@ G.Colors = [
     "name": G.L('text.7d44bc449c'),
     "mana": "islands",
     "palette": {
-      "primary": "#66c6eb",
-      "secondary": "#354675",
-      "accent": "#c2fbff",
-      "dark": "#14192f"
+      "primary": "#66dbff",
+      "secondary": "#235caf",
+      "accent": "#b8ffff",
+      "dark": "#102657"
     },
     "glyph": "◈",
-    "tagline": G.L('text.706014fab4'),
+    "tagline": G.L('text.52acf58f49'),
     "plane": "tides",
     "keywords": [
       G.L('text.03f0feecec'),
       G.L('text.6032a672e3')
     ],
     "strong": {
-      "B": "Currents carry decay away",
+      "B": "Fresh currents flush the mire",
       "R": "Rain quenches embers"
     }
   },
@@ -49,10 +49,10 @@ G.Colors = [
     "name": G.L('text.b406fb57b2'),
     "mana": "swamp",
     "palette": {
-      "primary": "#c095ec",
-      "secondary": "#82263d",
-      "accent": "#fff0d0",
-      "dark": "#211426"
+      "primary": "#ca9cff",
+      "secondary": "#792742",
+      "accent": "#ffefcb",
+      "dark": "#1c1329"
     },
     "glyph": "☾",
     "tagline": G.L('text.5559f2bcf6'),
@@ -71,13 +71,13 @@ G.Colors = [
     "name": G.L('text.cc9db3a795'),
     "mana": "mountain",
     "palette": {
-      "primary": "#ff8356",
-      "secondary": "#a83327",
-      "accent": "#ffe394",
-      "dark": "#301420"
+      "primary": "#ff9250",
+      "secondary": "#b52824",
+      "accent": "#ffe184",
+      "dark": "#351c24"
     },
     "glyph": "▲",
-    "tagline": G.L('text.e3edb036da'),
+    "tagline": G.L('text.ab4187302c'),
     "plane": "peaks",
     "keywords": [
       G.L('text.27b44b7bcf'),
@@ -93,13 +93,13 @@ G.Colors = [
     "name": G.L('text.933bf21afd'),
     "mana": "forest",
     "palette": {
-      "primary": "#7ec77e",
-      "secondary": "#346447",
-      "accent": "#dcff81",
-      "dark": "#13241e"
+      "primary": "#89db75",
+      "secondary": "#187647",
+      "accent": "#ffdf77",
+      "dark": "#10352c"
     },
     "glyph": "♠",
-    "tagline": G.L('text.fe82fe001a'),
+    "tagline": G.L('text.aca9732310'),
     "plane": "wilds",
     "keywords": [
       G.L('text.665c6db821'),
@@ -115,13 +115,13 @@ G.Colors = [
     "name": G.L('text.6732136f4e'),
     "mana": "aether",
     "palette": {
-      "primary": "#bfc6d9",
-      "secondary": "#56576e",
-      "accent": "#f4f6ff",
-      "dark": "#191922"
+      "primary": "#cdd6ed",
+      "secondary": "#535f85",
+      "accent": "#fffbef",
+      "dark": "#1c2239"
     },
     "glyph": "◇",
-    "tagline": G.L('text.8d8d723d3d'),
+    "tagline": G.L('text.c7927621a3'),
     "plane": null,
     "keywords": [
       G.L('text.1b02fc48cb')

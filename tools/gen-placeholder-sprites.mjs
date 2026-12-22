@@ -10,14 +10,17 @@ function frame(c,size,action,i) {
   const trim=colors.find(x=>x.id===c.colors[1])?.palette
   const {silhouette:kind}=c.art
   const d=palette.dark,s=palette.secondary,a=trim?.primary||palette.accent
-  const p=mix(palette.primary,palette.secondary,(c.dex%5)*.06)
-  const metal=mix(p,s,.5), edge=palette.accent
+  const p=mix(palette.primary,palette.secondary,(c.dex%5)*.03)
+  const metal=mix(p,s,.48), edge=palette.accent
+  const trimGold=trim?.primary||gold
+  const rank=c.ascension.indexOf(c.dex)
+  const elf=c.creatureTypes.includes('Elf'),bones=c.creatureTypes.includes('Skeleton')
   const step=action==='Walk'?[0,2,0,-2][i]:0
   const cast=action==='Attack', hurt=action==='Hurt'
   const dx=cast?[-1,-1,2,1,0][i]:hurt?-1:0
   const lift=action==='Idle'?[0,1,2,1][i]:cast?[0,-1,2,1,0][i]:Math.abs(step)/2
   // Model in local art pixels, measured up from the feet. Rasterize at cell scale.
-  const b=canvas(size,size),scale=size/32
+  const b=canvas(size,size),scale=(size-2)/32
   const X=u=>Math.round(size/2+dx+u*scale)
   const Y=v=>Math.round(size-4-(c.hovering?3:0)-v*scale-lift)
   const point=(x,y,t)=>b.dot(X(x),Y(y),t)
@@ -53,13 +56,17 @@ function frame(c,size,action,i) {
   }
   function wings(y,membrane){
     for(const k of [-1,1]){
-      const h=21+(step*k)/2
+      const h=20+rank+(step*k)/2
       shape(d,[0,y-2],[k*7,h-4],[k*12,h],[k*10,y],[k*6,y-4])
       for(let j=0;j<3;j++){
         const u=k*(12-j*2),v=h-j*3
         shape(j%2?s:metal,[k*2,y-2],[u,v],[u-k,y-2-j],[k*5,y+j])
         line(k*2,y-1,u,v,j===0?edge:p)
         if(membrane) line(u,v,u-k,y-2-j,p)
+        else {
+          line(k*4,y-1,u,v-2,trimGold)
+          line(k*5,y-2,u-k,v-3,p)
+        }
       }
     }
   }
@@ -74,17 +81,30 @@ function frame(c,size,action,i) {
   }
   switch(kind){
     case 'knight': case 'mage': case 'skull': case 'archer': case 'imp':
+    case 'soldier': case 'lancer': case 'cleric': case 'sentinel': case 'marshal':
+    case 'goblin': case 'orc': case 'dwarf': case 'elf': case 'wizard': case 'siren':
+    case 'vampire': case 'zombie': case 'druid': case 'dryad': case 'centaur':
     case 'lich': case 'angel': case 'mer': case 'wraith': {
       const hood=['mage','wraith','lich'].includes(kind)
       const undead=['lich','skull'].includes(kind)
-      if(kind==='angel') wings(12,false)
+      const winged=['angel','vampire','siren'].includes(kind)
+      if(winged) wings(12,kind==='vampire')
+      const shield=['soldier','knight','sentinel','lancer','marshal'].includes(kind)
+      const wild=['dryad','druid','centaur'].includes(kind)
+      const short=['goblin','dwarf'].includes(kind)
       if(kind==='mer'){
         line(0,10,3,4,s,2)
         line(3,4,-6,2,metal,2)
         shape(p,[-5,2],[-10,7],[-10,1],[-7,3])
         line(-5,2,3,5,a)
-      } else if(!hood) legs(0,3,9)
-      if(kind!=='mer'&&kind!=='angel'){
+      } else if(kind==='centaur'){
+        legs(-6,3,7)
+        legs(2,3,8)
+        line(-8,8,-12,4,trimGold,1)
+        line(-7,8,3,8,s,2)
+        line(-7,10,2,10,p)
+      } else if(!hood) legs(0,short?5:3,short?7:9)
+      if(hood||['wizard','cleric','druid','marshal','dryad'].includes(kind)){
         shape(d,[-4,15],[3,13],[6,2],[1,5],[-3,1],[-4,5],[-10,2])
         for(let j=0;j<3;j++) line(-4+j*3,12,-9+j*5,3+j%2,j===0?p:s)
       }
@@ -93,7 +113,7 @@ function frame(c,size,action,i) {
       line(-5,14,2,11,p)
       line(-3,8,3,8,a)
       line(4,13,7,10,s,1)
-      const y=kind==='imp'?15:17
+      const y=kind==='imp'||short?15:17
       if(hood) {
         shape(s,[-5,13],[-3,19],[1,22],[5,17],[4,13])
         line(-4,17,1,22,p)
@@ -101,9 +121,45 @@ function frame(c,size,action,i) {
         shape(ink,[-2,14],[1,20],[4,17],[3,14])
         line(1,16,3,17,a)
       }
-      if(!hood||undead)face(1,y,undead)
-      if(kind==='imp'||kind==='lich'||c.boss)horns(1,y+2,5,3)
-      if(kind==='knight'){
+      if(!hood||undead)face(1,y,undead||bones)
+      if(kind==='imp'||kind==='lich')horns(1,y+2,5,3)
+      if(kind==='wizard'){
+        shape(s,[-6,18],[-3,23],[0,22],[5,18])
+        line(-6,18,6,18,trimGold)
+        line(-3,22,2,19,p)
+      }
+      if(kind==='angel'){
+        line(-3,13,1,8,glint,1)
+        line(-1,8,4,13,trimGold)
+        if(rank===2)for(const k of [-1,1])line(3*k,10,11*k,6,edge,1)
+      }
+      if(kind==='cleric'||kind==='angel'||kind==='siren'){
+        for(const u of [-2,1,4])line(u,19,u-1,21,trimGold)
+        line(-2,19,4,19,edge)
+        point(1,19,glint)
+      }
+      if(elf||wild||kind==='goblin'||kind==='orc'){
+        const ear=kind==='goblin'?-9:-6
+        shape(wild?'#5fb343':p,[-1,y],[ear,y+3],[-4,y-1],[0,y-2])
+        line(ear,y+3,-1,y,trimGold)
+        if(wild) for(const k of [-1,1]){
+          line(1+k*2,18,k*6,21,'#9f692e',1)
+          line(k*5,20,k*7,22,'#8ae151')
+          line(k*3,19,k*3,22,edge)
+        }
+        if(['orc','goblin'].includes(kind)){
+          line(2,y-2,5,y-1,d)
+          line(4,y-3,5,y-1,glint)
+        }
+      }
+      if(kind==='dwarf'){
+        shape('#c97434',[-2,14],[4,14],[3,7],[1,5],[-2,9])
+        line(-1,13,1,7,trimGold)
+        line(1,13,3,9,edge)
+        line(-3,16,5,16,gold)
+      }
+      if(bones)for(let j=0;j<3;j++)line(-3,13-2*j,1,11-2*j,edge)
+      if(shield){
         line(-1,20,-5,22,p,1)
         shape(s,[-9,13],[-4,15],[0,12],[-1,7],[-5,4],[-9,7])
         line(-9,12,-4,15,edge)
@@ -114,13 +170,33 @@ function frame(c,size,action,i) {
         line(-5,14,-7,10,p)
         line(-7,9,-5,7,a)
       }
-      if(kind==='archer'){
+      if(kind==='elf'){
+        line(5,11,10,15,glint,1)
+        line(5,13,8,10,gold)
+      } else if(kind==='archer'){
         for(const k of [-1,1]){
           line(10,10,6,10+k*8,p,1)
           line(6,10+k*8,4,10,a)
         }
         line(1,10,12,10,glint)
-      } else if(kind==='imp'||kind==='angel'||kind==='knight'){
+      } else if(kind==='lancer'||kind==='marshal'){
+        line(6,1,9,21,d,1)
+        line(6,1,9,22,glint)
+        if(kind==='marshal')shape(gold,[8,20],[-1,21],[3,19],[-2,16],[8,17])
+        else shape(edge,[8,17],[10,23],[10,17])
+      } else if(kind==='dwarf'||kind==='orc'){
+        line(5,4,9,16,trimGold,1)
+        shape(metal,[4,18],[11,16],[12,11],[3,14])
+        line(4,18,11,16,glint)
+      } else if(kind==='zombie'){
+        line(4,12,11,13,metal,1)
+        line(9,14,12,12,edge)
+      } else if(kind==='goblin'&&rank>0){
+        b.oval(X(8),Y(11),4,4,d)
+        line(8,15,7,18,gold)
+        rune(8,11,edge)
+        if(rank===2)horns(1,18,5,3)
+      } else if(['imp','angel','soldier','knight','goblin'].includes(kind)){
         line(7,8,10,18,d,1)
         line(7,9,10,19,edge)
         line(6,11,10,10,a)
@@ -128,13 +204,18 @@ function frame(c,size,action,i) {
         line(8,2,8,17,metal,1)
         line(9,2,9,17,p)
         if(undead)shape(p,[8,17],[7,21],[2,22],[-3,20],[5,20])
-        if(kind==='mer')for(const k of [-2,2]) line(8+k,16,8+k,20,edge)
+        if(kind==='mer'){
+          for(const k of [-2,2]) line(8+k,16,8+k,20,trimGold)
+          for(let j=0;j<=rank;j++)line(-2,17+j,-6+j,20+j,a)
+        }
         rune(8,17)
       }
       break
     }
+    case 'giant': case 'demon': case 'statue':
     case 'titan': case 'colossus': case 'ancient': case 'brute': {
-      const tree=kind==='ancient', construct=kind==='titan'||kind==='colossus'
+      const tree=kind==='ancient', construct=['titan','statue','colossus'].includes(kind)
+      if(kind==='demon')wings(13,true)
       if(!c.hovering)legs(0,5,9)
       else shape(metal,[-4,9],[4,9],[0,1])
       for(const k of [-1,1]){
@@ -151,16 +232,36 @@ function frame(c,size,action,i) {
       }
       shape(s,[-7,14],[7,14],[4,6],[0,4],[-5,7])
       for(let j=0;j<3;j++)line(-6+j,14-2*j,0,11-j*2,metal)
-      if(!construct||c.boss) horns(0,17,5,5)
-      face(0,16,tree)
-      if(c.dex===59)point(0,16,glint)
+      if(['brute','demon'].includes(kind))horns(0,17,6,5)
+      if(tree)for(let j=-2;j<=2;j++){
+        const x=4*j,y=20-Math.abs(j)
+        line(x,y-3,x+1,y+1,s,3)
+        line(x-2,y+2,x+1,y+3,p,1)
+        line(x,y+1,x+3,y+3,'#96d445')
+      }
+      face(0,16)
+      if(kind==='giant'){
+        line(9,4,6,17,'#8d623c',1)
+        line(5,19,8,14,metal,3)
+        line(4,20,8,17,edge)
+      }
+      if(construct){
+        line(-4,19,4,19,a)
+        line(-4,12,3,8,p)
+        if(kind==='statue')line(-10,5,-10,21,gold,1)
+        if(kind==='titan')for(const k of [-1,1])rune(k*7,19,glint)
+      }
       if(construct||tree)rune(0,9)
       else line(-4,8,4,12,a)
       break
     }
-    case 'bird': case 'bat': case 'dragon': case 'sphinx': case 'gargoyle': {
-      const scaled=['dragon','gargoyle','sphinx'].includes(kind)
-      wings(11,kind!=='bird'&&kind!=='sphinx')
+    case 'griffin': case 'bird': case 'drake': case 'dragon': case 'sphinx': {
+      const scaled=kind!=='bird'
+      wings(11,kind==='drake'||kind==='dragon')
+      if(kind==='bird')for(let j=0;j<3;j++){
+        line(0,9,-11+j*3,1+j*2,s,1)
+        line(0,10,-11+j*3,2+j*2,a)
+      }
       if(scaled){
         line(0,7,-8,4,s,2)
         line(-7,4,-11,9,p,1)
@@ -171,16 +272,28 @@ function frame(c,size,action,i) {
       line(-3,10,2,6,p)
       if(scaled){
         line(2,9,5,13,s,2)
-        if(kind==='sphinx')face(5,14)
-        else jaws(6,13)
+        if(kind==='sphinx'){
+          shape(gold,[1,9],[1,17],[6,19],[9,16],[8,9])
+          for(const x of [2,4,6,8])line(x,10,x-1,16,s)
+          face(6,14)
+          line(3,16,9,16,gold)
+          for(let j=0;j<=rank;j++)line(4+j*2,17,3+j*2,19+j,gold)
+        } else if(kind==='griffin'){
+          face(5,13)
+          shape(gold,[7,14],[12,12],[10,9],[10,11],[7,11])
+          line(7,14,11,12,glint)
+          for(let j=0;j<=rank;j++)line(4,15,1+j,17+j,edge)
+        } else jaws(6,13)
       } else {
         face(2,13)
-        if(kind==='bird')shape(a,[4,13],[9,12],[7,9],[6,11],[4,11])
-        else horns(2,14,4,4)
+        shape(a,[4,13],[9,12],[7,9],[6,11],[4,11])
+        for(let j=0;j<=rank;j++)line(2,15,-3+j,18+j,edge)
       }
       break
     }
-    case 'horse': case 'stag': case 'beast': case 'claw': {
+    case 'wolf': case 'boar': case 'lion': case 'pegasus':
+    case 'horse': case 'beast': case 'claw': {
+      if(kind==='pegasus') wings(10,false)
       for(const k of [-1,1]){
         const u=k*5+k*step
         line(k*4,8,u,1,d,1)
@@ -194,12 +307,78 @@ function frame(c,size,action,i) {
         shape(metal,[x,11],[x-1,15-j%2],[x+4,9],[x+2,7])
         line(x,13-j%2,x+3,10,p)
       }
-      const y=kind==='beast'||kind==='claw'?11:14
-      if(kind==='stag')horns(5,17,6,5)
-      else if(c.dex===22) line(7,17,11,22,edge,1)
-      else line(4,y+3,1,y+6,a)
+      const y=['pegasus','horse'].includes(kind)?14:11
+      if(c.creatureTypes.includes('Unicorn'))line(7,17,11,22,trimGold,1)
+      if(kind==='lion')b.oval(X(4),Y(12),6,7,gold)
+      if(kind==='wolf')for(let j=0;j<=rank+1;j++){
+        line(3-j*2,12,1-j*2,17-j,p,1)
+        line(3-j*2,13,1-j*2,17-j,a)
+      }
       jaws(6,y)
+      if(kind==='boar'){
+        line(6,8,10,8,glint,1)
+        line(10,8,12,12,glint)
+      }
+      if(kind==='beast')for(let j=0;j<3;j++)line(-7+4*j,12,-9+4*j,17,edge,1)
       if(kind==='claw') for(let j=0;j<3;j++)line(6+j,8,7+j,4,a)
+      break
+    }
+    case 'orrery': {
+      const r=c.boss?11:9
+      for(let j=0;j<36;j++){
+        const t=j*Math.PI/18
+        point(r*Math.cos(t),11+r*Math.sin(t),p)
+        point(8*Math.cos(t),11+4*Math.sin(t)+3*Math.cos(t),gold)
+      }
+      for(const k of [-1,1]){
+        shape(metal,[0,12+8*k],[6*k,11],[0,11],[-5*k,10])
+        rune(9*k,11+2*k)
+      }
+      rune(0,11,glint)
+      break
+    }
+    case 'kraken': {
+      for(const k of [-1,1])for(let j=0;j<3;j++){
+        const x=k*(11-j*3), y=j===0?14+k*step:5+j
+        line(0,10,x-k,2+j,s,1)
+        line(x-k,2+j,x,y,metal,1)
+        line(x,2+j,x+k,y,p)
+        line(x,y,x-k*2,y+2,a)
+      }
+      shape(metal,[-7,10],[-6,17],[-2,21],[4,19],[7,11],[4,7],[-3,6])
+      line(-5,16,-2,20,p,1)
+      line(-2,20,4,18,gold)
+      line(-4,12,5,11,d,1)
+      for(const x of [-1,4])line(x,11,x+1,12,edge)
+      break
+    }
+    case 'djinn': case 'wind': case 'wave': case 'flame': {
+      for(let j=0;j<4;j++){
+        const x=Math.round(Math.sin(j*1.7+i)*3),y=j*2+2
+        line(x-3-j,y,x+3+j,y+1,s,1)
+        line(x-4-j,y,x+3+j,y+2,p)
+      }
+      for(const k of [-1,1]){
+        line(k*3,13,k*8,10,s,2)
+        line(k*8,10,k*10,15,metal,2)
+        line(k*4,14,k*8,12,p)
+        rune(k*10,16)
+      }
+      shape(metal,[-7,14],[-1,17],[7,14],[2,7],[-3,7])
+      if(kind==='djinn'){
+        face(1,16)
+        line(-2,19,4,19,gold,1)
+        line(-4,14,4,10,trimGold)
+      } else {
+        for(let j=-1;j<=1;j++){
+          const x=3*j
+          shape(p,[x-3,12],[x-2,18],[x+3,22-Math.abs(j)*3],[x+1,16],[x+2,13])
+          line(x-2,18,x+3,22-Math.abs(j)*3,edge)
+        }
+        line(-2,15,4,16,d,1)
+        line(1,15,4,16,glint)
+        if(kind==='wave')line(1,20,8,19,edge,1)
+      }
       break
     }
     case 'spider': {
@@ -216,18 +395,29 @@ function frame(c,size,action,i) {
       for(const x of [2,5])line(x,6,x+1,3,a)
       break
     }
-    case 'serpent': case 'hydra': {
+    case 'serpent': case 'leviathan': case 'hydra': {
       for(let j=0;j<3;j++){
         line(-7+j*3,3+j*2,6-j,2+j*2,d,2)
         line(-7+j*3,4+j*2,6-j,3+j*2,p)
       }
-      const necks=kind==='serpent'?[4]:c.dex===68?[-5,5]:[-7,0,6]
+      const necks=kind==='hydra'?[-8,7,0]:[4]
+      if(kind==='leviathan')for(let j=0;j<4;j++){
+        line(-6,4,-11+j,11+j*2,p,1)
+        line(-11+j,11+j*2,-6,10,a)
+      }
       for(const u of necks){
-        const y=Math.abs(u)<5?17:12
-        line(0,5,u-2,10,s,2)
-        line(u-2,10,u,y,metal,1)
-        line(u-1,9,u+1,y,p)
-        jaws(u,y)
+        const y=Math.abs(u)<5?18:12+Math.sign(u*step)
+        const bend=kind==='hydra'?u:-2
+        line(0,5,bend,8,s,2)
+        line(bend,8,u,y,metal,1)
+        line(bend+1,8,u+1,y,p)
+        if(kind==='hydra'){
+          shape(d,[u-3,y+4],[u+4,y+1],[u+4,y-2],[u-1,y-2])
+          line(u-2,y+3,u+3,y+1,p)
+          line(u,y-1,u+2,y-1,edge)
+          point(u+1,y+1,glint)
+          if(rank===2)line(u-1,y+3,u-3,y+5,gold)
+        } else jaws(u,y-1)
       }
       break
     }
@@ -265,9 +455,9 @@ for(const c of creatures){
   }
   const size=sheets.Idle.w,portrait=canvas(40,40)
   const {dark,secondary}=colors.find(x=>x.id===c.art.palette).palette
-  for(let y=0;y<40;y++) portrait.rect(0,y,40,1,mix(dark,secondary,y/48))
-  const scale=48/size
-  portrait.blit(frame(c,size,'Idle',0),-4,c.hovering?0:-3,scale)
+  for(let y=0;y<40;y++) portrait.rect(0,y,40,1,mix(dark,secondary,Math.floor(y/5)/10))
+  const scale=40/size
+  portrait.blit(frame(c,size,'Idle',0),0,c.hovering?1:-1,scale)
   save(path+'portrait.png',portrait)
 }
 finish()

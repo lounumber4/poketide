@@ -10,233 +10,238 @@
   "planes": [
     {
       "id": "plains",
-      "name": "Cathedral Close",
+      "name": "Sunlit Plains",
       "color": "W",
-      "shape": "garden",
+      "shape": "ruins",
       "prop": "ruin",
       "floor": [
-        "#242732",
-        "#292c38",
-        "#20232e"
+        "#43371f",
+        "#493f24",
+        "#382f1e"
       ],
       "dirt": [
-        "#343641",
-        "#383b48",
-        "#30333e"
+        "#50432d",
+        "#51442b",
+        "#483c26"
       ],
-      "tree": 0.024,
-      "grass": 0.08,
+      "tree": 0.027,
+      "grass": 0.105,
       "music": "field",
       "card": {
-        "sky": "#85859c",
-        "feature": "arches"
+        "sky": "#ffd780",
+        "feature": "citadel"
       },
       "terrain": {
         "stone": [
-          "#161824",
-          "#313345",
-          "#4d5363"
+          "#302735",
+          "#736450",
+          "#b39c72"
         ],
         "grass": [
-          "#1b252b",
-          "#303c42",
-          "#505953"
+          "#3b2e17",
+          "#795623",
+          "#bf9342"
         ],
         "water": [
-          "#131825",
-          "#253447",
-          "#465668"
+          "#192e39",
+          "#263d42",
+          "#658476"
         ],
         "detail": [
-          "#171925",
-          "#424656",
-          "#5e6070"
+          "#2f251b",
+          "#695537",
+          "#a08c61"
         ]
-      }
+      },
+      "flavor": "Wheat bends around the marble road to the high keep."
     },
     {
       "id": "tides",
-      "name": "Reef of Widows",
+      "name": "Sapphire Shoals",
       "color": "U",
       "shape": "coast",
       "prop": "reef",
       "floor": [
-        "#16232e",
-        "#1c2b37",
-        "#13202a"
+        "#142c48",
+        "#183858",
+        "#112642"
       ],
       "dirt": [
-        "#253745",
-        "#2b3f4b",
-        "#233340"
+        "#1c3951",
+        "#21435d",
+        "#1b354d"
       ],
-      "tree": 0.035,
-      "grass": 0.04,
+      "tree": 0.036,
+      "grass": 0.046,
       "music": "field",
       "card": {
-        "sky": "#437f92",
+        "sky": "#66dced",
         "feature": "isles"
       },
       "terrain": {
         "stone": [
-          "#09111b",
-          "#1b2b3a",
-          "#355867"
+          "#081b36",
+          "#194260",
+          "#3e7794"
         ],
         "grass": [
-          "#162532",
-          "#24434d",
-          "#315660"
+          "#172943",
+          "#206371",
+          "#5b9991"
         ],
         "water": [
-          "#0e202d",
-          "#1b3b47",
-          "#486b77"
+          "#0e2449",
+          "#103f59",
+          "#4a9bbc"
         ],
         "detail": [
-          "#0b1621",
-          "#315061",
-          "#45677a"
+          "#0d1e35",
+          "#285370",
+          "#a17c40"
         ]
-      }
+      },
+      "flavor": "Brass gates rise from bright tidepools as the sea draws back."
     },
     {
       "id": "bog",
-      "name": "Mire of the Unshriven",
+      "name": "Dreadmire Swamp",
       "color": "B",
       "shape": "rivers",
       "prop": "dead",
       "floor": [
-        "#282332",
-        "#30293a",
-        "#251f2f"
+        "#292435",
+        "#362c40",
+        "#211e2d"
       ],
       "dirt": [
-        "#31333b",
-        "#353b41",
-        "#2d2e39"
+        "#30383a",
+        "#363c40",
+        "#292f35"
       ],
-      "tree": 0.042,
-      "grass": 0.06,
+      "tree": 0.045,
+      "grass": 0.067,
       "music": "field",
       "card": {
-        "sky": "#774e80",
-        "feature": "spires"
+        "sky": "#a575c3",
+        "feature": "marsh"
       },
       "terrain": {
         "stone": [
-          "#130f1a",
-          "#292131",
-          "#49384b"
+          "#171422",
+          "#392d40",
+          "#5c4557"
         ],
         "grass": [
-          "#171d24",
-          "#293839",
-          "#4b5551"
+          "#1a2327",
+          "#3c5147",
+          "#7c8954"
         ],
         "water": [
-          "#161c25",
-          "#213034",
-          "#485453"
+          "#1c182a",
+          "#33244a",
+          "#755b95"
         ],
         "detail": [
-          "#1a1321",
-          "#4a3c54",
-          "#69536a"
+          "#181321",
+          "#483855",
+          "#806398"
         ]
-      }
+      },
+      "flavor": "Violet moss lights a path between the drowned trees."
     },
     {
       "id": "peaks",
-      "name": "Furnace of Ash",
+      "name": "Cinderfang Peaks",
       "color": "R",
       "shape": "crater",
       "prop": "basalt",
       "floor": [
-        "#292128",
-        "#31252b",
-        "#231c22"
+        "#32262a",
+        "#392d2e",
+        "#282126"
       ],
       "dirt": [
-        "#37282b",
-        "#403035",
-        "#33262a"
+        "#45332f",
+        "#4a3630",
+        "#392d30"
       ],
-      "tree": 0.03,
-      "grass": 0.02,
+      "tree": 0.034,
+      "grass": 0.025,
       "music": "field",
       "card": {
-        "sky": "#b64835",
+        "sky": "#ff8241",
         "feature": "volcano"
       },
       "terrain": {
         "stone": [
-          "#130f15",
-          "#2f222a",
-          "#533239"
+          "#181822",
+          "#38343d",
+          "#675355"
         ],
         "grass": [
-          "#261920",
-          "#442322",
-          "#81432c"
+          "#312020",
+          "#6e3220",
+          "#b45a26"
         ],
         "water": [
-          "#321b20",
-          "#522320",
-          "#993826"
+          "#401d1d",
+          "#60251a",
+          "#d96022"
         ],
         "detail": [
-          "#170f17",
-          "#713532",
-          "#ae4729"
+          "#1b161d",
+          "#843d28",
+          "#e56523"
         ]
-      }
+      },
+      "flavor": "Rivers of fire run below the basalt ridges."
     },
     {
       "id": "wilds",
-      "name": "Briarwood at Dusk",
+      "name": "Elderwood Forest",
       "color": "G",
       "shape": "forest",
-      "prop": "briar",
+      "prop": "tree",
       "floor": [
-        "#192922",
-        "#1f3028",
-        "#15231f"
+        "#163424",
+        "#1b3f2c",
+        "#122d24"
       ],
       "dirt": [
-        "#2b3430",
-        "#333c35",
-        "#262e29"
+        "#35402c",
+        "#39432a",
+        "#303926"
       ],
-      "tree": 0.047,
-      "grass": 0.12,
+      "tree": 0.052,
+      "grass": 0.125,
       "music": "field",
       "card": {
-        "sky": "#51785c",
+        "sky": "#fbdf87",
         "feature": "grove"
       },
       "terrain": {
         "stone": [
-          "#111316",
-          "#302928",
-          "#564332"
+          "#201e1e",
+          "#483325",
+          "#775332"
         ],
         "grass": [
-          "#101f1a",
-          "#284337",
-          "#496341"
+          "#123624",
+          "#285e38",
+          "#6f963d"
         ],
         "water": [
-          "#101a21",
-          "#1a302c",
-          "#405949"
+          "#0c2625",
+          "#153a36",
+          "#428578"
         ],
         "detail": [
-          "#0e1718",
-          "#364d40",
-          "#526248"
+          "#101f1a",
+          "#365934",
+          "#6c8242"
         ]
-      }
+      },
+      "flavor": "Shafts of sunlight cross a trail of roots and emerald moss."
     }
   ],
   "waves": {

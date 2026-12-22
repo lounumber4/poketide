@@ -2,7 +2,7 @@
 
 PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original repository: [https://github.com/Mnilax/poketide](https://github.com/Mnilax/poketide)
 
-Lead a champion through five gothic planes and evade a growing horde while your spells fire automatically. Bring Mana Shards home to unlock Sanctum upgrades and summon more champions. The game is single-player and saves progress in this browser.
+Cross the Sunlit Plains, Sapphire Shoals, Dreadmire Swamp, Cinderfang Peaks and Elderwood Forest. Lead a champion past the horde while your spells fire automatically. Bring Mana Shards home to unlock Sanctum upgrades and summon more champions. The game is single-player and saves progress in this browser.
 
 Version 0.2 includes 114 creatures, 15 three-stage starter lines, ten guilds, 13 bosses and 45 spells. Cycle the five starter cards or choose a surprise. Ascend at levels four and eight to collect new forms. Find the home planes of all 34 guild members and five Colorless creatures in the Bestiary. Each plane guarantees a rank 4 or higher summon within eight pulls.
 
@@ -14,11 +14,11 @@ The first load stores the game for offline play when service workers are availab
 
 ## Editing content
 
-Edit the six files under [content](content/). Run `npm run build` to refresh art, data and the offline cache list, then `npm run test` for validation and the headless Chrome or Edge smoke test. No install step is needed. See the [content pipeline](docs/CONTENT-PIPELINE.md), [art specification](docs/ART-SPEC.md) and [Milestone 1 report](docs/M1-REPORT.md).
+Edit the six runtime catalogs and [theme rules](content/themes.json) under [content](content/). Run `npm run build` to refresh art, data and the offline cache list, then `npm run test` for validation and the headless Chrome or Edge smoke test. No install step is needed. See the [content pipeline](docs/CONTENT-PIPELINE.md), [art specification](docs/ART-SPEC.md) and [Milestone 1 report](docs/M1-REPORT.md).
 
 For custom creature art, see the [processing guide](docs/ART-PIPELINE.md) and [style guide](docs/ART-STYLE.md). Processing and the synthetic tests use Python 3.12 with Pillow. Playing and rebuilding checked-in assets only require Node.
 
-The five opening champions are Cathedral Paladin, Moonlit Gargoyle, Crypt Lich, Obsidian Dragon and Rotwood Treant. See the [gothic sprite showcase](docs/art/m2-gothic-showcase.png), [Cathedral Close battle](docs/art/m2-gothic-ingame.png) and [source log](art-raw/README.md). The other 109 creatures use generated placeholders.
+The five opening champions are Radiant Seraph, Azure Sphinx, Crypt Lich, Obsidian Dragon and Emerald Hydra. The [source log](art-raw/README.md) tracks the pilot illustrations. The other 109 creatures use generated placeholders.
 
 ## Licensing
 

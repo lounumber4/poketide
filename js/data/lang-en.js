@@ -12,7 +12,7 @@ G.I18n.register('en', {
   'summon':'Summoning pools',
   'missions':'Missions',
   'credits':'Credits',
-  'over':'The watch has fallen',
-  'win':'Reckoning survived',
+  'over':'Your champion has fallen',
+  'win':'Victory on the field',
   'hint':'Move with WASD, arrows, a stick or a drag. Spells fire automatically.'
 })

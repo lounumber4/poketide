@@ -68,7 +68,7 @@ G.Game = (() => {
     const x=Math.round(pl.x-w/2),y=Math.round(pl.y-h/2)
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
-    for(const d of st.drops) G.VFX.draw(c,'shard','u',d.x,d.y,{scale:.92,angle:Math.PI/2})
+    for(const d of st.drops) G.VFX.draw(c,'shard','u',d.x,d.y,{scale:1,angle:Math.PI/2})
     for(const e of G.EnemyMgr.list) e.draw(c)
     pl.draw(c)
     G.Combat.draw(c)

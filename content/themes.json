@@ -1,0 +1,31 @@
+{
+  "limits": { "vampire": 3, "gargoyle": 1 },
+  "minimumSignatures": 3,
+  "horror": ["vampir", "lich", "necroman", "ghoul", "wraith", "zombi", "skelet", "demon", "gargoyl", "revenant", "banshee", "crypt", "gallows", "drowned", "undead", "gothic", "cathedral", "inquisit", "sepulchr", "mortuary", "charnel", "ossuary", "funeral", "cemetery", "grave", "specter", "spectre", "werewolf", "horror", "corpse", "coffin", "rotwood", "blight", "plague", "carrion", "catacomb", "cremator", "rotted", "rotting", "blood", "tomb", "death knight", "nightmare", "imp", "shade", "wight"],
+  "colors": {
+    "W": {
+      "allowed": ["angel", "seraph", "paladin", "knight", "griffin", "pegasus", "cleric", "soldier", "unicorn", "lion", "sentinel"],
+      "forbidden": ["abbey", "nave", "chancel", "templar", "penitent", "reliquary"]
+    },
+    "U": {
+      "allowed": ["merfolk", "wizard", "sphinx", "drake", "djinn", "elemental", "kraken", "leviathan", "siren", "serpent", "illusionist"],
+      "forbidden": ["widow", "haunt", "spectral", "abyssal"]
+    },
+    "B": {
+      "allowed": ["lich", "skeleton", "knight", "shade", "vampire", "zombie", "wraith", "imp", "necromancer", "banshee", "demon", "ghoul", "nightmare", "harpy", "warlock"],
+      "forbidden": ["gargoyle"]
+    },
+    "R": {
+      "allowed": ["dragon", "goblin", "dwarf", "giant", "phoenix", "elemental", "minotaur", "orc", "ogre", "hellhound", "efreet", "manticore"],
+      "forbidden": ["pyre", "dirge", "burial"]
+    },
+    "G": {
+      "allowed": ["elf", "hydra", "serpent", "behemoth", "treant", "centaur", "druid", "spider", "wolf", "bear", "boar", "beast", "dryad"],
+      "forbidden": ["rot", "diseased", "pestilent", "festering", "withered", "fungal", "rotwood", "blight", "plague", "carrion", "catacomb"]
+    },
+    "C": {
+      "allowed": ["automaton", "construct", "statue", "titan", "gargoyle"],
+      "forbidden": ["eldritch", "abomination"]
+    }
+  }
+}

@@ -2,7 +2,7 @@
   {
     "id": "hp",
     "icon": "heart",
-    "name": "Well of Martyrs",
+    "name": "Well of Champions",
     "unit": "+8 HP",
     "max": 10,
     "base": 60,
@@ -11,7 +11,7 @@
   {
     "id": "atk",
     "icon": "fist",
-    "name": "Cant of War",
+    "name": "Anthem of Steel",
     "unit": "+4% damage",
     "max": 10,
     "base": 80,
@@ -20,7 +20,7 @@
   {
     "id": "spd",
     "icon": "boot",
-    "name": "March of Exiles",
+    "name": "March of the Free Host",
     "unit": "+3% speed",
     "max": 8,
     "base": 70,
@@ -47,7 +47,7 @@
   {
     "id": "regen",
     "icon": "sprout",
-    "name": "Undying Roots",
+    "name": "Evergreen Roots",
     "unit": "+0.2 HP/s",
     "max": 5,
     "base": 120,
@@ -65,7 +65,7 @@
   {
     "id": "xp",
     "icon": "book",
-    "name": "Scripture of Ash",
+    "name": "Annals of the Five",
     "unit": "+5% experience",
     "max": 8,
     "base": 100,
@@ -74,7 +74,7 @@
   {
     "id": "coins",
     "icon": "coin",
-    "name": "Tithe Road",
+    "name": "Royal Trade Road",
     "unit": "+8% gold",
     "max": 8,
     "base": 120,
@@ -92,7 +92,7 @@
   {
     "id": "crit",
     "icon": "star",
-    "name": "Sight of the Inquest",
+    "name": "Sight of the Falcon",
     "unit": "+3% critical chance (×1.75 damage)",
     "max": 10,
     "base": 90,
@@ -119,7 +119,7 @@
   {
     "id": "luck",
     "icon": "spark",
-    "name": "Fortune of the Fallen",
+    "name": "Fortune of the Bold",
     "unit": "+5 luck for rarer items",
     "max": 6,
     "base": 140,
@@ -128,7 +128,7 @@
   {
     "id": "skip",
     "icon": "flag",
-    "name": "Vigil at Dusk",
+    "name": "Rest at the Crossroads",
     "unit": "+1 level-up skip per run",
     "max": 5,
     "base": 80,
@@ -137,7 +137,7 @@
   {
     "id": "choice4",
     "icon": "cards",
-    "name": "The Fourth Omen",
+    "name": "The Fourth Path",
     "unit": "Level-up offers 4 cards",
     "max": 1,
     "base": 3000,
@@ -155,7 +155,7 @@
   {
     "id": "archive",
     "icon": "vault",
-    "name": "Sepulchral Vault",
+    "name": "Royal Treasury",
     "unit": "+1 archive slot so the item stops dropping",
     "max": 2,
     "base": 800,

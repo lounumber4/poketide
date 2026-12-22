@@ -60,99 +60,138 @@ artifacts.forEach((a,i)=>save('assets/items/'+a.id+'.png',icon(i)))
 function landscape(plane,menu=false){
   const b=canvas(360,200),{rect:r,oval:o,line:l,poly,dot}=b
   const feature=plane.card.feature
-  let state=3383+plane.id.length
+  const marsh=feature==='marsh',coast=feature==='isles',wood=feature==='grove'
+  const peaks=feature==='volcano',plains=feature==='citadel'
+  let state=3383+plane.id.charCodeAt(0)
   const random=n=>(state=state*16807%2147483647)%n
-  const sky=menu?'#755070':plane.card.sky
-  const deep=menu?'#100d1e':mix(colors.find(c=>c.id===plane.color).palette.dark,ink,.55)
-  for(let y=0;y<200;y++) r(0,y,360,1,mix(deep,sky,Math.min(1,Math.floor(y/4)*4/120)))
-  for(let i=0;i<160;i++){
-    const x=random(360),y=random(85)
-    if(i%11===0){l(x-1,y,x+1,y,white);l(x,y-2,x,y+2,white)}
-    else dot(x,y,mix(sky,white,random(10)/10))
+  const sky=menu?'#edaf6a':plane.card.sky
+  const top=menu?'#1c345a':marsh?'#291e47':peaks?'#682741':wood?'#439c83':'#2072ae'
+  const deep=marsh?'#171426':peaks?'#271824':wood?'#0d3229':'#16263e'
+  const sun=menu?265:wood?181:marsh?215:248
+  for(let y=0;y<200;y++) r(0,y,360,1,mix(top,sky,Math.min(1,Math.floor(y/4)*4/112)))
+  for(const [radius,k] of [[41,.13],[34,.22],[28,.4],[21,1]])o(sun,69,radius,radius,mix(sky,white,k))
+  for(let i=0;i<28;i++){
+    const x=random(360),y=16+random(82),col=mix(sky,marsh||peaks?deep:white,.38)
+    const w=8+random(34)
+    r(x,y,w,2,col)
+    for(let j=0;j<3;j++)r(x+random(w),y-1-random(4),w>>1,4,col)
   }
-  const sun=menu?245:242
-  for(const [radius,k] of [[34,.17],[29,.25],[24,.4],[20,.95]]) o(sun,66,radius,radius,mix(sky,white,k))
-  for(let i=0;i<30;i++){
-    const x=random(360),y=50+random(60),col=mix(sky,white,.19)
-    r(x,y,8+random(32),2,col)
-    r(x+4,y-2,4+random(14),2,col)
-  }
-  function ridge(y,scale,col) {
-    let h=0
-    for(let x=0;x<360;x++) {
-      h=Math.max(-7,Math.min(7,h+random(5)-2))
-      const top=Math.round(y+scale*(9*Math.sin(x/17)+7*Math.cos(x/9)+h))
+  // Broken ridges with a light-facing slope, then progressively nearer silhouettes.
+  function ridge(y,scale,col,offset){
+    let h=0,prev=y
+    for(let x=0;x<360;x++){
+      h=Math.max(-6,Math.min(6,h+random(5)-2))
+      const top=Math.round(y+scale*(9*Math.sin((x+offset)/20)+6*Math.cos(x/9)+h))
       r(x,top,1,200-top,col)
+      if(top>prev)r(x,top,1,Math.min(10,top-prev+2),mix(col,sky,.29))
+      prev=top
     }
   }
-  ridge(105,1.1,mix(sky,deep,.36))
-  ridge(123,.8,mix(sky,deep,.56))
-  const stone=mix(sky,deep,.75)
-  function tower(x,y,w){
-    r(x,y,w,135-y,stone)
-    r(x+w-3,y,3,135-y,deep)
-    poly([[x-3,y],[x+w/2,y-27],[x+w+3,y]],ink)
-    for(let j=y+6;j<128;j+=10) r(x+3,j,2,5,gold)
-  }
-  if(menu||feature==='arches'){
-    for(const [x,y,w] of [[32,94,12],[48,81,14],[64,102,10],[81,92,8],[46,68,6],[284,97,10],[298,76,14],[315,88,8]]) tower(x,y,w)
-    // Rose window, nave and paired spires above the viaduct.
-    poly([[108,132],[108,80],[144,48],[180,80],[180,132]],deep)
-    for(const x of [101,172]) {
-      tower(x,52,15)
-      l(x+7,14,x+7,33,ink)
-      l(x+4,19,x+10,19,ink)
+  ridge(101,1.3,mix(sky,top,.46),45)
+  ridge(118,.87,mix(sky,deep,.55),0)
+  const stone=mix(sky,deep,.72)
+  if(plains){
+    // A hill fort with open battlements, gold domes and a windblown standard.
+    const origin=menu?46:116
+    for(const [dx,y,w] of [[-50,83,18],[43,90,17],[-19,53,36],[-33,72,17],[17,70,20]]){
+      const x=origin+dx
+      o(x+w/2,y,w/2,Math.floor(w*.48),gold)
+      o(x+w*.62,y,w*.29|0,Math.floor(w*.45),'#ffdb76')
+      r(x,y,w,135-y,'#e4cca0')
+      r(x,y,w*.42,135-y,'#756276')
+      r(x-2,y,w+4,4,stone)
+      for(let j=0;j<w;j+=6)r(x+j,y-3,3,4,white)
+      for(let j=y+9;j<128;j+=13){
+        r(x+w*.27,j,3,7,deep)
+        r(x+w*.68,j,3,7,stone)
+      }
     }
-    for(const radius of [13,11,8,3])o(144,79,radius,radius,radius%2?gold:stone)
-    for(let j=0;j<8;j++)l(144,79,144+Math.cos(j*Math.PI/4)*12,79+Math.sin(j*Math.PI/4)*12,deep)
-    for(let i=0;i<5;i++){
-      const x=80+40*i
-      r(x,106,40,4,stone); r(x,106,5,34,stone)
-      for(let j=0;j<18;j++){
-        r(x+5+j,110,1,19-j,stone)
-        r(x+39-j,110,1,19-j,stone)
+    l(origin,14,origin,40,deep)
+    poly([[origin,14],[origin+31,17],[origin+18,21],[origin+26,25],[origin,23]],'#ba4938')
+    r(origin-66,109,137,29,stone)
+    for(let i=-65;i<=65;i+=7)r(origin+i,105,4,5,'#c7ac88')
+    o(origin,121,10,10,deep)
+    r(origin-10,121,21,16,deep)
+    ridge(135,.58,'#837033',20)
+  }
+  if(peaks){
+    for(const [x,y,w] of [[57,99,65],[283,76,86],[160,49,133]]){
+      poly([[x-w,151],[x-16,y],[x+16,y],[x+w,151]],deep)
+      poly([[x-16,y],[x-6,y],[x-w*.53,138],[x-w,151]],'#65303a')
+      for(let i=0;i<4;i++){
+        let u=x-12+8*i
+        for(let v=y;v<147;v+=8){
+          const next=u+(i-1.5)*3+random(9)-4
+          l(u,v,next,v+8,'#e74923',2)
+          l(u,v,next,v+8,'#ffb534')
+          u=next
+        }
+      }
+      r(x-16,y,33,3,'#ffe16b')
+      for(let i=0;i<52;i++)dot(x+random(43)-21,y-1-random(29),'#ffbd54')
+    }
+  }
+  if(coast)for(const [x,y] of [[52,65],[143,84],[306,97]]){
+    poly([[x-55,138],[x-18,y+20],[x+4,y],[x+30,y+37],[x+44,138]],stone)
+    poly([[x+4,y],[x+30,y+37],[x+44,138],[x+17,134]],'#5197a0')
+    for(let i=0;i<3;i++){
+      const u=x-18+i*14
+      const height=32+random(16)
+      r(u,y+27-height,7,height,'#8c7244')
+      r(u+4,y+27-height,3,height,'#e7c774')
+      r(u-3,y+26-height,13,4,gold)
+      r(u-2,y+24,11,4,'#e2b363')
+    }
+    r(x-23,y+28,49,3,deep)
+    for(let j=0;j<28;j++)o(x-25+random(52),y+31+random(8),6,4,j%2?'#267579':'#154d5f')
+    for(let i=0;i<3;i++)l(x+7+i*4,y+39,x+9+i*5,138,i===1?'#c6faef':'#62d0d0',1)
+  }
+  function tree(x,y,h,scale){
+    const bark=scale===1?stone:deep
+    l(x,y,x-5,y-h,bark,3*scale)
+    for(const k of [-1,1]){
+      l(x,y-8,x+k*23,y+2,bark,2*scale)
+      for(let j=0;j<3;j++){
+        const u=x+k*(14+random(21)),v=y-h+random(48)
+        l(x-3,v+16,u,v,bark,2*scale)
+        l(u,v,u+k*5,v-25,bark,scale)
+        l(u,v-9,u+k*14,v-17,bark)
+        if(wood){
+          o(u,v-25,25,18,scale===1?'#387343':'#175239')
+          o(u+4,v-35,21,13,scale===1?'#78a341':'#3c803b')
+          for(let i=0;i<13;i++)o(u+random(39)-19,v-39+random(16),5,3,random(2)?'#619538':'#296138')
+        }
       }
     }
   }
-  if(feature==='volcano'){
-    poly([[30,151],[140,55],[176,55],[270,151]],deep)
-    for(let i=0;i<5;i++) l(146+i*6,55,78+i*33,136,'#ff794c',2)
-    for(let i=0;i<75;i++) dot(148+random(36),30+random(25),gold)
-  }
-  if(feature==='spires') for(let i=0;i<16;i++){
-    const x=random(330),y=75+random(45)
-    tower(x,y,6+random(7))
-    l(x+4,y-33,x+4,y-14,ink)
-    l(x,y-28,x+8,y-28,ink)
-  }
-  if(feature==='isles') for(let i=0;i<6;i++){
-    const x=random(340),y=62+random(46)
-    poly([[x-19,y],[x+18,y],[x+3,y+24]],deep)
-    poly([[x-19,y],[x+6,y-25],[x+18,y],[x+32,132],[x-22,132]],stone)
-    l(x+6,y-25,x-19,y,'#6a98a4')
-  }
-  if(feature==='grove'){
-    for(const x of [68,151,287]){
-      l(x,139,x,81,deep,8)
-      for(let i=0;i<9;i++)o(x-22+random(48),56+random(36),22,17,i%2?stone:'#203934')
-    }
-  }
-  for(let y=132;y<200;y++){
-    const col=mix(sky,deep,.46+.54*(y-132)/68)
+  if(wood||marsh)for(let i=0;i<7;i++)tree(i*55+random(38),135,36+random(wood?60:42),1)
+  const surface=marsh?'#744c8b':coast?'#219aa9':wood?'#7caa43':peaks?'#a54324':'#e7af3e'
+  for(let y=137;y<200;y++){
+    const col=mix(surface,deep,.12+.72*(y-137)/63)
     r(0,y,360,1,col)
-    for(let j=0;j<9;j++) r(random(360),y,random(16),1,mix(col,deep,.33))
-    r(sun-12+random(15),y,3+random(15),1,mix(col,sky,.62))
+    for(let j=0;j<10;j++)r(random(360),y,random(16),1,mix(col,deep,.33))
+    r(sun-14+random(15),y,4+random(15),1,mix(col,sky,.54))
+    if(plains||wood){
+      const w=Math.floor((y-130)/3), x=(wood?180:menu?46:116)+Math.floor((y-137)*.64+Math.sin(y/9)*w)
+      r(x-w,y,2*w,1,mix(col,white,.35))
+    }
+    if(coast&&y%11===0)for(let x=0;x<360;x+=7)r(x,y+Math.round(Math.sin(x/19)*2),4+random(7),1,'#89cbd0')
   }
-  for(const sign of [-1,1]){
-    const x=sign<0?360:0
-    poly([[x,128],[x+sign*75,162],[x+sign*143,200],[x,200]],ink)
-    for(let i=0;i<29;i++){
-      const v=random(110),h=18+random(50),y=135+Math.floor(v*.6)
-      for(let j=0;j<4;j++){
-        const u=x+sign*v,k=y-h+j*10
-        poly([[u,k],[u-6-j*3,k+22],[u+6+j*3,k+22]],ink)
+  if(wood||marsh)for(const x of [38,89,290,340])tree(x,157+random(32),90+random(39),2)
+  if(wood)for(let i=0;i<40;i++)o(random(360),random(18)-6,28,18,random(2)?'#174531':'#236533')
+  for(const k of [-1,1]){
+    const x=k===1?0:360
+    poly([[x,144],[x+k*72,168],[x+k*146,200],[x,200]],deep)
+    for(let j=0;j<68;j++){
+      const u=random(132),v=150+Math.floor(u*.36)+random(10),a=x+u*k,h=random(28)
+      if(plains||wood||marsh){
+        const col=plains?'#bf8231':wood?'#528733':'#654771'
+        l(a,v,a+5,v-h,random(2)?col:deep)
+        if(j%3===1)l(a+4,v-h+2,a+6,v-h-4,plains?'#f1bc5d':col,1)
+      }else{
+        poly([[a-9,v],[a-4,v-h],[a+5,v-h*.8],[a+9,v]],deep)
+        l(a-4,v-h,a+5,v-h*.8,coast?'#447b84':'#bf4b22')
       }
-      dot(x+sign*v,y-16,gold)
     }
   }
   return b

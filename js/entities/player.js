@@ -89,7 +89,7 @@ G.Player = class {
   draw(c) {
     G.Sprites.drawShadow(c,this.dex,this.x,this.y)
     G.FXMarker(c,this.x,this.y,24,'#080810')
-    G.FXMarker(c,this.x,this.y,22,'#ffe38b')
+    G.FXMarker(c,this.x,this.y,22,'#ffeb83')
     const tip=this.y-this.bodyH-12
     c.fillStyle='#fff493'
     c.beginPath()

@@ -1,7 +1,7 @@
 [
   {
     "id": "helio-thread",
-    "name": "Lance of Absolution",
+    "name": "Lance of Daybreak",
     "color": "W",
     "learn": [
       "W"
@@ -49,7 +49,7 @@
       }
     ],
     "ascended": {
-      "name": "Judgement of the Nave",
+      "name": "Volley of the High Sun",
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -64,7 +64,7 @@
   },
   {
     "id": "chapel-oath",
-    "name": "Vigil of Iron",
+    "name": "Guard of the Plains",
     "color": "W",
     "learn": [
       "W"
@@ -106,7 +106,7 @@
       }
     ],
     "ascended": {
-      "name": "Aegis of the High Altar",
+      "name": "Aegis of the Sun Court",
       "mods": {
         "amount": 1.5,
         "stacks": 2
@@ -159,7 +159,7 @@
       }
     ],
     "ascended": {
-      "name": "Litany of the Seven Seals",
+      "name": "Sevenfold Dawn",
       "mods": {
         "dmg": 1.7,
         "count": 3,
@@ -172,7 +172,7 @@
   },
   {
     "id": "rimewake",
-    "name": "Gaze of the Deep",
+    "name": "Ray of the Sphinx",
     "color": "U",
     "learn": [
       "U"
@@ -228,7 +228,7 @@
   },
   {
     "id": "foam-spiral",
-    "name": "Rime Procession",
+    "name": "Breakers of Rime",
     "color": "U",
     "learn": [
       "U"
@@ -273,7 +273,7 @@
       }
     ],
     "ascended": {
-      "name": "Eye of the Black Squall",
+      "name": "Eye of the Azure Squall",
       "mods": {
         "count": 6,
         "dmg": 1.6,
@@ -286,7 +286,7 @@
   },
   {
     "id": "skyshells",
-    "name": "Moons of the Abyss",
+    "name": "Pearls of Winter",
     "color": "U",
     "learn": [
       "U"
@@ -672,7 +672,7 @@
       }
     ],
     "ascended": {
-      "name": "March Through the Pyre",
+      "name": "Thunder of the Pass",
       "mods": {
         "dmg": 1.9,
         "radius": 1.25,
@@ -685,7 +685,7 @@
   },
   {
     "id": "briar-loop",
-    "name": "Thorn Reprisal",
+    "name": "Returning Spines",
     "color": "G",
     "learn": [
       "G"
@@ -743,7 +743,7 @@
   },
   {
     "id": "rootsnare",
-    "name": "Thorn Pit",
+    "name": "Tangle of Barbs",
     "color": "G",
     "learn": [
       "G"
@@ -798,13 +798,13 @@
   },
   {
     "id": "budwatch",
-    "name": "Briar Effigy",
+    "name": "Sprouting Watchtower",
     "color": "G",
     "learn": [
       "G"
     ],
     "kind": "turret",
-    "desc": "Raise a thorn-spitting effigy.",
+    "desc": "Grow a thorn-spitting sapling.",
     "params": {
       "cd": 3.5,
       "dmg": 15,
@@ -856,7 +856,7 @@
   },
   {
     "id": "flint-sweep",
-    "name": "Flint Reaping",
+    "name": "Flintblade Sweep",
     "color": "C",
     "learn": [
       "C"
@@ -1071,7 +1071,7 @@
       }
     ],
     "ascended": {
-      "name": "Golden Transept",
+      "name": "Sweep of the Golden Host",
       "mods": {
         "dmg": 1.9,
         "radius": 1.3,
@@ -1081,7 +1081,7 @@
   },
   {
     "id": "chancel-keys",
-    "name": "Keys of the Chancel",
+    "name": "Sunwheel Guard",
     "color": "W",
     "colors": [
       "W"
@@ -1090,7 +1090,7 @@
       "W"
     ],
     "kind": "orbit",
-    "desc": "Keys turn in a tight defensive ring.",
+    "desc": "Golden discs turn in a tight defensive ring.",
     "params": {
       "cd": 0.26,
       "dmg": 14,
@@ -1129,7 +1129,7 @@
       }
     ],
     "ascended": {
-      "name": "Ninefold Lock",
+      "name": "Ninefold Bulwark",
       "mods": {
         "count": 2,
         "dmg": 1.7,
@@ -1139,7 +1139,7 @@
   },
   {
     "id": "noon-stitch",
-    "name": "Ray of the Reliquary",
+    "name": "Sunlit Lifeline",
     "color": "W",
     "colors": [
       "W"
@@ -1363,7 +1363,7 @@
       }
     ],
     "ascended": {
-      "name": "Anchor of the Lost Fleet",
+      "name": "Anchor of the North",
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -1776,7 +1776,7 @@
   },
   {
     "id": "pack-chorus",
-    "name": "Howl Beneath the Briars",
+    "name": "Howl of the Ridge",
     "color": "G",
     "colors": [
       "G"
@@ -1820,7 +1820,7 @@
       }
     ],
     "ascended": {
-      "name": "Hundred Throats",
+      "name": "Chorus of the Green Host",
       "mods": {
         "dmg": 1.8,
         "radius": 1.35
@@ -1829,7 +1829,7 @@
   },
   {
     "id": "burr-lance",
-    "name": "Barbed Impalement",
+    "name": "Thornshaft Volley",
     "color": "G",
     "colors": [
       "G"
@@ -1956,7 +1956,7 @@
       "C"
     ],
     "kind": "orbit",
-    "desc": "Dead moons turn in a wide orbit.",
+    "desc": "Silver moons turn in a wide orbit.",
     "params": {
       "cd": 0.26,
       "dmg": 16,
@@ -2004,7 +2004,7 @@
   },
   {
     "id": "harbour-sutra",
-    "name": "Vigil of the Shoals",
+    "name": "Defence of the Shoals",
     "color": "W",
     "colors": [
       "W",
@@ -2058,7 +2058,7 @@
       }
     ],
     "ascended": {
-      "name": "Icebound Benediction",
+      "name": "Blessing of the High Wind",
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -2070,7 +2070,7 @@
   },
   {
     "id": "drowned-letters",
-    "name": "Litany of the Drowned",
+    "name": "Blackwake Current",
     "color": "U",
     "colors": [
       "U",
@@ -2118,7 +2118,7 @@
       }
     ],
     "ascended": {
-      "name": "Gospel of the Undertow",
+      "name": "Call of the Undertow",
       "mods": {
         "dmg": 1.7,
         "count": 3,
@@ -2128,7 +2128,7 @@
   },
   {
     "id": "pyre-grin",
-    "name": "Pyre Edict",
+    "name": "Riftfire Salvo",
     "color": "B",
     "colors": [
       "B",
@@ -2190,7 +2190,7 @@
   },
   {
     "id": "flintstamp",
-    "name": "Scoria Burial",
+    "name": "Scoria Avalanche",
     "color": "R",
     "colors": [
       "R",
@@ -2238,7 +2238,7 @@
       }
     ],
     "ascended": {
-      "name": "Dirge of the Ridge",
+      "name": "Roar of the Ridge",
       "mods": {
         "dmg": 1.7,
         "count": 2,
@@ -2248,7 +2248,7 @@
   },
   {
     "id": "clover-refuge",
-    "name": "Abbey of Thorns",
+    "name": "Ring of Golden Leaves",
     "color": "G",
     "colors": [
       "G",
@@ -2304,7 +2304,7 @@
   },
   {
     "id": "bone-tithe",
-    "name": "Tithe of Bone",
+    "name": "Pact of the Pale Guard",
     "color": "W",
     "colors": [
       "W",
@@ -2422,7 +2422,7 @@
   },
   {
     "id": "mould-supper",
-    "name": "Grave Bloom",
+    "name": "Venom Blossom",
     "color": "B",
     "colors": [
       "B",
@@ -2471,7 +2471,7 @@
       }
     ],
     "ascended": {
-      "name": "Harvest of the Pit",
+      "name": "Harvest of the Fen",
       "mods": {
         "dmg": 1.8,
         "count": 2,
@@ -2481,7 +2481,7 @@
   },
   {
     "id": "pennon-rush",
-    "name": "Charge of the Martyrs",
+    "name": "Brassguard Charge",
     "color": "R",
     "colors": [
       "R",
@@ -2529,7 +2529,7 @@
       }
     ],
     "ascended": {
-      "name": "Triumph of the Fallen",
+      "name": "Triumph of the Vanguard",
       "mods": {
         "dmg": 1.9,
         "radius": 1.25,
@@ -2539,7 +2539,7 @@
   },
   {
     "id": "tanglefin",
-    "name": "Kelp Scythe",
+    "name": "Kelpwood Arc",
     "color": "G",
     "colors": [
       "G",

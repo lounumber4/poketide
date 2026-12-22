@@ -2,7 +2,7 @@
 G.Artifacts = [
   {
     "id": "phoenix-tithe",
-    "name": G.L('text.e322eda8e6'),
+    "name": G.L('text.21d325d910'),
     "type": "artifact",
     "rarity": "legendary",
     "max": 3,
@@ -10,7 +10,7 @@ G.Artifacts = [
     "hook": "revive",
     "revive": 0.6,
     "desc": G.L('text.6695ae7fae'),
-    "flavor": G.L('text.55677eeb51')
+    "flavor": G.L('text.fe8e376f12')
   },
   {
     "id": "scholar-coil",
@@ -53,7 +53,7 @@ G.Artifacts = [
   },
   {
     "id": "racing-dial",
-    "name": G.L('text.73a0457c63'),
+    "name": G.L('text.85a8ec2715'),
     "type": "enchantment",
     "rarity": "epic",
     "max": 10,
@@ -61,7 +61,7 @@ G.Artifacts = [
       "atkSpd": 0.2
     },
     "desc": G.L('text.7132b0a2d9'),
-    "flavor": G.L('text.e6ebcaaee3')
+    "flavor": G.L('text.770a6e8201')
   },
   {
     "id": "dawn-aperture",
@@ -91,7 +91,7 @@ G.Artifacts = [
   },
   {
     "id": "heart-tax",
-    "name": G.L('text.d16c930a3a'),
+    "name": G.L('text.519f9667ec'),
     "type": "enchantment",
     "rarity": "rare",
     "max": 5,
@@ -100,7 +100,7 @@ G.Artifacts = [
       "hpPct": -0.1
     },
     "desc": G.L('text.c79cf29914'),
-    "flavor": G.L('text.8924dd696c')
+    "flavor": G.L('text.aca6be2523')
   },
   {
     "id": "lead-gauntlet",
@@ -168,7 +168,7 @@ G.Artifacts = [
   },
   {
     "id": "fortune-kite",
-    "name": G.L('text.93c0f555f1'),
+    "name": G.L('text.0cf35a5985'),
     "type": "enchantment",
     "rarity": "rare",
     "max": 10,
@@ -176,7 +176,7 @@ G.Artifacts = [
       "luck": 20
     },
     "desc": G.L('text.e95c2c16e8'),
-    "flavor": G.L('text.a35cb9ee14')
+    "flavor": G.L('text.ec4e46dca4')
   },
   {
     "id": "quiet-pendulum",
@@ -206,7 +206,7 @@ G.Artifacts = [
   },
   {
     "id": "vein-chime",
-    "name": G.L('text.8be5bfbcce'),
+    "name": G.L('text.9761d00131'),
     "type": "enchantment",
     "rarity": "uncommon",
     "max": 10,
@@ -214,7 +214,7 @@ G.Artifacts = [
       "lifesteal": 0.01
     },
     "desc": G.L('text.b88ecc9ed7'),
-    "flavor": G.L('text.91e915bb88')
+    "flavor": G.L('text.8560e9b1e2')
   },
   {
     "id": "spring-vessel",
@@ -254,7 +254,7 @@ G.Artifacts = [
   },
   {
     "id": "lesson-knot",
-    "name": G.L('text.91f213dabe'),
+    "name": G.L('text.2cfa1cff55'),
     "type": "relic",
     "rarity": "uncommon",
     "max": 10,
@@ -330,7 +330,7 @@ G.Artifacts = [
   },
   {
     "id": "kiln-bead",
-    "name": G.L('text.6b5a14c747'),
+    "name": G.L('text.8fd3f76e25'),
     "type": "relic",
     "rarity": "uncommon",
     "max": 10,
@@ -342,7 +342,7 @@ G.Artifacts = [
   },
   {
     "id": "mire-bead",
-    "name": G.L('text.832025b718'),
+    "name": G.L('text.d928947008'),
     "type": "artifact",
     "rarity": "uncommon",
     "max": 10,
@@ -350,11 +350,11 @@ G.Artifacts = [
       "poison": 0.05
     },
     "desc": G.L('text.05129b17c6'),
-    "flavor": G.L('text.021ea1b499')
+    "flavor": G.L('text.009de94699')
   },
   {
     "id": "frost-bead",
-    "name": G.L('text.8d72d7159c'),
+    "name": G.L('text.f4f2294230'),
     "type": "enchantment",
     "rarity": "uncommon",
     "max": 10,
@@ -373,7 +373,7 @@ G.Artifacts = [
     "stats": {
       "heal": 0.15
     },
-    "desc": G.L('text.094e21a671'),
+    "desc": G.L('text.a5d5a1fdc3'),
     "flavor": G.L('text.21c975334a')
   },
   {
@@ -468,7 +468,7 @@ G.Artifacts = [
   },
   {
     "id": "white-seal",
-    "name": G.L('text.37b91709d3'),
+    "name": G.L('text.7a1a254856'),
     "type": "artifact",
     "rarity": "common",
     "max": 10,
@@ -528,7 +528,7 @@ G.Artifacts = [
   },
   {
     "id": "green-seal",
-    "name": G.L('text.606c886e41'),
+    "name": G.L('text.ec304b4ddf'),
     "type": "enchantment",
     "rarity": "common",
     "max": 10,
@@ -569,7 +569,7 @@ G.Artifacts = [
       "dmg": 0.03
     },
     "desc": G.L('text.82626e3f29'),
-    "flavor": G.L('text.cbbfdec99d')
+    "flavor": G.L('text.a02b692ab7')
   },
   {
     "id": "blue-knot",
@@ -744,7 +744,7 @@ G.Artifacts = [
   },
   {
     "id": "last-ribbon",
-    "name": G.L('text.35b6d972e0'),
+    "name": G.L('text.c521fc575e'),
     "type": "relic",
     "rarity": "rare",
     "max": 1,
@@ -758,7 +758,7 @@ G.Artifacts = [
       "shards": 150
     },
     "desc": G.L('text.7b8248aba9'),
-    "flavor": G.L('text.8a62c85b62')
+    "flavor": G.L('text.0a19c30a86')
   },
   {
     "id": "choice-comb",
@@ -814,7 +814,7 @@ G.Artifacts = [
   },
   {
     "id": "mint-phial",
-    "name": G.L('text.a95215d2de'),
+    "name": G.L('text.caee6adfb7'),
     "type": "artifact",
     "rarity": "rare",
     "max": 3,
@@ -827,8 +827,8 @@ G.Artifacts = [
       "n": 25,
       "shards": 350
     },
-    "desc": G.L('text.ab764e3fba'),
-    "flavor": G.L('text.bfc3bab5aa')
+    "desc": G.L('text.ba7d77b1fe'),
+    "flavor": G.L('text.5b1fe9eaeb')
   },
   {
     "id": "uncut-shell",
@@ -948,7 +948,7 @@ G.Artifacts = [
   },
   {
     "id": "harvest-shroud",
-    "name": G.L('text.5f1166c75e'),
+    "name": G.L('text.bd1f71e2e0'),
     "type": "enchantment",
     "rarity": "legendary",
     "max": 1,
@@ -963,11 +963,11 @@ G.Artifacts = [
       "shards": 1500
     },
     "desc": G.L('text.63114a47d3'),
-    "flavor": G.L('text.ca981d968d')
+    "flavor": G.L('text.95ba1c1db8')
   },
   {
     "id": "lucky-compass",
-    "name": G.L('text.98e9b334cf'),
+    "name": G.L('text.fd6cff41fb'),
     "type": "relic",
     "rarity": "legendary",
     "max": 1,
@@ -981,7 +981,7 @@ G.Artifacts = [
       "shards": 1800
     },
     "desc": G.L('text.f49af5a218'),
-    "flavor": G.L('text.a73c662eac')
+    "flavor": G.L('text.b7760d2abe')
   },
   {
     "id": "split-halo",

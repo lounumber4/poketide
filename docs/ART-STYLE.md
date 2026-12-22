@@ -1,60 +1,58 @@
-# ManaTide · Dark Gothic High-Fantasy 16-Bit Pixel Art
+# ManaTide · Classic High-Fantasy 16-Bit Painterly Pixel Art
 
-Read the silhouette first, the weapon second and the face last. Imagine a knight seen through a cathedral door, or a monster breaking the surface of black water. Keep a single identifying shape through each ascension. Let a torn standard become a pair of wings or a cracked stone mask become the prow of a leviathan.
+A seraph touches down in a field of wheat. Light travels along the edge of her sword and across the shields of the soldiers behind her. At play scale, keep the wings, the sword and the light. Let the player imagine the army.
 
 ## Shape and light
 
-Use adult proportions, six or seven heads tall for a standing human. Build heroic mass with pauldrons and plate. Show the weight of a monster in planted claws or a stooped spine. Separate horns, weapon shafts and wings with cuts of open air. Use narrow, menacing eyes or a slit in a helm.
+Design serious, heroic figures and formidable monsters. Give adults six or seven heads of height, a strong line of action and a believable centre of gravity. Show a heavy jaw balanced by a coiled tail or the raised shoulder that bears the weight of a shield. Leave wedges of open air between feathers, heads and blades. Repeat a recognisable motif as a champion ascends. Increase span, change the stance or add a new weapon at each rank.
 
-Draw from armoured knights, winged seraphs and reliquary angels, hooded spellcasters and abyssal mages, gargoyles, vampires, skeletal liches, demons, snarling goblin raiders, winged dragons and ash-wyrms, elderwood treants, dire stags and beasts, astral and eldritch horrors and ancient constructs.
-
-Ban chibi and cute proportions, huge heads on tiny bodies, oversized round anime or collectible-monster eyes, pets, mascots, cuddly familiars, smiling faces, candy pastels, decorative bells and ribbons, kawaii shading and glossy plastic surfaces.
-
-The native target is a 48 × 48 cell with room for motion. Larger classes follow [the art contract](ART-SPEC.md). Use 24–32 opaque colours including effects and ink. Keep a closed 1 px dark contour, with a selective coloured rim just inside it. Model black cloth with two or three distinct charcoal folds above the obsidian outline. Light from upper left and cut the back-right edge with a warm or cold rim. Cluster the brightest pixels at metal edges, eyes and the source of a spell. Use hard steps with binary alpha and no antialiased halos. The engine supplies footing, shadow and mirroring.
+Use a right-facing three-quarter pose, seen slightly from above. Work inside 48 × 48 unless a size class in [ART-SPEC](ART-SPEC.md) specifies otherwise. Reserve margins for the attack and fall. Use 24–32 opaque colours including ink and effects. Lay down broad, richly saturated planes of colour. Carve the volume with two or three shadow steps and a warm or arcane rim just inside a continuous 1 px dark outline. Keep painterly light in deliberate, dither-free clusters. Let a few pixels of metal, eyes and magic reach near white. Avoid noise, airbrushed transitions, translucent edges and key-coloured halos. The engine adds footing, shadow and horizontal mirroring.
 
 ## PROMPT PREFIX
 
-Create one original ManaTide sprite. Square canvas, ONE complete creature centred, filling about 75 percent with plain generous margins on ALL sides. Dark gothic high-fantasy 16-bit RPG pixel art. Adult, menacing, heroic or monstrous. Right-facing three-quarter side view, seen slightly from above, in a battle-ready resting pose. Face and weapon point toward the RIGHT edge. Design for a native 48 by 48 pixel cell enlarged with nearest neighbour. Chunky square pixels, strong readable silhouette, intentional negative spaces, continuous one-pixel near-black outline, broad flat stepped clusters, 24 to 32 colours. Deep obsidian shadows, three charcoal shades in dark materials, crisp top-left light, luminous rim from behind on the right, bright metallic and arcane highlights. Narrow eye slits. Flat solid pure magenta #FF00FF background everywhere including between limbs. No magenta on the subject. All tips fully inside the frame.
+Create an original ManaTide sprite. Square canvas. ONE complete creature centred, filling about 74 percent with generous empty margins on ALL sides. Classic high-fantasy 16-bit painterly RPG pixel art. Serious, gritty, heroic, adult proportions. Right-facing three-quarter side view, seen slightly from above, battle-ready resting pose. Face and attack direction point toward the RIGHT edge. Design for a native 48 by 48 pixel cell enlarged with nearest neighbour. Chunky square pixels, a bold readable silhouette, decisive negative space, closed one-pixel near-black outline. Rich saturated colours, 24 to 32 colours total. Broad flat stepped clusters of light and shadow, crisp upper-left light, luminous rim from behind on the right, bright metal and magical highlights. Small intent eyes. Uniform flat pure magenta #FF00FF background everywhere including between limbs. No magenta on the subject. All tips fully inside the frame.
 
 ## Negative style
 
-No chibi, cute mascots, pet proportions, big head, large round eyes, smiles, pastel candy colours, bells, ribbons, kawaii or glossy plastic. No text, logo, UI, border, scenery, floor, ground plane, cast shadow, reflections, aura, detached effects, gradients, antialiasing, soft or photographic shading. No second figure or extra poses.
+No chibi, cute or collectible monster designs, mascots, pets, huge heads, large round anime eyes, smiles, candy pastels, ribbons, bells, kawaii shading or glossy plastic. No blood-dripping grimdark. No text, logos, UI, borders, scenery, ground, floor, cast shadow, reflections, glow halo, detached effects, gradients, dithering, antialiasing, soft or photographic shading. No second figure or extra poses.
 
-Append the identity sentence and a specific anatomy, palette and pose brief to the prefix, then the negative list. Describe what carries the spell while at rest. Keep attack effects for the animation.
+Add the identity sentence and specific anatomy, pose, material and spell source to the prefix. Finish with the negative style paragraph and the applicable bans. Keep attack effects for animation.
+
+**Boundaries.** Reserve gothic horror and the undead for Black, with a single restrained dark motif in a guild that includes Black. No vampires, gargoyles, cathedral spires, inquisitors or horror motifs in White, Blue, Red or Green. No rotted or blighted woodland in Green. Exclude cute, round collectible-species silhouettes even at the first stage. Use original anatomy and heraldry throughout.
 
 ## Identity sentences and palette ramps
 
-Shared ink #080810. Work from shadow to material to edge to flare. These are colour targets, with latitude for wear and local lighting.
+Start at #080810 for shared ink. Read each ramp from shadow through material to rim and flare.
 
-|Colour|Shadow · material · edge · flare|Direction|
+|Colour|Palette|Direction|
 |---|---|---|
-|White|#252438 · #947347 · #e3c88e · #fff9df|Ivory and silver plate catch pale holy light above tarnished gold.|
-|Blue|#14192f · #354675 · #66c6eb · #c2fbff|Cold moonlit cyan traces indigo and steel in a pale spectral glow.|
-|Black|#211426 · #82263d · #c095ec · #fff0d0|Violet embers and crimson seams burn against bone-white and dried blood.|
-|Red|#301420 · #a83327 · #ff8356 · #ffe394|Molten orange splits iron-rust and crimson along glowing cracks.|
-|Green|#13241e · #346447 · #7ec77e · #dcff81|Deep emerald moss clings to bark brown beneath amber eyes and sickly lime runes.|
-|Colorless|#191922 · #56576e · #bfc6d9 · #f4f6ff|Cold silver outlines weightless plates around a lightless core.|
+|White|#293955 · #94b9dd · #ffcf60 · #fffbea|Sunlight catches ivory, polished silver and bright gold above cool sky-blue shadows.|
+|Blue|#102657 · #165ec2 · #27b9bd · #9bfaff|Sapphire and azure rise from teal sea-green, edged with pearl, arcane cyan and fine brass or gold.|
+|Black|#1c1329 · #792742 · #ca9cff · #e1ff8b|Violet and sickly green shine through bone and obsidian above dried-blood red cloth.|
+|Red|#351c24 · #b52824 · #ff672b · #ffe184|Molten orange and ember gold split crimson scales, iron and basalt grey.|
+|Green|#10352c · #157e48 · #7dd441 · #ffc953|Lush emerald scales and green leaves meet bark brown, warm amber and sunlit moss.|
+|Colorless|#1c2239 · #535f85 · #cdd6ed · #fffbef|Starlight follows the joints of a monumental stone or silver body.|
 
 ## Guilds
 
-Give the body the first ramp, the armament or curse the second and a small #c19a57 gold clasp to bind them. Test both colours in the portrait.
+Use the first colour for the body and the second for a weapon, spell or mantle. Keep both visible in a 40 px bust. Add a small aged-gold clasp.
 
-|Pair|Mix|Mood|
-|---|---|---|
-|WU|#e3c88e · #66c6eb|Frost cracks the gilding on a harbour shrine.|
-|UB|#66c6eb · #82263d|Drowned blood stains glacial steel.|
-|BR|#c095ec · #ff8356|Violet smoke rises from a funeral furnace.|
-|RG|#ff8356 · #7ec77e|Lava bleeds through petrified roots.|
-|GW|#7ec77e · #fff9df|A thorn hedge guards an ivory tomb.|
-|WB|#e3c88e · #c095ec|Judgement burns through a burial shroud.|
-|UR|#66c6eb · #ff8356|A blade shatters under lightning and frost.|
-|BG|#c095ec · #dcff81|Cold spores shine through cemetery moss.|
-|RW|#ff8356 · #e3c88e|A gilded standard survives a siege fire.|
-|GU|#7ec77e · #c2fbff|A drowned forest hunts by moonlight.|
+|Pair|Visual cue|
+|---|---|
+|WU|An ivory shield refracts the blue of the high sky.|
+|UB|A brass compass points to a drowned fleet.|
+|BR|A violet brand burns in a warlord’s iron helm.|
+|RG|An immense boar kicks sparks from the mountain trail.|
+|GW|Sunlit leaves follow the lance of an elven paladin.|
+|WB|A pale knight carries a shield edged with black glass.|
+|UR|Red lightning forks along a drake’s sapphire wings.|
+|BG|A bog druid casts a net of luminous spores.|
+|RW|Dwarven steel flashes beneath scarlet banners.|
+|GU|Kelp curls around a pearly trident.|
 
 ## QC before approval
 
-- Check at 48 × 48 and at 4×. Can you identify the creature by shape and pick out the weapon in either facing?
-- Reject cute features. Eyes must be small and menacing. Check full anatomy, rightward gaze, clear margins, one subject, clean key, no shadow or lettering.
-- Inspect the closed outline, back rim, dark folds and glints. Check for holes, fringe pixels, key spill and clipped tips on every strip.
-- Compare against all five dark plane palettes. Look for separation from props, drops, numbers and spell light in a crowd. Check the foot anchor, recoil, swing and last held Faint pose.
+- Inspect the whole raw at full size. Check the key, empty margins, one subject, complete limbs, rightward gaze and clear attack direction. Reject text, scenery and ground shadows.
+- Check native 48 × 48 and 4×, including the portrait and both facings. Identify the creature from the silhouette, then find its weapon or spell source. Reject childish proportions, soft shading, pastel palettes, misplaced horror and merged heads.
+- Inspect the entire action set. Check closed contours, distinct shadow steps and bright rims, binary alpha, no key spill or clipped tips. Follow the foot anchor, wing beat, head motion, recoil and final held Faint pose.
+- Run the contrast check against all five ground ramps. Inspect battle captures with props, numbers, XP, casts and nearby foes. Check the gold player marker and HUD on desktop and touch.

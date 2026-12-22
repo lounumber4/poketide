@@ -1,1 +1,1 @@
-G.Changelog = ['ManaTide 0.2', '114 creatures, 15 starter lines, ten guilds, 13 bosses and 45 spells across five gothic planes. Filter the Bestiary and collect ascended forms. Each plane guarantees a rank 4+ summon within eight pulls.']
+G.Changelog = ['ManaTide 0.2', 'Lead angels, sphinxes, liches, dragons and hydras across five planes. Discover 114 creatures, 15 starter lines, ten guilds, 13 bosses and 45 spells. Each plane guarantees a rank 4+ summon within eight pulls.']

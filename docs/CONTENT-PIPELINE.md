@@ -6,7 +6,7 @@ PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original rep
 
 Use Node 24. The project runs without downloads or installed packages. From the repo root run `npm run build`, then `npm run test`. Start `npm run serve` and visit http://127.0.0.1:8000/. The browser reads the checked-in HTML, CSS, JavaScript and assets directly. Save data uses the local key `manatide.save`.
 
-The full build generates sprites, generates other art, then compiles the six JSON files. Run `npm run build:data` alone if art has not changed. It reads every declared PNG, verifies frame geometry, writes the generated modules and updates the offline list. Run `npm run check:data` for a read-only comparison. Changing the shell, style, client code or a cached asset also changes the offline cache version. Regenerate before committing. Use the same Node version for byte comparisons.
+The full build generates sprites, generates other art, then compiles the six runtime JSON files. Run `npm run build:data` alone if art has not changed. It reads every declared PNG, verifies frame geometry, writes the generated modules and updates the offline list. Run `npm run check:data` for a read-only comparison. Changing the shell, style, client code or a cached asset also changes the offline cache version. Regenerate before committing. Use the same Node version for byte comparisons.
 
 ## Where to edit
 
@@ -16,7 +16,7 @@ The full build generates sprites, generates other art, then compiles the six JSO
 |creatures.json|creatures.js, starters.js, evolutions.js, region-dex.js, sprites-meta.js|Add an unused positive integer dex, unique slug, original text, colours, stats, role, plane affinities and art contract.|
 |spells.json|moves.js|Specify the spell colour, allowed learners, kind, numeric parameters, four ordered upgrades and ascended name and modifiers. C in learn makes a spell universal.|
 |artifacts.json|items.js|Provide a stable ID, type, rarity, stack cap, description, flavour and stat deltas. Special effects have named hooks.|
-|planes.json|regions.js, enemies.js|Specify plane order, path shape, palette, prop and density, unlock levels, card art, wave tiers and boss slots. Keep stone, grass, water and detail ramps in terrain. Each plane needs at least one affiliated creature.|
+|planes.json|regions.js, enemies.js|Specify flavour, plane order, path shape, palette, prop and density, unlock levels, card art, wave tiers and boss slots. Keep stone, grass, water and detail ramps in terrain. Each plane needs at least one affiliated creature.|
 |upgrades.json|upgrades.js|Keep the perk IDs in sync with systems/sanctum.js and the icon map in main.js. Costs round to the nearest ten shards.|
 
 ### Add a creature
@@ -28,7 +28,7 @@ The full build generates sprites, generates other art, then compiles the six JSO
 
 ### Stat budget and distribution
 
-The schema enforces `budget(rarity,role,tier,titan)` for IDs above 10. The ten original builds keep their tuned attributes. Rotwood Treant's tier score rises from 384 to 385 to meet the lower bound of tier 2.
+The schema enforces `budget(rarity,role,tier,titan)` for IDs above 10. The ten original builds keep their tuned attributes. Emerald Hydra retains the earlier adjustment from 384 to 385 to meet the lower bound of tier 2.
 
 |Rank|HP|Speed|Power|
 |---|---:|---:|---:|
@@ -38,7 +38,7 @@ The schema enforces `budget(rarity,role,tier,titan)` for IDs above 10. The ten o
 |4|133|114|1.40|
 |5|149|116|1.49|
 
-Add the role vector from tools/budget.mjs. For example a charger trades 9 HP for 9 speed and 0.02 power. Rank 5 tanks use 1.53 final power so the last form improves on Rotwood Elder. BST is a tier score. Start at 302, 341, 393, 451, 496 or 533, add 11 per rank after the first, then add the rounded tenths of role-adjusted power above 1 before the tank adjustment. Colorless titans gain 30. The schema checks the result against the plane wave interval. Enemy HP, speed and damage still come from the wave.
+Add the role vector from tools/budget.mjs. For example a charger trades 9 HP for 9 speed and 0.02 power. Rank 5 tanks use 1.53 final power so the last form improves on Emerald Ridge Hydra. BST is a tier score. Start at 302, 341, 393, 451, 496 or 533, add 11 per rank after the first, then add the rounded tenths of role-adjusted power above 1 before the tank adjustment. Colorless titans gain 30. The schema checks the result against the plane wave interval. Enemy HP, speed and damage still come from the wave.
 
 The compiler selects regular enemies by tier and affinity or matching colour. An empty local pool borrows from neighbouring planes in wheel order. Rank 5 encounters use the same local rule within the five timed BST windows. Only the two astral titans qualify at minute 15. Three live specialists per role can act at once, including healers, shielders and summoners. Extra regulars chase. Each affiliated creature has summon weight 12, 8, 5, 2 or 1 by rank. After seven misses in one plane the next paid draw there restricts the pool to ranks 4 and 5. A qualifying draw resets that plane's counter, including duplicates.
 
@@ -56,7 +56,9 @@ English UI entries live in js/data/lang-en.js. The compiler walks display fields
 
 Run `npm run check:originality` before publishing. Whole-word names and the wider repository scan catch listed terms only. Review new names, artwork and permissions separately. Keep LICENSE, NOTICE, CREDITS.md, THIRD_PARTY and font notices together with the distribution. Preserve the visible README and Credits links. The local development server binds only to loopback and exposes the game files. The worker caches same-origin resources for subsequent offline launches.
 
-## Gothic catalog checks
+## Classic catalog checks
+
+The seventh file, [themes.json](../content/themes.json), supplies development rules to `node tools/catalog-report.mjs` in `npm run test`. The first creature type must be an allowed family for at least one constituent colour and must occur in the archetype. The report counts distinct primary types among the single-colour records. Each colour needs three or more. It checks names, titles, archetypes, types, keywords, flavour and silhouettes for forbidden vocabulary. Only Black and guilds that include Black can use horror imagery. Reserve vampires for Black alone (three maximum) and any gargoyle for a Colorless construct (one maximum).
 
 The 114 stable IDs cover 75 single-colour creatures, 34 members of ten guilds and five Colorless creatures. Fifteen starter lines and 13 bosses share the same summon and wave tables. All 45 spells keep their saved IDs and learning rules when their displayed names change. Older IDs may differ from their current labels.
 

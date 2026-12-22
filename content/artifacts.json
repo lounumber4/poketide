@@ -1,7 +1,7 @@
 [
   {
     "id": "phoenix-tithe",
-    "name": "Phoenix Tithe",
+    "name": "Plume of the Sunforge",
     "type": "artifact",
     "rarity": "legendary",
     "max": 3,
@@ -9,7 +9,7 @@
     "hook": "revive",
     "revive": 0.6,
     "desc": "Revive once with 60% HP. Each stack is one revive.",
-    "flavor": "A single feather pays the ferryman twice."
+    "flavor": "A coal sleeps at the heart of the feather."
   },
   {
     "id": "scholar-coil",
@@ -52,7 +52,7 @@
   },
   {
     "id": "racing-dial",
-    "name": "Dial of the Condemned",
+    "name": "Windrunner Dial",
     "type": "enchantment",
     "rarity": "epic",
     "max": 10,
@@ -60,7 +60,7 @@
       "atkSpd": 0.2
     },
     "desc": "+20% attack speed.",
-    "flavor": "The last hour runs twice as fast."
+    "flavor": "The east wind turns the minute hand."
   },
   {
     "id": "dawn-aperture",
@@ -90,7 +90,7 @@
   },
   {
     "id": "heart-tax",
-    "name": "Heart Tax",
+    "name": "Giant’s Wager",
     "type": "enchantment",
     "rarity": "rare",
     "max": 5,
@@ -99,7 +99,7 @@
       "hpPct": -0.1
     },
     "desc": "+30% damage, -10% max HP.",
-    "flavor": "The toll collector accepts only a heartbeat."
+    "flavor": "Strength for endurance. The giant always offers the same bargain."
   },
   {
     "id": "lead-gauntlet",
@@ -167,7 +167,7 @@
   },
   {
     "id": "fortune-kite",
-    "name": "Gallows Coin",
+    "name": "Coin of the North Star",
     "type": "enchantment",
     "rarity": "rare",
     "max": 10,
@@ -175,7 +175,7 @@
       "luck": 20
     },
     "desc": "+20 luck.",
-    "flavor": "The condemned see the same face on both sides."
+    "flavor": "Toss it at twilight and make a wish."
   },
   {
     "id": "quiet-pendulum",
@@ -205,7 +205,7 @@
   },
   {
     "id": "vein-chime",
-    "name": "Vein Chime",
+    "name": "Springwater Chime",
     "type": "enchantment",
     "rarity": "uncommon",
     "max": 10,
@@ -213,7 +213,7 @@
       "lifesteal": 0.01
     },
     "desc": "Recover 1% of damage credited to direct spell hits per stack, at most 4% of max HP per second. Pending healing is capped at 8% of max HP and is spent even at full HP. Damage over time, item damage and dashes do not contribute. Mercy Cup does not increase this healing.",
-    "flavor": "The note returns on the next pulse."
+    "flavor": "Each clear note returns a little strength."
   },
   {
     "id": "spring-vessel",
@@ -253,7 +253,7 @@
   },
   {
     "id": "lesson-knot",
-    "name": "Votive Knot",
+    "name": "Scholar’s Knot",
     "type": "relic",
     "rarity": "uncommon",
     "max": 10,
@@ -329,7 +329,7 @@
   },
   {
     "id": "kiln-bead",
-    "name": "Cinder Reliquary",
+    "name": "Cinder Pendant",
     "type": "relic",
     "rarity": "uncommon",
     "max": 10,
@@ -341,7 +341,7 @@
   },
   {
     "id": "mire-bead",
-    "name": "Reliquary of Rot",
+    "name": "Viper Pendant",
     "type": "artifact",
     "rarity": "uncommon",
     "max": 10,
@@ -349,11 +349,11 @@
       "poison": 0.05
     },
     "desc": "5% chance per stack on hit to add poison, up to 8 poison stacks. Applying poison refreshes its duration to 4 s.",
-    "flavor": "The bog gives its gifts slowly."
+    "flavor": "The fangs hold one drop of green venom."
   },
   {
     "id": "frost-bead",
-    "name": "Reliquary of Rime",
+    "name": "Rime Pendant",
     "type": "enchantment",
     "rarity": "uncommon",
     "max": 10,
@@ -372,7 +372,7 @@
     "stats": {
       "heal": 0.15
     },
-    "desc": "+15% healing per stack from healing effects from relics. Does not increase Vein Chime healing or HP regeneration.",
+    "desc": "+15% healing per stack from healing effects from relics. Does not increase Springwater Chime healing or HP regeneration.",
     "flavor": "A second sip is always sweeter."
   },
   {
@@ -467,7 +467,7 @@
   },
   {
     "id": "white-seal",
-    "name": "Seal of the Nave",
+    "name": "Seal of the Dawn Host",
     "type": "artifact",
     "rarity": "common",
     "max": 10,
@@ -527,7 +527,7 @@
   },
   {
     "id": "green-seal",
-    "name": "Seal of the Briar",
+    "name": "Seal of the Elder Oak",
     "type": "enchantment",
     "rarity": "common",
     "max": 10,
@@ -568,7 +568,7 @@
       "dmg": 0.03
     },
     "desc": "+30% White spell damage and +3% total damage.",
-    "flavor": "The temple bell hangs by one thread."
+    "flavor": "It ties the pennant to the longest lance."
   },
   {
     "id": "blue-knot",
@@ -743,7 +743,7 @@
   },
   {
     "id": "last-ribbon",
-    "name": "Final Ligature",
+    "name": "Sash of the Last Stand",
     "type": "relic",
     "rarity": "rare",
     "max": 1,
@@ -757,7 +757,7 @@
       "shards": 150
     },
     "desc": "15% chance to survive a lethal hit with 1 HP, once every 20 s.",
-    "flavor": "One more breath before the cord gives way."
+    "flavor": "One more turn of the silk buys one more breath."
   },
   {
     "id": "choice-comb",
@@ -813,7 +813,7 @@
   },
   {
     "id": "mint-phial",
-    "name": "Sanguine Phial",
+    "name": "Mountain Mint Phial",
     "type": "artifact",
     "rarity": "rare",
     "max": 3,
@@ -826,8 +826,8 @@
       "n": 25,
       "shards": 350
     },
-    "desc": "Heal 20% of max HP. New intervals are 30 s divided by your Sanguine Phial stacks. Adding a stack does not shorten an active interval.",
-    "flavor": "A pulse beats against the glass."
+    "desc": "Heal 20% of max HP. New intervals are 30 s divided by your Mountain Mint Phial stacks. Adding a stack does not shorten an active interval.",
+    "flavor": "A scent of snow lingers in the glass."
   },
   {
     "id": "uncut-shell",
@@ -947,7 +947,7 @@
   },
   {
     "id": "harvest-shroud",
-    "name": "Harvest Shroud",
+    "name": "Victory Mantle",
     "type": "enchantment",
     "rarity": "legendary",
     "max": 1,
@@ -962,11 +962,11 @@
       "shards": 1500
     },
     "desc": "+1% damage for every 100 knockouts, up to +30%.",
-    "flavor": "The cloth grows darker with each fallen foe."
+    "flavor": "After each battle the weaver adds a thread of gold."
   },
   {
     "id": "lucky-compass",
-    "name": "Compass of Avarice",
+    "name": "Compass of Plenty",
     "type": "relic",
     "rarity": "legendary",
     "max": 1,
@@ -980,7 +980,7 @@
       "shards": 1800
     },
     "desc": "+40% gold, +30 luck.",
-    "flavor": "The needle turns towards unburied gold."
+    "flavor": "The needle swings towards the richest vein."
   },
   {
     "id": "split-halo",

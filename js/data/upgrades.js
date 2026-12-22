@@ -3,7 +3,7 @@ G.Improvements = [
   {
     "id": "hp",
     "icon": "heart",
-    "name": G.L('text.c50045d82c'),
+    "name": G.L('text.97290eab6e'),
     "unit": G.L('text.8d8a8d85c7'),
     "max": 10,
     "base": 60,
@@ -12,7 +12,7 @@ G.Improvements = [
   {
     "id": "atk",
     "icon": "fist",
-    "name": G.L('text.3247e7d458'),
+    "name": G.L('text.87a12fb9eb'),
     "unit": G.L('text.a7ca08e865'),
     "max": 10,
     "base": 80,
@@ -21,7 +21,7 @@ G.Improvements = [
   {
     "id": "spd",
     "icon": "boot",
-    "name": G.L('text.f8be294527'),
+    "name": G.L('text.90ba5c3e96'),
     "unit": G.L('text.b8e1f27973'),
     "max": 8,
     "base": 70,
@@ -48,7 +48,7 @@ G.Improvements = [
   {
     "id": "regen",
     "icon": "sprout",
-    "name": G.L('text.fddf08f2fc'),
+    "name": G.L('text.0aace31dcf'),
     "unit": G.L('text.a5ad4afdbf'),
     "max": 5,
     "base": 120,
@@ -66,7 +66,7 @@ G.Improvements = [
   {
     "id": "xp",
     "icon": "book",
-    "name": G.L('text.cd68b8f872'),
+    "name": G.L('text.15c82aaed3'),
     "unit": G.L('text.f3b918fb3e'),
     "max": 8,
     "base": 100,
@@ -75,7 +75,7 @@ G.Improvements = [
   {
     "id": "coins",
     "icon": "coin",
-    "name": G.L('text.692280b6c2'),
+    "name": G.L('text.1741641b9a'),
     "unit": G.L('text.52f1da0ad9'),
     "max": 8,
     "base": 120,
@@ -93,7 +93,7 @@ G.Improvements = [
   {
     "id": "crit",
     "icon": "star",
-    "name": G.L('text.c88419a604'),
+    "name": G.L('text.bba8c8ed77'),
     "unit": G.L('text.15789ba304'),
     "max": 10,
     "base": 90,
@@ -120,7 +120,7 @@ G.Improvements = [
   {
     "id": "luck",
     "icon": "spark",
-    "name": G.L('text.6e9fce6bb4'),
+    "name": G.L('text.c085f7cd32'),
     "unit": G.L('text.744ac56e93'),
     "max": 6,
     "base": 140,
@@ -129,7 +129,7 @@ G.Improvements = [
   {
     "id": "skip",
     "icon": "flag",
-    "name": G.L('text.50ee1d21f2'),
+    "name": G.L('text.d3caeda3a7'),
     "unit": G.L('text.feb3889520'),
     "max": 5,
     "base": 80,
@@ -138,7 +138,7 @@ G.Improvements = [
   {
     "id": "choice4",
     "icon": "cards",
-    "name": G.L('text.7d3b0bc7d5'),
+    "name": G.L('text.9f42c6df85'),
     "unit": G.L('text.7520a88b88'),
     "max": 1,
     "base": 3000,
@@ -156,7 +156,7 @@ G.Improvements = [
   {
     "id": "archive",
     "icon": "vault",
-    "name": G.L('text.a6a0ba03dc'),
+    "name": G.L('text.e359a1d51e'),
     "unit": G.L('text.863b286195'),
     "max": 2,
     "base": 800,

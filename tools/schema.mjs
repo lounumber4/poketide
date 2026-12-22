@@ -48,7 +48,8 @@ export function load(){
   rows('planes',planes,(p,check,i)=>{
     check(ids.includes(p.color),'color')
     check(['forest','coast','rivers','garden','crater','ruins','snow','streets','courts'].includes(p.shape),'shape')
-    check(['ruin','reef','dead','basalt','briar'].includes(p.prop),'prop')
+    check(['ruin','reef','dead','basalt','tree'].includes(p.prop),'prop')
+    check(text(p.flavor),'flavor')
     for(const k of ['floor','dirt']) check(list(p[k],hex)&&p[k].length===3,k)
     for(const k of ['stone','grass','water','detail'])
       check(list(p.terrain?.[k],hex)&&p.terrain[k].length===3,'terrain.'+k)

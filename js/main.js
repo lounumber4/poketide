@@ -51,7 +51,7 @@ G.UI = (() => {
   function menu() {
     $('#field').hidden=true
     const p=page('menu',null,null)
-    element('small',p,'✦   FIVE COLOURS   ·   ONE RECKONING   ✦')
+    element('small',p,'✦   FIVE COLOURS   ·   ONE QUEST   ✦')
     element('h1',p,'ManaTide')
     const cast=element('div',p,null,'cast')
     for(const id of G.FIRST_PARTNER) portrait(cast,G.getCreature(id))
@@ -88,7 +88,7 @@ G.UI = (() => {
     button(grid,'✦ Draw lots',()=>planes(G.U.pick(G.STARTERS.filter(c=>!ids.includes(c.dex))).dex),'random')
     const owned=save.owned.filter(id=>!ids.includes(id)&&G.getCreature(id))
     if(owned.length){
-      element('h3',p,'Bound champions')
+      element('h3',p,'Allied champions')
       const extra=element('div',p,null,'grid')
       for(const id of owned) champion(extra,G.getCreature(id),()=>planes(id),true)
     }
@@ -109,6 +109,7 @@ G.UI = (() => {
       card.src='assets/regions/'+plane.id+'.png'
       b.disabled=!G.Regions.open(i)
       element('strong',b,plane.name)
+      element('span',b,plane.flavor)
       element('span',b,b.disabled?'Reach level '+G.Planes.unlockLevels[i]+' in '+G.Regions.ALL[i-1].name:'Enter')
     })
   }
@@ -128,7 +129,7 @@ G.UI = (() => {
       const id=select.value,guild=G.GUILD_BY[id]
       const rows=G.DEX.filter(c=>!id||c.colors.includes(id)||c.guild===id)
       tally.textContent=rows.filter(c=>save.owned.includes(c.dex)).length+' / '+rows.length+' unlocked'
-      note.textContent=guild?'“'+guild.motto+'” '+guild.mechanic:'Bind a champion through battle, ascension or summoning.'
+      note.textContent=guild?'“'+guild.motto+'” '+guild.mechanic:'Recruit champions through battle, ascension or summoning.'
       const frag=document.createDocumentFragment()
       for(const c of rows){
         const unlocked=save.owned.includes(c.dex)

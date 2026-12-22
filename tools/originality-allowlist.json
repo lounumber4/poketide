@@ -13,6 +13,7 @@
     "CODEX_M1_PROMPT.md",
     "CODEX_M2_PART1_PROMPT.md",
     "CODEX_M2_GOTHIC_PIVOT.md",
+    "CODEX_M2_CLASSIC_REBALANCE.md",
     "tools/denylist-gothic.txt"
   ],
   "exceptions": {

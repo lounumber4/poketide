@@ -126,12 +126,16 @@ G.Tiles = (() => {
         const dirt = dirtAt(lx, ly);
         if (dirt) dirtCount++;
         const pal = dirt ? C.dirt : C.floor;
-        // Smooth noise shading with per-pixel dithering.
-        const band = H(gx >> 3, gy >> 3, 11) * 0.98 + H(gx, gy, 12) * 0.22;
+        // Group light and shadow into patches that run across tile edges.
+        const band = H((gx+(gy>>1)) >> 4, gy >> 3, 11) * .74 + H(gx>>2,gy>>2,12) * .46;
         let col = pal[Math.min(pal.length - 1, Math.floor(band * pal.length / 1.2))];
         const r = H(gx, gy, 13);
-        if (r < 0.035) col = C.speck;
-        else if (r > 0.985) col = C.light;
+        if (r < 0.018) col = C.speck;
+        else if (r > 0.993) col = C.light;
+        if(C.id==='wilds' && !dirt && H((gx+gy)>>5,gy>>4,42)>.82){
+          const fleck=H(gx>>2,gy>>1,43);
+          if(fleck>.42)col=fleck>.92?C.grass[1]:C.light;
+        }
         // Staggered masonry, and veins of heat split by basalt.
         if (C.id==='plains' && dirt) {
           const joint=(gx+((gy>>3)&1)*7)&15;
@@ -157,7 +161,14 @@ G.Tiles = (() => {
 
     const d=H(tx,ty,14);
     const dx=ox+4+Math.floor(H(tx,ty,15)*8), dy=oy+4+Math.floor(H(tx,ty,16)*8);
-    if (d<.18 && (C.id==='tides'||C.id==='bog')) {
+    if(d<.12 && C.id==='tides' && !dirt){
+      for(let y=-3;y<=3;y++)for(let x=-4;x<=4;x++){
+        const r=x*x+2*y*y;
+        if(r<=18)P.set(dx+x,dy+y,r>11?C.light:y===-1?C.liqLight:C.liqDeep);
+      }
+      P.set(dx-2,dy-1,C.foam);
+      P.set(dx-1,dy-1,C.foam);
+    } else if (d<.22 && (C.id==='tides'||C.id==='bog')) {
       // Wet rock reflects horizontal streaks of sky. Mist lies lower over mud.
       const length=C.id==='bog'?8:5;
       for(let i=0;i<length;i++) P.set(dx-4+i,dy,C.light);
@@ -200,9 +211,10 @@ G.Tiles = (() => {
           else if (y === T - 1) col = C.wallFaceDark;
           else if (H(gx, gy, 22) < 0.08) col = C.wallFaceDark;
         } else {
-          // Dithered top surface.
-          col = C.wallTop[Math.floor(H(gx >> 1, gy >> 1, 23) * 2.2 + H(gx, gy, 24) * 0.8) % C.wallTop.length];
-          if (H(gx, gy, 25) < 0.05) col = C.wallLight;
+          // A few facets carry the light. Keep the interior quiet behind flyers.
+          const face=H((gx+((gy>>2)&1)*3)>>3,gy>>2,23);
+          col=C.wallTop[face<.38?0:face<.94?1:2];
+          if ((gy&3)===0 && H(gx>>2,gy,25)<.16) col=C.wallLight;
           // Edges: highlight the north and outline the sides.
           if (!n && y === 0) col = C.wallEdge;
           else if (!n && y === 1) col = C.wallLight;
@@ -314,9 +326,16 @@ G.Tiles = (() => {
             }
           }
         }
-        if(!hot) for(let x=2;x<30;x++) if(x%7) P.set(x,36-(x%3===0?0:2),glint);
+        if(!hot){
+          for(let x=2;x<30;x++) if(x%7) P.set(x,36-(x%3===0?0:2),glint);
+          for(const x of [6,10,22,25])for(let i=0;i<8;i++){
+            const u=x+Math.round(Math.sin(i*.65));
+            P.set(u,33-i,moss[2]);
+            if(i===4||i===6)P.set(u+1,33-i,glint);
+          }
+        }
       } else {
-        const roots=B.prop==='briar';
+        const roots=B.prop==='tree';
         function branch(x,y,u,v,width) {
           const n=Math.max(Math.abs(u-x),Math.abs(v-y));
           for(let i=0;i<=n;i++){
@@ -334,7 +353,7 @@ G.Tiles = (() => {
           branch(16+sign*9,h,16+sign*14,h-5,1);
           branch(15,13,16+sign*4,3,2);
           if(roots) for(let i=0;i<4;i++)
-            disc(P,16+sign*(3+i*2),7+i*3,5,(x,y)=>moss[H(x,y,4)<.28?2:x%4?1:0]);
+            disc(P,16+sign*(3+i*2),7+i*3+variant,5,(x,y)=>moss[H(x>>1,y>>1,4)<.22?2:x%6?1:0]);
         }
         if(!roots) {
           for(let y=27;y<38;y++) for(let x=4;x<12;x++)
@@ -369,6 +388,7 @@ G.Tiles = (() => {
             let c = k > 0.78 ? Gc[2] : k > 0.25 ? Gc[1] : Gc[0];
             if (pass === 0 && k <= 0.78) c = Gc[0];
             P.set(x, y, c);
+            if(B.id==='plains' && b%3===1 && k>.75)P.set(x+1,y,Gc[2]);
             if (i < hgt * 0.45) P.set(x + 1, y, k < 0.15 ? dark : Gc[0]);
           }
         }

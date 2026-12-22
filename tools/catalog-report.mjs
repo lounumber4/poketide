@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import themes from '../content/themes.json' with {type:'json'}
 import {load,pairs,roles} from './schema.mjs'
 import {pools} from './pools.mjs'
 
@@ -10,6 +11,44 @@ const mono=[...'WUBRG']
 const group=(rows,id)=>rows.filter(c=>c.colors.join('')===id)
 const count=(rows,keys,fn)=>keys.map(k=>k+'='+rows.filter(c=>fn(c)===k).length).join(' ')
 const byColor=(rows,keys)=>count(rows,keys,c=>c.colors.join(''))
+// Count each creature once, by its primary type. A second type or a word in
+// the flavour text cannot turn a single family into three signatures.
+function checkThemes(){
+  const totals={vampire:0,gargoyle:0}
+  const normalize=s=>s.toLowerCase().replace(/[^a-z]+/g,' ').trim()
+  for(const c of cast){
+    const rules=c.colors.map(id=>themes.colors[id])
+    const type=normalize(c.creatureTypes[0])
+    const tags=normalize(c.archetype).split(' ')
+    assert(rules.some(r=>r.allowed.includes(type))&&tags.includes(type),
+      '#'+c.dex+' invalid '+c.colors.join('')+' archetype '+c.archetype+' / '+type)
+    const words=normalize([c.name,c.title,c.archetype,...c.creatureTypes,...c.keywords,
+      c.flavor,c.art.silhouette].join(' ')).split(' ')
+    const mentions=term=>term.includes(' ')?words.join(' ').includes(term):
+      words.some(w=>w===term||w===term+'s'||term.length>=4&&w.includes(term))
+    const dark=c.colors.includes('B')
+    const forbidden=[...rules.flatMap(r=>r.forbidden),...dark?[]:themes.horror]
+    for(const term of forbidden){
+      if(term==='gargoyl'&&c.colors[0]==='C'&&c.creatureTypes.includes('Construct'))continue
+      assert(!mentions(term),'#'+c.dex+' '+c.name+' forbidden theme '+term)
+    }
+    for(const key of Object.keys(totals)){
+      if(mentions(key.slice(0,-1))){
+        assert(key==='vampire'?c.colors.join('')==='B':c.colors.join('')==='C',c.name+' misplaced '+key)
+        totals[key]++
+      }
+    }
+  }
+  for(const [key,n] of Object.entries(totals))assert(n<=themes.limits[key],key+' count '+n)
+  for(const id of Object.keys(themes.colors)){
+    const types=group(cast,id).map(c=>c.creatureTypes[0])
+    const unique=[...new Set(types)]
+    assert(unique.length>=themes.minimumSignatures,id+' needs more signature archetypes')
+    console.log('Theme '+id+' | '+unique.length+' families | '+count(types,unique,t=>t))
+  }
+  console.log('Theme limits | vampires '+totals.vampire+' | gargoyles '+totals.gargoyle)
+}
+checkThemes()
 function distance(a,b) {
   let row=Array.from({length:b.length+1},(_,i)=>i)
   for(const x of a){
@@ -39,11 +78,11 @@ assert.equal(new Set(cast.map(c=>canonical(c.name))).size,cast.length,'spacing o
 for(const [i,a] of cast.entries()) for(const b of cast.slice(i+1))
   assert(distance(a.name.toLowerCase(),b.name.toLowerCase())>2,a.name+' too close to '+b.name)
 console.log('Catalog | '+cast.length+' | '+byColor(cast,[...mono,'C']))
-range(group(cast,'C').length,5,6,'colorless')
-range(cast.filter(c=>c.guild).length,30,38,'guild total')
+assert.equal(group(cast,'C').length,5,'colorless')
+assert.equal(cast.filter(c=>c.guild).length,34,'guild total')
 for(const id of mono){
   const members=group(cast,id)
-  range(members.length,14,16,id)
+  assert.equal(members.length,15,id)
   range(members.filter(c=>c.boss).length,2,3,id+' bosses')
   for(const r of [1,2,3,4,5]) assert(members.some(c=>c.rarity===r),id+' missing rarity '+r)
   assert(members.some(c=>c.rarity===1&&c.role==='chase'),id+' needs swarmers')

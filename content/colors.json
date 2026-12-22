@@ -5,13 +5,13 @@
       "name": "White",
       "mana": "plains",
       "palette": {
-        "primary": "#e3c88e",
-        "secondary": "#947347",
-        "accent": "#fff9df",
-        "dark": "#252438"
+        "primary": "#ffe6a2",
+        "secondary": "#88704a",
+        "accent": "#fffbea",
+        "dark": "#293955"
       },
       "glyph": "✦",
-      "tagline": "Keep the vigil",
+      "tagline": "Stand in the light",
       "plane": "plains",
       "keywords": [
         "Vigilance",
@@ -19,7 +19,7 @@
       ],
       "strong": {
         "U": "Breakwaters contain the tide",
-        "B": "Holy light sears the restless dead"
+        "B": "Sunlight scatters the shadows"
       }
     },
     {
@@ -27,20 +27,20 @@
       "name": "Blue",
       "mana": "islands",
       "palette": {
-        "primary": "#66c6eb",
-        "secondary": "#354675",
-        "accent": "#c2fbff",
-        "dark": "#14192f"
+        "primary": "#66dbff",
+        "secondary": "#235caf",
+        "accent": "#b8ffff",
+        "dark": "#102657"
       },
       "glyph": "◈",
-      "tagline": "Bind the storm",
+      "tagline": "Chart the currents",
       "plane": "tides",
       "keywords": [
         "Flying",
         "Frost"
       ],
       "strong": {
-        "B": "Currents carry decay away",
+        "B": "Fresh currents flush the mire",
         "R": "Rain quenches embers"
       }
     },
@@ -49,10 +49,10 @@
       "name": "Black",
       "mana": "swamp",
       "palette": {
-        "primary": "#c095ec",
-        "secondary": "#82263d",
-        "accent": "#fff0d0",
-        "dark": "#211426"
+        "primary": "#ca9cff",
+        "secondary": "#792742",
+        "accent": "#ffefcb",
+        "dark": "#1c1329"
       },
       "glyph": "☾",
       "tagline": "Raise the fallen",
@@ -71,13 +71,13 @@
       "name": "Red",
       "mana": "mountain",
       "palette": {
-        "primary": "#ff8356",
-        "secondary": "#a83327",
-        "accent": "#ffe394",
-        "dark": "#301420"
+        "primary": "#ff9250",
+        "secondary": "#b52824",
+        "accent": "#ffe184",
+        "dark": "#351c24"
       },
       "glyph": "▲",
-      "tagline": "Stoke the furnace",
+      "tagline": "Ride the wildfire",
       "plane": "peaks",
       "keywords": [
         "Haste",
@@ -93,13 +93,13 @@
       "name": "Green",
       "mana": "forest",
       "palette": {
-        "primary": "#7ec77e",
-        "secondary": "#346447",
-        "accent": "#dcff81",
-        "dark": "#13241e"
+        "primary": "#89db75",
+        "secondary": "#187647",
+        "accent": "#ffdf77",
+        "dark": "#10352c"
       },
       "glyph": "♠",
-      "tagline": "Wake the ancient wood",
+      "tagline": "Call the wild host",
       "plane": "wilds",
       "keywords": [
         "Trample",
@@ -115,13 +115,13 @@
       "name": "Colorless",
       "mana": "aether",
       "palette": {
-        "primary": "#bfc6d9",
-        "secondary": "#56576e",
-        "accent": "#f4f6ff",
-        "dark": "#191922"
+        "primary": "#cdd6ed",
+        "secondary": "#535f85",
+        "accent": "#fffbef",
+        "dark": "#1c2239"
       },
       "glyph": "◇",
-      "tagline": "Unmake the heavens",
+      "tagline": "Align the stars",
       "plane": null,
       "keywords": [
         "Pierce"
@@ -132,62 +132,62 @@
   "guilds": [
     {
       "id": "WU",
-      "name": "Court of the Frozen Vigil",
-      "motto": "No ship passes the ice without our blessing.",
+      "name": "Court of the High Wind",
+      "motto": "Our watch begins above the clouds.",
       "mechanic": "Freeze lanes and restore health with each hit."
     },
     {
       "id": "UB",
-      "name": "Order of the Drowned",
-      "motto": "We take the breath the sea is owed.",
+      "name": "Blackwake Pilots",
+      "motto": "Every lost ship leaves a road beneath the sea.",
       "mechanic": "Slow a chain of targets and siphon life."
     },
     {
       "id": "BR",
-      "name": "Masque of the Pyre",
-      "motto": "Every sentence ends in fire.",
+      "name": "Legion of the Rift",
+      "motto": "We forge our crowns in the fire of conquest.",
       "mechanic": "Burn the crowd and finish wounded foes."
     },
     {
       "id": "RG",
-      "name": "Choir of the Fault",
-      "motto": "When stone breaks, the mountain sings.",
+      "name": "Warband of the Red Ridge",
+      "motto": "Our footfall brings the mountain down.",
       "mechanic": "Scatter the pack with burning knockback."
     },
     {
       "id": "GW",
-      "name": "Thorn Abbey",
-      "motto": "The roots keep watch beneath the tomb.",
+      "name": "Knights of the Golden Bough",
+      "motto": "The smallest seedling stands under our shield.",
       "mechanic": "Plant a healing ring that pushes foes back."
     },
     {
       "id": "WB",
-      "name": "Tribunal of Ash",
-      "motto": "The dead still owe a tithe.",
+      "name": "The Ivory Muster",
+      "motto": "A promise outlives the soldier who made it.",
       "mechanic": "Drain foes to raise a brief guard."
     },
     {
       "id": "UR",
-      "name": "Storm Crucible",
-      "motto": "Bind the storm in a blade of glass.",
+      "name": "League of the Thunderhead",
+      "motto": "Catch the lightning before it touches ground.",
       "mechanic": "Chill and burn along one line."
     },
     {
       "id": "BG",
-      "name": "Coven of the Black Harvest",
-      "motto": "The grave is fertile ground.",
+      "name": "Circle of the Black Reeds",
+      "motto": "One hidden root holds a thousand islands.",
       "mechanic": "Plant venom traps that feed their keeper."
     },
     {
       "id": "RW",
-      "name": "Order of the Burnt Standard",
-      "motto": "Our banner burns until the walls fall.",
+      "name": "Company of the Brass Sun",
+      "motto": "Shield to shield, we march at dawn.",
       "mechanic": "Rush through foes and mend on impact."
     },
     {
       "id": "GU",
-      "name": "Lodge of the Drowned Wood",
-      "motto": "The forest reaches below the tide.",
+      "name": "Keepers of the Kelpwood",
+      "motto": "Follow the rivers to the forest beneath the waves.",
       "mechanic": "Launch returning fronds with a chilling edge."
     }
   ]
