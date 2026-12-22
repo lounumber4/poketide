@@ -34,7 +34,9 @@ For sunlit art, `--exposure` (0.75–1.5) gives the centre of each sampled pixel
 
 Choose `--motion feathers` for wings trailing left, `spread` for high wings on both sides of a central head, `flight` for a low winged quadruped with a tail, or `necks` for three staggered heads with the tallest at centre. The wing offset diminishes at the shoulder. The outside heads lean against the middle head. Use `--motion standard` for a neutral pose.
 
-For swimmers, choose `--motion fin-left` for a fluke trailing on the left of the source pose or `--motion fin-right` for one below an extended arm on the right. The outer third of the tail rises and falls while the centre stays together. Both modes disable the alternating ground step. Check that the fluke clears the body at both extremes.
+For continuous bat wings or a winged cape, try `--motion membrane`. It samples each destination row back into the original wing so the web stays closed during a lift. Both tips move while the shoulders stay anchored. The usual step applies to grounded figures. Check the raised and lowered tips against the hands in Walk and Attack.
+
+For swimmers, choose `--motion fin-left` for a fluke trailing on the left of the source pose or `--motion fin-right` for one below an extended arm on the right. The outer third of the tail rises and falls while the centre stays together. Both modes disable the alternating ground step. On hovering figures the same motion can lift a trailing hem or a curl of mist. Check that the moving edge clears the body at both extremes.
 
 For a planted staff, shield or spear, use `--stride-range START STOP` to limit the ground step to the columns containing the feet. Count from zero at the left of the outlined pose and exclude the stop column. The default covers the full width. Check every Idle, Walk and Attack frame for seams after changing the framing.
 
@@ -51,7 +53,15 @@ Use [batch-status.json](../art-raw/batch-status.json) for progress across all 11
 
 On a quota error, stop generating, finish processing saved sources, record `quota-stopped` and the exact message in `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. To resume, open the last unfinished wave and compare its `remaining` list with the live art flags. Verify completed hashes against the manifest, process any pending source first and skip every approved creature. Continue the same wave in ascension order, preserving its original target, attempt counts and retry history. Mark it `complete` when nothing remains. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
 
-After building, run `node tools/white-roster.mjs` for the [White sheet](art/m2-wave1-white.png) or `node tools/blue-roster.mjs` for the [Blue sheet](art/m2-wave2-blue.png) in local Chrome. Review each colour together on all five planes. After Wave 2 the catalog has 33 bespoke creatures and 81 placeholders. Continue with Black (6 and 37–49), Red and Green, followed by guilds and Colorless.
+After building, run the matching command in local Chrome and review the whole colour on all five planes.
+
+|Wave|Roster|Command|
+|---|---|---|
+|1|[White](art/m2-wave1-white.png)|`node tools/white-roster.mjs`|
+|2|[Blue](art/m2-wave2-blue.png)|`node tools/blue-roster.mjs`|
+|3|[Black](art/m2-wave3-black.png)|`node tools/black-roster.mjs`|
+
+After Wave 3 the catalog has 47 bespoke creatures and 67 placeholders. Continue with Red (8 and 50–62) and Green, followed by guilds and Colorless.
 
 ## Pilot findings and evidence
 

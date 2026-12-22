@@ -280,16 +280,26 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
         def support(x):
             return sum(mask.getpixel((x, y)) > 0 for y in range(int(h*.78), h)), abs(x-w/2)
         split = min(range(w//3, 2*w//3+1), key=support)
-    for y in range(h):
+    membrane = motion == "membrane" and beat
+    for y in range(min(0, beat) if membrane else 0, h):
         offset = shift + round(lean * (h-1-y)/(h-1))
         for x in range(w):
-            color = src.getpixel((x, y))
+            sy = y
+            if membrane:
+                # Sample back from each destination row. Forward offsets leave
+                # slits where a raised, continuous wing meets the still torso.
+                span = max(0, 1 - min(x, w-1-x)/(.34*w))
+                taper = min(1, max(0, (.65-y/h)*4))
+                sy -= round(beat*span*taper)
+                if not 0 <= sy < h:
+                    continue
+            color = src.getpixel((x, sy))
             if color[3] == 0:
                 continue
             if erode and color != INK and (x*37 + y*71 + x*y*17) % 101 < erode * (1.25 - .7*y/h):
                 continue
             u, v = x - w//2 + offset, y - h - lift
-            if motion and beat:
+            if motion and beat and not membrane:
                 dx, dy = joint_offset(motion, beat, x, y, w, h)
                 u += dx
                 v += dy
@@ -481,7 +491,7 @@ def main():
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
     parser.add_argument("--frame", type=int)
     parser.add_argument("--subject-size", dest="subjectSize", type=int)
-    parser.add_argument("--motion", choices=["feathers", "flight", "spread", "necks", *FINS, "standard"])
+    parser.add_argument("--motion", choices=["feathers", "flight", "spread", "membrane", "necks", *FINS, "standard"])
     parser.add_argument("--exposure", type=float)
     parser.add_argument("--stride-range", dest="strideRange", nargs=2, type=int, metavar=("START", "STOP"))
     parser.add_argument("--palette-size", dest="paletteSize", type=int)

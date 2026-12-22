@@ -66,9 +66,10 @@ assert.deepEqual(cast.filter(c=>c.starter).map(c=>c.ascension),[
 ])
 assert.equal(spells.length,45)
 assert.equal(cast.filter(c=>c.boss).length,13)
-// Approved pilots and completed mono-White and mono-Blue rosters.
+// Approved pilots and completed mono-White, mono-Blue and mono-Black rosters.
 assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),
-  [1,2,3,4,5,7,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36])
+  [1,2,3,4,5,6,7,9,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,
+    37,38,39,40,41,42,43,44,45,46,47,48,49])
 for(const [keys,field,totals] of [
   [[1,2,3,4,5],'rarity',[18,22,27,34,13]],
   [[0,1,2,3,4,5],'tier',[17,22,16,12,26,21]],

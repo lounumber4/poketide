@@ -159,13 +159,13 @@ class Processor(unittest.TestCase):
                 self.assertEqual(sheet.height, 48)
                 return [sheet.crop((x, 0, x+48, 48)) for x in range(0, sheet.width, 48)]
         standard = frames()
-        for mode in ("feathers", "flight", "spread", "necks"):
+        for mode in ("feathers", "flight", "spread", "membrane", "necks"):
             self.run_cli("--dex", "17", "--motion", mode)
             current = frames()
             self.assertEqual(standard[0].tobytes(), current[0].tobytes())
             for index in (1, 3):
                 self.assertNotEqual(standard[index].tobytes(), current[index].tobytes())
-                if mode == "spread":
+                if mode in ("spread", "membrane"):
                     for wing in [(0, 0, 16, 36), (32, 0, 48, 36)]:
                         self.assertNotEqual(standard[index].crop(wing).tobytes(), current[index].crop(wing).tobytes())
                 feet = (0, 36, 48, 48)
@@ -178,6 +178,26 @@ class Processor(unittest.TestCase):
         self.assertEqual(standard[1].tobytes(), frames()[1].tobytes())
         self.run_cli("--dex", "17", "--exposure", "0", success=False)
         self.run_cli("--dex", "17", "--motion", "typo", success=False)
+
+    def test_membrane_lifts_both_tips_without_tearing(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((10, 10, 309, 229), "purple")
+        draw.rectangle((130, 200, 189, 309), "gold")
+        img.save(self.source)
+        self.run_cli("--dex", "17", "--subject-size", "30", "--motion", "membrane")
+        self.validate()
+        with Image.open(self.dest/"Idle.png") as sheet:
+            # Second frame lifts both tips with no horizontal lean.
+            lifted = sheet.crop((48, 0, 96, 48)).getchannel("A")
+            def column(x):
+                ys = [y for y in range(48) if lifted.getpixel((x, y))]
+                self.assertEqual(ys, list(range(min(ys), max(ys)+1)))
+                return min(ys)
+            for x in (10, 37):
+                self.assertLess(column(x), column(24))
+            for x in range(10, 38):
+                column(x)
 
     def test_fin_stroke_keeps_opposite_staff_and_centre_intact(self):
         for side in ("left", "right"):

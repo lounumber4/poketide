@@ -82,6 +82,47 @@
       "imagesGenerated": 15,
       "retries": 1,
       "quotaError": null
+    },
+    {
+      "wave": 3,
+      "group": "mono-Black",
+      "status": "complete",
+      "target": [
+        6,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "done": [
+        6,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49
+      ],
+      "remaining": [],
+      "imagesGenerated": 14,
+      "retries": 0,
+      "quotaError": null
     }
   ],
   "creatures": [
@@ -162,8 +203,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Abbot of Hollow Bones",
+      "archetype": "lich",
+      "ascension": [
+        5,
+        6,
+        37
+      ],
+      "stage": 2,
+      "size": "large",
+      "role": "zoner"
     },
     {
       "dex": 7,
@@ -708,8 +759,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "The Choir of Skulls",
+      "archetype": "lich",
+      "ascension": [
+        5,
+        6,
+        37
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "summoner"
     },
     {
       "dex": 38,
@@ -718,8 +779,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "The Restless Levy",
+      "archetype": "skeleton",
+      "ascension": [
+        38,
+        39,
+        40
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 39,
@@ -728,8 +799,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Bow of the Ossuary",
+      "archetype": "skeleton",
+      "ascension": [
+        38,
+        39,
+        40
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "ranged"
     },
     {
       "dex": 40,
@@ -738,8 +819,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Marshal of the Dead",
+      "archetype": "armoured death knight",
+      "ascension": [
+        38,
+        39,
+        40
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 41,
@@ -748,8 +839,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Shadow of the Heir",
+      "archetype": "shade",
+      "ascension": [
+        41,
+        42,
+        43
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "charger"
     },
     {
       "dex": 42,
@@ -758,8 +859,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Physician of the Court",
+      "archetype": "vampire",
+      "ascension": [
+        41,
+        42,
+        43
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "healer"
     },
     {
       "dex": 43,
@@ -768,8 +879,18 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "The Red Succession",
+      "archetype": "vampire",
+      "ascension": [
+        41,
+        42,
+        43
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 44,
@@ -778,8 +899,16 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "The Endless March",
+      "archetype": "zombie",
+      "ascension": [
+        44
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 45,
@@ -788,8 +917,16 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "The Burning Shroud",
+      "archetype": "wraith",
+      "ascension": [
+        45
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "bomber"
     },
     {
       "dex": 46,
@@ -798,8 +935,16 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Thief of Lanterns",
+      "archetype": "imp",
+      "ascension": [
+        46
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "jumper"
     },
     {
       "dex": 47,
@@ -808,8 +953,16 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Cantor of the Pit",
+      "archetype": "necromancer",
+      "ascension": [
+        47
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "summoner"
     },
     {
       "dex": 48,
@@ -818,8 +971,16 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "The Widow in Smoke",
+      "archetype": "banshee",
+      "ascension": [
+        48
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "zoner"
     },
     {
       "dex": 49,
@@ -828,8 +989,16 @@
       "colors": [
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 3,
+      "title": "Collector of Teeth",
+      "archetype": "demon",
+      "ascension": [
+        49
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "fan"
     },
     {
       "dex": 50,
@@ -1517,7 +1686,7 @@
     }
   ],
   "totals": {
-    "bespoke": 33,
-    "placeholder": 81
+    "bespoke": 47,
+    "placeholder": 67
   }
 }

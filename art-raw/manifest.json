@@ -2419,5 +2419,1247 @@
       "minMarginPx": 62,
       "notes": "The heavy coil, pale belly and bright open throat carry the pose. The fluke approaches the neck on the upstroke and the tusks simplify."
     }
+  },
+  {
+    "dex": 6,
+    "slug": "crypt-hierophant",
+    "name": "Crypt Hierophant",
+    "sourceFile": "art-raw/crypt-hierophant.png",
+    "promptFile": "art-raw/crypt-hierophant.prompt.txt",
+    "attempts": 1,
+    "sha256": "150de363a2051a9aeb63903470b370fbaa7a4ba2571634e0a0c683145a73d680",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.367,
+        0,
+        0.646,
+        0.286
+      ],
+      "subjectSize": 38,
+      "exposure": 1.12,
+      "details": {
+        "body": [
+          [
+            18,
+            5,
+            [
+              ".**#",
+              "#+##",
+              ".#*#",
+              "..#*"
+            ]
+          ],
+          [
+            19,
+            12,
+            [
+              ".+",
+              ".*",
+              "+*",
+              ".+"
+            ]
+          ],
+          [
+            30,
+            5,
+            [
+              ".+",
+              "+*",
+              ".+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            18,
+            [
+              "####",
+              "#+*#",
+              ".##..#",
+              ".....#"
+            ]
+          ],
+          [
+            23,
+            24,
+            [
+              "###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 103,
+      "notes": "The ring crozier and gold-edged stoles mark the second rank. Ink and violet accents restore the socket, chest flame and crystal. The narrow staff passes close to the hem."
+    }
+  },
+  {
+    "dex": 37,
+    "slug": "crypt-lich-sovereign",
+    "name": "Crypt Lich Sovereign",
+    "sourceFile": "art-raw/crypt-lich-sovereign.png",
+    "promptFile": "art-raw/crypt-lich-sovereign.prompt.txt",
+    "attempts": 1,
+    "sha256": "9f31bd3930ea0c224744327847b631e1341533bc8ea0fe020128a9ab02018ffb",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.405,
+        0,
+        0.719,
+        0.373
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.07,
+      "details": {
+        "body": [
+          [
+            21,
+            6,
+            [
+              "#+#",
+              "**#",
+              "#.#",
+              ".*"
+            ]
+          ],
+          [
+            15,
+            10,
+            [
+              "**.",
+              "#.#",
+              ".*"
+            ]
+          ],
+          [
+            25,
+            10,
+            [
+              "**",
+              "#.",
+              "**"
+            ]
+          ],
+          [
+            22,
+            13,
+            [
+              "+*",
+              "**",
+              "+*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            19,
+            [
+              "####..##",
+              "#+*#..##",
+              "##...#",
+              "....##"
+            ]
+          ],
+          [
+            22,
+            24,
+            [
+              ".####",
+              "..###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 28,
+      "notes": "The high crown, raised hand and double crescent give him a wider reach. Moving the full left edge keeps the cloak together. The shoulder skulls reduce to small ivory masks."
+    }
+  },
+  {
+    "dex": 38,
+    "slug": "barrow-skeleton",
+    "name": "Barrow Skeleton",
+    "sourceFile": "art-raw/barrow-skeleton.png",
+    "promptFile": "art-raw/barrow-skeleton.prompt.txt",
+    "attempts": 1,
+    "sha256": "f4d74e6faefa14b493187dee310174ff43b4e62abec26f3a8d1b10b1f9035a22",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.405,
+        0.028,
+        0.698,
+        0.345
+      ],
+      "subjectSize": 36,
+      "motion": "feathers",
+      "exposure": 1.05,
+      "details": {
+        "body": [
+          [
+            20,
+            4,
+            [
+              "###.",
+              "#*#.",
+              "**.#",
+              ".#*"
+            ]
+          ],
+          [
+            5,
+            13,
+            [
+              ".*.",
+              "***",
+              ".*.",
+              ".*.",
+              ".*."
+            ]
+          ],
+          [
+            32,
+            4,
+            [
+              ".*",
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            11,
+            [
+              "##..",
+              "##*#.",
+              ".##..#",
+              ".....#"
+            ]
+          ],
+          [
+            22,
+            18,
+            [
+              "#####",
+              ".*.*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 33
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 93,
+      "notes": "The round shield, streaming scarf and forward sword read in the chase. A few pale pixels recover the spearhead on the buckler. The rib gaps narrow."
+    }
+  },
+  {
+    "dex": 39,
+    "slug": "barrow-skeleton-archer",
+    "name": "Barrow Skeleton Archer",
+    "sourceFile": "art-raw/barrow-skeleton-archer.png",
+    "promptFile": "art-raw/barrow-skeleton-archer.prompt.txt",
+    "attempts": 1,
+    "sha256": "8c22bf8d453f616fc7a634ac34f3b58ad0a46244d14938888db408409b37c133",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.39,
+        0.123,
+        0.62,
+        0.366
+      ],
+      "subjectSize": 36,
+      "exposure": 1.12,
+      "strideRange": [
+        4,
+        31
+      ],
+      "details": {
+        "body": [
+          [
+            19,
+            8,
+            [
+              "**",
+              "#*",
+              "**"
+            ]
+          ],
+          [
+            21,
+            11,
+            [
+              "***********",
+              "##########"
+            ]
+          ],
+          [
+            11,
+            9,
+            [
+              ".*.",
+              "***",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            18,
+            15,
+            [
+              "###..#",
+              "##*#.#",
+              ".##..#",
+              "....#"
+            ]
+          ],
+          [
+            19,
+            20,
+            [
+              "****",
+              "####",
+              ".*.*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 57,
+      "notes": "The taut bow and bright green arrowhead stand clear. An ink line separates the arrow from the arm. Much of the string disappears outside the portrait."
+    }
+  },
+  {
+    "dex": 40,
+    "slug": "barrow-death-knight",
+    "name": "Barrow Death Knight",
+    "sourceFile": "art-raw/barrow-death-knight.png",
+    "promptFile": "art-raw/barrow-death-knight.prompt.txt",
+    "attempts": 1,
+    "sha256": "2d20b8e36ae6ce44bcae078415e2e246bda8572817ebf789414b77edf1f52d94",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.328,
+        0.012,
+        0.687,
+        0.396
+      ],
+      "subjectSize": 36,
+      "exposure": 1.22,
+      "strideRange": [
+        8,
+        31
+      ],
+      "details": {
+        "body": [
+          [
+            19,
+            7,
+            [
+              "###.",
+              "#.*#",
+              ".##.",
+              "..**"
+            ]
+          ],
+          [
+            13,
+            10,
+            [
+              ".*.",
+              "***",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            18,
+            [
+              "###...",
+              "#..*##",
+              ".#####",
+              "..*.*.",
+              "..###."
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 35
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 71,
+      "notes": "The horned helm and green-edged greatsword dominate the guard. The visor needs a bright glint. The rear boot passes in front of the cape."
+    }
+  },
+  {
+    "dex": 41,
+    "slug": "crimson-court-shade",
+    "name": "Crimson Court Shade",
+    "sourceFile": "art-raw/crimson-court-shade.png",
+    "promptFile": "art-raw/crimson-court-shade.prompt.txt",
+    "attempts": 1,
+    "sha256": "bf372cb73a4fea68198220a8f7906e609de75902c9eed3598fe77c064afdc1f0",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.378,
+        0.025,
+        0.726,
+        0.509
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.29,
+      "details": {
+        "body": [
+          [
+            21,
+            5,
+            [
+              ".###",
+              ".**#",
+              "###.",
+              ".#"
+            ]
+          ],
+          [
+            20,
+            10,
+            [
+              "*"
+            ]
+          ],
+          [
+            33,
+            10,
+            [
+              ".*",
+              "..*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            16,
+            [
+              "**"
+            ]
+          ],
+          [
+            18,
+            29,
+            [
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 28
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 34,
+      "notes": "A low diagonal charge with three curling trails. The claw tips and narrow eye light stay bright. The rear hand merges into the cloak at play size."
+    }
+  },
+  {
+    "dex": 42,
+    "slug": "crimson-court-vampire",
+    "name": "Crimson Court Vampire",
+    "sourceFile": "art-raw/crimson-court-vampire.png",
+    "promptFile": "art-raw/crimson-court-vampire.prompt.txt",
+    "attempts": 1,
+    "sha256": "b3a05ab4c4170b31e0b46fa8c651939cd6a83293635f1b7556f444401c18659f",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.355,
+        0,
+        0.757,
+        0.32
+      ],
+      "subjectSize": 39,
+      "exposure": 1.19,
+      "strideRange": [
+        6,
+        27
+      ],
+      "details": {
+        "body": [
+          [
+            19,
+            5,
+            [
+              ".##",
+              ".*"
+            ]
+          ],
+          [
+            27,
+            7,
+            [
+              "***.."
+            ]
+          ],
+          [
+            29,
+            10,
+            [
+              "*"
+            ]
+          ],
+          [
+            18,
+            11,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            13,
+            [
+              "##...",
+              "..##.",
+              "####.",
+              ".#*#"
+            ]
+          ],
+          [
+            26,
+            20,
+            [
+              "###",
+              ".*"
+            ]
+          ],
+          [
+            21,
+            29,
+            [
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 41
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 96,
+      "notes": "The raised chalice reads separately from the face. The silver streak and pointed collar carry into the portrait. The long skirt covers much of the step."
+    }
+  },
+  {
+    "dex": 43,
+    "slug": "crimson-vampire-queen",
+    "name": "Crimson Vampire Queen",
+    "sourceFile": "art-raw/crimson-vampire-queen.png",
+    "promptFile": "art-raw/crimson-vampire-queen.prompt.txt",
+    "attempts": 1,
+    "sha256": "e8bb71b0f80ff24fdb538f1211536e820e57444c9d237cde2a207ef074232406",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.374,
+        0,
+        0.665,
+        0.294
+      ],
+      "subjectSize": 37,
+      "motion": "membrane",
+      "exposure": 1.36,
+      "details": {
+        "body": [
+          [
+            19,
+            7,
+            [
+              ".##",
+              ".**"
+            ]
+          ],
+          [
+            28,
+            9,
+            [
+              "..***",
+              "**..",
+              ".###"
+            ]
+          ],
+          [
+            10,
+            18,
+            [
+              "**"
+            ]
+          ],
+          [
+            19,
+            2,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            24,
+            [
+              ".#",
+              "..##",
+              ".####",
+              "..#*#"
+            ]
+          ],
+          [
+            24,
+            29,
+            [
+              "###",
+              "*#"
+            ]
+          ],
+          [
+            22,
+            17,
+            [
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 54,
+      "notes": "The crown rises between two red wings. A pale line picks out the pointing hand against the right wing. The new membrane motion keeps the webbing continuous."
+    }
+  },
+  {
+    "dex": 44,
+    "slug": "marshland-zombie",
+    "name": "Marshland Zombie",
+    "sourceFile": "art-raw/marshland-zombie.png",
+    "promptFile": "art-raw/marshland-zombie.prompt.txt",
+    "attempts": 1,
+    "sha256": "de05470752100a14ad97899003d3f6bed22b62b11540677c5363fe4aa280718d",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.426,
+        0,
+        0.798,
+        0.407
+      ],
+      "subjectSize": 36,
+      "exposure": 1.21,
+      "details": {
+        "body": [
+          [
+            24,
+            5,
+            [
+              "#*#",
+              "..*",
+              ".##",
+              ".#*"
+            ]
+          ],
+          [
+            4,
+            17,
+            [
+              "**"
+            ]
+          ],
+          [
+            13,
+            13,
+            [
+              "!!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            12,
+            [
+              "###..",
+              "#*#..",
+              "###.."
+            ]
+          ],
+          [
+            24,
+            19,
+            [
+              ".*..*",
+              "#####",
+              "#*.*"
+            ]
+          ],
+          [
+            29,
+            13,
+            [
+              "#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 34
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 121,
+      "notes": "The high shoulder and reaching arm carry the shamble. The lowered hand nears the rear knee. Pale teeth and an eye glint bring the dark face forward."
+    }
+  },
+  {
+    "dex": 45,
+    "slug": "tallow-wraith",
+    "name": "Tallow Wraith",
+    "sourceFile": "art-raw/tallow-wraith.png",
+    "promptFile": "art-raw/tallow-wraith.prompt.txt",
+    "attempts": 1,
+    "sha256": "21cc9ff1fbd36950e71110851e9600970819e256efad699bf8480fe9cc2b8fe2",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.308,
+        0.124,
+        0.998,
+        0.417
+      ],
+      "subjectSize": 38,
+      "motion": "fin-left",
+      "exposure": 1,
+      "details": {
+        "body": [
+          [
+            13,
+            9,
+            [
+              "##.",
+              ".**",
+              "*#",
+              "*#",
+              ".#"
+            ]
+          ],
+          [
+            10,
+            14,
+            [
+              "**",
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            16,
+            [
+              "####",
+              ".#..#",
+              "..##"
+            ]
+          ],
+          [
+            27,
+            22,
+            [
+              "..##",
+              ".##",
+              ".##",
+              "##",
+              "#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 40,
+      "notes": "The green wick and curling shroud ends distinguish this tall hover. The hands blend into the light around the coal. Ink restores the mask."
+    }
+  },
+  {
+    "dex": 46,
+    "slug": "bogfire-imp",
+    "name": "Bogfire Imp",
+    "sourceFile": "art-raw/bogfire-imp.png",
+    "promptFile": "art-raw/bogfire-imp.prompt.txt",
+    "attempts": 1,
+    "sha256": "1c1626080b9fd2aa0a515c041b6c083f2f39b91d6201b713e352a753d2c2b3b6",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.502,
+        0.054,
+        0.778,
+        0.414
+      ],
+      "subjectSize": 36,
+      "motion": "feathers",
+      "exposure": 1.2,
+      "strideRange": [
+        5,
+        30
+      ],
+      "details": {
+        "body": [
+          [
+            23,
+            9,
+            [
+              "##.",
+              ".#*",
+              "..#",
+              ".*"
+            ]
+          ],
+          [
+            32,
+            20,
+            [
+              "#..",
+              "#.*",
+              "#*.",
+              "#.."
+            ]
+          ],
+          [
+            32,
+            17,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            19,
+            22,
+            [
+              "##....",
+              "..###.",
+              "..#..#",
+              "..#..#",
+              "...###"
+            ]
+          ],
+          [
+            22,
+            29,
+            [
+              ".*..*",
+              ".*#.*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 75,
+      "notes": "A tighter portrait crop removed a fleck of wing. The yellow lantern stays outside the stride. The curled tail tip touches the rear talons in the crouch."
+    }
+  },
+  {
+    "dex": 47,
+    "slug": "charnel-necromancer",
+    "name": "Charnel Necromancer",
+    "sourceFile": "art-raw/charnel-necromancer.png",
+    "promptFile": "art-raw/charnel-necromancer.prompt.txt",
+    "attempts": 1,
+    "sha256": "1127ce65c8c5eaae4c7c075a8f191949b4b8f4a6b812137791605ecddc5c4044",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.315,
+        0.138,
+        0.641,
+        0.448
+      ],
+      "subjectSize": 37,
+      "exposure": 1.18,
+      "strideRange": [
+        15,
+        29
+      ],
+      "details": {
+        "body": [
+          [
+            18,
+            9,
+            [
+              "##",
+              "#*",
+              ".#",
+              "*.",
+              "*."
+            ]
+          ],
+          [
+            4,
+            3,
+            [
+              "#...#",
+              ".*.*",
+              "..#"
+            ]
+          ],
+          [
+            17,
+            17,
+            [
+              "+"
+            ]
+          ],
+          [
+            32,
+            4,
+            [
+              ".#.",
+              "*#*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            10,
+            [
+              "####",
+              "#*#.",
+              "##"
+            ]
+          ],
+          [
+            24,
+            15,
+            [
+              "###",
+              ".##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 117,
+      "notes": "The ram skull staff stays clear of the step. The rear boot is planted. The raised bones read as one large hand after reduction."
+    }
+  },
+  {
+    "dex": 48,
+    "slug": "fenmist-banshee",
+    "name": "Fenmist Banshee",
+    "sourceFile": "art-raw/fenmist-banshee.png",
+    "promptFile": "art-raw/fenmist-banshee.prompt.txt",
+    "attempts": 1,
+    "sha256": "8b04cbbf44645690888cdf015f3fcae3bdac8a13d7e1b5359e4b71b31c3f0c59",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.49,
+        0,
+        0.754,
+        0.31
+      ],
+      "subjectSize": 36,
+      "motion": "fin-left",
+      "exposure": 1.09,
+      "details": {
+        "body": [
+          [
+            23,
+            3,
+            [
+              "##",
+              ".*#",
+              "..#",
+              "..*"
+            ]
+          ],
+          [
+            23,
+            10,
+            [
+              "*"
+            ]
+          ],
+          [
+            31,
+            14,
+            [
+              "**"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            10,
+            [
+              ".###",
+              "##**#"
+            ]
+          ],
+          [
+            27,
+            14,
+            [
+              ".##",
+              ".##",
+              "###",
+              ".##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 34
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 79,
+      "notes": "The swept veil and open spiral of mist move together. Ink keeps the mouth open in the portrait. Pale fingers merge at 48 px."
+    }
+  },
+  {
+    "dex": 49,
+    "slug": "ossuary-demon",
+    "name": "Ossuary Demon",
+    "sourceFile": "art-raw/ossuary-demon.png",
+    "promptFile": "art-raw/ossuary-demon.prompt.txt",
+    "attempts": 1,
+    "sha256": "abe740006bfd126a7a8b4531b17709aa56f28cfe7dd6d98f07cc73c79a0ee801",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.345,
+        0.12,
+        0.75,
+        0.593
+      ],
+      "subjectSize": 36,
+      "motion": "membrane",
+      "exposure": 1.24,
+      "details": {
+        "body": [
+          [
+            20,
+            9,
+            [
+              "##..",
+              "#!##",
+              ".##*",
+              "*##.",
+              "#**."
+            ]
+          ],
+          [
+            30,
+            12,
+            [
+              "..#..",
+              "..#.#",
+              ".#.#."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            14,
+            [
+              "####..",
+              ".#!!##",
+              "..##..",
+              "...*.*",
+              "...*.#",
+              "..####"
+            ]
+          ],
+          [
+            24,
+            21,
+            [
+              "*##..",
+              "*#..*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 33
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 71,
+      "notes": "The curled horns and talons frame the snarl. Ink separates the raised claws and picks out the eye. The necklace reads as an ivory band in motion."
+    }
   }
 ]

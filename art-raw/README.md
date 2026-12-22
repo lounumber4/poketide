@@ -2,6 +2,37 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 3 · Mono-Black
+
+On 22 December 2026 I generated 14 individual images with the built-in image_gen tool. I accepted the first image for every creature. There were no retries, quota errors or rate limits. I reviewed the five pilots, the White and Blue sheets and the Crypt Lich strips before starting. I checked each earlier stage at source and play size before requesting the next. The [Black roster](../docs/art/m2-wave3-black.png) includes the original Crypt Lich and all 14 new forms.
+
+The [tracker](batch-status.json) lists 47 bespoke creatures and 67 placeholders. The [manifest](manifest.json) records source hashes, processor settings and review notes for the three waves. Each name links to its original image and each title to the exact prompt.
+
+|Dex|Name · title|Archetype|Line · stage|Size|Role|Attempts|Subject limit|Review|
+|---:|---|---|---|---|---|---:|---:|---|
+|6|[Crypt Hierophant](crypt-hierophant.png) · [Abbot of Hollow Bones](crypt-hierophant.prompt.txt)|lich|5 → 6 → 37 · 2/3|large|zoner|1|38 px|The ring crozier and gold-edged stoles mark the second rank. Ink and violet accents restore the socket, chest flame and crystal. The narrow staff passes close to the hem.|
+|37|[Crypt Lich Sovereign](crypt-lich-sovereign.png) · [The Choir of Skulls](crypt-lich-sovereign.prompt.txt)|lich|5 → 6 → 37 · 3/3|large|summoner|1|36 px|The high crown, raised hand and double crescent give him a wider reach. Moving the full left edge keeps the cloak together. The shoulder skulls reduce to small ivory masks.|
+|38|[Barrow Skeleton](barrow-skeleton.png) · [The Restless Levy](barrow-skeleton.prompt.txt)|skeleton|38 → 39 → 40 · 1/3|small|chase|1|36 px|The round shield, streaming scarf and forward sword read in the chase. A few pale pixels recover the spearhead on the buckler. The rib gaps narrow.|
+|39|[Barrow Skeleton Archer](barrow-skeleton-archer.png) · [Bow of the Ossuary](barrow-skeleton-archer.prompt.txt)|skeleton|38 → 39 → 40 · 2/3|small|ranged|1|36 px|The taut bow and bright green arrowhead stand clear. An ink line separates the arrow from the arm. Much of the string disappears outside the portrait.|
+|40|[Barrow Death Knight](barrow-death-knight.png) · [Marshal of the Dead](barrow-death-knight.prompt.txt)|armoured death knight|38 → 39 → 40 · 3/3|large|tank|1|36 px|The horned helm and green-edged greatsword dominate the guard. The visor needs a bright glint. The rear boot passes in front of the cape.|
+|41|[Crimson Court Shade](crimson-court-shade.png) · [Shadow of the Heir](crimson-court-shade.prompt.txt)|shade|41 → 42 → 43 · 1/3|small|charger|1|36 px|A low diagonal charge with three curling trails. The claw tips and narrow eye light stay bright. The rear hand merges into the cloak at play size.|
+|42|[Crimson Court Vampire](crimson-court-vampire.png) · [Physician of the Court](crimson-court-vampire.prompt.txt)|vampire|41 → 42 → 43 · 2/3|small|healer|1|39 px|The raised chalice reads separately from the face. The silver streak and pointed collar carry into the portrait. The long skirt covers much of the step.|
+|43|[Crimson Vampire Queen](crimson-vampire-queen.png) · [The Red Succession](crimson-vampire-queen.prompt.txt)|vampire|41 → 42 → 43 · 3/3|large|beamer|1|37 px|The crown rises between two red wings. A pale line picks out the pointing hand against the right wing. The new membrane motion keeps the webbing continuous.|
+|44|[Marshland Zombie](marshland-zombie.png) · [The Endless March](marshland-zombie.prompt.txt)|zombie|Solo · 1/1|small|chase|1|36 px|The high shoulder and reaching arm carry the shamble. The lowered hand nears the rear knee. Pale teeth and an eye glint bring the dark face forward.|
+|45|[Tallow Wraith](tallow-wraith.png) · [The Burning Shroud](tallow-wraith.prompt.txt)|wraith|Solo · 1/1|small|bomber|1|38 px|The green wick and curling shroud ends distinguish this tall hover. The hands blend into the light around the coal. Ink restores the mask.|
+|46|[Bogfire Imp](bogfire-imp.png) · [Thief of Lanterns](bogfire-imp.prompt.txt)|imp|Solo · 1/1|small|jumper|1|36 px|A tighter portrait crop removed a fleck of wing. The yellow lantern stays outside the stride. The curled tail tip touches the rear talons in the crouch.|
+|47|[Charnel Necromancer](charnel-necromancer.png) · [Cantor of the Pit](charnel-necromancer.prompt.txt)|necromancer|Solo · 1/1|large|summoner|1|37 px|The ram skull staff stays clear of the step. The rear boot is planted. The raised bones read as one large hand after reduction.|
+|48|[Fenmist Banshee](fenmist-banshee.png) · [The Widow in Smoke](fenmist-banshee.prompt.txt)|banshee|Solo · 1/1|large|zoner|1|36 px|The swept veil and open spiral of mist move together. Ink keeps the mouth open in the portrait. Pale fingers merge at 48 px.|
+|49|[Ossuary Demon](ossuary-demon.png) · [Collector of Teeth](ossuary-demon.prompt.txt)|demon|Solo · 1/1|large|fan|1|36 px|The curled horns and talons frame the snarl. Ink separates the raised claws and picks out the eye. The necklace reads as an ivory band in motion.|
+
+**Source review.** Each 1254 × 1254 image contains one complete right-facing creature without text, scenery, ground or cast shadow. The Sovereign had the closest margin at 28 px on the left. The magenta fields varied slightly from #FF00FF. I checked two bright violets against the Vampire's cape and the Demon's highlights. Clearing the colour under the transparent background after keying left all 14 reduced bodies and portraits byte-identical.
+
+**Readability.** The Hierophant and Sovereign reached at least 4.81:1 on Sunlit Plains and 5.66:1 on Dreadmire Swamp in the early contrast check. On the Plains I raised the Queen from 3.22:1 to 4.25:1. The Shade set the minimum for the new art at 3.93:1 on the Plains and 4.63:1 in the Swamp. I reviewed every strip at native size and 4×. The wine-red scarves and pale metal tie the Barrow forms together. The high collar, gold trim and red jewel carry from the Shade into the two court portraits.
+
+**Motion and play.** The spread motion opened gaps in the Queen's winged cape. The new optional membrane motion keeps the web together on the Queen and Demon. Smaller motions lift trailing cloth and mist. The attack arc follows each lunge, but the grip and weapon angle stay fixed. I checked all 15 forms in staged desktop and touch-emulated Chrome battles on every plane. The gold ring and arrow remained visible. White casts can cross a crown and the two red gowns can overlap in a crowd.
+
+**Integration.** Two isolated runs reproduced all 282 bespoke runtime PNGs byte for byte. Only art fields changed in the creature records. The catalog checks the exact 47 approved dex IDs. The originality scan skips the untracked Wave 3 brief alongside the earlier briefs. All accepted prompts and game content remain in scope.
+
 ## Wave 2 · Mono-Blue
 
 On 22 December 2026 I used the built-in image_gen tool for 15 individual images. I accepted 14 sources and hit no quota or rate limit. I checked the five pilots and the White sheet first, then reviewed each earlier form at full and play size before requesting its successor. Azure Sphinx keeps the original pilot pose. The [Blue roster](../docs/art/m2-wave2-blue.png) includes all 15 forms.
