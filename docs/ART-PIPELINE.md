@@ -65,7 +65,7 @@ Use `--motion scuttle` with three leg splits for alternating rows of spider legs
 
 Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count every returned image in `imagesGenerated`, including replacements. Include requests that produced no image in the attempt count and record the reason for each retry. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
 
-For Waves 5b and 6, wait 15 seconds after a transient per-minute throttle and retry the same request up to three times per creature. Allow at least five seconds before the next creature after a throttle. Log each failure and retry in the raw log. Count these in `throttleRetries` separately from the single targeted quality retry allowed per creature.
+For Waves 5b, 6 and 7, wait 15 seconds after a transient per-minute throttle and retry the same request up to three times per creature. Allow at least five seconds before the next creature after a throttle. Log each failure and retry in the raw log. Count these in `throttleRetries` separately from the single targeted quality retry allowed per creature.
 
 Stop on a hard quota, a wait measured in minutes or hours, or three failed retries on one creature. Finish processing saved sources, record `quota-stopped` and copy the exact message into `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. When resuming, compare the pending IDs with the live art flags and later waves. Verify completed hashes, process any pending source first and skip approved creatures. Preserve the earlier record when appending a continuation. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
 
@@ -80,10 +80,13 @@ After building, run the matching command in local Chrome and review the whole co
 |5|Green, 5 of 15 at the first stop|See Wave 5b for the current sheet|
 |5b|[Green, 15 of 15](art/m2-wave5-green.png)|`node tools/green-roster.mjs`|
 |6|[Allied Guilds, 19 of 19](art/m2-wave6-allied-guilds.png)|`node tools/allied-guilds-roster.mjs`|
+|7|[Enemy Guilds, 15 of 15](art/m2-wave7-enemy-guilds.png)|`node tools/enemy-guilds-roster.mjs`|
 
 Wave 5 added #10 and #63–65 before a throttle at #66. Wave 5b finished #66–75. The Green sheet includes Emerald Hydra (#9) and checks for 15 entries with zero placeholder labels. All five mono-colour rosters are complete.
 
-Wave 6 added the 19 standalone forms from Skycourt Knight (#76) through Goldleaf Unicorn (#94). The roster checks the five pairs (WU, UB, BR, RG and GW), 19 badges, 57 decoded images and zero placeholder labels. Of 114 creatures, 94 have bespoke art. The 15 Enemy Guilds members and five Colorless creatures still use placeholders.
+Wave 6 added the 19 standalone forms from Skycourt Knight (#76) through Goldleaf Unicorn (#94). The roster checks the five pairs (WU, UB, BR, RG and GW), 19 badges, 57 decoded images and zero placeholder labels.
+
+Wave 7 added Pale War Cleric (#95) through Kelp Hydra (#109). The roster checks three standalone forms in each of WB, UR, BG, RW and GU, 15 badges, 45 decoded images and zero placeholder labels. All 34 guild members now have bespoke art. The five Colorless creatures (#110–114) are the only placeholders left in the catalog of 114.
 
 ## Pilot findings and evidence
 

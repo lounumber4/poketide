@@ -3758,5 +3758,605 @@
     "dex": 94,
     "path": "assets/creatures/94/portrait.png",
     "sha256": "c255c2dddc736c9e114459e6b60f6c87763236cf7c299443a422b4546a9792e0"
+  },
+  {
+    "dex": 95,
+    "path": "art-raw/pale-war-cleric.png",
+    "sha256": "005c0f64f1245729119423dbfa895204f9b5355a4063ab184724f5e6fa61036d"
+  },
+  {
+    "dex": 95,
+    "path": "art-raw/pale-war-cleric.prompt.txt",
+    "sha256": "f94c01667dad63fe3d1b1690a51b0964e6c2ee0d99fe1e489686edb930e3da04"
+  },
+  {
+    "dex": 95,
+    "path": "assets/creatures/95/Idle.png",
+    "sha256": "e0d95a0e0c191d5233b90e38bf1afbe6cd2ae47dfe7c22fc29df6248c0256fca"
+  },
+  {
+    "dex": 95,
+    "path": "assets/creatures/95/Walk.png",
+    "sha256": "c498530ba33ccadf94e4708e7913020e5f4e7eebd3c5b9233c0b2b5f8bc106f1"
+  },
+  {
+    "dex": 95,
+    "path": "assets/creatures/95/Attack.png",
+    "sha256": "4df8a9158684440de7e7e05a4ef4ab43362513c941cd916e7f16a2d19e6e8238"
+  },
+  {
+    "dex": 95,
+    "path": "assets/creatures/95/Hurt.png",
+    "sha256": "955be5d691f94fa73ccf4d23dc73183caf54a81fed72a202591ad8e39dfcb551"
+  },
+  {
+    "dex": 95,
+    "path": "assets/creatures/95/Faint.png",
+    "sha256": "0cfc2a2a4ba1bdd839385a94373cced3e10d694dfb85ee8052821cfeee907e4c"
+  },
+  {
+    "dex": 95,
+    "path": "assets/creatures/95/portrait.png",
+    "sha256": "8ede5709258566860252edf2e9ffb28782babbec26a6715c0794ce1b6a69a2c8"
+  },
+  {
+    "dex": 96,
+    "path": "art-raw/angel-of-the-scales.png",
+    "sha256": "8d7a1c43407b0a389c7c49b9d9e6efc5107e41a6b0390c2a6bdf0746894a88fb"
+  },
+  {
+    "dex": 96,
+    "path": "art-raw/angel-of-the-scales.prompt.txt",
+    "sha256": "c2822f16366795bfa817cf1f047e6375234ccf53a9871bcbc3ae2af8308a97e9"
+  },
+  {
+    "dex": 96,
+    "path": "assets/creatures/96/Idle.png",
+    "sha256": "667d4fff82f8600d0789f188341ffd2dec1e5a92a073fcb4ccadfb83916f021f"
+  },
+  {
+    "dex": 96,
+    "path": "assets/creatures/96/Walk.png",
+    "sha256": "f204377dfd3489c343616955ecb2fa5a01382231d686181d38e469d34e0c82c9"
+  },
+  {
+    "dex": 96,
+    "path": "assets/creatures/96/Attack.png",
+    "sha256": "b5aa21e8c2ff8edb20115543140540f7bad891f2c9eba5f4acd285f29d6396bb"
+  },
+  {
+    "dex": 96,
+    "path": "assets/creatures/96/Hurt.png",
+    "sha256": "e22b678f3e83dc04456106c3c6b60d7a5cd9dc6d18e23cb61bf224985ab69904"
+  },
+  {
+    "dex": 96,
+    "path": "assets/creatures/96/Faint.png",
+    "sha256": "4deb28f95636777cc6dbcffa237e0d72e7f7e894cbd97224ed8dfc9eca986a6d"
+  },
+  {
+    "dex": 96,
+    "path": "assets/creatures/96/portrait.png",
+    "sha256": "59e70f9b6ea5c49e2f6f23d30dd3df1825e196a69cc04a7c1cfad8fb48c5f27a"
+  },
+  {
+    "dex": 97,
+    "path": "art-raw/onyxguard-knight.png",
+    "sha256": "bad1eb4451b3b1a8736636f0f58019de2ff56ae48eff4b47a0694516ef8fcf4d"
+  },
+  {
+    "dex": 97,
+    "path": "art-raw/onyxguard-knight.prompt.txt",
+    "sha256": "bcf326aa837cbf6ce845dd0957d9891ebc790eb26702fd5862d63e17b9ed8464"
+  },
+  {
+    "dex": 97,
+    "path": "assets/creatures/97/Idle.png",
+    "sha256": "f8da66e4118959750bc5ae4f199a862656227b641632f0b5571c6a8e74a37ec8"
+  },
+  {
+    "dex": 97,
+    "path": "assets/creatures/97/Walk.png",
+    "sha256": "30b40880e498ad757d6ec0477cc8522458b6b431c2b585dae4e7701550aa7738"
+  },
+  {
+    "dex": 97,
+    "path": "assets/creatures/97/Attack.png",
+    "sha256": "49d1f4c9581a5e53aa30d0f126a57d667487e1f2521166222244af2e17a660cd"
+  },
+  {
+    "dex": 97,
+    "path": "assets/creatures/97/Hurt.png",
+    "sha256": "4f1209f828903924fbec74249b69da16a246eef7e9b82927346fcba093104be6"
+  },
+  {
+    "dex": 97,
+    "path": "assets/creatures/97/Faint.png",
+    "sha256": "8a30e6adf154aab2924d54318629f3c2cae73ddf14264caf6d481347aa9ab505"
+  },
+  {
+    "dex": 97,
+    "path": "assets/creatures/97/portrait.png",
+    "sha256": "81f99961aed1bc7c1b3a601b2c02dcd462748cd4fe5de61bd525121eb2923e40"
+  },
+  {
+    "dex": 98,
+    "path": "art-raw/thundercoil-djinn.png",
+    "sha256": "9dca041ac0a948e2e932356cb1c6c4facb5aa1c632522c9932079621f8ce2bae"
+  },
+  {
+    "dex": 98,
+    "path": "art-raw/thundercoil-djinn.prompt.txt",
+    "sha256": "d29304581c62072010b6b84960b2e9acdf5799c93a0a7fe4ff0591be70554821"
+  },
+  {
+    "dex": 98,
+    "path": "assets/creatures/98/Idle.png",
+    "sha256": "f82ed342bc55eb7791bea34f23b74b2278d08cc52980c51f952f30186bbcf4a1"
+  },
+  {
+    "dex": 98,
+    "path": "assets/creatures/98/Walk.png",
+    "sha256": "ea3e6e48224b42f7dd93d046d6b76ddb3e7731eac89110424d02c05ddbc75005"
+  },
+  {
+    "dex": 98,
+    "path": "assets/creatures/98/Attack.png",
+    "sha256": "5f8f882a5e088069ab027a5bcf84998eb7428823b916e756aaf6fe0f313d92a6"
+  },
+  {
+    "dex": 98,
+    "path": "assets/creatures/98/Hurt.png",
+    "sha256": "5daf7e682d64aefbb870b4ba616455f172fbf4d7e771f2db0452576ca29f6898"
+  },
+  {
+    "dex": 98,
+    "path": "assets/creatures/98/Faint.png",
+    "sha256": "45abecb9a005b5999722d3e2e753a26e84f13d37620efc977bbaf399a7425a67"
+  },
+  {
+    "dex": 98,
+    "path": "assets/creatures/98/portrait.png",
+    "sha256": "cc87ce4b29b9d36d7db028c62b1bb905496f1b3f86fa338a41546f492d7259d7"
+  },
+  {
+    "dex": 99,
+    "path": "art-raw/fulgurite-drake.png",
+    "sha256": "976aebbfeae2be4a775b927ea8f45bc0a9a85e58ae21ef34fb3485039818ce9f"
+  },
+  {
+    "dex": 99,
+    "path": "art-raw/fulgurite-drake.prompt.txt",
+    "sha256": "c40205dd5389c5181a05a4eac742b3baac8037db0979f63a6951c9da9ae72b40"
+  },
+  {
+    "dex": 99,
+    "path": "assets/creatures/99/Idle.png",
+    "sha256": "d2bbae9f97f67f3cf7d77b59dfabd24ea552a401bbade44c083acbe9c61d4d5e"
+  },
+  {
+    "dex": 99,
+    "path": "assets/creatures/99/Walk.png",
+    "sha256": "8372191bad50bff34e70205533e532dc9e4e7eb6288b817087fcca45e05d05d3"
+  },
+  {
+    "dex": 99,
+    "path": "assets/creatures/99/Attack.png",
+    "sha256": "9dfdeebbe948c1a8e762ef3b676830eeea078159b58709e834c8e53b0f5da96c"
+  },
+  {
+    "dex": 99,
+    "path": "assets/creatures/99/Hurt.png",
+    "sha256": "ae8f99d1d91a6e55796905d2bc397932587410b82bafc66ab994a4955fa93ed0"
+  },
+  {
+    "dex": 99,
+    "path": "assets/creatures/99/Faint.png",
+    "sha256": "a0a1491013a62871c31acc615f06596af32bd702dc23a3de7be228090798919b"
+  },
+  {
+    "dex": 99,
+    "path": "assets/creatures/99/portrait.png",
+    "sha256": "0dae3c09895282fbca81670b12b5120693884c0f275d5588c64859a33c12f438"
+  },
+  {
+    "dex": 100,
+    "path": "art-raw/arcflash-wizard.png",
+    "sha256": "b21fea6a9ab3c7c484f406eea2525feac06f03f89776b49661bf629e82c0a0f3"
+  },
+  {
+    "dex": 100,
+    "path": "art-raw/arcflash-wizard.prompt.txt",
+    "sha256": "0ec0e7a6b2f561a8b3cb9f49256db2bfac0369729724dd1da80cca8ca130bb8e"
+  },
+  {
+    "dex": 100,
+    "path": "assets/creatures/100/Idle.png",
+    "sha256": "b72e2cc87dafe27f0161d540ae151da8b876f462e93b1c82826b64945f3fe661"
+  },
+  {
+    "dex": 100,
+    "path": "assets/creatures/100/Walk.png",
+    "sha256": "55b70480129bc30c5def94d958c47de341339032e89738f3f6f5279ca9829250"
+  },
+  {
+    "dex": 100,
+    "path": "assets/creatures/100/Attack.png",
+    "sha256": "7d7dac02f59bb5c9b844de79303437cc3f314be903656310b8f4ab7ce963f5a4"
+  },
+  {
+    "dex": 100,
+    "path": "assets/creatures/100/Hurt.png",
+    "sha256": "ce348bfb7df82b16311408253da4f44c31265ba088f079bb6e1e71e6e08bf88a"
+  },
+  {
+    "dex": 100,
+    "path": "assets/creatures/100/Faint.png",
+    "sha256": "1065937d3bea84757fd6975b0b2462ce99012f6239adcd2825a2d5461cc83727"
+  },
+  {
+    "dex": 100,
+    "path": "assets/creatures/100/portrait.png",
+    "sha256": "260a8266ed4658a05fcc8a44ea5d21f78864142a71ae226f7505ad86a8da945f"
+  },
+  {
+    "dex": 101,
+    "path": "art-raw/fenrunner-beast.png",
+    "sha256": "8f558b625d0b4365fe25e51bb7c9de0d15a06fae37790192f2f7be7412ed2d36"
+  },
+  {
+    "dex": 101,
+    "path": "art-raw/fenrunner-beast.prompt.txt",
+    "sha256": "c4bd228c90d783cb10fdbe1983a7048434280654540b4845c44f7504203b5624"
+  },
+  {
+    "dex": 101,
+    "path": "assets/creatures/101/Idle.png",
+    "sha256": "5a09dd5b5a4f27ab8b6f33d6efc1804bd20598b2fc513eda7079111fb606fd8b"
+  },
+  {
+    "dex": 101,
+    "path": "assets/creatures/101/Walk.png",
+    "sha256": "9a3a57b69e02040d86e6309c1806135cf381cf181299c1e99101d220c9c23a9a"
+  },
+  {
+    "dex": 101,
+    "path": "assets/creatures/101/Attack.png",
+    "sha256": "5b5d9a9c9422fd7ddb1792f39af97ece6f01c37fa087b029e4111de15269422c"
+  },
+  {
+    "dex": 101,
+    "path": "assets/creatures/101/Hurt.png",
+    "sha256": "5b4bc96cb007a7eb5c520a55c6b31b3fc9c2dd593218eadeab6400a3d8084699"
+  },
+  {
+    "dex": 101,
+    "path": "assets/creatures/101/Faint.png",
+    "sha256": "a876b7575607153dfd268c8fa71a4bff6880fa6f68ae3f920c39776d6de03c43"
+  },
+  {
+    "dex": 101,
+    "path": "assets/creatures/101/portrait.png",
+    "sha256": "b6aaf278cc18ea60c50857b07fafd0206dc77341bf116db8d868367ecfd37466"
+  },
+  {
+    "dex": 102,
+    "path": "art-raw/boglace-spider.png",
+    "sha256": "ed775471be0b305424dc636e76c470219b481469ba8c76c2aa5be9ea8c23f96b"
+  },
+  {
+    "dex": 102,
+    "path": "art-raw/boglace-spider.prompt.txt",
+    "sha256": "a623dcb96b49d7d249a220ccee43df8c7d04e2fc75abb2270dfbcbc263b0748e"
+  },
+  {
+    "dex": 102,
+    "path": "assets/creatures/102/Idle.png",
+    "sha256": "d9ab4a89c781a7fc8bf1d5f4c8c4898ee4ddf6f85615ee70458efa773a6cd83d"
+  },
+  {
+    "dex": 102,
+    "path": "assets/creatures/102/Walk.png",
+    "sha256": "5fb80b367195bdb8f5548674c7990213884b44372eb1f1b81caab8e71775d1e7"
+  },
+  {
+    "dex": 102,
+    "path": "assets/creatures/102/Attack.png",
+    "sha256": "36678aebb6d955fc9df101933ef69aa3e41601fa4a6a10f4ceed04b9ab25f5ef"
+  },
+  {
+    "dex": 102,
+    "path": "assets/creatures/102/Hurt.png",
+    "sha256": "bd53c72afad7130825985f201550ba86e48dce334fae0f70cc4ecb235d9e6074"
+  },
+  {
+    "dex": 102,
+    "path": "assets/creatures/102/Faint.png",
+    "sha256": "fbdb65c142a7ac1cfa6b6a70e492373ca770a805a5954b1f4588bccbc4a18d39"
+  },
+  {
+    "dex": 102,
+    "path": "assets/creatures/102/portrait.png",
+    "sha256": "ab5d77ecc84daaf5129b4f26f1e58bd8c7fc9479f46651293dbaecd255e3203c"
+  },
+  {
+    "dex": 103,
+    "path": "art-raw/blackreed-druid.png",
+    "sha256": "309b076455f058c9b0b2035c33b25d3200564d70659c70797ce408a88c654a2e"
+  },
+  {
+    "dex": 103,
+    "path": "art-raw/blackreed-druid.prompt.txt",
+    "sha256": "c8498639352062f865e8505b3605604ecab112b88e8c5870f5baef9694e7ce23"
+  },
+  {
+    "dex": 103,
+    "path": "assets/creatures/103/Idle.png",
+    "sha256": "4a09224dd0cff19c95616fe29b67ca032c1da0bd9de78c20c266079d70469ac9"
+  },
+  {
+    "dex": 103,
+    "path": "assets/creatures/103/Walk.png",
+    "sha256": "d59d9a17cb5f9101e7ceaaa594dd4252b78f1f3f49bbe95fde00bdb5d05fd78d"
+  },
+  {
+    "dex": 103,
+    "path": "assets/creatures/103/Attack.png",
+    "sha256": "a7e7cf0d7c64cc5558dc146ed03ae237ea28796d8e87235336ab32da120b1ac6"
+  },
+  {
+    "dex": 103,
+    "path": "assets/creatures/103/Hurt.png",
+    "sha256": "0a90c2a9370750d381353b114e4f2ea7f4c73e3297ad3aa1ddb12b3ca231ca8b"
+  },
+  {
+    "dex": 103,
+    "path": "assets/creatures/103/Faint.png",
+    "sha256": "025431351f813fc7698c175485f5aa01083ebc591c6cb0cf5d1844dde7a9f15b"
+  },
+  {
+    "dex": 103,
+    "path": "assets/creatures/103/portrait.png",
+    "sha256": "41483426a796a0c64172fcb64db8ef42c59695650e96d98e39f9a3423ecc2edb"
+  },
+  {
+    "dex": 104,
+    "path": "art-raw/forgeguard-lancer.png",
+    "sha256": "eeb1fe6648cc74394d65f4703dffc20d4c3a2a81ea388640120cc0ca2b86fea7"
+  },
+  {
+    "dex": 104,
+    "path": "art-raw/forgeguard-lancer.prompt.txt",
+    "sha256": "cf564114b661d9f5cf87c145db138974824ba8d8f7ca759e2bf58ab304ddc1fe"
+  },
+  {
+    "dex": 104,
+    "path": "assets/creatures/104/Idle.png",
+    "sha256": "2736488b11bb60e8720dbe44810e122eeb6b4668e1bf62fdb0aca91374290764"
+  },
+  {
+    "dex": 104,
+    "path": "assets/creatures/104/Walk.png",
+    "sha256": "3ad72097fe3180e7a79d371449f7a8dbac67f6c96513a1980e57502410d479e0"
+  },
+  {
+    "dex": 104,
+    "path": "assets/creatures/104/Attack.png",
+    "sha256": "8e5fe20740e82ca58473ce4e0fc60791b840dcc083426f7beb3bce915a25d398"
+  },
+  {
+    "dex": 104,
+    "path": "assets/creatures/104/Hurt.png",
+    "sha256": "a15681ca7145fc31ac01dd8ff7f24d80bddbbe4ec00648f3ed66c5a9c1fec32f"
+  },
+  {
+    "dex": 104,
+    "path": "assets/creatures/104/Faint.png",
+    "sha256": "feb9d2999d2c230e7884fab025dec196da5f1fa346a213e3d35605a69c0f1c22"
+  },
+  {
+    "dex": 104,
+    "path": "assets/creatures/104/portrait.png",
+    "sha256": "9184cc0d6da6497311519d6b33455b001a26a74891eb0bd365e1e17819bf1e8e"
+  },
+  {
+    "dex": 105,
+    "path": "art-raw/redbanner-griffin.png",
+    "sha256": "9b639151dbcb8eb76fbfd3a85ed2058fb3f39c83406f89a5cb52d0647a284345"
+  },
+  {
+    "dex": 105,
+    "path": "art-raw/redbanner-griffin.prompt.txt",
+    "sha256": "b23b63a3655ab405e25d9b2641668d4d3908a7ae1aa6bbb73a35af641ec21749"
+  },
+  {
+    "dex": 105,
+    "path": "assets/creatures/105/Idle.png",
+    "sha256": "c58ad9cd970c4b89728d09bc7fcbf9e8f8c653b6a19b0074f3c394200dec01e1"
+  },
+  {
+    "dex": 105,
+    "path": "assets/creatures/105/Walk.png",
+    "sha256": "d7cae90ea9efb046ff1b489968ab76c7227620f601ea27c063e90eaec0c87e77"
+  },
+  {
+    "dex": 105,
+    "path": "assets/creatures/105/Attack.png",
+    "sha256": "f7fe4bc1f75209e38f6df959e0b6e837e3b02c6ee38a447ce2f421161c5a3b05"
+  },
+  {
+    "dex": 105,
+    "path": "assets/creatures/105/Hurt.png",
+    "sha256": "89a2636dcc4d8b3a5898fc656cac9fdef952afd60fb3c6bab710755845142b76"
+  },
+  {
+    "dex": 105,
+    "path": "assets/creatures/105/Faint.png",
+    "sha256": "cf2ed41fbf106baf31f0a124b289573c88fe638a63368407067bb54df3fc6e70"
+  },
+  {
+    "dex": 105,
+    "path": "assets/creatures/105/portrait.png",
+    "sha256": "234f4b6e449a05e69664254efd0cbcc22321dae15e8db8713beb478a0d14063e"
+  },
+  {
+    "dex": 106,
+    "path": "art-raw/dwarven-shieldmaster.png",
+    "sha256": "d14470f865ebf97c2c8b83962280196aa383dd9ea0938fb35ab55c09b2bf29a4"
+  },
+  {
+    "dex": 106,
+    "path": "art-raw/dwarven-shieldmaster.prompt.txt",
+    "sha256": "24324396fa06c0d618e88eca33cf48b20b98f1033d3cd3f04c82481efbfdf6f1"
+  },
+  {
+    "dex": 106,
+    "path": "assets/creatures/106/Idle.png",
+    "sha256": "3b4c562139d8b88a832a4b960f74bbe81417de0a2c0683e0e0d8c3601ea92bcc"
+  },
+  {
+    "dex": 106,
+    "path": "assets/creatures/106/Walk.png",
+    "sha256": "56ea4cf0f1d868cd0b01251e148f2b08431969bf0528723f28dade4eadcf28f6"
+  },
+  {
+    "dex": 106,
+    "path": "assets/creatures/106/Attack.png",
+    "sha256": "daa9fd055f94aaba66cb4a331968fa200a18de2999c62290ed48faef97f5858d"
+  },
+  {
+    "dex": 106,
+    "path": "assets/creatures/106/Hurt.png",
+    "sha256": "1b9b5a6fcee7b61f573ec06e83ec8ba4fde971bb24d5171614e50c36b40d9050"
+  },
+  {
+    "dex": 106,
+    "path": "assets/creatures/106/Faint.png",
+    "sha256": "89e1bd670db4ab24610369eb309b3f9edce1a7425578ea32e9ceabd9acd21a49"
+  },
+  {
+    "dex": 106,
+    "path": "assets/creatures/106/portrait.png",
+    "sha256": "3f633059704502d05803d676de783ced5f04ff45b859f4d658ae1919f063e141"
+  },
+  {
+    "dex": 107,
+    "path": "art-raw/reefthorn-kraken.png",
+    "sha256": "0531bf308332bb2b29426648d6b1a43a481fab1da413a7946fa53f374d73ce15"
+  },
+  {
+    "dex": 107,
+    "path": "art-raw/reefthorn-kraken.prompt.txt",
+    "sha256": "5fdacafd5b9fb0513a39c17a1fec0d5d6c46e259b8c84ad30758be8f1549927a"
+  },
+  {
+    "dex": 107,
+    "path": "assets/creatures/107/Idle.png",
+    "sha256": "7d9d97b1df85150a1944aab56218853bb76cdb31f8a28b690b1b35c7882d9a84"
+  },
+  {
+    "dex": 107,
+    "path": "assets/creatures/107/Walk.png",
+    "sha256": "5d0f68305b67ec3a36f6ba4d105be6521d8b9c34e978168f8855c30e29a453a1"
+  },
+  {
+    "dex": 107,
+    "path": "assets/creatures/107/Attack.png",
+    "sha256": "171ebd1e3506c87d684eb54b113134002903b1dfb4d81d4a05e0a3df1c4fca73"
+  },
+  {
+    "dex": 107,
+    "path": "assets/creatures/107/Hurt.png",
+    "sha256": "dbf6a12a7d1d96587db5b8710b194eed14b0a01be5a0d8a7314fc04876137aaa"
+  },
+  {
+    "dex": 107,
+    "path": "assets/creatures/107/Faint.png",
+    "sha256": "965cad3e12804db57c28368afe9359d1cdbc337d6ffd4fe3290499ccc93395d5"
+  },
+  {
+    "dex": 107,
+    "path": "assets/creatures/107/portrait.png",
+    "sha256": "7afe89b0ab533c3a1917225a413109efcd0920e70f1d9422d03ef8f35a066296"
+  },
+  {
+    "dex": 108,
+    "path": "art-raw/kelpwood-merfolk.png",
+    "sha256": "4b874676abf03dc8c865f2e4595ec531dffd321c0888dbe7ea1299af1d9be5ae"
+  },
+  {
+    "dex": 108,
+    "path": "art-raw/kelpwood-merfolk.prompt.txt",
+    "sha256": "aa6c0475c5d9436b47213f94cbdc4fd7b242eceea8c34ed4d267ea2e145c643c"
+  },
+  {
+    "dex": 108,
+    "path": "assets/creatures/108/Idle.png",
+    "sha256": "ff3fe65341f28f78bde2a14e59f7937dd915a7e71bde28dbb36bed039a59f7c3"
+  },
+  {
+    "dex": 108,
+    "path": "assets/creatures/108/Walk.png",
+    "sha256": "f6bd62941846eda1ddb4986b1c3de5fdc309d57f656c2dc48bc9727d0f1fe4aa"
+  },
+  {
+    "dex": 108,
+    "path": "assets/creatures/108/Attack.png",
+    "sha256": "7cbeccbf1067912685c66244242f8428fd92f7c01db58840b7e52951e33350e4"
+  },
+  {
+    "dex": 108,
+    "path": "assets/creatures/108/Hurt.png",
+    "sha256": "20901e9578cbd0c07f22bf646c25bfcb0944c1da00bf2095864c18dfa375287e"
+  },
+  {
+    "dex": 108,
+    "path": "assets/creatures/108/Faint.png",
+    "sha256": "9113909efbf81bfa33750d5e39ddbcd87fbb44c0e8e3517114cd7ec6bd171348"
+  },
+  {
+    "dex": 108,
+    "path": "assets/creatures/108/portrait.png",
+    "sha256": "611510aab6ff20d01da4d5d64a979dc373f566dad81becaba2c0c068f37efebd"
+  },
+  {
+    "dex": 109,
+    "path": "art-raw/kelp-hydra.png",
+    "sha256": "b41a2d6cd7b765196ca41b51b67964c893676dd01b56c82e067384b55ee5a91b"
+  },
+  {
+    "dex": 109,
+    "path": "art-raw/kelp-hydra.prompt.txt",
+    "sha256": "411d82ac2b80e767dfe71ee9889af18c5bb14aa748ab26df3448004c7b41c558"
+  },
+  {
+    "dex": 109,
+    "path": "assets/creatures/109/Idle.png",
+    "sha256": "ef0b071fb1dd1d1a3424b705bd265c2fb78499314815f7e037d5a90645531675"
+  },
+  {
+    "dex": 109,
+    "path": "assets/creatures/109/Walk.png",
+    "sha256": "c931fa7f71c7e49a619a795ae1137832f7d9ab080b64ad568a5a9cc00f2a170e"
+  },
+  {
+    "dex": 109,
+    "path": "assets/creatures/109/Attack.png",
+    "sha256": "1ab2ed5fd3721ee39c848f5d85a093a71cdb8d8a75490faedffda9bf23cd64f5"
+  },
+  {
+    "dex": 109,
+    "path": "assets/creatures/109/Hurt.png",
+    "sha256": "9667e52a5ecf6911db7ed820d9fc1d6b4ecf521525d892a7ea1ef2fab76e3e97"
+  },
+  {
+    "dex": 109,
+    "path": "assets/creatures/109/Faint.png",
+    "sha256": "13d26f8e9080405b1f4fb94aeb32e0eff52d5ab57c284d9ee4ebeb3b40f6f431"
+  },
+  {
+    "dex": 109,
+    "path": "assets/creatures/109/portrait.png",
+    "sha256": "e9da40533a11a4226e91aa59813598a009fceffe4cdbec6fa0e5d72d712cf4d3"
   }
 ]

@@ -292,6 +292,50 @@
       "retries": 1,
       "throttleRetries": 9,
       "quotaError": null
+    },
+    {
+      "wave": 7,
+      "group": "enemy-guilds",
+      "status": "complete",
+      "target": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "done": [
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109
+      ],
+      "remaining": [],
+      "imagesGenerated": 16,
+      "retries": 1,
+      "throttleRetries": 26,
+      "quotaError": null
     }
   ],
   "creatures": [
@@ -2054,8 +2098,16 @@
         "W",
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Keeper of the Muster",
+      "archetype": "war cleric",
+      "ascension": [
+        95
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "ranged"
     },
     {
       "dex": 96,
@@ -2065,8 +2117,16 @@
         "W",
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "The Ivory Verdict",
+      "archetype": "angel",
+      "ascension": [
+        96
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "shielder"
     },
     {
       "dex": 97,
@@ -2076,8 +2136,16 @@
         "W",
         "B"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Shield of the Border",
+      "archetype": "knight",
+      "ascension": [
+        97
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 98,
@@ -2087,8 +2155,16 @@
         "U",
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Rider of the Front",
+      "archetype": "djinn",
+      "ascension": [
+        98
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "bomber"
     },
     {
       "dex": 99,
@@ -2098,8 +2174,16 @@
         "U",
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "The Shattered Lens",
+      "archetype": "drake",
+      "ascension": [
+        99
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "fan"
     },
     {
       "dex": 100,
@@ -2109,8 +2193,16 @@
         "U",
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Mistress of the Crucible",
+      "archetype": "wizard",
+      "ascension": [
+        100
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 101,
@@ -2120,8 +2212,16 @@
         "B",
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Hunter of the Reedbeds",
+      "archetype": "beast",
+      "ascension": [
+        101
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 102,
@@ -2131,8 +2231,16 @@
         "B",
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Weaver of the Causeway",
+      "archetype": "spider",
+      "ascension": [
+        102
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "zoner"
     },
     {
       "dex": 103,
@@ -2142,8 +2250,16 @@
         "B",
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Caller of the Marsh",
+      "archetype": "druid",
+      "ascension": [
+        103
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "summoner"
     },
     {
       "dex": 104,
@@ -2153,8 +2269,16 @@
         "R",
         "W"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "The Brazen Charge",
+      "archetype": "soldier",
+      "ascension": [
+        104
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "charger"
     },
     {
       "dex": 105,
@@ -2164,8 +2288,16 @@
         "R",
         "W"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Escort of the Vanguard",
+      "archetype": "griffin",
+      "ascension": [
+        105
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "jumper"
     },
     {
       "dex": 106,
@@ -2175,8 +2307,16 @@
         "R",
         "W"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Captain of Brass",
+      "archetype": "dwarf",
+      "ascension": [
+        106
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "fan"
     },
     {
       "dex": 107,
@@ -2186,8 +2326,16 @@
         "G",
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "The Tidal Snare",
+      "archetype": "kraken",
+      "ascension": [
+        107
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "ranged"
     },
     {
       "dex": 108,
@@ -2197,8 +2345,16 @@
         "G",
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "Druid of the Delta",
+      "archetype": "merfolk",
+      "ascension": [
+        108
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "healer"
     },
     {
       "dex": 109,
@@ -2208,8 +2364,16 @@
         "G",
         "U"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 7,
+      "title": "The Flooded Crossing",
+      "archetype": "hydra",
+      "ascension": [
+        109
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 110,
@@ -2263,7 +2427,7 @@
     }
   ],
   "totals": {
-    "bespoke": 94,
-    "placeholder": 20
+    "bespoke": 109,
+    "placeholder": 5
   }
 }

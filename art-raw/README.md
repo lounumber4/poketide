@@ -2,6 +2,190 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 7 · Enemy Guilds complete
+
+On 22 December 2026 I generated all 15 standalone forms, one per request. The [roster](../docs/art/m2-wave7-enemy-guilds.png) groups them by guild. The [tracker](batch-status.json) now lists 109 bespoke creatures and five Colorless placeholders. Each name links to the source and each title to its exact prompt. The [manifest](manifest.json) records all 42 calls, including the 26 throttled requests. The tool returned 16 images and I kept 15.
+
+|Dex|Guild|Name · title|Archetype · size · role|Calls|Limit · motion|Review|
+|---:|---|---|---|---:|---|---|
+|95|WB|[Pale War Cleric](pale-war-cleric.png) · [Keeper of the Muster](pale-war-cleric.prompt.txt)|war cleric · small · ranged|3|36 px · standard|The ivory hood and parchment stand out against the dark mantle. A silver line follows the bolt to its flash. The roll loses its curls at play size.|
+|96|WB|[Angel of the Scales](angel-of-the-scales.png) · [The Ivory Verdict](angel-of-the-scales.prompt.txt)|angel · large · shielder|4|36 px · spread|The white and violet wings lift on either side of the crown. Two bright pan rims help separate the scales, though the chains thicken in motion.|
+|97|WB|[Onyxguard Knight](onyxguard-knight.png) · [Shield of the Border](onyxguard-knight.prompt.txt)|knight · large · tank|3|35 px · heavy|The raised sword and shield diamond survive the reduction. The front boot meets the shield, so the rear boot carries the step.|
+|98|UR|[Thundercoil Djinn](thundercoil-djinn.png) · [Rider of the Front](thundercoil-djinn.prompt.txt)|djinn · small · bomber|4|35 px · fin-left|The second pose opens a gap between the lower fist and sash. The two winds stay distinct down to the curl. The far bolt is short.|
+|99|UR|[Fulgurite Drake](fulgurite-drake.png) · [The Shattered Lens](fulgurite-drake.prompt.txt)|drake · large · fan|4|36 px · swept|Alternating red and blue glass facets trace the swept wing. The fine forks of lightning merge into white seams and the flash starts at the jaws.|
+|100|UR|[Arcflash Wizard](arcflash-wizard.png) · [Mistress of the Crucible](arcflash-wizard.prompt.txt)|wizard · large · beamer|2|36 px · swept|The staff carries a red streak inside blue ice. I kept the flash on the crystal. The white hair and scarlet mantle frame the face.|
+|101|BG|[Fenrunner Beast](fenrunner-beast.png) · [Hunter of the Reedbeds](fenrunner-beast.prompt.txt)|beast · small · chase|3|36 px · bound|Four paws move in diagonal pairs. The lime mane separates the back plates from the horns. The two fangs read best in the portrait.|
+|102|BG|[Boglace Spider](boglace-spider.png) · [Weaver of the Causeway](boglace-spider.prompt.txt)|spider · small · zoner|1|36 px · scuttle|A violet hourglass and bright silk stand out against the armour. The front legs move together. The far legs overlap and the two strands read as one band in places.|
+|103|BG|[Blackreed Druid](blackreed-druid.png) · [Caller of the Marsh](blackreed-druid.prompt.txt)|druid · large · summoner|1|38 px · standard|The pale beard and green plume break up the dark hood. The staff stays planted. The fungal caps are harder to distinguish beneath the plume at play size.|
+|104|RW|[Forgeguard Lancer](forgeguard-lancer.png) · [The Brazen Charge](forgeguard-lancer.prompt.txt)|soldier · small · charger|3|36 px · bound|The lance crosses the breastplate at an angle. Gold highlights follow the shaft and a scarlet pennant hangs clear of the face.|
+|105|RW|[Redbanner Griffin](redbanner-griffin.png) · [Escort of the Vanguard](redbanner-griffin.prompt.txt)|griffin · large · jumper|3|35 px · swept|The scarlet banner stays below the ivory wings. The gold bar is clearer than the individual talons and the sun loses its fine rays.|
+|106|RW|[Dwarven Shieldmaster](dwarven-shieldmaster.png) · [Captain of Brass](dwarven-shieldmaster.prompt.txt)|dwarf · large · fan|3|35 px · heavy|The raised hammer and white shield frame a red cloak. I kept the shield steady during the step and placed the flash on its boss.|
+|107|GU|[Reefthorn Kraken](reefthorn-kraken.png) · [The Tidal Snare](reefthorn-kraken.prompt.txt)|kraken · small · ranged|3|36 px · coil|The blue and green mantle sweeps above the coiled arms. The thorn fires from the forward tendril. The lower suckers reduce to points of light.|
+|108|GU|[Kelpwood Merfolk](kelpwood-merfolk.png) · [Druid of the Delta](kelpwood-merfolk.prompt.txt)|merfolk · small · healer|3|36 px · swept|The pearl sits clear of the fin crest. A narrow stride keeps the staff upright, though the front toes meet its outline on the long step.|
+|109|GU|[Kelp Hydra](kelp-hydra.png) · [The Flooded Crossing](kelp-hydra.prompt.txt)|hydra · large · beamer|2|37 px · necks|Three cyan throats and three sets of jaws stay distinct through the cast. The rear jaw comes close to the central mane. The portrait isolates the tallest head.|
+
+**Quality retry.** Thundercoil Djinn (#98) was the only second image. At 48 px the lower fist and bolt competed with the sash. The original description of the wind also matched a denied term. I asked for a larger gap around the fist and described the tail as a storm vortex. Request 2 produced the first image and request 4 produced the selected one.
+
+**Sprite review.** I inspected the sources against the five pilots and the Allied Guilds sheet. The flat magenta backgrounds vary slightly in RGB. The processor keyed the originals, then I adjusted crops, highlights and motion at sprite size. For Kelp Hydra a split at column 15 pulled a pixel away from the middle mane. Column 14 keeps it attached. The roster uses 48 × 48 action cells and 40 × 40 portraits.
+
+**Transient throttles.** Each request below returned no image. I waited 15 seconds and repeated the same prompt after each failure. I allowed at least five seconds before moving to the next creature after each affected group of attempts. All 13 affected creatures succeeded within three throttle retries each. No hard quota was reached.
+
+#95, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 684. Please try again in 1.379s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#95, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 684. Please try again in 563ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#96, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 741. Please try again in 553ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#96, request 2. Retried after 15 seconds. Request 3 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 741. Please try again in 1.376s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#96, request 3. Retried after 15 seconds. Request 4 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 741. Please try again in 50ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#97, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 720. Please try again in 1.365s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#97, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 720. Please try again in 1.508s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#98, request 1. Retried after 15 seconds. Request 2 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 723. Please try again in 102ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#98, request 3. Retried after 15 seconds. Request 4 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 753. Please try again in 994ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#99, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 743. Please try again in 303ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#99, request 2. Retried after 15 seconds. Request 3 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 743. Please try again in 1.435s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#99, request 3. Retried after 15 seconds. Request 4 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 743. Please try again in 258ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#100, request 1. Retried after 15 seconds. Request 2 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 726. Please try again in 886ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#101, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 706. Please try again in 858ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#101, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 706. Please try again in 1.328s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#104, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 733. Please try again in 810ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#104, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 733. Please try again in 1.263s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#105, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 740. Please try again in 393ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#105, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 740. Please try again in 1.097s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#106, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 746. Please try again in 788ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#106, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 746. Please try again in 1s. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#107, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 719. Please try again in 982ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#107, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 719. Please try again in 296ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#108, request 1. Retried after 15 seconds. Request 2 hit the throttle again.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 734. Please try again in 853ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#108, request 2. Retried after 15 seconds. Request 3 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 734. Please try again in 17ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
+#109, request 1. Retried after 15 seconds. Request 2 succeeded.
+
+~~~text
+image generation failed: http 429 Too Many Requests: Some("{\n  \"error\": {\n    \"message\": \"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 765. Please try again in 698ms. Visit https://platform.openai.com/account/rate-limits to learn more.\",\n    \"type\": \"tokens\",\n    \"param\": null,\n    \"code\": \"rate_limit_exceeded\"\n  }\n}")
+~~~
+
 ## Wave 6 · Allied Guilds complete
 
 On 22 December 2026 I generated all 19 standalone forms in dex order, one per request. The [roster](../docs/art/m2-wave6-allied-guilds.png) groups them by guild. The [tracker](batch-status.json) now lists 94 bespoke creatures and 20 placeholders. Each name links to the source and each title to its exact prompt. The [manifest](manifest.json) records all 29 calls, including the nine throttled requests. The tool returned 20 images and I kept 19.
