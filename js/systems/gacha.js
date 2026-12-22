@@ -10,14 +10,15 @@ G.Summon = {
     let roll=Math.random()*pool.reduce((s,c)=>s+weight(c),0)
     const creature=pool.find(c=>(roll-=weight(c))<=0) || pool.at(-1)
     const duplicate=s.owned.includes(creature.dex)
-    const foil=G.Sprites.hasFoil(creature.dex) && Math.random()<.04
+    // Foil is a collectible frame, including for forms without alternate sheets.
+    const foil=Math.random()<.04
     if(!G.Eco.spend(this.price,()=>{
       s.pity[plane.id]=creature.rarity>=4?0:misses+1
       if(!duplicate) s.owned.push(creature.dex)
       else s.shards+=25
       if(foil && !s.foil.includes(creature.dex)) s.foil.push(creature.dex)
     })) return
-    G.Audio.tone(660,.6)
+    G.Audio.ui('summon')
     return {creature,duplicate,foil}
   }
 }

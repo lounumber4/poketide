@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#100e18">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta property="og:image" content="assets/icons/og-1200x630.png">
 <title>ManaTide</title>
@@ -56,8 +57,16 @@
 <script defer src="js/main.js"></script>
 </head>
 <body>
-<canvas id="field" hidden></canvas>
-<div id="hud" hidden></div>
+<template id="crest">
+  <svg viewBox="0 0 256 60" aria-hidden="true" class="crest" fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M2 29H55L66 40H93L107 54H149L163 40H190L201 29H254M40 23H88L102 37M216 23H168L154 37"/>
+    <path fill="#a97437" d="M76 14L105 20L119 51L91 30H102ZM180 14L151 20L137 51L165 30H154Z"/>
+    <path fill="#21172a" d="M128 2L148 28L128 57L108 28Z"/>
+    <path fill="#ffedbb" d="M128 11L132 24L141 28L132 32L128 46L124 32L115 28L124 24Z"/>
+  </svg>
+</template>
+<canvas id="field" aria-label="Battlefield" hidden></canvas>
+<div id="hud" role="group" aria-label="Run controls" hidden></div>
 <main></main>
 <dialog id="credits"><h2>Credits</h2>
 <p>PokéTide by Mnilax (<a href="https://x.com/Mnilax" target="_blank" rel="noopener">https://x.com/Mnilax</a>). Original repository: <a href="https://github.com/Mnilax/poketide" target="_blank" rel="noopener">https://github.com/Mnilax/poketide</a></p>

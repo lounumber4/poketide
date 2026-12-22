@@ -5,6 +5,7 @@ G.Combat = (() => {
   const angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)
   const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
   const color=m=>G.U.TYPE_COLOR[m.type]
+  const tint={crit:'#ffed82',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
   function hit(pl,e,m,k=1) {
     if(e.dead) return
     const s=pl.S, crit=Math.random()<s.crit+.05
@@ -12,27 +13,47 @@ G.Combat = (() => {
     const base=m.dmg*pl.atk*k*mult*G.RunItems.superK(pl,mult)
     const execute=!e.boss && Math.random()<(m.execute||0)+s.execute
     const n=execute?e.hp*3:base*(crit?1.75*s.critDmg:1)*(m.hex&&(e.slow||e.poison||e.burn)?m.hex:1)
+    // Announce the highest-priority effect of a multi-status hit.
+    let proc=execute?'deathtouch':crit?'crit':null
     for(const [status,stacks,seconds,counter] of [['burn','scorch',3,'burned'],['poison','venom',4,'poisoned']]){
       if(m[status] || Math.random()<s[status]){
+        if(!e[status]) proc??=status
         e[stacks]=Math.min(8,(e[status]?e[stacks]:0)+(m[status]||1))
         e[status]=seconds
         G.Eco.count(counter)
       }
     }
     if(m.slow || Math.random()<s.slow){
+      if(!e.slow) proc??='frost'
       e.chill=Math.max(e.slow?e.chill:0,Math.min(.85,(m.slow||.35)*s.slowPower))
       e.slow=Math.max(e.slow,1.2)
       G.Eco.count('slowed')
     }
-    if(!e.boss && Math.random()<s.stun) e.stun=Math.max(e.stun,G.Items.BY['still-hammer'].stunDur)
+    if(!e.boss && Math.random()<s.stun) {
+      proc??='stun'
+      e.stun=Math.max(e.stun,G.Items.BY['still-hammer'].stunDur)
+    }
     const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock)
     if(m.drain) pl.heal(m.drain*Math.sqrt(pl.atk))
     if(m.guard) pl.guard({amount:m.guard,dur:1.25,stacks:1,id:m.id})
     pl.dmgDealt+=dealt
     const steal=m.kind==='dash'?pl.mods.keywords.lifesteal||0:s.lifesteal
     pl.bank=Math.min(pl.maxHp*.08,pl.bank+steal*dealt)
-    G.FX.dmgText(e.x,e.y-e.bodyH,Math.ceil(dealt),crit?'#ffed82':'#fff5de')
-    if(crit) G.FX.sheet(e.x,e.y-16,'crit')
+    G.FX.dmgText(e.x,e.y-e.bodyH,Math.ceil(dealt),crit?tint.crit:'#fff5de',e)
+    if(!e.dead || crit) G.FX.sparks(e.x,e.y-e.bodyH*.5,color(m),crit?13:5,crit?240:130)
+    G.Audio.hit(m.type,crit)
+    if(proc) {
+      const label=proc==='crit'?'CRIT!':proc.toUpperCase()
+      if(G.FX.callout(e.x,e.y-e.bodyH,label,tint[proc])) G.Audio.keyword(proc)
+    } else if(e.dead && pl.creature.keywords.includes('Trample')) {
+      G.FX.callout(e.x,e.y-e.bodyH,'TRAMPLE','#a4fa83')
+    }
+    if((steal || m.drain) && pl.hp<pl.maxHp && dealt>0 &&
+       G.FX.callout(pl.x,pl.y-pl.bodyH,'LIFELINK','#ff9db9')) G.Audio.keyword('lifelink')
+    if(crit) {
+      G.FX.sheet(e.x,e.y-16,'crit')
+      if(n>=25) G.FX.shake(1.6,e.x-pl.x,e.y-pl.y)
+    }
   }
   function shoot(p,m,a) {
     const n=m.count
@@ -52,6 +73,8 @@ G.Combat = (() => {
   }
   function cast(pl,m,target) {
     const a=target?angle(pl,target):0,r=m.radius,col=color(m)
+    G.FX.castRing(pl.x,pl.y,col)
+    G.Audio.cast(m.type)
     switch(m.kind) {
       case 'projectile': case 'boomerang': case 'nova': case 'cone':
         shoot(pl,m,a)
@@ -111,7 +134,7 @@ G.Combat = (() => {
       f.life-=dt
       if(!m) {
         if(f.life<=0){
-          if(f.origin?segment(f.origin,f,pl,f.r):distance(pl,f)<f.r+pl.r) pl.hurt(f.dmg)
+          if(f.origin?segment(f.origin,f,pl,f.r):distance(pl,f)<f.r+pl.r) pl.hurt(f.dmg,null,f.origin||f)
           G.FX.ring(f.x,f.y,5,f.r,'#fe6452')
         }
       } else if(m.kind==='turret') {
@@ -133,6 +156,8 @@ G.Combat = (() => {
       if(m.kind==='orbit') {
         if(spell.version!==m){
           G.Projectiles.clearOrbs(pl,m.id)
+          G.FX.castRing(pl.x,pl.y,color(m),m.radius)
+          G.Audio.cast(m.type)
           for(let i=0;i<m.count;i++) G.Projectiles.spawnOrb({owner:pl,m,oa:i*TAU/m.count,
             ospeed:m.speed,orad:m.radius,r:m.size,color:color(m),rehit:m.cd})
           spell.version=m
@@ -156,7 +181,7 @@ G.Combat = (() => {
       if(!p.friendly) {
         if(distance(p,pl)<p.r+pl.r) {
           if(p.boss) G.BossCombat.strike(p.boss,pl,p.dmg,p.effect)
-          else pl.hurt(p.dmg)
+          else pl.hurt(p.dmg,null,p)
           shots.splice(i,1)
         }
         continue

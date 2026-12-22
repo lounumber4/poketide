@@ -20,7 +20,8 @@ G.BossCombat = (() => {
   }
   function enter(e) {
     G.FX.ring(e.x,e.y,18,160,e.accent,.8,5)
-    for(const hz of [55,82.4,110,164.8]) G.Audio.tone(hz,1.65,.045,'triangle')
+    G.FX.shake(6,e.x-G.Game.player.x,e.y-G.Game.player.y)
+    G.Audio.bossEntrance()
   }
   function shift(e,pl) {
     if(e.phase!==1 || e.hp>e.maxHp*e.signature.threshold) return
@@ -31,7 +32,9 @@ G.BossCombat = (() => {
     e.lock=0
     e.marching=e.dex===63
     G.FX.ring(e.x,e.y,15,135,e.accent,.55,6)
-    G.Audio.tone(65,1.1,.075,'triangle')
+    G.FX.shake(7,e.x-pl.x,e.y-pl.y)
+    G.FX.callout(e.x,e.y-e.bodyH,'PHASE II',e.accent)
+    G.Audio.bossPhase()
     cast(e,pl)
   }
   function reward(e) {
@@ -43,10 +46,11 @@ G.BossCombat = (() => {
       if(i%3===0) G.FX.sheet(p.x,p.y-38,'s3-boss-firework')
     }
     G.FX.ring(e.x,e.y,12,144,e.accent,.65,5)
-    for(const hz of [330,495,660]) G.Audio.tone(hz,1.3)
+    G.FX.shake(7,e.x-G.Game.player.x,e.y-G.Game.player.y)
+    G.Audio.bossDefeat()
   }
   function strike(e,pl,damage,effect) {
-    if(!pl.hurt(damage)) return
+    if(!pl.hurt(damage,null,e)) return
     if(effect==='frost') pl.chill=1.75
     if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12}
     if(effect==='drain') {

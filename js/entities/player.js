@@ -48,22 +48,34 @@ G.Player = class {
       if(!G.DB.save.owned.includes(next)) G.DB.save.owned.push(next)
       G.Eco.count('ascensions')
       G.FX.sheet(this.x,this.y,'evo')
-    } else G.FX.sheet(this.x,this.y,'levelup')
+      G.FX.ascend(this.x,this.y)
+      G.Audio.ascend()
+    } else {
+      G.FX.sheet(this.x,this.y,'levelup')
+      G.Audio.levelUp()
+    }
     this.refreshStats()
-    G.Audio.tone(880,.55)
   }
   heal(n,fromItem=false) {
     // Mercy Cup affects relic heals only. Form and plane bonuses also affect drains.
     const k=fromItem?this.S.heal:this.S.heal/(1+(this.mods.items.heal||0))
     this.hp=Math.min(this.maxHp,this.hp+n*k)
   }
-  hurt(n,source) {
-    if(this.invuln>0 || this.dead || Math.random()<this.S.dodge) return false
+  hurt(n,source,origin=source) {
+    if(this.invuln>0 || this.dead) return false
+    if(Math.random()<this.S.dodge) {
+      if(G.FX.callout(this.x,this.y-this.bodyH,'DODGE','#beffc1')) G.Audio.keyword('dodge')
+      return false
+    }
     this.hp-=n*G.Stats.taken(this.S)*(source?this.S.contactLess:1)
     this.invuln=.55+this.S.ward
-    if(this.S.ward) G.FX.ring(this.x,this.y,16,48,'#9deaff',this.S.ward)
+    if(this.S.ward) {
+      G.FX.ring(this.x,this.y,16,48,'#9deaff',this.S.ward)
+      if(G.FX.callout(this.x,this.y-this.bodyH,'WARD','#9deaff')) G.Audio.keyword('ward')
+    }
     this.anim.play('Hurt')
-    G.Audio.tone(100,.25)
+    G.FX.shake(3.5,origin?this.x-origin.x:0,origin?this.y-origin.y:1)
+    G.Audio.hurt()
     G.RunItems.onHurt(this,n)
     if(this.hp<=0 && !G.RunItems.onLethal(this)) this.dead=true
     if(source && this.S.thorns) G.RunItems.itemHit(this,source,this.S.thorns,'thorn-helm','#ffa27b')
@@ -114,6 +126,6 @@ G.Player = class {
     c.beginPath()
     c.moveTo(this.x-7,tip-6); c.lineTo(this.x+7,tip-6); c.lineTo(this.x,tip+3)
     c.closePath(); c.fill(); c.strokeStyle='#100c13'; c.stroke()
-    this.anim.draw(c,this.x,this.y,{color:G.U.TYPE_COLOR[this.creature.types[0]],flash:this.invuln>.4,softFlash:true})
+    this.anim.draw(c,this.x,this.y,{color:G.U.TYPE_COLOR[this.creature.types[0]],flash:this.invuln>.4+this.S.ward,softFlash:true})
   }
 }

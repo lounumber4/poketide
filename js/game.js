@@ -31,12 +31,15 @@ G.Game = (() => {
       const d=st.drops[i],dist=Math.hypot(d.x-pl.x,d.y-pl.y)
       if(dist<22) {
         pl.xp+=d.value*pl.S.xp
+        G.Audio.pickup(d.bonus)
         G.FX.sheet(pl.x,pl.y,'popxp')
         st.drops.splice(i,1)
       } else if(d.bonus || dist<215*pl.S.pickup || st.drops.length>140) {
         const k=Math.min(1,dt*(d.bonus?700:480)/dist)
+        d.prevX=G.U.damp(d.prevX??d.x,d.x,13,dt)
+        d.prevY=G.U.damp(d.prevY??d.y,d.y,13,dt)
         d.x+=(pl.x-d.x)*k; d.y+=(pl.y-d.y)*k
-      }
+      } else d.prevX=d.prevY=undefined
     }
   }
   function chest() {
@@ -84,24 +87,48 @@ G.Game = (() => {
       G.UI.level()
     }
   }
+  function drop(d) {
+    const key=d.bonus?'w':'u'
+    if(d.prevX!=null && !G.Settings.get('reduceMotion')) {
+      const tint=G.U.TYPE_COLOR[key]
+      const trail=c.createLinearGradient(d.prevX,d.prevY,d.x,d.y)
+      trail.addColorStop(0,tint+'00')
+      trail.addColorStop(.78,tint)
+      trail.addColorStop(1,'#fffde4')
+      c.save()
+      c.beginPath()
+      c.moveTo(d.prevX,d.prevY); c.lineTo(d.x,d.y)
+      c.strokeStyle=trail
+      c.lineWidth=9; c.globalAlpha=.32; c.stroke()
+      c.lineWidth=3; c.globalAlpha=1; c.stroke()
+      c.restore()
+    }
+    G.VFX.draw(c,'shard',key,d.x,d.y,{scale:d.bonus?1.4:1,angle:Math.PI/2})
+  }
   function draw() {
     if(canvas.hidden || !pl) return
     const scale=Math.max(.58,Math.min(innerWidth/900,innerHeight/570))
     const w=Math.round(innerWidth/scale),h=Math.round(innerHeight/scale)
     if(canvas.width!==w||canvas.height!==h) {canvas.width=w; canvas.height=h}
     c.imageSmoothingEnabled=false
-    const x=Math.round(pl.x-w/2),y=Math.round(pl.y-h/2)
+    const [dx,dy]=G.FX.offset()
+    const x=Math.round(pl.x-w/2+dx),y=Math.round(pl.y-h/2+dy)
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
-    for(const d of st.drops) G.VFX.draw(c,'shard',d.bonus?'w':'u',d.x,d.y,{scale:d.bonus?1.4:1,angle:Math.PI/2})
+    for(const d of st.drops) drop(d)
     G.BossCombat.draw(c)
     for(const e of G.EnemyMgr.list) e.draw(c)
     G.Combat.draw(c)
     G.FX.draw(c)
     pl.draw(c)
     G.World.ambient(c,w,h,st.time)
+    if(active && G.FX.flash) {
+      c.fillStyle='rgba(255,212,97,'+G.FX.flash+')'
+      c.fillRect(x,y,w,h)
+    }
+    G.FX.drawLabels(c)
     G.UI.hud()
   }
   return {start,finish,tick,draw,get player(){return pl},get st(){return st},
-    get active(){return active},set active(v){active=v},grantLevels(n){st.grants+=n}}
+    get active(){return active},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
 })()

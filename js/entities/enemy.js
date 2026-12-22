@@ -45,6 +45,7 @@ G.Enemy = class {
       return dealt
     }
     this.dead=true
+    G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
     pl.kills++
     pl.earnGold(this.boss?50+(this.slot||0)*20:2)

@@ -4,7 +4,28 @@ G.UI = (() => {
   const save=G.DB.save, game=G.Game
   let screen, previews=[], bossPanel
   const color=id=>G.Colors.find(x=>x.id===id)
-  const icons={heart:'♥',fist:'✊',boot:'➤',clock:'◷',shield:'⬟',sprout:'♧',magnet:'∩',book:'▤',coin:'◉',cards:'▥',star:'★',up:'↑',ban:'⊘',spark:'✦',flag:'⚑',vault:'▣'}
+  const capitalize=s=>s[0].toUpperCase()+s.slice(1)
+  const rarity=['#d7cebb','#92da96','#80d4ff','#db9fff','#ffc15e']
+  const paths={
+    best:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
+    summon:'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',
+    sanctum:'M2 9L12 3L22 9ZM5 12V18M12 12V18M19 12V18M2 21H22',
+    missions:'M5 22V3L19 6L15 10L19 15L5 12',
+    settings:'M3 6H9M13 6H21M9 4V8H13V4ZM3 17H14M18 17H21M14 15V19H18V15Z',
+    credits:'M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5ZM12 8V8.2M12 12V16',
+    on:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',
+    off:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9'
+  }
+  function icon(parent,key) {
+    const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg')
+    const path=document.createElementNS(ns,'path')
+    svg.setAttribute('viewBox','0 0 24 24')
+    svg.setAttribute('aria-hidden','true')
+    path.setAttribute('d',paths[key])
+    svg.append(path)
+    parent.prepend(svg)
+  }
+  const icons={heart:'♥',fist:'⚔︎',boot:'➤',clock:'◷',shield:'⬟',sprout:'♧',magnet:'∩',book:'▤',coin:'◉',cards:'▥',star:'★',up:'↑',ban:'⊘',spark:'✦',flag:'⚑',vault:'▣'}
   const element=(tag,parent,text,cls)=>{
     const e=document.createElement(tag)
     if(cls) e.className=cls
@@ -15,12 +36,18 @@ G.UI = (() => {
   function button(parent,label,fn,id,cls='') {
     const b=element('button',parent,label,cls)
     if(id) b.id=id
-    b.onclick=()=>{G.Audio.unlock(); G.Audio.tone(440,.1); fn()}
+    b.onclick=()=>{
+      G.Audio.unlock()
+      if(!b.matches('#mute,#sound,[id^="summon-"],[id^="upgrade-"],.relics .grid button'))
+        G.Audio.ui(id==='back'?'back':cls==='primary'?'confirm':'click')
+      fn()
+    }
     return b
   }
   function page(id,title,back=menu) {
     screen=id
     game.active=false
+    document.body.classList.toggle('reduced',G.Settings.get('reduceMotion'))
     main.hidden=false
     main.className=id
     main.replaceChildren()
@@ -44,42 +71,64 @@ G.UI = (() => {
       const ctx=cv.getContext('2d')
       ctx.clearRect(0,0,96,96)
       ctx.imageSmoothingEnabled=false
-      anim.update(dt)
+      if(!G.Settings.get('reduceMotion')) anim.update(dt)
       G.Sprites.drawShadow(ctx,anim.dex,48,Math.min(foot,85),anim.scale)
       anim.draw(ctx,48,foot,{color:G.U.TYPE_COLOR[G.getCreature(anim.dex).types[0]]})
     }
   }
-  function balance(parent) {element('p',parent,'✦ '+save.shards+' Mana Shards','gold')}
+  function balance(parent) {element('div',parent,'✦  '+save.shards+' Mana Shards','gold balance')}
   function menu() {
     $('#field').hidden=true
+    hud.replaceChildren()
+    bossPanel=null
     const p=page('menu',null,null)
-    element('small',p,'✦   FIVE COLOURS   ·   ONE QUEST   ✦')
+    p.append($('#crest').content.cloneNode(true))
     element('h1',p,'ManaTide')
+    element('small',p,'Five colours   ·   One quest')
     const cast=element('div',p,null,'cast')
     for(const id of G.FIRST_PARTNER) portrait(cast,G.getCreature(id))
-    button(p,'Play locally',pick,'play','primary')
+    button(p,'Begin a run',pick,'play','primary')
     const nav=element('nav',p)
     for(const [id,fn] of Object.entries({best,summon,sanctum,missions,settings,credits:()=>credits.showModal()}))
-      button(nav,G.L(id),fn,id)
-    balance(p)
+      icon(button(nav,G.L(id),fn,id),id)
+    const progress=element('div',p,null,'progress')
+    balance(progress)
+    element('span',progress,save.owned.length+' / '+G.DEX.length+' Champions · '+(save.stats.runs||0)+' Runs')
   }
   function champion(parent,c,fn,still=false) {
-    const b=element(fn?'button':'article',parent)
-    if(fn) b.onclick=fn
+    const b=fn?button(parent,null,fn):element('article',parent)
     b.dataset.dex=c.dex
-    b.style.setProperty('--ink',color(c.colors[0]).palette.primary)
-    element('small',b,c.colors.map(id=>color(id).name).join(' / ')+' · '+c.role)
+    const mana=color(c.colors[0])
+    b.style.setProperty('--ink',mana.palette.primary)
+    b.style.setProperty('--second',color(c.colors.at(-1)).palette.primary)
+    const info=element('div',b,null,'cardinfo')
+    if(!fn) {
+      const unlocked=save.owned.includes(c.dex)
+      b.className=unlocked?'owned':'locked'
+      element('b',info,'#'+String(c.dex).padStart(3,'0'))
+      element('span',info,unlocked?'Unlocked':'Locked','status')
+    }
+    if(save.foil.includes(c.dex)) element('b',info,'✦ Foil','foil')
+    element('span',info,'Rank '+c.rarity,'rank')
+    const art=element('div',b,null,'art')
     if(still){
-      const img=element('img',b,null,'portrait')
+      const img=element('img',art,null,'portrait')
       img.alt=''
       img.decoding='async'
       img.src=G.Sprites.portraitSrc(c.dex,save.foil.includes(c.dex))
-    } else portrait(b,c,c.art.size==='large' ? .85 : 1)
+    } else portrait(art,c,c.art.size==='large' ? .85 : 1)
     element('strong',b,c.name)
-    element('span',b,c.title)
-    element('p',b,G.Moves.BY_ID[c.starterSpell].name)
-    if(fn) element('span',b,G.Moves.BY_ID[c.starterSpell].desc)
-    if(fn) element('small',b,c.hp+' HP · '+c.spd+' speed · ×'+c.atk)
+    element('span',b,c.title,'subtitle')
+    element('small',b,mana.glyph+' '+c.colors.map(id=>color(id).name).join(' / ')+' · '+capitalize(c.role),'affinity')
+    const strip=element('div',b,null,'stats')
+    for(const key of ['hp','spd','atk']){
+      const stat=element('div',strip,key.toUpperCase()+' ')
+      element('b',stat,c[key])
+    }
+    const spell=G.Moves.BY_ID[c.starterSpell]
+    const box=element('div',b,null,'spell')
+    element('b',box,'✧  '+spell.name)
+    if(fn) element('span',box,spell.desc)
     traits(b,c)
     return b
   }
@@ -87,8 +136,8 @@ G.UI = (() => {
     const group=element('div',parent,null,'traits')
     for(const k of c.keywords) {
       const row=element('div',group)
-      element('b',row,k+' ')
-      row.append(G.Keywords.traits[k].summary)
+      element('b',row,k)
+      element('span',row,G.Keywords.traits[k].summary)
     }
   }
   function pick(offsets=G.STARTER_POOLS.map(pool=>G.U.randInt(0,pool.length-1))) {
@@ -97,7 +146,8 @@ G.UI = (() => {
     const grid=element('div',p,null,'grid')
     const ids=G.STARTER_POOLS.map((pool,i)=>pool[offsets[i]%pool.length])
     for(const id of ids) champion(grid,G.getCreature(id),()=>planes(id))
-    button(grid,'✦ Draw lots',()=>planes(G.U.pick(G.STARTERS.filter(c=>!ids.includes(c.dex))).dex),'random')
+    const random=button(grid,'Draw lots',()=>planes(G.U.pick(G.STARTERS.filter(c=>!ids.includes(c.dex))).dex),'random')
+    element('span',random,'Choose a different starter at random')
     const owned=save.owned.filter(id=>!ids.includes(id)&&G.getCreature(id))
     if(owned.length){
       element('h3',p,'Allied champions')
@@ -115,86 +165,146 @@ G.UI = (() => {
         if(!save.owned.includes(id)) save.owned.push(id)
         G.DB.commit()
         game.start(id,plane)
-      },plane.id)
+      },({tides:'island',bog:'swamp',peaks:'mountain',wilds:'forest'})[plane.id]||plane.id)
       const card=element('img',b)
       card.alt=''
       card.src='assets/regions/'+plane.id+'.png'
       b.disabled=!G.Regions.open(i)
       b.style.setProperty('--ink',color(plane.color).palette.primary)
-      element('strong',b,plane.name)
+      const title=element('strong',b,plane.name)
+      if(plane.id!==b.id) title.id=plane.id
       element('span',b,plane.flavor)
-      element('small',b,plane.blessing.name)
+      element('small',b,'✦ '+plane.blessing.name,'blessing')
       element('span',b,plane.blessing.desc)
-      element('span',b,b.disabled?'Reach level '+G.Planes.unlockLevels[i]+' in '+G.Regions.ALL[i-1].name:'Enter')
+      element('b',b,'Best level · '+(save.best[plane.id]||'—'),'record')
+      element('span',b,b.disabled?'Reach level '+G.Planes.unlockLevels[i]+' in '+G.Regions.ALL[i-1].name:'Enter  →','cta')
     })
   }
   function best() {
     const p=page('bestiary',G.L('best'))
+    balance(p)
     const bar=element('div',p,null,'filters')
     const select=element('select',bar)
     select.setAttribute('aria-label','Colour or guild')
     select.add(new Option('All colours and guilds',''))
     for(const c of G.Colors) select.add(new Option(c.name,c.id))
     for(const g of G.Guilds) select.add(new Option(g.id+' · '+g.name,g.id))
+    const role=element('select',bar)
+    role.setAttribute('aria-label','Role')
+    role.add(new Option('All roles',''))
+    for(const value of [...new Set(G.DEX.map(c=>c.role))].sort()) role.add(new Option(capitalize(value),value))
+    const ownership=element('select',bar)
+    ownership.setAttribute('aria-label','Collection')
+    for(const value of ['all','unlocked','locked']) ownership.add(new Option(capitalize(value),value))
     const tally=element('small',bar)
     tally.setAttribute('aria-live','polite')
     const note=element('p',p)
     const grid=element('div',p,null,'grid')
     function render(){
       const id=select.value,guild=G.GUILD_BY[id]
-      const rows=G.DEX.filter(c=>!id||c.colors.includes(id)||c.guild===id)
+      const rows=G.DEX.filter(c=>(!id||c.colors.includes(id)||c.guild===id) &&
+        (!role.value||role.value===c.role) &&
+        (ownership.value==='all'||save.owned.includes(c.dex)===(ownership.value==='unlocked')))
       tally.textContent=rows.filter(c=>save.owned.includes(c.dex)).length+' / '+rows.length+' unlocked'
       note.textContent=guild?'“'+guild.motto+'” '+guild.mechanic:'Recruit champions through battle, ascension or summoning.'
       const frag=document.createDocumentFragment()
       for(const c of rows){
-        const unlocked=save.owned.includes(c.dex)
         const b=champion(frag,c,null,true)
-        b.className=unlocked?'owned':'locked'
-        b.prepend(element('small',b,'#'+String(c.dex).padStart(3,'0')+' · '+(unlocked?'Unlocked':'Locked')))
-        b.title=c.creatureTypes.join(' / ')+' · '+c.hp+' HP · '+c.spd+' speed · '+c.atk+' power'
-        element('span',b,c.creatureTypes.join(' · '))
-        if(c.guild) element('small',b,G.GUILD_BY[c.guild].name)
+        element('span',b,c.creatureTypes.join(' · '),'types')
+        if(c.guild) element('small',b,G.GUILD_BY[c.guild].name,'guild')
+        const tags=element('div',b,null,'tags')
+        for(const plane of c.planes) element('span',tags,G.Regions.BY[plane].name)
         element('em',b,c.flavor)
-        element('span',b,'Rank '+c.rarity+' · '+c.planes.map(id=>G.Regions.BY[id].name).join(' / '))
       }
+      if(!rows.length) element('p',frag,'No champions match these filters.','empty')
       grid.replaceChildren(frag)
       main.scrollTop=0
     }
-    select.onchange=render
+    select.onchange=role.onchange=ownership.onchange=render
     render()
+  }
+  function meter(parent,value,max) {
+    const bar=element('progress',parent)
+    bar.max=max
+    bar.value=value
+    bar.setAttribute('aria-label','Progress')
   }
   function summon() {
     const p=page('pools',G.L('summon'))
     balance(p)
-    element('p',p,'Summon for 60 shards. Duplicates return 25. Each plane guarantees rank 4 or higher within 8 pulls.')
+    const {price,guarantee}=G.Summon
+    element('p',p,price+' shards per summon  ·  +25 for a duplicate echo  ·  4% foil chance','rules')
+    element('p',p,'Each plane guarantees Rank 4 or higher within '+guarantee+' pulls.')
+    const grid=element('div',p,null,'grid')
     for(const [i,plane] of G.Regions.ALL.entries()) {
       if(!G.Regions.open(i)) continue
-      button(p,plane.name+' · '+(G.Summon.guarantee-(save.pity[plane.id]||0))+' to guarantee',()=>{
+      const b=button(grid,null,()=>{
         const r=G.Summon.pull(plane)
         if(!r) return
-        const view=page('reveal',r.foil?'Foil champion':r.duplicate?'Champion echo · +25':'New champion',summon)
-        champion(view,r.creature,()=>planes(r.creature.dex))
-        element('p',view,'Choose this champion to enter a plane.')
+        const view=page('reveal',r.foil?'Foil champion':r.duplicate?'Champion echo':'New champion',summon)
         balance(view)
-      },'summon-'+plane.id).disabled=save.shards<G.Summon.price
+        champion(view,r.creature,()=>planes(r.creature.dex))
+        if(r.duplicate) element('p',view,'Echo refund  ·  +25 Mana Shards','gold')
+        element('p',view,'Choose this champion to enter a plane.')
+      },'summon-'+plane.id)
+      b.disabled=save.shards<price
+      b.style.setProperty('--ink',color(plane.color).palette.primary)
+      const img=element('img',b)
+      img.alt=''
+      img.src='assets/regions/'+plane.id+'.png'
+      element('strong',b,plane.name)
+      const misses=save.pity[plane.id]||0
+      element('span',b,'Rank 4+  ·  '+misses+' / '+guarantee,'pity')
+      meter(b,misses,guarantee)
+      element('b',b,(misses===guarantee-1?'Guaranteed':'Summon')+'  ·  ✦ '+price,'cta')
     }
   }
-  function sanctum() {
+  // Read the actual perk at each rank so that previews track balance changes.
+  const bonuses={
+    hp:['Vitality','hp',' HP'],atk:['Power','dmg','% damage'],spd:['Agility','spd','% speed'],
+    cd:['Casting','cdr','% cooldown'],def:['Defense','reduce','% less damage'],regen:['Recovery','regen',' HP/s'],
+    magnet:['Gathering','pickup','% pickup'],xp:['Growth','xp','% XP'],coins:['Wealth','gold','% gold'],
+    moves:['Casting','startMoves',' spells'],crit:['Precision','crit','% critical chance'],
+    reroll:['Choices','rerolls',' rerolls'],ban:['Choices','bans',' bans'],luck:['Treasure','luck',' luck'],
+    skip:['Choices','skips',' skips'],choice4:['Choices','choices',' cards'],revive:['Recovery','revive',' revives'],
+    archive:['Treasure','archive',' slots']
+  }
+  function bonus(id,rank) {
+    const [,key,unit]=bonuses[id],perks=G.Upgrades.perks({[id]:rank})
+    const value=perks.sanctum[key]??perks[key]
+    const amount=unit.startsWith('%')?100*value:key==='choices'?3+value:value
+    const suffix=amount===1 && unit.endsWith('s') && unit!==' HP/s'?unit.slice(0,-1):unit
+    return (key==='cdr' && amount?'−':'')+Number(amount.toFixed(1))+suffix
+  }
+  function sanctum(bought) {
+    const scroll=main.scrollTop
     const p=page('upgrades',G.L('sanctum'))
     balance(p)
-    button(p,'Relic archive',archive,'archive')
+    const list=G.Upgrades.LIST
+    const rank=u=>G.U.clamp(Math.floor(+save.levels[u.id]||0),0,u.max)
+    const summary=element('div',p,null,'summary')
+    element('span',summary,list.reduce((s,u)=>s+rank(u),0)+' / '+list.reduce((s,u)=>s+u.max,0)+' ranks invested')
+    button(summary,'Relic archive  →',archive,'archive')
     const grid=element('div',p,null,'grid')
-    for(const u of G.Upgrades.LIST){
-      const n=save.levels[u.id]||0,cost=G.Upgrades.cost(u.id,n)
+    for(const u of list){
+      const n=rank(u),cost=G.Upgrades.cost(u.id,n),maxed=n===u.max
       const b=button(grid,null,()=>{
-        G.Eco.spend(cost,()=>save.levels[u.id]=n+1)
-        sanctum()
+        if(G.Eco.spend(cost,()=>save.levels[u.id]=n+1)){
+          G.Audio.ui('upgrade')
+          sanctum(u.id)
+        }
       },'upgrade-'+u.id)
-      element('strong',b,icons[u.icon]+' '+u.name)
-      element('span',b,u.unit)
-      element('small',b,n+'/'+u.max+' · '+(n>=u.max?'Complete':cost+' shards'))
-      b.disabled=n>=u.max || save.shards<cost
+      element('small',b,icons[u.icon]+'  '+bonuses[u.id][0]+'  ·  '+n+' / '+u.max)
+      element('strong',b,u.name)
+      const pips=element('div',b,null,'pips')
+      for(let i=0;i<u.max;i++) element('i',pips,null,i<n?'filled':'empty')
+      element('span',b,u.unit,'unit')
+      element('span',b,bonus(u.id,n)+(maxed?'':'  →  '+bonus(u.id,n+1)),'preview')
+      element('b',b,maxed?'MAXED':'✦ '+cost+' shards','cta')
+      b.disabled=maxed || save.shards<cost
+      if(bought===u.id) b.classList.add('purchased')
     }
+    if(bought) main.scrollTop=scroll
   }
   function archive() {
     const p=page('archiveView','Relic archive',sanctum)
@@ -211,6 +321,7 @@ G.UI = (() => {
         G.DB.commit()
         archive()
       })
+      b.style.setProperty('--ink',rarity[G.Items.RARITIES.indexOf(it.rarity)])
       const glyph=element('img',b)
       glyph.alt=''
       glyph.src='assets/items/'+it.id+'.png'
@@ -226,22 +337,69 @@ G.UI = (() => {
     const p=page('goals',G.L('missions'))
     element('p',p,'Complete these local achievements to earn Mana Shards.')
     balance(p)
+    const grid=element('div',p,null,'grid')
     for(const [title,key,n,award] of G.Eco.goals){
       const objective={runs:'runs',totalKills:'foes defeated',ascensions:'ascensions',bossesTotal:'bosses defeated',orbsOpened:'Soul Orbs',wins:'victories'}[key]
       const done=save.claimed.includes(title)
-      const b=button(p,title+' · '+Math.min(save.stats[key]||0,n)+' / '+n+' · '+(done?'Claimed':'+'+award),()=>{
+      const b=button(grid,null,()=>{
         save.shards+=award; save.claimed.push(title); G.DB.commit(); missions()
       })
-      b.disabled=done||!(save.stats[key]>=n)
+      element('strong',b,title)
+      const value=Math.min(save.stats[key]||0,n)
+      element('span',b,value+' / '+n+' '+objective)
+      meter(b,value,n)
+      element('b',b,done?'Claimed':'+ ✦ '+award,'cta')
+      b.disabled=done||value<n
     }
+  }
+  function controls(parent) {
+    const group=element('div',parent,null,'controls')
+    function toggle(key,label) {
+      const b=button(group,null,()=>{
+        G.Settings.toggle(key)
+        document.body.classList.toggle('reduced',G.Settings.get('reduceMotion'))
+        show()
+        if(key==='sound') G.Audio.ui('click')
+      },key)
+      function show(){
+        const on=G.Settings.get(key)
+        b.setAttribute('aria-pressed',on)
+        b.textContent=label
+        element('b',b,on?'On':'Off')
+      }
+      show()
+    }
+    toggle('sound','Master sound')
+    for(const [key,name] of [['sfxVolume','SFX volume'],['musicVolume','Music volume']]){
+      const label=element('label',group,name)
+      const range=element('input',label)
+      range.id=key
+      range.type='range'
+      range.min=0;range.max=100
+      range.value=Math.round(G.Settings.get(key)*100)
+      const value=element('output',label,range.value+'%')
+      range.oninput=()=>{
+        G.Settings.set(key,range.value/100)
+        value.value=range.value+'%'
+      }
+      range.onchange=()=>G.Audio.ui('click')
+    }
+    toggle('reduceMotion','Reduce motion')
   }
   function settings() {
     const p=page('options',G.L('settings'))
-    for(const [key,label] of [['sound','Sound'],['reduceMotion','Reduce motion']])
-      button(p,label+' · '+(G.Settings.get(key)?'On':'Off'),()=>{G.Settings.toggle(key); settings()},key)
-    element('p',p,G.L('hint'))
-    element('small',p,'ManaTide 0.2 · Local saves · English')
-    button(p,G.L('credits'),()=>credits.showModal())
+    controls(p)
+    element('p',p,G.L('hint')+' Press 1–4 to choose a card and Esc to pause.')
+    element('small',p,'ManaTide 0.2.0 · Local saves · English')
+    button(p,G.L('credits'),()=>credits.showModal(),'credits')
+  }
+  function muteIcon(b) {
+    const on=G.Settings.get('sound')
+    b.replaceChildren()
+    icon(b,on?'on':'off')
+    b.title=on?'Mute audio':'Unmute audio'
+    b.setAttribute('aria-label',b.title)
+    b.setAttribute('aria-pressed',!on)
   }
   function resume() {
     screen='run'
@@ -251,17 +409,26 @@ G.UI = (() => {
     main.replaceChildren()
     hud.hidden=false
     hud.replaceChildren()
+    bossPanel=null
     const vitals=element('div',hud,null,'vitals')
     element('b',vitals)
     element('div',vitals)
+    element('i',vitals,null,'hp')
+    element('i',vitals,null,'xp')
     const plane=game.st.plane
-    const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name)
+    const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
     blessing.title=plane.blessing.desc
-    bossPanel=null
     button(hud,'',()=>shop(false),'shop')
+    const mute=button(hud,null,()=>{
+      G.Settings.toggle('sound')
+      muteIcon(mute)
+      G.Audio.ui('click')
+    },'mute')
+    muteIcon(mute)
     button(hud,'Ⅱ Pause',pause,'pause')
     game.active=true
+    updateHud()
   }
   function price(){
     const n=game.st.orbs
@@ -318,17 +485,32 @@ G.UI = (() => {
   }
   function pause() {
     const panel=page('paused',G.L('pause'),null)
-    element('p',panel,game.st.plane.name+' · '+G.U.mmss(game.st.time))
-    const blessing=game.st.plane.blessing
-    element('strong',panel,blessing.name)
-    element('p',panel,blessing.desc)
-    element('strong',panel,game.player.creature.name)
-    traits(panel,game.player.creature)
+    const pl=game.player,{plane,time}=game.st
+    element('p',panel,[plane.name,G.U.mmss(time),pl.kills+' foes',pl.gold+' gold'].join('  ·  '))
     button(panel,'Resume',resume,'resume','primary')
+    const columns=element('div',panel,null,'columns')
+    const details=element('div',columns,null,'loadout')
+    details.style.setProperty('--ink',color(pl.creature.colors[0]).palette.primary)
+    element('strong',details,pl.creature.name+' · Lv '+pl.level)
+    traits(details,pl.creature)
+    element('small',details,plane.blessing.name,'blessing')
+    element('span',details,plane.blessing.desc)
+    element('small',details,'Spells')
+    element('span',details,pl.moves.map(m=>m.name+' · '+(m.ascended?'Ascended':'Lv '+m.lvl)).join('  /  '))
+    element('small',details,'Relics')
+    element('span',details,Object.entries(pl.items).map(([id,n])=>G.Items.BY[id].name+' ×'+n).join('  /  ')||'None yet')
+    controls(columns)
     button(panel,'End run',()=>game.finish(),'retire')
-    for(const m of game.player.moves) element('p',panel,m.name+' · '+m.lvl)
-    for(const [id,n] of Object.entries(game.player.items)) element('span',panel,G.Items.BY[id].name+' ×'+n+' ')
   }
+  function shortcut(b) {
+    const n=b.parentNode.childElementCount
+    if(n<=4) element('kbd',b,n)
+  }
+  window.addEventListener('keydown',e=>{
+    if(!['levelup','relics'].includes(screen) || !/^[1-4]$/.test(e.key) || e.repeat ||
+       e.ctrlKey || e.altKey || e.metaKey || credits.open) return
+    main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
+  })
   function level(choices=G.LevelUp.offer(game.player),banning=false) {
     const pl=game.player, panel=page('levelup',banning?'Ban a spell':G.L('level',pl.level),null)
     const grid=element('div',panel,null,'grid')
@@ -337,6 +519,7 @@ G.UI = (() => {
         if(banning) {pl.banned.add(row.id); pl.bans--; level()}
         else {row.apply(); resume()}
       },null,'choice')
+      shortcut(b)
       b.disabled=banning&&!row.id
       if(row.color) b.style.setProperty('--ink',color(row.color).palette.primary)
       element('small',b,row.label)
@@ -349,19 +532,23 @@ G.UI = (() => {
   }
   function shop(free) {
     const pl=game.player, panel=page('relics',free?'Boss Relic Chest':G.L('shop'),null)
+    G.Audio.chest()
     element('p',panel,free?game.st.slain+' defeated · Choose one free relic':'Ivelle offers a Soul Orb for '+price()+' gold.')
     const grid=element('div',panel,null,'grid')
     const choices=G.RunItems.roll(pl,3+pl.S.choices,free?{boost:2,minTier:2}:{})
     if(free && !choices.length) {
-      button(grid,'All rare relics claimed · Take 100 gold',()=>{pl.earnGold(100);resume()})
+      shortcut(button(grid,'All rare relics claimed · Take 100 gold',()=>{pl.earnGold(100);resume()}))
     }
     for(const id of choices){
       const it=G.Items.BY[id]
       const b=button(grid,null,()=>{
         if(!free) {pl.gold-=price(); game.st.orbs++; G.Eco.count('orbsOpened')}
         G.RunItems.add(pl,id)
+        G.Audio.relic()
         resume()
       })
+      shortcut(b)
+      b.style.setProperty('--ink',rarity[G.Items.RARITIES.indexOf(it.rarity)])
       element('small',b,it.rarity+' '+it.type)
       const glyph=element('img',b)
       glyph.alt=''
@@ -374,7 +561,9 @@ G.UI = (() => {
   function end(win,reward) {
     const p=page('end',G.L(win?'win':'over'),null)
     portrait(p,game.player.creature)
-    element('p',p,G.U.mmss(game.st.time)+' · '+game.player.kills+' defeated · +'+reward+' Mana Shards')
+    element('strong',p,game.player.creature.name+'  ·  Lv '+game.player.level)
+    element('p',p,game.st.plane.name+' · '+G.U.mmss(game.st.time)+' · '+game.player.kills+' defeated')
+    element('p',p,'+ '+reward+' Mana Shards','gold balance')
     button(p,'Main menu',menu,'home','primary')
   }
   function escape() {

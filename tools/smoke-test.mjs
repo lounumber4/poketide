@@ -16,6 +16,38 @@ async function test({send,evaluate:ev,wait,origin}) {
     throw Error('Timed out waiting for '+expression+' '+await ev('JSON.stringify([G.UI.screen,G.Game.st?.time,G.Game.player?.hp,G.Game.player?.xp,G.Game.player?.kills])'))
   }
   const screen=id=>until('G.UI.screen==='+JSON.stringify(id))
+  const sizes=[[1280,800],[390,844],[844,390]]
+  async function fit(initial=0) {
+    const name=await ev('G.UI.screen')
+    for(const [width,height] of [...sizes.filter((_,i)=>i!==initial),sizes[initial]]){
+      await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
+      const overflow=await ev(`document.fonts.ready.then(()=>[...document.querySelectorAll("main,#hud,#hud > *,.boss-title,dialog[open]")]
+        .filter(e=>e.scrollWidth>e.clientWidth).map(e=>[e.id||e.className,e.scrollWidth,e.clientWidth]))`)
+      assert.deepEqual(overflow,[],name+' overflow at '+width+'x'+height+': '+JSON.stringify(overflow))
+    }
+  }
+  async function volume(id,value) {
+    assert.equal(await ev(`(()=>{
+      const input=document.querySelector('#${id}')
+      if(input.type!=='range'||input.min!=='0'||input.max!=='100') return
+      input.value=${value}
+      input.dispatchEvent(new Event('input'))
+      return G.Settings.get(input.id)
+    })()`),value/100)
+  }
+  // Observe the real gain nodes routed into the compressor on the first gesture.
+  async function observeMixer() {
+    await ev(`(()=>{
+      const connect=AudioNode.prototype.connect
+      const channels=[]
+      window.mixerLevels=()=>channels.map(node=>Math.round(node.gain.value*100))
+      AudioNode.prototype.connect=function(dest,...rest) {
+        if(this instanceof GainNode && dest instanceof DynamicsCompressorNode) channels.push(this)
+        if(channels.length===2) AudioNode.prototype.connect=connect
+        return connect.call(this,dest,...rest)
+      }
+    })()`)
+  }
   async function click(selector){
     const position=await ev(`(()=>{
       const e=document.querySelector(${JSON.stringify(selector)})
@@ -41,6 +73,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await until('!!navigator.serviceWorker?.controller',12000)
   await until('document.querySelector("#play").getClientRects().length && G.Sprites.sheetCount>=5')
   await shot('menu')
+  await fit()
   current='attribution'
   await click('#credits')
   await until('document.querySelector("dialog").open')
@@ -48,6 +81,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert.deepEqual(await ev('[...document.querySelectorAll("dialog a")].map(a=>[a.href,a.innerText,a.target,a.rel])'),
     links.map(url=>[url,url,'_blank','noopener']))
   await shot('credits')
+  await fit()
   await key('Escape',true); await key('Escape',false)
   await until('!document.querySelector("dialog").open')
   await click('#credits'); await click('dialog button')
@@ -58,6 +92,8 @@ async function test({send,evaluate:ev,wait,origin}) {
   const total=await ev('G.DEX.length')
   assert.equal(await ev('document.querySelectorAll(".locked").length'),total)
   await shot('bestiary')
+  await fit()
+  assert(await ev('document.images.length===114 && [...document.images].every(i=>i.naturalWidth===40)'))
   assert(await ev(`[...document.querySelector('select').options].every(({value})=>{
     const select=document.querySelector('select')
     select.value=value
@@ -69,19 +105,58 @@ async function test({send,evaluate:ev,wait,origin}) {
   await click('#sanctum'); await screen('upgrades')
   await click('#upgrade-hp')
   assert.equal(await ev('G.DB.save.levels.hp'),1)
+  assert(await ev(`G.DB.save.shards===60 && document.querySelector('.balance').textContent.includes('60 Mana Shards') &&
+    document.querySelectorAll('#upgrade-hp .filled').length===1 && document.querySelectorAll('#upgrade-hp .empty').length===9 &&
+    document.querySelector('#upgrade-hp .preview').textContent.includes('16 HP')`))
+  await fit()
+  await shot('sanctum')
   await click('#archive'); await screen('archiveView')
   await until('document.images.length>=70 && [...document.images].every(i=>i.naturalWidth===32)')
+  await fit()
   await click('#back'); await click('#back')
   await click('#settings'); await screen('options')
+  await volume('sfxVolume',32)
+  await volume('musicVolume',21)
   await click('#reduceMotion')
   assert(await ev('G.Settings.get("reduceMotion")'))
-  await click('#back'); await click('#missions'); await screen('goals'); await click('#back')
-  await click('#summon'); await click('#summon-plains'); await screen('reveal')
+  await fit()
+  await shot('options')
+  await send('Page.reload')
+  await until('!!window.G?.UI && G.UI.screen==="menu" && G.DB.save.levels.hp===1')
+  await click('#settings')
+  assert(await ev(`document.querySelector('#sfxVolume').value==='32' && document.querySelector('#musicVolume').value==='21' &&
+    document.querySelector('#reduceMotion').getAttribute('aria-pressed')==='true'`))
+  await click('#back'); await click('#missions'); await screen('goals'); await fit(); await click('#back')
+  await click('#summon')
+  await fit()
+  assert(await ev(`document.querySelector('#summon-plains progress').max===8 &&
+    document.querySelector('#summon-plains .pity').textContent.includes('0 / 8')`))
+  await click('#summon-plains'); await screen('reveal')
+  await fit()
   assert.equal(await ev('G.DB.save.owned.length'),1)
-  await click('#back'); await click('#back')
+  await click('#back')
+  assert(await ev(`document.querySelector('#summon-plains progress').value===G.DB.save.pity.plains`))
+  await click('#back')
   assert.equal(await ev('location.origin'),origin)
   await click('#best')
   assert.equal(await ev('document.querySelectorAll(".owned").length'),1)
+  assert(await ev(`(()=>{
+    const filters=[...document.querySelectorAll('.filters select')]
+    const owned=G.getCreature(G.DB.save.owned[0])
+    const filter=(...values)=>{
+      filters.forEach((s,i)=>s.value=values[i])
+      filters[0].dispatchEvent(new Event('change'))
+      return [...document.querySelectorAll('article')].map(el=>+el.dataset.dex)
+    }
+    if(filters.length!==3 || filters[1].options.length!==new Set(G.DEX.map(c=>c.role)).size+1) return false
+    if(filter(owned.colors[0],owned.role,'unlocked').join()!==String(owned.dex)) return false
+    const guild=G.DEX.find(c=>c.guild && c.dex!==owned.dex)
+    const expected=G.DEX.filter(c=>c.guild===guild.guild && c.role===guild.role && c.dex!==owned.dex)
+    if(filter(guild.guild,guild.role,'locked').join()!==expected.map(c=>c.dex).join()) return false
+    if(filter('','','locked').length!==113) return false
+    return filter('','','all').length===114
+  })()`))
+  await until('document.images.length===114 && [...document.images].every(i=>i.naturalWidth===40)')
   await click('#back')
   console.log('PASS menu | credit bytes + links, Esc + click, '+total+' portraits, filters, unlock, Sanctum, 70 icons, settings, missions, summon')
   console.log('Colour | Starter           | Move/flip | Spawn/hit | XP/Faint | Choice | Pause | Timer/menu')
@@ -92,8 +167,11 @@ async function test({send,evaluate:ev,wait,origin}) {
     await send('Page.reload',{ignoreCache:true})
     await wait(160)
     await until('!!window.G?.UI && G.UI.screen==="menu" && !G.DB.save.owned.length')
+    await observeMixer()
     await click('#play')
     await screen('pick')
+    assert.deepEqual(await ev('mixerLevels()'),[75,0])
+    if(!index) await fit()
     assert(await ev('document.querySelectorAll(".pick .grid button").length===6 && document.querySelector("h2").textContent===G.L("choose")'))
     const dex=await ev('G.FIRST_PARTNER['+index+']')
     const offered=new Set()
@@ -118,8 +196,13 @@ async function test({send,evaluate:ev,wait,origin}) {
     await click('[data-dex="'+dex+'"]')
     await screen('planes')
     await until('[...document.images].every(i=>i.naturalWidth===720)')
+    if(!index) {
+      await fit()
+      assert(await ev(`['plains','island','swamp','mountain','forest'].every(id=>document.getElementById(id)?.tagName==='BUTTON')`))
+    }
     await click('#plains')
     await screen('run')
+    assert.deepEqual(await ev('mixerLevels()'),[75,45])
     const [name,actual]=await ev('[G.Game.player.creature.name,G.Game.player.creature.colors[0]]')
     assert.equal(actual,id)
     assert.equal(name,['Radiant Seraph','Azure Sphinx','Crypt Lich','Obsidian Dragon','Emerald Hydra'][index])
@@ -132,6 +215,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     await key('ArrowLeft',false)
     await until('G.EnemyMgr.list.length>0')
     await click('#pause'); await screen('paused')
+    assert.deepEqual(await ev('mixerLevels()'),[75,0])
     const time=await ev('G.Game.st.time')
     await wait(90)
     assert.equal(await ev('G.Game.st.time'),time)
@@ -157,6 +241,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     }
     await ev('G.Game.st.time=G.Enemies.BOSS_SLOTS.at(-1).at+60')
     await screen('end')
+    assert.deepEqual(await ev('mixerLevels()'),[75,0])
     assert.equal(await ev('G.DB.save.stats.runs'),1)
     await click('#home'); await screen('menu')
     console.log('  '+id+'    | '+name.padEnd(17)+' | PASS      | PASS      | PASS     | PASS   | PASS  | PASS')
@@ -174,10 +259,53 @@ async function test({send,evaluate:ev,wait,origin}) {
   for(let i=0;i<7;i++){await screen('levelup'); await click('.choice')}
   await until('G.Game.player.dex===G.Game.player.chain[2] && G.Game.player.chain.slice(1).every(d=>G.DB.save.owned.includes(d))')
   await click('#shop'); await screen('relics')
+  await fit()
   await click('.relics .grid button')
   assert.equal(await ev('Object.keys(G.Game.player.items).length'),1)
   await click('#pause'); await click('#retire'); await click('#home')
   console.log('PASS extras | 5 planes, champion ascension, Soul Orb purchase')
+  current='mixer and combat feedback'
+  await ev(`G.Game.start(1,G.Regions.ALL[0]);G.Game.st.spawn=30`)
+  await click('#mute')
+  assert.deepEqual(await ev('mixerLevels()'),[0,0])
+  assert(await ev(`!G.Settings.get('sound') && !JSON.parse(localStorage.getItem('manatide.save')).settings.sound`))
+  await click('#pause');await screen('paused')
+  await fit()
+  await shot('pause')
+  assert.equal(await ev('document.querySelector("#sound").getAttribute("aria-pressed")'),'false')
+  await click('#sound')
+  await volume('musicVolume',0)
+  await volume('sfxVolume',62)
+  await click('#reduceMotion')
+  await click('#resume')
+  assert.deepEqual(await ev('mixerLevels()'),[62,0])
+  assert(await ev(`G.Settings.get('sound') && G.Settings.get('reduceMotion') && document.querySelector('#mute').title==='Mute audio'`))
+  assert(await ev(`(()=>{
+    const pl=G.Game.player
+    pl.hurt(3)
+    pl.S.crit=1
+    pl.moves=[G.Moves.instance('rimewake')]
+    G.Spawner.spawn(140,0,0)
+    G.Game.tick(1/60,[0,0])
+    G.Game.draw()
+    return ['WARD','CRIT!'].every(label=>G.FX.callouts.includes(label)) && G.FX.offset().every(v=>v===0)
+  })()`))
+  await ev('G.Game.player.choices=4;G.Game.grantLevels(1)')
+  await screen('levelup')
+  await fit()
+  await key('4',true);await key('4',false)
+  await screen('run')
+  assert(await ev('Object.keys(G.Game.player.mods.cards).length>0'))
+  await ev('G.Game.player.gold=80')
+  await until('!document.querySelector("#shop").disabled')
+  await click('#shop');await screen('relics')
+  await key('2',true);await key('2',false)
+  await screen('run')
+  assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1'))
+  await ev('G.Game.finish()')
+  await fit()
+  await click('#home')
+  console.log('PASS polish | combined filters, rank pips, pity, saved mixer, live gain nodes, WARD + CRIT!, motion, choice keys')
   current='touch'
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
   await send('Emulation.setTouchEmulationEnabled',{enabled:true})
@@ -226,10 +354,12 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert((await ev('document.querySelector(".boss-hud").textContent')).includes(name))
   await ev('G.EnemyMgr.list[0].hp=G.EnemyMgr.list[0].maxHp/2;G.EnemyMgr.list[0].hurt(5)')
   await until('document.querySelector(".boss-hud.enraged")?.textContent.includes("PHASE II")')
+  await fit(1)
   assert(await ev('[...document.querySelectorAll("#hud, #hud > *, .boss-title")].every(e=>e.scrollWidth<=e.clientWidth)'))
   await shot('touch-boss')
   await ev('G.EnemyMgr.list[0].hp=1;G.EnemyMgr.list[0].hurt(1000)')
   await screen('relics')
+  await fit(1)
   assert.equal(await ev('document.querySelector(".relics h2").textContent'),'Boss Relic Chest')
   assert((await ev('document.querySelector(".relics p").textContent')).includes(name))
   assert(await ev(`document.querySelectorAll('.relics .grid button').length===3 &&
@@ -240,6 +370,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await ev('G.Game.finish()')
   await tap('#home');await screen('menu')
   console.log('PASS boss UI | portrait, mobile phase bar, named chest, rare-or-better loot and free choice')
+  console.log('PASS layout | 1280x800, 390x844 and 844x390, including HUD and boss title')
   current='offline reload'
   await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
   await send('Page.reload')
