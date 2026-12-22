@@ -7,7 +7,7 @@ G.Summon = {
     const creature=pool.find(c=>(roll-=weight(c))<=0) || pool.at(-1)
     const s=G.DB.save
     const duplicate=s.owned.includes(creature.dex)
-    const foil=G.Sprites.hasShiny(creature.dex) && Math.random()<.04
+    const foil=G.Sprites.hasFoil(creature.dex) && Math.random()<.04
     if(!G.Eco.spend(this.price,()=>{
       if(!duplicate) s.owned.push(creature.dex)
       else s.shards+=25

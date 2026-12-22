@@ -205,7 +205,7 @@ G.VFX = (() => {
       for (let y = 4; y < 9; y++) for (let x = 2; x <= 4; x++) P.set(x, y, x === 2 ? 'w' : 'm');
       P.outline();
     } },
-    ball: { w: 11, h: 11, frames: 2, gen(P, f) {
+    orb: { w: 11, h: 11, frames: 2, gen(P, f) {
       P.fill((x, y) => { const d = Math.hypot(x - 5, y - 5); return d < 1.5 ? 'w' : d < 2.9 ? 'l' : d < 4.2 + f * 0.3 ? 'm' : null; });
       P.set(3, 3, 'w');
       P.outline();
@@ -236,7 +236,7 @@ G.VFX = (() => {
   }
 
   function sprite(shape, pal, frame = 0) {
-    const S = SHAPES[shape] || SHAPES.ball;
+    const S = SHAPES[shape] || SHAPES.orb;
     const f = (frame | 0) % (S.frames || 1);
     const k = shape + '|' + pal + '|' + f;
     let cv = cache.get(k);
@@ -259,7 +259,7 @@ G.VFX = (() => {
 
   /* Draw centered at x,y with angle, scale, frame and alpha options. */
   function draw(ctx, shape, pal, x, y, o = {}) {
-    const S = SHAPES[shape] || SHAPES.ball;
+    const S = SHAPES[shape] || SHAPES.orb;
     const cv = sprite(shape, pal, o.frame || 0);
     const k = PX * (o.scale || 1);
     ctx.save();

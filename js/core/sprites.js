@@ -1,4 +1,4 @@
-/* Local sprite-sheet rendering. SpriteCollab sheets live at assets/pokemon/{dex}/{Anim}.png with generated geometry in G.SPRITE_META. Columns are frames and rows are eight directions, ordered Down, DownRight, Right, UpRight, Up, UpLeft, Left, DownLeft. Every animation uses its own frame size but shares a ground anchor, keeping the entity's feet stable when animations change. */
+/* Local sprite-sheet rendering. sheets live at assets/creatures/{dex}/{Anim}.png with generated geometry in G.SPRITE_META. Columns are frames and rows are eight directions, ordered Down, DownRight, Right, UpRight, Up, UpLeft, Left, DownLeft. Every animation uses its own frame size but shares a ground anchor, keeping the entity's feet stable when animations change. */
 G.Sprites = (() => {
   /* World units per art pixel; sprites and tiles share this scale. */
   const PX = 2;
@@ -42,28 +42,28 @@ G.Sprites = (() => {
     return c;
   }
 
-  /* Whether a local shiny sprite variant exists. */
-  function hasShiny(dex) { const m = meta(dex); return !!(m && m.sh); }
+  /* Whether a local foil sprite variant exists. */
+  function hasFoil(dex) { const m = meta(dex); return !!(m && m.sh); }
 
   /* Animations available for the selected form. */
-  function has(m, anim, shiny) {
-    return !!m.a[anim] && !(shiny && m.sm && m.sm.includes(anim));
+  function has(m, anim, foil) {
+    return !!m.a[anim] && !(foil && m.sm && m.sm.includes(anim));
   }
 
-  function animName(dex, anim, shiny = false) {
+  function animName(dex, anim, foil = false) {
     const m = meta(dex);
     if (!m) return null;
-    shiny = shiny && !!m.sh;
-    if (has(m, anim, shiny)) return anim;
-    return has(m, 'Idle', shiny) ? 'Idle' : 'Walk';
+    foil = foil && !!m.sh;
+    if (has(m, anim, foil)) return anim;
+    return has(m, 'Idle', foil) ? 'Idle' : 'Walk';
   }
 
-  /* Animation geometry, including rare shiny-specific differences. */
-  function animMeta(dex, anim, shiny = false) {
+  /* Animation geometry, including rare foil-specific differences. */
+  function animMeta(dex, anim, foil = false) {
     const m = meta(dex);
     if (!m) return null;
-    const name = animName(dex, anim, shiny);
-    if (shiny && m.sh && m.sa && m.sa[name]) return m.sa[name];
+    const name = animName(dex, anim, foil);
+    if (foil && m.sh && m.sa && m.sa[name]) return m.sa[name];
     return m.a[name] || null;
   }
 
@@ -85,9 +85,9 @@ G.Sprites = (() => {
     borrowed.delete(s.key);
     if (sheets.size < MAX_SHEETS) { s.at = Date.now(); s.used = false; sheets.set(s.key, s); }
   }
-  function makeSheet(dex, name, shiny, key, now, used) {
-    const s = { key, dex, name, shiny, ready: false, failed: false, img: new Image(), tries: 0, retryAt: 0,
-      at: now, used, owners: new Set(), src: `assets/pokemon/${dex}/${shiny ? 's/' : ''}${name}.png` };
+  function makeSheet(dex, name, foil, key, now, used) {
+    const s = { key, dex, name, foil, ready: false, failed: false, img: new Image(), tries: 0, retryAt: 0,
+      at: now, used, owners: new Set(), src: `assets/creatures/${dex}/${foil ? 's/' : ''}${name}.png` };
     s.img.onload = () => { s.ready = true; s.failed = false; releaseBorrowed(s); };
     s.img.onerror = () => {
       s.failed = true; s.retryAt = performance.now() + 1000 * Math.min(8, 2 ** s.tries++);
@@ -101,12 +101,12 @@ G.Sprites = (() => {
   function createScope({ critical = false } = {}) {
     const owner = {}, held = new Set();
     let closed = false;
-    function acquire(dex, anim, shiny = false) {
+    function acquire(dex, anim, foil = false) {
       if (closed) return null;
-      const m = meta(dex), name = animName(dex, anim, shiny);
+      const m = meta(dex), name = animName(dex, anim, foil);
       if (!name) return null;
-      shiny = shiny && !!m.sh;
-      const key = dex + '/' + name + (shiny ? '/s' : '');
+      foil = foil && !!m.sh;
+      const key = dex + '/' + name + (foil ? '/s' : '');
       let s = borrowed.get(key);
       if (s && held.has(s)) return retry(s);
       if (held.size >= MAX_SCOPE_SHEETS) return null;
@@ -117,7 +117,7 @@ G.Sprites = (() => {
         if (!s && pendingCount() >= (critical ? MAX_PENDING : NORMAL_PENDING)) return null;
         if (s && !s.ready && !s.failed && pendingCount() >= (critical ? MAX_PENDING : NORMAL_PENDING)) return null;
         if (s) sheets.delete(key);
-        else s = makeSheet(dex, name, shiny, key, Date.now(), true);
+        else s = makeSheet(dex, name, foil, key, Date.now(), true);
         borrowed.set(key, s);
       }
       s.owners.add(owner); held.add(s); leaseCount++;
@@ -150,12 +150,12 @@ G.Sprites = (() => {
     }
   }
 
-  function sheet(dex, anim, shiny = false, preloading = false) {
+  function sheet(dex, anim, foil = false, preloading = false) {
     const m = meta(dex);
-    shiny = shiny && !!(m && m.sh);
-    const name = animName(dex, anim, shiny);
+    foil = foil && !!(m && m.sh);
+    const name = animName(dex, anim, foil);
     if (!name) return null;
-    const k = dex + '/' + name + (shiny ? '/s' : '');
+    const k = dex + '/' + name + (foil ? '/s' : '');
     // Legacy callers can read an already scoped resource without taking ownership.
     const active = borrowed.get(k);
     if (active) return active;
@@ -171,30 +171,30 @@ G.Sprites = (() => {
     if (sheets.size >= limit) evict(now, limit, preloading);
     // Keep recent and in-flight sheets stable; saturation uses the existing fallback.
     if (sheets.size >= limit) return null;
-    s = makeSheet(dex, name, shiny, k, now, !preloading);
+    s = makeSheet(dex, name, foil, k, now, !preloading);
     sheets.set(k, s);
     s.img.src = s.src;
     return s;
   }
 
-  // 40x40 SpriteCollab portraits: assets/pokemon/{dex}/portrait.png, shiny in s/.
-  // A missing shiny portrait falls back to the normal one.
+  // 40x40 portraits: assets/creatures/{dex}/portrait.png, foil in s/.
+  // A missing foil portrait falls back to the normal one.
   const portraits = new Map();
-  function portraitSrc(dex, shiny = false) {
+  function portraitSrc(dex, foil = false) {
     const m = meta(dex);
-    return `assets/pokemon/${dex}/${shiny && m && m.sh ? 's/' : ''}portrait.png`;
+    return `assets/creatures/${dex}/${foil && m && m.sh ? 's/' : ''}portrait.png`;
   }
-  function portrait(dex, shiny = false) {
-    const k = dex + (shiny ? '/s' : '');
+  function portrait(dex, foil = false) {
+    const k = dex + (foil ? '/s' : '');
     let p = portraits.get(k);
     if (p) return p;
     p = { ready: false, failed: false, img: new Image() };
     p.img.onload = () => { p.ready = true; };
     p.img.onerror = () => {
-      if (shiny && !p.fellBack) { p.fellBack = true; p.img.src = portraitSrc(dex, false); }
+      if (foil && !p.fellBack) { p.fellBack = true; p.img.src = portraitSrc(dex, false); }
       else p.failed = true;
     };
-    p.img.src = portraitSrc(dex, shiny);
+    p.img.src = portraitSrc(dex, foil);
     portraits.set(k, p);
     return p;
   }
@@ -203,9 +203,9 @@ G.Sprites = (() => {
 
   /* Preload every animation for the supplied species. */
   /* onProgress(f) (1.1a, optional) gets the share of sheets settled, 0..1, while waiting. */
-  function preload(dexes, timeout = 8000, shiny = false, onProgress = null) {
+  function preload(dexes, timeout = 8000, foil = false, onProgress = null) {
     const hs = [];
-    for (const d of dexes) for (const a of ANIMS) { const s = sheet(d, a, shiny, true); if (s) hs.push(s); }
+    for (const d of dexes) for (const a of ANIMS) { const s = sheet(d, a, foil, true); if (s) hs.push(s); }
     return new Promise(res => {
       const t0 = Date.now();
       (function check() {
@@ -250,11 +250,11 @@ G.Sprites = (() => {
 
   /* Animate a creature. loop selects a continuous Idle/Walk background without restarting it; play overlays a one-shot Attack/Shoot/Hurt animation until it finishes. */
   class Animator {
-    constructor(dex, scale = 1, shiny = false, scope = null) {
+    constructor(dex, scale = 1, foil = false, scope = null) {
       this.scope = scope;
       this.borrowedSheets = new Set();
       this.dex = dex;
-      this.shiny = shiny && hasShiny(dex);
+      this.foil = foil && hasFoil(dex);
       this.scale = scale;
       this.base = 'Idle';
       this.cur = 'Idle';
@@ -293,7 +293,7 @@ G.Sprites = (() => {
 
     /* Current animation progress from0 to1. */
     progress() {
-      const m = animMeta(this.dex, this.cur, this.shiny);
+      const m = animMeta(this.dex, this.cur, this.foil);
       if (!m) return 1;
       let total = 0, before = 0;
       for (let i = 0; i < m.n; i++) { if (i < this.frame) before += m.d[i]; total += m.d[i]; }
@@ -301,13 +301,13 @@ G.Sprites = (() => {
     }
 
     _start(anim, once) {
-      this.cur = animName(this.dex, anim, this.shiny) || 'Idle';
+      this.cur = animName(this.dex, anim, this.foil) || 'Idle';
       this.frame = 0; this.t = 0;
       this.once = once; this.done = false;
     }
 
     update(dt) {
-      const m = animMeta(this.dex, this.cur, this.shiny);
+      const m = animMeta(this.dex, this.cur, this.foil);
       if (!m || this.done) return;
       this.t += dt * 60 * this.speed;
       while (this.t >= m.d[this.frame]) {
@@ -330,22 +330,22 @@ G.Sprites = (() => {
     draw(ctx, x, y, opts = {}) {
       const requested = new Set();
       const getSheet = (anim) => {
-        const s = this.scope ? this.scope.sheet(this.dex, anim, this.shiny) : sheet(this.dex, anim, this.shiny);
+        const s = this.scope ? this.scope.sheet(this.dex, anim, this.foil) : sheet(this.dex, anim, this.foil);
         if (s && this.scope) requested.add(s);
         return s;
       };
-      let m = animMeta(this.dex, this.cur, this.shiny);
+      let m = animMeta(this.dex, this.cur, this.foil);
       let s = getSheet(this.cur);
       const current = s;
       const k = PX * this.scale;
       if (!s || !s.ready) {
         // Use an already loaded Idle sheet while the requested animation loads.
         const idle = getSheet('Idle');
-        if (idle && idle.ready) { s = idle; m = animMeta(this.dex, 'Idle', this.shiny); }
+        if (idle && idle.ready) { s = idle; m = animMeta(this.dex, 'Idle', this.foil); }
         else if (this.scope) {
           // Keep the last ready frame while both the new action and Idle are pending.
           const previous = [...this.borrowedSheets].find(record => record.ready);
-          if (previous) { s = previous; m = animMeta(s.dex, s.name, s.shiny); requested.add(s); }
+          if (previous) { s = previous; m = animMeta(s.dex, s.name, s.foil); requested.add(s); }
         }
       }
       if (this.scope) {
@@ -381,7 +381,7 @@ G.Sprites = (() => {
     }
   }
 
-  return { PX, meta, hasShiny, hovers, white, black, animMeta, sheet, createScope, portrait, portraitSrc, preload, dirFromAngle, bodyRadius, bodyHeight,
+  return { PX, meta, hasFoil, hovers, white, black, animMeta, sheet, createScope, portrait, portraitSrc, preload, dirFromAngle, bodyRadius, bodyHeight,
            get resources() { return { cached: sheets.size, borrowed: borrowed.size, pendingBorrowed: pendingCount(), leases: leaseCount }; },
            drawShadow, Animator, ANIMS, get sheetCount() { return sheets.size; } };
 })();

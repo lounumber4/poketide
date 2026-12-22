@@ -44,7 +44,7 @@ G.Artifacts = [
     "stats": {
       "proj": 1
     },
-    "desc": "+1 projectile for projectile, orbit and chain moves."
+    "desc": "+1 projectile for projectile, orbit and chain spells."
   },
   {
     "id": "racing-dial",
@@ -126,7 +126,7 @@ G.Artifacts = [
     "stats": {},
     "hook": "superDmg",
     "superDmg": 0.3,
-    "desc": "+30% damage against targets weak to the move type."
+    "desc": "+30% damage against targets weak to the spell colour."
   },
   {
     "id": "bastion-weave",
@@ -196,7 +196,7 @@ G.Artifacts = [
     "stats": {
       "lifesteal": 0.01
     },
-    "desc": "Recover 1% of damage credited to direct move hits per stack, at most 4% of max HP per second. Pending healing is capped at 8% of max HP and is spent even at full HP. Damage over time, item damage and dashes do not contribute. Big Root does not increase this healing."
+    "desc": "Recover 1% of damage credited to direct spell hits per stack, at most 4% of max HP per second. Pending healing is capped at 8% of max HP and is spent even at full HP. Damage over time, item damage and dashes do not contribute. Mercy Cup does not increase this healing."
   },
   {
     "id": "spring-vessel",
@@ -286,7 +286,7 @@ G.Artifacts = [
     "below": 0.3,
     "heal": 0.35,
     "every": 45,
-    "desc": "While below 30% HP, heal 35% of max HP. New cooldowns are 45 s divided by your Sitrus Berry stacks; adding a stack does not shorten an active cooldown."
+    "desc": "While below 30% HP, heal 35% of max HP. New cooldowns are 45 s divided by your Amber Reserve stacks; adding a stack does not shorten an active cooldown."
   },
   {
     "id": "mist-mantle",
@@ -343,7 +343,7 @@ G.Artifacts = [
     "stats": {
       "heal": 0.15
     },
-    "desc": "+15% healing per stack from healing effects such as berries. Does not increase Shell Bell healing or HP regeneration."
+    "desc": "+15% healing per stack from healing effects from relics. Does not increase Vein Chime healing or HP regeneration."
   },
   {
     "id": "dawn-quill",
@@ -683,7 +683,7 @@ G.Artifacts = [
     "stats": {
       "orbCost": 0.08
     },
-    "desc": "Pokeballs cost 8% less, up to 40%."
+    "desc": "Soul Orbs cost 8% less, up to 40%."
   },
   {
     "id": "last-ribbon",
@@ -716,7 +716,7 @@ G.Artifacts = [
       "n": 30,
       "dust": 450
     },
-    "desc": "Pokeballs offer 4 items instead of 3."
+    "desc": "Soul Orbs offer 4 items instead of 3."
   },
   {
     "id": "still-hammer",
@@ -733,7 +733,7 @@ G.Artifacts = [
       "n": 2000,
       "dust": 250
     },
-    "desc": "6% chance per direct move hit per stack to stop a non-boss enemy's normal movement for 0.5 s. Attacks, jumps and knockback continue; an existing longer slow can extend the stop."
+    "desc": "6% chance per direct spell hit per stack to stop a non-boss enemy's normal movement for 0.5 s. Attacks, jumps and knockback continue; an existing longer slow can extend the stop."
   },
   {
     "id": "silk-padding",
@@ -766,7 +766,7 @@ G.Artifacts = [
       "n": 25,
       "dust": 350
     },
-    "desc": "Heal 20% of max HP. New intervals are 30 s divided by your Lum Berry stacks; adding a stack does not shorten an active interval."
+    "desc": "Heal 20% of max HP. New intervals are 30 s divided by your Mint Phial stacks; adding a stack does not shorten an active interval."
   },
   {
     "id": "uncut-shell",
@@ -783,7 +783,7 @@ G.Artifacts = [
       "n": 5,
       "dust": 600
     },
-    "desc": "While your partner can still evolve: +50% armor, +25% max HP."
+    "desc": "While your partner can still ascend, gain +50% armor, +25% max HP."
   },
   {
     "id": "ash-relay",
@@ -804,7 +804,7 @@ G.Artifacts = [
       "n": 600,
       "dust": 400
     },
-    "desc": "Burning enemies explode when they faint: 20 + 6 per player level damage within 70 world units. Enemies hit by either stone explosion cannot trigger another stone explosion for 0.5 s, even if another attack defeats them."
+    "desc": "Burning enemies explode when they faint: 20 + 6 per player level damage within 70 world units. Enemies hit by either relic explosion cannot trigger another relic explosion for 0.5 s, even if another attack defeats them."
   },
   {
     "id": "hail-relay",
@@ -825,7 +825,7 @@ G.Artifacts = [
       "n": 600,
       "dust": 400
     },
-    "desc": "Slowed enemies explode when they faint: 20 + 6 per player level damage within 70 world units. If Fire Stone also triggers, only its explosion occurs. Enemies hit by either stone explosion cannot trigger another stone explosion for 0.5 s, even if another attack defeats them."
+    "desc": "Slowed enemies explode when they faint: 20 + 6 per player level damage within 70 world units. If Ash Relay also triggers, only its explosion occurs. Enemies hit by either relic explosion cannot trigger another relic explosion for 0.5 s, even if another attack defeats them."
   },
   {
     "id": "burr-cape",
@@ -843,7 +843,7 @@ G.Artifacts = [
       "n": 3,
       "dust": 400
     },
-    "desc": "Enemies overlapping a radius of 70 world units take 5 base damage per second per stack, before pulse rounding. Pulses are scheduled every 0.5 s; combined pulse damage is rounded to whole HP."
+    "desc": "Enemies overlapping a radius of 70 world units take 5 base damage per second per stack, in pulses every 0.5 s."
   },
   {
     "id": "second-wick",

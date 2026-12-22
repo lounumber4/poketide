@@ -1,0 +1,34 @@
+{
+  "rule": "pok[eé]|pocket monster|pikachu|meowth|snorlax|kanto|johto|hoenn|sinnoh|unova|kalos|alola|galar|paldea|nintendo|game ?freak|pokeapi|spritecollab|mega ?(evolution|stone)|shiny|gym|trainer",
+  "ignore": [
+    "LICENSE",
+    "NOTICE",
+    "THIRD_PARTY/",
+    "CREDITS.md",
+    "docs/M1-AUDIT.md",
+    "docs/M1-REPORT.md",
+    "tools/denylist-pokemon.txt",
+    "tools/denylist-mtg.txt",
+    "tools/originality-allowlist.json",
+    "CODEX_M1_PROMPT.md"
+  ],
+  "exceptions": {
+    "index.html": [
+      "<p>PokéTide by Mnilax (<a href=\"https://x.com/Mnilax\" target=\"_blank\" rel=\"noopener\">https://x.com/Mnilax</a>). Original repository: <a href=\"https://github.com/Mnilax/poketide\" target=\"_blank\" rel=\"noopener\">https://github.com/Mnilax/poketide</a></p>",
+      "<p>ManaTide is a modified fork of PokéTide. Changes include new creatures, spells, planes, graphics and offline progression.</p>",
+      "<p>Based in part on pokesurvivor (MIT). Effects by Patch and Hugo Duprez (pixelfx, MIT).</p>"
+    ],
+    "README.md": [
+      "PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original repository: [https://github.com/Mnilax/poketide](https://github.com/Mnilax/poketide)"
+    ],
+    "assets/fonts/cjk-provenance.json": [
+      "      \"localModification\": \"16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK\",",
+      "      \"localModification\": \"16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK\",",
+      "      \"localModification\": \"16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK\","
+    ],
+    "assets/fonts/font-provenance.json": [
+      "        \"localModification\": \"subset only; family renamed PokeTide Cyrillic\"",
+      "        \"localModification\": \"pixel bold derived from the regular subset (each pixel doubled to the right, +1 pixel advance); family renamed PokeTide Cyrillic\","
+    ]
+  }
+}

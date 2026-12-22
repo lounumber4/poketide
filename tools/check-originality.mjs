@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 const read = path => readFileSync(path, 'utf8')
-const names = ['pokemon', 'mtg'].flatMap(id =>
-  read('tools/denylist-' + id + '.txt').trim().split(/\r?\n/))
+const allow = JSON.parse(read('tools/originality-allowlist.json'))
+const names = readdirSync('tools').filter(f=>/^denylist-.*\.txt$/.test(f)).flatMap(f=>read('tools/'+f).trim().split(/\r?\n/))
 const escape = s => s.replace(/[.*+?^$(){}|[\]\\]/g, '\\$&')
 const match = new RegExp('(?<![\\p{L}\\p{N}])(?:' + names.map(escape).join('|') + ')(?![\\p{L}\\p{N}])', 'iu')
 let issues = 0
@@ -22,10 +22,29 @@ if (existsSync('content')) {
   for (const f of readdirSync('content').filter(f => f.endsWith('.json'))) {
     visit(f, JSON.parse(read('content/' + f)))
   }
-} else {
-  for (const path of ['js/data/lang-en.js', 'js/data/lang-en-1.1.js']) {
-    read(path).split('\n').forEach((s, i) => check(path + ':' + (i + 1), s))
+}
+const wide = process.argv.includes('--strings')
+const legacy = new RegExp(allow.rule,'iu')
+function scan(dir='') {
+  for (const entry of readdirSync(dir||'.',{withFileTypes:true})) {
+    const path=dir+entry.name
+    if (entry.isSymbolicLink() || ['.git','artifacts','node_modules','.tmp','.npm'].includes(entry.name) ||
+      allow.ignore.includes(path) || allow.ignore.includes(path+'/')) continue
+    if (entry.isDirectory()) { scan(path+'/'); continue }
+    if (!/\.(?:js|mjs|html|json|md|webmanifest|css|txt|svg)$/i.test(path)) continue
+    const app=/^(?:js\/|css\/|index\.html|manifest\.webmanifest)/.test(path)
+    if (!app && !wide) continue
+    read(path).split(/\r?\n/).forEach((line,i)=>{
+      if(allow.exceptions[path]?.includes(line)) return
+      const where=path+':'+(i+1)
+      if(wide && legacy.test(line)) {
+        console.error(where+' contains '+line.match(legacy)[0])
+        issues++
+      }
+      if(app) check(where,line)
+    })
   }
 }
+scan()
 if (issues) process.exitCode = 1
-else console.log('Originality OK (' + names.length + ' terms)')
+else console.log('Originality OK (' + names.length + ' terms'+(wide?', repository strings':'')+')')
