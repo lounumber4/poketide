@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="3afb32738d915eda"
+self.contentVersion="709b62827451a6d7"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",

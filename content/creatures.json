@@ -1735,10 +1735,220 @@
     "shadow": 2,
     "flavor": "A ridge of overlapping scales turns aside the woodcutters’ axes.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "hydra",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.452,
+          0,
+          0.83,
+          0.34
+        ],
+        "subjectSize": 37,
+        "motion": "necks",
+        "exposure": 1.12,
+        "strideRange": [
+          0,
+          39
+        ],
+        "neckSplits": [
+          17,
+          26,
+          11
+        ],
+        "details": {
+          "body": [
+            [
+              26,
+              4,
+              [
+                "###",
+                "#!*#",
+                ".##"
+              ]
+            ],
+            [
+              12,
+              9,
+              [
+                "###",
+                "#!*",
+                "..#"
+              ]
+            ],
+            [
+              33,
+              15,
+              [
+                "###",
+                "#!*#",
+                ".##"
+              ]
+            ],
+            [
+              28,
+              7,
+              [
+                "*"
+              ]
+            ],
+            [
+              15,
+              10,
+              [
+                "*"
+              ]
+            ],
+            [
+              36,
+              17,
+              [
+                "*"
+              ]
+            ],
+            [
+              7,
+              17,
+              [
+                "..+**",
+                ".++..",
+                "+..##"
+              ]
+            ],
+            [
+              4,
+              20,
+              [
+                "..+++",
+                ".+..#",
+                "+..#.",
+                ".##.."
+              ]
+            ],
+            [
+              10,
+              18,
+              [
+                "..++*",
+                ".+...",
+                "+..##",
+                ".##.."
+              ]
+            ],
+            [
+              28,
+              3,
+              [
+                "*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              26,
+              9,
+              [
+                "##...",
+                "####.",
+                ".#!*#",
+                "...##"
+              ]
+            ],
+            [
+              32,
+              14,
+              [
+                "*"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 34
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     },
     "tier": 5,
     "legendary": true,
@@ -11883,10 +12093,179 @@
     "shadow": 2,
     "flavor": "The forest grows a second canopy when it raises its heads.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "hydra",
-      "size": "large"
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.39,
+          0,
+          0.76,
+          0.29
+        ],
+        "subjectSize": 39,
+        "motion": "necks",
+        "exposure": 1.08,
+        "neckSplits": [
+          13,
+          25,
+          11
+        ],
+        "details": {
+          "body": [
+            [
+              21,
+              6,
+              [
+                "###.",
+                "#!*#",
+                ".##"
+              ]
+            ],
+            [
+              10,
+              11,
+              [
+                "###",
+                "#!*"
+              ]
+            ],
+            [
+              30,
+              12,
+              [
+                "###",
+                "#!*"
+              ]
+            ],
+            [
+              13,
+              13,
+              [
+                "*"
+              ]
+            ],
+            [
+              32,
+              15,
+              [
+                "*"
+              ]
+            ],
+            [
+              24,
+              9,
+              [
+                "*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              18,
+              [
+                "###..",
+                ".####",
+                ".#!*#",
+                "..##."
+              ]
+            ],
+            [
+              32,
+              22,
+              [
+                "**",
+                "*"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 41
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -11931,10 +12310,137 @@
     "shadow": 1,
     "flavor": "She can follow the bend of a single fern for half a league.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "elf",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.47,
+          0.065,
+          0.788,
+          0.395
+        ],
+        "subjectSize": 35,
+        "motion": "swept",
+        "exposure": 1.22,
+        "details": {
+          "body": [
+            [
+              24,
+              7,
+              [
+                "##..",
+                ".#*#",
+                "..#"
+              ]
+            ],
+            [
+              19,
+              12,
+              [
+                ".!*",
+                "!."
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              18,
+              [
+                "##....",
+                ".####.",
+                "..#*##",
+                "...#.."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 35
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {
@@ -11979,10 +12485,153 @@
     "shadow": 1,
     "flavor": "He listens for the wind in the upper branches before he draws.",
     "art": {
-      "source": "placeholder",
+      "source": "bespoke",
       "palette": "G",
       "silhouette": "archer",
-      "size": "small"
+      "size": "small",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.29,
+          0.127,
+          0.55,
+          0.386
+        ],
+        "subjectSize": 36,
+        "motion": "standard",
+        "exposure": 1.18,
+        "strideRange": [
+          2,
+          34
+        ],
+        "bow": [
+          18,
+          12,
+          25,
+          4,
+          24,
+          31
+        ],
+        "details": {
+          "body": [
+            [
+              15,
+              9,
+              [
+                "###",
+                ".*#"
+              ]
+            ],
+            [
+              34,
+              12,
+              [
+                "+*"
+              ]
+            ],
+            [
+              19,
+              13,
+              [
+                ".#########"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              14,
+              [
+                "##...",
+                "..###",
+                "..*#"
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
     }
   },
   {

@@ -164,6 +164,48 @@
       "imagesGenerated": 14,
       "retries": 1,
       "quotaError": null
+    },
+    {
+      "wave": 5,
+      "group": "mono-Green",
+      "status": "quota-stopped",
+      "target": [
+        10,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "done": [
+        10,
+        63,
+        64,
+        65
+      ],
+      "remaining": [
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75
+      ],
+      "imagesGenerated": 4,
+      "retries": 0,
+      "quotaError": "image generation failed: http 429 Too Many Requests: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Rate limit reached for gpt-image-2-codex (for limit gpt-image) in organization org-BOvpEHVcDPTe8h4lZnwMO5Ly on tokens per min (TPM): Limit 300000000, Used 300000000, Requested 758. Please try again in 30ms. Visit https://platform.openai.com/account/rate-limits to learn more.\\\",\\n    \\\"type\\\": \\\"tokens\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"rate_limit_exceeded\\\"\\n  }\\n}\")"
     }
   ],
   "creatures": [
@@ -304,8 +346,18 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 5,
+      "title": "The Living Rampart",
+      "archetype": "hydra",
+      "ascension": [
+        9,
+        10,
+        63
+      ],
+      "stage": 2,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 11,
@@ -1306,8 +1358,18 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 5,
+      "title": "Crown of the Canopy",
+      "archetype": "hydra",
+      "ascension": [
+        9,
+        10,
+        63
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 64,
@@ -1316,8 +1378,18 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 5,
+      "title": "Scout of the Long Trail",
+      "archetype": "elf",
+      "ascension": [
+        64,
+        65,
+        66
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 65,
@@ -1326,8 +1398,18 @@
       "colors": [
         "G"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 5,
+      "title": "Bow of the Green Host",
+      "archetype": "elf",
+      "ascension": [
+        64,
+        65,
+        66
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "ranged"
     },
     {
       "dex": 66,
@@ -1337,7 +1419,17 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Voice of the Rings",
+      "archetype": "elf",
+      "ascension": [
+        64,
+        65,
+        66
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "healer"
     },
     {
       "dex": 67,
@@ -1347,7 +1439,17 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Tracker of the Glade",
+      "archetype": "wolf",
+      "ascension": [
+        67,
+        68,
+        69
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 68,
@@ -1357,7 +1459,17 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Fang of the Vanguard",
+      "archetype": "dire wolf",
+      "ascension": [
+        67,
+        68,
+        69
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "charger"
     },
     {
       "dex": 69,
@@ -1367,7 +1479,17 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Howl of the High Forest",
+      "archetype": "dire wolf pack leader",
+      "ascension": [
+        67,
+        68,
+        69
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "fan"
     },
     {
       "dex": 70,
@@ -1377,7 +1499,15 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Tusk of the Thicket",
+      "archetype": "boar",
+      "ascension": [
+        70
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "jumper"
     },
     {
       "dex": 71,
@@ -1387,7 +1517,15 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Shield of the Saplings",
+      "archetype": "treant",
+      "ascension": [
+        71
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "shielder"
     },
     {
       "dex": 72,
@@ -1397,7 +1535,15 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Weaver of the Underbrush",
+      "archetype": "giant woodland spider",
+      "ascension": [
+        72
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "zoner"
     },
     {
       "dex": 73,
@@ -1407,7 +1553,15 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Caller of the Herd",
+      "archetype": "centaur",
+      "ascension": [
+        73
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "summoner"
     },
     {
       "dex": 74,
@@ -1417,7 +1571,15 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "The Wandering Hill",
+      "archetype": "behemoth",
+      "ascension": [
+        74
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 75,
@@ -1427,7 +1589,15 @@
         "G"
       ],
       "art": "placeholder",
-      "wave": null
+      "wave": null,
+      "title": "Keeper of the Sap",
+      "archetype": "dryad",
+      "ascension": [
+        75
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "healer"
     },
     {
       "dex": 76,
@@ -1855,7 +2025,7 @@
     }
   ],
   "totals": {
-    "bespoke": 61,
-    "placeholder": 53
+    "bespoke": 65,
+    "placeholder": 49
   }
 }

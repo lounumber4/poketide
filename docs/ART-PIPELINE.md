@@ -34,6 +34,10 @@ For sunlit art, `--exposure` (0.75–1.5) gives the centre of each sampled pixel
 
 Choose `--motion feathers` for wings trailing left, `spread` for high wings on both sides of a central head, `flight` for a low winged quadruped with a tail, or `necks` for three staggered heads with the tallest at centre. The wing offset diminishes at the shoulder. The outside heads lean against the middle head. Use `--motion standard` for a neutral pose.
 
+For wider jaws or branching horns in `necks`, set `--neck-splits REAR FRONT TOP`. Count from zero at the upper left of the outlined pose. Choose two columns through gaps between heads and the first row belonging to the forward head. The outer heads reach out on alternate beats and the forward lunge stops at two pixels. Check the narrowest gap in Walk and Attack. Leave this option unset for the original Emerald Hydra sway.
+
+For a drawn bow with a horizontal arrow, use `--bow NOCK ROW TIP UPPER LOWER GRIP` in the same coordinates. Give the nock column, shaft row, shared column of both string tips, upper and lower tip rows and grip column. The string springs forward and the arrow leaves the grip during Attack frames 3–5. Check the hand and both exposed lengths of string. Keep the lower limb of the bow outside the foot columns with `--stride-range`.
+
 For continuous bat wings or a winged cape, try `--motion membrane`. It samples each destination row back into the original wing so the web stays closed during a lift. Both tips move while the shoulders stay anchored. The usual step applies to grounded figures. Check the raised and lowered tips against the hands in Walk and Attack.
 
 Use `--motion swept` for a high wing trailing to the left of a fixed snout. It samples back into the upper left of the pose, keeping the web closed and the lower tail steady. This also works for the War Tyrant’s flag and the Elemental’s vents. It keeps a ground step on walkers and uses a shallow fall. Check where the moving edge meets the back and tail at the bottom of the stroke.
@@ -63,8 +67,11 @@ After building, run the matching command in local Chrome and review the whole co
 |2|[Blue](art/m2-wave2-blue.png)|`node tools/blue-roster.mjs`|
 |3|[Black](art/m2-wave3-black.png)|`node tools/black-roster.mjs`|
 |4|[Red](art/m2-wave4-red.png)|`node tools/red-roster.mjs`|
+|5|[Green, 5 of 15](art/m2-wave5-green.png)|`node tools/green-roster.mjs`|
 
-After Wave 4 the catalog has 61 bespoke creatures and 53 placeholders. Continue with Green (10 and 63–75), using Emerald Hydra (9) as the reference. Guilds and Colorless follow.
+Wave 5 stopped at the image rate limit after #10 and #63–65. Together with Emerald Hydra (#9), that gives Green five finished forms. The catalog has 65 bespoke creatures and 49 placeholders. The Green sheet labels each placeholder and checks the pending IDs against the tracker.
+
+When generation is available again, resume Wave 5 at Elmvale Archdruid (#66). Its first request returned no image. Review the Elf and Archer together before continuing, then finish #67–75 in order. Refresh the roster and totals before moving to the 34 guild members and five Colorless creatures.
 
 ## Pilot findings and evidence
 

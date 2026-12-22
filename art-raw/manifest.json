@@ -4979,5 +4979,422 @@
       "minMarginPx": 57,
       "notes": "The flame plume lifts above a curling smoke column. The lightning spans both palms. A 35 px limit preserves the small fork, though the fingers blend into the ends of the bolt."
     }
+  },
+  {
+    "dex": 10,
+    "slug": "emerald-ridge-hydra",
+    "name": "Emerald Ridge Hydra",
+    "sourceFile": "art-raw/emerald-ridge-hydra.png",
+    "promptFile": "art-raw/emerald-ridge-hydra.prompt.txt",
+    "attempts": 1,
+    "sha256": "17a57a5a92327e6065fdf93c3d5743b7e4bf5716c034da829cde9efca026f948",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.452,
+        0,
+        0.83,
+        0.34
+      ],
+      "subjectSize": 37,
+      "motion": "necks",
+      "exposure": 1.12,
+      "strideRange": [
+        0,
+        39
+      ],
+      "neckSplits": [
+        17,
+        26,
+        11
+      ],
+      "details": {
+        "body": [
+          [
+            26,
+            4,
+            [
+              "###",
+              "#!*#",
+              ".##"
+            ]
+          ],
+          [
+            12,
+            9,
+            [
+              "###",
+              "#!*",
+              "..#"
+            ]
+          ],
+          [
+            33,
+            15,
+            [
+              "###",
+              "#!*#",
+              ".##"
+            ]
+          ],
+          [
+            28,
+            7,
+            [
+              "*"
+            ]
+          ],
+          [
+            15,
+            10,
+            [
+              "*"
+            ]
+          ],
+          [
+            36,
+            17,
+            [
+              "*"
+            ]
+          ],
+          [
+            7,
+            17,
+            [
+              "..+**",
+              ".++..",
+              "+..##"
+            ]
+          ],
+          [
+            4,
+            20,
+            [
+              "..+++",
+              ".+..#",
+              "+..#.",
+              ".##.."
+            ]
+          ],
+          [
+            10,
+            18,
+            [
+              "..++*",
+              ".+...",
+              "+..##",
+              ".##.."
+            ]
+          ],
+          [
+            28,
+            3,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            26,
+            9,
+            [
+              "##...",
+              "####.",
+              ".#!*#",
+              "...##"
+            ]
+          ],
+          [
+            32,
+            14,
+            [
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 34
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 55,
+      "notes": "Three ivory brow horns and a low ridge of overlapping plates distinguish the heavier stance. The rear jaw comes close to the centre neck. Moving the split past the jaw keeps the teeth attached."
+    }
+  },
+  {
+    "dex": 63,
+    "slug": "emerald-hydra-monarch",
+    "name": "Emerald Hydra Monarch",
+    "sourceFile": "art-raw/emerald-hydra-monarch.png",
+    "promptFile": "art-raw/emerald-hydra-monarch.prompt.txt",
+    "attempts": 1,
+    "sha256": "dba885758f8e4663cdb5c8d7364e31eb3851d50592343ff568b34f3345590f5a",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.39,
+        0,
+        0.76,
+        0.29
+      ],
+      "subjectSize": 39,
+      "motion": "necks",
+      "exposure": 1.08,
+      "neckSplits": [
+        13,
+        25,
+        11
+      ],
+      "details": {
+        "body": [
+          [
+            21,
+            6,
+            [
+              "###.",
+              "#!*#",
+              ".##"
+            ]
+          ],
+          [
+            10,
+            11,
+            [
+              "###",
+              "#!*"
+            ]
+          ],
+          [
+            30,
+            12,
+            [
+              "###",
+              "#!*"
+            ]
+          ],
+          [
+            13,
+            13,
+            [
+              "*"
+            ]
+          ],
+          [
+            32,
+            15,
+            [
+              "*"
+            ]
+          ],
+          [
+            24,
+            9,
+            [
+              "*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            18,
+            [
+              "###..",
+              ".####",
+              ".#!*#",
+              "..##."
+            ]
+          ],
+          [
+            32,
+            22,
+            [
+              "**",
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 41
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 19,
+      "notes": "The high golden crest, forked horns and upright amber throats stand out. At 48 px the two outer horns narrow to points. The split now clears the antlers during the sway."
+    }
+  },
+  {
+    "dex": 64,
+    "slug": "elmvale-elf",
+    "name": "Elmvale Elf",
+    "sourceFile": "art-raw/elmvale-elf.png",
+    "promptFile": "art-raw/elmvale-elf.prompt.txt",
+    "attempts": 1,
+    "sha256": "9557e1c41bd05e9b9c39f26c3494ae5db5614731288f8dd94ba4731bb9075e0b",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.47,
+        0.065,
+        0.788,
+        0.395
+      ],
+      "subjectSize": 35,
+      "motion": "swept",
+      "exposure": 1.22,
+      "details": {
+        "body": [
+          [
+            24,
+            7,
+            [
+              "##..",
+              ".#*#",
+              "..#"
+            ]
+          ],
+          [
+            19,
+            12,
+            [
+              ".!*",
+              "!."
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            18,
+            [
+              "##....",
+              ".####.",
+              "..#*##",
+              "...#.."
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 35
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 108,
+      "notes": "The silver blade leads a low stride. Swept motion lifts the cloak behind her and the gold leaf clasp survives in the portrait. A tighter crop excludes a fleck of blade."
+    }
+  },
+  {
+    "dex": 65,
+    "slug": "elmvale-archer",
+    "name": "Elmvale Archer",
+    "sourceFile": "art-raw/elmvale-archer.png",
+    "promptFile": "art-raw/elmvale-archer.prompt.txt",
+    "attempts": 1,
+    "sha256": "57cb6e85642ea4a2bd4f389d31f600b9057cbc4467246d7c78e7673bdba7aa2e",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.29,
+        0.127,
+        0.55,
+        0.386
+      ],
+      "subjectSize": 36,
+      "motion": "standard",
+      "exposure": 1.18,
+      "strideRange": [
+        2,
+        34
+      ],
+      "bow": [
+        18,
+        12,
+        25,
+        4,
+        24,
+        31
+      ],
+      "details": {
+        "body": [
+          [
+            15,
+            9,
+            [
+              "###",
+              ".*#"
+            ]
+          ],
+          [
+            34,
+            12,
+            [
+              "+*"
+            ]
+          ],
+          [
+            19,
+            13,
+            [
+              ".#########"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            14,
+            [
+              "##...",
+              "..###",
+              "..*#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 81,
+      "notes": "The pale shaft stands out against the sleeve. The string springs forward as the arrow leaves. The lower bow tip approaches the knee and the fletchings merge at play size."
+    }
   }
 ]

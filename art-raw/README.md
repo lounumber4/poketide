@@ -2,6 +2,31 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 5 · Mono-Green (quota-stopped)
+
+On 22 December 2026 I reviewed the five pilots, Emerald Hydra’s action strips and the four completed rosters. I checked the earlier stages in each family at source and play size before requesting the next image. The [Green roster](../docs/art/m2-wave5-green.png) shows Emerald Hydra (#9), four new forms and ten existing placeholders. The [manifest](manifest.json) records the accepted sources, hashes and settings. Each linked name opens the raw image and each linked title opens the exact prompt.
+
+**Attempts.** Five individual requests to the built-in image_gen tool returned four images and one HTTP 429. I accepted all four first images. Generation stopped at #66 without a retry. The [tracker](batch-status.json) preserves the exact error under Wave 5 and lists #66–75 as remaining. All ten keep their original placeholder files. There are 65 bespoke creatures and 49 placeholders across the catalog.
+
+|Dex|Name · title|Archetype|Line · stage|Size|Role|Attempts|Subject limit|Review|
+|---:|---|---|---|---|---|---:|---:|---|
+|10|[Emerald Ridge Hydra](emerald-ridge-hydra.png) · [The Living Rampart](emerald-ridge-hydra.prompt.txt)|hydra|9 → 10 → 63 · 2/3|large|tank|1|37 px|Three ivory brow horns and a low ridge of overlapping plates distinguish the heavier stance. The rear jaw comes close to the centre neck. Moving the split past the jaw keeps the teeth attached.|
+|63|[Emerald Hydra Monarch](emerald-hydra-monarch.png) · [Crown of the Canopy](emerald-hydra-monarch.prompt.txt)|hydra|9 → 10 → 63 · 3/3|large|tank|1|39 px|The high golden crest, forked horns and upright amber throats stand out. At 48 px the two outer horns narrow to points. The split now clears the antlers during the sway.|
+|64|[Elmvale Elf](elmvale-elf.png) · [Scout of the Long Trail](elmvale-elf.prompt.txt)|elf|64 → 65 → 66 · 1/3|small|chase|1|35 px|The silver blade leads a low stride. Swept motion lifts the cloak behind her and the gold leaf clasp survives in the portrait. A tighter crop excludes a fleck of blade.|
+|65|[Elmvale Archer](elmvale-archer.png) · [Bow of the Green Host](elmvale-archer.prompt.txt)|elf|64 → 65 → 66 · 2/3|small|ranged|1|36 px|The pale shaft stands out against the sleeve. The string springs forward as the arrow leaves. The lower bow tip approaches the knee and the fletchings merge at play size.|
+|66|Elmvale Archdruid · Voice of the Rings|elf|64 → 65 → 66 · 3/3|large|healer|1|—|Rate limit. No image returned.|
+|67|Oakrun Wolf · Tracker of the Glade|wolf|67 → 68 → 69 · 1/3|small|chase|0|—|Pending.|
+|68|Oakrun Dire Wolf · Fang of the Vanguard|dire wolf|67 → 68 → 69 · 2/3|small|charger|0|—|Pending.|
+|69|Oakrun Packlord · Howl of the High Forest|dire wolf pack leader|67 → 68 → 69 · 3/3|large|fan|0|—|Pending.|
+|70|Coppercoat Boar · Tusk of the Thicket|boar|Standalone · 1/1|small|jumper|0|—|Pending.|
+|71|Crownleaf Treant · Shield of the Saplings|treant|Standalone · 1/1|small|shielder|0|—|Pending.|
+|72|Canopy Giant Spider · Weaver of the Underbrush|giant woodland spider|Standalone · 1/1|small|zoner|0|—|Pending.|
+|73|Meadowhorn Centaur · Caller of the Herd|centaur|Standalone · 1/1|large|summoner|0|—|Pending.|
+|74|Mossback Behemoth · The Wandering Hill|behemoth|Standalone · 1/1|large|tank|0|—|Pending.|
+|75|Summerwell Dryad · Keeper of the Sap|dryad|Standalone · 1/1|large|healer|0|—|Pending.|
+
+**Play size.** The amber throats and gold trim stand out against Elderwood Forest. The two lower hydra stages are easiest to confuse in a crowd. Brightening the second form’s back plates helps, though the Monarch’s raised crown is a clearer change. The scout’s running pose and the archer’s planted bow distinguish the elves even when the small leaf accents disappear. The four new sets each use 32 opaque colours, with 48 px action cells and 40 px portraits. Two isolated reruns reproduced all 390 runtime images for the 65 approved creatures byte for byte.
+
 ## Wave 4 · Mono-Red
 
 On 22 December 2026 I used the built-in image_gen tool for 14 individual images. I reviewed the five pilots, the previous three rosters and the Obsidian Dragon strips before starting. For each ascension line I checked earlier stages at source and play size before requesting the next. The [Red roster](../docs/art/m2-wave4-red.png) includes the unchanged Obsidian Dragon (#7) and the 14 new forms. The [tracker](batch-status.json) now lists 61 bespoke creatures and 53 placeholders. The [manifest](manifest.json) records the recipes and source hashes. Each name below links to the raw image and each title to the exact prompt.

@@ -179,6 +179,45 @@ class Processor(unittest.TestCase):
         self.run_cli("--dex", "17", "--exposure", "0", success=False)
         self.run_cli("--dex", "17", "--motion", "typo", success=False)
 
+    def test_neck_splits_keep_wide_heads_whole(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((10, 180, 309, 309), "green")
+        for x, y in [(10, 70), (130, 10), (240, 100)]:
+            draw.rectangle((x, y, x+69, 200), "gold")
+        img.save(self.source)
+        self.run_cli("--dex", "17", "--motion", "necks", "--subject-size", "30",
+                     "--neck-splits", "10", "22", "9")
+        self.validate()
+        with Image.open(self.dest/"Idle.png") as sheet:
+            def heads(frame):
+                mask = sheet.crop((48*frame, 0, 48*(frame+1), 48)).getchannel("A")
+                row = mask.crop((0, 24, 48, 25)).tobytes()
+                return [(i, row.index(0, i)-i) for i in range(1, 48) if row[i] and not row[i-1]]
+            rest, spread = heads(0), heads(3)
+            self.assertEqual([w for x, w in rest], [9, 9, 9])
+            self.assertEqual([w for x, w in spread], [9, 9, 9])
+            self.assertLess(spread[0][0]-spread[1][0], rest[0][0]-rest[1][0])
+        self.run_cli("--dex", "17", "--neck-splits", "22", "10", "9", success=False)
+
+    def test_bow_release_and_recovery(self):
+        self.fixture()
+        self.run_cli("--dex", "17", "--subject-size", "32", "--bow", "15", "12", "22", "3", "24", "27")
+        self.validate()
+        art = json.loads(self.catalog.read_text())[0]["art"]
+        y = 45 - art["options"]["bodyHeight"] + 12
+        with Image.open(self.dest/"Attack.png") as sheet, Image.open(self.dest/"Idle.png") as idle:
+            self.assertEqual(sheet.size, (6*48, 48))
+            self.assertEqual(sheet.getpixel((2*48+45, y)), (255, 252, 227, 255))
+            self.assertEqual(sheet.getpixel((3*48+46, y)), (255, 252, 227, 255))
+            self.assertEqual(sheet.getpixel((4*48+46, y))[3], 0)
+            self.assertEqual(sheet.crop((5*48, 0, 6*48, 48)).tobytes(), idle.crop((0, 0, 48, 48)).tobytes())
+            before = sheet.tobytes()
+        self.run_cli("--all-bespoke")
+        with Image.open(self.dest/"Attack.png") as sheet:
+            self.assertEqual(sheet.tobytes(), before)
+        self.run_cli("--dex", "17", "--bow", "15", "12", "22", "3", "8", "27", success=False)
+
     def test_membrane_lifts_both_tips_without_tearing(self):
         img = Image.new("RGB", (320, 320), "magenta")
         draw = ImageDraw.Draw(img)

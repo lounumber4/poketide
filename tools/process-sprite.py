@@ -233,7 +233,7 @@ def accents(img, marks, energy, rim, amber):
                     img.putpixel((x+i, y+j), pigments[mark])
 
 
-def joint_offset(motion, beat, x, y, w, h):
+def joint_offset(motion, beat, x, y, w, h, neck_splits=None):
     """Pixel steps relative to the wing, neck or fin root. Keep the feet fixed."""
     u, v = x/w, y/h
     if motion in FINS:
@@ -255,6 +255,18 @@ def joint_offset(motion, beat, x, y, w, h):
             return 0, round(beat*(1-u/reach)*min(1, (edge-v)*5))
     elif motion == "necks" and v < .55:
         # The centre head leads. The side heads counterbalance its motion.
+        if neck_splits:
+            # Wider jaws need their own dividing lines through open air.
+            # Swing out from rest so the rear jaw never closes on the throat.
+            rear, front, top = neck_splits
+            travel = max(0, min(1, (top + .13 - v)*9))
+            if x < rear:
+                return -round(max(beat, 0)*travel*.65), 0
+            if x >= front and v >= top:
+                # Reach forward on the opposite beat. Pulling back as the
+                # centre advances would consume both pixels of a narrow gap.
+                return round(max(-beat, 0)*min(1, (.55-v)*7)*.45), 0
+            return round(max(beat, 0)*travel*.45), 0
         centre = u >= .36 and (v < .26 or u < .61)
         travel = max(0, min(1, (.53-v)*5))
         return round((beat if centre else -beat)*travel*.45), 0
@@ -262,7 +274,7 @@ def joint_offset(motion, beat, x, y, w, h):
 
 
 def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1,
-         motion=None, beat=0, stride_range=None,
+         motion=None, beat=0, stride_range=None, neck_splits=None,
          flash=0, erode=0, energy=LIGHT):
     """Work in foot-relative coordinates before choosing a common cell."""
     src = base
@@ -305,7 +317,7 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
                 continue
             u, v = x - w//2 + offset, y - h - lift
             if motion and beat and not membrane:
-                dx, dy = joint_offset(motion, beat, x, y, w, h)
+                dx, dy = joint_offset(motion, beat, x, y, w, h, neck_splits)
                 u += dx
                 v += dy
             # Separate the two lower weight-bearing groups at the centreline.
@@ -347,21 +359,49 @@ def slash(pixels, phase, energy, extent, height):
     return pixels
 
 
-def animate(base, hovering, energy, motion=None, stride_range=None):
+def bow_release(base, bow, phase, energy):
+    """Snap two exposed string segments back to the stave as the shaft leaves."""
+    nock, row, tip, upper, lower, grip = bow
+    if not (2 <= nock < tip < grip < base.width-2 and 0 <= upper < row < lower < base.height):
+        raise ValueError("--bow needs nock, tip and grip columns in order and the shaft between the tips")
+    out = base.copy()
+    draw = ImageDraw.Draw(out)
+    # Leave the hand, arm and both ends of the stave in place.
+    for end in (upper, lower):
+        for y in range(min(row, end)+1, max(row, end)):
+            if row <= y <= row+3:
+                continue
+            x = round(nock+(tip-nock)*(y-row)/(end-row))
+            if any(not base.getpixel((z, y))[3] for z in (x-2, x+2)):
+                draw.line((x-1, y, x+1, y), fill=(0, 0, 0, 0))
+    draw.rectangle((grip+2, row-1, out.width-1, row+1), fill=(0, 0, 0, 0))
+    draw.line((nock, row, grip-2, row), fill=INK)
+    draw.line((grip-1, row, grip+1, row), fill=base.getpixel((grip, row+1)))
+    pull = (tip-2, tip+1, tip)[phase]
+    draw.line([(tip, upper), (pull, row), (tip, lower)], fill=LIGHT if phase == 0 else energy)
+    return out
+
+
+def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=None, bow=None):
     if stride_range and not 0 <= stride_range[0] < stride_range[1] <= base.width:
         raise ValueError("--stride-range needs start and stop columns within the outlined pose")
+    if neck_splits:
+        a, b, y = neck_splits
+        if motion != "necks" or not (0 < a < b < base.width and 0 < y < base.height*.5):
+            raise ValueError("--neck-splits needs two ordered columns and a top row for the leading head")
+        neck_splits = a, b, y/base.height
     air = 3 if hovering else 0
     stride = not hovering and motion not in FINS
     fall = .32 if motion in ("flight", "swept") or base.width > 1.15*base.height else 1
     actions = {
-        "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean, motion=motion, beat=beat)
+        "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean, motion=motion, beat=beat, neck_splits=neck_splits)
                  for bob, stretch, lean, beat in [(0, 0, 0, 0), (0, 1, 0, -2), (1, 1, 1, 0), (0, 0, 1, 2)]],
         "Walk": [pose(base, lift=air+bob, shift=dx, lean=lean, stride=step if stride else 0,
-                      stretch=-1 if not bob else 0, motion=motion, beat=beat, stride_range=stride_range)
+                      stretch=-1 if not bob else 0, motion=motion, beat=beat, stride_range=stride_range, neck_splits=neck_splits)
                  for bob, dx, lean, step, beat in [(0, 0, 2, 2, -3), (1, 1, 1, 1, -2), (2, 1, -1, 0, 1),
                                                    (0, 0, -2, -2, 3), (1, -1, -1, -1, 2), (2, 0, 1, 0, -1)]],
-        "Attack": [pose(base, lift=air+dy, shift=dx, stretch=dh, lean=lean, flash=lit,
-                        energy=energy, motion=motion, beat=beat)
+        "Attack": [pose(base, lift=air+dy, shift=min(dx, 2) if neck_splits else dx, stretch=dh, lean=lean, flash=lit,
+                        energy=energy, motion=motion, beat=beat, neck_splits=neck_splits)
                    for dx, dy, dh, lean, lit, beat in [(-1, 0, -2, -1, 0, -2), (-2, 0, -3, -2, 0, -3),
                                                        (2, 1, 0, 2, 0, 2), (3, 1, 1, 1, 1, 3),
                                                        (2, 0, -1, 1, 0, 2), (0, 0, 0, 0, 0, 0)]],
@@ -372,7 +412,23 @@ def animate(base, hovering, energy, motion=None, stride_range=None):
                                                 (0, 67, .52, 7), (0, 79, .48, 15)]],
     }
     for phase in range(3):
-        slash(actions["Attack"][phase+2], phase, energy, base.width//2, base.height)
+        if bow:
+            # The projectile travels past the grip and out of the cell.
+            released = bow_release(base, bow, phase, energy)
+            recoil = -1 if phase == 1 else 0
+            pixels = pose(released, shift=recoil, lean=recoil, lift=air)
+            y = bow[1]-base.height-air
+            if phase < 2:
+                end = 21+phase
+                start = (bow[2]-2, bow[5]+2)[phase] - base.width//2
+                for x in range(start, end):
+                    pixels[x, y] = LIGHT
+                for dy in range(-2, 3):
+                    pixels[end-abs(dy)-1, y+dy] = energy
+                pixels[end, y] = LIGHT
+            actions["Attack"][phase+2] = pixels
+        else:
+            slash(actions["Attack"][phase+2], phase, energy, base.width//2, base.height)
     return actions
 
 
@@ -428,7 +484,7 @@ def process(c, args):
     options.pop("bodyHeight", None)
     details = options.pop("details", {})
     for key, value in vars(args).items():
-        if value is not None and (key in options or key in ("motion", "exposure", "strideRange")):
+        if value is not None and (key in options or key in ("motion", "exposure", "strideRange", "neckSplits", "bow")):
             options[key] = value
     frame = options["frame"]
     motion = options.get("motion")
@@ -466,7 +522,9 @@ def process(c, args):
     portrait = Image.new("RGBA", (40, 40))
     portrait.paste(face, ((40-face.width)//2, (40-face.height)//2))
     ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
-    sheets, meta = bake(animate(base, c["hovering"], energy, motion, options.get("strideRange")), frame)
+    actions = animate(base, c["hovering"], energy, motion, options.get("strideRange"),
+                      options.get("neckSplits"), options.get("bow"))
+    sheets, meta = bake(actions, frame)
     options["bodyHeight"] = base.height
     dest = Path("assets/creatures")/str(c["dex"])
     dest.mkdir(parents=True, exist_ok=True)
@@ -499,6 +557,8 @@ def main():
     parser.add_argument("--motion", choices=["feathers", "flight", "spread", "membrane", "swept", "necks", *FINS, "standard"])
     parser.add_argument("--exposure", type=float)
     parser.add_argument("--stride-range", dest="strideRange", nargs=2, type=int, metavar=("START", "STOP"))
+    parser.add_argument("--neck-splits", dest="neckSplits", nargs=3, type=int, metavar=("REAR", "FRONT", "TOP"))
+    parser.add_argument("--bow", nargs=6, type=int, metavar=("NOCK", "ROW", "TIP", "UPPER", "LOWER", "GRIP"))
     parser.add_argument("--palette-size", dest="paletteSize", type=int)
     parser.add_argument("--min-pixels", dest="minPixels", type=int)
     parser.add_argument("--portrait-box", dest="portraitBox", nargs=4, type=float,

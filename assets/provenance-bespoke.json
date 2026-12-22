@@ -360,6 +360,46 @@
     "sha256": "151aed0d252b75a4e1c94e08d0ebd25bb432cc7f4caa74790d8488131f819271"
   },
   {
+    "dex": 10,
+    "path": "art-raw/emerald-ridge-hydra.png",
+    "sha256": "17a57a5a92327e6065fdf93c3d5743b7e4bf5716c034da829cde9efca026f948"
+  },
+  {
+    "dex": 10,
+    "path": "art-raw/emerald-ridge-hydra.prompt.txt",
+    "sha256": "e00bfc788cf8e07887a2a8b07522c5124c1d5b920ceab908aa2dddcaab98ed48"
+  },
+  {
+    "dex": 10,
+    "path": "assets/creatures/10/Idle.png",
+    "sha256": "44f76ac0923508a4295803afca606bf31d20779aedc6729ff7a606c5bed473fe"
+  },
+  {
+    "dex": 10,
+    "path": "assets/creatures/10/Walk.png",
+    "sha256": "6c34ff0af9da5250c0ba1ee6fefd7f7c57c7bc9744997c6571bc6ed6e74e8249"
+  },
+  {
+    "dex": 10,
+    "path": "assets/creatures/10/Attack.png",
+    "sha256": "05df5be31a52a18bc42ef55666465f8b47d27c62a5806ce5b5b55b4c065271c5"
+  },
+  {
+    "dex": 10,
+    "path": "assets/creatures/10/Hurt.png",
+    "sha256": "4d2a0414739df3bf6d041df39510585e517d85f84c9d5503b2d762074b59d89e"
+  },
+  {
+    "dex": 10,
+    "path": "assets/creatures/10/Faint.png",
+    "sha256": "eafc4fee9fb54154596c095c26e0aaf66d769c330ffb87c4fcd89b528d747a0e"
+  },
+  {
+    "dex": 10,
+    "path": "assets/creatures/10/portrait.png",
+    "sha256": "c7adbdf2dc1f723bf96e565b96775ed052f83501b1c4de2623e9aea13a129a1b"
+  },
+  {
     "dex": 11,
     "path": "art-raw/radiant-archangel.png",
     "sha256": "cb83568942c73ca85c56f9d5d673b84e61ec830ae791d26aeab582999b70c95e"
@@ -2438,5 +2478,125 @@
     "dex": 62,
     "path": "assets/creatures/62/portrait.png",
     "sha256": "dde61de526e6c92973f962b77b5736a55837b195edb1a8897c782d1856d04768"
+  },
+  {
+    "dex": 63,
+    "path": "art-raw/emerald-hydra-monarch.png",
+    "sha256": "dba885758f8e4663cdb5c8d7364e31eb3851d50592343ff568b34f3345590f5a"
+  },
+  {
+    "dex": 63,
+    "path": "art-raw/emerald-hydra-monarch.prompt.txt",
+    "sha256": "52c21687a9b7322bd4125c7ca24baf606f0467109a480b357c84f16be66f10a7"
+  },
+  {
+    "dex": 63,
+    "path": "assets/creatures/63/Idle.png",
+    "sha256": "12d6baff6fcbdb70f87e2bc864c20515ade6e1036c983cb739a07d04bbb307a5"
+  },
+  {
+    "dex": 63,
+    "path": "assets/creatures/63/Walk.png",
+    "sha256": "bae7a9dd15b0dc3b06853c2381a11b421e46565f1713320b07f3786c384422be"
+  },
+  {
+    "dex": 63,
+    "path": "assets/creatures/63/Attack.png",
+    "sha256": "dd14e38f85599ee874ae47378b71c641363454b567fc59318774b553bf094e9f"
+  },
+  {
+    "dex": 63,
+    "path": "assets/creatures/63/Hurt.png",
+    "sha256": "b8b2896299633f65b7f4dd9373dd7d4cc676c08db01a8a1f283b985cc2119485"
+  },
+  {
+    "dex": 63,
+    "path": "assets/creatures/63/Faint.png",
+    "sha256": "d81d366764328225e4592381a6bc66bc11ec6e0aea246cb3b0eda33f730bb830"
+  },
+  {
+    "dex": 63,
+    "path": "assets/creatures/63/portrait.png",
+    "sha256": "d17c5c15f09027ff9c84d0b79e5aa5e9973fa05cdd5a36af84c2218d66e3b6bd"
+  },
+  {
+    "dex": 64,
+    "path": "art-raw/elmvale-elf.png",
+    "sha256": "9557e1c41bd05e9b9c39f26c3494ae5db5614731288f8dd94ba4731bb9075e0b"
+  },
+  {
+    "dex": 64,
+    "path": "art-raw/elmvale-elf.prompt.txt",
+    "sha256": "59055f6dbe46e1393e63739e17693350541e146d5cc537d2ae764498d1bfe9ea"
+  },
+  {
+    "dex": 64,
+    "path": "assets/creatures/64/Idle.png",
+    "sha256": "b6efdaf2064c3485dd6a67c17200e912d4627d6093d60d7e11c67b37edb57733"
+  },
+  {
+    "dex": 64,
+    "path": "assets/creatures/64/Walk.png",
+    "sha256": "0d7e97a89cd3d2c3b4fe34c250a9d467a8899918336282bea46e4edf975f896f"
+  },
+  {
+    "dex": 64,
+    "path": "assets/creatures/64/Attack.png",
+    "sha256": "8baf05d55a7b8612d92b08416ba267364da0b91e0dc520d63f62685e0c3e2b82"
+  },
+  {
+    "dex": 64,
+    "path": "assets/creatures/64/Hurt.png",
+    "sha256": "7418cc6e2e5c7bc989b765ff5aba29cb860bea7fd6f27fd3c05ef43ba171e391"
+  },
+  {
+    "dex": 64,
+    "path": "assets/creatures/64/Faint.png",
+    "sha256": "c22e665c173aad100f7a510a613e02c21f0804265f55bf9bcccd626737ce744a"
+  },
+  {
+    "dex": 64,
+    "path": "assets/creatures/64/portrait.png",
+    "sha256": "e12579ccd0564b859315b8d91511b0103136b9bc02e4c41a82c82b17dd94bf58"
+  },
+  {
+    "dex": 65,
+    "path": "art-raw/elmvale-archer.png",
+    "sha256": "57cb6e85642ea4a2bd4f389d31f600b9057cbc4467246d7c78e7673bdba7aa2e"
+  },
+  {
+    "dex": 65,
+    "path": "art-raw/elmvale-archer.prompt.txt",
+    "sha256": "10349be0c4ae9296e02d8a78abcfcbbbf1d4a57f81e4053d85021ed9e727f637"
+  },
+  {
+    "dex": 65,
+    "path": "assets/creatures/65/Idle.png",
+    "sha256": "cc702bf8c7d369c84f194e57406c379c539b871901caa0bdf03e0858941bb040"
+  },
+  {
+    "dex": 65,
+    "path": "assets/creatures/65/Walk.png",
+    "sha256": "20d6b564946565fede66e64e15fc24be5f30b5d96ee73e50d933d75d26d93c67"
+  },
+  {
+    "dex": 65,
+    "path": "assets/creatures/65/Attack.png",
+    "sha256": "4258048bff4f7b139e674b21da092ab7b958cdeb7d152fbf383bb51b0b4db832"
+  },
+  {
+    "dex": 65,
+    "path": "assets/creatures/65/Hurt.png",
+    "sha256": "d545af29fa0a530b78d4601332722fa889c4666b0a6ed0f32a8815192bf0fa20"
+  },
+  {
+    "dex": 65,
+    "path": "assets/creatures/65/Faint.png",
+    "sha256": "bc8d1955ec96a216787c27e132d642a6861da1867f7d8932334f371e89a5e7e0"
+  },
+  {
+    "dex": 65,
+    "path": "assets/creatures/65/portrait.png",
+    "sha256": "1743611aefe8cb666c00195554d8247c50df773d2ac55a5f682ce4145acc18c6"
   }
 ]

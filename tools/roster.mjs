@@ -2,12 +2,13 @@ import assert from 'node:assert/strict'
 import {copyFileSync, mkdirSync, writeFileSync} from 'node:fs'
 import {browser} from './browser.mjs'
 import {load} from './schema.mjs'
+import {sheetsFor} from './art-contract.mjs'
 
-// A single layout for the completed mono-colour waves.
-export async function roster({color, name, plane, title, wave, groups, width = 2112}) {
+// A partial wave must explicitly account for every remaining placeholder.
+export async function roster({color, name, plane, title, wave, groups, width = 2112, remaining = []}) {
   const cast = load().creatures.filter(c => c.colors.join('') === color)
   assert.equal(cast.length, 15)
-  assert(cast.every(c => c.art.source === 'bespoke'))
+  assert.deepEqual(cast.filter(c => c.art.source !== 'bespoke').map(c => c.dex), remaining)
   assert.deepEqual(groups.flatMap(([,ids]) => ids).sort((a,b) => a-b), cast.map(c => c.dex))
   const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;')
 
@@ -15,7 +16,12 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     const {name, title, archetype, role, ascension, art} = cast.find(c => c.dex === dex)
     const path = 'assets/creatures/'+dex+'/'
     function strip(action) {
-      const {w,h,n} = art.sheets[action]
+      const {w,h,n} = sheetsFor(art)[action]
+      if (art.source === 'placeholder') {
+        const px = w === 32 ? 128 : 144
+        const note = action === 'Attack' ? `<figcaption>Placeholder<br>${w} × ${h} at ${px/w}×</figcaption>` : ''
+        return `<figure class="pending" style="--cell:${px}px"><img src="${path+action}.png" width="${px*n}" height="${px}" alt="${action}">${note}</figure>`
+      }
       assert.deepEqual([w,h,n], [48,48,action === 'Idle' ? 4 : 6])
       return `<figure><img src="${path+action}.png" width="${3*w*n}" height="${3*h}" alt="${action}"></figure>`
     }
@@ -34,12 +40,13 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
 
   function group([name, ids], index) {
     const line = cast.find(c => c.dex === ids[0]).ascension
+    const attacks = [...new Set(ids.map(d => remaining.includes(d) ? '05' : '06'))].sort().join(' / ')
     if (line.length > 1) assert.deepEqual(line, ids)
     return `<section><div class="head">
       <h3>0${index+1} &nbsp; / &nbsp; ${name}</h3>
       <label>${line.length > 1 ? 'Ascension &nbsp; '+ids.join(' &nbsp;→&nbsp; ') : 'Standalone'}</label>
       <label>Idle <span>04 frames</span></label>
-      <label>Attack <span>06 frames</span></label>
+      <label>Attack <span>${attacks} frames</span></label>
     </div>${ids.map(panel).join('')}</section>`
   }
 
@@ -75,6 +82,18 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     figure{background:repeating-linear-gradient(90deg,#1d2639 0 143px,#3e4454 143px 144px);outline:1px solid #3e4454}
     figure:last-child{background:repeating-linear-gradient(90deg,#262637 0 143px,#494354 143px 144px);outline-color:#494354}
     footer{border-top:1px solid #816743;margin-top:30px;padding-top:21px}
+    [data-color="G"] {
+      body{background:#091715}
+      h1 em,.head h3{color:#85e4a6}
+      b{color:#e8b65a}
+      label,footer{color:#efc87d}
+      article{background:linear-gradient(97deg,#1e3830,#142428 40%,#101e24);box-shadow:inset 3px 0 #4dbf89}
+      .bust{background:radial-gradient(#385447,#192932);outline-color:#b79658}
+      figure:last-child:not(.pending){background:repeating-linear-gradient(90deg,#1e3030 0 143px,#3c504b 143px 144px);outline-color:#3c504b}
+    }
+    figure.pending{height:144px;display:flex;align-items:center;justify-content:center;background:#162329}
+    .pending img{background:repeating-linear-gradient(90deg,#1c2a32 0 calc(var(--cell) - 1px),#354449 calc(var(--cell) - 1px) var(--cell))}
+    figcaption{flex:1;text-align:center;color:#e0c28b;font-size:15px;line-height:1.65}
     [data-color="R"] {
       body{background:#100f16}
       h1 em,.head h3{color:#ffb16c}
@@ -86,9 +105,11 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     }
   </style>
   <header><h1><em>ManaTide</em> <b>◆</b> ${title}</h1>
-  <aside><label>Art wave ${String(wave).padStart(2,'0')} &nbsp; / &nbsp; Mono-${name}</label><p>15 creatures &nbsp; · &nbsp; 3 ascension lines &nbsp; · &nbsp; 6 standalone forms</p></aside></header>
+  <aside><label>Art wave ${String(wave).padStart(2,'0')} &nbsp; / &nbsp; Mono-${name}</label><p>${remaining.length ?
+    `15 creatures &nbsp; · &nbsp; ${cast.length-remaining.length} bespoke &nbsp; · &nbsp; ${remaining.length} placeholders` :
+    '15 creatures &nbsp; · &nbsp; 3 ascension lines &nbsp; · &nbsp; 6 standalone forms'}</p></aside></header>
   ${groups.map(group).join('')}
-  <footer>${plane} &nbsp; / &nbsp; ${name} <span>Portraits &nbsp; 40 × 40 at 4× &emsp; · &emsp; Action cells &nbsp; 48 × 48 at 3×</span></footer>
+  <footer>${plane} &nbsp; / &nbsp; ${name} <span>Portraits &nbsp; 40 × 40 at 4× &emsp; · &emsp; ${remaining.length ? 'bespoke ' : ''}Action cells &nbsp; 48 × 48 at 3×</span></footer>
   </html>`
 
   await browser(async ({send,evaluate,wait}) => {
