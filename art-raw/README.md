@@ -2,6 +2,37 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## Wave 1 · Mono-White
+
+On 22 December 2026 I made 15 separate text requests through the built-in image_gen tool for 14 creatures. I used the five approved pilots as visual references and checked each earlier form at full and play size before generating its successor. No quota or rate limit interrupted the wave. Radiant Seraph anchors the first line and retains its pilot art.
+
+The [roster](../docs/art/m2-wave1-white.png) shows all 15 White creatures. The [tracker](batch-status.json) covers all 114 creatures. The [manifest](manifest.json) records the accepted sources, hashes, processor settings and review notes for the 14 new entries. In the table, each name links to its unedited source and each title to its exact prompt.
+
+|Dex|Name · title|Archetype|Line · stage|Size|Role|Attempts|Subject limit|Review|
+|---:|---|---|---|---|---|---:|---:|---|
+|2|[Radiant High Seraph](radiant-high-seraph.png) · [Shield of the Vanguard](radiant-high-seraph.prompt.txt)|angel|1 → 2 → 11 · 2/3|large|shielder|1|37 px|The kite shield and low sword change the guard. The gold wing nearly touches the plume. Ink restores the visor and defines the blue stone.|
+|11|[Radiant Archangel](radiant-archangel.png) · [Keeper of the High Sun](radiant-archangel.prompt.txt)|angel|1 → 2 → 11 · 3/3|large|shielder|1|36 px|The paired upper wings rise together above a still lower pair. The sun crown reads best in the bust. The sword crosses the attack arc.|
+|12|[Sunfield Squire](sunfield-squire.png) · [Runner of the Relay](sunfield-squire.prompt.txt)|soldier|12 → 13 → 14 · 1/3|small|chase|1|36 px|The running step, blue scarf and buckler read well. The satchel and cheek lose detail. A bright eye separates face and helmet.|
+|13|[Sunfield Knight](sunfield-knight.png) · [First Lance of the Guard](sunfield-knight.prompt.txt)|knight|12 → 13 → 14 · 2/3|small|charger|1|37 px|The long lance leaves a low, wide body. Its tip stays inside the cell during the lunge. The plume and chevron carry the line.|
+|14|[Sunfield High Paladin](sunfield-high-paladin.png) · [The Walking Rampart](sunfield-high-paladin.prompt.txt)|paladin|12 → 13 → 14 · 3/3|large|tank|2|36 px|The blue pavise and broad shoulders carry the final stage. The maul clears the boot but still lies against the cloak. Its bright face helps.|
+|15|[Wheatcrest Griffin](wheatcrest-griffin.png) · [Hunter of the Tall Grass](wheatcrest-griffin.prompt.txt)|griffin|15 → 16 → 17 · 1/3|small|jumper|1|33 px|The diving pose keeps the eagle head ahead of the wings. The tail tuft can touch the feathers on a downbeat. Talons simplify to hooks.|
+|16|[Goldpinion Griffin](goldpinion-griffin.png) · [Captain of the Eyrie](goldpinion-griffin.prompt.txt)|griffin|15 → 16 → 17 · 2/3|small|fan|1|35 px|The upright stance and brass fan separate the captain from the two diving forms. Blue chest plates lose saturation in the small pose.|
+|17|[Crowned Archgriffin](crowned-archgriffin.png) · [Lord of the High Roost](crowned-archgriffin.prompt.txt)|griffin|15 → 16 → 17 · 3/3|large|beamer|1|36 px|Blue wing bands, crown and open beak distinguish this dive from the first form. The crystal is much clearer in the bust.|
+|18|[Silverstride Pegasus](silverstride-pegasus.png) · [Courier of the Open Sky](silverstride-pegasus.prompt.txt)|pegasus|Solo · 1/1|small|chase|1|36 px|The extended gallop and steel-blue wing read as a single fast sweep. The folded foreleg nearly meets the belly at native size.|
+|19|[Daybreak Field Cleric](daybreak-field-cleric.png) · [Keeper of the Wells](daybreak-field-cleric.prompt.txt)|cleric|Solo · 1/1|small|healer|1|37 px|The water drop and blue mantle stand out on the Plains. The book shrinks to a few dark pixels. The staff stays straight during the step.|
+|20|[Ivory Plains Lion](ivory-plains-lion.png) · [Pride of the East Road](ivory-plains-lion.prompt.txt)|lion|Solo · 1/1|small|charger|1|36 px|The roar, tuft and gold mane read distinctly. Ink and bright teeth keep the muzzle open. The hind paws move together.|
+|21|[Sunwheel Sentinel](sunwheel-sentinel.png) · [Keeper of the Boundary](sunwheel-sentinel.prompt.txt)|sentinel|Solo · 1/1|large|zoner|1|39 px|The round sun shield separates him from the Paladin. The dark spear shaft recedes on dark ground. The bright spearhead remains visible.|
+|22|[Skydale Unicorn](skydale-unicorn.png) · [Lance of the Wind](skydale-unicorn.prompt.txt)|unicorn|Solo · 1/1|large|jumper|1|39 px|The rearing pose and long gold horn separate the Unicorn from the Pegasus. Fine spiral bands merge into the lit edge.|
+|23|[Bannerhold Marshal](bannerhold-marshal.png) · [Voice of the White Host](bannerhold-marshal.prompt.txt)|soldier|Solo · 1/1|large|summoner|1|36 px|The pennant lifts as he points. The beard reads best in the bust. The rear boot stays with the pole while the other steps.|
+
+**One retry.** The first High Paladin's weapon overlapped the cloak and a generic weapon term in its prompt matched the originality denylist. I requested a square-headed maul with more clearance. I kept the second image for its clearer shield chevron and bright hammer face against the blue cloth. Some overlap remains. Both the chosen prompt and the art log go through the regular scans.
+
+**Source review.** Each selected 1254 × 1254 PNG shows a complete right-facing subject without scenery, lettering, ground or cast shadow. The magenta field varies a little from #FF00FF. Corner sampling removed the tint. The tightest clearances are above the Marshal (about 29 px), High Seraph (31 px) and Archangel (32 px). No tips were cut off.
+
+**Play review.** I checked the native and 4× strips, portraits, mirrored poses and held falls, then staged the full group in Chrome on each plane. The blue shadows keep pale armour legible on wheat. A passing beam or overlapping damage numbers can briefly cover a wing or weapon. The 48 px cells leave room for the attack crescent. Two new motion options let both upper wings lift together and keep long equipment steady during steps. The animation still uses one source pose per creature.
+
+**Integration.** The catalog check listed only the five pilots. Its exact roster now includes these 14 approvals. The project string scan ignores the untracked Wave 1 brief alongside prior briefs. No game data or source prompts were exempted. All creature changes are confined to art.
+
 ## Classic pilot
 
 Three new images on 21 December 2026 Eastern time. I used the built-in image_gen tool for three separate text requests, in dex order, with no reference images and no retries. I reviewed the originals, the native and 4× action sheets and the live Chrome renders. Each accepted raw is an unedited 1254 × 1254 PNG with one right-facing subject. The magenta field varies slightly from the requested #FF00FF. Corner sampling removes the variation. No cropped limbs, ground, captions, scenery, cast shadows or extra figures. All three have hard-edged shading, serious proportions and distinct silhouettes.

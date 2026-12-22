@@ -1,0 +1,1243 @@
+[
+  {
+    "dex": 2,
+    "slug": "radiant-high-seraph",
+    "name": "Radiant High Seraph",
+    "sourceFile": "art-raw/radiant-high-seraph.png",
+    "promptFile": "art-raw/radiant-high-seraph.prompt.txt",
+    "attempts": 1,
+    "sha256": "d3c83e35d84a432ec2932224b1ba8fa532c54e13fc9d3cfb8b23c034c0b7fa4e",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.536,
+        0.105,
+        0.827,
+        0.394
+      ],
+      "subjectSize": 37,
+      "motion": "feathers",
+      "exposure": 0.97,
+      "details": {
+        "body": [
+          [
+            24,
+            9,
+            [
+              ".+*",
+              "###",
+              "#*##",
+              "..+#"
+            ]
+          ],
+          [
+            27,
+            13,
+            [
+              ".#",
+              ".#",
+              "..#"
+            ]
+          ],
+          [
+            33,
+            17,
+            [
+              ".#",
+              "#*#",
+              "#.#",
+              ".#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            20,
+            [
+              "..++...",
+              "#######",
+              ".##*+###",
+              "..######",
+              "..#"
+            ]
+          ],
+          [
+            24,
+            26,
+            [
+              ".##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 31,
+      "notes": "The kite shield and low sword change the guard. The gold wing nearly touches the plume. Ink restores the visor and defines the blue stone."
+    }
+  },
+  {
+    "dex": 11,
+    "slug": "radiant-archangel",
+    "name": "Radiant Archangel",
+    "sourceFile": "art-raw/radiant-archangel.png",
+    "promptFile": "art-raw/radiant-archangel.prompt.txt",
+    "attempts": 1,
+    "sha256": "cb83568942c73ca85c56f9d5d673b84e61ec830ae791d26aeab582999b70c95e",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.38,
+        0.05,
+        0.698,
+        0.37
+      ],
+      "subjectSize": 36,
+      "motion": "spread",
+      "exposure": 0.96,
+      "details": {
+        "body": [
+          [
+            19,
+            8,
+            [
+              ".**",
+              "####",
+              ".#*#",
+              "..##"
+            ]
+          ],
+          [
+            20,
+            12,
+            [
+              "..#",
+              ".#+#",
+              "#.*.#",
+              ".#.#",
+              "..#"
+            ]
+          ],
+          [
+            8,
+            17,
+            [
+              "####",
+              "....###"
+            ]
+          ],
+          [
+            27,
+            17,
+            [
+              ".##",
+              "##"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            19,
+            [
+              "..++..",
+              "####...",
+              "#*+####",
+              "..#####",
+              "..#"
+            ]
+          ],
+          [
+            23,
+            24,
+            [
+              ".##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 32,
+      "notes": "The paired upper wings rise together above a still lower pair. The sun crown reads best in the bust. The sword crosses the attack arc."
+    }
+  },
+  {
+    "dex": 12,
+    "slug": "sunfield-squire",
+    "name": "Sunfield Squire",
+    "sourceFile": "art-raw/sunfield-squire.png",
+    "promptFile": "art-raw/sunfield-squire.prompt.txt",
+    "attempts": 1,
+    "sha256": "ca5e7c437c598b289233db430175697658a6cd70b86fa0156bfc12d97dd3eb2c",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.465,
+        0.0,
+        0.762,
+        0.34
+      ],
+      "subjectSize": 36,
+      "exposure": 1.03,
+      "details": {
+        "body": [
+          [
+            22,
+            6,
+            [
+              "####",
+              "#.*#"
+            ]
+          ],
+          [
+            12,
+            13,
+            [
+              "..+",
+              ".+++",
+              "+..+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            19,
+            [
+              "######",
+              "...###",
+              "..**#"
+            ]
+          ],
+          [
+            26,
+            26,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 34
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 68,
+      "notes": "The running step, blue scarf and buckler read well. The satchel and cheek lose detail. A bright eye separates face and helmet."
+    }
+  },
+  {
+    "dex": 13,
+    "slug": "sunfield-knight",
+    "name": "Sunfield Knight",
+    "sourceFile": "art-raw/sunfield-knight.png",
+    "promptFile": "art-raw/sunfield-knight.prompt.txt",
+    "attempts": 1,
+    "sha256": "c8d3272a47d40596a4f98e93528f56f73b0026b711913b24f33f389a9fb9ee52",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.327,
+        0.0,
+        0.6,
+        0.406
+      ],
+      "subjectSize": 37,
+      "exposure": 1.02,
+      "details": {
+        "body": [
+          [
+            18,
+            6,
+            [
+              ".**",
+              "####",
+              "..#"
+            ]
+          ],
+          [
+            29,
+            10,
+            [
+              ".****"
+            ]
+          ],
+          [
+            34,
+            9,
+            [
+              ".*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            20,
+            [
+              "##",
+              "..###",
+              "...*###",
+              ".....###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 27
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 43,
+      "notes": "The long lance leaves a low, wide body. Its tip stays inside the cell during the lunge. The plume and chevron carry the line."
+    }
+  },
+  {
+    "dex": 14,
+    "slug": "sunfield-high-paladin",
+    "name": "Sunfield High Paladin",
+    "sourceFile": "art-raw/sunfield-high-paladin.png",
+    "promptFile": "art-raw/sunfield-high-paladin.prompt.txt",
+    "attempts": 2,
+    "sha256": "b0327bcd309335beef42c4be233404a2f009dbb61c8f021f5b652019cd06e2c6",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.397,
+        0.0,
+        0.709,
+        0.333
+      ],
+      "subjectSize": 36,
+      "exposure": 0.99,
+      "strideRange": [
+        10,
+        27
+      ],
+      "details": {
+        "body": [
+          [
+            21,
+            6,
+            [
+              ".+*",
+              "####",
+              "..#",
+              "..#"
+            ]
+          ],
+          [
+            26,
+            11,
+            [
+              "#",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#",
+              "#"
+            ]
+          ],
+          [
+            5,
+            27,
+            [
+              ".**"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            18,
+            [
+              "##",
+              ".###",
+              "...#####",
+              ".....###",
+              ".....##",
+              ".....##",
+              ".....##",
+              ".....##",
+              ".....##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 51,
+      "notes": "The blue pavise and broad shoulders carry the final stage. The maul clears the boot but still lies against the cloak. Its bright face helps."
+    }
+  },
+  {
+    "dex": 15,
+    "slug": "wheatcrest-griffin",
+    "name": "Wheatcrest Griffin",
+    "sourceFile": "art-raw/wheatcrest-griffin.png",
+    "promptFile": "art-raw/wheatcrest-griffin.prompt.txt",
+    "attempts": 1,
+    "sha256": "05ccdb297afa8c1aa4e9b06071c1c084140e15c43ba0ae3725097ae76ed15486",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.632,
+        0.26,
+        0.995,
+        0.679
+      ],
+      "subjectSize": 33,
+      "motion": "flight",
+      "exposure": 0.99,
+      "details": {
+        "body": [
+          [
+            26,
+            13,
+            [
+              "##",
+              "..###",
+              "..#!#",
+              "...##+"
+            ]
+          ],
+          [
+            30,
+            17,
+            [
+              "##!"
+            ]
+          ],
+          [
+            17,
+            12,
+            [
+              "#",
+              ".#",
+              "..#",
+              "...#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            21,
+            15,
+            [
+              "##",
+              ".###",
+              "..#####",
+              "..#!+#",
+              "...##"
+            ]
+          ],
+          [
+            23,
+            22,
+            [
+              "####",
+              "....####"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 31
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 68,
+      "notes": "The diving pose keeps the eagle head ahead of the wings. The tail tuft can touch the feathers on a downbeat. Talons simplify to hooks."
+    }
+  },
+  {
+    "dex": 16,
+    "slug": "goldpinion-griffin",
+    "name": "Goldpinion Griffin",
+    "sourceFile": "art-raw/goldpinion-griffin.png",
+    "promptFile": "art-raw/goldpinion-griffin.prompt.txt",
+    "attempts": 1,
+    "sha256": "b550c5458ce6772984203b811802c1c2c18ca8b60d5d7a2afd932269c23e8eb2",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.53,
+        0.082,
+        0.85,
+        0.434
+      ],
+      "subjectSize": 35,
+      "motion": "flight",
+      "exposure": 1.0,
+      "details": {
+        "body": [
+          [
+            24,
+            7,
+            [
+              "##",
+              ".###",
+              ".#!#+",
+              "...##"
+            ]
+          ],
+          [
+            23,
+            15,
+            [
+              "#.....#",
+              ".#...#",
+              "..#.#",
+              "...#",
+              ".+...+",
+              "..+.+",
+              "...+"
+            ]
+          ],
+          [
+            18,
+            17,
+            [
+              "####"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            12,
+            [
+              "###",
+              "..#####",
+              "..#!+###",
+              "...###"
+            ]
+          ],
+          [
+            24,
+            19,
+            [
+              "#######"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 35
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 46,
+      "notes": "The upright stance and brass fan separate the captain from the two diving forms. Blue chest plates lose saturation in the small pose."
+    }
+  },
+  {
+    "dex": 17,
+    "slug": "crowned-archgriffin",
+    "name": "Crowned Archgriffin",
+    "sourceFile": "art-raw/crowned-archgriffin.png",
+    "promptFile": "art-raw/crowned-archgriffin.prompt.txt",
+    "attempts": 1,
+    "sha256": "dc561f4d04932245d0da5b543f685119bb62244f419dd2f5f6b48724c875ae81",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.61,
+        0.208,
+        0.943,
+        0.605
+      ],
+      "subjectSize": 36,
+      "motion": "flight",
+      "exposure": 0.99,
+      "details": {
+        "body": [
+          [
+            27,
+            12,
+            [
+              "+..*+",
+              "######",
+              "..*..+",
+              ".##!#*",
+              "..##!"
+            ]
+          ],
+          [
+            18,
+            10,
+            [
+              "#",
+              ".#",
+              "..#",
+              "...#"
+            ]
+          ],
+          [
+            26,
+            19,
+            [
+              ".#",
+              "#*#",
+              "#.#",
+              ".#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            19,
+            [
+              "##",
+              "..#####",
+              "..#!+###",
+              "...###"
+            ]
+          ],
+          [
+            25,
+            24,
+            [
+              "######"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 48,
+      "notes": "Blue wing bands, crown and open beak distinguish this dive from the first form. The crystal is much clearer in the bust."
+    }
+  },
+  {
+    "dex": 18,
+    "slug": "silverstride-pegasus",
+    "name": "Silverstride Pegasus",
+    "sourceFile": "art-raw/silverstride-pegasus.png",
+    "promptFile": "art-raw/silverstride-pegasus.prompt.txt",
+    "attempts": 1,
+    "sha256": "5dd1a83b66c74db99e4377f6efe62064dd91b312ddc283414dc4ce8c088a6749",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.61,
+        0.085,
+        0.964,
+        0.63
+      ],
+      "subjectSize": 36,
+      "motion": "flight",
+      "exposure": 1.01,
+      "details": {
+        "body": [
+          [
+            30,
+            6,
+            [
+              "##",
+              ".#!"
+            ]
+          ],
+          [
+            13,
+            11,
+            [
+              "##",
+              "..#######"
+            ]
+          ],
+          [
+            24,
+            11,
+            [
+              "+",
+              ".+",
+              "..++"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            9,
+            [
+              "##",
+              "..###",
+              "..#*##",
+              "....##"
+            ]
+          ],
+          [
+            31,
+            18,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 25
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 41,
+      "notes": "The extended gallop and steel-blue wing read as a single fast sweep. The folded foreleg nearly meets the belly at native size."
+    }
+  },
+  {
+    "dex": 19,
+    "slug": "daybreak-field-cleric",
+    "name": "Daybreak Field Cleric",
+    "sourceFile": "art-raw/daybreak-field-cleric.png",
+    "promptFile": "art-raw/daybreak-field-cleric.prompt.txt",
+    "attempts": 1,
+    "sha256": "9750b84a679866cf1ab962bd9c712b6d60da1068cba0432a4842c245e1324581",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.345,
+        0.032,
+        0.717,
+        0.354
+      ],
+      "subjectSize": 37,
+      "exposure": 1.04,
+      "strideRange": [
+        0,
+        26
+      ],
+      "details": {
+        "body": [
+          [
+            18,
+            5,
+            [
+              ".##",
+              "#*#"
+            ]
+          ],
+          [
+            28,
+            3,
+            [
+              "*",
+              ".*",
+              "..*"
+            ]
+          ],
+          [
+            17,
+            15,
+            [
+              "..+",
+              "..#",
+              "..+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            8,
+            [
+              "###",
+              "..##",
+              ".*##"
+            ]
+          ],
+          [
+            26,
+            14,
+            [
+              "##"
+            ]
+          ],
+          [
+            21,
+            16,
+            [
+              ".##",
+              "...####"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 99,
+      "notes": "The water drop and blue mantle stand out on the Plains. The book shrinks to a few dark pixels. The staff stays straight during the step."
+    }
+  },
+  {
+    "dex": 20,
+    "slug": "ivory-plains-lion",
+    "name": "Ivory Plains Lion",
+    "sourceFile": "art-raw/ivory-plains-lion.png",
+    "promptFile": "art-raw/ivory-plains-lion.prompt.txt",
+    "attempts": 1,
+    "sha256": "e75224ad14b3d3bca8ba162f5727f0dfd279f10fd64a0994f66a655e26c774f7",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.497,
+        0.087,
+        0.991,
+        0.724
+      ],
+      "subjectSize": 36,
+      "exposure": 0.98,
+      "details": {
+        "body": [
+          [
+            29,
+            9,
+            [
+              "##",
+              ".###",
+              ".#!!#",
+              "...*..#"
+            ]
+          ],
+          [
+            31,
+            13,
+            [
+              ".##*",
+              "##*",
+              "#.",
+              "#.",
+              ".*"
+            ]
+          ],
+          [
+            25,
+            8,
+            [
+              "##",
+              "#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            13,
+            [
+              "##",
+              "..####",
+              "..#!+#",
+              "...##"
+            ]
+          ],
+          [
+            32,
+            17,
+            [
+              "###",
+              ".##"
+            ]
+          ],
+          [
+            26,
+            20,
+            [
+              "..####",
+              "#..**#",
+              "#..*#",
+              "#..*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 30
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 62,
+      "notes": "The roar, tuft and gold mane read distinctly. Ink and bright teeth keep the muzzle open. The hind paws move together."
+    }
+  },
+  {
+    "dex": 21,
+    "slug": "sunwheel-sentinel",
+    "name": "Sunwheel Sentinel",
+    "sourceFile": "art-raw/sunwheel-sentinel.png",
+    "promptFile": "art-raw/sunwheel-sentinel.prompt.txt",
+    "attempts": 1,
+    "sha256": "e7cb54cd82d7ee495d9b707d57bc20fd65a29f05f0c86f357c4d8f0e35158d05",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.304,
+        0.0,
+        0.765,
+        0.373
+      ],
+      "subjectSize": 39,
+      "exposure": 0.97,
+      "strideRange": [
+        0,
+        28
+      ],
+      "details": {
+        "body": [
+          [
+            18,
+            7,
+            [
+              ".*",
+              "###",
+              "#*#",
+              "..#",
+              "..#"
+            ]
+          ],
+          [
+            29,
+            4,
+            [
+              "*",
+              "*"
+            ]
+          ],
+          [
+            9,
+            20,
+            [
+              ".*",
+              "**"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            19,
+            18,
+            [
+              "..*",
+              "##",
+              ".####",
+              "..#*####",
+              "....###",
+              "......#",
+              "......#",
+              "......#",
+              "......#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 41
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 49,
+      "notes": "The round sun shield separates him from the Paladin. The dark spear shaft recedes on dark ground. The bright spearhead remains visible."
+    }
+  },
+  {
+    "dex": 22,
+    "slug": "skydale-unicorn",
+    "name": "Skydale Unicorn",
+    "sourceFile": "art-raw/skydale-unicorn.png",
+    "promptFile": "art-raw/skydale-unicorn.prompt.txt",
+    "attempts": 1,
+    "sha256": "3eb6fe596ccd6fec2b3fa07f2671d547a42f50a6edd84e16f0c31dc83041b700",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.49,
+        0.0,
+        1.0,
+        0.46
+      ],
+      "subjectSize": 39,
+      "exposure": 0.97,
+      "details": {
+        "body": [
+          [
+            24,
+            8,
+            [
+              "##",
+              ".##"
+            ]
+          ],
+          [
+            28,
+            11,
+            [
+              "#"
+            ]
+          ],
+          [
+            21,
+            15,
+            [
+              "..+*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            15,
+            16,
+            [
+              "##",
+              ".#*#",
+              "..#"
+            ]
+          ],
+          [
+            21,
+            20,
+            [
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 41
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 71,
+      "notes": "The rearing pose and long gold horn separate the Unicorn from the Pegasus. Fine spiral bands merge into the lit edge."
+    }
+  },
+  {
+    "dex": 23,
+    "slug": "bannerhold-marshal",
+    "name": "Bannerhold Marshal",
+    "sourceFile": "art-raw/bannerhold-marshal.png",
+    "promptFile": "art-raw/bannerhold-marshal.prompt.txt",
+    "attempts": 1,
+    "sha256": "b3d5834f5162401eb01fceaf7b1d8a6f8b0e16ad329e1ad8db3988180b87bc86",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.46,
+        0.189,
+        0.664,
+        0.398
+      ],
+      "subjectSize": 36,
+      "exposure": 1.01,
+      "motion": "feathers",
+      "strideRange": [
+        18,
+        33
+      ],
+      "details": {
+        "body": [
+          [
+            20,
+            9,
+            [
+              ".##",
+              ".*#",
+              "..##",
+              "..**"
+            ]
+          ],
+          [
+            10,
+            8,
+            [
+              ".!!",
+              "!!!",
+              ".!!"
+            ]
+          ],
+          [
+            15,
+            20,
+            [
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#",
+              "#*#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            22,
+            8,
+            [
+              "##",
+              "..####",
+              "..**##"
+            ]
+          ],
+          [
+            25,
+            14,
+            [
+              "####",
+              ".#.#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 29,
+      "notes": "The pennant lifts as he points. The beard reads best in the bust. The rear boot stays with the pole while the other steps."
+    }
+  }
+]

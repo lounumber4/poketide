@@ -66,7 +66,9 @@ assert.deepEqual(cast.filter(c=>c.starter).map(c=>c.ascension),[
 ])
 assert.equal(spells.length,45)
 assert.equal(cast.filter(c=>c.boss).length,13)
-assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),[1,3,5,7,9])
+// Approved pilots and completed mono-White roster.
+assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),
+  [1,2,3,5,7,9,11,12,13,14,15,16,17,18,19,20,21,22,23])
 for(const [keys,field,totals] of [
   [[1,2,3,4,5],'rarity',[18,22,27,34,13]],
   [[0,1,2,3,4,5],'tier',[17,22,16,12,26,21]],

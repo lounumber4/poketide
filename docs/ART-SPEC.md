@@ -33,7 +33,7 @@ Aim for 24–32 opaque colours across the complete set, including the portrait a
 |Hurt|3|4, 4, 4|
 |Faint|5|5, 5, 6, 6, 9|
 
-For generated art choose source `placeholder`, size `small` or `large`, the primary palette ID and a silhouette. The 109 placeholders use 54 silhouette keys. See the switch in [the sprite generator](../tools/gen-placeholder-sprites.mjs) for supported shapes. Shared bodies use rank, equipment, species and colour to distinguish individual creatures. The generator skips bespoke records entirely. Remove superseded files when changing sets. Document the creator, usage rights, edits and source of replacement assets separately.
+For generated art choose source `placeholder`, size `small` or `large`, the primary palette ID and a silhouette. The 95 placeholders use 49 silhouette keys. See the switch in [the sprite generator](../tools/gen-placeholder-sprites.mjs) for supported shapes. Shared bodies use rank, equipment, species and colour to distinguish individual creatures. The generator skips bespoke records entirely. Remove superseded files when changing sets. Document the creator, usage rights, edits and source of replacement assets separately.
 
 ## Review
 

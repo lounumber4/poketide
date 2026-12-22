@@ -235,7 +235,12 @@ def accents(img, marks, energy, rim, amber):
 def joint_offset(motion, beat, x, y, w, h):
     """Pixel steps relative to the wing root or the three necks. Keep the feet fixed."""
     u, v = x/w, y/h
-    if motion in ("feathers", "flight"):
+    if motion == "spread":
+        # A forward-facing wing span. Keep the helm, lower wings and blade still.
+        reach = min(x, w-1-x)/w
+        if reach < .34 and v < .50:
+            return 0, round(beat*(1-reach/.34)*min(1, (.50-v)*7))
+    elif motion in ("feathers", "flight"):
         # Move columns together. Stop above the tail or sword arm.
         reach = .45 if motion == "feathers" else .60
         edge = .57 if motion == "feathers" else (.51 if u < .25 else .62)
@@ -250,7 +255,7 @@ def joint_offset(motion, beat, x, y, w, h):
 
 
 def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1,
-         motion=None, beat=0,
+         motion=None, beat=0, stride_range=None,
          flash=0, erode=0, energy=LIGHT):
     """Work in foot-relative coordinates before choosing a common cell."""
     src = base
@@ -260,6 +265,7 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
     w, h = src.width, max(2, round(src.height*height) + stretch)
     src = src.resize((w, h), PIXEL)
     pixels = {}
+    left, right = stride_range or (0, w)
     split = w//2
     if stride:
         # Prefer a gap between feet. A geometric split can cut through a hoof.
@@ -281,7 +287,8 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
                 u += dx
                 v += dy
             # Separate the two lower weight-bearing groups at the centreline.
-            if stride and y >= h*.78:
+            # Only move the feet. A staff can extend below the ankle.
+            if stride and left <= x < right and y >= h*.78:
                 step = stride if x >= split else -stride
                 u += round(step*(y/h-.78)*5)
                 if step < 0 and y >= h*.88:
@@ -318,14 +325,16 @@ def slash(pixels, phase, energy, extent, height):
     return pixels
 
 
-def animate(base, hovering, energy, motion=None):
+def animate(base, hovering, energy, motion=None, stride_range=None):
+    if stride_range and not 0 <= stride_range[0] < stride_range[1] <= base.width:
+        raise ValueError("--stride-range needs start and stop columns within the outlined pose")
     air = 3 if hovering else 0
     fall = .32 if motion == "flight" or base.width > 1.15*base.height else 1
     actions = {
         "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean, motion=motion, beat=beat)
                  for bob, stretch, lean, beat in [(0, 0, 0, 0), (0, 1, 0, -2), (1, 1, 1, 0), (0, 0, 1, 2)]],
         "Walk": [pose(base, lift=air+bob, shift=dx, lean=lean, stride=0 if hovering else step,
-                      stretch=-1 if not bob else 0, motion=motion, beat=beat)
+                      stretch=-1 if not bob else 0, motion=motion, beat=beat, stride_range=stride_range)
                  for bob, dx, lean, step, beat in [(0, 0, 2, 2, -3), (1, 1, 1, 1, -2), (2, 1, -1, 0, 1),
                                                    (0, 0, -2, -2, 3), (1, -1, -1, -1, 2), (2, 0, 1, 0, -1)]],
         "Attack": [pose(base, lift=air+dy, shift=dx, stretch=dh, lean=lean, flash=lit,
@@ -396,7 +405,7 @@ def process(c, args):
     options.pop("bodyHeight", None)
     details = options.pop("details", {})
     for key, value in vars(args).items():
-        if value is not None and (key in options or key in ("motion", "exposure")):
+        if value is not None and (key in options or key in ("motion", "exposure", "strideRange")):
             options[key] = value
     frame = options["frame"]
     motion = options.get("motion")
@@ -434,7 +443,7 @@ def process(c, args):
     portrait = Image.new("RGBA", (40, 40))
     portrait.paste(face, ((40-face.width)//2, (40-face.height)//2))
     ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
-    sheets, meta = bake(animate(base, c["hovering"], energy, motion), frame)
+    sheets, meta = bake(animate(base, c["hovering"], energy, motion, options.get("strideRange")), frame)
     options["bodyHeight"] = base.height
     dest = Path("assets/creatures")/str(c["dex"])
     dest.mkdir(parents=True, exist_ok=True)
@@ -464,8 +473,9 @@ def main():
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
     parser.add_argument("--frame", type=int)
     parser.add_argument("--subject-size", dest="subjectSize", type=int)
-    parser.add_argument("--motion", choices=["feathers", "flight", "necks", "standard"])
+    parser.add_argument("--motion", choices=["feathers", "flight", "spread", "necks", "standard"])
     parser.add_argument("--exposure", type=float)
+    parser.add_argument("--stride-range", dest="strideRange", nargs=2, type=int, metavar=("START", "STOP"))
     parser.add_argument("--palette-size", dest="paletteSize", type=int)
     parser.add_argument("--min-pixels", dest="minPixels", type=int)
     parser.add_argument("--portrait-box", dest="portraitBox", nargs=4, type=float,

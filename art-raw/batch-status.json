@@ -1,0 +1,1354 @@
+{
+  "updated": "2026-12-22",
+  "waves": [
+    {
+      "wave": 1,
+      "group": "mono-White",
+      "status": "complete",
+      "target": [
+        2,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "done": [
+        2,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "remaining": [],
+      "imagesGenerated": 15,
+      "retries": 1,
+      "quotaError": null
+    }
+  ],
+  "creatures": [
+    {
+      "dex": 1,
+      "slug": "radiant-seraph",
+      "name": "Radiant Seraph",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": null
+    },
+    {
+      "dex": 2,
+      "slug": "radiant-high-seraph",
+      "name": "Radiant High Seraph",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Shield of the Vanguard",
+      "archetype": "angel",
+      "ascension": [
+        1,
+        2,
+        11
+      ],
+      "stage": 2,
+      "size": "large",
+      "role": "shielder"
+    },
+    {
+      "dex": 3,
+      "slug": "azure-sphinx",
+      "name": "Azure Sphinx",
+      "colors": [
+        "U"
+      ],
+      "art": "bespoke",
+      "wave": null
+    },
+    {
+      "dex": 4,
+      "slug": "azure-crown-sphinx",
+      "name": "Azure Crown Sphinx",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 5,
+      "slug": "crypt-lich",
+      "name": "Crypt Lich",
+      "colors": [
+        "B"
+      ],
+      "art": "bespoke",
+      "wave": null
+    },
+    {
+      "dex": 6,
+      "slug": "crypt-hierophant",
+      "name": "Crypt Hierophant",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 7,
+      "slug": "obsidian-dragon",
+      "name": "Obsidian Dragon",
+      "colors": [
+        "R"
+      ],
+      "art": "bespoke",
+      "wave": null
+    },
+    {
+      "dex": 8,
+      "slug": "obsidian-siege-dragon",
+      "name": "Obsidian Siege Dragon",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 9,
+      "slug": "emerald-hydra",
+      "name": "Emerald Hydra",
+      "colors": [
+        "G"
+      ],
+      "art": "bespoke",
+      "wave": null
+    },
+    {
+      "dex": 10,
+      "slug": "emerald-ridge-hydra",
+      "name": "Emerald Ridge Hydra",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 11,
+      "slug": "radiant-archangel",
+      "name": "Radiant Archangel",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Keeper of the High Sun",
+      "archetype": "angel",
+      "ascension": [
+        1,
+        2,
+        11
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "shielder"
+    },
+    {
+      "dex": 12,
+      "slug": "sunfield-squire",
+      "name": "Sunfield Squire",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Runner of the Relay",
+      "archetype": "soldier",
+      "ascension": [
+        12,
+        13,
+        14
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
+    },
+    {
+      "dex": 13,
+      "slug": "sunfield-knight",
+      "name": "Sunfield Knight",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "First Lance of the Guard",
+      "archetype": "knight",
+      "ascension": [
+        12,
+        13,
+        14
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "charger"
+    },
+    {
+      "dex": 14,
+      "slug": "sunfield-high-paladin",
+      "name": "Sunfield High Paladin",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "The Walking Rampart",
+      "archetype": "paladin",
+      "ascension": [
+        12,
+        13,
+        14
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "tank"
+    },
+    {
+      "dex": 15,
+      "slug": "wheatcrest-griffin",
+      "name": "Wheatcrest Griffin",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Hunter of the Tall Grass",
+      "archetype": "griffin",
+      "ascension": [
+        15,
+        16,
+        17
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "jumper"
+    },
+    {
+      "dex": 16,
+      "slug": "goldpinion-griffin",
+      "name": "Goldpinion Griffin",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Captain of the Eyrie",
+      "archetype": "griffin",
+      "ascension": [
+        15,
+        16,
+        17
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "fan"
+    },
+    {
+      "dex": 17,
+      "slug": "crowned-archgriffin",
+      "name": "Crowned Archgriffin",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Lord of the High Roost",
+      "archetype": "griffin",
+      "ascension": [
+        15,
+        16,
+        17
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "beamer"
+    },
+    {
+      "dex": 18,
+      "slug": "silverstride-pegasus",
+      "name": "Silverstride Pegasus",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Courier of the Open Sky",
+      "archetype": "pegasus",
+      "ascension": [
+        18
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
+    },
+    {
+      "dex": 19,
+      "slug": "daybreak-field-cleric",
+      "name": "Daybreak Field Cleric",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Keeper of the Wells",
+      "archetype": "cleric",
+      "ascension": [
+        19
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "healer"
+    },
+    {
+      "dex": 20,
+      "slug": "ivory-plains-lion",
+      "name": "Ivory Plains Lion",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Pride of the East Road",
+      "archetype": "lion",
+      "ascension": [
+        20
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "charger"
+    },
+    {
+      "dex": 21,
+      "slug": "sunwheel-sentinel",
+      "name": "Sunwheel Sentinel",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Keeper of the Boundary",
+      "archetype": "sentinel",
+      "ascension": [
+        21
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "zoner"
+    },
+    {
+      "dex": 22,
+      "slug": "skydale-unicorn",
+      "name": "Skydale Unicorn",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Lance of the Wind",
+      "archetype": "unicorn",
+      "ascension": [
+        22
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "jumper"
+    },
+    {
+      "dex": 23,
+      "slug": "bannerhold-marshal",
+      "name": "Bannerhold Marshal",
+      "colors": [
+        "W"
+      ],
+      "art": "bespoke",
+      "wave": 1,
+      "title": "Voice of the White Host",
+      "archetype": "soldier",
+      "ascension": [
+        23
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "summoner"
+    },
+    {
+      "dex": 24,
+      "slug": "azure-sphinx-sovereign",
+      "name": "Azure Sphinx Sovereign",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 25,
+      "slug": "tide-merfolk",
+      "name": "Tide Merfolk",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 26,
+      "slug": "riptide-triton",
+      "name": "Riptide Triton",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 27,
+      "slug": "triton-high-admiral",
+      "name": "Triton High Admiral",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 28,
+      "slug": "cloudwake-wizard",
+      "name": "Cloudwake Wizard",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 29,
+      "slug": "cloudwake-illusionist",
+      "name": "Cloudwake Illusionist",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 30,
+      "slug": "cloudwake-djinn",
+      "name": "Cloudwake Djinn",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 31,
+      "slug": "reefcrest-elemental",
+      "name": "Reefcrest Elemental",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 32,
+      "slug": "brassback-kraken",
+      "name": "Brassback Kraken",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 33,
+      "slug": "squallfin-drake",
+      "name": "Squallfin Drake",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 34,
+      "slug": "pearlcrest-siren",
+      "name": "Pearlcrest Siren",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 35,
+      "slug": "frostwind-elemental",
+      "name": "Frostwind Elemental",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 36,
+      "slug": "shoalbreaker-leviathan",
+      "name": "Shoalbreaker Leviathan",
+      "colors": [
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 37,
+      "slug": "crypt-lich-sovereign",
+      "name": "Crypt Lich Sovereign",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 38,
+      "slug": "barrow-skeleton",
+      "name": "Barrow Skeleton",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 39,
+      "slug": "barrow-skeleton-archer",
+      "name": "Barrow Skeleton Archer",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 40,
+      "slug": "barrow-death-knight",
+      "name": "Barrow Death Knight",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 41,
+      "slug": "crimson-court-shade",
+      "name": "Crimson Court Shade",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 42,
+      "slug": "crimson-court-vampire",
+      "name": "Crimson Court Vampire",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 43,
+      "slug": "crimson-vampire-queen",
+      "name": "Crimson Vampire Queen",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 44,
+      "slug": "marshland-zombie",
+      "name": "Marshland Zombie",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 45,
+      "slug": "tallow-wraith",
+      "name": "Tallow Wraith",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 46,
+      "slug": "bogfire-imp",
+      "name": "Bogfire Imp",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 47,
+      "slug": "charnel-necromancer",
+      "name": "Charnel Necromancer",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 48,
+      "slug": "fenmist-banshee",
+      "name": "Fenmist Banshee",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 49,
+      "slug": "ossuary-demon",
+      "name": "Ossuary Demon",
+      "colors": [
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 50,
+      "slug": "caldera-archdragon",
+      "name": "Caldera Archdragon",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 51,
+      "slug": "cinder-goblin",
+      "name": "Cinder Goblin",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 52,
+      "slug": "goblin-siege-sapper",
+      "name": "Goblin Siege Sapper",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 53,
+      "slug": "goblin-war-tyrant",
+      "name": "Goblin War Tyrant",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 54,
+      "slug": "sparkwing-phoenix",
+      "name": "Sparkwing Phoenix",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 55,
+      "slug": "flarecrest-phoenix",
+      "name": "Flarecrest Phoenix",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 56,
+      "slug": "sunforge-phoenix",
+      "name": "Sunforge Phoenix",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 57,
+      "slug": "redforge-dwarf",
+      "name": "Redforge Dwarf",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 58,
+      "slug": "basalt-minotaur",
+      "name": "Basalt Minotaur",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 59,
+      "slug": "ironpeak-giant",
+      "name": "Ironpeak Giant",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 60,
+      "slug": "ravine-orc",
+      "name": "Ravine Orc",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 61,
+      "slug": "lavaflow-elemental",
+      "name": "Lavaflow Elemental",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 62,
+      "slug": "tempest-efreet",
+      "name": "Tempest Efreet",
+      "colors": [
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 63,
+      "slug": "emerald-hydra-monarch",
+      "name": "Emerald Hydra Monarch",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 64,
+      "slug": "elmvale-elf",
+      "name": "Elmvale Elf",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 65,
+      "slug": "elmvale-archer",
+      "name": "Elmvale Archer",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 66,
+      "slug": "elmvale-archdruid",
+      "name": "Elmvale Archdruid",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 67,
+      "slug": "oakrun-wolf",
+      "name": "Oakrun Wolf",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 68,
+      "slug": "oakrun-dire-wolf",
+      "name": "Oakrun Dire Wolf",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 69,
+      "slug": "oakrun-packlord",
+      "name": "Oakrun Packlord",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 70,
+      "slug": "coppercoat-boar",
+      "name": "Coppercoat Boar",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 71,
+      "slug": "crownleaf-treant",
+      "name": "Crownleaf Treant",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 72,
+      "slug": "canopy-giant-spider",
+      "name": "Canopy Giant Spider",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 73,
+      "slug": "meadowhorn-centaur",
+      "name": "Meadowhorn Centaur",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 74,
+      "slug": "mossback-behemoth",
+      "name": "Mossback Behemoth",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 75,
+      "slug": "summerwell-dryad",
+      "name": "Summerwell Dryad",
+      "colors": [
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 76,
+      "slug": "skycourt-knight",
+      "name": "Skycourt Knight",
+      "colors": [
+        "W",
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 77,
+      "slug": "skycourt-angel",
+      "name": "Skycourt Angel",
+      "colors": [
+        "W",
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 78,
+      "slug": "sunprism-sphinx",
+      "name": "Sunprism Sphinx",
+      "colors": [
+        "W",
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 79,
+      "slug": "breakwater-sentinel",
+      "name": "Breakwater Sentinel",
+      "colors": [
+        "W",
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 80,
+      "slug": "blackwake-merfolk",
+      "name": "Blackwake Merfolk",
+      "colors": [
+        "U",
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 81,
+      "slug": "reef-necromancer",
+      "name": "Reef Necromancer",
+      "colors": [
+        "U",
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 82,
+      "slug": "inkchart-wizard",
+      "name": "Inkchart Wizard",
+      "colors": [
+        "U",
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 83,
+      "slug": "trenchsong-siren",
+      "name": "Trenchsong Siren",
+      "colors": [
+        "U",
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 84,
+      "slug": "pitforge-imp",
+      "name": "Pitforge Imp",
+      "colors": [
+        "B",
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 85,
+      "slug": "emberwing-harpy",
+      "name": "Emberwing Harpy",
+      "colors": [
+        "B",
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 86,
+      "slug": "ironmaw-demon",
+      "name": "Ironmaw Demon",
+      "colors": [
+        "B",
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 87,
+      "slug": "ashmane-nightmare",
+      "name": "Ashmane Nightmare",
+      "colors": [
+        "B",
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 88,
+      "slug": "crater-manticore",
+      "name": "Crater Manticore",
+      "colors": [
+        "R",
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 89,
+      "slug": "scoria-war-boar",
+      "name": "Scoria War Boar",
+      "colors": [
+        "R",
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 90,
+      "slug": "pinecrest-giant",
+      "name": "Pinecrest Giant",
+      "colors": [
+        "R",
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 91,
+      "slug": "faultline-serpent",
+      "name": "Faultline Serpent",
+      "colors": [
+        "R",
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 92,
+      "slug": "oakbanner-paladin",
+      "name": "Oakbanner Paladin",
+      "colors": [
+        "G",
+        "W"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 93,
+      "slug": "verdant-seraph",
+      "name": "Verdant Seraph",
+      "colors": [
+        "G",
+        "W"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 94,
+      "slug": "goldleaf-unicorn",
+      "name": "Goldleaf Unicorn",
+      "colors": [
+        "G",
+        "W"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 95,
+      "slug": "pale-war-cleric",
+      "name": "Pale War Cleric",
+      "colors": [
+        "W",
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 96,
+      "slug": "angel-of-the-scales",
+      "name": "Angel of the Scales",
+      "colors": [
+        "W",
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 97,
+      "slug": "onyxguard-knight",
+      "name": "Onyxguard Knight",
+      "colors": [
+        "W",
+        "B"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 98,
+      "slug": "thundercoil-djinn",
+      "name": "Thundercoil Djinn",
+      "colors": [
+        "U",
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 99,
+      "slug": "fulgurite-drake",
+      "name": "Fulgurite Drake",
+      "colors": [
+        "U",
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 100,
+      "slug": "arcflash-wizard",
+      "name": "Arcflash Wizard",
+      "colors": [
+        "U",
+        "R"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 101,
+      "slug": "fenrunner-beast",
+      "name": "Fenrunner Beast",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 102,
+      "slug": "boglace-spider",
+      "name": "Boglace Spider",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 103,
+      "slug": "blackreed-druid",
+      "name": "Blackreed Druid",
+      "colors": [
+        "B",
+        "G"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 104,
+      "slug": "forgeguard-lancer",
+      "name": "Forgeguard Lancer",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 105,
+      "slug": "redbanner-griffin",
+      "name": "Redbanner Griffin",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 106,
+      "slug": "dwarven-shieldmaster",
+      "name": "Dwarven Shieldmaster",
+      "colors": [
+        "R",
+        "W"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 107,
+      "slug": "reefthorn-kraken",
+      "name": "Reefthorn Kraken",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 108,
+      "slug": "kelpwood-merfolk",
+      "name": "Kelpwood Merfolk",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 109,
+      "slug": "kelp-hydra",
+      "name": "Kelp Hydra",
+      "colors": [
+        "G",
+        "U"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 110,
+      "slug": "stone-automaton",
+      "name": "Stone Automaton",
+      "colors": [
+        "C"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 111,
+      "slug": "astral-watcher",
+      "name": "Astral Watcher",
+      "colors": [
+        "C"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 112,
+      "slug": "clay-colossus",
+      "name": "Clay Colossus",
+      "colors": [
+        "C"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 113,
+      "slug": "sidereal-titan",
+      "name": "Sidereal Titan",
+      "colors": [
+        "C"
+      ],
+      "art": "placeholder",
+      "wave": null
+    },
+    {
+      "dex": 114,
+      "slug": "firmament-titan",
+      "name": "Firmament Titan",
+      "colors": [
+        "C"
+      ],
+      "art": "placeholder",
+      "wave": null
+    }
+  ],
+  "totals": {
+    "bespoke": 19,
+    "placeholder": 95
+  }
+}

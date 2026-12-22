@@ -159,12 +159,15 @@ class Processor(unittest.TestCase):
                 self.assertEqual(sheet.height, 48)
                 return [sheet.crop((x, 0, x+48, 48)) for x in range(0, sheet.width, 48)]
         standard = frames()
-        for mode in ("feathers", "flight", "necks"):
+        for mode in ("feathers", "flight", "spread", "necks"):
             self.run_cli("--dex", "17", "--motion", mode)
             current = frames()
             self.assertEqual(standard[0].tobytes(), current[0].tobytes())
             for index in (1, 3):
                 self.assertNotEqual(standard[index].tobytes(), current[index].tobytes())
+                if mode == "spread":
+                    for wing in [(0, 0, 16, 36), (32, 0, 48, 36)]:
+                        self.assertNotEqual(standard[index].crop(wing).tobytes(), current[index].crop(wing).tobytes())
                 feet = (0, 36, 48, 48)
                 self.assertEqual(standard[index].crop(feet).tobytes(), current[index].crop(feet).tobytes())
             self.validate()
@@ -175,6 +178,24 @@ class Processor(unittest.TestCase):
         self.assertEqual(standard[1].tobytes(), frames()[1].tobytes())
         self.run_cli("--dex", "17", "--exposure", "0", success=False)
         self.run_cli("--dex", "17", "--motion", "typo", success=False)
+
+    def test_stride_leaves_staff_straight(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((10, 10, 160, 309), "blue")
+        draw.rectangle((280, 10, 309, 309), "gold")
+        draw.rectangle((150, 120, 280, 155), "white")
+        img.save(self.source)
+        self.run_cli("--dex", "17", "--subject-size", "30", "--stride-range", "0", "20")
+        with Image.open(self.dest/"Walk.png") as sheet:
+            # Second beat has a one-pixel forward lean at the top and none below centre.
+            frame = sheet.crop((48, 0, 96, 48))
+            for y in range(31, 43):
+                self.assertEqual(frame.crop((32, y, 48, y+1)).getbbox(), (4, 0, 9, 1))
+            # The horizontal outline along the bottom is one pixel narrower on each side.
+            self.assertEqual(frame.crop((32, 43, 48, 44)).getbbox(), (5, 0, 8, 1))
+        self.validate()
+        self.run_cli("--dex", "17", "--stride-range", "20", "33", success=False)
 
     def test_reject_blank_and_invalid_size(self):
         Image.new("RGB", (40, 40), "magenta").save(self.source)

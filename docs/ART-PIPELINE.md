@@ -32,7 +32,9 @@ The five single-row actions use foot-relative coordinates. Ground stride alterna
 
 For sunlit art, `--exposure` (0.75–1.5) gives the centre of each sampled pixel more weight than the highlight, then scales the lit body colours. The portrait uses the same sampling weight at a fixed exposure of 1.06. Leaving the option absent keeps the original highlight bias and 1.22 body exposure. Compare bright armour and the small gaps between heads before placing accents.
 
-Choose `--motion feathers` for an upright figure with wings trailing left, `flight` for a low winged quadruped with a tail, or `necks` for three staggered heads with the tallest at centre. The wing offset diminishes at the shoulder. The outside heads lean against the middle head. Both leave the feet alone. These presets assume the same anatomy and framing as the three starters. Use `--motion standard` for a neutral pose. Check every Idle, Walk and Attack frame for seams after changing the framing.
+Choose `--motion feathers` for wings trailing left, `spread` for high wings on both sides of a central head, `flight` for a low winged quadruped with a tail, or `necks` for three staggered heads with the tallest at centre. The wing offset diminishes at the shoulder. The outside heads lean against the middle head. Use `--motion standard` for a neutral pose.
+
+For a planted staff, shield or spear, use `--stride-range START STOP` to limit the ground step to the columns containing the feet. Count from zero at the left of the outlined pose and exclude the stop column. The default covers the full width. Check every Idle, Walk and Attack frame for seams after changing the framing.
 
 ## Review before commit
 
@@ -41,9 +43,13 @@ Choose `--motion feathers` for an upright figure with wings trailing left, `flig
 3. Run the batch twice and check for a clean diff. The compiler reads actual PNG headers and the per-action timing in `art.sheets`. The checker decodes RGBA rows, verifies CRCs and checks alpha, palette, dimensions, anchors and nonempty frames. Run `python -B tools/test-process-sprite.py` separately for the temporary synthetic fixtures. The npm suite warns if Python or Pillow is missing.
 4. Commit raw files, prompts, log, JSON, six PNGs, generated modules, provenance and offline inventory together. Keep the source flag during placeholder rebuilds. The placeholder manifest drops replaced paths.
 
-## Batch plan after the five starters
+## Batch art waves
 
-Review 10 remaining starter families in colour groups, 30 creatures. Extend the five pilot families with 10 higher forms. Then cover 30 solo mono-colour creatures, 34 guild members in pairs of guilds and the five Colorless creatures last. That leaves 109 individual sources after the pilot. Pause at each group to compare the complete family, confirm native legibility in crowded waves, run the suite and review generation cost before continuing. Keep placeholders for unapproved subjects.
+Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count successful images including retries. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
+
+On a quota error, stop generating, finish processing saved sources, record `quota-stopped` and the exact message in `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. On resumption, verify the hashes and flags, reuse any pending source and skip every approved creature. Continue the same wave and cumulative counts. Mark it `complete` when nothing remains. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
+
+Run `node tools/white-roster.mjs` after building to reproduce the [White sheet](art/m2-wave1-white.png) in local Chrome. Review each colour together on all five planes. Continue with Blue, Black, Red and Green, followed by guilds and Colorless.
 
 ## Pilot findings and evidence
 
