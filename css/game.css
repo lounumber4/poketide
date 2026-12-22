@@ -50,3 +50,6 @@ a{color:#a4e8ff}
  .grid strong{font-size:1.14rem}
  .levelup section,.relics section{padding:8px}
 }
+
+.bestiary article{position:relative}
+.portrait{width:40px;height:40px;position:absolute;top:42px;left:8px;background:#121831;border:1px solid #496080;border-radius:6px}

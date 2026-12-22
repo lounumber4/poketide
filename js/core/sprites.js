@@ -1,4 +1,4 @@
-/* Local sprite-sheet rendering. sheets live at assets/creatures/{dex}/{Anim}.png with generated geometry in G.SPRITE_META. Columns are frames and rows are eight directions, ordered Down, DownRight, Right, UpRight, Up, UpLeft, Left, DownLeft. Every animation uses its own frame size but shares a ground anchor, keeping the entity's feet stable when animations change. */
+/* Local sprite-sheet rendering. sheets live at assets/creatures/{dex}/{Anim}.png with generated geometry in G.SPRITE_META. Columns are frames and rows are one or eight directions, ordered Down, DownRight, Right, UpRight, Up, UpLeft, Left, DownLeft. Every animation uses its own frame size but shares a ground anchor, keeping the entity's feet stable when animations change. */
 G.Sprites = (() => {
   /* World units per art pixel; sprites and tiles share this scale. */
   const PX = 2;
@@ -180,8 +180,22 @@ G.Sprites = (() => {
   // 40x40 portraits: assets/creatures/{dex}/portrait.png, foil in s/.
   // A missing foil portrait falls back to the normal one.
   const portraits = new Map();
+  let fallback;
+  function silhouette() {
+    if (fallback) return fallback;
+    const cv = document.createElement('canvas');
+    cv.width = cv.height = 40;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#354563';
+    for (const box of [[6,6,5,10],[29,6,5,10],[10,10,20,18],[5,27,30,10]]) c.fillRect(...box);
+    c.fillStyle = '#99cbea';
+    c.fillRect(13,18,4,4);
+    c.fillRect(23,18,4,4);
+    return fallback = cv.toDataURL();
+  }
   function portraitSrc(dex, foil = false) {
     const m = meta(dex);
+    if (!m || m.portrait === false) return silhouette();
     return `assets/creatures/${dex}/${foil && m && m.sh ? 's/' : ''}portrait.png`;
   }
   function portrait(dex, foil = false) {
@@ -191,8 +205,12 @@ G.Sprites = (() => {
     p = { ready: false, failed: false, img: new Image() };
     p.img.onload = () => { p.ready = true; };
     p.img.onerror = () => {
-      if (foil && !p.fellBack) { p.fellBack = true; p.img.src = portraitSrc(dex, false); }
-      else p.failed = true;
+      if (foil && hasFoil(dex) && !p.fellBack) { p.fellBack = true; p.img.src = portraitSrc(dex, false); }
+      else {
+        p.failed = true;
+        p.img.onerror = null;
+        p.img.src = silhouette();
+      }
     };
     p.img.src = portraitSrc(dex, foil);
     portraits.set(k, p);
@@ -265,6 +283,7 @@ G.Sprites = (() => {
       this.hold = false;       // Hold the final Faint frame.
       this.done = false;
       this.dir = 0;
+      this.lastFlip = false;
       // Sheets load on first draw; preload all run sprites
       // to prevent flicker when the first attack begins.
     }
@@ -359,11 +378,18 @@ G.Sprites = (() => {
         ctx.beginPath(); ctx.arc(x, y - 12 * k, 8 * k, 0, 6.2832); ctx.fill();
         return;
       }
+      // Direction zero and four preserve the last horizontal facing.
+      if (this.dir !== 0 && this.dir !== 4) this.lastFlip = this.dir > 4;
+      const flipX = m.r === 1 && meta(this.dex).fl !== 0 && this.lastFlip;
       const row = Math.min(this.dir, m.r - 1);
       const alpha = opts.alpha == null ? 1 : opts.alpha;
       if (alpha <= 0) return;
       const sx = Math.min(frame, m.n - 1) * m.w, sy = row * m.h;
-      const dx = Math.round(x - m.ax * k), dy = Math.round(y - m.ay * k);
+      // Transform the foot anchor once for colour, silhouette and both flash layers.
+      ctx.save();
+      ctx.translate(Math.round(x), Math.round(y));
+      if (flipX) ctx.scale(-1, 1);
+      const dx = -m.ax * k, dy = -m.ay * k;
       const prev = ctx.globalAlpha;
       if (alpha < 1) ctx.globalAlpha = prev * alpha;
       if (opts.silhouette) {
@@ -377,7 +403,7 @@ G.Sprites = (() => {
           ctx.drawImage(white(s.img), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
         }
       }
-      ctx.globalAlpha = prev;
+      ctx.restore();
     }
   }
 

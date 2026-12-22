@@ -101,6 +101,10 @@ G.UI = (() => {
     const grid=element('div',p,null,'grid')
     for(const c of G.DEX) {
       const b=familiar(grid,c)
+      const image=G.Sprites.portrait(c.dex,save.foil.includes(c.dex)).img
+      image.alt=c.name
+      image.className="portrait"
+      b.prepend(image)
       element('span',b,c.keywords.join(' · '))
       element('p',b,c.flavor)
     }
