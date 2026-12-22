@@ -43,7 +43,7 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     </div>${ids.map(panel).join('')}</section>`
   }
 
-  const html = `<!doctype html><html lang="en"><meta charset="utf-8">
+  const html = `<!doctype html><html lang="en" data-color="${color}"><meta charset="utf-8">
   <title>ManaTide · ${title}</title>
   <style>
     @font-face{font-family:Pixel;src:url(assets/fonts/PixelifyPS-700.ttf)}
@@ -75,6 +75,15 @@ export async function roster({color, name, plane, title, wave, groups, width = 2
     figure{background:repeating-linear-gradient(90deg,#1d2639 0 143px,#3e4454 143px 144px);outline:1px solid #3e4454}
     figure:last-child{background:repeating-linear-gradient(90deg,#262637 0 143px,#494354 143px 144px);outline-color:#494354}
     footer{border-top:1px solid #816743;margin-top:30px;padding-top:21px}
+    [data-color="R"] {
+      body{background:#100f16}
+      h1 em,.head h3{color:#ffb16c}
+      b{color:#f1713c}
+      label,footer{color:#efb579}
+      article{background:linear-gradient(97deg,#332329,#1c1c28 40%,#171923);box-shadow:inset 3px 0 #d87542}
+      .bust{background:radial-gradient(#53434a,#282330);outline-color:#b67a4e}
+      figure:last-child{background:repeating-linear-gradient(90deg,#2d2631 0 143px,#51434a 143px 144px);outline-color:#51434a}
+    }
   </style>
   <header><h1><em>ManaTide</em> <b>◆</b> ${title}</h1>
   <aside><label>Art wave ${String(wave).padStart(2,'0')} &nbsp; / &nbsp; Mono-${name}</label><p>15 creatures &nbsp; · &nbsp; 3 ascension lines &nbsp; · &nbsp; 6 standalone forms</p></aside></header>

@@ -36,6 +36,8 @@ Choose `--motion feathers` for wings trailing left, `spread` for high wings on b
 
 For continuous bat wings or a winged cape, try `--motion membrane`. It samples each destination row back into the original wing so the web stays closed during a lift. Both tips move while the shoulders stay anchored. The usual step applies to grounded figures. Check the raised and lowered tips against the hands in Walk and Attack.
 
+Use `--motion swept` for a high wing trailing to the left of a fixed snout. It samples back into the upper left of the pose, keeping the web closed and the lower tail steady. This also works for the War Tyrant’s flag and the Elemental’s vents. It keeps a ground step on walkers and uses a shallow fall. Check where the moving edge meets the back and tail at the bottom of the stroke.
+
 For swimmers, choose `--motion fin-left` for a fluke trailing on the left of the source pose or `--motion fin-right` for one below an extended arm on the right. The outer third of the tail rises and falls while the centre stays together. Both modes disable the alternating ground step. On hovering figures the same motion can lift a trailing hem or a curl of mist. Check that the moving edge clears the body at both extremes.
 
 For a planted staff, shield or spear, use `--stride-range START STOP` to limit the ground step to the columns containing the feet. Count from zero at the left of the outlined pose and exclude the stop column. The default covers the full width. Check every Idle, Walk and Attack frame for seams after changing the framing.
@@ -49,7 +51,7 @@ For a planted staff, shield or spear, use `--stride-range START STOP` to limit t
 
 ## Batch art waves
 
-Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count successful images including retries. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
+Use [batch-status.json](../art-raw/batch-status.json) for progress across all 114 creatures. Append a wave with a fixed `target` of unfinished dex IDs for the group. Keep the five pilots on wave `null`. Work in ascension order and review earlier forms first. Add each accepted pair and its recipe to the [manifest](../art-raw/manifest.json) and [log](../art-raw/README.md). Count every returned image in `imagesGenerated`, including replacements. Include requests that produced no image in the attempt count and record the reason for each retry. Move an ID to `done` once the six outputs and the art flag agree. Update its row, the date and the totals.
 
 On a quota error, stop generating, finish processing saved sources, record `quota-stopped` and the exact message in `quotaError`. Use `partial` for other interruptions. Save `remaining` as the target minus completed IDs. To resume, open the last unfinished wave and compare its `remaining` list with the live art flags. Verify completed hashes against the manifest, process any pending source first and skip every approved creature. Continue the same wave in ascension order, preserving its original target, attempt counts and retry history. Mark it `complete` when nothing remains. Keep the exact approved roster in `tools/catalog-report.mjs` in sync and run the full build and tests at each stop.
 
@@ -60,8 +62,9 @@ After building, run the matching command in local Chrome and review the whole co
 |1|[White](art/m2-wave1-white.png)|`node tools/white-roster.mjs`|
 |2|[Blue](art/m2-wave2-blue.png)|`node tools/blue-roster.mjs`|
 |3|[Black](art/m2-wave3-black.png)|`node tools/black-roster.mjs`|
+|4|[Red](art/m2-wave4-red.png)|`node tools/red-roster.mjs`|
 
-After Wave 3 the catalog has 47 bespoke creatures and 67 placeholders. Continue with Red (8 and 50–62) and Green, followed by guilds and Colorless.
+After Wave 4 the catalog has 61 bespoke creatures and 53 placeholders. Continue with Green (10 and 63–75), using Emerald Hydra (9) as the reference. Guilds and Colorless follow.
 
 ## Pilot findings and evidence
 

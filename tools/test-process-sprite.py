@@ -159,7 +159,7 @@ class Processor(unittest.TestCase):
                 self.assertEqual(sheet.height, 48)
                 return [sheet.crop((x, 0, x+48, 48)) for x in range(0, sheet.width, 48)]
         standard = frames()
-        for mode in ("feathers", "flight", "spread", "membrane", "necks"):
+        for mode in ("feathers", "flight", "spread", "membrane", "swept", "necks"):
             self.run_cli("--dex", "17", "--motion", mode)
             current = frames()
             self.assertEqual(standard[0].tobytes(), current[0].tobytes())
@@ -198,6 +198,26 @@ class Processor(unittest.TestCase):
                 self.assertLess(column(x), column(24))
             for x in range(10, 38):
                 column(x)
+
+    def test_swept_wing_preserves_snout_and_tail(self):
+        img = Image.new("RGB", (320, 320), "magenta")
+        draw = ImageDraw.Draw(img)
+        draw.rectangle((10, 10, 309, 309), "purple")
+        draw.rectangle((10, 185, 309, 225), "gold")
+        img.save(self.source)
+        self.run_cli("--dex", "17", "--subject-size", "30")
+        with Image.open(self.dest/"Idle.png") as sheet:
+            still = sheet.crop((48, 0, 96, 48))
+        self.run_cli("--dex", "17", "--motion", "swept")
+        self.validate()
+        with Image.open(self.dest/"Idle.png") as sheet:
+            lifted = sheet.crop((48, 0, 96, 48))
+            for region in [(30, 0, 48, 48), (0, 30, 48, 48)]:
+                self.assertEqual(still.crop(region).tobytes(), lifted.crop(region).tobytes())
+            self.assertLess(lifted.getbbox()[1], still.getbbox()[1])
+            for x in range(10, 38):
+                ys = [y for y in range(48) if lifted.getpixel((x, y))[3]]
+                self.assertEqual(ys, list(range(min(ys), max(ys)+1)))
 
     def test_fin_stroke_keeps_opposite_staff_and_centre_intact(self):
         for side in ("left", "right"):

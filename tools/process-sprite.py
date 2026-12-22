@@ -280,7 +280,7 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
         def support(x):
             return sum(mask.getpixel((x, y)) > 0 for y in range(int(h*.78), h)), abs(x-w/2)
         split = min(range(w//3, 2*w//3+1), key=support)
-    membrane = motion == "membrane" and beat
+    membrane = motion in ("membrane", "swept") and beat
     for y in range(min(0, beat) if membrane else 0, h):
         offset = shift + round(lean * (h-1-y)/(h-1))
         for x in range(w):
@@ -288,8 +288,13 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
             if membrane:
                 # Sample back from each destination row. Forward offsets leave
                 # slits where a raised, continuous wing meets the still torso.
-                span = max(0, 1 - min(x, w-1-x)/(.34*w))
-                taper = min(1, max(0, (.65-y/h)*4))
+                if motion == "swept":
+                    # A high wing trailing left. Leave the snout and tail still.
+                    span = max(0, 1 - x/(.60*w))
+                    taper = min(1, max(0, (.52-y/h)*5))
+                else:
+                    span = max(0, 1 - min(x, w-1-x)/(.34*w))
+                    taper = min(1, max(0, (.65-y/h)*4))
                 sy -= round(beat*span*taper)
                 if not 0 <= sy < h:
                     continue
@@ -347,7 +352,7 @@ def animate(base, hovering, energy, motion=None, stride_range=None):
         raise ValueError("--stride-range needs start and stop columns within the outlined pose")
     air = 3 if hovering else 0
     stride = not hovering and motion not in FINS
-    fall = .32 if motion == "flight" or base.width > 1.15*base.height else 1
+    fall = .32 if motion in ("flight", "swept") or base.width > 1.15*base.height else 1
     actions = {
         "Idle": [pose(base, lift=air+bob, stretch=stretch, lean=lean, motion=motion, beat=beat)
                  for bob, stretch, lean, beat in [(0, 0, 0, 0), (0, 1, 0, -2), (1, 1, 1, 0), (0, 0, 1, 2)]],
@@ -491,7 +496,7 @@ def main():
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
     parser.add_argument("--frame", type=int)
     parser.add_argument("--subject-size", dest="subjectSize", type=int)
-    parser.add_argument("--motion", choices=["feathers", "flight", "spread", "membrane", "necks", *FINS, "standard"])
+    parser.add_argument("--motion", choices=["feathers", "flight", "spread", "membrane", "swept", "necks", *FINS, "standard"])
     parser.add_argument("--exposure", type=float)
     parser.add_argument("--stride-range", dest="strideRange", nargs=2, type=int, metavar=("START", "STOP"))
     parser.add_argument("--palette-size", dest="paletteSize", type=int)

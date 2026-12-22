@@ -123,6 +123,47 @@
       "imagesGenerated": 14,
       "retries": 0,
       "quotaError": null
+    },
+    {
+      "wave": 4,
+      "group": "mono-Red",
+      "status": "complete",
+      "target": [
+        8,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "done": [
+        8,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62
+      ],
+      "remaining": [],
+      "imagesGenerated": 14,
+      "retries": 1,
+      "quotaError": null
     }
   ],
   "creatures": [
@@ -233,8 +274,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "The Splintered Crater",
+      "archetype": "dragon",
+      "ascension": [
+        7,
+        8,
+        50
+      ],
+      "stage": 2,
+      "size": "large",
+      "role": "bomber"
     },
     {
       "dex": 9,
@@ -1007,8 +1058,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Heart of the Foundry",
+      "archetype": "dragon",
+      "ascension": [
+        7,
+        8,
+        50
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "bomber"
     },
     {
       "dex": 51,
@@ -1017,8 +1078,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Knife of the Ash Pits",
+      "archetype": "goblin",
+      "ascension": [
+        51,
+        52,
+        53
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 52,
@@ -1027,8 +1098,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Breaker of Chains",
+      "archetype": "goblin",
+      "ascension": [
+        51,
+        52,
+        53
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "bomber"
     },
     {
       "dex": 53,
@@ -1037,8 +1118,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Lord of the Siege Train",
+      "archetype": "goblin",
+      "ascension": [
+        51,
+        52,
+        53
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "summoner"
     },
     {
       "dex": 54,
@@ -1047,8 +1138,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Ember of the Heights",
+      "archetype": "phoenix",
+      "ascension": [
+        54,
+        55,
+        56
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "jumper"
     },
     {
       "dex": 55,
@@ -1057,8 +1158,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Fan of the Inferno",
+      "archetype": "phoenix",
+      "ascension": [
+        54,
+        55,
+        56
+      ],
+      "stage": 2,
+      "size": "small",
+      "role": "fan"
     },
     {
       "dex": 56,
@@ -1067,8 +1178,18 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "The Second Sunrise",
+      "archetype": "phoenix",
+      "ascension": [
+        54,
+        55,
+        56
+      ],
+      "stage": 3,
+      "size": "large",
+      "role": "ranged"
     },
     {
       "dex": 57,
@@ -1077,8 +1198,16 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Hammer of the Lower Pass",
+      "archetype": "dwarf",
+      "ascension": [
+        57
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "chase"
     },
     {
       "dex": 58,
@@ -1087,8 +1216,16 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Horns of the Breach",
+      "archetype": "minotaur",
+      "ascension": [
+        58
+      ],
+      "stage": 1,
+      "size": "small",
+      "role": "charger"
     },
     {
       "dex": 59,
@@ -1097,8 +1234,16 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Anvil of the Pass",
+      "archetype": "giant",
+      "ascension": [
+        59
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "tank"
     },
     {
       "dex": 60,
@@ -1107,8 +1252,16 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Voice of the Charge",
+      "archetype": "orc",
+      "ascension": [
+        60
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "charger"
     },
     {
       "dex": 61,
@@ -1117,8 +1270,16 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "Keeper of the Vents",
+      "archetype": "elemental",
+      "ascension": [
+        61
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "zoner"
     },
     {
       "dex": 62,
@@ -1127,8 +1288,16 @@
       "colors": [
         "R"
       ],
-      "art": "placeholder",
-      "wave": null
+      "art": "bespoke",
+      "wave": 4,
+      "title": "The Forked Brand",
+      "archetype": "efreet",
+      "ascension": [
+        62
+      ],
+      "stage": 1,
+      "size": "large",
+      "role": "beamer"
     },
     {
       "dex": 63,
@@ -1686,7 +1855,7 @@
     }
   ],
   "totals": {
-    "bespoke": 47,
-    "placeholder": 67
+    "bespoke": 61,
+    "placeholder": 53
   }
 }

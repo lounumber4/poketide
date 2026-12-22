@@ -3661,5 +3661,1323 @@
       "minMarginPx": 71,
       "notes": "The curled horns and talons frame the snarl. Ink separates the raised claws and picks out the eye. The necklace reads as an ivory band in motion."
     }
+  },
+  {
+    "dex": 8,
+    "slug": "obsidian-siege-dragon",
+    "name": "Obsidian Siege Dragon",
+    "sourceFile": "art-raw/obsidian-siege-dragon.png",
+    "promptFile": "art-raw/obsidian-siege-dragon.prompt.txt",
+    "attempts": 1,
+    "sha256": "db12aecd65775428911225beb9856e3889a26a44b8eb8693819e9ae1669479da",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.6,
+        0.3,
+        1,
+        0.81
+      ],
+      "subjectSize": 37,
+      "motion": "swept",
+      "exposure": 1.32,
+      "strideRange": [
+        0,
+        39
+      ],
+      "details": {
+        "body": [
+          [
+            32,
+            16,
+            [
+              "###.",
+              "#+*#",
+              ".###"
+            ]
+          ],
+          [
+            34,
+            19,
+            [
+              "*.*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            16,
+            [
+              "####..",
+              ".#+!*#",
+              "..####"
+            ]
+          ],
+          [
+            28,
+            20,
+            [
+              "#.*.*",
+              "..#.#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 33
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 55,
+      "notes": "Three glass blades and a second high wing widen the silhouette. The swept motion keeps the web closed. A full stride keeps the front claw intact. The tail nearly meets the wing on the downbeat."
+    }
+  },
+  {
+    "dex": 50,
+    "slug": "caldera-archdragon",
+    "name": "Caldera Archdragon",
+    "sourceFile": "art-raw/caldera-archdragon.png",
+    "promptFile": "art-raw/caldera-archdragon.prompt.txt",
+    "attempts": 1,
+    "sha256": "bc8590b24b63680ab2e10c845550c4c3581f4f03809db1849a245721843e44ee",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.435,
+        0,
+        0.785,
+        0.316
+      ],
+      "subjectSize": 36,
+      "motion": "membrane",
+      "exposure": 1.13,
+      "details": {
+        "body": [
+          [
+            23,
+            6,
+            [
+              "###.",
+              "#+*#",
+              ".##*"
+            ]
+          ],
+          [
+            24,
+            9,
+            [
+              ".!*"
+            ]
+          ],
+          [
+            18,
+            2,
+            [
+              ".#..#"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            20,
+            [
+              "####..",
+              ".#+!*#",
+              "..####"
+            ]
+          ],
+          [
+            26,
+            23,
+            [
+              ".#######",
+              "..*.*.*.",
+              "..#.#.#."
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 67,
+      "notes": "The fire crown, golden throat and hooked tail lift clear of the ground. A tighter crop removes a loose wedge of wing. The right wing meets the forward claws on the downstroke."
+    }
+  },
+  {
+    "dex": 51,
+    "slug": "cinder-goblin",
+    "name": "Cinder Goblin",
+    "sourceFile": "art-raw/cinder-goblin.png",
+    "promptFile": "art-raw/cinder-goblin.prompt.txt",
+    "attempts": 1,
+    "sha256": "8f5bf1053d9c4bd14886b2e7b8e518f53c9a68fd73df8ef4277379892a3b4893",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.42,
+        0,
+        0.853,
+        0.592
+      ],
+      "subjectSize": 34,
+      "motion": "swept",
+      "exposure": 1.21,
+      "strideRange": [
+        0,
+        27
+      ],
+      "details": {
+        "body": [
+          [
+            23,
+            6,
+            [
+              "##.",
+              "#*#",
+              ".##"
+            ]
+          ],
+          [
+            26,
+            9,
+            [
+              ".****"
+            ]
+          ],
+          [
+            13,
+            8,
+            [
+              "!!",
+              ".!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            24,
+            15,
+            [
+              "###...",
+              "..####",
+              "..#!*#",
+              "...##."
+            ]
+          ],
+          [
+            24,
+            20,
+            [
+              ".*.*#",
+              "..##."
+            ]
+          ],
+          [
+            30,
+            22,
+            [
+              ".*****"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 25
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 69,
+      "notes": "The low sprint, red scarf and bright knife carry the pose. Limiting the stride keeps the outstretched hand steady. The emblem shrinks to a spot of gold."
+    }
+  },
+  {
+    "dex": 52,
+    "slug": "goblin-siege-sapper",
+    "name": "Goblin Siege Sapper",
+    "sourceFile": "art-raw/goblin-siege-sapper.png",
+    "promptFile": "art-raw/goblin-siege-sapper.prompt.txt",
+    "attempts": 2,
+    "sha256": "ba3dd9658bb017c6357d7c304890f64cab76e96a683d9cb8a51347ab4027af4c",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.432,
+        0.02,
+        0.79,
+        0.381
+      ],
+      "subjectSize": 36,
+      "exposure": 1.25,
+      "strideRange": [
+        5,
+        29
+      ],
+      "details": {
+        "body": [
+          [
+            24,
+            9,
+            [
+              "###.",
+              "#*#",
+              ".##"
+            ]
+          ],
+          [
+            25,
+            12,
+            [
+              ".*"
+            ]
+          ],
+          [
+            12,
+            13,
+            [
+              ".!!",
+              "..!"
+            ]
+          ],
+          [
+            30,
+            15,
+            [
+              "**"
+            ]
+          ],
+          [
+            13,
+            23,
+            [
+              "*..",
+              ".**",
+              "...**"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            22,
+            [
+              "##....",
+              ".####.",
+              ".#!*##",
+              "..###."
+            ]
+          ],
+          [
+            25,
+            28,
+            [
+              "..###",
+              ".#*.*#",
+              "..###"
+            ]
+          ],
+          [
+            22,
+            15,
+            [
+              "**"
+            ]
+          ],
+          [
+            30,
+            15,
+            [
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 38
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 102,
+      "notes": "Bright goggles sit above the narrowed eye. A tighter portrait excludes the bomb. The fuse clears his face and the chain becomes a short silver curve."
+    }
+  },
+  {
+    "dex": 53,
+    "slug": "goblin-war-tyrant",
+    "name": "Goblin War Tyrant",
+    "sourceFile": "art-raw/goblin-war-tyrant.png",
+    "promptFile": "art-raw/goblin-war-tyrant.prompt.txt",
+    "attempts": 1,
+    "sha256": "e0d22780044d574432c749af2d7d079e41f6dd7b366ac1ebdad35b416f19290c",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.41,
+        0.122,
+        0.741,
+        0.45
+      ],
+      "subjectSize": 37,
+      "motion": "swept",
+      "exposure": 1.23,
+      "strideRange": [
+        10,
+        31
+      ],
+      "details": {
+        "body": [
+          [
+            20,
+            9,
+            [
+              "###.",
+              ".#*#",
+              "..##"
+            ]
+          ],
+          [
+            32,
+            3,
+            [
+              "*#",
+              ".##",
+              "..##",
+              "...#"
+            ]
+          ],
+          [
+            8,
+            5,
+            [
+              "!!!!",
+              "!##!",
+              ".!!"
+            ]
+          ],
+          [
+            13,
+            14,
+            [
+              "!!!",
+              ".!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            18,
+            11,
+            [
+              "###..",
+              ".####",
+              "..#!*#",
+              "...##"
+            ]
+          ],
+          [
+            22,
+            17,
+            [
+              ".####",
+              "##"
+            ]
+          ],
+          [
+            12,
+            16,
+            [
+              "*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 39
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 34,
+      "notes": "The forked standard lifts while the horn holds its angle. The gold triangle is clearest on the banner. The narrow space between cloak and banner closes as the flag falls."
+    }
+  },
+  {
+    "dex": 54,
+    "slug": "sparkwing-phoenix",
+    "name": "Sparkwing Phoenix",
+    "sourceFile": "art-raw/sparkwing-phoenix.png",
+    "promptFile": "art-raw/sparkwing-phoenix.prompt.txt",
+    "attempts": 1,
+    "sha256": "8e21fcf99eaf396e0515e617ac4cb6d66185450d9543ffa3f9a8e51a2662eccc",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.633,
+        0.341,
+        1,
+        0.72
+      ],
+      "subjectSize": 33,
+      "motion": "swept",
+      "exposure": 1.12,
+      "details": {
+        "body": [
+          [
+            29,
+            15,
+            [
+              "##.",
+              "#*#",
+              ".##"
+            ]
+          ],
+          [
+            32,
+            17,
+            [
+              "*"
+            ]
+          ],
+          [
+            20,
+            26,
+            [
+              "!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            26,
+            12,
+            [
+              "##....",
+              ".####.",
+              "..#*!#",
+              "...###"
+            ]
+          ],
+          [
+            33,
+            16,
+            [
+              "*"
+            ]
+          ],
+          [
+            30,
+            17,
+            [
+              ".#"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 111,
+      "notes": "The two tail flames clear the raised wings through the pounce. Dark ink and a white glint bring back the eye. The two feet look like small hooks at play size."
+    }
+  },
+  {
+    "dex": 55,
+    "slug": "flarecrest-phoenix",
+    "name": "Flarecrest Phoenix",
+    "sourceFile": "art-raw/flarecrest-phoenix.png",
+    "promptFile": "art-raw/flarecrest-phoenix.prompt.txt",
+    "attempts": 1,
+    "sha256": "c42c531451500d5b2b01e19e3c4b3ab23488eca4b91398dc5f082880afa3f230",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.693,
+        0.005,
+        1,
+        0.345
+      ],
+      "subjectSize": 35,
+      "motion": "swept",
+      "exposure": 1.05,
+      "details": {
+        "body": [
+          [
+            28,
+            8,
+            [
+              "##*#",
+              ".##.",
+              "...##"
+            ]
+          ],
+          [
+            26,
+            6,
+            [
+              ".#.",
+              ".!*"
+            ]
+          ],
+          [
+            29,
+            24,
+            [
+              "*.*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            18,
+            21,
+            [
+              "####.",
+              "..#*!.",
+              "..###"
+            ]
+          ],
+          [
+            23,
+            25,
+            [
+              ".###",
+              "##"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 84,
+      "notes": "The rising neck and broad fan make a different silhouette from the pounce. Both crest plumes survive in the portrait. The smaller one nearly touches the far wing at 48 px."
+    }
+  },
+  {
+    "dex": 56,
+    "slug": "sunforge-phoenix",
+    "name": "Sunforge Phoenix",
+    "sourceFile": "art-raw/sunforge-phoenix.png",
+    "promptFile": "art-raw/sunforge-phoenix.prompt.txt",
+    "attempts": 1,
+    "sha256": "e0e8da057951b332f818ea61c321e117c626ac5ed371fb6a7f9ae184c76c4512",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.405,
+        0.085,
+        0.667,
+        0.347
+      ],
+      "subjectSize": 36,
+      "motion": "membrane",
+      "exposure": 1.02,
+      "details": {
+        "body": [
+          [
+            20,
+            8,
+            [
+              "##.",
+              "#*#",
+              ".##"
+            ]
+          ],
+          [
+            22,
+            16,
+            [
+              "**",
+              "**"
+            ]
+          ],
+          [
+            19,
+            27,
+            [
+              "!"
+            ]
+          ],
+          [
+            23,
+            26,
+            [
+              ".!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            19,
+            [
+              "###....",
+              ".####..",
+              "..#**##",
+              "...###."
+            ]
+          ],
+          [
+            29,
+            22,
+            [
+              ".*",
+              "*"
+            ]
+          ],
+          [
+            26,
+            24,
+            [
+              "###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 36
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 84,
+      "notes": "The paired golden wings and bright breast jewel frame the crowned head. A 36 px limit keeps the lunge in a 48 px cell. The lower tail curls close to the near talon."
+    }
+  },
+  {
+    "dex": 57,
+    "slug": "redforge-dwarf",
+    "name": "Redforge Dwarf",
+    "sourceFile": "art-raw/redforge-dwarf.png",
+    "promptFile": "art-raw/redforge-dwarf.prompt.txt",
+    "attempts": 1,
+    "sha256": "fd77cc52755d37760c52a72824c61594306be22ca5e1accab491339c1fe0ca5f",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.293,
+        0,
+        0.677,
+        0.459
+      ],
+      "subjectSize": 36,
+      "motion": "swept",
+      "exposure": 1.12,
+      "strideRange": [
+        0,
+        31
+      ],
+      "details": {
+        "body": [
+          [
+            20,
+            5,
+            [
+              "###.",
+              ".*#"
+            ]
+          ],
+          [
+            21,
+            10,
+            [
+              ".!"
+            ]
+          ],
+          [
+            27,
+            8,
+            [
+              ".+.",
+              "..+!",
+              "...+",
+              "..+",
+              "..+"
+            ]
+          ],
+          [
+            31,
+            10,
+            [
+              ".+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            13,
+            [
+              "##..",
+              "..###",
+              ".*#"
+            ]
+          ],
+          [
+            26,
+            19,
+            [
+              "###"
+            ]
+          ],
+          [
+            26,
+            24,
+            [
+              ".#.",
+              ".+.",
+              ".!!",
+              "!!"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 72,
+      "notes": "The plaits lift behind her as the hammer leads the stride. An orange seam picks out the hot striking face. The short beard blends into the red breastplate in motion."
+    }
+  },
+  {
+    "dex": 58,
+    "slug": "basalt-minotaur",
+    "name": "Basalt Minotaur",
+    "sourceFile": "art-raw/basalt-minotaur.png",
+    "promptFile": "art-raw/basalt-minotaur.prompt.txt",
+    "attempts": 1,
+    "sha256": "0ec2fa9442e2f723e0b4010a9ce005ea5f817047fc9329e6cd43b2c8632bdebe",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.55,
+        0,
+        1,
+        0.52
+      ],
+      "subjectSize": 36,
+      "exposure": 1.25,
+      "strideRange": [
+        0,
+        31
+      ],
+      "details": {
+        "body": [
+          [
+            28,
+            10,
+            [
+              "##.",
+              ".#*#",
+              "..##"
+            ]
+          ],
+          [
+            30,
+            13,
+            [
+              "#.!",
+              "#!"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            20,
+            22,
+            [
+              "##.",
+              ".###",
+              "..#+*#",
+              "...##"
+            ]
+          ],
+          [
+            23,
+            28,
+            [
+              ".##",
+              ".!#",
+              ".!.*",
+              "..!!"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 30
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 72,
+      "notes": "The lowered brow and two white-hot horns lead the charge. The bronze nose ring is clearest in the portrait. At 48 px the muzzle nearly meets the front arm."
+    }
+  },
+  {
+    "dex": 59,
+    "slug": "ironpeak-giant",
+    "name": "Ironpeak Giant",
+    "sourceFile": "art-raw/ironpeak-giant.png",
+    "promptFile": "art-raw/ironpeak-giant.prompt.txt",
+    "attempts": 1,
+    "sha256": "7c0828574c3ed694720486eaf303a062fe3fd2fe5a0346314c8211efffb5671c",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.361,
+        0,
+        0.673,
+        0.319
+      ],
+      "subjectSize": 36,
+      "exposure": 1.25,
+      "strideRange": [
+        5,
+        18
+      ],
+      "details": {
+        "body": [
+          [
+            20,
+            3,
+            [
+              "##*",
+              ".*#"
+            ]
+          ],
+          [
+            18,
+            10,
+            [
+              ".....+",
+              ".+..+",
+              "..+!",
+              "..+",
+              ".+",
+              ".+",
+              "+"
+            ]
+          ],
+          [
+            30,
+            32,
+            [
+              "#",
+              ".#",
+              "..#",
+              "...#"
+            ]
+          ],
+          [
+            32,
+            4,
+            [
+              "..*"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            5,
+            [
+              "**..",
+              "####",
+              ".#*#",
+              "..##"
+            ]
+          ],
+          [
+            26,
+            11,
+            [
+              ".###"
+            ]
+          ],
+          [
+            28,
+            28,
+            [
+              "..+",
+              "..+",
+              ".+",
+              "!"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 123,
+      "notes": "The split anvil plate and white beard stand out. The club touches the front boot. Ink separates them and the rear foot steps while the club and front foot stay together."
+    }
+  },
+  {
+    "dex": 60,
+    "slug": "ravine-orc",
+    "name": "Ravine Orc",
+    "sourceFile": "art-raw/ravine-orc.png",
+    "promptFile": "art-raw/ravine-orc.prompt.txt",
+    "attempts": 1,
+    "sha256": "30f81ad340ef0d1b4459e177a8c2f2111999df314b6b8162f7154bf48062af9a",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.336,
+        0,
+        0.645,
+        0.385
+      ],
+      "subjectSize": 36,
+      "exposure": 1.11,
+      "strideRange": [
+        0,
+        23
+      ],
+      "details": {
+        "body": [
+          [
+            19,
+            4,
+            [
+              "##.",
+              ".*#",
+              ".#*#",
+              ".*..*"
+            ]
+          ],
+          [
+            30,
+            8,
+            [
+              "+.",
+              ".++",
+              "..+"
+            ]
+          ],
+          [
+            17,
+            6,
+            [
+              ".+",
+              "+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            23,
+            10,
+            [
+              "##..",
+              "..##.",
+              "..#!*#",
+              "...##"
+            ]
+          ],
+          [
+            19,
+            14,
+            [
+              "...+",
+              ".++",
+              "++",
+              "+"
+            ]
+          ],
+          [
+            24,
+            16,
+            [
+              "...###",
+              ".*.###",
+              ".*..##..*",
+              ".*..#...*",
+              "..**...*"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 31
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 64,
+      "notes": "The bright axe blade clears the tusks. The attack arc briefly follows its curve. Tightening the crop removed a magenta speck on the hairline. The war paint reads best in the portrait."
+    }
+  },
+  {
+    "dex": 61,
+    "slug": "lavaflow-elemental",
+    "name": "Lavaflow Elemental",
+    "sourceFile": "art-raw/lavaflow-elemental.png",
+    "promptFile": "art-raw/lavaflow-elemental.prompt.txt",
+    "attempts": 1,
+    "sha256": "278a659d4f7f14230832f5f7be2000ecddf1646080b490cc70bc09a693335cf3",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.31,
+        0.098,
+        0.715,
+        0.58
+      ],
+      "subjectSize": 36,
+      "motion": "swept",
+      "exposure": 1.18,
+      "strideRange": [
+        18,
+        29
+      ],
+      "details": {
+        "body": [
+          [
+            22,
+            11,
+            [
+              "###",
+              "+**",
+              ".##"
+            ]
+          ],
+          [
+            17,
+            15,
+            [
+              "..*",
+              ".*",
+              ".*",
+              "*"
+            ]
+          ],
+          [
+            5,
+            22,
+            [
+              ".+",
+              "+"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            25,
+            19,
+            [
+              "###",
+              "..#####",
+              "...+***+",
+              "....###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 32
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 77,
+      "notes": "The three vents flicker over the shoulder and a hot split runs down the chest. The low knuckles meet the rear foot so the front leg takes the step. The fingers simplify to wedges."
+    }
+  },
+  {
+    "dex": 62,
+    "slug": "tempest-efreet",
+    "name": "Tempest Efreet",
+    "sourceFile": "art-raw/tempest-efreet.png",
+    "promptFile": "art-raw/tempest-efreet.prompt.txt",
+    "attempts": 1,
+    "sha256": "3476d7fd480b1beb4d14bd37b9801665a74f5a481578726086fe5dd39b7bcbd4",
+    "dimensions": {
+      "width": 1254,
+      "height": 1254
+    },
+    "options": {
+      "frame": 48,
+      "paletteSize": 32,
+      "minPixels": 64,
+      "key": null,
+      "flip": false,
+      "outline": true,
+      "portraitBox": [
+        0.249,
+        0,
+        0.608,
+        0.328
+      ],
+      "subjectSize": 35,
+      "motion": "swept",
+      "exposure": 1.12,
+      "details": {
+        "body": [
+          [
+            16,
+            7,
+            [
+              "##.",
+              ".**",
+              "..#"
+            ]
+          ],
+          [
+            13,
+            15,
+            [
+              "**..",
+              "..**"
+            ]
+          ],
+          [
+            21,
+            16,
+            [
+              "**"
+            ]
+          ]
+        ],
+        "portrait": [
+          [
+            26,
+            19,
+            [
+              "##..",
+              ".####",
+              "..#**#",
+              "....##"
+            ]
+          ],
+          [
+            29,
+            26,
+            [
+              "###"
+            ]
+          ]
+        ]
+      },
+      "bodyHeight": 37
+    },
+    "qc": {
+      "verdict": "accepted",
+      "minMarginPx": 57,
+      "notes": "The flame plume lifts above a curling smoke column. The lightning spans both palms. A 35 px limit preserves the small fork, though the fingers blend into the ends of the bolt."
+    }
   }
 ]
