@@ -27,3 +27,7 @@
 
 # Installed dependencies
 node_modules/
+
+artifacts/
+.tmp/
+.npm/
