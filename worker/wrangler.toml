@@ -1,0 +1,8 @@
+name = "manatide-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "manatide-accounts"
+database_id = "ae53444b-88d0-4948-80c3-eaddf84fd537"

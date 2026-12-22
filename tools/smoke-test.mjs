@@ -114,7 +114,27 @@ async function test({send,evaluate:ev,wait,origin}) {
     for(let i=0;i<levels;i++){await screen('levelup'); await click('.choice')}
     await screen('run')
   }
+  current='account gate'
+  await screen('auth')
+  assert.equal(await ev('localStorage.length'),0)
+  await fit()
+  await click('#auth-credits')
+  await until('document.querySelector("dialog#credits").open')
+  assert.equal(await ev('document.querySelector("dialog p").textContent'),credit)
+  assert.deepEqual(await ev('[...document.querySelectorAll("dialog a")].map(a=>a.href)'),links)
+  await click('dialog button')
+  await ev(`(async()=>{
+    const email='smoke@example.test',password='smoke-only'
+    const res=await fetch('/api/auth/register',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({email,password,marketingOptIn:false,initialSave:null})})
+    if(!res.ok) throw Error('Could not prepare local account')
+    document.querySelector('#auth-email').value=email
+    document.querySelector('#auth-password').value=password
+  })()`)
+  await click('#auth-submit')
   await screen('menu')
+  assert.equal(await ev('document.querySelector("#account-email").textContent'),'smoke@example.test')
+  console.log('PASS gate | empty storage, public attribution and links, local sign-in')
   await until('!!navigator.serviceWorker?.controller',12000)
   await until('document.querySelector("#play").getClientRects().length && G.Sprites.sheetCount>=5')
   await shot('menu')
@@ -207,8 +227,8 @@ async function test({send,evaluate:ev,wait,origin}) {
   console.log('Colour | Starter           | Move/flip | Spawn/hit | XP/Faint | Choice | Pause | Timer/menu')
   for(const [index,id] of colors.entries()){
     current=id
-    // A new local profile state for each first-partner flow.
-    await ev("localStorage.removeItem('manatide.save')")
+    // Reset both sides of this test account before each first-partner flow.
+    assert(await ev('G.DB.replace({}); G.Auth.syncNow()'))
     await send('Page.reload',{ignoreCache:true})
     await wait(160)
     await until('!!window.G?.UI && G.UI.screen==="menu" && !G.DB.save.owned.length')
@@ -470,4 +490,4 @@ async function test({send,evaluate:ev,wait,origin}) {
   await until('G.Chests.active.length>=10 && G.Chests.pingUntil>0 && G.Hazards.zones.length>0')
   console.log('PASS offline | reload, saved progress, Bestiary, Reliquaries and plane hazards')
 }
-try { await browser(test) } catch(e) {console.error('FAIL '+current); throw e}
+try { await browser(test,{signedOut:true}) } catch(e) {console.error('FAIL '+current); throw e}

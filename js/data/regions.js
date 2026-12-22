@@ -3,10 +3,10 @@ G.Planes = {
   "startOpen": 1,
   "unlockLevels": [
     0,
-    3,
     5,
-    7,
-    9
+    10,
+    15,
+    20
   ],
   "planes": [
     {

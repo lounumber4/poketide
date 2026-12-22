@@ -51,18 +51,75 @@ dialog h2,dialog form{text-align:center}
 dialog p{font-weight:500}
 
 /* The five champions share the horizon with the winged title crest. */
-.menu{background:linear-gradient(#0c0b18b8,#140e183a 44%,#090914f2 90%),url(../assets/icons/horizon.png) center/cover;image-rendering:pixelated}
+.menu,.auth{background:linear-gradient(#0c0b18b8,#140e183a 44%,#090914f2 90%),url(../assets/icons/horizon.png) center/cover;image-rendering:pixelated}
 .crest{display:block;width:min(68vw,292px);margin:auto;color:#efca88;filter:drop-shadow(0 3px #281721)}
 h1{font-size:clamp(4rem,11vw,8rem);line-height:1;letter-spacing:-.02em;margin:0 auto 14px;color:#ffebbb;text-shadow:0 4px #ad7c4b,0 8px #462327,0 12px #120d18,0 0 44px #140c18}
-.menu small{width:fit-content;max-width:100%;margin:auto;padding:5px 20px;background:linear-gradient(90deg,transparent,#120e19dd 15% 85%,transparent);color:#fff0cc;text-transform:uppercase;letter-spacing:.2em}
+.menu small,.auth small{width:fit-content;max-width:100%;margin:auto;padding:5px 20px;background:linear-gradient(90deg,transparent,#120e19dd 15% 85%,transparent);color:#fff0cc;text-transform:uppercase;letter-spacing:.2em}
 .cast{display:flex;justify-content:center;align-items:end;gap:1vw;margin:8px auto}
 .cast canvas{width:min(16.5vw,110px);filter:drop-shadow(0 4px #05050988);background:radial-gradient(ellipse at 50% 74%,#08050aa6,transparent 70%)}
 nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;max-width:620px;margin:auto}
 nav button{margin:0;display:flex;justify-content:center;align-items:center;gap:10px;padding:15px 6px;background:linear-gradient(#24202a,#100f19)}
-button svg{display:block;flex:none;width:21px;height:21px;stroke:var(--gold);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+button svg,.auth-field svg,.account-bar svg{display:block;flex:none;width:21px;height:21px;stroke:var(--gold);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .progress,.summary{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 20px;color:#f4e7d5;margin:18px auto 0;font-weight:700}
 .progress .balance,.summary button{margin:0}
 .progress{text-shadow:0 2px #120f14}
+
+/* Account gate */
+.auth .crest{width:min(55vw,226px)}
+.auth h1{font-size:min(18vw,6.3rem)}
+.auth-card{width:min(100%,446px);margin:22px auto 0;border:1px solid #cd9d5d;border-radius:6px;
+ padding:7px;background:linear-gradient(150deg,#29212cfa,#14121dfc 62%,#1c1620);
+ box-shadow:var(--edge),0 10px 46px #070511a6}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;background:#0e0d16;border-bottom:1px solid #776044}
+.auth-tabs button{margin:0;padding:12px 4px;box-shadow:none;border:none;color:var(--muted);
+ border-radius:0;background:none;font:700 1.24rem Pixel}
+.auth-tabs [aria-pressed=true]{color:#ffe6ad;background:linear-gradient(#312832,#503627);
+ box-shadow:inset 0 -3px var(--gold)}
+.auth form{display:grid;gap:14px;padding:18px 20px 12px;min-width:0}
+.auth-field,.marketing{display:block;text-align:left;color:var(--light);font-size:.94rem;font-weight:700}
+.auth-field span{position:relative;display:block;margin-top:5px}
+.auth-field svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);pointer-events:none}
+.auth-field input{width:100%;min-width:0;padding:11px 10px 11px 44px;background:#0b0a13;
+ color:#fff4de;border:1px solid #816447;border-radius:4px;font:500 1rem Text;box-shadow:inset 0 2px 6px #0007}
+.auth-field input::placeholder{color:#aaa4ad}
+.marketing{display:flex;gap:9px;align-items:center;cursor:pointer;font-weight:500;font-size:.88rem}
+.marketing input{flex:none;margin:0;width:18px;height:18px;accent-color:var(--gold);cursor:pointer}
+.auth form p{margin:5px auto 0;font-size:.86rem;color:var(--muted);text-wrap:balance}
+#auth-error{color:#ffb7a6;font-weight:700;font-size:.92rem}
+#auth-error:empty{display:none}
+#auth-submit{margin:2px auto;width:100%;font-size:1.48rem;padding:13px 0}
+#auth-submit:disabled::before,#auth-submit:disabled::after{display:none}
+#auth-credits,.account-bar{display:flex;align-items:center;justify-content:center;gap:9px;
+ width:fit-content;margin:20px auto 0;padding:9px 24px;color:var(--light)}
+.account-bar{margin:0 auto 12px;max-width:min(100%,340px);padding:0 0 0 13px;
+ background:#100e19ea;border:1px solid var(--bronze);border-radius:5px;font-size:.9rem}
+#account-email{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sign-out{margin:0;flex:none;padding:6px 14px;color:var(--gold);font-size:.9rem;box-shadow:none;border-width:0 0 0 1px}
+@media(min-width:1050px) and (min-height:640px){
+ .account-bar{position:absolute;top:0;right:0;max-width:28%}
+}
+@media(max-width:580px){
+ .auth small{font-size:.84rem;letter-spacing:.12em}
+ .auth form{padding:14px 10px 10px}
+ .auth-tabs button{font-size:1.06rem}
+}
+@media(max-height:520px) and (min-width:640px){
+ .auth section{display:grid;grid-template-columns:41% 56%;column-gap:3%;align-items:center}
+ .auth .crest{width:150px;align-self:end;margin-bottom:0}
+ .auth h1{font-size:8.2vw}
+ .auth small{font-size:.78rem;letter-spacing:.09em;padding-inline:5px}
+ .auth-card{grid-column:2;grid-row:1/5;margin:0 auto}
+ .auth form{padding:9px 13px 5px;gap:7px}
+ .auth-tabs button{min-height:36px;font-size:1.02rem;padding:6px}
+ .auth-field{font-size:.84rem}
+ .auth-field span{margin-top:2px}
+ .auth-field input{padding-block:6px}
+ .auth form p,.marketing{font-size:.8rem}
+ #auth-submit{padding:6px;font-size:1.25rem}
+ #auth-credits{align-self:start;margin-top:12px}
+ .account-bar{grid-column:1;grid-row:1;margin-bottom:0}
+ #sign-out{min-height:34px}
+}
 
 /* Card frames use a second mana colour for allied and enemy guilds. */
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(238px,100%),1fr));gap:16px;margin:18px auto}
@@ -82,11 +139,25 @@ button svg{display:block;flex:none;width:21px;height:21px;stroke:var(--gold);str
 .archiveView em,.bestiary em{font:italic .89rem/1.35 Text;color:#e5d1ac}
 .planes .grid,.pick .grid{grid-template-columns:repeat(5,minmax(0,1fr))}
 .planes img,.pools img{width:100%;border:1px solid var(--ink);border-radius:3px}
-.planes button:disabled img{filter:brightness(.72)}
+.planes .grid>button{padding:12px;gap:11px}
+@supports(grid-template-rows:subgrid){
+ .planes .grid>button{display:grid;grid-template-columns:minmax(0,1fr);grid-row:span 7;grid-template-rows:subgrid;justify-items:center}
+ .planes .grid>button .cta{align-self:stretch}
+}
+.planes .grid strong{font-size:1.24rem}
+.planes .grid>button:disabled{border-color:#786979;background:linear-gradient(#282232,#12111c);filter:none}
+.planes button:disabled img{filter:brightness(.72) saturate(.64)}
+.planes .grid button:enabled{box-shadow:var(--edge),0 0 22px color-mix(in srgb,var(--ink) 18%,transparent)}
 .blessing{display:block;width:fit-content;border-radius:24px;border:1px solid #ffffff38;padding:4px 10px;background:#0b0b14b0}
 .planes .blessing,.planes .record{margin-top:auto}
-.planes .record{font-size:.88rem}
-.planes .cta{min-height:54px;display:grid;place-items:center}
+.planes .record{color:var(--light);font-size:.9rem;background:#0c0b15;padding:4px 12px;border:1px solid #615342;border-radius:20px}
+.planes .grid .cta{min-height:76px;display:grid;place-items:center;text-wrap:balance;padding:7px 5px}
+.planes .grid :enabled .cta{font:700 1.55rem Pixel;color:#251812;background:linear-gradient(#f5daa1,#c79457);
+ box-shadow:inset 0 0 0 2px #87522f;border-color:#ffdfac}
+.planes .grid :disabled .cta{background:#0e0c16;border-color:#756375}
+.planes .cta span{color:#eee3d6;font-size:.9rem;line-height:1.45}
+.lock-badge{display:inline-flex;vertical-align:bottom;align-items:center;gap:5px;color:#ffda9e;letter-spacing:.04em}
+.lock-badge svg{width:16px;height:16px}
 .pick #random{grid-column:1/-1;width:min(100%,490px);justify-self:center;padding:12px;gap:3px;color:var(--gold)}
 .pick #cycle{position:absolute;top:3px;right:0;margin:0;padding:9px 14px}
 .pick h2{font-size:clamp(2rem,3.5vw,3rem)}
@@ -188,6 +259,12 @@ progress::-webkit-progress-value{background:var(--ink)}
 body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:fixed;inset:0;background:radial-gradient(ellipse at center,transparent 54%,#06050940 100%)}
 #hud{display:flex;position:absolute;top:12px;width:100%;align-items:start;pointer-events:none;padding:0 1vw;gap:7px}
 #hud>*{margin:0;min-width:0;overflow-wrap:anywhere}
+.plane-unlock{position:fixed;left:50%;transform:translateX(-50%);bottom:max(92px,22vh);width:max-content;
+ max-width:92vw;padding:12px 22px;border:2px solid #ffda8e;border-radius:5px;pointer-events:none;
+ background:linear-gradient(115deg,#503226,#17121dfc 38%,#302234);box-shadow:var(--edge),0 0 20px #ffb34777;
+ font:700 clamp(1.1rem,2.4vw,1.62rem) Pixel;text-shadow:0 2px #14091a;text-align:center;text-wrap:balance;
+ color:#ffe9b5;animation:unlocked 4s ease-out forwards}
+@keyframes unlocked{0%{filter:brightness(2)}12%,83%{opacity:1;filter:none}100%{opacity:0}}
 #hud button{pointer-events:auto;padding:12px;background:linear-gradient(#25222e,#0e0d17);font-size:.92rem}
 #hud #shop{color:#d1e7ff;border-color:#8ca8c1;font-variant-numeric:tabular-nums;text-wrap:balance}
 #hud #shop.ready{color:#ffefb4;background:linear-gradient(#503621,#221826);border-color:#ffda76;
@@ -322,13 +399,13 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 @media(max-height:520px) and (min-width:640px){
  .menu section{display:grid;grid-template-columns:46% 50%;gap:6px 4%;align-items:center}
  .menu .crest{width:160px}
- .menu h1{font-size:8.6vw}
+ .menu h1{font-size:min(8.6vw,18vh)}
  .menu .cast,.menu .crest,.menu h1,.menu small{grid-column:1}
  .menu small{font-size:.76rem}
  .cast{gap:0}
- .cast canvas{width:8vw}
+ .cast canvas{width:min(8vw,16vh)}
  .menu #play{grid-column:2;grid-row:1/3;margin:5px auto}
- nav{grid-column:2;grid-row:3/5;grid-template-columns:repeat(2,1fr);gap:8px}
+ nav{grid-column:2;grid-row:3/6;grid-template-columns:repeat(2,1fr);gap:8px}
  nav button{padding:8px 4px;font-size:.85rem}
  .progress{grid-column:1/-1;margin:6px auto;font-size:.85rem}
  #hud{top:5px;gap:4px}

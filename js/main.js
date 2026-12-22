@@ -15,6 +15,9 @@ G.UI = (() => {
     skull:'M8 2H16L20 5L21 10L19 13V16L16 17V21H14V18H13V22H11V18H10V21H8V17L5 16V13L3 10L4 5Z'+
       'M6 9L11 11L10 13H7L6 12ZM18 9L13 11L14 13H17L18 12ZM12 13L10.5 16H13.5ZM12 4L10.5 6L12 8L13.5 6Z',
     credits:'M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5ZM12 8V8.2M12 12V16',
+    mail:'M2 5H22V19H2ZM2 6L12 13L22 6',
+    lock:'M5 10H19V21H5ZM8 10V7A4 4 0 0 1 16 7V10M12 15V17',
+    user:'M8 7A4 4 0 1 0 16 7A4 4 0 1 0 8 7M4 21V19A8 5 0 0 1 20 19V21Z',
     on:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',
     off:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9'
   }
@@ -79,14 +82,101 @@ G.UI = (() => {
     }
   }
   function balance(parent) {element('div',parent,'✦  '+save.shards+' Mana Shards','gold balance')}
-  function menu() {
+  function titleScreen(id) {
     $('#field').hidden=true
     hud.replaceChildren()
     bossPanel=null
-    const p=page('menu',null,null)
+    const p=page(id,null,null)
     p.append($('#crest').content.cloneNode(true))
     element('h1',p,'ManaTide')
     element('small',p,'Five colours   ·   One quest')
+    return p
+  }
+  function auth() {
+    const p=titleScreen('auth')
+    const card=element('div',p,null,'auth-card')
+    const tabs=element('div',card,null,'auth-tabs')
+    let registering=false
+    const login=button(tabs,'Sign In',()=>select(false),'auth-tab-login')
+    const register=button(tabs,'Create Account',()=>select(true),'auth-tab-register')
+    const form=element('form',card)
+    function field(name,label,placeholder,glyph) {
+      const row=element('label',form,label,'auth-field')
+      const box=element('span',row)
+      icon(box,glyph)
+      const input=element('input',box)
+      input.name=input.type=name
+      input.id='auth-'+name
+      input.required=true
+      input.placeholder=placeholder
+      return input
+    }
+    const email=field('email','Email','you@example.com','mail')
+    email.autocomplete='email'
+    email.maxLength=254
+    const password=field('password','Password','','lock')
+    password.minLength=8
+    password.maxLength=128
+    const optIn=element('label',form,null,'marketing')
+    const marketing=element('input',optIn)
+    marketing.id='auth-marketing'
+    marketing.type='checkbox'
+    optIn.append('Send me ManaTide updates and future release news')
+    const error=element('div',form)
+    error.id='auth-error'
+    error.setAttribute('role','alert')
+    error.setAttribute('aria-live','polite')
+    const submit=element('button',form,null,'primary')
+    submit.id='auth-submit'
+    submit.type='submit'
+    element('p',form,'Your email saves your progress across devices. We never sell your address.')
+    icon(button(p,'Credits',()=>credits.showModal(),'auth-credits'),'credits')
+    function select(create) {
+      registering=create
+      login.setAttribute('aria-pressed',!create)
+      register.setAttribute('aria-pressed',create)
+      password.autocomplete=create?'new-password':'current-password'
+      password.placeholder=create?'At least 8 characters':'Enter your password'
+      optIn.hidden=!create
+      error.textContent=''
+      submit.textContent=create?register.textContent:login.textContent
+    }
+    select(false)
+    form.onsubmit=async e=>{
+      e.preventDefault()
+      if(submit.disabled) return
+      error.textContent=''
+      submit.disabled=login.disabled=register.disabled=true
+      submit.textContent=registering?'Creating account…':'Signing in…'
+      const credentials={email:email.value.trim(),password:password.value}
+      try {
+        if(registering) await G.Auth.register({...credentials,marketingOptIn:marketing.checked})
+        else await G.Auth.login(credentials)
+      } catch(err) {
+        submit.disabled=login.disabled=register.disabled=false
+        select(registering)
+        error.textContent=err.message
+        return
+      }
+      G.Audio.ui('confirm')
+      menu()
+    }
+  }
+  function menu() {
+    const user=G.Auth.getUser()
+    if(!user) return auth()
+    const p=titleScreen('menu')
+    const bar=element('div',p,null,'account-bar')
+    icon(bar,'user')
+    const email=element('span',bar,user.email)
+    email.id='account-email'
+    email.title=user.email
+    button(bar,'Sign Out',async()=>{
+      p.inert=true
+      await G.Auth.logout()
+      auth()
+    },'sign-out')
+    p.prepend(bar)
     const cast=element('div',p,null,'cast')
     for(const id of G.FIRST_PARTNER) portrait(cast,G.getCreature(id))
     button(p,'Begin a run',pick,'play','primary')
@@ -164,6 +254,7 @@ G.UI = (() => {
     const grid=element('div',p,null,'grid')
     G.Regions.ALL.forEach((plane,i)=>{
       const b=button(grid,null,()=>{
+        if(!G.Regions.open(i)) return
         if(!save.owned.includes(id)) save.owned.push(id)
         G.DB.commit()
         game.start(id,plane)
@@ -178,8 +269,15 @@ G.UI = (() => {
       element('span',b,plane.flavor)
       element('small',b,'✦ '+plane.blessing.name,'blessing')
       element('span',b,plane.blessing.desc)
-      element('b',b,'Best level · '+(save.best[plane.id]||'—'),'record')
-      element('span',b,b.disabled?'Reach level '+G.Planes.unlockLevels[i]+' in '+G.Regions.ALL[i-1].name:'Enter  →','cta')
+      const depth=save.bestDepthByPlane[plane.id]
+      element('b',b,'Best: '+(depth?'Lv. '+depth:'—'),'record')
+      if(b.disabled) {
+        const {prevPlane,depth}=G.Regions.requirement(i)
+        const cta=element('span',b,null,'cta')
+        const label=element('span',cta)
+        icon(element('b',label,'Locked','lock-badge'),'lock')
+        label.append(' · Reach Depth Lv. '+depth+' on '+prevPlane.name)
+      } else element('span',b,'Enter →','cta')
     })
   }
   function best() {
@@ -337,7 +435,7 @@ G.UI = (() => {
   }
   function missions() {
     const p=page('goals',G.L('missions'))
-    element('p',p,'Complete these local achievements to earn Mana Shards.')
+    element('p',p,'Complete these missions to earn Mana Shards.')
     balance(p)
     const grid=element('div',p,null,'grid')
     for(const [title,key,n,award] of G.Eco.goals){
@@ -392,7 +490,7 @@ G.UI = (() => {
     const p=page('options',G.L('settings'))
     controls(p)
     element('p',p,G.L('hint')+' Press a numbered key to choose a card and Esc to pause.')
-    element('small',p,'ManaTide 0.2.0 · Local saves · English')
+    element('small',p,'ManaTide 0.2.0 · Cloud saves · English')
     button(p,G.L('credits'),()=>credits.showModal(),'credits')
   }
   function muteIcon(b) {
@@ -446,6 +544,14 @@ G.UI = (() => {
   }
   function depthHud(p) {
     const dist=Math.hypot(p.x,p.y),level=G.Chests.depthLevel(dist)
+    game.trackDepth(level)
+    if(game.st.unlockedPlane) {
+      const banner=element('div',hud,'✦ Plane Unlocked: '+game.st.unlockedPlane.name+'!','plane-unlock')
+      banner.setAttribute('role','status')
+      game.st.unlockedPlane=null
+      G.Audio.ui('summon')
+      setTimeout(()=>banner.remove(),4000)
+    }
     const scale=G.Chests.scaleForDistance(dist),{zone}=scale
     const {box,title,info}=depthBadge
     if(level!==depthBadge.level) {
@@ -612,7 +718,7 @@ G.UI = (() => {
     const p=page('end',G.L(win?'win':'over'),null)
     portrait(p,game.player.creature)
     element('strong',p,game.player.creature.name+'  ·  Lv '+game.player.level)
-    element('p',p,game.st.plane.name+' · '+G.U.mmss(game.st.time)+' · '+game.player.kills+' defeated')
+    element('p',p,game.st.plane.name+' · Peak Depth Lv. '+game.st.peakDepth+' · '+G.U.mmss(game.st.time)+' · '+game.player.kills+' defeated')
     element('p',p,'+ '+reward+' Mana Shards','gold balance')
     button(p,'Main menu',menu,'home','primary')
   }
@@ -622,10 +728,17 @@ G.UI = (() => {
     else $('#back')?.click()
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
-  return {menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
+  return {auth,menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
     depthBounds:()=>depthBadge.box.getBoundingClientRect(),get screen(){return screen}}
 })()
-G.UI.menu()
+const restoring=G.Auth.restore()
+if(G.Auth.isSignedIn()) {
+  G.UI.menu()
+  restoring.then(({authenticated,online})=>{
+    if(!authenticated && !G.Auth.isSignedIn()) G.UI.auth()
+    else if(online && G.UI.screen==='menu') G.UI.menu()
+  })
+} else G.UI.auth()
 let lastTime=performance.now()
 function frame(now) {
   const dt=G.U.clamp((now-lastTime)/1000,0,.065)

@@ -14,6 +14,8 @@ G.Eco = (() => {
     return true
   }
   function settle(pl,st,win) {
+    st.peakDepth=Math.max(st.peakDepth||1,G.Chests.depthLevel(Math.hypot(pl.x||0,pl.y||0)))
+    G.Regions.recordDepth(st.plane.id,st.peakDepth)
     count('runs')
     if(win) count('wins')
     s.stats.bestLevel=Math.max(s.stats.bestLevel||0,pl.level)

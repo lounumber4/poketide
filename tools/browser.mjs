@@ -4,15 +4,17 @@ import {resolve} from 'node:path'
 import {setTimeout as wait} from 'node:timers/promises'
 import {once} from 'node:events'
 import {serve} from './serve.mjs'
+import {mockApi} from './mock-api.mjs'
 
-export async function browser(run) {
+export async function browser(run,{signedOut=false}={}) {
   const exe=['C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync)
   if(!exe) throw Error('No browser found')
   mkdirSync('artifacts/smoke',{recursive:true})
   const prefix=resolve('artifacts','profile-')
   const profile=mkdtempSync(prefix)
-  const server=await serve()
+  const api=mockApi()
+  const server=await serve(0,api)
   const origin='http://127.0.0.1:'+server.address().port
   let socket,send
   const child=spawn(exe,['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,
@@ -68,12 +70,14 @@ export async function browser(run) {
       return m.result.value
     }
     await send('Emulation.setDeviceMetricsOverride',{width:1280,height:800,deviceScaleFactor:1,mobile:false})
+    await send('Page.addScriptToEvaluateOnNewDocument',{source:'window.__MANATIDE_API_URL=location.origin'})
     await send('Page.navigate',{url:origin+'/'})
     for(let i=0;i<100;i++){
-      if(await evaluate('!!document.querySelector("#play")')) break
+      if(await evaluate('window.G?.UI?.screen==="auth"')) break
       await wait(50)
     }
-    try{await run({send,evaluate,wait,origin,errors})}
+    if(!signedOut) await evaluate(`G.Auth.register({email:'fixture@example.test',password:'fixture-only'}).then(()=>G.UI.menu())`)
+    try{await run({send,evaluate,wait,origin,errors,api})}
     finally{
       await wait(250)
       if(errors.length) throw Error([...new Set(errors)].slice(0,8).join('\n'))
@@ -88,6 +92,7 @@ export async function browser(run) {
     }
     socket?.close()
     server.close()
+    api.close()
     if(profile.startsWith(prefix) && resolve(profile,'..')===resolve('artifacts'))
       rmSync(profile,{recursive:true,force:true,maxRetries:6,retryDelay:200})
   }

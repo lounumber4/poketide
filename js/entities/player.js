@@ -47,6 +47,7 @@ G.Player = class {
       this.form(next)
       if(!G.DB.save.owned.includes(next)) G.DB.save.owned.push(next)
       G.Eco.count('ascensions')
+      G.DB.commit()
       G.FX.sheet(this.x,this.y,'evo')
       G.FX.ascend(this.x,this.y)
       G.Audio.ascend()

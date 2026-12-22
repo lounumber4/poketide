@@ -16,11 +16,17 @@ G.Game = (() => {
     G.FX.clear()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,time:0,spawn:0,boss:0,drops:[],rewards:[],grants:0,orbs:0}
+    st={plane,peakDepth:1,time:0,spawn:0,boss:0,drops:[],rewards:[],grants:0,orbs:0}
     G.Hazards.clear()
     G.Chests.reset(plane)
     canvas.hidden=false
     G.UI.resume()
+  }
+  function trackDepth(depth) {
+    st.peakDepth=Math.max(st.peakDepth,depth)
+    if(depth<=(G.DB.save.bestDepthByPlane[st.plane.id]||0)) return
+    const {unlockedPlane}=G.Regions.recordDepth(st.plane.id,depth)
+    if(unlockedPlane) st.unlockedPlane=unlockedPlane
   }
   function finish(win=false) {
     if(!st || st.over) return
@@ -70,6 +76,7 @@ G.Game = (() => {
     }
     st.time+=dt
     pl.update(dt,axis)
+    trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)))
     G.Hazards.update(dt,pl,st)
     if(pl.dead) return finish()
     G.Spawner.update(dt,pl,st)
@@ -137,6 +144,6 @@ G.Game = (() => {
     G.UI.hud()
     G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
   }
-  return {start,finish,tick,draw,get player(){return pl},get st(){return st},
+  return {start,finish,tick,draw,trackDepth,get player(){return pl},get st(){return st},
     get active(){return active},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
 })()

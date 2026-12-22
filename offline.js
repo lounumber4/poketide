@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="85d79a816c55f6ab"
+self.contentVersion="afc940add9884bba"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -810,6 +810,7 @@ self.gameFiles=[
   "favicon.ico",
   "index.html",
   "js/core/audio.js",
+  "js/core/auth.js",
   "js/core/catalog.js",
   "js/core/db.js",
   "js/core/i18n.js",

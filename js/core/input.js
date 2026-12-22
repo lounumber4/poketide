@@ -24,7 +24,7 @@ G.Input = (() => {
     const list=[...(modal||document.querySelector('main')).querySelectorAll('button:enabled')]
     if(pressed(9)||pressed(1)) {if(modal) modal.close(); else G.UI.escape()}
     else if(G.Game.active && pressed(2)) document.querySelector('#shop').click()
-    else if(pressed(0)) (list.find(e=>e===document.activeElement)||list[0])?.click()
+    else if(pressed(0)) (list.find(e=>e===document.activeElement)||list.find(e=>e.id==='play')||list[0])?.click()
     else if(list.length && [12,13,14,15].some(pressed)) {
       const step=pressed(12)||pressed(14)?-1:1
       list[(list.indexOf(document.activeElement)+step+list.length)%list.length].focus()

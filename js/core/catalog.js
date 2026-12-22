@@ -45,7 +45,28 @@
     hooks:by(G.Artifacts.filter(i=>i.hook && i.hook!=='revive'),'hook'),
     revives:G.Artifacts.filter(i=>i.hook==='revive')}
   G.Regions = {ALL:G.Planes.planes, BY:by(G.Planes.planes),
-    open(i) { return i<G.Planes.startOpen || G.DB.save.best[this.ALL[i-1].id]>=G.Planes.unlockLevels[i] }}
+    requirement(i) {
+      if(i<G.Planes.startOpen || !this.ALL[i]) return null
+      return {prevPlane:this.ALL[i-1],depth:G.Planes.unlockLevels[i]}
+    },
+    open(i) {
+      const req=this.requirement(i)
+      return req ? (G.DB.save.bestDepthByPlane?.[req.prevPlane.id]||0)>=req.depth : !!this.ALL[i]
+    },
+    recordDepth(planeId,depth) {
+      const depths=G.DB.save.bestDepthByPlane
+      const i=this.ALL.findIndex(p=>p.id===planeId)
+      const bestDepth=i<0?0:depths[planeId]||0
+      depth=Math.floor(depth)
+      if(i<0 || !Number.isFinite(depth) || depth<=bestDepth)
+        return {newBest:false,unlockedPlane:null,bestDepth}
+      const locked=!this.open(i+1)
+      depths[planeId]=depth
+      const unlockedPlane=locked && this.open(i+1)?this.ALL[i+1]:null
+      G.DB.commit()
+      return {newBest:true,unlockedPlane,bestDepth:depth}
+    }
+  }
   const tiers = G.Waves.TIERS.map(()=>[])
   for (const c of G.DEX) {
     if(c.boss) continue
