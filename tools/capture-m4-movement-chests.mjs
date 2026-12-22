@@ -24,7 +24,7 @@ async function encounter() {
     const x=pl.x-80,y=pl.y+134
     for(const [dex,dx,dy] of [[33,-395,-104],[26,-334,37],[32,-355,199],[25,-196,231],
         [28,-95,244],[27,118,235],[34,342,214],[30,378,-52],[31,215,-133],[29,32,-141]]) {
-      const e=new G.Enemy(G.getCreature(dex),x+dx,y+dy,G.Enemies.TIERS[4])
+      const e=G.Spawner.foe(G.getCreature(dex),x+dx,y+dy,G.Enemies.TIERS[4])
       e.cool=3
       G.EnemyMgr.list.push(e)
     }
@@ -48,7 +48,9 @@ async function encounter() {
     return {zones:G.Hazards.zones.map(z=>z.theme.name),nearest:nearest.tier.name,
       dx:nearest.x-pl.x,dy:nearest.y-pl.y,
       outer:G.Chests.active.some(ch=>ch.tier.roman==='IV' && Math.hypot(ch.x-pl.x,ch.y-pl.y)<4200),
-      hud:document.querySelector('#shop.ready')?.textContent}
+      hud:document.querySelector('#shop.ready')?.textContent,
+      badge:document.querySelector('.danger-zone')?.innerText,
+      elites:G.EnemyMgr.list.filter(e=>e.elite && !e.dead).length}
   } finally { Math.random=random }
 }
 
@@ -58,6 +60,8 @@ await browser(async({send,evaluate,wait})=>{
   assert.equal(scene.zones.length,2)
   assert(scene.outer && Math.abs(scene.dx)<380 && Math.abs(scene.dy)<200)
   assert.equal(scene.hud,'Soul Orb · 218 / 163 · Seek Chest')
+  assert.match(scene.badge,/III · Distant.*2\.4× Loot/s)
+  assert(scene.elites>0)
   await wait(120)
   const {data}=await send('Page.captureScreenshot',{format:'png'})
   const png=Buffer.from(data,'base64')

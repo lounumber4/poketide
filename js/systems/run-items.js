@@ -25,12 +25,11 @@ G.RunItems = (() => {
 
   function roll(pl, n, opts = {}) {
     const save = opts.save !== undefined ? opts.save : G.DB.save, rng = opts.rng || Math.random;
-    // Apply the floor before fallback so an exhausted rank can never offer a lower tier.
+    // Only relax the ceiling when the entire starter pool is exhausted.
+    const available = pool(pl, save).filter(it => R.indexOf(it.rarity) >= (opts.minTier ?? 0));
+    const capped = available.filter(it => R.indexOf(it.rarity) <= (opts.maxTier ?? R.length - 1));
     const ranks = R.map(() => []), out = [];
-    for (const it of pool(pl, save)) {
-      const rank = R.indexOf(it.rarity);
-      if (rank >= (opts.minTier || 0)) ranks[rank].push(it.id);
-    }
+    for (const it of capped.length ? capped : available) ranks[R.indexOf(it.rarity)].push(it.id);
     while (out.length < n && ranks.some(list => list.length)) {
       const want = R.indexOf(rollRarity(pl.luck || 0, opts.boost || 0, rng));
 

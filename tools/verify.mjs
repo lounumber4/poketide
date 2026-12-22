@@ -103,7 +103,8 @@ for(const def of G.Spells){
 }
 const pl=G.Game.player=new G.Player(first)
 assert(G.RunItems.add(pl,'guild-token'))
-for(let i=0;i<10;i++) G.Spawner.spawn(90,0,0).hurt(999)
+// Isolate Guild Token's fractional carry from the live spawner's zone modifiers.
+for(let i=0;i<10;i++) new G.Enemy(G.getCreature(12),90,0,G.Waves.TIERS[0]).hurt(999)
 assert.equal(pl.gold,25)
 for(const a of G.Items.LIST) {
   while(pl.stacks(a.id)<a.max) assert(G.RunItems.add(pl,a.id))

@@ -17,6 +17,8 @@ G.Enemy = class {
     this.damage=tier.dmg
     this.speed=tier.spd || 72
     this.xp=tier.xp
+    this.goldDrop=boss?50+slot*20:2
+    this.elite=false
     this.hover=c.hovering
     this.scale=boss?1.65:.85
     this.anim=new G.Sprites.Animator(c.dex,this.scale)
@@ -48,7 +50,7 @@ G.Enemy = class {
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
     pl.kills++
-    pl.earnGold(this.boss?50+(this.slot||0)*20:2)
+    pl.earnGold(this.goldDrop)
     G.Eco.count('totalKills')
     G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})
     if(this.boss) {
@@ -143,6 +145,10 @@ G.Enemy = class {
       G.Hazards.lane(c,this.x,this.y,Math.atan2(vy,vx),Math.hypot(vx,vy)*.55,this.r*2,1-this.wind/.75)
     }
     G.Sprites.drawShadow(c,this.dex,this.x,this.y,this.scale)
+    if(this.elite && !this.dead) {
+      G.FXMarker(c,this.x,this.y,this.r+5,'#25132b')
+      G.FXMarker(c,this.x,this.y,this.r+3,'#ffda68')
+    }
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
     const rise=this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
       this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
@@ -150,6 +156,18 @@ G.Enemy = class {
     if(this.dead) return
     G.FXMarker(c,this.x,this.y,this.r,'#ea5566aa')
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
+    if(this.elite) {
+      const x=Math.round(this.x),y=Math.round(this.y-rise-this.bodyH)-12
+      c.save()
+      c.translate(x,y)
+      c.beginPath()
+      c.moveTo(-6,0); c.lineTo(-8,-9); c.lineTo(-3,-5); c.lineTo(0,-11)
+      c.lineTo(3,-5); c.lineTo(8,-9); c.lineTo(6,0); c.closePath()
+      c.lineJoin='round'; c.lineWidth=3; c.strokeStyle='#1c0b20'; c.stroke()
+      c.fillStyle='#ffda68'; c.fill()
+      c.fillStyle='#fff9d6'; c.fillRect(-5,-2,10,2)
+      c.restore()
+    }
     if(!this.boss && this.hp<this.maxHp) {
       const w=30,y=this.y-this.bodyH-5
       c.fillStyle='#0b0711'

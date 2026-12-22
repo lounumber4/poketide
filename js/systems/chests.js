@@ -1,23 +1,33 @@
 G.Chests = (() => {
   const tau=Math.PI*2, size=1024, reach=44, range=4200
-  const tiers=[
-    {name:'Frontier Reliquary',roman:'I',color:'#d8a45c',loot:'All relic rarities',boost:0,minTier:0,extraChoices:0,bonusHeal:0},
-    {name:'Deep Reliquary',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',boost:1,minTier:1,extraChoices:0,bonusHeal:.12},
-    {name:'Distant Reliquary',roman:'III',color:'#ffd866',loot:'Rare+ relics',boost:2,minTier:2,extraChoices:1,bonusHeal:.2},
-    {name:'Outer Reach Reliquary',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',boost:3,minTier:3,extraChoices:1,bonusHeal:.3}
-  ]
-  const tierForDistance=d=>tiers[d<900?0:d<1900?1:d<3200?2:3]
+  // The same rings govern spawn locations, player pressure and fixed chest sites.
+  const zones=[
+    {from:0,zoneName:'Frontier',roman:'I',color:'#d8a45c',loot:'Modest Common–Uncommon relics',
+      hpMult:.85,dmgMult:.85,spdMult:.94,spawnRateMult:.90,eliteChance:0,xpMult:.72,goldMult:.65,
+      maxTier:1,extraChoices:0,bonusHeal:0,bonusXpPct:0,bonusGold:0},
+    {from:900,zoneName:'Deep',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',
+      hpMult:1.18,dmgMult:1.15,spdMult:1.04,spawnRateMult:1.12,eliteChance:.12,xpMult:1.30,goldMult:1.45,
+      extraChoices:0,bonusHeal:.15,bonusXpPct:.15,bonusGold:0},
+    {from:1900,zoneName:'Distant',roman:'III',color:'#ffd866',loot:'Rare+ relics',
+      hpMult:1.55,dmgMult:1.45,spdMult:1.12,spawnRateMult:1.30,eliteChance:.25,xpMult:1.95,goldMult:2.35,
+      extraChoices:1,bonusHeal:.25,bonusXpPct:.35,bonusGold:20},
+    {from:3200,zoneName:'Outer Reach',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',
+      hpMult:2.05,dmgMult:1.85,spdMult:1.20,spawnRateMult:1.48,eliteChance:.40,xpMult:2.75,goldMult:3.50,
+      extraChoices:2,bonusHeal:.35,bonusXpPct:.50,bonusGold:40}
+  ].map((zone,rank)=>({...zone,name:zone.zoneName+' Reliquary',boost:rank,minTier:rank,
+    lootLabel:(Math.round(zone.goldMult*10)/10).toFixed(1)+'× Loot'}))
+  const zoneForDistance=d=>zones.findLast(zone=>d>=zone.from)
   const distance=(ch,pl)=>Math.hypot(ch.x-pl.x,ch.y-pl.y)
   const units=d=>d>=1000?(d/1000).toFixed(1)+'km':Math.round(d)+'m'
   const sectors=new Map(), frontier=[]
-  let active=[],seed,center,pingUntil,notice
+  let active=[],seed,center,pingUntil,notice,currentZone,nextCallout
   function price(pl=G.Game.player,st=G.Game.st) {
     const n=st.orbs
     return Math.ceil((12+8*n+1.35*n*n)*pl.S.orbCost)
   }
   function chest(x,y) {
     const dist=Math.hypot(x,y)
-    return {x,y,dist,tier:tierForDistance(dist),opened:false,cooldown:0,remind:0}
+    return {x,y,dist,tier:zoneForDistance(dist),opened:false,cooldown:0,remind:0}
   }
   // One site per sector with an inset on every side. Cache it for backtracking,
   // including empty sectors and claimed sites, until the next run.
@@ -28,7 +38,7 @@ G.Chests = (() => {
       for(let k=0;k<24;k++) {
         const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
         const y=j*size+Math.round((G.U.hash(i,j,seed+2*k+1)-.5)*700)
-        if(Math.hypot(x,y)<900 || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !G.World.floor(x,y)) continue
+        if(Math.hypot(x,y)<zones[1].from || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !G.World.floor(x,y)) continue
         found=chest(x,y)
         break
       }
@@ -61,6 +71,8 @@ G.Chests = (() => {
     sectors.clear()
     frontier.length=0
     pingUntil=0
+    currentZone=zones[0]
+    nextCallout=0
     // Search opposite arcs of the starting ring for two walkable sites.
     const bearing=G.U.hash(0,0,seed)*tau
     for(const offset of [0,Math.PI]) {
@@ -89,6 +101,12 @@ G.Chests = (() => {
     return active.includes(ch) && st.time>=ch.cooldown && distance(ch,pl)<=reach && pl.gold>=price(pl,st)
   }
   function update(pl,st) {
+    const zone=zoneForDistance(Math.hypot(pl.x,pl.y))
+    if(zone.from>currentZone.from && st.time>=nextCallout) {
+      G.FX.callout(pl.x,pl.y-pl.bodyH-12,(zone.zoneName+' Zone · '+zone.lootLabel).toUpperCase(),zone.color)
+      nextCallout=st.time+3
+    }
+    currentZone=zone
     if(distance(center,pl)>240) populate(pl)
     const ch=nearest(pl)
     if(!ch || distance(ch,pl)>reach || st.time<ch.cooldown) return
@@ -112,14 +130,17 @@ G.Chests = (() => {
     st.orbs++
     G.Eco.count('orbsOpened')
     ch.opened=true
-    if(ch.tier.bonusHeal) pl.heal(pl.maxHp*ch.tier.bonusHeal)
+    const {bonusHeal,bonusXpPct,bonusGold}=ch.tier
+    if(bonusHeal) pl.heal(pl.maxHp*bonusHeal)
+    pl.xp+=pl.need*bonusXpPct
+    pl.gold+=bonusGold
     populate(pl)
     return true
   }
 
   // Draw in whole pixels. Bronze, silver, gold and violet all share the same lock.
   function sprite(c,tier) {
-    const trim=tier.color,light=tier===tiers[3]?'#ffe38a':'#fff6d9'
+    const trim=tier.color,light=tier===zones[3]?'#ffe38a':'#fff6d9'
     const ink='#140e20'
     function rect(x,y,w,h,col) {
       c.fillStyle=col
@@ -296,6 +317,6 @@ G.Chests = (() => {
     }
     c.restore()
   }
-  return {reset,update,price,canOpen,claim,ping,nearest,tierForDistance,draw,drawCompass,
+  return {reset,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

@@ -419,6 +419,11 @@ G.UI = (() => {
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
     blessing.title=plane.blessing.desc
+    const badge=element('small',vitals,null,'danger-zone')
+    badge.title='Danger Zone · Distance from origin and enemy Soul Orb multiplier'
+    element('span',badge,null,'zone-name')
+    element('span',badge,null,'zone-distance')
+    element('span',badge,null,'zone-loot')
     const orb=button(hud,'',()=>{
       if(game.active) G.Chests.ping(game.player,G.Chests.price())
     },'shop')
@@ -483,6 +488,16 @@ G.UI = (() => {
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
     box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
     box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
+    const distance=Math.hypot(p.x,p.y),zone=G.Chests.zoneForDistance(distance)
+    const badge=$('.danger-zone'),[name,meters,loot]=badge.children
+    if(badge.dataset.zone!==zone.roman) {
+      badge.dataset.zone=zone.roman
+      badge.style.setProperty('--accent',zone.color)
+      name.textContent=zone.roman+' · '+zone.zoneName
+      loot.textContent=zone.lootLabel
+    }
+    const label=G.Chests.units(distance)
+    if(meters.textContent!==label) meters.textContent=label
     const orb=$('#shop'),cost=G.Chests.price(),ready=p.gold>=cost
     const text='Soul Orb · '+p.gold+' / '+cost+(ready?' · Seek Chest':'')
     if(orb.textContent!==text) orb.textContent=text
@@ -542,12 +557,21 @@ G.UI = (() => {
     const tier=free?{name:'Boss Relic Chest',boost:2,minTier:2,extraChoices:0}:chest.tier
     const panel=page('relics',tier.name,null)
     G.Audio.chest()
-    if(!free) panel.querySelector('h2').style.color=tier.color
-    const heal=tier.bonusHeal?' · Restore '+Math.round(tier.bonusHeal*100)+'% max HP':''
-    element('p',panel,free?st.slain+' defeated · Choose one free relic':
-      Math.floor(chest.dist).toLocaleString('en-US')+'m from origin · '+tier.loot+' · Costs '+G.Chests.price()+' Soul Orbs'+heal)
+    const choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
+    if(free) element('p',panel,st.slain+' defeated · Choose one free relic')
+    else {
+      panel.querySelector('h2').style.color=tier.color
+      const fallback=tier.maxTier!=null && choices.some(id=>G.Items.RARITIES.indexOf(G.Items.BY[id].rarity)>tier.maxTier)
+      const loot=fallback?'Starter relics exhausted · Reserve relics':tier.loot
+      const details=element('p',panel,Math.floor(chest.dist).toLocaleString('en-US')+'m from origin · '+loot)
+      element('span',details,'Costs '+G.Chests.price()+' Soul Orbs','chest-cost')
+      if(tier.bonusHeal) {
+        const perks='Restore '+Math.round(tier.bonusHeal*100)+'% max HP · +'+Math.round(tier.bonusXpPct*100)+'% level XP'
+        const line=element('span',details,perks,'chest-perks')
+        if(tier.bonusGold) element('span',line,tier.bonusGold+' Soul Orb rebate','chest-rebate')
+      }
+    }
     const grid=element('div',panel,null,'grid')
-    const choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,{boost:tier.boost,minTier:tier.minTier})
     if(!free && !choices.length) element('p',panel,'No relics available at this tier. Your Soul Orbs are safe.')
     if(free && !choices.length) {
       shortcut(button(grid,'All rare relics claimed · Take 100 Soul Orbs',()=>{pl.earnGold(100);resume()}))

@@ -33,8 +33,8 @@ function scenarios() {
     ['Lava Fissure','#ff7847'],['Thorn Burst','#76ea8d']
   ]
   const random=Math.random
-  let seed=441
-  Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
+  let seed=441,fixed
+  Math.random=()=>fixed??((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   try {
     for(const [i,plane] of G.Regions.ALL.entries()) {
       const pl=start(plane),hp=pl.hp
@@ -96,26 +96,87 @@ function scenarios() {
     frames(15)
     check(pl.hp<pl.maxHp,'beam missed stationary player')
 
+    const distances=[0,900,1900,3200]
+    const rings=distances.map(chests.zoneForDistance)
+    const curves={
+      hpMult:[.85,1.18,1.55,2.05],dmgMult:[.85,1.15,1.45,1.85],spdMult:[.94,1.04,1.12,1.20],
+      spawnRateMult:[.90,1.12,1.30,1.48],eliteChance:[0,.12,.25,.40],
+      xpMult:[.72,1.30,1.95,2.75],goldMult:[.65,1.45,2.35,3.50]
+    }
+    for(const [key,values] of Object.entries(curves)) {
+      check(rings.every((z,i)=>z[key]===values[i] && (!i || z[key]>rings[i-1][key])),key+' progression')
+    }
+    const wave=G.Enemies.TIERS[0]
+    for(const [i,z] of rings.entries()) {
+      pl=start()
+      const st=game.st,d=distances[i]+100,x=-.6*d,y=.8*d
+      fixed=.99
+      // Hold wave and role constant. Kill back at the origin after spawning.
+      for(let n=0;n<10;n++) {
+        const e=G.Spawner.spawn(x,y,0,true)
+        check(!e.elite && e.hp===e.maxHp && close(e.hp,wave.hp*z.hpMult) &&
+          close(e.damage,wave.dmg*z.dmgMult) && close(e.speed,wave.spd*z.spdMult),'spawn stats '+z.roman)
+        e.x=e.y=0
+        e.hurt(999)
+      }
+      check(st.drops.length===10 && st.drops.every(drop=>close(drop.value,wave.xp*z.xpMult)) &&
+        pl.gold===[13,29,47,70][i],'kill rewards '+z.roman)
+      fixed=0
+      const elite=G.Spawner.spawn(x,y,0,true)
+      check(elite.elite===!!i,'elite roll '+z.roman)
+      if(i) {
+        const normal=G.EnemyMgr.list[0]
+        check(close(elite.hp,normal.maxHp*1.35) && close(elite.damage,normal.damage*1.2) &&
+          elite.speed===normal.speed,'elite stats')
+        const before=pl.gold+pl.earned
+        elite.hurt(999)
+        check(close(st.drops.at(-1).value,2*normal.xp) && close(pl.gold+pl.earned-before,2*normal.goldDrop),'elite loot')
+      }
+      pl.x=x;pl.y=y;st.spawn=0
+      G.Spawner.update(0,pl,st)
+      check(close(st.spawn,1/(1.8*z.spawnRateMult)),'player spawn rate '+z.roman)
+      const slot=G.Enemies.BOSS_SLOTS[0],boss=G.Spawner.spawn(x,y,0,false,slot)
+      check(!boss.elite && boss.hp===slot.hp && boss.damage===slot.dmg && boss.xp===slot.xp && boss.goldDrop===50,'fixed boss')
+      const minion=G.Spawner.summon(boss,12,x,y)
+      check(minion.elite===!!i && minion.goldDrop===elite.goldDrop,'summon zone')
+      fixed=undefined
+    }
+    pl=start()
+    pl.x=-901;frames(1)
+    check(FX.callouts.includes('DEEP ZONE · 1.5× LOOT'),'outward callout')
+    pl.x=-899;frames(45)
+    pl.x=-901;frames(1)
+    check(!FX.callouts.some(label=>label.includes('ZONE')),'boundary jitter')
+    pl.x=0;frames(145)
+    pl.y=1900;frames(1)
+    check(FX.callouts.includes('DISTANT ZONE · 2.4× LOOT'),'next outward callout')
+
     pl=start()
     const names=['Frontier','Deep','Distant','Outer Reach']
-    const averages=[0,900,1900,3200].map((dist,i)=>{
+    const averages=distances.map((dist,i)=>{
       const tier=chests.tierForDistance(dist)
-      check(tier.name===names[i]+' Reliquary' && tier.boost===i && tier.minTier===i,'tier '+dist)
+      check(tier===rings[i] && tier.name===names[i]+' Reliquary' && tier.boost===i && tier.minTier===i,'tier '+dist)
       if(i) check(chests.tierForDistance(dist-.01).boost===i-1,'boundary '+dist)
-      check(tier.extraChoices===Number(i>=2) && tier.bonusHeal===[0,.12,.2,.3][i],'bonuses')
+      check(tier.extraChoices===[0,0,1,2][i] && tier.bonusHeal===[0,.15,.25,.35][i] &&
+        tier.bonusXpPct===[0,.15,.35,.5][i] && tier.bonusGold===[0,0,20,40][i],'bonuses '+dist)
       let sum=0,count=0
       for(let n=0;n<1000;n++) {
         const ids=RunItems.roll(pl,3+tier.extraChoices,tier)
         check(new Set(ids).size===3+tier.extraChoices,'distinct options')
         for(const id of ids) {
           const rank=Items.RARITIES.indexOf(Items.BY[id].rarity)
-          check(rank>=i,'rarity floor')
+          check(rank>=i && (i || rank<=1),'rarity bounds')
           sum+=rank
           count++
         }
       }
       return sum/count
     })
+    const exhausted=start()
+    for(const item of Items.LIST) if(Items.RARITIES.indexOf(item.rarity)<=1) exhausted.items[item.id]=item.max
+    const reserve=RunItems.roll(exhausted,3,rings[0])
+    check(reserve.length===3 && reserve.every(id=>Items.RARITIES.indexOf(Items.BY[id].rarity)>1),'starter fallback')
+    pl=start()
     const st=game.st,ch=chests.nearest(pl),cost=chests.price(),stats=G.DB.save.stats
     const opened=stats.orbsOpened||0
     pl.gold=cost
@@ -149,15 +210,30 @@ function scenarios() {
       check(chests.active.every(site=>site.x!==ch.x || site.y!==ch.y),'backtracking respawn')
       if(x) check(chests.active.some(site=>Math.abs(site.x-x)<1000 && site.tier.roman==='IV'),'new outer sites')
     }
-    pl=start()
-    const outer=chests.active.find(site=>site.tier.roman==='IV')
-    pl.x=outer.x; pl.y=outer.y; pl.gold=cost; pl.hp=10; pl.S.choices=1
-    frames(1)
-    check($('.relics h2').textContent===outer.tier.name && $('.relics p').textContent.includes('30%'),'outer details')
-    check(document.querySelectorAll('.relics .grid button').length===5,'extra choices')
-    const hp=pl.hp
-    $('.relics .grid button').click()
-    check(close(pl.hp,hp+.3*pl.maxHp) && !pl.gold && outer.opened,'outer heal')
+    for(const [i,tier] of rings.entries()) {
+      pl=start()
+      const site=chests.active.find(ch=>ch.tier===tier)
+      Object.assign(pl,{x:site.x,y:site.y,gold:cost,hp:10})
+      pl.S.choices=1
+      frames(1)
+      const details=$('.relics p').textContent
+      check($('.relics h2').textContent===tier.name && details.includes(tier.loot),'chest details')
+      if(!i) check(!$('.chest-perks'),'no starter perks')
+      else check(details.includes(Math.round(100*tier.bonusHeal)+'% max HP') &&
+        details.includes(Math.round(100*tier.bonusXpPct)+'% level XP') &&
+        (!tier.bonusGold || details.includes(tier.bonusGold+' Soul Orb rebate')),'perk labels')
+      const cards=[...document.querySelectorAll('.relics .grid button')]
+      check(cards.length===4+tier.extraChoices && cards.every(b=>{
+        const rank=Items.RARITIES.indexOf(b.querySelector('small').textContent.split(' ')[0])
+        return rank>=i && (i || rank<=1)
+      }),'live options '+tier.roman)
+      // A picked relic can change max HP. Check the decrease in missing health.
+      const missing=pl.maxHp-pl.hp-pl.maxHp*tier.bonusHeal
+      cards[0].click()
+      cards[0].click()
+      check(site.opened && close(pl.maxHp-pl.hp,missing) && close(pl.xp,pl.need*tier.bonusXpPct) &&
+        pl.gold===tier.bonusGold && game.st.orbs===1,'single claim '+tier.roman)
+    }
     pl=start()
     pl.gold=4
     game.st.slain='Sentinel'
@@ -165,12 +241,62 @@ function scenarios() {
     check($('.relics h2').textContent==='Boss Relic Chest','boss title')
     $('.relics .grid button').click()
     check(game.active && pl.gold===4 && !game.st.orbs && Object.keys(pl.items).length===1 &&
-      stats.orbsOpened===opened+2,'free boss reward')
+      stats.orbsOpened===opened+5,'free boss reward')
     return averages
   } finally {
     Math.random=random
     game.active=false
   }
+}
+
+function layout() {
+  const {Game:game,UI,Chests,RunItems}=G
+  const $=s=>document.querySelector(s)
+  const check=(ok,msg)=>{if(!ok) throw Error(innerWidth+'×'+innerHeight+' '+msg)}
+  const fits=selector=>{
+    for(const el of document.querySelectorAll(selector)) {
+      const rect=el.getBoundingClientRect()
+      check(el.scrollWidth<=el.clientWidth && rect.left>=0 && rect.right<=innerWidth && rect.bottom<=innerHeight,
+        'overflow on '+(el.id||el.className||el.tagName))
+    }
+  }
+  game.start(3,G.Regions.BY.peaks)
+  const pl=game.player
+  pl.gold=218
+  game.st.orbs=8
+  const cases=[
+    [84,-112,'I · Frontier','140m','0.7× Loot'],
+    [-720,960,'II · Deep','1.2km','1.5× Loot'],
+    [1380,1840,'III · Distant','2.3km','2.4× Loot'],
+    [-2160,-2880,'IV · Outer Reach','3.6km','3.5× Loot']
+  ]
+  for(const withBoss of [false,true]) {
+    if(withBoss) G.Spawner.spawn(180,0,0,false,G.Enemies.BOSS_SLOTS[1])
+    for(const [x,y,name,dist,rate] of cases) {
+      pl.x=x;pl.y=y
+      UI.hud()
+      check($('.zone-name').textContent===name && $('.zone-distance').textContent===dist &&
+        $('.zone-loot').textContent===rate && $('.danger-zone').clientHeight>0,'badge '+name)
+      check(!!$('.boss-hud')===withBoss,'boss visibility')
+      fits('#hud,#hud *')
+      if(withBoss) {
+        const boss=$('.boss-hud').getBoundingClientRect(),box=$('.vitals').getBoundingClientRect()
+        check(boss.left>=box.right || boss.top>=box.bottom,'boss overlaps vitals')
+      }
+    }
+  }
+  // Exercise the maximum grid with the two longest Epic descriptions in separate rows.
+  const outer=Chests.active.find(ch=>ch.tier.roman==='IV')
+  pl.x=outer.x;pl.y=outer.y
+  RunItems.add(pl,'choice-comb')
+  const roll=RunItems.roll
+  try {
+    RunItems.roll=(_,n)=>['hail-relay','phoenix-tithe','forked-wick','ash-relay','second-wick','harvest-shroud'].slice(0,n)
+    UI.shop(false,outer)
+  } finally {RunItems.roll=roll}
+  check(document.querySelectorAll('.relics .grid button').length===6,'six options')
+  check($('main').scrollHeight<=$('main').clientHeight,'relic picker height')
+  fits('main,main *')
 }
 
 function mobileEdge() {
@@ -201,10 +327,15 @@ await browser(async({evaluate,send})=>{
   const averages=await evaluate('('+scenarios.toString()+')()')
   assert.equal(averages.length,4)
   assert(averages.every((v,i)=>!i || v>averages[i-1]))
-  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
+  await evaluate('document.fonts.ready.then(()=>true)')
+  for(const [width,height] of [[1280,800],[844,390],[390,844]]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
+    await evaluate('('+layout.toString()+')()')
+  }
   const labels=await evaluate('('+mobileEdge.toString()+')()')
   assert.equal(labels.length,2)
   assert(labels.every(label=>label.left>0 && label.right<672))
   console.log('PASS movement | 5 themes, escalation, dodge, ambient, flanks, lanes and volleys')
-  console.log('PASS Reliquaries | ping, affordability, cooldown, purchase, backtracking, heal, free boss and mean ranks',averages)
+  console.log('PASS zones | spawn stats, intervals, kill rewards, elites, summons, bosses, throttled callouts and responsive HUD')
+  console.log('PASS Reliquaries | rarity bounds, fallback, six choices, healing, XP, rebates, free boss and mean ranks',averages)
 })

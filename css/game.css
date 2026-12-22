@@ -169,7 +169,13 @@ progress::-webkit-progress-value{background:var(--ink)}
 .levelup .grid,.relics .grid{grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr))}
 .relics h2{font-size:clamp(2rem,4vw,2.75rem)}
 .relics h2::before,.relics h2::after{width:min(5vw,55px)}
+.chest-perks{display:block;margin-top:4px;color:#ffe19c;font-weight:700}
+.chest-cost::before,.chest-rebate::before{content:" · "}
 .relics section:has(.grid button:nth-child(5)){max-width:1120px}
+@media(min-width:1131px){
+ .relics section:has(.grid button:nth-child(6)){max-width:1190px}
+ .relics .grid:has(button:nth-child(6)){grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+}
 .levelup .grid button,.relics .grid button{min-height:222px;justify-content:center;gap:12px;position:relative;padding:38px 16px 25px}
 .grid kbd{position:absolute;left:10px;top:10px;font:700 1rem Pixel;color:var(--ink);border:1px solid currentColor;padding:2px 6px;border-radius:3px;background:#120e19}
 .levelup small,.relics small{text-transform:uppercase;letter-spacing:.08em}
@@ -198,6 +204,13 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 .vitals .xp{height:5px;background:#273550}
 .vitals .xp::after{background:#81d7ff;width:var(--xp)}
 .vitals small{font:700 .8rem Text;letter-spacing:.01em;padding:2px 9px}
+.vitals .danger-zone{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1px .5em;
+ margin-top:6px;padding:4px 8px;color:var(--accent);border-left:3px solid;border-radius:2px;
+ background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 17%,#100d18),#090812)
+}
+.zone-distance{color:#f5eee0;font-variant-numeric:tabular-nums}
+.danger-zone[data-zone="IV"] .zone-loot{color:#ffdf8f}
 .boss-hud{position:absolute;left:50%;transform:translateX(-50%);top:0;width:min(41%,560px);
  display:grid;grid-template-columns:58px minmax(0,1fr) auto;align-items:center;gap:5px 14px;
  padding:10px 17px 12px 10px;background:linear-gradient(105deg,#29232afa,#0b0b14f5 70%);
@@ -262,10 +275,27 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
  .upgrades .preview{font-size:.78rem}
  .levelup section,.relics section{padding:13px}
  .levelup .grid button,.relics .grid button{padding-top:43px;gap:8px}
+ main.relics{padding:10px 3vw}
+ .relics h2{font-size:1.65rem;margin-bottom:8px}
+ .relics p{font-size:.83rem;margin:6px auto;line-height:1.22}
+ .chest-cost,.chest-rebate{display:block}
+ .chest-cost::before,.chest-rebate::before{content:none}
+ .relics .grid{grid-template-columns:minmax(0,1fr);gap:7px;margin:10px auto}
+ .relics .grid button{
+  display:grid;grid-template-columns:36px minmax(0,1fr);text-align:left;
+  min-height:76px;gap:1px 8px;padding:6px 10px
+ }
+ .relics .grid img{grid-row:1/3;width:36px}
+ .relics .grid small{padding-right:24px;font-size:.72rem}
+ .relics .grid kbd{left:auto;right:8px;top:6px;font-size:.8rem;padding:1px 4px}
+ .relics .grid span{grid-column:1/-1;font-size:.79rem;line-height:1.2}
+ .relics section>button{margin:0;padding:7px 20px}
  #hud{top:5px;gap:4px}
  #hud .vitals{font-size:clamp(.64rem,2.8vw,.8rem);padding:8px}
  #hud .vitals b{font-size:1rem}
  #hud .vitals small{font-size:.68rem}
+ #hud .danger-zone{padding:3px 5px;margin-top:4px}
+ .zone-name{flex-basis:100%}
  #hud button{font-size:.71rem;padding-inline:6px}
  #hud #shop{max-width:26%;text-wrap:balance}
  .boss-hud{width:96%;gap:5px 10px}
@@ -302,4 +332,25 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
  .levelup .grid button,.relics .grid button{min-height:165px;padding:30px 9px 10px;gap:6px}
  .levelup .choice strong,.relics .grid strong{font-size:1.2rem}
  .relics .grid small,.levelup small{font-size:.75rem}
+ main.relics{padding:8px 2vw}
+ .relics section{padding:7px 9px 9px}
+ .relics h2{font-size:1.65rem;padding-inline:80px}
+ .relics p{font-size:.83rem;margin:4px auto;line-height:1.2}
+ .chest-perks{margin-top:2px}
+ .relics .grid{gap:8px;margin:8px auto 0}
+ .relics .grid button{min-height:160px;gap:4px;padding:6px}
+ .relics .grid small{font-size:.7rem;letter-spacing:.03em}
+ .relics .grid span{font-size:.75rem;line-height:1.15}
+ .relics .grid img{width:32px;order:-1}
+ .relics .grid kbd{left:auto;right:7px;top:6px;font-size:.82rem;padding:1px 4px}
+ .relics .grid:has(button:nth-child(5)){grid-template-columns:repeat(6,minmax(0,1fr))}
+ .relics .grid:has(button:nth-child(5)) button{
+  grid-column:span 2;display:grid;grid-template-columns:32px minmax(0,1fr);
+  min-height:96px;text-align:left;align-content:center;gap:1px 7px
+ }
+ .relics .grid:has(button:nth-child(5):last-child) button:nth-child(4){grid-column:2/span 2}
+ .relics .grid:has(button:nth-child(5)) img{grid-row:1/3}
+ .relics .grid:has(button:nth-child(5)) strong{font-size:1.03rem}
+ .relics .grid:has(button:nth-child(5)) span{grid-column:1/-1}
+ .relics section>button{position:absolute;top:6px;right:11px;min-height:36px;padding:4px 15px;margin:0}
 }

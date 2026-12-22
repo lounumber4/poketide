@@ -24,6 +24,8 @@ async function test({send,evaluate:ev,wait,origin}) {
       const overflow=await ev(`document.fonts.ready.then(()=>[...document.querySelectorAll("main,#hud,#hud > *,.boss-title,dialog[open]")]
         .filter(e=>e.scrollWidth>e.clientWidth).map(e=>[e.id||e.className,e.scrollWidth,e.clientWidth]))`)
       assert.deepEqual(overflow,[],name+' overflow at '+width+'x'+height+': '+JSON.stringify(overflow))
+      if(name==='relics') assert(await ev('document.querySelector("main").scrollHeight<=innerHeight'),
+        'relic picker too tall at '+width+'x'+height)
       if(name==='run') assert(await ev(`(()=>{
         const boss=document.querySelector('.boss-hud')?.getBoundingClientRect()
         const shop=document.querySelector('#shop').getBoundingClientRect()
@@ -286,6 +288,8 @@ async function test({send,evaluate:ev,wait,origin}) {
   await screen('relics')
   await key('ArrowRight',false)
   assert(await ev(`document.querySelector('.relics h2').textContent==='Frontier Reliquary' &&
+    document.querySelector('.relics p').textContent.includes('Modest Common–Uncommon') && !document.querySelector('.chest-perks') &&
+    [...document.querySelectorAll('.relics .grid small')].every(e=>/^(common|uncommon) /.test(e.textContent)) &&
     document.querySelector('.relics p').textContent.includes('Costs 12 Soul Orbs') && G.Game.player.gold===50`))
   await fit()
   await click('.relics .grid button')
@@ -333,13 +337,14 @@ async function test({send,evaluate:ev,wait,origin}) {
   })()`)
   await screen('relics')
   assert(await ev(`document.querySelector('.relics h2').textContent==='Outer Reach Reliquary' &&
-    document.querySelectorAll('.relics .grid button').length===4 &&
+    document.querySelectorAll('.relics .grid button').length===5 &&
+    ['35% max HP','50% level XP','40 Soul Orb rebate'].every(s=>document.querySelector('.chest-perks').textContent.includes(s)) &&
     [...document.querySelectorAll('.relics .grid small')].every(e=>/^(epic|legendary) /.test(e.textContent))`))
   await fit()
   await shot('outer-reach')
   await key('2',true);await key('2',false)
   await resolveReward()
-  assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1'))
+  assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1 && G.Game.player.gold===108'))
   await ev('G.Game.finish()')
   await fit()
   await click('#home')
