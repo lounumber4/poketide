@@ -2,7 +2,7 @@ G.UI = (() => {
   const $=s=>document.querySelector(s)
   const main=$('main'), hud=$('#hud'), credits=$('#credits')
   const save=G.DB.save, game=G.Game
-  let screen, previews=[], bossPanel
+  let screen, previews=[], bossPanel, depthBadge
   const color=id=>G.Colors.find(x=>x.id===id)
   const capitalize=s=>s[0].toUpperCase()+s.slice(1)
   const rarity=['#d7cebb','#92da96','#80d4ff','#db9fff','#ffc15e']
@@ -12,6 +12,8 @@ G.UI = (() => {
     sanctum:'M2 9L12 3L22 9ZM5 12V18M12 12V18M19 12V18M2 21H22',
     missions:'M5 22V3L19 6L15 10L19 15L5 12',
     settings:'M3 6H9M13 6H21M9 4V8H13V4ZM3 17H14M18 17H21M14 15V19H18V15Z',
+    skull:'M8 2H16L20 5L21 10L19 13V16L16 17V21H14V18H13V22H11V18H10V21H8V17L5 16V13L3 10L4 5Z'+
+      'M6 9L11 11L10 13H7L6 12ZM18 9L13 11L14 13H17L18 12ZM12 13L10.5 16H13.5ZM12 4L10.5 6L12 8L13.5 6Z',
     credits:'M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5ZM12 8V8.2M12 12V16',
     on:'M3 9H7L12 5V19L7 15H3ZM16 9Q19 12 16 15M19 6Q25 12 19 18',
     off:'M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9'
@@ -419,11 +421,12 @@ G.UI = (() => {
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
     blessing.title=plane.blessing.desc
-    const badge=element('small',vitals,null,'danger-zone')
-    badge.title='Danger Zone · Distance from origin and enemy Soul Orb multiplier'
-    element('span',badge,null,'zone-name')
-    element('span',badge,null,'zone-distance')
-    element('span',badge,null,'zone-loot')
+    const badge=element('div',hud)
+    badge.id='depth-badge'
+    badge.setAttribute('role','group')
+    badge.setAttribute('aria-label','Depth level, zone and Soul Orb multiplier')
+    icon(badge,'skull')
+    depthBadge={box:badge,title:element('b',badge),info:element('span',badge)}
     const orb=button(hud,'',()=>{
       if(game.active) G.Chests.ping(game.player,G.Chests.price())
     },'shop')
@@ -440,6 +443,22 @@ G.UI = (() => {
   }
   function hudBottom() {
     return Math.max(hud.getBoundingClientRect().bottom,bossPanel?.box.getBoundingClientRect().bottom||0)
+  }
+  function depthHud(p) {
+    const dist=Math.hypot(p.x,p.y),level=G.Chests.depthLevel(dist)
+    const scale=G.Chests.scaleForDistance(dist),{zone}=scale
+    const {box,title,info}=depthBadge
+    if(level!==depthBadge.level) {
+      title.textContent='Lv. '+level
+      depthBadge.pulse?.cancel()
+      if(depthBadge.level && level>depthBadge.level && !G.Settings.get('reduceMotion'))
+        depthBadge.pulse=box.animate([{transform:'scale(1.05)',filter:'brightness(1.55)'},{}],
+          {duration:360,easing:'ease-out'})
+      depthBadge.level=level
+    }
+    if(box.dataset.zone!==zone.roman) box.dataset.zone=zone.roman
+    const text=zone.zoneName+' · '+G.Chests.lootLabel(scale)
+    if(info.textContent!==text) info.textContent=text
   }
   function bossHud() {
     // When encounters overlap, announce the newcomer and return to the closest threat.
@@ -488,16 +507,7 @@ G.UI = (() => {
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
     box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
     box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
-    const distance=Math.hypot(p.x,p.y),zone=G.Chests.zoneForDistance(distance)
-    const badge=$('.danger-zone'),[name,meters,loot]=badge.children
-    if(badge.dataset.zone!==zone.roman) {
-      badge.dataset.zone=zone.roman
-      badge.style.setProperty('--accent',zone.color)
-      name.textContent=zone.roman+' · '+zone.zoneName
-      loot.textContent=zone.lootLabel
-    }
-    const label=G.Chests.units(distance)
-    if(meters.textContent!==label) meters.textContent=label
+    depthHud(p)
     const orb=$('#shop'),cost=G.Chests.price(),ready=p.gold>=cost
     const text='Soul Orb · '+p.gold+' / '+cost+(ready?' · Seek Chest':'')
     if(orb.textContent!==text) orb.textContent=text
@@ -612,7 +622,8 @@ G.UI = (() => {
     else $('#back')?.click()
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
-  return {menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,get screen(){return screen}}
+  return {menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
+    depthBounds:()=>depthBadge.box.getBoundingClientRect(),get screen(){return screen}}
 })()
 G.UI.menu()
 let lastTime=performance.now()

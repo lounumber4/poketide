@@ -96,35 +96,54 @@ function scenarios() {
     frames(15)
     check(pl.hp<pl.maxHp,'beam missed stationary player')
 
+    const levels=[[0,1],[199.99,1],[200,2],[800,5],[1800,10],[3200,17],[5000,26],[10000,51]]
+    check(chests.depthLevel(-1)===1,'negative depth')
+    for(const [d,level] of levels) check(chests.depthLevel(d)===level,'outward level at '+d)
+    for(const [d,level] of levels.toReversed()) check(chests.depthLevel(d)===level,'retreat level at '+d)
+
     const distances=[0,900,1900,3200]
     const rings=distances.map(chests.zoneForDistance)
+    const anchors=distances.map(chests.scaleForDistance)
     const curves={
       hpMult:[.85,1.18,1.55,2.05],dmgMult:[.85,1.15,1.45,1.85],spdMult:[.94,1.04,1.12,1.20],
       spawnRateMult:[.90,1.12,1.30,1.48],eliteChance:[0,.12,.25,.40],
-      xpMult:[.72,1.30,1.95,2.75],goldMult:[.65,1.45,2.35,3.50]
+      xpMult:[.72,1.30,1.95,2.75],goldMult:[.65,1.45,2.35,3.50],
+      bossHpMult:[1,1,1.35,1.85],bossDmgMult:[1,1,1.22,1.50],
+      bossXpMult:[1,1,1.8,2.84],bossGoldMult:[1,1,2,3.30]
     }
+    const samples=[0,1200,2400,3600,6000,10000]
+    const scales=samples.map(chests.scaleForDistance)
     for(const [key,values] of Object.entries(curves)) {
-      check(rings.every((z,i)=>z[key]===values[i] && (!i || z[key]>rings[i-1][key])),key+' progression')
+      check(anchors.every((z,i)=>close(z[key],values[i])),key+' at zone thresholds')
+      check(scales.every((z,i)=>!i || z[key]>scales[i-1][key]),key+' progression through Lv. 51')
+      for(const d of distances.slice(1)) {
+        const before=chests.scaleForDistance(d-.0001),after=chests.scaleForDistance(d+.0001)
+        check(close(before[key],after[key]),key+' discontinuity at '+d)
+      }
     }
+    const deep=chests.scaleForDistance(1000000)
+    check(close(deep.spdMult,1.4) && close(deep.spawnRateMult,1.85) && close(deep.eliteChance,.75),'pressure limits')
+    for(const key of ['hpMult','dmgMult','xpMult','goldMult','bossHpMult','bossDmgMult','bossXpMult','bossGoldMult'])
+      check(deep[key]>scales.at(-1)[key] && chests.scaleForDistance(3201)[key]>anchors.at(-1)[key],key+' uncapped')
     const wave=G.Enemies.TIERS[0]
-    for(const [i,z] of rings.entries()) {
+    for(const d of new Set([...distances,...samples])) {
       pl=start()
-      const st=game.st,d=distances[i]+100,x=-.6*d,y=.8*d
+      const st=game.st,z=chests.scaleForDistance(d),x=-.6*d,y=.8*d
       fixed=.99
       // Hold wave and role constant. Kill back at the origin after spawning.
       for(let n=0;n<10;n++) {
         const e=G.Spawner.spawn(x,y,0,true)
         check(!e.elite && e.hp===e.maxHp && close(e.hp,wave.hp*z.hpMult) &&
-          close(e.damage,wave.dmg*z.dmgMult) && close(e.speed,wave.spd*z.spdMult),'spawn stats '+z.roman)
+          close(e.damage,wave.dmg*z.dmgMult) && close(e.speed,wave.spd*z.spdMult),'spawn stats '+d)
         e.x=e.y=0
         e.hurt(999)
       }
       check(st.drops.length===10 && st.drops.every(drop=>close(drop.value,wave.xp*z.xpMult)) &&
-        pl.gold===[13,29,47,70][i],'kill rewards '+z.roman)
+        close(pl.gold+pl.earned,20*z.goldMult) && pl.gold===Math.floor(20*z.goldMult+1e-8),'kill rewards '+d)
       fixed=0
       const elite=G.Spawner.spawn(x,y,0,true)
-      check(elite.elite===!!i,'elite roll '+z.roman)
-      if(i) {
+      check(elite.elite===(d>0),'elite roll '+d)
+      if(d>0) {
         const normal=G.EnemyMgr.list[0]
         check(close(elite.hp,normal.maxHp*1.35) && close(elite.damage,normal.damage*1.2) &&
           elite.speed===normal.speed,'elite stats')
@@ -134,11 +153,22 @@ function scenarios() {
       }
       pl.x=x;pl.y=y;st.spawn=0
       G.Spawner.update(0,pl,st)
-      check(close(st.spawn,1/(1.8*z.spawnRateMult)),'player spawn rate '+z.roman)
+      check(close(st.spawn,1/(1.8*z.spawnRateMult)),'player spawn rate '+d)
+      // The boss can enter a different ring from the player.
+      pl.x=pl.y=0
       const slot=G.Enemies.BOSS_SLOTS[0],boss=G.Spawner.spawn(x,y,0,false,slot)
-      check(!boss.elite && boss.hp===slot.hp && boss.damage===slot.dmg && boss.xp===slot.xp && boss.goldDrop===50,'fixed boss')
+      check(!boss.elite && boss.hp===boss.maxHp && close(boss.hp,slot.hp*z.bossHpMult) &&
+        close(boss.damage,slot.dmg*z.bossDmgMult) && close(boss.xp,slot.xp*z.bossXpMult) &&
+        close(boss.goldDrop,50*z.bossGoldMult),'boss stats '+d)
       const minion=G.Spawner.summon(boss,12,x,y)
-      check(minion.elite===!!i && minion.goldDrop===elite.goldDrop,'summon zone')
+      check(minion.elite===elite.elite && minion.goldDrop===elite.goldDrop,'summon zone')
+      const gold=pl.gold+pl.earned,count=st.drops.length
+      boss.x=boss.y=0
+      boss.hp=1
+      boss.hurt(999)
+      const burst=st.drops.slice(count)
+      check(burst.length===11 && close(burst.reduce((sum,drop)=>sum+drop.value,0),1.25*boss.xp) &&
+        close(pl.gold+pl.earned-gold,boss.goldDrop),'boss kill rewards '+d)
       fixed=undefined
     }
     pl=start()
@@ -264,19 +294,24 @@ function layout() {
   const pl=game.player
   pl.gold=218
   game.st.orbs=8
+  const badge=$('#depth-badge')
+  check(badge.querySelector('svg') && !$('.vitals .danger-zone'),'single depth badge')
   const cases=[
-    [84,-112,'I · Frontier','140m','0.7× Loot'],
-    [-720,960,'II · Deep','1.2km','1.5× Loot'],
-    [1380,1840,'III · Distant','2.3km','2.4× Loot'],
-    [-2160,-2880,'IV · Outer Reach','3.6km','3.5× Loot']
+    [84,-112,1,'Frontier · 0.8×','#c8a06a'],
+    [-720,960,7,'Deep · 1.7×','#f2b94b'],
+    [1380,1840,12,'Distant · 2.7×','#ff6659'],
+    [-2160,-2880,19,'Outer Reach · 3.9×','#df9bff'],
+    [-6000,8000,51,'Outer Reach · 10.3×','#df9bff']
   ]
   for(const withBoss of [false,true]) {
     if(withBoss) G.Spawner.spawn(180,0,0,false,G.Enemies.BOSS_SLOTS[1])
-    for(const [x,y,name,dist,rate] of cases) {
+    G.Settings.set('reduceMotion',withBoss)
+    for(const [x,y,level,info,color] of cases) {
       pl.x=x;pl.y=y
       UI.hud()
-      check($('.zone-name').textContent===name && $('.zone-distance').textContent===dist &&
-        $('.zone-loot').textContent===rate && $('.danger-zone').clientHeight>0,'badge '+name)
+      check(badge.querySelector('b').textContent==='Lv. '+level && badge.querySelector('span').textContent===info &&
+        getComputedStyle(badge).getPropertyValue('--accent')===color,'badge '+info)
+      check(badge.getAnimations().length===Number(level>1 && !withBoss),'level pulse '+level)
       check(!!$('.boss-hud')===withBoss,'boss visibility')
       fits('#hud,#hud *')
       if(withBoss) {
@@ -285,6 +320,25 @@ function layout() {
       }
     }
   }
+  G.Settings.set('reduceMotion',false)
+  // Aim both pointers at the badge from the bottom, the diagonal and the right.
+  // Read their actual canvas transforms, including the shift for coincident arrows.
+  game.draw()
+  const {width:w,height:h}=$('#field'),bounds=badge.getBoundingClientRect()
+  const c=document.createElement('canvas').getContext('2d'),arrows=[]
+  c.roundRect=()=>arrows.push(c.getTransform())
+  const sites=Chests.active.splice(0)
+  for(const slope of [1.3,1,.8]) {
+    arrows.length=0
+    Chests.active.length=0
+    for(const k of [1,1.5]) Chests.active.push({x:pl.x+w*k,y:pl.y+h*k*slope,tier:Chests.tierForDistance(3200)})
+    Chests.drawCompass(c,pl.x-w/2,pl.y-h/2,w,h,pl,12,0)
+    check(arrows.length===2 && arrows.every(({a,e,f})=>
+      (e+52*a)*innerWidth/w<bounds.left || (f+52*a)*innerHeight/h<bounds.top),'compass overlaps badge')
+    const [p,q]=arrows
+    check(Math.abs(p.e-q.e)>90*p.a || Math.abs(p.f-q.f)>80*p.a,'stacked compass arrows')
+  }
+  Chests.active.splice(0,Chests.active.length,...sites)
   // Exercise the maximum grid with the two longest Epic descriptions in separate rows.
   const outer=Chests.active.find(ch=>ch.tier.roman==='IV')
   pl.x=outer.x;pl.y=outer.y
@@ -336,6 +390,6 @@ await browser(async({evaluate,send})=>{
   assert.equal(labels.length,2)
   assert(labels.every(label=>label.left>0 && label.right<672))
   console.log('PASS movement | 5 themes, escalation, dodge, ambient, flanks, lanes and volleys')
-  console.log('PASS zones | spawn stats, intervals, kill rewards, elites, summons, bosses, throttled callouts and responsive HUD')
+  console.log('PASS depth | uncapped spawns, bosses and payouts, pressure limits, retreat, level pulse and compass clearance')
   console.log('PASS Reliquaries | rarity bounds, fallback, six choices, healing, XP, rebates, free boss and mean ranks',averages)
 })

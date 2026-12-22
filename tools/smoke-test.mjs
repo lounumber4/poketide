@@ -6,6 +6,30 @@ const credit=readFileSync('LICENSE','utf8').split('\n').find(l=>l.includes('by M
 const links=credit.match(/https:[^ )]+/g)
 const colors=['W','U','B','R','G']
 let current='boot'
+// Cross each boundary with real movement in a single frame, without waiting
+// for the player to walk ten thousand pixels in real time.
+function depthRun() {
+  const game=G.Game,pl=game.player,badge=document.querySelector('#depth-badge')
+  const states=[]
+  function step(dir) {
+    game.tick(1/60,[dir,0])
+    game.draw()
+    const r=badge.getBoundingClientRect(),style=getComputedStyle(badge)
+    if(!r.width || !r.height || r.left<0 || r.top<0 || Math.abs(innerWidth-r.right-12)>1 ||
+       Math.abs(innerHeight-r.bottom-12)>1 || style.position!=='fixed' || style.pointerEvents!=='none' ||
+       [badge,...badge.children].some(el=>el.scrollWidth>el.clientWidth || el.scrollHeight>el.clientHeight))
+      throw Error('Depth badge placement or overflow at '+innerWidth+'x'+innerHeight)
+    states.push([badge.querySelector('b').textContent,badge.querySelector('span').textContent])
+  }
+  pl.x=0
+  step(0)
+  for(const boundary of [200,10000]) {
+    pl.x=boundary-.1
+    step(1)
+    step(-1)
+  }
+  return states
+}
 async function test({send,evaluate:ev,wait,origin}) {
   async function until(expression,ms=6000){
     const start=Date.now()
@@ -349,6 +373,18 @@ async function test({send,evaluate:ev,wait,origin}) {
   await fit()
   await click('#home')
   console.log('PASS polish | combined filters, rank pips, pity, saved mixer, live gain nodes, WARD + CRIT!, motion, choice keys')
+  current='depth badge'
+  await ev('G.Game.start(3,G.Regions.BY.tides); G.Game.st.spawn=60')
+  for(const [width,height] of sizes) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
+    const states=await ev('document.fonts.ready.then('+depthRun.toString()+')')
+    assert.deepEqual(states,[['Lv. 1','Frontier · 0.7×'],['Lv. 2','Frontier · 0.8×'],['Lv. 1','Frontier · 0.8×'],
+      ['Lv. 51','Outer Reach · 10.3×'],['Lv. 50','Outer Reach · 10.3×']],width+'x'+height+' depth')
+  }
+  await ev('G.Game.finish()')
+  assert(await ev('!document.querySelector("#depth-badge").getClientRects().length'))
+  await click('#home')
+  console.log('PASS depth badge | outward and inward movement, live multiplier, zero overflow at all three sizes')
   current='touch'
   await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
   await send('Emulation.setTouchEmulationEnabled',{enabled:true})

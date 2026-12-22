@@ -45,11 +45,13 @@ async function encounter() {
     game.draw()
     game.active=false
     const nearest=G.Chests.nearest(pl)
+    const badge=document.querySelector('#depth-badge')
+    await Promise.all(badge.getAnimations().map(a=>a.finished))
     return {zones:G.Hazards.zones.map(z=>z.theme.name),nearest:nearest.tier.name,
       dx:nearest.x-pl.x,dy:nearest.y-pl.y,
       outer:G.Chests.active.some(ch=>ch.tier.roman==='IV' && Math.hypot(ch.x-pl.x,ch.y-pl.y)<4200),
       hud:document.querySelector('#shop.ready')?.textContent,
-      badge:document.querySelector('.danger-zone')?.innerText,
+      badge:badge.innerText,
       elites:G.EnemyMgr.list.filter(e=>e.elite && !e.dead).length}
   } finally { Math.random=random }
 }
@@ -60,7 +62,7 @@ await browser(async({send,evaluate,wait})=>{
   assert.equal(scene.zones.length,2)
   assert(scene.outer && Math.abs(scene.dx)<380 && Math.abs(scene.dy)<200)
   assert.equal(scene.hud,'Soul Orb · 218 / 163 · Seek Chest')
-  assert.match(scene.badge,/III · Distant.*2\.4× Loot/s)
+  assert.equal(scene.badge,'Lv. 11\nDistant · 2.4×')
   assert(scene.elites>0)
   await wait(120)
   const {data}=await send('Page.captureScreenshot',{format:'png'})

@@ -2,14 +2,14 @@ G.Spawner = {
   ROLE_CAP:{healer:3,shielder:3,summoner:3},
   // Lock in a non-boss enemy's stats and payout where it enters the world.
   foe(c,x,y,wave){
-    const zone=G.Chests.zoneForDistance(Math.hypot(x,y))
+    const scale=G.Chests.scaleForDistance(Math.hypot(x,y))
     const e=new G.Enemy(c,x,y,wave)
-    e.elite=zone.eliteChance>0 && Math.random()<zone.eliteChance
-    e.hp=e.maxHp*=zone.hpMult*(e.elite?1.35:1)
-    e.damage*=zone.dmgMult*(e.elite?1.2:1)
-    e.speed*=zone.spdMult
-    e.xp*=zone.xpMult*(e.elite?2:1)
-    e.goldDrop*=zone.goldMult*(e.elite?2:1)
+    e.elite=scale.eliteChance>0 && Math.random()<scale.eliteChance
+    e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)
+    e.damage*=scale.dmgMult*(e.elite?1.2:1)
+    e.speed*=scale.spdMult
+    e.xp*=scale.xpMult*(e.elite?2:1)
+    e.goldDrop*=scale.goldMult*(e.elite?2:1)
     return e
   },
   spawn(x,y,tier,minor=false,boss=null){
@@ -24,7 +24,14 @@ G.Spawner = {
     if(minor || list.filter(o=>!o.dead&&o.role===c.role).length>=cap) e.role='chase'
     if(!boss && e.role==='tank') { e.maxHp*=1.4; e.hp=e.maxHp; e.speed*=.8 }
     list.push(e)
-    if(boss) G.BossCombat.enter(e)
+    if(boss) {
+      const scale=G.Chests.scaleForDistance(Math.hypot(x,y))
+      e.hp=e.maxHp*=scale.bossHpMult
+      e.damage*=scale.bossDmgMult
+      e.xp*=scale.bossXpMult
+      e.goldDrop*=scale.bossGoldMult
+      G.BossCombat.enter(e)
+    }
     return e
   },
   wave(index,time){
@@ -49,8 +56,8 @@ G.Spawner = {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
     if((st.spawn-=dt)<=0) {
       const rate=t<180?1.8+t/180:t<540?2.8+2*(t-180)/360:4.8+2*Math.min(1,(t-540)/360)
-      const zone=G.Chests.zoneForDistance(Math.hypot(pl.x,pl.y))
-      st.spawn=(G.EnemyMgr.list.some(e=>e.boss&&!e.dead)?1.5:1)/(rate*zone.spawnRateMult)
+      const scale=G.Chests.scaleForDistance(Math.hypot(pl.x,pl.y))
+      st.spawn=(G.EnemyMgr.list.some(e=>e.boss&&!e.dead)?1.5:1)/(rate*scale.spawnRateMult)
       const a=Math.random()*Math.PI*2
       const distance=t<4?145:360
       const dx=Math.cos(a)*distance,dy=Math.sin(a)*distance

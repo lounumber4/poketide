@@ -1,22 +1,44 @@
 G.Chests = (() => {
   const tau=Math.PI*2, size=1024, reach=44, range=4200
-  // The same rings govern spawn locations, player pressure and fixed chest sites.
+  // Chest tiers change at the rings. Combat and rewards interpolate between them.
   const zones=[
     {from:0,zoneName:'Frontier',roman:'I',color:'#d8a45c',loot:'Modest Common–Uncommon relics',
       hpMult:.85,dmgMult:.85,spdMult:.94,spawnRateMult:.90,eliteChance:0,xpMult:.72,goldMult:.65,
+      bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
       maxTier:1,extraChoices:0,bonusHeal:0,bonusXpPct:0,bonusGold:0},
     {from:900,zoneName:'Deep',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',
       hpMult:1.18,dmgMult:1.15,spdMult:1.04,spawnRateMult:1.12,eliteChance:.12,xpMult:1.30,goldMult:1.45,
+      bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
       extraChoices:0,bonusHeal:.15,bonusXpPct:.15,bonusGold:0},
     {from:1900,zoneName:'Distant',roman:'III',color:'#ffd866',loot:'Rare+ relics',
       hpMult:1.55,dmgMult:1.45,spdMult:1.12,spawnRateMult:1.30,eliteChance:.25,xpMult:1.95,goldMult:2.35,
+      bossHpMult:1.35,bossDmgMult:1.22,bossXpMult:1.8,bossGoldMult:2,
       extraChoices:1,bonusHeal:.25,bonusXpPct:.35,bonusGold:20},
     {from:3200,zoneName:'Outer Reach',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',
       hpMult:2.05,dmgMult:1.85,spdMult:1.20,spawnRateMult:1.48,eliteChance:.40,xpMult:2.75,goldMult:3.50,
+      bossHpMult:1.85,bossDmgMult:1.50,bossXpMult:2.84,bossGoldMult:3.30,
       extraChoices:2,bonusHeal:.35,bonusXpPct:.50,bonusGold:40}
-  ].map((zone,rank)=>({...zone,name:zone.zoneName+' Reliquary',boost:rank,minTier:rank,
-    lootLabel:(Math.round(zone.goldMult*10)/10).toFixed(1)+'× Loot'}))
+  ].map((zone,rank)=>({...zone,name:zone.zoneName+' Reliquary',boost:rank,minTier:rank}))
   const zoneForDistance=d=>zones.findLast(zone=>d>=zone.from)
+  const levelSize=200
+  const depthLevel=d=>Math.floor(Math.max(0,d)/levelSize)+1
+  const growth={hpMult:.12,dmgMult:.07,xpMult:.16,goldMult:.20,
+    bossHpMult:.08,bossDmgMult:.044,bossXpMult:.16,bossGoldMult:.20}
+  const limits={spdMult:1.40,spawnRateMult:1.85,eliteChance:.75}
+  function scaleForDistance(dist) {
+    const d=Math.max(0,dist),zone=zoneForDistance(d),next=zones[zone.boost+1]
+    const scale={zone}
+    // Past the final ring count fractional levels so even a single step matters.
+    const t=(d-zone.from)/(next?next.from-zone.from:levelSize)
+    for(const key in growth)
+      scale[key]=zone[key]+t*(next?next[key]-zone[key]:growth[key])
+    // Ease just the crowd pressure toward playable limits over the next dozen levels.
+    const pressure=next?t:1-Math.exp(-t/12)
+    for(const key in limits)
+      scale[key]=G.U.lerp(zone[key],(next||limits)[key],pressure)
+    return scale
+  }
+  const lootLabel=scale=>(Math.round(scale.goldMult*10)/10).toFixed(1)+'×'
   const distance=(ch,pl)=>Math.hypot(ch.x-pl.x,ch.y-pl.y)
   const units=d=>d>=1000?(d/1000).toFixed(1)+'km':Math.round(d)+'m'
   const sectors=new Map(), frontier=[]
@@ -101,9 +123,10 @@ G.Chests = (() => {
     return active.includes(ch) && st.time>=ch.cooldown && distance(ch,pl)<=reach && pl.gold>=price(pl,st)
   }
   function update(pl,st) {
-    const zone=zoneForDistance(Math.hypot(pl.x,pl.y))
+    const dist=Math.hypot(pl.x,pl.y),zone=zoneForDistance(dist)
     if(zone.from>currentZone.from && st.time>=nextCallout) {
-      G.FX.callout(pl.x,pl.y-pl.bodyH-12,(zone.zoneName+' Zone · '+zone.lootLabel).toUpperCase(),zone.color)
+      const loot=lootLabel(scaleForDistance(dist))
+      G.FX.callout(pl.x,pl.y-pl.bodyH-12,(zone.zoneName+' Zone · '+loot+' Loot').toUpperCase(),zone.color)
       nextCallout=st.time+3
     }
     currentZone=zone
@@ -274,6 +297,13 @@ G.Chests = (() => {
     const scale=Math.max(1,.9*w/innerWidth),mx=62*scale,my=61*scale
     const hud=G.UI.hudBottom()*h/innerHeight
     const top=Math.min(h/2,hud+my)
+    // Convert the live badge bounds (including safe area and pulse) to canvas pixels.
+    // Reserve the full chevron and glow, whichever way the arrow points.
+    const badge=G.UI.depthBounds()
+    const badgeLeft=badge.width?badge.left*w/innerWidth:w
+    const badgeTop=badge.height?badge.top*h/innerHeight:h
+    const beside=badgeLeft-mx,above=badgeTop-my
+    const clear=(x,y)=>x<=beside || y<=above
     const px=pl.x-camX,py=pl.y-camY
     c.save()
     c.resetTransform()
@@ -281,7 +311,7 @@ G.Chests = (() => {
     for(const ch of [near,far]) {
       if(!ch) continue
       const tx=ch.x-camX,ty=ch.y-camY
-      if(visible(tx,ty,w,h) && ty>hud) continue
+      if(visible(tx,ty,w,h) && ty>hud && (tx+22<badgeLeft || ty<badgeTop)) continue
       const dx=ch.x-pl.x,dy=ch.y-pl.y
       const k=Math.min(dx?(dx>0?w-mx-px:mx-px)/dx:Infinity,
         dy?(dy>0?h-my-py:top-py)/dy:Infinity)
@@ -290,10 +320,19 @@ G.Chests = (() => {
       // A short landscape viewport can leave very little space above the player.
       if(py-y<pl.bodyH+38*scale && y<py && Math.abs(x-px)<75*scale)
         x=px+(dx<0?-75:75)*scale
+      if(!clear(x,y)) {
+        if(beside>=mx && (above<top || x-beside<y-above)) x=beside
+        else y=above
+      }
       const first=placed[0]
       if(first && Math.abs(first.x-x)<94*scale && Math.abs(first.y-y)<85*scale) {
-        if(x===mx || x===w-mx) y=G.U.clamp(first.y+(first.y+95*scale<h-my?95:-95)*scale,top,h-my)
-        else x=first.x+(first.x>w/2?-100:100)*scale
+        const vertical=[[x,first.y+95*scale],[x,first.y-95*scale]]
+        const step=(first.x>w/2?-100:100)*scale
+        const horizontal=[[first.x+step,y],[first.x-step,y]]
+        const options=x===mx || x===w-mx?vertical.concat(horizontal):horizontal.concat(vertical)
+        const free=options.find(([u,v])=>u>=mx && u<=w-mx && v>=top && v<=h-my && clear(u,v))
+        if(!free) continue
+        x=free[0]; y=free[1]
       }
       placed.push({x,y})
       const lit=ping && ch===near,bright=lit || pl.gold>=cost
@@ -309,14 +348,15 @@ G.Chests = (() => {
     }
     if(pingUntil-time>.85) {
       // Leave space for the chevrons even on narrow portrait screens.
-      const above=py-pl.bodyH-53*scale
-      const y=[above,above-77*scale,hud+22*scale].find(y=>y>hud+15*scale &&
+      const head=py-pl.bodyH-53*scale
+      const y=[head,head-77*scale,hud+22*scale].find(y=>y>hud+15*scale &&
         placed.every(p=>Math.abs(p.y-y)>60*scale || Math.abs(p.x-px)>200*scale))
       c.translate(px,0)
       label(c,notice,y??py+70*scale,'#ffe092',scale)
     }
     c.restore()
   }
-  return {reset,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,draw,drawCompass,
+  return {reset,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
+    depthLevel,scaleForDistance,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()
