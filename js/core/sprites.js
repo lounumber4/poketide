@@ -243,14 +243,15 @@ G.Sprites = (() => {
   /* Approximate collision radius derived from sprite dimensions. */
   function bodyRadius(dex, scale = 1) {
     const m = animMeta(dex, 'Idle');
-    const w = m ? m.w : 32;
+    // Padding for a cast must not enlarge the collision radius.
+    const w = meta(dex)?.bodySize ?? m?.w ?? 32;
     return G.U.clamp(w * 0.22, 5, 26) * PX * scale;
   }
 
   /* Approximate visual height for health bars and damage numbers. */
   function bodyHeight(dex, scale = 1) {
     const m = animMeta(dex, 'Idle');
-    return (m ? m.ay : 24) * PX * scale;
+    return (meta(dex)?.bodyHeight ?? m?.ay ?? 24) * PX * scale;
   }
 
   /* Draw an elliptical foot shadow using the sprite's ShadowSize metadata. */

@@ -31,9 +31,10 @@ function scan(dir='') {
     if (entry.isSymbolicLink() || ['.git','artifacts','node_modules','.tmp','.npm'].includes(entry.name) ||
       allow.ignore.includes(path) || allow.ignore.includes(path+'/')) continue
     if (entry.isDirectory()) { scan(path+'/'); continue }
-    if (!/\.(?:js|mjs|html|json|md|webmanifest|css|txt|svg)$/i.test(path)) continue
+    if (!/\.(?:js|mjs|py|html|json|md|webmanifest|css|txt|svg)$/i.test(path)) continue
     const app=/^(?:js\/|css\/|index\.html|manifest\.webmanifest)/.test(path)
-    if (!app && !wide) continue
+    const prompt=path.startsWith('art-raw/')&&path.endsWith('.prompt.txt')
+    if (!app && !prompt && !wide) continue
     read(path).split(/\r?\n/).forEach((line,i)=>{
       if(allow.exceptions[path]?.includes(line)) return
       const where=path+':'+(i+1)
@@ -42,7 +43,7 @@ function scan(dir='') {
         console.error(where+' contains '+line.match(legacy)[0])
         issues++
       }
-      if(app) check(where,line)
+      if(app||prompt) check(where,line)
     })
   }
 }

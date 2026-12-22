@@ -109,6 +109,11 @@ def downsample(src, limit):
     # Premultiply so the transparent background never bleeds into a dark outline.
     img = src.convert("RGBa").resize(size, BOX if scale < 1 else PIXEL).convert("RGBA")
     a = img.getchannel("A").point(lambda v: 255 if v >= 128 else 0)
+    if scale < .33:
+        # Preserve a bright eye or a thin dark seam at the centre of an area
+        # sample. Keep the full-box coverage mask for the outer silhouette.
+        detail = src.resize(tuple(3*v for v in size), BOX).resize(size, PIXEL)
+        img = Image.composite(Image.blend(img, detail, .65), img, detail.getchannel("A"))
     # Trim isolated steps and fill single-pixel holes without blunting diagonal tips.
     padded = ImageOps.expand(a, 1)
     for y in range(a.height):
@@ -132,7 +137,9 @@ def palette_for(images, size):
     strip = Image.new("RGB", (len(pigments), 1))
     strip.putdata(pigments)
     # Reserve ink and two flash tones in the same budget as the body and bust.
-    reduced = strip.quantize(colors=size - 3, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    # Max coverage retains tiny, highly saturated accents that median cut loses.
+    reduced = strip.quantize(colors=size - 3, method=Image.Quantize.MAXCOVERAGE, kmeans=2,
+                             dither=Image.Dither.NONE)
     colors = [c for _, c in reduced.convert("RGB").getcolors(256)]
     colors.sort()
     return colors
@@ -185,6 +192,13 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
     w, h = src.width, max(2, round(src.height*height) + stretch)
     src = src.resize((w, h), PIXEL)
     pixels = {}
+    split = w//2
+    if stride:
+        # Prefer a gap between feet. A geometric split can cut through a hoof.
+        mask = src.getchannel("A")
+        def support(x):
+            return sum(mask.getpixel((x, y)) > 0 for y in range(int(h*.78), h)), abs(x-w/2)
+        split = min(range(w//3, 2*w//3+1), key=support)
     for y in range(h):
         offset = shift + round(lean * (h-1-y)/(h-1))
         for x in range(w):
@@ -196,7 +210,7 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
             u, v = x - w//2 + offset, y - h - lift
             # Separate the two lower weight-bearing groups at the centreline.
             if stride and y >= h*.78:
-                step = stride if x >= w//2 else -stride
+                step = stride if x >= split else -stride
                 u += round(step*(y/h-.78)*5)
                 if step < 0 and y >= h*.88:
                     v -= 1
@@ -231,7 +245,7 @@ def animate(base, hovering):
                  pose(base, lift=air, shift=-2, lean=-2, stretch=-2), pose(base, lift=air, lean=-1)],
         "Faint": [pose(base, lift=dy, tilt=tilt, height=scale, erode=fade)
                   for dy, tilt, scale, fade in [(air, 0, .93, 0), (air//2, 18, .84, 0), (0, 43, .65, 0),
-                                                (0, 69, .52, 9), (0, 75, .5, 31)]],
+                                                (0, 69, .52, 7), (0, 75, .5, 21)]],
     }
 
 

@@ -1,0 +1,202 @@
+[
+  {
+    "dex": 1,
+    "path": "art-raw/aurellin.png",
+    "sha256": "46d70bd3fcc8551968cf19b9a3acf76f7cf26318f42b02f8724555e5347a9484"
+  },
+  {
+    "dex": 1,
+    "path": "art-raw/aurellin.prompt.txt",
+    "sha256": "fd8dec45e46629cadb177e8e570f8659a57af495636216be56eae0e8d3c4ab16"
+  },
+  {
+    "dex": 1,
+    "path": "assets/creatures/1/Idle.png",
+    "sha256": "68e364cad70b42288ffec86aa0953bdc519d9e9ad81ca682552faca5db35ef56"
+  },
+  {
+    "dex": 1,
+    "path": "assets/creatures/1/Walk.png",
+    "sha256": "7800d4a5cb28ad4c79aff8209e1418600af8446ed757e5063ba16126177412cb"
+  },
+  {
+    "dex": 1,
+    "path": "assets/creatures/1/Attack.png",
+    "sha256": "dc1b461fb8d252bd8e0c94855574f08104e7b590fc5b7ebbe2f5821e60096f98"
+  },
+  {
+    "dex": 1,
+    "path": "assets/creatures/1/Hurt.png",
+    "sha256": "eaca451626ec86668d687b30e01e2503b1a1c2e33e99c891dfd7b0aa4e09c4bc"
+  },
+  {
+    "dex": 1,
+    "path": "assets/creatures/1/Faint.png",
+    "sha256": "ddc4ebd17460177d4a0841ff41269a1873e728d21975a4c623978d2ff80998fb"
+  },
+  {
+    "dex": 1,
+    "path": "assets/creatures/1/portrait.png",
+    "sha256": "670d434a3fc4cf8fc89db3e50b6c02a6f0aeaaa07aa1896fd592bf1755bac847"
+  },
+  {
+    "dex": 3,
+    "path": "art-raw/skelune.png",
+    "sha256": "078165caf9d3145cc270ac843066df2907fee2068fbd38f70f8a04355729324b"
+  },
+  {
+    "dex": 3,
+    "path": "art-raw/skelune.prompt.txt",
+    "sha256": "9c09fe5a4dbf6dc5971b712d67f6cf2c2e2c9e04639380e5e4bc35f5ae641d13"
+  },
+  {
+    "dex": 3,
+    "path": "assets/creatures/3/Idle.png",
+    "sha256": "d30ab21c56374e9145e48ed52d795d7422be6c3e15b021d8b1af91d22f11294d"
+  },
+  {
+    "dex": 3,
+    "path": "assets/creatures/3/Walk.png",
+    "sha256": "3f56b6c13913e1a771e099f904336d0363a8255a4246cddec4d5bace7fe31683"
+  },
+  {
+    "dex": 3,
+    "path": "assets/creatures/3/Attack.png",
+    "sha256": "7377ec414a93728e0c8827cb1a182342a4d61cd56c70d4ae00362527a7b22826"
+  },
+  {
+    "dex": 3,
+    "path": "assets/creatures/3/Hurt.png",
+    "sha256": "fa0e731165332549fadacf01cf1c8a7b896cb4bfbf923cbf5288d88e4f2dcc8f"
+  },
+  {
+    "dex": 3,
+    "path": "assets/creatures/3/Faint.png",
+    "sha256": "e53316fe2a411f8e35a53562765152b4f2e7176a9beb42a43c5291dbd8e0526b"
+  },
+  {
+    "dex": 3,
+    "path": "assets/creatures/3/portrait.png",
+    "sha256": "61cda60f5caa1cebfc5f5aa98f8b5aaf0269f0c1c4016cfd35baf00f49a63921"
+  },
+  {
+    "dex": 5,
+    "path": "art-raw/vesperlit.png",
+    "sha256": "b7ee21462afed5a75c084d67ac88779bdf3944dbb5ee8a8689cb58b453c8ccef"
+  },
+  {
+    "dex": 5,
+    "path": "art-raw/vesperlit.prompt.txt",
+    "sha256": "366a608d29723d5b899b4b3c346fefe3daf1fffbc4d8014749596ef4b91c9083"
+  },
+  {
+    "dex": 5,
+    "path": "assets/creatures/5/Idle.png",
+    "sha256": "cf8248690daac5ab340bec96a83c1dd029c599c84b6e2da6ceaafe09b9bdda5c"
+  },
+  {
+    "dex": 5,
+    "path": "assets/creatures/5/Walk.png",
+    "sha256": "56f552a9a16b41e5b9d7b873cc0691499b6eb87ab0b75bc43e76c54c80a67921"
+  },
+  {
+    "dex": 5,
+    "path": "assets/creatures/5/Attack.png",
+    "sha256": "15f7ce9f0ae9968bf12a6762e40f2b17addd704f61d95bb1b46e20ac6d1e71a1"
+  },
+  {
+    "dex": 5,
+    "path": "assets/creatures/5/Hurt.png",
+    "sha256": "2f6625d262b4193f1a4a0e0c7ecbe32d8d656d42ecc74ae3b2a025c2c6c7baf1"
+  },
+  {
+    "dex": 5,
+    "path": "assets/creatures/5/Faint.png",
+    "sha256": "78533567d6b60e340d0537b692f202076b30cbf053845238d64f36117c09f132"
+  },
+  {
+    "dex": 5,
+    "path": "assets/creatures/5/portrait.png",
+    "sha256": "77d839ad591baf4587a0016cb672305e8c6eb3a279194e8cfec1150055c176d8"
+  },
+  {
+    "dex": 7,
+    "path": "art-raw/kivrax.png",
+    "sha256": "9029389bfd7c16a609f2c23e48d990e4274bb6b8e8db7d550d1a49ed55d79000"
+  },
+  {
+    "dex": 7,
+    "path": "art-raw/kivrax.prompt.txt",
+    "sha256": "24c4f80d2608b43104cc27d760f6640da6be9eec7588c0caa3438e051a3ae639"
+  },
+  {
+    "dex": 7,
+    "path": "assets/creatures/7/Idle.png",
+    "sha256": "a23505513a09c94551b2715382bffffb1f5294ab4bbd6cd034134d88080d3847"
+  },
+  {
+    "dex": 7,
+    "path": "assets/creatures/7/Walk.png",
+    "sha256": "aab0af88a3e33e1f3a55517f34048ef70b7f6f364d6df45d8aa1c4ac41dd3f96"
+  },
+  {
+    "dex": 7,
+    "path": "assets/creatures/7/Attack.png",
+    "sha256": "b1154720289c0805044e194b19227c21a8a237e568167782c12fa64552f58c95"
+  },
+  {
+    "dex": 7,
+    "path": "assets/creatures/7/Hurt.png",
+    "sha256": "d4ad9e5d158d553be611d54965c9106fd493d6e508a06fb8cddb24a7f83dbc3a"
+  },
+  {
+    "dex": 7,
+    "path": "assets/creatures/7/Faint.png",
+    "sha256": "dfbc48913bc53f9125f7a34893212cb1c8c7c2d15fc263ac15cf416ded593ff6"
+  },
+  {
+    "dex": 7,
+    "path": "assets/creatures/7/portrait.png",
+    "sha256": "d7bf291479a0316eb39a96a12043051a24c1e008c99aa0eee85b83da0cf98d6b"
+  },
+  {
+    "dex": 9,
+    "path": "art-raw/mossprig.png",
+    "sha256": "1d348efd721e26584f5f50e5645cb913ca201661585da5e27fb085049eeba848"
+  },
+  {
+    "dex": 9,
+    "path": "art-raw/mossprig.prompt.txt",
+    "sha256": "df6639bf1b0ebbc03f27a7fea9dcdd9155bfcf98cc850e6daf70c34f9f1ca1a5"
+  },
+  {
+    "dex": 9,
+    "path": "assets/creatures/9/Idle.png",
+    "sha256": "1be59d91a866aba1045ce5ad9802acf47fa3a0f44fff330d321cb7e57bc7251e"
+  },
+  {
+    "dex": 9,
+    "path": "assets/creatures/9/Walk.png",
+    "sha256": "8340f17fab2d09595180046792155ebbff4275e808a53879698db646e84c182a"
+  },
+  {
+    "dex": 9,
+    "path": "assets/creatures/9/Attack.png",
+    "sha256": "cd3fa65ed523a2890ccd7ee70a066e53a143f478ecb71df1a6026ac9a59e7107"
+  },
+  {
+    "dex": 9,
+    "path": "assets/creatures/9/Hurt.png",
+    "sha256": "b9465b9f228a4a023d87c6d19de31b71876e818353215e496d42b26347ddd4e8"
+  },
+  {
+    "dex": 9,
+    "path": "assets/creatures/9/Faint.png",
+    "sha256": "27c4339d29c78500cf152c2d6f2d3c28efc27fadbaf62c2b93078b3a610f690c"
+  },
+  {
+    "dex": 9,
+    "path": "assets/creatures/9/portrait.png",
+    "sha256": "b48c068e43c3c2b45e672329fac04ee574061e684064ea3f9af62e437df6dd6e"
+  }
+]

@@ -6,7 +6,7 @@ Modified fork of Pok?Tide by Mnilax. The local client replaces connected service
 
 ## Project art
 
-Procedural terrain and spell effects adapted from the Pok?Tide team. New ManaTide pixel art is generated locally. See assets/provenance-manatide.json.
+Procedural terrain and spell effects adapted from the Pok?Tide team. The original ManaTide pilot poses were generated with Codex image_gen from the [recorded briefs](art-raw/README.md). The local Pillow processor produces the portraits and animation sheets. See assets/provenance-bespoke.json for the pilot inventory and assets/provenance-manatide.json for locally generated placeholders, icons and landscapes.
 
 ## Trademarks
 

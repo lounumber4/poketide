@@ -21,7 +21,11 @@ export function metadata(c) {
   try {
     const a=measure(sheetsFor(c.art),'')
     const meta={s:c.shadow,hv:c.hovering,a,fl:c.art.fl,sh:!!c.art.foil}
-    if(c.art.source==='bespoke') meta.paletteSize=c.art.options.paletteSize
+    if(c.art.source==='bespoke'){
+      meta.paletteSize=c.art.options.paletteSize
+      meta.bodySize=c.art.size==='large'?48:32
+      meta.bodyHeight=c.art.options.frame-8+(c.hovering?3:0)+(c.art.options.outline?2:0)
+    }
     if(meta.sh){
       meta.sa=measure(c.art.foil,'s/')
       meta.sm=Object.keys(a).filter(name=>!meta.sa[name])

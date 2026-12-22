@@ -74,6 +74,22 @@ export function build(check=false){
   const data=load()
   const outputs=tables(data)
   const meta=pairs(data.creatures,c=>[c.dex,metadata(c)])
+  const provenance=[]
+  for(const c of data.creatures.filter(c=>c.art.source==='bespoke')){
+    const raw='art-raw/'+c.slug
+    const files=[raw+'.png',raw+'.prompt.txt',
+      ...[...Object.keys(meta[c.dex].a),'portrait'].map(name=>'assets/creatures/'+c.dex+'/'+name+'.png')]
+    for(const path of files){
+      const bytes=readFileSync(path)
+      if(!bytes.length) throw Error('Empty source or output '+path)
+      provenance.push({dex:c.dex,path,sha256:createHash('sha256').update(bytes).digest('hex')})
+    }
+  }
+  const record='assets/provenance-bespoke.json',body=pretty(provenance)+'\n'
+  if(!existsSync(record)||read(record)!==body){
+    if(check) throw Error(record+' is stale. Run npm run build.')
+    writeFileSync(record,body)
+  }
   outputs['sprites-meta']=header+'G.SPRITE_META = '+pretty(meta)+';\n'
   checkKeys(outputs)
   for(const [key,code] of Object.entries(outputs)){

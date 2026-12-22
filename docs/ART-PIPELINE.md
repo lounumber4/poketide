@@ -40,3 +40,9 @@ The five single-row actions use relative foot coordinates and nearest-neighbour 
 ## Batch plan after the five starters
 
 Review 10 remaining starter families in colour groups, 30 creatures. Extend the five pilot families with 10 higher forms. Then cover 30 solo mono-colour creatures, 34 guild members in pairs of guilds and the five Colorless creatures last. That leaves 109 individual sources after the pilot. Pause at each group to compare the complete family, confirm native legibility in crowded waves, run the suite and review generation cost before continuing. Keep placeholders for unapproved subjects.
+
+## Pilot findings and evidence
+
+The final reduction combines box coverage with a smaller centre sample for seams and eye highlights. Maximum coverage with two clustering passes keeps rare colours. The 40 px request yields a 32 px subject before outline and padding. Separate body metrics preserve the original small collision radius. Check the recorded crop per creature in content/creatures.json. Ask for a wider plain margin on long tails and one enlarged eye highlight on profiles in the next batch. Consider separate poses for wing flex and quadruped footfalls before extending the largest lines.
+
+Run `node tools/pilot-captures.mjs` with local headless Chrome available. It verifies actual canvas pixels for the five facings, takes a battle capture, then renders the strip layout in Chrome. It uses device scale 2 and saves both PNGs under artifacts and docs/art. The battle uses the real game loop, two level rewards, an advanced clock, a mixed crowd and two Skelune enemies from the Plains pool. Enemy selection and damage vary on each run. The captured screen is a staged gameplay test. It does not measure a full run's balance. The showcase assumes the five pilot sheets have 48 px cells.
