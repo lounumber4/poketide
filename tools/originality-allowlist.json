@@ -30,5 +30,8 @@
       "        \"localModification\": \"subset only; family renamed PokeTide Cyrillic\"",
       "        \"localModification\": \"pixel bold derived from the regular subset (each pixel doubled to the right, +1 pixel advance); family renamed PokeTide Cyrillic\","
     ]
-  }
+  },
+  "neutralWords": [
+    "bespoke"
+  ]
 }

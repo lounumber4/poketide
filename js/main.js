@@ -151,7 +151,7 @@ G.UI = (() => {
     for(const it of G.Items.LIST){
       const l=it.locked, locked=!G.RunItems.unlocked(save,it), held=save.archive.includes(it.id)
       const b=button(grid,null,()=>{
-        if(locked) G.Eco.spend(l.dust,()=>save.itemsUnlocked[it.id]=true)
+        if(locked) G.Eco.spend(l.shards,()=>save.itemsUnlocked[it.id]=true)
         else if(held) save.archive=save.archive.filter(id=>id!==it.id)
         else save.archive.push(it.id)
         G.DB.commit()
@@ -159,8 +159,8 @@ G.UI = (() => {
       })
       element('strong',b,it.name)
       element('span',b,it.desc)
-      element('small',b,locked?l.stat+' '+(save.stats[l.stat]||0)+'/'+l.n+' · '+l.dust+' shards':held?'Restore':'Archive')
-      b.disabled=locked?!(save.stats[l.stat]>=l.n && save.shards>=l.dust):!held&&save.archive.length>=cap
+      element('small',b,locked?l.stat+' '+(save.stats[l.stat]||0)+'/'+l.n+' · '+l.shards+' shards':held?'Restore':'Archive')
+      b.disabled=locked?!(save.stats[l.stat]>=l.n && save.shards>=l.shards):!held&&save.archive.length>=cap
     }
   }
   function missions() {

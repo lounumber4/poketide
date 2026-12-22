@@ -1,0 +1,137 @@
+import {readFileSync} from 'node:fs'
+const ids=[...'WUBRGC']
+const hex=v=>/^#[0-9a-f]{6}$/i.test(v)
+const text=v=>typeof v==='string' && v.trim().length>0
+const slug=v=>/^[a-z][a-z0-9-]*$/.test(v) && text(v)
+const range=(v,min,max)=>Number.isFinite(v) && v>=min && v<=max
+const int=(v,min,max)=>Number.isInteger(v) && range(v,min,max)
+const list=(v,test=text)=>Array.isArray(v) && v.length>0 && v.every(x=>test(x))
+const unique=v=>new Set(v).size===v.length
+const positive=v=>Number.isFinite(v) && v>0
+const kinds={
+  projectile:'speed size count life', melee:'radius arc', beam:'radius width', orbit:'count radius speed size',
+  nova:'count speed life size', aura:'radius', buff:'amount dur stacks', boomerang:'speed count radius size',
+  chain:'count radius', mine:'count radius dur', meteor:'count radius', turret:'rate range speed size count dur',
+  dash:'radius width', trail:'radius dur', cone:'count arc speed life size'
+}
+const roles='chase charger ranged tank healer shielder bomber summoner beamer zoner fan jumper'.split(' ')
+const statKeys='dmg atkSpd spd area dur critDmg gold xp pickup heal hpPct cdr reduce orbCost contactLess crit luck dodge armor regen hp proj thorns lifesteal burn poison slow stun choices'.split(' ')
+const hooks='levels revive superDmg calm reserve smoke sash restore unripe burnBlast slowBlast barb reaper'.split(' ')
+const icons='heart fist boot clock shield sprout magnet book coin cards star up ban spark flag vault'.split(' ')
+export function load(){
+  const read=name=>{
+    const file='content/'+name+'.json'
+    try{return JSON.parse(readFileSync(file,'utf8'))}
+    catch(e){throw Error(file+' '+e.message)}
+  }
+  const colors=read('colors'), creatures=read('creatures'), spells=read('spells')
+  const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes')
+  const {planes,startOpen,unlockLevels,waves}=world
+  function require(ok,file,id,field) {
+    if(!ok) throw Error('content/'+file+'.json ['+id+'] invalid or missing '+field)
+  }
+  function rows(file,rows,validate){
+    require(list(rows,v=>v&&typeof v==='object'),file,'root','records')
+    const keys=new Set(), names=new Set()
+    for(const [index,x] of rows.entries()){
+      const key=x.id??x.dex
+      const check=(ok,field)=>require(ok,file,key??index,field)
+      check(!keys.has(key) && (file==='colors'?ids.includes(key):file==='creatures'?int(key,1,2147483647):slug(key)),'unique id or dex')
+      check(text(x.name)&&!names.has(x.name.toLowerCase()),'unique name')
+      keys.add(key);names.add(x.name.toLowerCase())
+      validate(x,check,index)
+    }
+  }
+  const worldCheck=(valid,field)=>require(valid,'planes','root',field)
+  rows('planes',planes,(p,check,i)=>{
+    check(ids.includes(p.color),'color')
+    check(['forest','coast','rivers','garden','crater','ruins','snow','streets','courts'].includes(p.shape),'shape')
+    check(['tree','ruin','pine','lamp','topiary','palm','crystal'].includes(p.prop),'prop')
+    for(const k of ['floor','dirt']) check(list(p[k],hex)&&p[k].length===3,k)
+    for(const k of ['grass','tree']) check(range(p[k],0,1),k)
+    check(hex(p.card?.sky)&&text(p.card?.feature),'card')
+    check(int(unlockLevels?.[i],0,1000),'unlockLevels')
+  })
+  worldCheck(int(startOpen,1,planes.length)&&unlockLevels.length===planes.length,'unlock settings')
+  worldCheck(waves?.TIERS?.length===6 && waves.TIERS[0].from===0,'waves.TIERS')
+  worldCheck(list(waves.BOSS_SLOTS,x=>positive(x.at)),'waves.BOSS_SLOTS')
+  for(const [k,rows] of Object.entries(waves)){
+    const time=k==='TIERS'?'from':'at'
+    rows.forEach((x,i)=>{
+      for(const key of ['hp','dmg','xp',...(time==='from'?['spd']:[])]) worldCheck(positive(x[key]),k+'['+i+'].'+key)
+      worldCheck(list(x.bst,positive)&&x.bst.length===2&&x.bst[0]<=x.bst[1],k+'['+i+'].bst')
+      worldCheck(!i||x[time]>rows[i-1][time],k+'['+i+'].'+time)
+    })
+  }
+  const affinity=id=>planes.some(p=>p.id===id)
+  rows('colors',colors,(c,check,i)=>{
+    check(colors.length===6&&c.id===ids[i],'wheel order')
+    for(const k of ['primary','secondary','accent','dark']) check(hex(c.palette?.[k]),'palette.'+k)
+    for(const k of ['mana','tagline','glyph']) check(text(c[k]),k)
+    check(list(c.keywords),'keywords')
+    check(i===5?c.plane===null:affinity(c.plane),'plane')
+    const edges=i===5?[]:[ids[(i+1)%5],ids[(i+2)%5]]
+    check(c.strong && Object.keys(c.strong).length===edges.length && edges.every(id=>text(c.strong[id])),'strong edges')
+  })
+  rows('spells',spells,(s,check)=>{
+    check(ids.includes(s.color)&&list(s.learn,x=>ids.includes(x)),'color / learn')
+    check(Object.hasOwn(kinds,s.kind),'kind')
+    check(text(s.desc)&&text(s.ascended?.name),'description or ascended name')
+    const fields=['cd',...kinds[s.kind].split(' ')]
+    if(s.kind!=='buff') fields.push('dmg')
+    else check(s.params?.stat==='def','params.stat')
+    for(const k of fields) check(positive(s.params?.[k]),'params.'+k)
+    for(const [k,v] of Object.entries(s.params)) if(k!=='stat') check(range(v,0,10000),'params.'+k)
+    check(list(s.ladder,l=>text(l?.t))&&s.ladder.length===4,'ladder')
+    for(const [i,mods] of [...s.ladder.map(l=>l.m),s.ascended.mods].entries()){
+      check(mods && Object.keys(mods).length,'modifiers '+i)
+      for(const [k,v] of Object.entries(mods)) check(positive(v)&&Number.isFinite(s.params[k]),'modifiers '+i+'.'+k)
+    }
+  })
+  for(const id of ids) require(spells.filter(x=>x.color===id).length>=3,'spells',id,'pool size')
+  for(const kind in kinds) require(spells.some(s=>s.kind===kind),'spells',kind,'coverage')
+  const slugs=new Set()
+  rows('creatures',creatures,(c,check)=>{
+    check(slug(c.slug)&&!slugs.has(c.slug),'unique slug')
+    slugs.add(c.slug)
+    for(const k of ['title','archetype','flavor']) check(text(c[k]),k)
+    for(const k of ['keywords','creatureTypes']) check(list(c[k]),k)
+    check(list(c.colors,x=>ids.includes(x))&&unique(c.colors)&&c.colors.length<=2&&(!c.colors.includes('C')||c.colors.length===1),'colors')
+    check(int(c.rarity,1,5)&&int(c.bst,1,1500),'rarity or bst')
+    for(const [k,low,high] of [['hp',1,600],['spd',20,350],['atk',.1,6]]) check(range(c.stats?.[k],low,high),'stats.'+k)
+    check(typeof c.starter==='boolean'&&typeof c.hovering==='boolean'&&int(c.shadow,0,2),'starter / hovering / shadow')
+    check(c.legendary===undefined||typeof c.legendary==='boolean','legendary')
+    check(roles.includes(c.role),'role')
+    check(c.tier===undefined||int(c.tier,0,5),'tier')
+    check(list(c.planes,affinity),'planes')
+    const spell=spells.find(s=>s.id===c.starterSpell)
+    check(spell && spell.learn.some(x=>x==='C'||c.colors.includes(x)) && spell.kind!=='buff','starterSpell')
+    const chain=c.ascension
+    check(list(chain,Number.isInteger)&&unique(chain)&&chain.length<=3&&chain.includes(c.dex)&&
+      chain.every(id=>JSON.stringify(creatures.find(x=>x.dex===id)?.ascension)===JSON.stringify(chain)),'reciprocal ascension chain')
+    check(['placeholder','bespoke'].includes(c.art?.source),'art.source')
+    if(c.art.source==='placeholder'){
+      check(ids.includes(c.art.palette),'art.palette')
+      check(['small','large'].includes(c.art.size)&&text(c.art.silhouette),'art.size / silhouette')
+    } else check(!!c.art.sheets,'art.sheets')
+    check(c.art.fl===undefined||c.art.fl===0,'art.fl')
+  })
+  for(const id of ids.slice(0,5)) require(creatures.some(c=>c.starter&&c.colors[0]===id),'creatures',id,'starter')
+  for(const p of planes) require(creatures.some(c=>c.planes.includes(p.id)),'planes',p.id,'summoning pool')
+  rows('artifacts',artifacts,(a,check)=>{
+    check(['artifact','enchantment','relic'].includes(a.type),'type')
+    check(['common','uncommon','rare','epic','legendary'].includes(a.rarity),'rarity')
+    check(int(a.max,1,100)&&text(a.desc),'max / desc')
+    check(a.stats && typeof a.stats==='object','stats')
+    for(const [k,v] of Object.entries(a.stats)) check(k==='typeDmg'?
+      Object.entries(v).every(([id,n])=>ids.includes(id.toUpperCase())&&positive(n)):
+      statKeys.includes(k)&&Number.isFinite(v),'stats.'+k)
+    check(!a.hook||hooks.includes(a.hook),'hook')
+    if(a.locked) check(text(a.locked.stat)&&positive(a.locked.n)&&positive(a.locked.shards),'locked')
+  })
+  rows('upgrades',upgrades,(u,check)=>{
+    check(icons.includes(u.icon),'icon')
+    check(text(u.unit)&&positive(u.base)&&u.grow>=1&&int(u.max,1,100),'unit / price / max')
+  })
+  return {colors,creatures,spells,artifacts,upgrades,world}
+}

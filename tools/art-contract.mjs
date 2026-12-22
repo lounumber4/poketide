@@ -1,0 +1,31 @@
+import {dimensions,validate} from './check-sprites.mjs'
+export function sheetsFor(art){
+  if(art.source==='bespoke') return art.sheets
+  const w=art.size==='large'?48:32
+  const durations={Idle:[12,10,12,10],Walk:[6,6,6,6],Attack:[4,4,5,4,5],Hurt:[5,6],Faint:[7,7,8,10]}
+  return Object.fromEntries(Object.entries(durations).map(([name,d])=>[name,
+    {w,h:w,n:d.length,r:1,ax:w/2,ay:w-3,d}]))
+}
+export function metadata(c) {
+  function measure(sheets,dir) {
+    const out={}
+    for(const [name,s] of Object.entries(sheets)){
+      if(!['Idle','Walk','Attack','Shoot','Charge','Hurt','Faint'].includes(name)) throw Error('Unknown animation '+name)
+      const [width,height]=dimensions('assets/creatures/'+c.dex+'/'+dir+name+'.png')
+      const n=s.n??s.d?.length,r=s.r??1,w=width/n,h=height/r
+      if((s.w!=null&&w!==s.w)||(s.h!=null&&h!==s.h)) throw Error(name+' frame dimensions')
+      out[name]={w,h,n,r,d:s.d,ax:s.ax,ay:s.ay}
+    }
+    return out
+  }
+  try {
+    const a=measure(sheetsFor(c.art),'')
+    const meta={s:c.shadow,hv:c.hovering,a,fl:c.art.fl,sh:!!c.art.foil}
+    if(meta.sh){
+      meta.sa=measure(c.art.foil,'s/')
+      meta.sm=Object.keys(a).filter(name=>!meta.sa[name])
+    }
+    validate(c.dex,meta)
+    return meta
+  } catch(e) {throw Error('content/creatures.json ['+c.dex+'] art '+e.message)}
+}

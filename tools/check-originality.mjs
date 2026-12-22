@@ -37,7 +37,8 @@ function scan(dir='') {
     read(path).split(/\r?\n/).forEach((line,i)=>{
       if(allow.exceptions[path]?.includes(line)) return
       const where=path+':'+(i+1)
-      if(wide && legacy.test(line)) {
+      const sanitized=allow.neutralWords.reduce((s,word)=>s.replaceAll(word,''),line)
+      if(wide && legacy.test(sanitized)) {
         console.error(where+' contains '+line.match(legacy)[0])
         issues++
       }
