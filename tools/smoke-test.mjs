@@ -373,7 +373,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await key('4',true);await key('4',false)
   await screen('run')
   assert(await ev('Object.keys(G.Game.player.mods.cards).length>0'))
-  await ev('G.Game.player.gold=80')
+  await ev('G.Game.player.gold=80; G.Game.player.earned=0')
   await ping()
   await ev(`(()=>{
     const pl=G.Game.player
@@ -385,13 +385,13 @@ async function test({send,evaluate:ev,wait,origin}) {
   await screen('relics')
   assert(await ev(`document.querySelector('.relics h2').textContent==='Outer Reach Reliquary' &&
     document.querySelectorAll('.relics .grid button').length===5 &&
-    ['35% max HP','10% level XP','40 Soul Orb rebate'].every(s=>document.querySelector('.chest-perks').textContent.includes(s)) &&
+    ['35% max HP','10% level XP','26 Soul Orb rebate'].every(s=>document.querySelector('.chest-perks').textContent.includes(s)) &&
     [...document.querySelectorAll('.relics .grid small')].every(e=>/^(epic|legendary) /.test(e.textContent))`))
   await fit()
   await shot('outer-reach')
   await key('2',true);await key('2',false)
   await resolveReward()
-  assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1 && G.Game.player.gold===108'))
+  assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1 && G.Game.player.gold===94'))
   await ev('G.Game.finish()')
   await fit()
   await click('#home')
@@ -473,7 +473,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     [...document.querySelectorAll('.relics .grid small')].every(e=>/^(rare|epic|legendary) /.test(e.textContent))`))
   await tap('.relics .grid button')
   await until('Object.keys(G.Game.player.items).length===1')
-  assert.equal(await ev('G.Game.player.gold'),70)
+  assert.equal(await ev('G.Game.player.gold'),46)
   await ev('G.Game.finish()')
   await tap('#home');await screen('menu')
   console.log('PASS boss UI | portrait, mobile phase bar, named chest, rare-or-better loot and free choice')

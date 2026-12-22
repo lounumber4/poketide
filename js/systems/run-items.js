@@ -18,9 +18,10 @@ G.RunItems = (() => {
 
   const unlocked = (save, it) => !it.locked || !!(save && save.itemsUnlocked && save.itemsUnlocked[it.id]);
   const archived = (save, id) => !!(save && Array.isArray(save.archive) && save.archive.includes(id));
+  const atCap = (pl, it) => (pl.items[it.id] || 0) >= it.max || pl.itemState?.claimed?.has(it.id);
 
   function pool(pl, save) {
-    return G.Items.LIST.filter(it => unlocked(save, it) && !archived(save, it.id) && (pl.items[it.id] || 0) < it.max);
+    return G.Items.LIST.filter(it => unlocked(save, it) && !archived(save, it.id) && !atCap(pl, it));
   }
 
   function roll(pl, n, opts = {}) {
@@ -29,7 +30,11 @@ G.RunItems = (() => {
     const available = pool(pl, save).filter(it => R.indexOf(it.rarity) >= (opts.minTier ?? 0));
     const capped = available.filter(it => R.indexOf(it.rarity) <= (opts.maxTier ?? R.length - 1));
     const ranks = R.map(() => []), out = [];
-    for (const it of capped.length ? capped : available) ranks[R.indexOf(it.rarity)].push(it.id);
+    for (const it of capped.length ? capped : available) {
+      // Check once per menu. Extra slots and rarity fallback cannot bypass this roll.
+      if (it.offerChance != null && rng() >= it.offerChance) continue;
+      ranks[R.indexOf(it.rarity)].push(it.id);
+    }
     while (out.length < n && ranks.some(list => list.length)) {
       const want = R.indexOf(rollRarity(pl.luck || 0, opts.boost || 0, rng));
 
@@ -69,8 +74,10 @@ G.RunItems = (() => {
 
   function add(pl, id) {
     const it = G.Items.BY[id];
-    if (!it || (pl.items[id] || 0) >= it.max) return false;
+    if (!it || atCap(pl, it)) return false;
     pl.items[id] = (pl.items[id] || 0) + 1;
+    // A spent revive leaves inventory, but its acquisition still counts this run.
+    if (it.oncePerRun) (pl.itemState.claimed ??= new Set()).add(id);
     if (it.hook === 'levels' && pl === G.Game.player) G.Game.grantLevels(it.levels);
     rebuild(pl);
     return true;

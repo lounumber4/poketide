@@ -650,7 +650,7 @@ G.I18n.register('en', {
   "text.4783142feb": "Returning fronds slow their prey on both passes.",
   "text.de7a6ff622": "Revive once per run at 50% HP",
   "text.f21c20f610": "Revive once with 35% HP. Each stack is one revive.",
-  "text.6695ae7fae": "Revive once with 60% HP. Each stack is one revive.",
+  "text.a5accd7cdf": "Revive with 60% HP. One Plume per run.",
   "text.ab4187302c": "Ride the wildfire",
   "text.92bb3938a9": "Rider of the Front",
   "text.267a844ccf": "Rider of the Green Road",

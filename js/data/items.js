@@ -5,11 +5,13 @@ G.Artifacts = [
     "name": G.L('text.21d325d910'),
     "type": "artifact",
     "rarity": "legendary",
-    "max": 3,
+    "max": 1,
+    "oncePerRun": true,
+    "offerChance": 0.05,
     "stats": {},
     "hook": "revive",
     "revive": 0.6,
-    "desc": G.L('text.6695ae7fae'),
+    "desc": G.L('text.a5accd7cdf'),
     "flavor": G.L('text.fe8e376f12')
   },
   {

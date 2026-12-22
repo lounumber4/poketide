@@ -164,7 +164,8 @@ G.Chests = (() => {
     const {bonusHeal,bonusXpPct,bonusGold}=ch.tier
     if(bonusHeal) pl.heal(pl.maxHp*bonusHeal)
     pl.xp+=pl.need*bonusXpPct
-    pl.gold+=bonusGold
+    // Fixed rebates share the income rate and carry, but ignore gold bonuses.
+    if(bonusGold) pl.earnGold(bonusGold,1)
     populate(pl)
     return true
   }

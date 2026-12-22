@@ -684,13 +684,14 @@ G.UI = (() => {
       if(tier.bonusHeal) {
         const perks='Restore '+Math.round(tier.bonusHeal*100)+'% max HP · +'+Math.round(tier.bonusXpPct*100)+'% level XP'
         const line=element('span',details,perks,'chest-perks')
-        if(tier.bonusGold) element('span',line,tier.bonusGold+' Soul Orb rebate','chest-rebate')
+        if(tier.bonusGold) element('span',line,pl.goldPayout(tier.bonusGold,1).coins+' Soul Orb rebate','chest-rebate')
       }
     }
     const grid=element('div',panel,null,'grid')
     if(!free && !choices.length) element('p',panel,'No relics available at this tier. Your Soul Orbs are safe.')
     if(free && !choices.length) {
-      shortcut(button(grid,'All rare relics claimed · Take 100 Soul Orbs',()=>{pl.earnGold(100);resume()}))
+      const reward=100
+      shortcut(button(grid,'No relics available · Take '+pl.goldPayout(reward).coins+' Soul Orbs',()=>{pl.earnGold(reward);resume()}))
     }
     for(const id of choices){
       const it=G.Items.BY[id]

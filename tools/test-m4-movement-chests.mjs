@@ -140,12 +140,12 @@ function scenarios() {
       for(let n=0;n<10;n++) {
         const e=G.Spawner.spawn(x,y,0,true)
         check(!e.elite && e.hp===e.maxHp && close(e.hp,wave.hp*z.hpMult) &&
-          close(e.damage,wave.dmg*z.dmgMult) && close(e.speed,wave.spd*z.spdMult),'spawn stats '+d)
+          close(e.damage,wave.dmg*z.dmgMult*1.15) && close(e.speed,wave.spd*z.spdMult),'spawn stats '+d)
         e.x=e.y=0
         e.hurt(999)
       }
       check(st.drops.length===10 && st.drops.every(drop=>close(drop.value,wave.xp*z.xpMult)) &&
-        close(pl.gold+pl.earned,20*z.goldMult) && pl.gold===Math.floor(20*z.goldMult+1e-8),'kill rewards '+d)
+        close(pl.gold+pl.earned,20*z.goldMult/1.5) && pl.gold===Math.floor(20*z.goldMult/1.5+1e-8),'kill rewards '+d)
       fixed=0
       const elite=G.Spawner.spawn(x,y,0,true)
       check(elite.elite===(d>0),'elite roll '+d)
@@ -155,7 +155,7 @@ function scenarios() {
           elite.speed===normal.speed,'elite stats')
         const before=pl.gold+pl.earned
         elite.hurt(999)
-        check(close(st.drops.at(-1).value,2*normal.xp) && close(pl.gold+pl.earned-before,2*normal.goldDrop),'elite loot')
+        check(close(st.drops.at(-1).value,2*normal.xp) && close(pl.gold+pl.earned-before,2*normal.goldDrop/1.5),'elite loot')
       }
       pl.x=x;pl.y=y;st.spawn=0
       G.Spawner.update(0,pl,st)
@@ -164,7 +164,7 @@ function scenarios() {
       pl.x=pl.y=0
       const slot=G.Enemies.BOSS_SLOTS[0],boss=G.Spawner.spawn(x,y,0,false,slot)
       check(!boss.elite && boss.hp===boss.maxHp && close(boss.hp,slot.hp*z.bossHpMult) &&
-        close(boss.damage,slot.dmg*z.bossDmgMult) && close(boss.xp,slot.xp*z.bossXpMult) &&
+        close(boss.damage,slot.dmg*z.bossDmgMult*1.15) && close(boss.xp,slot.xp*z.bossXpMult) &&
         close(boss.goldDrop,50*z.bossGoldMult),'boss stats '+d)
       const minion=G.Spawner.summon(boss,12,x,y)
       check(minion.elite===elite.elite && minion.goldDrop===elite.goldDrop,'summon zone')
@@ -174,7 +174,7 @@ function scenarios() {
       boss.hurt(999)
       const burst=st.drops.slice(count)
       check(burst.length===11 && close(burst.reduce((sum,drop)=>sum+drop.value,0),1.25*boss.xp) &&
-        close(pl.gold+pl.earned-gold,boss.goldDrop),'boss kill rewards '+d)
+        close(pl.gold+pl.earned-gold,boss.goldDrop/1.5),'boss kill rewards '+d)
       fixed=undefined
     }
     pl=start()
@@ -255,13 +255,17 @@ function scenarios() {
       const site=chests.active.find(ch=>ch.tier===tier)
       Object.assign(pl,{x:site.x,y:site.y,gold:cost,hp:10})
       pl.S.choices=1
+      // Rebates carry fractions from earlier drops without inheriting gold bonuses.
+      pl.earnGold(1)
+      pl.S.gold=1.25
+      const rebate=(1+tier.bonusGold)/1.5
       frames(1)
       const details=$('.relics p').textContent
       check($('.relics h2').textContent===tier.name && details.includes(tier.loot),'chest details')
       if(!i) check(!$('.chest-perks'),'no starter perks')
       else check(details.includes(Math.round(100*tier.bonusHeal)+'% max HP') &&
         details.includes(Math.round(100*tier.bonusXpPct)+'% level XP') &&
-        (!tier.bonusGold || details.includes(tier.bonusGold+' Soul Orb rebate')),'perk labels')
+        (!tier.bonusGold || details.includes(Math.floor(rebate)+' Soul Orb rebate')),'perk labels')
       const cards=[...document.querySelectorAll('.relics .grid button')]
       check(cards.length===4+tier.extraChoices && cards.every(b=>{
         const rank=Items.RARITIES.indexOf(b.querySelector('small').textContent.split(' ')[0])
@@ -272,7 +276,7 @@ function scenarios() {
       cards[0].click()
       cards[0].click()
       check(site.opened && close(pl.maxHp-pl.hp,missing) && close(pl.xp,pl.need*tier.bonusXpPct) &&
-        pl.gold===tier.bonusGold && game.st.orbs===1,'single claim '+tier.roman)
+        pl.gold===Math.floor(rebate) && close(pl.gold+pl.earned,rebate) && game.st.orbs===1,'single claim '+tier.roman)
     }
     pl=start()
     pl.gold=4
@@ -282,6 +286,15 @@ function scenarios() {
     $('.relics .grid button').click()
     check(game.active && pl.gold===4 && !game.st.orbs && Object.keys(pl.items).length===1 &&
       stats.orbsOpened===opened+5,'free boss reward')
+    pl=start()
+    for(const item of Items.LIST) pl.items[item.id]=item.max
+    pl.earnGold(1)
+    pl.S.gold=1.25
+    UI.shop(true)
+    const fallback=$('.relics .grid button')
+    check(fallback.textContent.includes('Take 84 Soul Orbs'),'boss fallback preview')
+    fallback.click()
+    check(game.active && pl.gold===84 && close(pl.earned,0),'boss fallback with bonus and carry')
     return averages
   } finally {
     Math.random=random

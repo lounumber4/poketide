@@ -1,3 +1,5 @@
+const SOUL_ORB_RATE = 1 / 1.5
+
 G.Player = class {
   constructor(dex,plane) {
     const perks=G.Upgrades.perks(G.DB.save.levels)
@@ -21,12 +23,16 @@ G.Player = class {
     this.bodyH=G.Sprites.bodyHeight(dex)
     G.RunItems.rebuild(this)
   }
-  earnGold(n) {
-    // Carry fractional bonuses across kills and purchases.
-    this.earned+=n*this.S.gold
-    const coins=Math.floor(this.earned+1e-8)
+  // Preview the exact whole-orb payout without consuming the fractional carry.
+  goldPayout(n,mult=this.S.gold) {
+    const total=this.earned+n*mult*SOUL_ORB_RATE
+    const coins=Math.floor(total+1e-8)
+    return {coins,carry:total-coins}
+  }
+  earnGold(n,mult) {
+    const {coins,carry}=this.goldPayout(n,mult)
     this.gold+=coins
-    this.earned-=coins
+    this.earned=carry
   }
   stacks(id) { return this.items[id]||0 }
   refreshStats() {

@@ -4,11 +4,13 @@
     "name": "Plume of the Sunforge",
     "type": "artifact",
     "rarity": "legendary",
-    "max": 3,
+    "max": 1,
+    "oncePerRun": true,
+    "offerChance": 0.05,
     "stats": {},
     "hook": "revive",
     "revive": 0.6,
-    "desc": "Revive once with 60% HP. Each stack is one revive.",
+    "desc": "Revive with 60% HP. One Plume per run.",
     "flavor": "A coal sleeps at the heart of the feather."
   },
   {

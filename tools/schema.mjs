@@ -205,6 +205,8 @@ export function load(){
     check(['artifact','enchantment','relic'].includes(a.type),'type')
     check(['common','uncommon','rare','epic','legendary'].includes(a.rarity),'rarity')
     check(int(a.max,1,100)&&text(a.desc)&&text(a.flavor),'max / desc / flavor')
+    if(a.oncePerRun!==undefined) check(a.oncePerRun===true && a.max===1,'oncePerRun')
+    if(a.offerChance!==undefined) check(positive(a.offerChance) && a.offerChance<=1,'offerChance')
     check(a.stats && typeof a.stats==='object','stats')
     for(const [k,v] of Object.entries(a.stats)) check(k==='typeDmg'?
       Object.entries(v).every(([id,n])=>ids.includes(id.toUpperCase())&&positive(n)):

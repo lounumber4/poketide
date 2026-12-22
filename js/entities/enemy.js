@@ -1,3 +1,6 @@
+// Contact, attacks, shots and boss poison all derive from the same base damage.
+const ENEMY_DAMAGE_MULT = 1.15
+
 G.EnemyMgr = {
   list:[],
   all(){return this.list},
@@ -14,7 +17,7 @@ G.Enemy = class {
     this.types=c.types
     this.boss=boss
     this.maxHp=this.hp=tier.hp
-    this.damage=tier.dmg
+    this.damage=tier.dmg*ENEMY_DAMAGE_MULT
     this.speed=tier.spd || 72
     this.xp=tier.xp
     this.goldDrop=boss?50+slot*20:2

@@ -146,6 +146,86 @@ fixed=.99
 }
 console.log('PASS pacing | smooth gap damage, retreat, catch-up, plane hazards, Coil once per run and XP to 30')
 {
+  const p=start(3),plume='phoenix-tithe'
+  assert.equal(G.Items.BY[plume].max,1)
+  const tiers=[0,5,10,17].map(n=>G.Chests.tierForDistance(n*G.Chests.levelSize))
+  tiers.push({boost:2,minTier:2,extraChoices:0})
+  // Even the last available relic must pass the menu roll, including in the starter reserve.
+  for(const it of G.Items.LIST) if(it.id!==plume) p.items[it.id]=it.max
+  const offers=(tier,r)=>G.RunItems.roll(p,3+tier.extraChoices,{...tier,rng:()=>r})
+  for(const tier of tiers) {
+    assert.deepEqual([...offers(tier,.049)],[plume])
+    assert.equal(offers(tier,.05).length,0)
+  }
+  p.items={}
+  assert(G.RunItems.add(p,plume))
+  function checkCap(){
+    assert(!G.RunItems.add(p,plume))
+    assert(!G.RunItems.pool(p,G.DB.save).some(it=>it.id===plume))
+    for(const tier of tiers) assert(!G.RunItems.roll(p,70,{...tier,rng:()=>0}).includes(plume))
+  }
+  checkCap()
+  p.hurt(1e4)
+  assert.equal(p.hp,Math.round(p.maxHp*.6))
+  assert.equal(p.invuln,2)
+  assert.equal(p.stacks(plume),0)
+  checkCap()
+  assert(G.RunItems.add(start(3),plume))
+}
+{
+  const p=start(3),shards=G.DB.save.shards
+  for(let i=1;i<=300;i++){
+    p.earnGold(1)
+    assert.equal(p.gold,Math.floor(i/1.5))
+    close(p.gold+p.earned,i/1.5)
+  }
+  assert.equal(G.Chests.price(),12)
+  assert.equal(G.DB.save.shards,shards)
+  p.earnGold(1)
+  close(p.earned,2/3)
+  assert.equal(start(3).earned,0)
+}
+{
+  const p=start(3),d=4.5*G.Chests.levelSize,z=G.Chests.scaleForDistance(d)
+  p.x=d
+  p.moves=[]
+  const normal=G.Spawner.spawn(d,0,0,true)
+  fixed=0
+  const elite=G.Spawner.spawn(d,0,0,true)
+  fixed=.99
+  const boss=G.Spawner.spawn(d,0,0,false,slots[0])
+  assert(!normal.elite && elite.elite && boss.boss)
+  const base=G.Enemies.TIERS[0].dmg*z.dmgMult,bossBase=slots[0].dmg*z.bossDmgMult
+  const mult=1.15*G.Chests.underlevelMult(d,p.level)
+  function loss(action) {
+    p.invuln=0
+    p.hp=p.maxHp
+    action()
+    return (p.maxHp-p.hp)/G.Stats.taken(p.S)
+  }
+  for(const [e,raw] of [[normal,base],[elite,base*1.2],[boss,bossBase]])
+    close(loss(()=>e.update(0,p)),raw*mult*p.S.contactLess)
+  normal.shoot(0,1)
+  close(loss(()=>G.Combat.tick(0,p,0)),base*.8*mult)
+  normal.role='zoner'
+  normal.special(p,0,0)
+  close(loss(()=>G.Hazards.update(1.31,p,game.st)),base*mult)
+  G.BossCombat.patterns.venom(boss,p,0)
+  G.BossCombat.update(boss,p,1)
+  close(loss(()=>G.Combat.tick(0,p,0)),bossBase*.63*mult)
+  close(p.venomRate,bossBase*.12*1.15)
+  const hp=p.hp
+  p.update(.25,[0,0])
+  close(hp-p.hp,bossBase*.12*1.15*.25)
+  p.venom=0
+  for(const key of ['w','u','b','r','g']) {
+    G.Hazards.zone(p,p.x,p.y,62,10,key,0)
+    close(loss(()=>G.Hazards.update(0,p,game.st)),10)
+    if(key==='b') close(p.venomRate,10*.16)
+  }
+}
+console.log('PASS playtest | Plume odds and run cap, fractional Soul Orbs, enemy hits and poison, unchanged map hazards')
+{
   const p=start(),e=unit()
   G.RunItems.add(p,'gate-plate')
   close(p.S.armor,5.5)
@@ -374,7 +454,8 @@ for(const [i,slot] of slots.entries()){
   e.hp=1;e.burn=1;e.scorch=2;e.dot=0
   game.tick(1/60,[0,0])
   e.hurt(100)
-  assert.equal(p.gold,50+20*i)
+  assert.equal(p.gold,Math.floor((50+20*i)/1.5))
+  close(p.gold+p.earned,(50+20*i)/1.5)
   assert.equal(st.drops.filter(d=>d.bonus).length,11)
   close(st.drops.reduce((a,d)=>a+d.value,0),slot.xp*1.25)
   assert.deepEqual(chests,[e.c.name]);assert.equal(won,undefined)

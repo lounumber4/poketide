@@ -233,7 +233,7 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   assert.deepEqual(await open(),[true,true,true,true,true])
   console.log('PASS legacy depths | all five planes stay open after reload and a shorter run')
 
-  await ev(`G.DB.replace({levels:{hp:1},settings:{sfxVolume:4,musicVolume:-1},
+  await ev(`G.DB.replace({shards:731,levels:{hp:1},settings:{sfxVolume:4,musicVolume:-1},
     bestDepthByPlane:{plains:7.8,tides:-2,bog:'invalid'},claimed:null,owned:null})`)
   await submit('legacy@example.test',true)
   const legacy=api.save('legacy@example.test')
@@ -242,5 +242,6 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   assert.deepEqual(legacy.owned,[])
   assert.deepEqual(legacy.claimed,[])
   assert.equal(legacy.levels.hp,1)
+  assert.equal(legacy.shards,731)
   console.log('PASS migration | anonymous progress, depth normalization, volume clamps and defaults')
 },{signedOut:true})
