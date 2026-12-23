@@ -84,14 +84,18 @@ function fixture() {
     check(RunItems.add(p,pair),'paired relic')
     const u=p.ultimate
     LevelUp.offer(p).find(r=>r.category==='ULTIMATE').apply()
-    check(u.cost===16,'faster ultimate')
-    for(let n=0;n<u.cost;n++) enemy(-320,0).die(null,true)
-    check(u.charge===16 && !u.flare,'kill charge')
+    const cost=G.Signatures.ultCost(p)
+    check(u.quick && Math.abs(cost-560*2/3)<1e-8,'faster ultimate')
+    enemy(-320,0).die(null,true)
+    check(!u.charge,'no kill charge')
+    enemy(-320,0).hurt(cost)
+    check(u.charge===1 && !u.flare,'damage charge')
     p.hp-=20
     m.t=30
     const e=enemy(105,0),hp=p.hp
     frames(1)
-    check(hit(e) && u.flare && u.charge===0,'ultimate fired')
+    const earned=Math.min(1,(e.maxHp-e.hp)/G.Signatures.ultCost(p))
+    check(hit(e) && u.flare && Math.abs(u.charge-earned)<1e-8,'ultimate fired and earned fresh charge')
     check([e.root>0,e.burn>0,p.hp>hp,p.invuln>=2,e.freeze>0][i],'ultimate effect')
     const opacity=G.Settings.get('effectOpacity')
     const paint=G.SignatureArt.draw
@@ -126,7 +130,7 @@ function fixture() {
         }
       }
       if(i===1) {
-        const a=enemy(96,0),wide=enemy(108,101),far=enemy(219,0)
+        const a=enemy(96,0),wide=enemy(-12,146),far=enemy(219,0)
         frames(14)
         check(hit(a)===(tier<3),'charge delay')
         frames(37)

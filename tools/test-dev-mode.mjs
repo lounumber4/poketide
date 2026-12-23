@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {browser} from './browser.mjs'
 
 // Run synchronously against the real pickup, collision and spawn paths. The
-// expectations below are independent Phase 6A values, including operation order.
+// expectations below are independent Polish 1 values, including operation order.
 function simulation(tuned) {
   const {Game:game,DevMode:dev,Spawner:spawn,Chests:ch,BossEncounter:enc,BossCombat:boss}=G
   const eq=(a,b,label)=>{if(a!==b) throw Error(label+' | '+a+' !== '+b)}
@@ -27,7 +27,7 @@ function simulation(tuned) {
   eq(ch.levelSize,2500,'ring size')
   eq(ch.depthLevel(2499),1,'inside ring')
   eq(ch.depthLevel(2500),2,'next ring')
-  eq(ch.underlevelMult(7.5*2500,2),1+.35*6**2,'underlevel')
+  eq(ch.underlevelMult(7.5*2500,2),1+.35*6**2*.8,'underlevel')
   for(const [u,h,d,b,x] of [
     [0,.85,.85,1,.72],
     [2.25,.85+.5*(1.66-.85),.85+.5*(1.39-.85),1,.72+.5*(1.56-.72)],
@@ -38,10 +38,10 @@ function simulation(tuned) {
     [18.5,4.09+2.5*.24,3.13+2.5*.18,1.5+2.5*.044,3.66+2.5*.232]
   ]) {
     const scale=ch.scaleForDistance(u*2500)
-    eq(scale.hpMult,h,'depth HP')
-    eq(scale.dmgMult,d,'depth damage')
-    eq(scale.bossDmgMult,b,'depth boss damage')
-    eq(scale.xpMult,x,'depth XP')
+    eq(scale.hpMult,.85+(h-.85)*.95,'depth HP')
+    eq(scale.dmgMult,.85+(d-.85)*.95,'depth damage')
+    eq(scale.bossDmgMult,1+(b-1)*.95,'depth boss damage')
+    eq(scale.xpMult,.72+(x-.72)*1.3,'depth XP')
   }
   const foe=x=>spawn.foe(creature,x,0,wave)
   const random=Math.random
@@ -50,12 +50,12 @@ function simulation(tuned) {
   try {elite=foe(40000)} finally {Math.random=random}
   const bonus=1/3
   eq(elite.elite,true,'elite roll')
-  eq(elite.hp,54*(4.09*1.35*(1+2.1*bonus)),'elite HP')
-  eq(elite.damage,10*1.15*(3.13*1.2),'elite damage')
-  eq(elite.xp,7*.25*(3.66*2*(1+.65*bonus)),'elite XP')
+  eq(elite.hp,54*((.85+(4.09-.85)*.95)*1.35*(1+2.1*bonus))*.7,'elite HP')
+  eq(elite.damage,10*1.15*((.85+(3.13-.85)*.95)*1.2),'elite damage')
+  eq(elite.xp,7*.25*((.72+(3.66-.72)*1.3)*2*(1+.65*bonus)),'elite XP')
   p=start()
   const grunt=foe(0),titan=spawn.boss(hydra,0,0,0)
-  eq(grunt.maxHp,54*.85,'regular HP')
+  eq(grunt.maxHp,54*.85*.7,'regular HP')
   eq(grunt.damage,10*1.15*.85,'regular damage')
   eq(grunt.xp,7*.25*.72,'regular XP')
   eq(titan.damage,60.5*1.15,'boss damage')
@@ -63,16 +63,16 @@ function simulation(tuned) {
   G.EnemyMgr.list.push(grunt,titan)
   grunt.hp/=2
   set({enemyHp:2})
-  eq(grunt.hp,54*.85/2*(tuned?2:1),'existing wound')
-  eq(grunt.maxHp,54*.85*(tuned?2:1),'existing maximum')
-  eq(foe(0).hp,54*.85*(tuned?2:1),'spawn HP')
+  eq(grunt.hp,54*.85*.7/2*(tuned?2:1),'existing wound')
+  eq(grunt.maxHp,54*.85*.7*(tuned?2:1),'existing maximum')
+  eq(foe(0).hp,54*.85*.7*(tuned?2:1),'spawn HP')
   eq(titan.hp,2350,'boss HP excluded')
   set({depthStats:0,depthXp:2})
   const far=ch.scaleForDistance(40000),farBoss=spawn.boss(hydra,40000,0,0)
-  eq(far.hpMult,tuned?.85:4.09,'stat slope HP')
-  eq(far.dmgMult,tuned?.85:3.13,'stat slope damage')
-  eq(farBoss.damage,60.5*1.15*(tuned?1:1.5),'stat slope boss')
-  eq(far.xpMult,tuned?.72+(3.66-.72)*2:3.66,'XP slope')
+  eq(far.hpMult,tuned?.85:.85+(4.09-.85)*.95,'stat slope HP')
+  eq(far.dmgMult,tuned?.85:.85+(3.13-.85)*.95,'stat slope damage')
+  eq(farBoss.damage,60.5*1.15*(tuned?1:1.475),'stat slope boss')
+  eq(far.xpMult,.72+(3.66-.72)*(tuned?2.6:1.3),'XP slope')
   eq(farBoss.xp,900*2.84,'boss XP slope excluded')
   eq(grunt.xp,7*.25*.72,'spawn snapshot')
   G.EnemyMgr.list=[]
@@ -86,7 +86,7 @@ function simulation(tuned) {
   let xp=0
   for(let i=0;i<10;i++) xp+=900*.025*1.25*(tuned?3:1)
   xp+=900*1.25*(tuned?3:1)
-  xp+=7*.25*.72*1.25*(tuned?2:1)
+  xp+=7*.25*.72*1.25*(tuned?2.6:1.3)
   eq(p.xp,xp,'payout at collection')
 
   p=start()
@@ -105,17 +105,17 @@ function simulation(tuned) {
   hit(damage*.8*factor,'shot in flight',()=>G.Combat.tick(0,p,0))
   hit(damage*2*factor,'delayed blast',()=>G.Combat.tick(.85,p,0))
   hit(damage*factor,'zoner',()=>G.Hazards.update(1.3,p,game.st))
-  hit(damage*factor*1.45,'contact',()=>enemy.update(0,p))
+  hit(damage*factor*1.45*.85,'contact',()=>enemy.update(0,p))
   hit(10,'plane hazard excluded',()=>p.hurt(10,null,{planeHazard:true,x:0,y:0}))
-  const k=tuned?.5:1,D=60.5*1.15
+  const k=tuned?.45:.9,D=60.5*1.15
   hit(1024*.6*k,'landing',()=>boss.land(boss.warn(hydra,0,p,0),e,p))
   hit(D*.86*k,'signature',()=>{boss.cast(e,p);boss.update(e,p,1.8)})
-  hit(D*k,'boss contact',()=>p.hurt(e.damage,e))
+  hit(D*k*.85,'boss contact',()=>p.hurt(e.damage,e))
   G.Projectiles.spawn({friendly:false,boss:e,dmg:e.damage*.63})
   hit(D*.63*k,'boss shot',()=>G.Combat.tick(0,p,0))
   hit(D*k,'poison strike',()=>boss.strike(e,p,e.damage,'poison'))
   set({bossDamage:2})
-  hit(D*.12*.1*factor,'active venom',()=>p.update(.1,idle))
+  hit(D*.12*.1*(.9*factor),'active venom',()=>p.update(.1,idle))
   set({playerSpeed:2})
   p.chill=1
   p.update(.125,[1,0])
@@ -182,7 +182,7 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   assert.equal(api.calls.length,calls)
   await ev(`const legacy={...G.DevMode.defaults,enemyHp:1.75}
     delete legacy.enemySpeed
-    localStorage.manatide_dev_tuning_v1=JSON.stringify(legacy)
+    localStorage.manatide_dev_tuning_v2=JSON.stringify(legacy)
     sessionStorage.manatide_dev_mode_session='0'
     sessionStorage.manatide_dev_local_exit='1'`)
   await navigate('/?dev=1')
@@ -225,7 +225,7 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   await ev('G.UI.resume();window.key()')
   await ev(`const slider=document.querySelector('#dev-playerSpeed-slider')
     slider.value='1.35';slider.dispatchEvent(new Event('input'))`)
-  assert.equal(await ev("JSON.parse(localStorage.manatide_dev_tuning_v1).playerSpeed"),1.35)
+  assert.equal(await ev("JSON.parse(localStorage.manatide_dev_tuning_v2).playerSpeed"),1.35)
   await click('dev-exit')
   assert(await ev("G.DevMode.enabled && document.querySelector('#dev-exit').textContent==='Confirm Exit?'"))
   await click('dev-exit')

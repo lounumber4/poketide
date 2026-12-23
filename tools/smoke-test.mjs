@@ -248,6 +248,8 @@ async function test({send,evaluate:ev,wait,origin}) {
       await fit()
       assert(await ev(`['plains','island','swamp','mountain','forest'].every(id=>document.getElementById(id)?.tagName==='BUTTON')`))
     }
+    // Reuse the combat replay seed for each first-partner run.
+    await ev('let seed=317;Math.random=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296')
     await click('#plains')
     await screen('run')
     assert.deepEqual(await ev('mixerLevels()'),[75,45])
@@ -272,9 +274,23 @@ async function test({send,evaluate:ev,wait,origin}) {
     if(!index) await shot('run')
     await until('G.EnemyMgr.list.some(e=>e.dead && e.anim.cur==="Faint")')
     assert(await ev('G.Game.player.dmgDealt>0 && G.Game.player.kills>0'))
-    await until('G.Game.player.xp>0 || G.Game.player.level>1',15000)
-    // Smaller shards can take a second wave to reach the first seven XP.
-    await until('G.UI.screen==="levelup"',15000)
+    // Long-range kills can leave several waves of XP beyond the magnet.
+    // Walk toward the closest shard and let the normal pickup open the card.
+    const deadline=Date.now()+15000
+    while(Date.now()<deadline && await ev('G.UI.screen==="run"')) {
+      const direction=await ev(`(()=>{
+        const {player:p,st}=G.Game
+        const d=G.Projectiles.nearest(st.drops,p.x,p.y,1000)
+        if(!d || G.U.dist(p.x,p.y,d.x,d.y)<180) return
+        const x=d.x-p.x,y=d.y-p.y
+        return Math.abs(x)>Math.abs(y)?(x>0?'ArrowRight':'ArrowLeft'):(y>0?'ArrowDown':'ArrowUp')
+      })()`)
+      if(direction) await key(direction,true)
+      await wait(140)
+      if(direction) await key(direction,false)
+    }
+    assert(await ev('G.Game.player.xp>0 || G.Game.player.level>1'))
+    await screen('levelup')
     assert(await ev('G.Game.player.level>=2 && document.querySelectorAll(".choice").length>=3'))
     if(!index) await shot('level-up')
     const snapshot='JSON.stringify([G.Game.player.moves.map(m=>[m.id,m.lvl]),G.Game.player.mods.cards])'

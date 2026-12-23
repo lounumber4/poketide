@@ -127,7 +127,13 @@ G.BossCombat = (() => {
   }
   // Diminishing returns for clustered hits. One large strike and many pellets
   // of the same total strength spend the same amount of the burst allowance.
-  function mitigate(e,n) {
+  function mitigate(e,n,ultHits=0) {
+    // An Ult gets a separate burst allowance so the volley that charged it
+    // cannot absorb its impact. Craterfall splits that allowance three ways.
+    if(ultHits) {
+      const budget=e.maxHp*.08/ultHits
+      return -budget*Math.expm1(-n/budget)*(e.exposed?1.5:1)
+    }
     const capacity=e.maxHp*allowance[e.slot]
     const dealt=(capacity-e.pressure)*-Math.expm1(-n/capacity)
     e.pressure+=dealt

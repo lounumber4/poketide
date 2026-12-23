@@ -79,7 +79,7 @@ for(const ids of [[first],chain.slice(0,2),chain]){
 }
 G.EVOLUTIONS[first]=chain
 console.log('PASS wheel | neutral, dual clamp, sparse tiers, 1/2/3-stage ascensions')
-G.Game={st:{time:0,plane:G.Regions.ALL[0],drops:[],rewards:0},grantLevels(n){this.granted=n}}
+G.Game={st:{time:0,plane:G.Regions.ALL[0],drops:[],hearts:[],rewards:0},grantLevels(n){this.granted=n}}
 G.World.reset(G.Game.st.plane)
 for(const def of G.Spells){
   G.Projectiles.clear()

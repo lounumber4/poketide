@@ -131,9 +131,15 @@ G.FX = (() => {
       paint:(c,k)=>text(c,k,number.value,number.color,rise,number.priority?20:16)}
     numbers.push(number)
   }
-  function callout(x,y,label,color) {
-    if(clock<cooldown.get(label)) return false
-    const major=label==='ASCENDED!' || label==='EVOLVED!' || label==='PHASE II'
+  function heal(p,gain,boss) {
+    const green='#76ff9d'
+    ring(procs,p.x,p.y-10,12,boss?82:48,green,.43,4)
+    sparks(p.x,p.y-22,green,boss?14:7,108)
+    callout(p.x,p.y-p.bodyH,'+'+Math.max(1,Math.round(gain)),green,true)
+  }
+  function callout(x,y,label,color,healing=false) {
+    if(!healing && clock<cooldown.get(label)) return false
+    const major=healing || label==='ASCENDED!' || label==='EVOLVED!' || label==='PHASE II'
     if(labels.length>=6) {
       if(!major) return false
       labels.shift()
@@ -144,7 +150,7 @@ G.FX = (() => {
       if(row===2 && !major) return false
       y-=27
     }
-    cooldown.set(label,clock+.55)
+    if(!healing) cooldown.set(label,clock+.55)
     const rise=reduced()?4:26
     labels.push({x:Math.round(x),y:Math.round(y),label,age:0,life:major?.95:.55,
       paint:(c,k)=>text(c,k,label,color,rise,major?24:18)})
@@ -199,7 +205,7 @@ G.FX = (() => {
     particles=clock=nextCast=flash=power=age=0
     cooldown.clear()
   }
-  return {...shapes(procs),impact:shapes(impacts),dmgText,sheet,draw,tick,clear,sparks,castRing,callout,shake,offset,ascend,
+  return {...shapes(procs),impact:shapes(impacts),dmgText,sheet,draw,tick,clear,sparks,castRing,callout,heal,shake,offset,ascend,
     weapon(main){return main?mainWeapon:extraWeapon},
     drawWeapon(c,main){draw(c,main?primary:other)},
     drawImpacts(c){draw(c,impacts)},

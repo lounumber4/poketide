@@ -62,9 +62,11 @@ function encounter(index) {
     }
     case 1: {
       const a=spawn(128,-46),b=spawn(120,48,68),side=spawn(-63,-94,13),far=spawn(214,0,70)
+      // A third body breaks the tie with the two foes on the left.
+      const center=spawn(85,0)
       frames(1,[1,0])
       frames(10)
-      check(a.scorch===1 && b.scorch===1 && !hit(side),'first pulse follows facing, not closest')
+      check(a.scorch===1 && b.scorch===1 && center.scorch===1 && !hit(side),'first pulse covers the larger pack')
       frames(14)
       check(a.scorch===2 && b.scorch===2 && p.S.contactLess===.4,'second pulse and resistance')
       verify=()=>{

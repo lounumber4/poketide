@@ -6,7 +6,47 @@ G.Signatures = (() => {
   const dist=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y)
   const within=(p,a,r)=>({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r})
   const near=(p,r)=>G.EnemyMgr.queryCircle(p.x,p.y,r)
-  const inside=(p,e,a,arc)=>Math.cos(angle(p,e)-a)>=Math.cos(arc/2)
+  const spread=m=>m.evolved?m.arc*.68:0
+  function gap(a,b) {
+    const turn=2*Math.PI,d=Math.abs(a-b)%turn
+    return Math.min(d,turn-d)
+  }
+  // Bearings that intersect a disk form a closed interval. Near the end
+  // of the cone the disk can reach the tip but not its tangent point.
+  function coneLimit(d,r,m) {
+    if(d>m.range+r) return -1
+    if(d<=r) return Math.PI
+    const extra=d*d-r*r<=m.range*m.range?Math.asin(r/d):
+      Math.acos(G.U.clamp((d*d+m.range*m.range-r*r)/(2*d*m.range),-1,1))
+    return m.arc/2+extra
+  }
+  const inside=(p,e,a,m)=>gap(angle(p,e),a)<=coneLimit(dist(p,e),e.r,m)+1e-9
+  function breathAim(p,m) {
+    const targets=near(p,m.range).map(e=>{
+      const d=dist(p,e)
+      // The five evolved cones overlap, forming one continuous sweep.
+      return {a:angle(p,e),d,limit:Math.min(Math.PI,coneLimit(d,e.r,m)+spread(m)),
+        rank:e.boss?2:e.elite?1:0}
+    }).sort((a,b)=>b.rank-a.rank || a.d-b.d)
+    let aim=p.steering??(Math.PI/2-p.anim.dir*Math.PI/4),best=0,priority=Infinity,offset=Infinity
+    // Maximum overlap occurs at an interval edge. Also try the bearings
+    // themselves to center the highest-priority foe whenever possible.
+    for(const t of targets) for(const a of [t.a,t.a-t.limit,t.a+t.limit]) {
+      let count=0,first=-1
+      for(let i=0;i<targets.length;i++) {
+        const q=targets[i]
+        if(gap(a,q.a)>q.limit+1e-9) continue
+        if(!count) first=i
+        count++
+      }
+      if(!count) continue
+      const delta=gap(a,targets[first].a)
+      if(count>best || (count===best && (first<priority || (first===priority && delta<offset)))) {
+        aim=a;best=count;priority=first;offset=delta
+      }
+    }
+    return aim
+  }
   const weapon=()=>G.FX.weapon(true)
   function control(e,key,duration) {
     // Boss patterns, including committed dashes and punish windows, keep their clocks.
@@ -28,15 +68,24 @@ G.Signatures = (() => {
         if(e.dead) continue
         if(f.path) {
           if(!f.path.some((q,j)=>j && G.Combat.segment(f.path[j-1],q,e,f.width))) continue
-        } else if(dist(f,e)>f.m.range+e.r || !inside(f,e,f.a,f.m.arc)) continue
+        } else if(!inside(f,e,f.a,f.m)) continue
         if(f.kind==='vine') control(e,'root',.42)
         else hit(p,e,f.m,f.kind==='light'?.19:.48)
       }
     }
   }
-  function onKill(p,e) {
+  function ultCost(p) {
+    const t=G.Game.st.time
+    return (560+12*t+.036*t*t)*(p.ultimate.quick?2/3:1)
+  }
+  function charge(p,dealt) {
     const u=p.ultimate
-    u.charge=Math.min(u.cost,u.charge+1)
+    // Bank a fraction at impact so increasing wave strength cannot drain
+    // earned progress, including while waiting for a target.
+    const next=u.charge+dealt/ultCost(p)
+    u.charge=next>=1-1e-12?1:next
+  }
+  function onKill(p,e) {
     const m=p.moves[0]
     if(m.kind!=='scythe') return
     p.souls++
@@ -74,10 +123,11 @@ G.Signatures = (() => {
   function ultimate(p,m,dt,hit) {
     const u=p.ultimate
     if(u.flare && (u.flare.life-=dt)<=0) u.flare=null
-    if(u.charge<u.cost || u.flare) return
+    if(u.charge<1 || u.flare) return
     const target=nearest(p,245)
     if(!target) return
     u.charge=0
+    const damage=m.evolved?320:[160,200,250][m.lvl-1]
     const center=m.kind==='breath'?target:p
     const {x,y}=center,tint=G.U.TYPE_COLOR[m.type]
     const radius=m.kind==='breath'?145:245
@@ -89,7 +139,7 @@ G.Signatures = (() => {
       for(let i=0;i<3;i++) {
         const q=within(center,i*Math.PI*2/3,53)
         weapon().line(q.x+42,q.y-180,q.x,q.y-12,'#ff9544',22)
-        burst(p,m,hit,q,92,36,'#ffcf68')
+        burst(p,{...m,ultHits:3},hit,q,92,damage/2,'#ffcf68')
       }
       return
     }
@@ -100,7 +150,7 @@ G.Signatures = (() => {
         weapon().line(e.x,e.y-20,x,y-28,tint,7)
         p.heal(4)
       }
-      hit(p,e,{...m,dmg:72,drain:0,knock:0})
+      hit(p,e,{...m,dmg:damage,ultHits:1,drain:0,knock:0})
     }
   }
   function arrow(p,m,origin,a,volley,split,exclude) {
@@ -120,13 +170,14 @@ G.Signatures = (() => {
   function breath(p,s,hit) {
     const {m}=s
     const delay=m.lvl===3?.42:.12,count=m.evolved?5:3,interval=.36/(count-1)
-    const spread=m.evolved?m.arc*.68:0
+    const sweep=spread(m)
     s.phase=(s.time-delay)/.18
-    s.a=s.aim+spread*(G.U.clamp(s.phase/2,0,1)*2-1)
+    s.a=s.aim+sweep*(G.U.clamp(s.phase/2,0,1)*2-1)
     while(s.ticks<count && s.time>=delay+s.ticks*interval) {
-      const a=s.aim+spread*(s.ticks*2/(count-1)-1)
+      if(!m.evolved || !s.ticks) s.aim=breathAim(p,m)
+      const a=s.a=s.aim+sweep*(s.ticks*2/(count-1)-1)
       for(const e of near(p,m.range))
-        if(inside(p,e,a,m.arc)) hit(p,e,m)
+        if(inside(p,e,a,m)) hit(p,e,m)
       if(m.evolved && s.ticks%2===0) {
         trail(p,'magma',1.35,{path:[{x:p.x,y:p.y},within(p,a,m.range)],width:38,m})
       } else if(!m.evolved && m.lvl>=2 && s.ticks===count-1) {
@@ -134,6 +185,7 @@ G.Signatures = (() => {
       }
       s.ticks++
     }
+    p.anim.dir=G.Sprites.dirFromAngle(s.a)
     return s.time>=delay+.54
   }
   function throwBlade(p,s,hit) {
@@ -188,9 +240,9 @@ G.Signatures = (() => {
     return true
   }
   function start(p,m) {
-    const target=nearest(p,m.range)
+    const target=m.kind==='breath'?near(p,m.range)[0]:nearest(p,m.range)
     if(!target) return
-    const a=m.kind==='breath' && p.steering!=null?p.steering:angle(p,target)
+    const a=m.kind==='breath'?breathAim(p,m):angle(p,target)
     const cast={m,a,aim:a,target,x:p.x,y:p.y,time:0,ticks:0,hit:new Set()}
     if(m.kind==='lunge') {
       if(p.snag) return
@@ -298,7 +350,6 @@ G.Signatures = (() => {
     // Keep the windup and release in proportion when cast speed changes.
     m=s.m
     s.time+=dt*m.def.params.cd/m.cd
-    if(m.kind==='breath' && p.steering!=null && (!m.evolved || s.time<.42)) s.aim=p.steering
     if(m.kind==='channel') s.a=angle(p,s.target)
     p.anim.dir=G.Sprites.dirFromAngle(s.a)
     switch(m.kind) {
@@ -332,5 +383,5 @@ G.Signatures = (() => {
     }
     p.cast=null
   }
-  return {tick,step,block,onKill,arrowHit}
+  return {tick,step,block,onKill,arrowHit,breathAim,charge,ultCost}
 })()

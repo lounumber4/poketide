@@ -1,6 +1,7 @@
 const SOUL_ORB_RATE = 1 / 1.5
 const CONTACT_DAMAGE = 1.45
 const CONTACT_PUSH = 175
+const bossDamage=()=>.9*G.DevMode.values.bossDamage
 
 G.Player = class {
   constructor(dex,plane) {
@@ -15,7 +16,7 @@ G.Player = class {
     this.form(dex)
     this.moves=[G.Moves.instance(this.creature.starterSpell)]
     if(this.creature.signature) {
-      this.ultimate={...this.creature.ultimate,charge:0,cost:24}
+      this.ultimate={...this.creature.ultimate,charge:0,quick:false}
       this.wisps=[]
       this.trails=[]
       this.strikes=0
@@ -94,9 +95,19 @@ G.Player = class {
     this.refreshStats()
   }
   heal(n,fromItem=false) {
+    if(this.dead || this.hp<=0) return
     // Mercy Cup affects relic heals only. Form and plane bonuses also affect drains.
     const k=fromItem?this.S.heal:this.S.heal/(1+(this.mods.items.heal||0))
     this.hp=Math.min(this.maxHp,this.hp+n*k)
+  }
+  // Fixed max-HP rewards bypass heal modifiers and the lifesteal bank.
+  restoreHealth(fraction,size) {
+    if(this.dead || this.hp<=0 || this.hp>=this.maxHp) return 0
+    const gain=Math.min(this.maxHp-this.hp,this.maxHp*fraction)
+    this.hp+=gain
+    G.FX.heal(this,gain,size==null)
+    G.Audio.heal(size==null)
+    return gain
   }
   hurt(n,source,origin=source) {
     if(this.invuln>0 || this.dead) return false
@@ -107,13 +118,13 @@ G.Player = class {
     }
     // Enemy attacks include projectiles, boss strikes and unthemed danger zones.
     if(origin && !origin.planeHazard)
-      n*=origin.boss || origin.bossLanding ? G.DevMode.values.bossDamage : G.DevMode.values.enemyDamage
+      n*=origin.boss || origin.bossLanding ? bossDamage() : G.DevMode.values.enemyDamage
     if(origin && !origin.planeHazard && !origin.bossLanding)
       n*=G.Chests.underlevelMult(Math.hypot(this.x,this.y),this.level)
     // Only body collisions supply a source. All attackers share the same guard.
     let loss=n*G.Stats.taken(this.S)
     if(source) {
-      loss=Math.min(this.maxHp*.45,loss*(source.boss?1:CONTACT_DAMAGE)*G.DevMode.values.contactDamage*this.S.contactLess)
+      loss=Math.min(this.maxHp*.45,loss*(source.boss?1:CONTACT_DAMAGE)*(.85*G.DevMode.values.contactDamage)*this.S.contactLess)
       const [dx,dy]=G.U.norm(this.x-source.x,this.y-source.y)
       this.vx+=CONTACT_PUSH*dx
       this.vy+=CONTACT_PUSH*(dx||dy?dy:1)
@@ -158,7 +169,7 @@ G.Player = class {
     this.chill=Math.max(0,this.chill-dt)
     if(this.venom>0){
       this.venom=Math.max(0,this.venom-dt)
-      this.hp=Math.max(1,this.hp-this.venomRate*dt*(this.bossVenom?G.DevMode.values.bossDamage:1))
+      this.hp=Math.max(1,this.hp-this.venomRate*dt*(this.bossVenom?bossDamage():1))
     }
     this.invuln=Math.max(0,this.invuln-dt)
     this.hitFlash=Math.max(0,this.hitFlash-dt)

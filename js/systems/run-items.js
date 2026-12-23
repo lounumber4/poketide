@@ -167,7 +167,7 @@ G.RunItems = (() => {
   }
 
   function itemHit(pl, e, dmg, id, col) {
-    pl.dmgDealt += e.hurt(dmg, col, e.x - pl.x, e.y - pl.y, 0);
+    e.hurt(dmg, col, e.x - pl.x, e.y - pl.y, 0);
   }
 
   function onKill(pl, e) {

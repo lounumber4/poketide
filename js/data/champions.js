@@ -217,7 +217,7 @@ G.Champions = [
     "signature": {
       "id": "rhogar-breath",
       "name": G.L('text.5d207536c0'),
-      "desc": G.L('text.3167d2fa80'),
+      "desc": G.L('text.1e19fff62b'),
       "kind": "breath",
       "params": {
         "dmg": 15,

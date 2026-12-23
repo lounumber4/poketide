@@ -216,7 +216,7 @@
     "signature": {
       "id": "rhogar-breath",
       "name": "Cinderfang Breath",
-      "desc": "Steer to aim three pulses of fire. Enemies in the cone keep burning for 3 seconds.",
+      "desc": "Fire three pulses at the largest group in reach. Enemies in the cone keep burning for 3 seconds.",
       "kind": "breath",
       "params": {
         "dmg": 15,

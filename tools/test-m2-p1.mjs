@@ -33,17 +33,17 @@ function rules() {
   const foe=Spawner.foe(unit,0,0,wave)
   eq(foe.xp,3.5*.25*.72,'center shard')
   const far=Chests.scaleForDistance(40000)
-  eq(far.hpMult,4.09,'outer HP')
-  eq(far.dmgMult,3.13,'outer damage')
-  eq(far.spawnRateMult,1.8,'outer spawns')
+  eq(far.hpMult,.85+(4.09-.85)*.95,'outer HP')
+  eq(far.dmgMult,.85+(3.13-.85)*.95,'outer damage')
+  eq(far.spawnRateMult,.9+(1.8-.9)*.4,'outer spawns')
   dev.set({depthStats:1.5,depthXp:2,spawnGrowth:0,gapDamage:2})
   const scaled=Chests.scaleForDistance(40000)
-  eq(scaled.hpMult,.85+(4.09-.85)*1.5,'HP bonus')
-  eq(scaled.dmgMult,.85+(3.13-.85)*1.5,'damage bonus')
-  eq(scaled.bossDmgMult,1+.5*1.5,'boss damage bonus')
+  eq(scaled.hpMult,.85+(4.09-.85)*(.95*1.5),'HP bonus')
+  eq(scaled.dmgMult,.85+(3.13-.85)*(.95*1.5),'damage bonus')
+  eq(scaled.bossDmgMult,1+.5*(.95*1.5),'boss damage bonus')
   eq(scaled.spawnRateMult,.90,'center spawn rate')
-  eq(scaled.xpMult,.72+(3.66-.72)*2,'XP bonus')
-  eq(Chests.underlevelMult(5000,1),1+.35*4*2,'gap control')
+  eq(scaled.xpMult,.72+(3.66-.72)*2.6,'XP bonus')
+  eq(Chests.underlevelMult(5000,1),1+.35*4*1.6,'gap control')
   const deep=Spawner.foe(unit,40000,0,wave)
   eq(deep.xp,3.5*.25*(scaled.xpMult*(deep.elite?2:1)),'depth shard')
   deep.x=0
@@ -52,12 +52,12 @@ function rules() {
   p.need=10000
   p.S.xp=1.25
   tick()
-  eq(p.xp,deep.xp*1.25*2,'snapshot at spawn, tuning at pickup')
+  eq(p.xp,deep.xp*1.25*2.6,'snapshot at spawn, tuning at pickup')
   const boss=addBoss()
   eq(boss.xp,900,'independent boss XP')
   game.st.drops.push({x:0,y:0,value:2,bonus:true},{x:0,y:0,value:foe.xp})
   tick()
-  eq(game.st.bankedXp,foe.xp*1.25*2+2*1.25*3,'bank both rates')
+  eq(game.st.bankedXp,foe.xp*1.25*2.6+2*1.25*3,'bank both rates')
   const total=p.xp+game.st.bankedXp
   dev.set({enemyXp:5,bossXp:5})
   boss.die(null,true)
@@ -67,7 +67,7 @@ function rules() {
 
   p=start()
   const danger=()=>document.querySelector('.depth-danger')
-  for(const [x,warning,mult] of [[2499,false,1],[2500,true,1.35],[5000,true,2.4],[0,false,1]]) {
+  for(const [x,warning,mult] of [[2499,false,1],[2500,true,1.28],[5000,true,2.12],[0,false,1]]) {
     p.x=x
     UI.hud()
     eq(!danger().hidden,warning,'warning at '+x)
@@ -81,7 +81,7 @@ function rules() {
   UI.hud()
   check(danger().hidden,'catch-up clears warning')
   p=start()
-  const touch=Spawner.foe(unit,0,0,wave),loss=5*1.15*.85*1.45,hp=p.hp
+  const touch=Spawner.foe(unit,0,0,wave),loss=5*1.15*.85*1.45*.85,hp=p.hp
   touch.x=-5
   for(let i=0;i<20;i++) touch.update(0,p)
   close(hp-p.hp,loss,'one contact per crowd')
@@ -110,7 +110,7 @@ function rules() {
     st.drops.push({x:0,y:0,value:23})
     game.grantLevels(1)
     tick()
-    check(st.bankedXp===23 && p.level===1 && UI.screen==='run','queued during duel')
+    check(st.bankedXp===23*1.3 && p.level===1 && UI.screen==='run','queued during duel')
     if(exit==='death') {p.hurt(1e6);tick()}
     if(exit==='retire') {UI.pause();document.querySelector('#retire').click()}
     if(exit!=='restart') check(st.over && !st.bankedXp && !st.grants,'cleared on '+exit)
@@ -126,13 +126,13 @@ function rules() {
   st.drops=[{x:0,y:0,value:12}]
   game.grantLevels(1)
   for(let i=0;i<130;i++) tick(1/60)
-  check(st.time>G.BossEncounter.lastAt(st)+8 && st.rewards.length===1 && st.bankedXp===12 && UI.screen==='run','overlap')
+  check(st.time>G.BossEncounter.lastAt(st)+8 && st.rewards.length===1 && st.bankedXp===12*1.3 && UI.screen==='run','overlap')
   Object.assign(final,{burn:1,scorch:3,hp:1,dot:0})
   tick(1/60)
-  check(st.victory && UI.screen==='levelup' && p.level===2 && p.xp===12,'victory grant')
+  check(st.victory && UI.screen==='levelup' && p.level===2 && p.xp===12*1.3,'victory grant')
   document.querySelector('.choice').click()
   tick()
-  check(UI.screen==='levelup' && p.level===3 && p.xp===1,'victory bank')
+  check(UI.screen==='levelup' && p.level===3 && p.xp===12*1.3-11,'victory bank')
   document.querySelector('.choice').click()
   tick()
   check(UI.screen==='relics' && st.slain===older.c.name,'deferred chest')
@@ -163,7 +163,7 @@ async function scene(duel) {
     const boss=EnemyMgr.list.find(e=>e.boss)
     Object.assign(boss,{age:3,trail:.76,hp:boss.maxHp*.69})
     G.FX.clear()
-    st.drops.push({x:p.x,y:p.y,value:130})
+    st.drops.push({x:p.x,y:p.y,value:100})
   }
   for(const [dex,x,y] of [[33,-335,-72],[25,-180,148],[26,-230,-122],[29,68,172],
     [28,295,198],[32,118,-104],[27,-145,34],[34,-320,184]]) {

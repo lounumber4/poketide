@@ -18,7 +18,7 @@ G.Game = (() => {
     G.FX.clear()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],falls:[],impact:0,
+    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
       enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,releasingXp:false,orbs:0}
     if(G.DevMode.enabled) G.DevMode.markRun(st)
     G.Hazards.clear()
@@ -35,6 +35,7 @@ G.Game = (() => {
   function finish(win=false) {
     if(!st || st.over) return
     st.over=true
+    st.hearts.length=0
     st.landing=null
     st.grants=st.bankedXp=0
     st.releasingXp=false
@@ -43,6 +44,7 @@ G.Game = (() => {
     G.UI.end(win,G.Eco.settle(pl,st,win))
   }
   function collect(dt,locked) {
+    G.Hearts.collect(st,pl,dt)
     for(let i=st.drops.length-1;i>=0;i--){
       const d=st.drops[i],dist=Math.hypot(d.x-pl.x,d.y-pl.y)
       if(d.burst>0) {
@@ -53,7 +55,7 @@ G.Game = (() => {
       }
       if(dist<22) {
         // Only boss drops carry bonus, including all ten burst shards.
-        const xp=d.value*pl.S.xp*(d.bonus?G.DevMode.values.bossXp:G.DevMode.values.enemyXp)
+        const xp=d.value*pl.S.xp*(d.bonus?G.DevMode.values.bossXp:1.3*G.DevMode.values.enemyXp)
         if(locked) st.bankedXp+=xp
         else pl.xp+=xp
         G.Audio.pickup(d.bonus)
@@ -204,6 +206,7 @@ G.Game = (() => {
     if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
     G.Hazards.ground(c)
     G.Scenery.ground(c)
+    for(const heart of st.hearts) G.Hearts.draw(c,heart,st.time)
     G.Tactics.ground(c,st)
     G.FX.drawImpacts(c)
     for(const e of G.EnemyMgr.list) if(!e.dead || !st.victory || st.falls[0]?.age<.65) e.draw(c)

@@ -35,7 +35,7 @@ G.Enemy = class {
     this.vx=this.vy=0
     if(boss && G.Bosses[c.dex]) G.BossCombat.init(this,slot)
   }
-  hurt(n,color,dx=0,dy=0,knock=0) {
+  hurt(n,color,dx=0,dy=0,knock=0,{credit=true,ultHits=0}={}) {
     if(this.dead) return 0
     const pl=G.Game.player
     const [u,v]=G.U.norm(dx,dy)
@@ -43,17 +43,23 @@ G.Enemy = class {
     this.vx+=u*knock
     this.vy+=v*knock
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
-    const dealt=Math.min(this.hp,this.signature?G.BossCombat.mitigate(this,incoming):G.Tactics.protect(this,incoming))
+    const dealt=Math.min(this.hp,this.signature?G.BossCombat.mitigate(this,incoming,ultHits):G.Tactics.protect(this,incoming))
     // Keep the leading edge across a volley, including same-frame pellets.
     if(!this.boss && dealt>0) this.trailHp=Math.max(this.trailHp,this.hp)
     this.hp-=dealt
+    // Account here before on-kill chains. Each hit has passed armor, boss
+    // pressure and the remaining-HP cap. Uncredited damage grants nothing.
+    if(credit && dealt>0) {
+      pl.dmgDealt+=dealt
+      if(pl.ultimate) G.Signatures.charge(pl,dealt)
+    }
     this.flash=.09
     if(this.hp>0) {
       if(this.signature) G.BossCombat.shift(this,pl)
       else this.anim.play('Hurt')
       return dealt
     }
-    this.die(color,true)
+    this.die(color,credit)
     return dealt
   }
   die(color,credit) {
@@ -62,9 +68,11 @@ G.Enemy = class {
     this.dead=true
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
+    if(this.boss) G.Game.player.restoreHealth(.5)
     if(!credit) return
     const pl=G.Game.player
     pl.kills++
+    if(!this.boss) G.Hearts.drop(this,pl,G.Game.st)
     if(pl.signature) G.Signatures.onKill(pl,this)
     pl.earnGold(this.goldDrop)
     G.Eco.count('totalKills')
@@ -112,7 +120,7 @@ G.Enemy = class {
     if((this.dot-=dt)<=0) {
       this.dot=.5
       const dmg=(this.burn?this.scorch*3*pl.S.burnPower:0)+(this.poison?this.venom*2*pl.S.poisonPower:0)
-      if(dmg) pl.dmgDealt+=this.hurt(dmg*Math.sqrt(pl.atk))
+      if(dmg) this.hurt(dmg*Math.sqrt(pl.atk))
       if(this.dead) return
     }
     if(this.freeze) return

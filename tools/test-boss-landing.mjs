@@ -43,14 +43,14 @@ function scenarios() {
     check(!game.st.landing && live().length===1 && live()[0].age===0,'exact impact')
     check(G.FX.offset().some(v=>v!==0),'missing shake')
     frames(35,east)
-    close(p.hp,p.maxHp*.4)
+    close(p.hp,p.maxHp*.46)
     check(hits===1 && live()[0].age>0 && live()[0].x!==0,'single hit then normal movement')
     for(const x of [150,150.01]) {
       p=start()
       frames(1)
       p.x=x
       frames(180)
-      close(p.hp,p.maxHp*(x===150?.4:1))
+      close(p.hp,p.maxHp*(x===150?.46:1))
     }
 
     p=start(1)
@@ -79,7 +79,7 @@ function scenarios() {
       p.x=(depth-1)*Chests.levelSize
       p.S.armor=15;p.S.reduce=.8;p.S.contactLess=.5;p.S.ward=.35
       frames(181)
-      close(p.hp,p.maxHp*(1-.6*.75*.8))
+      close(p.hp,p.maxHp*(1-.54*.75*.8))
       close(p.invuln,.9)
     }
     for(const mode of ['invuln','dodge','revive','sash','lethal']) {

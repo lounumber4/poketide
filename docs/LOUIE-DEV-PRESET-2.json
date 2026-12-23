@@ -1,0 +1,16 @@
+{
+  "enemyXp": 1.3,
+  "enemyHp": 0.7,
+  "enemyDamage": 1,
+  "enemySpeed": 1,
+  "bossRate": 1,
+  "bossXp": 1,
+  "bossDamage": 0.9,
+  "playerSpeed": 1,
+  "depthStats": 0.95,
+  "depthXp": 1.3,
+  "spawnGrowth": 0.4,
+  "gapDamage": 0.8,
+  "contactDamage": 0.85,
+  "contactGrace": 1
+}

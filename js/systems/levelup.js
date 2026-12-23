@@ -43,9 +43,9 @@ G.LevelUp = (() => {
     const [pair,other]=pl.creature.relics.map(r=>G.Items.BY[r.id])
     if(G.RunItems.canAdd(pl,pair)) rows.push(relic(pl,pair))
     const ult=pl.ultimate
-    if(m.lvl===3 && ult.cost>16) rows.push({
-      category:'ULTIMATE',title:ult.name,color,before:'Every 24 kills',after:'Every 16 kills',
-      hint:ult.desc,apply(){ult.cost=16;ult.charge=Math.min(ult.charge,ult.cost)}})
+    if(m.lvl===3 && !ult.quick) rows.push({
+      category:'ULTIMATE',title:ult.name,color,before:'Charge by dealing damage',after:'+50% charge per damage dealt',
+      hint:ult.desc,apply(){ult.quick=true}})
     if(m.lvl===3 && G.RunItems.canAdd(pl,other)) rows.push(relic(pl,other))
     return rows
   }

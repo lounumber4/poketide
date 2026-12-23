@@ -311,7 +311,7 @@ await browser(async({evaluate:ev,send,wait,api})=>{
   await ev(`Object.defineProperty(navigator,'clipboard',{value:{writeText:async json=>{window.preset=JSON.parse(json)}}})`)
   await click('dev-copy')
   assert.equal(await ev('window.preset.enemySpeed'),12.5)
-  assert.equal(await ev('JSON.parse(localStorage.manatide_dev_tuning_v1).enemySpeed'),12.5)
+  assert.equal(await ev('JSON.parse(localStorage.manatide_dev_tuning_v2).enemySpeed'),12.5)
   await click('dev-reset')
   assert.equal(await ev('G.DevMode.values.enemySpeed'),1)
   await run(steering)

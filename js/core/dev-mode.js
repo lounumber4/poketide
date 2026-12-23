@@ -1,7 +1,8 @@
 // Decide isolation before DB or Auth can write. A sandbox document is never
 // promoted to a normal one, even if the panel is dismissed during a run.
 G.DevMode = (() => {
-  const sessionKey='manatide_dev_mode_session', presetKey='manatide_dev_tuning_v1'
+  // Leave old, pre-calibration values intact but never stack them on this baseline.
+  const sessionKey='manatide_dev_mode_session', presetKey='manatide_dev_tuning_v2'
   const localExit='manatide_dev_local_exit'
   const local=typeof location!=='undefined' && ['localhost','127.0.0.1'].includes(location.hostname)
   const defaults=Object.freeze({enemyXp:1,enemyHp:1,enemyDamage:1,enemySpeed:1,bossRate:1,bossXp:1,

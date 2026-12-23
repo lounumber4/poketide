@@ -306,6 +306,9 @@ G.Audio = (() => {
   }
   return {unlock,sync,tone,update,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,
     warning,detonate,compass,locked,
+    heal:boss=>{
+      if(ready('heal',.09)) phrase(boss?[659,988,1319]:[659,988],.075,.38,.033,'sine')
+    },
     levelUp:()=>phrase([392,494,587]),
     chest:()=>phrase([587,880,1175],.07,.58,.038,'sine'),
     relic:()=>phrase([659,988,1319],.06,.46,.04,'sine'),

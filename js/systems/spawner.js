@@ -14,7 +14,7 @@ G.Spawner = {
     e.elite=scale.eliteChance>0 && Math.random()<scale.eliteChance
     if(e.elite) e.affix=G.U.pick(G.Tactics.affixes)
     e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)*(1+2.1*bonus)
-    e.hp=e.maxHp*=G.DevMode.values.enemyHp
+    e.hp=e.maxHp*=.7*G.DevMode.values.enemyHp
     e.damage*=scale.dmgMult*(e.elite?1.2:1)
     e.speed*=scale.spdMult
     e.xp*=scale.xpMult*(e.elite?2:1)*(1+.65*payout)

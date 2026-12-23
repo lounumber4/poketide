@@ -110,10 +110,10 @@ function scenarios() {
     const rings=distances.map(chests.zoneForDistance)
     const anchors=distances.map(chests.scaleForDistance)
     const curves={
-      hpMult:[.85,1.66,2.66,4.09],dmgMult:[.85,1.39,2.09,3.13],spdMult:[.94,1.04,1.12,1.20],
-      spawnRateMult:[.90,1.24,1.54,1.80],eliteChance:[0,.12,.25,.40],
-      xpMult:[.72,1.56,2.50,3.66],goldMult:[.65,1.45,2.35,3.50],
-      bossHpMult:[1,1,1.35,1.85],bossDmgMult:[1,1,1.22,1.50],
+      hpMult:[.85,1.6195,2.5695,3.928],dmgMult:[.85,1.363,2.028,3.016],spdMult:[.94,1.04,1.12,1.20],
+      spawnRateMult:[.90,1.036,1.156,1.26],eliteChance:[0,.12,.25,.40],
+      xpMult:[.72,1.812,3.034,4.542],goldMult:[.65,1.45,2.35,3.50],
+      bossHpMult:[1,1,1.35,1.85],bossDmgMult:[1,1,1.209,1.475],
       bossXpMult:[1,1,1.8,2.84],bossGoldMult:[1,1,2,3.30]
     }
     const samples=[0,6,12,18,30,50].map(n=>n*step)
@@ -127,11 +127,11 @@ function scenarios() {
       }
     }
     const deep=chests.scaleForDistance(1000000)
-    check(close(deep.spdMult,1.4) && close(deep.spawnRateMult,2.10) && close(deep.eliteChance,.75),'pressure limits')
+    check(close(deep.spdMult,1.4) && close(deep.spawnRateMult,1.38) && close(deep.eliteChance,.75),'pressure limits')
     for(const key of ['hpMult','dmgMult','xpMult','goldMult','bossHpMult','bossDmgMult','bossXpMult','bossGoldMult'])
       check(deep[key]>scales.at(-1)[key] && chests.scaleForDistance(distances.at(-1)+1)[key]>anchors.at(-1)[key],key+' uncapped')
     const at30=chests.scaleForDistance(29*step)
-    check(close(at30.hpMult,7.21) && close(at30.dmgMult,5.47) && close(at30.xpMult,6.676) &&
+    check(close(at30.hpMult,6.892) && close(at30.dmgMult,5.239) && close(at30.xpMult,8.4628) &&
       close(at30.goldMult,6.1) && close(at30.bossXpMult,4.92),'Depth 30 scaling')
     const wave=G.Enemies.TIERS[0]
     for(const d of new Set([...distances,...samples])) {
@@ -141,7 +141,7 @@ function scenarios() {
       // Hold wave and role constant. Kill back at the origin after spawning.
       for(let n=0;n<10;n++) {
         const e=G.Spawner.spawn(x,y,0,true)
-        check(!e.elite && e.hp===e.maxHp && close(e.hp,wave.hp*z.hpMult) &&
+        check(!e.elite && e.hp===e.maxHp && close(e.hp,wave.hp*z.hpMult*.7) &&
           close(e.damage,wave.dmg*z.dmgMult*1.15) && close(e.speed,wave.spd*z.spdMult),'spawn stats '+d)
         e.x=e.y=0
         e.hurt(999)

@@ -30,17 +30,22 @@ G.Chests = (() => {
   // Match the visible whole level at impact, including on retreat.
   function underlevelMult(dist,level) {
     const gap=Math.max(0,depthLevel(dist)-level)
-    return 1+.35*gap**2*G.DevMode.values.gapDamage
+    return 1+.35*gap**2*(.8*G.DevMode.values.gapDamage)
   }
   const growth={hpMult:.24,dmgMult:.18,xpMult:.232,goldMult:.20,
     bossHpMult:.08,bossDmgMult:.044,bossXpMult:.16,bossGoldMult:.20}
   const limits={spdMult:1.40,spawnRateMult:2.10,eliteChance:.75}
-  // The panel reports the actual local slope of each piecewise linear curve.
+  // Apply the preset to gains over the center, after interpolation. Keep the
+  // same slopes for the panel, including fractional steps past the last ring.
+  const statSlope=.95,xpSlope=1.3,spawnSlope=.4
+  const stats=['hpMult','dmgMult','bossDmgMult']
   function growthPerLevel(dist) {
     const zone=zoneForDistance(Math.max(0,dist)),next=zones[zone.boost+1]
     const rates={}
     for(const key in growth)
       rates[key]=next?(next[key]-zone[key])*levelSize/(next.from-zone.from):growth[key]
+    for(const key of stats) rates[key]*=statSlope
+    rates.xpMult*=xpSlope
     return rates
   }
   function scaleForDistance(dist) {
@@ -50,17 +55,16 @@ G.Chests = (() => {
     const t=(d-zone.from)/(next?next.from-zone.from:levelSize)
     for(const key in growth)
       scale[key]=zone[key]+t*(next?next[key]-zone[key]:growth[key])
-    // Scale gains over the center, preserving continuity and the exact
-    // original arithmetic at 1x. Boss HP, boss XP and loot are independent.
+    // Boss HP, boss XP and loot are independent.
     const {depthStats,depthXp,spawnGrowth}=G.DevMode.values
-    if(depthStats!==1) for(const key of ['hpMult','dmgMult','bossDmgMult'])
-      scale[key]=zones[0][key]+(scale[key]-zones[0][key])*depthStats
-    if(depthXp!==1) scale.xpMult=zones[0].xpMult+(scale.xpMult-zones[0].xpMult)*depthXp
+    for(const key of stats)
+      scale[key]=zones[0][key]+(scale[key]-zones[0][key])*(statSlope*depthStats)
+    scale.xpMult=zones[0].xpMult+(scale.xpMult-zones[0].xpMult)*(xpSlope*depthXp)
     // Ease just the crowd pressure toward playable limits over the next dozen levels.
     const pressure=next?t:1-Math.exp(-t/12)
     for(const key in limits)
       scale[key]=G.U.lerp(zone[key],(next||limits)[key],pressure)
-    if(spawnGrowth!==1) scale.spawnRateMult=zones[0].spawnRateMult+(scale.spawnRateMult-zones[0].spawnRateMult)*spawnGrowth
+    scale.spawnRateMult=zones[0].spawnRateMult+(scale.spawnRateMult-zones[0].spawnRateMult)*(spawnSlope*spawnGrowth)
     return scale
   }
   const lootLabel=scale=>(Math.round(scale.goldMult*10)/10).toFixed(1)+'×'

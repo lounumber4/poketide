@@ -171,6 +171,7 @@ G.UI = (() => {
     }
   }
   function menu() {
+    if(game.st) game.st.hearts.length=0
     if(G.DevMode.sandbox && !G.DevMode.enabled) return location.reload()
     const user=G.Auth.getUser()
     if(!user && !G.DevMode.enabled) return auth()
@@ -545,7 +546,7 @@ G.UI = (() => {
     const p=page('options',G.L('settings'))
     controls(p)
     element('p',p,G.L('hint')+' Press a numbered key to choose a card and Esc to pause.')
-    element('small',p,'ManaTide 0.2.0 · Cloud saves · English')
+    element('small',p,'ManaTide 0.2.1 · Cloud saves · English')
     button(p,G.L('credits'),()=>credits.showModal(),'credits')
   }
   function muteIcon(b) {
@@ -592,6 +593,11 @@ G.UI = (() => {
       element('div',summary,null,'weapon-name')
       element('div',summary,null,'pair-state')
       element('div',summary,null,'slots')
+      const ult=element('div',summary,null,'ult-meter')
+      ult.setAttribute('role','meter')
+      ult.setAttribute('aria-label','Ultimate charge from damage dealt')
+      element('span',ult)
+      element('i',ult)
       if(game.player.tierFlash) {
         if(!G.Settings.get('reduceMotion')) summary.classList.add('transform')
         game.player.tierFlash=false
@@ -736,6 +742,15 @@ G.UI = (() => {
       lines.forEach((line,i)=>{
         if(summary.children[i].textContent!==line) summary.children[i].textContent=line
       })
+      const meter=summary.querySelector('.ult-meter'),label=ultLabel(p)
+      if(meter.firstChild.textContent!==label) {
+        const percent=Math.floor(100*p.ultimate.charge)
+        meter.firstChild.textContent=label
+        meter.classList.toggle('ready',percent===100)
+        meter.style.setProperty('--charge',percent+'%')
+        meter.setAttribute('aria-valuenow',percent)
+        meter.setAttribute('aria-valuetext',label)
+      }
     }
     depthHud(p)
     const orb=$('#shop'),cost=G.Chests.price(),ready=!locked && p.gold>=cost
@@ -756,8 +771,10 @@ G.UI = (() => {
     return pair.name+(m.lvl===3?' · Seek boss chest':' · Paired')
   }
   function slotCount(p) {
-    return 'Skills '+(p.moves.length-1)+'/3 · Relics '+Object.keys(p.items).length+
-      '/4 · Ult '+p.ultimate.charge+'/'+p.ultimate.cost
+    return 'Skills '+(p.moves.length-1)+'/3 · Relics '+Object.keys(p.items).length+'/4'
+  }
+  function ultLabel(p) {
+    return p.ultimate.charge>=1?'ULT READY':'Ult '+Math.floor(100*p.ultimate.charge)+'%'
   }
   function buildStrip(panel,p) {
     if(!p.signature) return
@@ -770,7 +787,7 @@ G.UI = (() => {
     element('b',current,weaponName(p))
     element('div',current,pairState(p))
     const build=element('div',box)
-    element('b',build,slotCount(p))
+    element('b',build,slotCount(p)+' · '+ultLabel(p))
     element('div',build,G.Moves.slots.map(k=>k+(p.moves.some(m=>G.Moves.slot(m)===k)?' ✓':' ○')).join('  ·  '))
   }
   function pause() {
@@ -790,7 +807,9 @@ G.UI = (() => {
       if(m.branch) element('span',details,m.branch.name+' · '+m.branch.t)
       element('span',details,pairState(pl)+(m.evolved?'':' · Tier 3 + paired relic + boss chest → '+m.def.evolution.name))
       element('small',details,'Ultimate · '+u.name)
-      element('span',details,u.desc+' Auto-cast every '+u.cost+' kills · '+u.charge+' charged.')
+      const remaining=Math.ceil((1-u.charge)*G.Signatures.ultCost(pl))
+      element('span',details,u.desc+' '+ultLabel(pl)+(remaining?' · About '+remaining+' more damage at the current charge rate.':'.')+
+        ' Auto-casts near enemies.')
       element('small',details,'Supporting skills · '+(pl.moves.length-1)+'/3')
       for(const slot of G.Moves.slots) {
         const skill=pl.moves.find(s=>G.Moves.slot(s)===slot)

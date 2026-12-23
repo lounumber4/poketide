@@ -34,10 +34,9 @@ G.Combat = (() => {
       proc??='stun'
       e.stun=Math.max(e.stun,G.Items.BY['still-hammer'].stunDur)
     }
-    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock)
+    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,m)
     if(m.drain) pl.heal(m.drain*Math.sqrt(pl.atk))
     if(m.guard) pl.guard({amount:m.guard,dur:1.25,stacks:1,id:m.id})
-    pl.dmgDealt+=dealt
     const steal=m.kind==='dash'?pl.mods.keywords.lifesteal||0:s.lifesteal
     pl.bank=Math.min(pl.maxHp*.08,pl.bank+steal*dealt)
     const textY=e.boss||e.dead?e.y-e.bodyH:e.barY()-5
