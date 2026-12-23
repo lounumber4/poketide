@@ -47,16 +47,17 @@ G.DevMode = (() => {
     catch {saved=false}
   }
   function checkLocation() {
-    if(enabled || typeof location==='undefined') return
-    const flagged=new URLSearchParams(location.search).get('dev')==='1'
-    let requested=flagged || local
+    if(typeof location==='undefined') return
+    if(enabled) return G.DevPanel?.mount()
+    const flagged=new URLSearchParams(location.search).getAll('dev').includes('1')
+    let requested=flagged || (local && !history.state?.[localExit])
     try {
       if(flagged) {
         sessionStorage.setItem(sessionKey,'1')
         sessionStorage.removeItem(localExit)
       }
       requested=flagged || sessionStorage.getItem(sessionKey)==='1' ||
-        (local && !sessionStorage.getItem(localExit))
+        (local && !sessionStorage.getItem(localExit) && !history.state?.[localExit])
     } catch {}
     if(!requested) return
     enabled=sandbox=true
@@ -76,13 +77,16 @@ G.DevMode = (() => {
     pause(false)
     apply(defaults)
     enabled=false
+    let state=history.state
     try {
       sessionStorage.removeItem(sessionKey)
       if(local) sessionStorage.setItem(localExit,'1')
-    } catch {}
+    } catch {
+      if(local) state={...state,[localExit]:true}
+    }
     const url=new URL(location.href)
     url.searchParams.delete('dev')
-    history.replaceState(history.state,'',url)
+    history.replaceState(state,'',url)
     // Keep the current run isolated through settlement. The Main menu
     // action will discard this in-memory save and restore the normal one.
     if(!G.Game.st || G.Game.st.over) location.reload()

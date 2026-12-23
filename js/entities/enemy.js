@@ -65,6 +65,7 @@ G.Enemy = class {
     if(!credit) return
     const pl=G.Game.player
     pl.kills++
+    if(pl.creature.signature?.kind==='scythe') pl.souls++
     pl.earnGold(this.goldDrop)
     G.Eco.count('totalKills')
     G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})

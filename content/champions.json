@@ -1,0 +1,659 @@
+[
+  {
+    "dex": 1001,
+    "slug": "sylvara",
+    "colors": [
+      "G"
+    ],
+    "name": "Sylvara Thornwarden",
+    "title": "Warden of the Verdant Bough",
+    "archetype": "Elf Warden",
+    "flavor": "Last sentinel of a forest that the Mana Tide drowned in green fire. She walks the planes with a bow strung from living heartwood, loosing arrows that root where they land. Where she stands, the wild grows back.",
+    "identity": "Fastest · +25% range",
+    "stats": {
+      "hp": 84,
+      "spd": 134,
+      "atk": 1.12
+    },
+    "bonuses": {
+      "range": 0.25
+    },
+    "signature": {
+      "id": "sylvara-longbow",
+      "name": "Heartwood Longbow",
+      "desc": "Shoots through the nearest foe and every enemy in line behind it.",
+      "kind": "longbow",
+      "params": {
+        "dmg": 22,
+        "cd": 0.52,
+        "range": 420,
+        "size": 6,
+        "speed": 630
+      }
+    },
+    "hovering": false,
+    "shadow": 2,
+    "art": {
+      "palette": "G",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": null,
+        "subjectSize": null,
+        "exposure": 1.05,
+        "bow": [
+          26,
+          16,
+          29,
+          5,
+          29,
+          33
+        ],
+        "bodyHeight": 42
+      },
+      "source": "bespoke",
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 1002,
+    "slug": "rhogar",
+    "colors": [
+      "R"
+    ],
+    "name": "Rhogar Ashenmaw",
+    "title": "Heir of the Cinderfang Wyrms",
+    "archetype": "Dragonkin",
+    "flavor": "Born of a dragon line that traded wings for hands and a forge-hot heart. Rhogar breathes the embers of his ancestors and treats every battle as a test of who burns longer. He is slow to anger and slower to cool.",
+    "identity": "−28% contact damage · +15% damage",
+    "stats": {
+      "hp": 146,
+      "spd": 92,
+      "atk": 1.16
+    },
+    "bonuses": {
+      "contactLess": 0.28,
+      "dmg": 0.15
+    },
+    "signature": {
+      "id": "rhogar-breath",
+      "name": "Cinderfang Breath",
+      "desc": "Steer to aim three pulses of fire. Enemies in the cone keep burning for 3 seconds.",
+      "kind": "breath",
+      "params": {
+        "dmg": 10,
+        "cd": 1.16,
+        "range": 155,
+        "arc": 1.25,
+        "burn": 1
+      }
+    },
+    "hovering": false,
+    "shadow": 2,
+    "art": {
+      "palette": "R",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": null,
+        "subjectSize": null,
+        "exposure": 1.05,
+        "motion": "heavy",
+        "flare": [
+          32,
+          7
+        ],
+        "bodyHeight": 41
+      },
+      "source": "bespoke",
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 1003,
+    "slug": "vhalrik",
+    "colors": [
+      "B"
+    ],
+    "name": "Vhalrik, the Pale Sovereign",
+    "title": "Lich Lord of the Hollow Throne",
+    "archetype": "Lich Lord",
+    "flavor": "Once a king who refused to die, Vhalrik bound his soul to a crown of bone and now rules a court of whispers. His scythe gathers the souls of the fallen into orbit around him. He does not fear the horde; he harvests it.",
+    "identity": "Life drain · Soul harvest",
+    "stats": {
+      "hp": 108,
+      "spd": 106,
+      "atk": 1.14
+    },
+    "bonuses": {},
+    "signature": {
+      "id": "vhalrik-scythe",
+      "name": "Hollow Reaping",
+      "desc": "Sweeps a wide arc ahead, draining life from each foe. Every kill adds a soul to your orbit.",
+      "kind": "scythe",
+      "params": {
+        "dmg": 42,
+        "cd": 1.04,
+        "range": 146,
+        "arc": 2.85,
+        "drain": 1.35,
+        "knock": 65
+      }
+    },
+    "hovering": false,
+    "shadow": 2,
+    "art": {
+      "palette": "B",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": null,
+        "subjectSize": 38,
+        "exposure": 1.05,
+        "motion": "heavy",
+        "bodyHeight": 39
+      },
+      "source": "bespoke",
+      "sheets": {
+        "Idle": {
+          "w": 56,
+          "h": 56,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Walk": {
+          "w": 56,
+          "h": 56,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Attack": {
+          "w": 56,
+          "h": 56,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Hurt": {
+          "w": 56,
+          "h": 56,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Faint": {
+          "w": 56,
+          "h": 56,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 28,
+          "ay": 53
+        }
+      }
+    }
+  },
+  {
+    "dex": 1004,
+    "slug": "kaelis",
+    "colors": [
+      "W"
+    ],
+    "name": "Kaelis Dawnmane",
+    "title": "Shield of the First Light",
+    "archetype": "Catfolk Paladin",
+    "flavor": "A catfolk sworn to guard the pilgrims who cross the Sunlit Plains. Kaelis fights with a spear-length sunblade and charges straight through danger rather than around it. Her oath is simple: nothing reaches those behind her.",
+    "identity": "Shield · Blocks 1 hit every 6s",
+    "stats": {
+      "hp": 118,
+      "spd": 110,
+      "atk": 1.12
+    },
+    "bonuses": {},
+    "signature": {
+      "id": "kaelis-lunge",
+      "name": "Sunblade Lunge",
+      "desc": "Dashes through foes in a straight line, then springs back to guard the starting point.",
+      "kind": "lunge",
+      "params": {
+        "dmg": 34,
+        "cd": 0.96,
+        "range": 172,
+        "width": 44,
+        "knock": 35
+      }
+    },
+    "hovering": false,
+    "shadow": 2,
+    "art": {
+      "palette": "W",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": null,
+        "subjectSize": null,
+        "exposure": 1.05,
+        "flare": [
+          37,
+          5
+        ],
+        "bodyHeight": 42
+      },
+      "source": "bespoke",
+      "sheets": {
+        "Idle": {
+          "w": 56,
+          "h": 56,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Walk": {
+          "w": 56,
+          "h": 56,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Attack": {
+          "w": 56,
+          "h": 56,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Hurt": {
+          "w": 56,
+          "h": 56,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 28,
+          "ay": 53
+        },
+        "Faint": {
+          "w": 56,
+          "h": 56,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 28,
+          "ay": 53
+        }
+      }
+    }
+  },
+  {
+    "dex": 1005,
+    "slug": "ilyrien",
+    "colors": [
+      "U"
+    ],
+    "name": "Ilyrien Starweaver",
+    "title": "Keeper of the Still Tide",
+    "archetype": "Wizard",
+    "flavor": "A wizard who learned to read the Mana Tide in the reflections of frozen lakes. Ilyrien bends starlight into a beam that grows colder and sharper the longer it holds. She wins by patience, then ends fights in a single frozen moment.",
+    "identity": "Chill · Blink every 5s",
+    "stats": {
+      "hp": 96,
+      "spd": 102,
+      "atk": 1.17
+    },
+    "bonuses": {},
+    "signature": {
+      "id": "ilyrien-channel",
+      "name": "Still Tide Beam",
+      "desc": "Locks onto one foe, slowing it as damage builds. Move near danger to blink in your travel direction.",
+      "kind": "channel",
+      "params": {
+        "dmg": 8,
+        "cd": 1.55,
+        "range": 330,
+        "slow": 0.65
+      }
+    },
+    "hovering": false,
+    "shadow": 2,
+    "art": {
+      "palette": "U",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": null,
+        "subjectSize": null,
+        "exposure": 1.05,
+        "flare": [
+          31,
+          8
+        ],
+        "bodyHeight": 42
+      },
+      "source": "bespoke",
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  }
+]

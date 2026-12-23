@@ -8,7 +8,7 @@ Sign in with an email and password to sync progress across devices. Creating an 
 
 Move farther from the starting point to raise your Depth Level. Reach Depth Lv. 5 on Sunlit Plains to open Sapphire Shoals, then reach Lv. 10, 15 and 20 on successive planes. Your best depth counts even if you retreat or fall.
 
-Version 0.2 includes 114 creatures, 15 three-stage starter lines, ten guilds, 13 bosses and 45 spells. Cycle the five starter cards or choose a surprise. Ascend at levels four and eight to collect new forms. Find the home planes of all 34 guild members and five Colorless creatures in the Bestiary. Each plane guarantees a rank 4 or higher summon within eight pulls.
+Choose Sylvara, Rhogar, Vhalrik, Kaelis or Ilyrien to start a run. Select a portrait to read the champion’s story, stats and signature attack, then choose a plane. The Grimoire still tracks all 114 creatures, including the 15 original three-stage lines and 13 bosses. Each plane guarantees a rank 4 or higher summon within eight pulls.
 
 ## Play locally
 
@@ -22,11 +22,11 @@ Survive five boss waves and collect XP. The final boss arrives at 15 minutes. De
 
 The client uses `https://manatide-api.manatide.workers.dev` by default. Set `window.__MANATIDE_API_URL` or the `manatide.apiUrl` local storage entry to point at a development Worker. Browser tests use the checked-in Worker with an in-memory SQLite database on loopback. Run `npm run test:m5` for account and depth tests or `npm run capture:m5` to refresh the [account gate](docs/art/m5-account-gate.png) and [plane selector](docs/art/m5-plane-unlocks.png) screenshots.
 
-Edit the six runtime catalogs and [theme rules](content/themes.json) under [content](content/). Run `npm run build` to refresh art, data and the offline cache list, then `npm run test` for validation and the headless Chrome or Edge smoke test. No install step is needed. See the [content pipeline](docs/CONTENT-PIPELINE.md), [art specification](docs/ART-SPEC.md) and [Milestone 1 report](docs/M1-REPORT.md).
+Edit the runtime catalogs and [theme rules](content/themes.json) under [content](content/). Run `npm run build` to refresh art, data and the offline cache list, then `npm run test` for validation and the muted headless Chrome or Edge smoke test. Run `node tools/test-m2-p3.mjs` with an optional output directory to capture the picker and all five attacks. No install step is needed. See the [content pipeline](docs/CONTENT-PIPELINE.md), [art specification](docs/ART-SPEC.md) and [Milestone 1 report](docs/M1-REPORT.md).
 
 For custom creature art, see the [processing guide](docs/ART-PIPELINE.md) and [style guide](docs/ART-STYLE.md). Processing and the synthetic tests use Python 3.12 with Pillow. Playing and rebuilding checked-in assets only require Node.
 
-The five opening champions are Radiant Seraph, Azure Sphinx, Crypt Lich, Obsidian Dragon and Emerald Hydra. See the [five action strips and portraits](docs/art/m2-classic-showcase.png), [battle on Sunlit Plains](docs/art/m2-classic-ingame.png) and [source log](art-raw/README.md). The [White](docs/art/m2-wave1-white.png), [Blue](docs/art/m2-wave2-blue.png), [Black](docs/art/m2-wave3-black.png), [Red](docs/art/m2-wave4-red.png) and [Green](docs/art/m2-wave5-green.png) rosters are complete. All 75 mono-colour creatures, 19 [Allied Guilds members](docs/art/m2-wave6-allied-guilds.png) and 15 [Enemy Guilds members](docs/art/m2-wave7-enemy-guilds.png) have bespoke art. Only the five Colorless creatures still use generated placeholders.
+See the [champion art log](art-raw/README.md) for all five source images and prompts. The [original five action strips and portraits](docs/art/m2-classic-showcase.png) and [battle on Sunlit Plains](docs/art/m2-classic-ingame.png) show the legacy roster. The [White](docs/art/m2-wave1-white.png), [Blue](docs/art/m2-wave2-blue.png), [Black](docs/art/m2-wave3-black.png), [Red](docs/art/m2-wave4-red.png), [Green](docs/art/m2-wave5-green.png), [Allied Guilds](docs/art/m2-wave6-allied-guilds.png), [Enemy Guilds](docs/art/m2-wave7-enemy-guilds.png) and [Colorless](docs/art/m2-wave8-colorless.png) creatures retain their existing art.
 
 ## Licensing
 

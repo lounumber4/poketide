@@ -157,6 +157,11 @@ G.Combat = (() => {
   function tick(dt,pl,now) {
     for(const spell of pl.moves) {
       const m=G.Stats.moveFor(pl,spell)
+      if(pl.creature.signature?.id===m.id) {
+        G.Signatures.tick(pl,spell,m,dt,hit)
+        continue
+      }
+      if(m.kind==='dash' && pl.cast?.m.kind==='lunge') continue
       if(m.kind==='orbit') {
         if(spell.version!==m){
           G.Projectiles.clearOrbs(pl,m.id)
@@ -208,6 +213,8 @@ G.Combat = (() => {
     }
   }
   function drawWeapon(c,primary) {
+    if(primary && G.Game.player.creature.signature)
+      G.SignatureArt.draw(c,G.Game.player,G.Game.st.time)
     for(const {m,x,y,life} of fields) {
       if(!m || m.kind==='trail' || main(m)!==primary) continue
       G.FXMarker(c,x,y,m.kind==='mine'?12:m.radius||16,color(m))
@@ -215,6 +222,7 @@ G.Combat = (() => {
     }
     for(const p of G.Projectiles.all()) {
       if(!p.friendly || main(p.m)!==primary) continue
+      if(p.m.kind==='longbow') { G.SignatureArt.arrow(c,p); continue }
       const key=p.m.type
       G.VFX.draw(c,({w:'star',u:'drop',b:'shadow',r:'fire',g:'leaf',c:'shard'})[key],key,p.x,p.y-14,
         {scale:p.r/8,angle:Math.atan2(p.vy,p.vx),frame:Math.floor(p.t*10)})

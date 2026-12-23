@@ -180,8 +180,14 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   await wait(900)
   assert.deepEqual(await normalKeys(),before)
   assert.equal(api.calls.length,calls)
-  await ev('G.DevMode.set({enemyHp:1.75})')
+  await ev(`const legacy={...G.DevMode.defaults,enemyHp:1.75}
+    delete legacy.enemySpeed
+    localStorage.manatide_dev_tuning_v1=JSON.stringify(legacy)
+    sessionStorage.manatide_dev_mode_session='0'
+    sessionStorage.manatide_dev_local_exit='1'`)
   await navigate('/?dev=1')
+  assert(await ev(`G.DevMode.values.enemySpeed===1 && G.DevMode.values.enemyHp===1.75 &&
+    sessionStorage.manatide_dev_mode_session==='1' && !sessionStorage.manatide_dev_local_exit`))
   assert.deepEqual(await normalKeys(),before)
   assert.equal(api.calls.length,calls)
   await navigate('/')
@@ -193,7 +199,9 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   await ev(`const num=document.querySelector('#dev-bossRate')
     num.value='6.125';num.dispatchEvent(new Event('input'))
     num.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,code:'Backquote'}))`)
-  assert(await ev('G.DevMode.values.bossRate===6.125 && G.DevMode.paused'))
+  assert(await ev('G.DevMode.values.bossRate===6.125 && !G.DevMode.paused && G.Game.active'))
+  await ev('window.key()')
+  assert(await ev('G.DevMode.paused'))
   await click('dev-pause')
   assert(await ev('G.Game.active'))
   await click('dev-pause')

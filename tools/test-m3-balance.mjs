@@ -12,7 +12,7 @@ const G={}, canvas={getContext(){return {}}}
 const ctx=createContext({G,Math:math,document:{documentElement:{lang:'en'},querySelector:()=>canvas},
   localStorage:{getItem(){return null},setItem(){}}})
 const read=path=>readFileSync(path,'utf8')
-for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"]+)"/g))
+for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+)/g))
   if(!['js/core/input.js','js/main.js'].includes(file)) runInContext(read(file),ctx,{filename:file})
 const game=G.Game, planes=G.Regions.ALL, slots=G.Enemies.BOSS_SLOTS
 let chests=[],won,offers=0
@@ -70,9 +70,9 @@ assert.equal(names.size,5);assert.equal(types.size,16)
 console.log('PASS planes | 16 landmarks, 10 ambient effects, 5 active blessings, seeded placement & contrast')
 
 assert.equal(G.DEX.length,114)
-assert.equal(G.STARTERS.length,15)
-assert.equal(new Set(G.STARTERS.map(c=>[c.hp,c.spd,c.atk].join('/'))).size,15)
-assert.equal(new Set(G.STARTERS.map(c=>[...c.keywords,c.starterSpell,c.role].join('/'))).size,15)
+assert.equal(G.LEGACY_STARTERS.length,15)
+assert.equal(new Set(G.LEGACY_STARTERS.map(c=>[c.hp,c.spd,c.atk].join('/'))).size,15)
+assert.equal(new Set(G.LEGACY_STARTERS.map(c=>[...c.keywords,c.starterSpell,c.role].join('/'))).size,15)
 const used=new Set(G.DEX.flatMap(c=>c.keywords))
 assert.equal(used.size,25)
 assert.deepEqual(used,new Set(Object.keys(G.Keywords.traits)))
@@ -84,7 +84,7 @@ for(const k of used){
     assert(Number.isFinite(s[key]) && s[key]!==G.Stats.total({})[key],k+' '+key)
   }
 }
-for(const c of G.STARTERS){
+for(const c of G.LEGACY_STARTERS){
   const p=start(c.dex)
   for(let i=0;i<7;i++) p.levelUp()
   assert.equal(p.dex,c.ascension[2])

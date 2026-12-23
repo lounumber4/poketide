@@ -24,9 +24,7 @@ await browser(async({send,evaluate})=>{
     G.Regions.recordDepth('tides',3)
     G.UI.menu()
     document.querySelector('#play').click()
-    const starter='[data-dex="'+G.FIRST_PARTNER[0]+'"]'
-    for(let i=0;i<3 && !document.querySelector(starter);i++) document.querySelector('#cycle').click()
-    document.querySelector(starter).click()
+    document.querySelector('#choose-champion').click()
   })()`)
   assert.equal(await evaluate('document.querySelectorAll(".planes .grid :disabled").length'),3)
   await capture('plane-unlocks')

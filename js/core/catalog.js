@@ -2,9 +2,12 @@
 (() => {
   const by = (rows, key='id') => Object.fromEntries(rows.map(x => [x[key], x]))
   G.DEX = G.Creatures.map(c => ({...c, ...c.stats, types:c.colors.map(x=>x.toLowerCase())}))
-  G.DEX_BY = by(G.DEX, 'dex')
+  // Keep encounter, summon and collection pools independent of the picker.
+  G.STARTERS = G.Champions.map(c=>({...c,...c.stats,types:c.colors.map(x=>x.toLowerCase()),
+    keywords:[],starterSpell:c.signature.id}))
+  G.DEX_BY = by([...G.DEX,...G.STARTERS], 'dex')
   G.getCreature = id => G.DEX_BY[id]
-  G.STARTERS = G.DEX.filter(c => c.starter)
+  G.LEGACY_STARTERS = G.DEX.filter(c => c.starter)
   G.FIRST_PARTNER = G.STARTER_POOLS.map(pool=>pool[0])
   G.GUILD_BY = by(G.Guilds)
   G.U.TYPE_COLOR = Object.fromEntries(G.Colors.map(c=>[c.id.toLowerCase(), c.palette.primary]))
@@ -17,7 +20,12 @@
     mult(atk, types=[]) {
       return G.U.clamp(types.reduce((k,t) => k * ({2:1.6, .5:.6}[CHART[atk]?.[t]] || 1), 1), .3, 2.4)
     }}
-  const spells = by(G.Spells)
+  // Use the current rank system. Only the owner can roll their signature.
+  const signatures=G.STARTERS.map(c=>({...c.signature,color:c.colors[0],
+    ladder:[{t:'+25% damage',m:{dmg:1.25}},{t:'15% faster recovery',m:{cd:.85}},
+      {t:'+20% reach',m:{range:1.2}},{t:'+30% damage',m:{dmg:1.3}}],
+    ascended:{name:c.signature.name+' ✦',mods:{dmg:1.4,cd:.85}}}))
+  const spells = by([...G.Spells,...signatures])
   function enhance(m, mods) {
     for (const [k, v] of Object.entries(mods)) {
       if (['count','pierce','stacks'].includes(k)) m[k] = (m[k]||0) + v
@@ -27,7 +35,11 @@
   G.Moves = {
     ALL:G.Spells, BY_ID:spells,
     POOL:Object.fromEntries(G.Colors.map(c=>[c.id.toLowerCase(),G.Spells.filter(s=>s.learn.includes(c.id)).map(s=>s.id)])), EVO:Object.fromEntries(G.Spells.map(s=>[s.id,s.ascended])),
-    poolFor(c) { return G.Spells.filter(s=>s.learn.every(id=>id==='C'||c.colors.includes(id))) },
+    poolFor(c) {
+      const pool=G.Spells.filter(s=>s.learn.every(id=>id==='C'||c.colors.includes(id)))
+      if(c.signature) pool.unshift(spells[c.starterSpell])
+      return pool
+    },
     instance(id) {
       const def = spells[id]
       return {...def.params, id, def, name:def.name, type:def.color.toLowerCase(), kind:def.kind, t:0, lvl:1}

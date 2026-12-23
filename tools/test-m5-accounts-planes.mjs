@@ -56,6 +56,7 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   async function planes() {
     await click('#play')
     await click('.pick [data-dex]')
+    await click('#choose-champion')
     await screen('planes')
     return ev(`[...document.querySelectorAll('.planes .grid button')].map(el=>({
       name:el.querySelector('strong').textContent,disabled:el.disabled,cta:el.querySelector('.cta').textContent,

@@ -21,6 +21,7 @@ export function metadata(c) {
   try {
     const a=measure(sheetsFor(c.art),'')
     const meta={s:c.shadow,hv:c.hovering,a,fl:c.art.fl,sh:!!c.art.foil}
+    if(c.signature) meta.portraitSize=96
     if(c.art.source==='bespoke'){
       meta.paletteSize=c.art.options.paletteSize
       meta.bodySize=c.art.size==='large'?48:32

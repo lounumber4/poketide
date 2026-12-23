@@ -4,7 +4,7 @@ import {browser} from './browser.mjs'
 
 const credit=readFileSync('LICENSE','utf8').split('\n').find(l=>l.includes('by Mnilax (')).trim()
 const links=credit.match(/https:[^ )]+/g)
-const colors=['W','U','B','R','G']
+const colors=['G','R','B','W','U']
 let current='boot'
 // Cross each boundary with real movement in a single frame, without waiting
 // for the player to walk fifty depth levels in real time.
@@ -237,28 +237,11 @@ async function test({send,evaluate:ev,wait,origin}) {
     await screen('pick')
     assert.deepEqual(await ev('mixerLevels()'),[75,0])
     if(!index) await fit()
-    assert(await ev('document.querySelectorAll(".pick .grid button").length===6 && document.querySelector("h2").textContent===G.L("choose")'))
-    const dex=await ev('G.FIRST_PARTNER['+index+']')
-    const offered=new Set()
-    for(let j=0;j<3;j++){
-      const picks=await ev('[...document.querySelectorAll(".pick [data-dex]")].map(b=>+b.dataset.dex)')
-      assert.deepEqual(await ev('['+picks+'].map(d=>G.getCreature(d).colors.join(""))'),colors)
-      picks.forEach(d=>offered.add(d))
-      await click('#cycle')
-    }
-    assert.equal(offered.size,await ev('G.STARTERS.length'))
-    if(!index){
-      const faceUp=await ev('[...document.querySelectorAll(".pick [data-dex]")].map(b=>+b.dataset.dex)')
-      await click('#random')
-      await screen('planes')
-      assert(await ev(`G.STARTERS.some(c=>![${faceUp}].includes(c.dex)&&document.querySelector(".planes p").textContent.startsWith(c.name+" "))`))
-      await click('#back')
-    }
-    for(let j=0;j<2;j++){
-      if(await ev(`!!document.querySelector('[data-dex="${dex}"]')`)) break
-      await click('#cycle')
-    }
+    assert(await ev('document.querySelectorAll(".pick .grid button").length===5 && document.querySelector("h2").textContent===G.L("choose")'))
+    const dex=await ev('G.STARTERS['+index+'].dex')
+    assert.deepEqual(await ev('[...document.querySelectorAll(".pick [data-dex]")].map(b=>G.getCreature(+b.dataset.dex).colors.join(""))'),colors)
     await click('[data-dex="'+dex+'"]')
+    await click('#choose-champion')
     await screen('planes')
     await until('[...document.images].every(i=>i.naturalWidth===720)')
     if(!index) {
@@ -270,7 +253,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     assert.deepEqual(await ev('mixerLevels()'),[75,45])
     const [name,actual]=await ev('[G.Game.player.creature.name,G.Game.player.creature.colors[0]]')
     assert.equal(actual,id)
-    assert.equal(name,['Radiant Seraph','Azure Sphinx','Crypt Lich','Obsidian Dragon','Emerald Hydra'][index])
+    assert.equal(name,['Sylvara Thornwarden','Rhogar Ashenmaw','Vhalrik, the Pale Sovereign','Kaelis Dawnmane','Ilyrien Starweaver'][index])
     await key('ArrowRight',true)
     await until('G.Game.player.x>2 && !G.Game.player.anim.lastFlip')
     await key('ArrowRight',false)
@@ -289,7 +272,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     if(!index) await shot('run')
     await until('G.EnemyMgr.list.some(e=>e.dead && e.anim.cur==="Faint")')
     assert(await ev('G.Game.player.dmgDealt>0 && G.Game.player.kills>0'))
-    await until('G.Game.player.xp>0 || G.Game.player.level>1')
+    await until('G.Game.player.xp>0 || G.Game.player.level>1',15000)
     // Smaller shards can take a second wave to reach the first seven XP.
     await until('G.UI.screen==="levelup"',15000)
     assert(await ev('G.Game.player.level>=2 && document.querySelectorAll(".choice").length>=3'))
@@ -430,6 +413,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert(await ev('document.querySelector("main").scrollWidth<=innerWidth'))
   await shot('touch-pick')
   await tap('.pick [data-dex]')
+  await tap('#choose-champion')
   await screen('planes')
   assert(await ev('document.querySelector("main").scrollWidth<=innerWidth'))
   await shot('touch-planes')

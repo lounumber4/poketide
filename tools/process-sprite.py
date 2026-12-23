@@ -689,7 +689,8 @@ def process(c, args):
     body = downsample(src, limit, exposure, highlight)
     energy = (*ImageColor.getrgb(ENERGY[previous.get("palette", "C")]), 255)
     rim = (*(round(v*.59+35) for v in energy[:3]), 255)
-    head = bust(src, options["portraitBox"], highlight)
+    champion = "signature" in c
+    head = downsample(src, 90, exposure, highlight) if champion else bust(src, options["portraitBox"], highlight)
     colors = palette_for([body, head], options["paletteSize"])
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
     if details:
@@ -697,9 +698,11 @@ def process(c, args):
         amber = min(colors, key=lambda p: abs(255-p[0])+abs(164-p[1])+p[2])
         accents(base, details.get("body", []), energy, rim, (*amber, 255))
         accents(face, details.get("portrait", []), energy, rim, (*amber, 255))
-    portrait = Image.new("RGBA", (40, 40))
-    portrait.paste(face, ((40-face.width)//2, (40-face.height)//2))
-    ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
+    side = 96 if champion else 40
+    portrait = Image.new("RGBA", (side, side))
+    portrait.paste(face, ((side-face.width)//2, (side-face.height)//2))
+    if not champion:
+        ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
     actions = animate(base, c["hovering"], energy, motion, options.get("strideRange"),
                       options.get("neckSplits"), options.get("bow"), options.get("legSplits"), options.get("flare"))
     sheets, meta = bake(actions, frame)
@@ -727,6 +730,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, nargs="?", help="defaults to art-raw/<slug>.png")
     group = parser.add_mutually_exclusive_group(required=True)
+    parser.add_argument("--champions", action="store_true", help="use the starting champion catalog")
     group.add_argument("--dex", type=int)
     group.add_argument("--all-bespoke", action="store_true")
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
@@ -751,7 +755,7 @@ def main():
     args = parser.parse_args()
     if args.all_bespoke and args.input:
         parser.error("Batch mode reads one art-raw file per creature.")
-    path = Path("content/creatures.json")
+    path = Path("content/champions.json" if args.champions else "content/creatures.json")
     cast = json.loads(path.read_text(encoding="utf8"))
     selected = [c for c in cast if (c["art"]["source"] == "bespoke" if args.all_bespoke else c["dex"] == args.dex)]
     if not selected and args.dex is not None:

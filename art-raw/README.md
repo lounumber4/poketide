@@ -2,6 +2,18 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## ManaTide 2.0 · Five starting champions
+
+The built-in Codex image generator produced one transparent pose per champion. Each pose supplies the 96×96 selection portrait and five action strips. The [champion recipes](../content/champions.json) specify the palette, exposure and animation options. Each set uses 32 opaque colours with a one-pixel outline. The [asset hashes](../assets/provenance-bespoke.json) cover the original image, prompt and six outputs.
+
+|ID|Source|Prompt|Baked art|
+|---:|---|---|---|
+|1001|[Sylvara Thornwarden](sylvara.png)|[Elf Warden](sylvara.prompt.txt)|[Portrait and strips](../assets/creatures/1001/)|
+|1002|[Rhogar Ashenmaw](rhogar.png)|[Dragonkin](rhogar.prompt.txt)|[Portrait and strips](../assets/creatures/1002/)|
+|1003|[Vhalrik, the Pale Sovereign](vhalrik.png)|[Lich Lord](vhalrik.prompt.txt)|[Portrait and strips](../assets/creatures/1003/)|
+|1004|[Kaelis Dawnmane](kaelis.png)|[Catfolk Paladin](kaelis.prompt.txt)|[Portrait and strips](../assets/creatures/1004/)|
+|1005|[Ilyrien Starweaver](ilyrien.png)|[Wizard](ilyrien.prompt.txt)|[Portrait and strips](../assets/creatures/1005/)|
+
 ## Wave 8 · Colorless complete
 
 On 22 December 2026 I finished the five standalone Colorless creatures. The [roster](../docs/art/m2-wave8-colorless.png) shows the final group. The [tracker](batch-status.json) now covers 114 bespoke creatures and zero placeholders. The [manifest](manifest.json) records ten requests to the built-in image_gen tool. Five returned an image, one per creature. I accepted all five without a quality retry. Each name links to the original PNG and each title to its exact prompt.

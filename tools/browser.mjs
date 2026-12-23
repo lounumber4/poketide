@@ -19,7 +19,7 @@ export async function browser(run,{signedOut=false,host='manatide.localhost'}={}
   const server=await serve(0,api)
   const origin='http://'+host+':'+server.address().port
   let socket,send
-  const child=spawn(exe,['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,
+  const child=spawn(exe,['--headless=new','--mute-audio','--remote-debugging-port=0','--user-data-dir='+profile,
     '--no-first-run','--disable-default-apps','--no-default-browser-check','--disable-background-networking',
     '--disable-component-update','--disable-sync','--disable-extensions','--disable-gpu',
     '--host-resolver-rules=MAP manatide.test 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost, EXCLUDE manatide.localhost','about:blank'],

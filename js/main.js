@@ -180,14 +180,14 @@ G.UI = (() => {
     },'sign-out')
     p.prepend(bar)
     const cast=element('div',p,null,'cast')
-    for(const id of G.FIRST_PARTNER) portrait(cast,G.getCreature(id))
+    for(const c of G.STARTERS) portrait(cast,c)
     button(p,'Begin a run',pick,'play','primary')
     const nav=element('nav',p)
     for(const [id,fn] of Object.entries({best,summon,sanctum,missions,settings,credits:()=>credits.showModal()}))
       icon(button(nav,G.L(id),fn,id),id)
     const progress=element('div',p,null,'progress')
     balance(progress)
-    element('span',progress,save.owned.length+' / '+G.DEX.length+' Champions · '+(save.stats.runs||0)+' Runs')
+    element('span',progress,G.DEX.filter(c=>save.owned.includes(c.dex)).length+' / '+G.DEX.length+' Champions · '+(save.stats.runs||0)+' Runs')
   }
   function champion(parent,c,fn,still=false) {
     const b=fn?button(parent,null,fn):element('article',parent)
@@ -234,24 +234,60 @@ G.UI = (() => {
       element('span',row,G.Keywords.traits[k].summary)
     }
   }
-  function pick(offsets=G.STARTER_POOLS.map(pool=>G.U.randInt(0,pool.length-1))) {
+  function pick(selected=G.STARTERS[0]) {
     const p=page('pick',G.L(save.owned.length?'pick':'choose'))
-    button(p,'Cycle starters',()=>pick(offsets.map(i=>i+1)),'cycle')
-    const grid=element('div',p,null,'grid')
-    const ids=G.STARTER_POOLS.map((pool,i)=>pool[offsets[i]%pool.length])
-    for(const id of ids) champion(grid,G.getCreature(id),()=>planes(id))
-    const random=button(grid,'Draw lots',()=>planes(G.U.pick(G.STARTERS.filter(c=>!ids.includes(c.dex))).dex),'random')
-    element('span',random,'Choose a different starter at random')
-    const owned=save.owned.filter(id=>!ids.includes(id)&&G.getCreature(id))
-    if(owned.length){
-      element('h3',p,'Allied champions')
-      const extra=element('div',p,null,'grid')
-      for(const id of owned) champion(extra,G.getCreature(id),()=>planes(id),true)
+    const grid=element('div',p,null,'grid lineup')
+    grid.setAttribute('role','group')
+    grid.setAttribute('aria-label','Champions')
+    const detail=element('div',p,null,'profile')
+    detail.setAttribute('aria-live','polite')
+    const choose=button(p,'Choose plane',()=>planes(selected.dex),'choose-champion','primary')
+    const cards=G.STARTERS.map(c=>{
+      const mana=color(c.colors[0])
+      const b=button(grid,null,()=>select(c))
+      b.dataset.dex=c.dex
+      b.setAttribute('aria-label',c.name+' · '+mana.name+' · '+c.archetype)
+      b.style.setProperty('--ink',mana.palette.primary)
+      const label=element('small',b,mana.glyph+' ')
+      element('span',label,c.colors.map(id=>color(id).name).join(' / '))
+      const img=element('img',b,null,'portrait')
+      img.alt=c.name
+      img.src=G.Sprites.portraitSrc(c.dex)
+      element('strong',b,c.name)
+      element('span',b,c.archetype)
+      return b
+    })
+    function select(c) {
+      selected=c
+      cards.forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.dex)===c.dex))
+      detail.replaceChildren()
+      detail.style.setProperty('--ink',color(c.colors[0]).palette.primary)
+      const story=element('div',detail,null,'story')
+      const head=element('div',story,null,'profile-head')
+      const hero=element('img',head)
+      hero.src=G.Sprites.portraitSrc(c.dex)
+      hero.alt=''
+      const title=element('div',head)
+      element('small',title,color(c.colors[0]).name+' · '+c.archetype)
+      element('strong',title,c.name)
+      element('b',title,c.title)
+      element('p',story,c.flavor)
+      const ability=element('div',detail,null,'signature')
+      element('small',ability,'✦ '+c.signature.name)
+      element('p',ability,c.signature.desc)
+      const stats=element('div',ability,null,'badges')
+      for(const [label,value] of [['HP',c.hp],['Speed',c.spd],['Attack',c.atk+'×']]) {
+        const badge=element('span',stats,label+' ')
+        element('b',badge,value)
+      }
+      element('b',ability,c.identity)
+      choose.setAttribute('aria-label','Choose plane for '+c.name)
     }
-    element('p',p,G.L('hint'))
+    select(selected)
+    element('p',p,G.L('hint'),'pick-hint')
   }
   function planes(id) {
-    const p=page('planes',G.L('plane'),pick)
+    const p=page('planes',G.L('plane'),()=>pick(G.STARTERS.find(c=>c.dex===id)))
     element('p',p,G.getCreature(id).name+' · Survive the final wave at 15 minutes.')
     const grid=element('div',p,null,'grid')
     G.Regions.ALL.forEach((plane,i)=>{
@@ -636,7 +672,8 @@ G.UI = (() => {
     const p=game.player
     const box=$('.vitals')
     const title=p.creature.name+' · Lv '+p.level
-    const stats='♥ '+Math.ceil(p.hp)+' / '+p.maxHp+' · '+G.U.mmss(game.st.time)+' · '+p.kills+' foes'
+    const extra=p.souls?' · '+p.souls+(p.souls===1?' soul':' souls'):''
+    const stats='♥ '+Math.ceil(p.hp)+' / '+p.maxHp+' · '+G.U.mmss(game.st.time)+' · '+p.kills+(p.kills===1?' foe':' foes')+extra
     if(box.firstChild.textContent!==title) box.firstChild.textContent=title
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
     box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
@@ -670,7 +707,10 @@ G.UI = (() => {
     const details=element('div',columns,null,'loadout')
     details.style.setProperty('--ink',color(pl.creature.colors[0]).palette.primary)
     element('strong',details,pl.creature.name+' · Lv '+pl.level)
-    traits(details,pl.creature)
+    if(pl.creature.signature) {
+      element('small',details,pl.creature.identity)
+      element('span',details,pl.creature.signature.desc)
+    } else traits(details,pl.creature)
     element('small',details,plane.blessing.name,'blessing')
     element('span',details,plane.blessing.desc)
     element('small',details,'Spells')
@@ -800,9 +840,16 @@ G.UI = (() => {
   return {auth,menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
     depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
 })()
-if(G.DevMode.enabled) G.DevPanel.mount()
-window.addEventListener('popstate',G.DevMode.checkLocation)
+G.DevMode.checkLocation()
+for(const event of ['popstate','pageshow','focus'])
+  window.addEventListener(event,G.DevMode.checkLocation)
+document.addEventListener('visibilitychange',G.DevMode.checkLocation)
 window.navigation?.addEventListener('currententrychange',G.DevMode.checkLocation)
+// Some browsers don't emit currententrychange for pushState/replaceState.
+// Also repair detached controls in a long-running, continuously focused tab.
+setInterval(()=>{
+  if(G.DevMode.enabled || location.search.includes('dev')) G.DevMode.checkLocation()
+},1000)
 const restoring=G.Auth.restore()
 if(G.DevMode.enabled) G.UI.menu()
 else if(G.Auth.isSignedIn()) {

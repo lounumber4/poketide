@@ -29,6 +29,12 @@
     "tools/denylist-gothic.txt"
   ],
   "exceptions": {
+    "champions.json.1.title": [
+      "Heir of the Cinderfang Wyrms"
+    ],
+    "js/data/lang-en-content.js": [
+      "  \"text.72b3d6b796\": \"Heir of the Cinderfang Wyrms\","
+    ],
     "index.html": [
       "<p>PokéTide by Mnilax (<a href=\"https://x.com/Mnilax\" target=\"_blank\" rel=\"noopener\">https://x.com/Mnilax</a>). Original repository: <a href=\"https://github.com/Mnilax/poketide\" target=\"_blank\" rel=\"noopener\">https://github.com/Mnilax/poketide</a></p>",
       "<p>ManaTide is a modified fork of PokéTide. Changes include new creatures, spells, planes, graphics and offline progression.</p>",

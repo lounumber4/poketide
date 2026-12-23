@@ -28,6 +28,7 @@ export function load(){
   }
   const {colors,guilds}=read('colors'), creatures=read('creatures'), spells=read('spells')
   const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes'), bosses=read('bosses')
+  const champions=read('champions')
   const {planes,startOpen,unlockLevels,waves}=world
   function require(ok,file,id,field) {
     if(!ok) throw Error('content/'+file+'.json ['+id+'] invalid or missing '+field)
@@ -38,7 +39,7 @@ export function load(){
     for(const [index,x] of rows.entries()){
       const key=x.id??x.dex
       const check=(ok,field)=>require(ok,file,key??index,field)
-      check(!keys.has(key) && (file==='colors'?ids.includes(key):['creatures','bosses'].includes(file)?int(key,1,2147483647):slug(key)),'unique id or dex')
+      check(!keys.has(key) && (file==='colors'?ids.includes(key):['creatures','champions','bosses'].includes(file)?int(key,1,2147483647):slug(key)),'unique id or dex')
       check(text(x.name)&&!names.has(x.name.toLowerCase()),'unique name')
       keys.add(key);names.add(x.name.toLowerCase())
       validate(x,check,index)
@@ -230,5 +231,20 @@ export function load(){
     check(icons.includes(u.icon),'icon')
     check(text(u.unit)&&positive(u.base)&&u.grow>=1&&int(u.max,1,100),'unit / price / max')
   })
-  return {colors,guilds,creatures,spells,artifacts,upgrades,world,bosses}
+  const shapes={longbow:['size','speed'],breath:['arc','burn'],scythe:['arc','drain'],lunge:['width'],channel:['slow']}
+  rows('champions',champions,(c,check)=>{
+    check(int(c.dex,1000,2147483647)&&!creatures.some(x=>x.dex===c.dex),'reserved champion ID')
+    check(slug(c.slug)&&[c.title,c.flavor,c.archetype,c.identity].every(text),'profile')
+    check(c.colors.length===1&&ids.slice(0,5).includes(c.colors[0]),'mono color')
+    check(['hp','spd','atk'].every(k=>positive(c.stats[k])),'stats')
+    check(Object.entries(c.bonuses).every(([k,v])=>['range','contactLess','dmg'].includes(k)&&positive(v)),'bonuses')
+    const m=c.signature
+    check(slug(m.id)&&text(m.name)&&text(m.desc)&&Object.hasOwn(shapes,m.kind),'signature')
+    check(['cd','dmg','range',...shapes[m.kind]].every(k=>positive(m.params[k])),'signature parameters')
+    check(c.art.source==='bespoke'&&c.art.palette===c.colors[0]&&c.art.options.outline,'art')
+  })
+  require(champions.length===5&&unique(champions.map(c=>c.colors.join('')))&&
+    unique(champions.map(c=>c.signature.kind))&&unique([...spells,...champions.map(c=>c.signature)].map(m=>m.id)),
+    'champions','root','five colors and distinct signatures')
+  return {colors,guilds,creatures,champions,spells,artifacts,upgrades,world,bosses}
 }

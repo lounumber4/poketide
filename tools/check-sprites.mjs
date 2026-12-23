@@ -48,9 +48,10 @@ export function dimensions(file) {
 export function validate(dex,meta) {
   for(const variant of meta.sh?['','s/']:['']){
     const path='assets/creatures/'+dex+'/'+variant
-    assert.deepEqual(dimensions(path+'portrait.png'),[40,40],path+'portrait')
+    const side=meta.portraitSize??40
+    assert.deepEqual(dimensions(path+'portrait.png'),[side,side],path+'portrait')
     const colors=new Set(),limit=meta.paletteSize??64
-    pixels(path+'portrait.png',40,40,1,1,colors,limit)
+    pixels(path+'portrait.png',side,side,1,1,colors,limit)
     const sheets=variant?meta.sa||meta.a:meta.a
     assert(sheets.Idle||sheets.Walk,path+' needs Idle or Walk')
     for(const [anim,m] of Object.entries(sheets)){

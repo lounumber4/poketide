@@ -7,7 +7,7 @@ const ref=process.argv.includes('--baseline')?'3ad5da5d':null
 const read=file=>ref?execFileSync('git',['show',ref+':'+file],{encoding:'utf8',maxBuffer:8<<20}):readFileSync(file,'utf8')
 const G={},math=Object.create(Math),canvas={getContext:()=>({})}
 const doc={documentElement:{lang:'en'},querySelector:()=>canvas}
-for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"]+)"/g)) {
+for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+)/g)) {
   if(['js/core/input.js','js/main.js','js/core/auth.js'].includes(file)) continue
   compileFunction(read(file),['G','Math','document'],{filename:file})(G,math,doc)
 }
@@ -16,7 +16,7 @@ const maxed=Object.fromEntries(G.Upgrades.LIST.map(u=>[u.id,u.max]))
 const live=()=>!!game.st.landing || G.EnemyMgr.list.some(e=>e.boss&&!e.dead)
 function run(i) {
   const startSeed=20001+i, veteran=i%4>=2, push=!!(i%2)
-  const dex=G.STARTERS[Math.floor(i/4)].dex,plane=G.Regions.ALL[i%5]
+  const dex=(G.LEGACY_STARTERS??G.STARTERS)[Math.floor(i/4)].dex,plane=G.Regions.ALL[i%5]
   let seed=startSeed
   math.random=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
   G.DB.replace({...G.DB.defaults(),levels:veteran?{...maxed}:{}})

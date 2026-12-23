@@ -20,6 +20,8 @@ function check(path, s, display=false) {
   }
 }
 function visit(path, x) {
+  // Match the entire approved value at its exact JSON path, as for source lines.
+  if (allow.exceptions[path]?.includes(x)) return
   if (typeof x === 'string') check(path, x, /\.(name|title)$/.test(path))
   else if (x && typeof x === 'object') {
     for (const [k, v] of Object.entries(x)) visit(path + '.' + k, v)

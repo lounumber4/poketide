@@ -10,7 +10,8 @@ G.Player = class {
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
       chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
-    this.chain=G.EVOLUTIONS[dex]
+    this.guardTime=this.souls=0
+    this.chain=G.EVOLUTIONS[dex]??[dex]
     this.form(dex)
     this.moves=[G.Moves.instance(this.creature.starterSpell)]
     const extra=G.Moves.poolFor(this.creature).find(m=>m.id!==this.moves[0].id)
@@ -20,7 +21,7 @@ G.Player = class {
     this.dex=dex
     this.creature=G.getCreature(dex)
     this.anim=new G.Sprites.Animator(dex,1,G.DB.save.foil.includes(dex))
-    this.mods.keywords=G.Keywords.bonuses(this.creature)
+    this.mods.keywords=this.creature.bonuses??G.Keywords.bonuses(this.creature)
     this.hover=this.creature.hovering || !!this.mods.keywords.flight
     this.bodyH=G.Sprites.bodyHeight(dex)
     G.RunItems.rebuild(this)
@@ -86,6 +87,7 @@ G.Player = class {
   }
   hurt(n,source,origin=source) {
     if(this.invuln>0 || this.dead) return false
+    if(G.Signatures.block(this)) return false
     if(Math.random()<this.S.dodge) {
       if(G.FX.callout(this.x,this.y-this.bodyH,'DODGE','#beffc1')) G.Audio.keyword('dodge')
       return false
@@ -150,7 +152,9 @@ G.Player = class {
     this.anim.loop(dx||dy?'Walk':'Idle')
     if(dx||dy) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(dy,dx))
     const x=this.x,y=this.y
-    G.World.move(this,(step*dx+this.vx+(terrain?.x??0))*dt,(step*dy+this.vy+(terrain?.y??0))*dt)
+    if(this.creature.signature) G.Signatures.step(this,dt,dx,dy)
+    if(this.cast?.m.kind!=='lunge')
+      G.World.move(this,(step*dx+this.vx+(terrain?.x??0))*dt,(step*dy+this.vy+(terrain?.y??0))*dt)
     this.motion={x:(this.x-x)/(dt||1),y:(this.y-y)/(dt||1)}
     this.vx*=Math.exp(-7*dt); this.vy*=Math.exp(-7*dt)
     this.anim.update(dt)

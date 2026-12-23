@@ -10,6 +10,9 @@ G.Input = (() => {
   window.addEventListener('keyup',e=>keys.delete(e.code))
   window.addEventListener('blur',()=>{ reset(); if(G.Game?.active) G.UI.pause() })
   field.onpointerdown=e=>{
+    // A fullscreen canvas also hosts the Dev Mode popover. Capturing a
+    // control's pointer here would redirect its release to the field.
+    if(e.target!==field) return
     field.setPointerCapture(e.pointerId)
     drag=[e.clientX,e.clientY]
   }
