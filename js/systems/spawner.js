@@ -2,14 +2,21 @@ G.Spawner = {
   ROLE_CAP:{healer:3,shielder:3,summoner:3},
   // Lock in a non-boss enemy's stats and payout where it enters the world.
   foe(c,x,y,wave){
-    const scale=G.Chests.scaleForDistance(Math.hypot(x,y))
+    const dist=Math.hypot(x,y),scale=G.Chests.scaleForDistance(dist)
+    // Leave the first upgrade within reach. Ease off for slow starts, then
+    // let the existing wave and endless Depth curves take over at five minutes.
+    const t=G.Game.st.time
+    const ramp=G.U.clamp((G.Game.player.level-1-t/22)/3,0,1)
+    const bonus=ramp*Math.max(0,1-t/300)
+    // Moving outward costs more kills than circling near spawn.
+    const payout=bonus*Math.min(1,dist/(4*G.Chests.levelSize))
     const e=new G.Enemy(c,x,y,wave)
     e.elite=scale.eliteChance>0 && Math.random()<scale.eliteChance
-    e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)
+    e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)*(1+2.1*bonus)
     e.damage*=scale.dmgMult*(e.elite?1.2:1)
     e.speed*=scale.spdMult
-    e.xp*=scale.xpMult*(e.elite?2:1)
-    e.goldDrop*=scale.goldMult*(e.elite?2:1)
+    e.xp*=scale.xpMult*(e.elite?2:1)*(1+.65*payout)
+    e.goldDrop*=scale.goldMult*(e.elite?2:1)*(1+.36*payout)
     return e
   },
   spawn(x,y,tier,minor=false){

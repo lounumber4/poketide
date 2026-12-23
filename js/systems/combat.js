@@ -39,12 +39,13 @@ G.Combat = (() => {
     pl.dmgDealt+=dealt
     const steal=m.kind==='dash'?pl.mods.keywords.lifesteal||0:s.lifesteal
     pl.bank=Math.min(pl.maxHp*.08,pl.bank+steal*dealt)
-    G.FX.dmgText(e.x,e.y-e.bodyH,Math.ceil(dealt),crit?tint.crit:'#fff5de',e)
+    const textY=e.boss||e.dead?e.y-e.bodyH:e.barY()-5
+    G.FX.dmgText(e.x,textY,Math.ceil(dealt),crit?tint.crit:'#fff5de',e)
     if(!e.dead || crit) G.FX.sparks(e.x,e.y-e.bodyH*.5,color(m),crit?13:5,crit?240:130)
     G.Audio.hit(m.type,crit)
     if(proc) {
       const label=proc==='crit'?'CRIT!':proc.toUpperCase()
-      if(G.FX.callout(e.x,e.y-e.bodyH,label,tint[proc])) G.Audio.keyword(proc)
+      if(G.FX.callout(e.x,textY,label,tint[proc])) G.Audio.keyword(proc)
     } else if(e.dead && pl.creature.keywords.includes('Trample')) {
       G.FX.callout(e.x,e.y-e.bodyH,'TRAMPLE','#a4fa83')
     }

@@ -475,3 +475,83 @@ for(const [i,slot] of slots.entries()){
   }
 }
 console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chests before victory')
+
+// The opening bonus is fixed at spawn. Keep the first upgrade accessible,
+// including on a slow run where the clock outruns player levels.
+{
+  fixed=.99
+  const p=start(3),st=game.st,d=4*G.Chests.levelSize
+  const z=G.Chests.scaleForDistance(d)
+  close(G.Spawner.spawn(d,0,0,true).hp,16*z.hpMult)
+  st.time=66
+  for(let i=1;i<4;i++) p.levelUp()
+  const wave=G.Spawner.wave(1,st.time)
+  close(G.Spawner.spawn(d,0,1,true).hp,wave.hp*z.hpMult)
+  for(let i=4;i<7;i++) p.levelUp()
+  const normal=G.Spawner.spawn(d,0,1,true)
+  const boost=1-66/300
+  close(normal.hp,wave.hp*z.hpMult*(1+2.1*boost))
+  close(normal.xp,wave.xp*z.xpMult*(1+.65*boost))
+  close(normal.goldDrop,2*z.goldMult*(1+.36*boost))
+  close(normal.damage,wave.dmg*z.dmgMult*1.15)
+  const home=G.Spawner.spawn(0,0,1,true)
+  close(home.goldDrop,2*.65)
+  fixed=.45
+  const tank=G.Spawner.spawn(d,0,1)
+  assert.equal(tank.role,'tank')
+  close(tank.hp,normal.hp*1.4)
+  fixed=0
+  const elite=G.Spawner.spawn(d,0,1,true)
+  close(elite.hp,normal.hp*1.35)
+  close(elite.xp,normal.xp*2)
+  const boss=G.Spawner.boss(G.getCreature(30),d,0,0)
+  close(boss.hp,slots[0].hp*z.bossHpMult)
+  fixed=.99
+  const original=normal.hp
+  st.time=300
+  const late=G.Spawner.spawn(d,0,3,true)
+  close(late.hp,G.Spawner.wave(3,300).hp*z.hpMult)
+  close(late.goldDrop,2*z.goldMult)
+  close(normal.hp,original)
+  const deep=G.Spawner.spawn(d*10,0,3,true)
+  assert(deep.hp>late.hp)
+
+  // Execute a shielded target through the real spell path, then land on
+  // another at full health. Only the spell should award XP, Orbs and a kill.
+  G.EnemyMgr.list=[normal]
+  normal.x=75
+  normal.shield=2
+  p.S.execute=1
+  G.Combat.tick(1/60,p,st.time)
+  assert(normal.dead && normal.hp===0 && p.kills===1)
+  close(st.drops[0].value,normal.xp)
+  close(p.gold+p.earned,normal.goldDrop*p.S.gold/1.5)
+  G.EnemyMgr.list.push(elite)
+  elite.shield=2
+  G.BossCombat.land({x:d,y:0,r:150},boss,p)
+  assert(elite.dead && elite.hp===0 && p.kills===1 && st.drops.length===1)
+  close(p.gold+p.earned,normal.goldDrop*p.S.gold/1.5)
+}
+{
+  const p=start(),e=unit(12,150,0,100)
+  const rects=[]
+  const ctx={fillRect(x,y,w,h){rects.push([this.fillStyle,w,h])}}
+  e.hurt(20)
+  e.hurt(30)
+  assert(e.flash>0 && e.hp===50 && e.trailHp===100)
+  e.drawHealth(ctx,0)
+  assert(rects.some(([color,w])=>color==='#fff3ce' && w===46))
+  assert(rects.some(([color,w,h])=>color==='#f34c65' && w===23 && h===8))
+  G.DB.save.settings.reduceMotion=true
+  rects.length=0
+  e.drawHealth(ctx,0)
+  assert(!rects.some(([color])=>color==='#fff3ce'||color==='#fff9df'))
+  G.DB.save.settings.reduceMotion=false
+  frames(4,(_,dt)=>e.update(dt,p))
+  close(e.trailHp,100)
+  frames(6,(_,dt)=>e.update(dt,p))
+  assert(e.trailHp>e.hp && e.trailHp<100)
+  frames(20,(_,dt)=>e.update(dt,p))
+  close(e.trailHp,e.hp)
+}
+console.log('PASS enemy HP | opening curve, payouts, endless growth, execute, landing, trail and reduced motion')
