@@ -79,7 +79,6 @@ G.Spawner = {
     return e
   },
   update(dt,pl,st) {
-    if (!(dt > 0)) return;
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
     G.Formations.update(dt,pl,st,tier)
     G.Tactics.fields(dt,pl,st)
