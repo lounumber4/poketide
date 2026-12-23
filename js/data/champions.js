@@ -798,7 +798,7 @@ G.Champions = [
       ],
       "evolution": {
         "name": G.L('text.eec7504d3e'),
-        "desc": G.L('text.0ceaab8c71')
+        "desc": G.L('text.6666b2cc4a')
       },
       "branches": [
         {

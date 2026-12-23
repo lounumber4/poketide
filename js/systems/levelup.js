@@ -96,6 +96,7 @@ G.LevelUp = (() => {
         m.evolved=pl.tierFlash=true
         m.name=evo.name
         m.dmg*=1.2
+        if(m.kind==='channel') m.range*=1.5
         m._eff=null
         G.FX.ascend(pl.x,pl.y,'EVOLVED!')
         G.Audio.ascend()

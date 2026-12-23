@@ -728,7 +728,7 @@ G.I18n.register('en', {
   "text.351fec0363": "Reef Necromancer",
   "text.70027f5ada": "Reefcrest Elemental",
   "text.4f15611e7f": "Reefthorn Kraken",
-  "text.0ceaab8c71": "Refract into three frost beams that freeze at full charge.",
+  "text.6666b2cc4a": "Refract into three beams with 50% more reach. Freeze foes at full charge.",
   "text.506eb98f49": "Regeneration",
   "text.efb1089873": "Requiem of the Unburied",
   "text.d3caeda3a7": "Rest at the Crossroads",
