@@ -279,6 +279,7 @@ G.Signatures = (() => {
   function lunge(p,s,hit) {
     if(s.time<.1) return false
     const {path,m}=s
+    const hitsBefore=s.hit.size
     // Retrace each leg to the original guard point, including around obstacles.
     const progress=(s.time-.1)/.18
     if(!s.returning) {
@@ -311,14 +312,15 @@ G.Signatures = (() => {
       p.x=G.U.lerp(from.x,to.x,pos-i)
       p.y=G.U.lerp(from.y,to.y,pos-i)
       if(pos===0) {
-        if(m.evolved) {
-          p.sunShield=.48
-          weapon().ring(p.x,p.y-24,16,48,'#ffe697',.48,4)
+        if(m.evolved && path.length>2) {
+          p.sunShield=.2
+          weapon().ring(p.x,p.y-24,16,48,'#ffe697',p.sunShield,4)
         }
         return true
       }
     }
-    p.invuln=Math.max(p.invuln,.06)
+    // Evolved lunges refresh protection only on frames that hit a new foe.
+    if(!m.evolved || s.hit.size>hitsBefore) p.invuln=Math.max(p.invuln,.06)
     return false
   }
   function channel(p,s,hit) {
