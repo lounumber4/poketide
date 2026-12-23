@@ -241,10 +241,19 @@ export function load(){
     const m=c.signature
     check(slug(m.id)&&text(m.name)&&text(m.desc)&&Object.hasOwn(shapes,m.kind),'signature')
     check(['cd','dmg','range',...shapes[m.kind]].every(k=>positive(m.params[k])),'signature parameters')
+    check(m.tiers?.length===3 && m.tiers.every(t=>text(t.desc)),'milestones')
+    check([m.evolution,c.ultimate].every(a=>text(a?.name)&&text(a.desc)),'evolution and ultimate')
+    check(m.branches?.length===2 && m.branches.every(b=>text(b.name)&&text(b.desc)&&text(b.t)&&
+      Object.entries(b.mods).every(([k,v])=>positive(m.params[k])&&positive(v)) &&
+      Object.keys(b.mods).length>=2),'branch modifiers')
+    check(c.relics?.length===2 && c.relics.every(r=>slug(r.id)&&text(r.name)&&text(r.desc)&&
+      Object.entries(r.stats).every(([k,v])=>[...statKeys,'range','burnPower','slowPower'].includes(k)&&positive(v))),
+      'paired and secondary relics')
     check(c.art.source==='bespoke'&&c.art.palette===c.colors[0]&&c.art.options.outline,'art')
   })
   require(champions.length===5&&unique(champions.map(c=>c.colors.join('')))&&
     unique(champions.map(c=>c.signature.kind))&&unique([...spells,...champions.map(c=>c.signature)].map(m=>m.id)),
     'champions','root','five colors and distinct signatures')
+  require(unique([...artifacts,...champions.flatMap(c=>c.relics)].map(r=>r.id)),'champions','root','unique relics')
   return {colors,guilds,creatures,champions,spells,artifacts,upgrades,world,bosses}
 }

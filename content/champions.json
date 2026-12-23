@@ -29,7 +29,43 @@
         "range": 420,
         "size": 6,
         "speed": 630
-      }
+      },
+      "tiers": [
+        {
+          "desc": "One piercing arrow"
+        },
+        {
+          "desc": "Arrows split in two on hit"
+        },
+        {
+          "desc": "Every fifth shot fires a rooting briar volley"
+        }
+      ],
+      "evolution": {
+        "name": "Heartseeker Bow",
+        "desc": "Arrows curve toward foes and leave vines that root pursuers."
+      },
+      "branches": [
+        {
+          "name": "Reed String",
+          "desc": "Quick shots",
+          "t": "−25% cooldown · −30% width",
+          "mods": {
+            "cd": 0.75,
+            "size": 0.7
+          }
+        },
+        {
+          "name": "Ironwood Stave",
+          "desc": "Heavy arrows",
+          "t": "+40% width & damage · +20% cooldown",
+          "mods": {
+            "size": 1.4,
+            "dmg": 1.4,
+            "cd": 1.2
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -133,6 +169,28 @@
           "ay": 45
         }
       }
+    },
+    "relics": [
+      {
+        "id": "heartwood-seed",
+        "name": "Heartwood Seed",
+        "desc": "+15% reach for longer shots.",
+        "stats": {
+          "range": 0.15
+        }
+      },
+      {
+        "id": "falcon-feather",
+        "name": "Falcon Feather",
+        "desc": "+8% critical chance while hunting.",
+        "stats": {
+          "crit": 0.08
+        }
+      }
+    ],
+    "ultimate": {
+      "name": "Thorn Enclosure",
+      "desc": "Thorns strike nearby foes and root them for 2s."
     }
   },
   {
@@ -166,7 +224,42 @@
         "range": 155,
         "arc": 1.25,
         "burn": 1
-      }
+      },
+      "tiers": [
+        {
+          "desc": "Short cone of fire"
+        },
+        {
+          "desc": "Wider cone leaves burning ground"
+        },
+        {
+          "desc": "Charge up for a longer blast"
+        }
+      ],
+      "evolution": {
+        "name": "Worldfire Maw",
+        "desc": "Sweep fire across a wide arc and leave searing magma trails."
+      },
+      "branches": [
+        {
+          "name": "Bellows",
+          "desc": "Broader flames",
+          "t": "+35% arc · −15% reach",
+          "mods": {
+            "arc": 1.35,
+            "range": 0.85
+          }
+        },
+        {
+          "name": "Furnace Jet",
+          "desc": "Long jets",
+          "t": "+35% reach · −20% arc",
+          "mods": {
+            "range": 1.35,
+            "arc": 0.8
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -267,6 +360,28 @@
           "ay": 45
         }
       }
+    },
+    "relics": [
+      {
+        "id": "kiln-scale",
+        "name": "Kiln Scale",
+        "desc": "Burns deal 20% more damage.",
+        "stats": {
+          "burnPower": 0.2
+        }
+      },
+      {
+        "id": "smoke-buckle",
+        "name": "Smoke Buckle",
+        "desc": "Take 15% less contact damage.",
+        "stats": {
+          "contactLess": 0.15
+        }
+      }
+    ],
+    "ultimate": {
+      "name": "Craterfall",
+      "desc": "Three fiery impacts engulf the nearest foe and its pack."
     }
   },
   {
@@ -289,7 +404,7 @@
     "signature": {
       "id": "vhalrik-scythe",
       "name": "Hollow Reaping",
-      "desc": "Sweeps a wide arc ahead, draining life from each foe. Every kill adds a soul to your orbit.",
+      "desc": "Sweeps a wide arc ahead, draining life from each foe. Harvest souls with every kill.",
       "kind": "scythe",
       "params": {
         "dmg": 42,
@@ -298,7 +413,42 @@
         "arc": 2.85,
         "drain": 1.35,
         "knock": 65
-      }
+      },
+      "tiers": [
+        {
+          "desc": "Life-draining sweep"
+        },
+        {
+          "desc": "Kills raise orbiting soul wisps"
+        },
+        {
+          "desc": "Six souls burst into a bone nova"
+        }
+      ],
+      "evolution": {
+        "name": "Reaper's Covenant",
+        "desc": "Throw a spectral blade. Returning souls explode around you."
+      },
+      "branches": [
+        {
+          "name": "Grave Feast",
+          "desc": "Deeper drain",
+          "t": "+75% healing per hit · −15% reach",
+          "mods": {
+            "drain": 1.75,
+            "range": 0.85
+          }
+        },
+        {
+          "name": "Royal Reach",
+          "desc": "Longer sweeps",
+          "t": "+30% reach · −40% healing per hit",
+          "mods": {
+            "range": 1.3,
+            "drain": 0.6
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -395,6 +545,28 @@
           "ay": 53
         }
       }
+    },
+    "relics": [
+      {
+        "id": "hollow-signet",
+        "name": "Hollow Signet",
+        "desc": "+10% damage to reap foes sooner.",
+        "stats": {
+          "dmg": 0.1
+        }
+      },
+      {
+        "id": "ossuary-key",
+        "name": "Ossuary Key",
+        "desc": "+8 armor against incoming hits.",
+        "stats": {
+          "armor": 8
+        }
+      }
+    ],
+    "ultimate": {
+      "name": "Tithe of Kings",
+      "desc": "Drain nearby foes for 4 HP each."
     }
   },
   {
@@ -425,7 +597,42 @@
         "range": 172,
         "width": 44,
         "knock": 35
-      }
+      },
+      "tiers": [
+        {
+          "desc": "Short spear lunge"
+        },
+        {
+          "desc": "Dashes leave a damaging light trail"
+        },
+        {
+          "desc": "Every third lunge ends in a circular slash"
+        }
+      ],
+      "evolution": {
+        "name": "Oath of the Rising Sun",
+        "desc": "Chain to a second foe and gain a brief shield."
+      },
+      "branches": [
+        {
+          "name": "Needlepoint",
+          "desc": "Rapid thrusts",
+          "t": "−25% cooldown · −30% width",
+          "mods": {
+            "cd": 0.75,
+            "width": 0.7
+          }
+        },
+        {
+          "name": "Sun Banner",
+          "desc": "Wide charges",
+          "t": "+70% width · +12% cooldown",
+          "mods": {
+            "width": 1.7,
+            "cd": 1.12
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -525,6 +732,28 @@
           "ay": 53
         }
       }
+    },
+    "relics": [
+      {
+        "id": "dawn-clasp",
+        "name": "Dawn Clasp",
+        "desc": "+20% area widens your lunge.",
+        "stats": {
+          "area": 0.2
+        }
+      },
+      {
+        "id": "pilgrim-seal",
+        "name": "Pilgrim Seal",
+        "desc": "+18 max HP to withstand hits.",
+        "stats": {
+          "hp": 18
+        }
+      }
+    ],
+    "ultimate": {
+      "name": "Daybreak Aegis",
+      "desc": "A blast of sunlight strikes foes and shields you for 2s."
     }
   },
   {
@@ -554,7 +783,43 @@
         "cd": 1.55,
         "range": 330,
         "slow": 0.65
-      }
+      },
+      "tiers": [
+        {
+          "desc": "One ramping beam"
+        },
+        {
+          "desc": "Beam forks to a second foe"
+        },
+        {
+          "desc": "Full charge freezes the target"
+        }
+      ],
+      "evolution": {
+        "name": "Prism of the Still Tide",
+        "desc": "Refract into three frost beams that freeze at full charge."
+      },
+      "branches": [
+        {
+          "name": "Near Focus",
+          "desc": "Faster channel",
+          "t": "−20% cooldown · −20% reach",
+          "mods": {
+            "cd": 0.8,
+            "range": 0.8
+          }
+        },
+        {
+          "name": "Far Focus",
+          "desc": "Long channel",
+          "t": "+30% reach & damage · +18% cooldown",
+          "mods": {
+            "range": 1.3,
+            "dmg": 1.3,
+            "cd": 1.18
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -654,6 +919,28 @@
           "ay": 45
         }
       }
+    },
+    "relics": [
+      {
+        "id": "still-lens",
+        "name": "Still Lens",
+        "desc": "+12% cast speed for a faster ramp.",
+        "stats": {
+          "atkSpd": 0.12
+        }
+      },
+      {
+        "id": "glacial-veil",
+        "name": "Glacial Veil",
+        "desc": "Chill slows foes 20% more.",
+        "stats": {
+          "slowPower": 0.2
+        }
+      }
+    ],
+    "ultimate": {
+      "name": "Winter Solstice",
+      "desc": "Shatter the air and freeze nearby foes for 2s."
     }
   }
 ]

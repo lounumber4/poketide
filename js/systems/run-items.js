@@ -18,10 +18,19 @@ G.RunItems = (() => {
 
   const unlocked = (save, it) => !it.locked || !!(save && save.itemsUnlocked && save.itemsUnlocked[it.id]);
   const archived = (save, id) => !!(save && Array.isArray(save.archive) && save.archive.includes(id));
-  const atCap = (pl, it) => (pl.items[it.id] || 0) >= it.max || pl.itemState?.claimed?.has(it.id);
+  function canAdd(pl,it) {
+    if(!it || (it.owner && it.owner!==pl.dex) || pl.itemState?.claimed?.has(it.id)) return false
+    const n=pl.items[it.id]||0
+    if(n || !pl.creature?.signature) return n<it.max
+    // Keep a socket for the matching relic so an early purchase can't block evolution.
+    const reserved=!it.paired && !pl.items[pl.creature.relics[0].id]
+    return Object.keys(pl.items).length<(reserved?3:4)
+  }
 
   function pool(pl, save) {
-    return G.Items.LIST.filter(it => unlocked(save, it) && !archived(save, it.id) && !atCap(pl, it));
+    const own=(pl.creature?.relics||[]).map(r=>G.Items.BY[r.id])
+    return G.Items.LIST.concat(own).filter(it => unlocked(save, it) && !archived(save, it.id) && canAdd(pl,it) &&
+      !(pl.creature?.signature && it.hook==='unripe'));
   }
 
   function roll(pl, n, opts = {}) {
@@ -74,7 +83,7 @@ G.RunItems = (() => {
 
   function add(pl, id) {
     const it = G.Items.BY[id];
-    if (!it || atCap(pl, it)) return false;
+    if (!canAdd(pl,it)) return false;
     pl.items[id] = (pl.items[id] || 0) + 1;
     // A spent revive leaves inventory, but its acquisition still counts this run.
     if (it.oncePerRun) (pl.itemState.claimed ??= new Set()).add(id);
@@ -175,5 +184,5 @@ G.RunItems = (() => {
 
   function superK(pl, k) { const n = pl.stacks(hooks.superDmg.id); return k > 1 && n ? 1 + hooks.superDmg.superDmg * n : 1; }
 
-  return { BASE, weights, rollRarity, pool, roll, add, rebuild, onHurt, onLethal, tick, onKill, superK, itemHit, unlocked, archived };
+  return { BASE, weights, rollRarity, pool, roll, canAdd, add, rebuild, onHurt, onLethal, tick, onKill, superK, itemHit, unlocked, archived };
 })();

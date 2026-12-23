@@ -95,8 +95,9 @@ G.Game = (() => {
     }
     st.releasingXp=false
     if(!st.rewards.length) return false
+    const evolution=G.LevelUp.evolution(pl,st)
     st.slain=st.rewards.shift()
-    G.UI.shop(true)
+    G.UI.shop(true,null,evolution)
     return true
   }
   function tick(dt,axis) {

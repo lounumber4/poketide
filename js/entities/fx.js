@@ -133,7 +133,7 @@ G.FX = (() => {
   }
   function callout(x,y,label,color) {
     if(clock<cooldown.get(label)) return false
-    const major=label==='ASCENDED!' || label==='PHASE II'
+    const major=label==='ASCENDED!' || label==='EVOLVED!' || label==='PHASE II'
     if(labels.length>=6) {
       if(!major) return false
       labels.shift()
@@ -163,11 +163,11 @@ G.FX = (() => {
     const k=power*Math.cos(age*70)
     return [ux*k,uy*k]
   }
-  function ascend(x,y) {
+  function ascend(x,y,label='ASCENDED!') {
     const gold='#ffda74'
     ring(procs,x,y,22,reduced()?80:166,gold,.62,5)
     sparks(x,y-34,gold,28,345)
-    callout(x,y-85,'ASCENDED!',gold)
+    callout(x,y-85,label,gold)
     shake(4,.35,-1)
     if(!reduced()) flash=.22
   }

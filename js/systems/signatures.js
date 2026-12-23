@@ -5,6 +5,147 @@ G.Signatures = (() => {
   const angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)
   const dist=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y)
   const within=(p,a,r)=>({x:p.x+Math.cos(a)*r,y:p.y+Math.sin(a)*r})
+  const near=(p,r)=>G.EnemyMgr.queryCircle(p.x,p.y,r)
+  const inside=(p,e,a,arc)=>Math.cos(angle(p,e)-a)>=Math.cos(arc/2)
+  const weapon=()=>G.FX.weapon(true)
+  function control(e,key,duration) {
+    // Boss patterns, including committed dashes and punish windows, keep their clocks.
+    if(!e.boss) e[key]=Math.max(e[key],duration)
+  }
+  function trail(p,kind,life,shape) {
+    const f={kind,life,next:.22,...shape}
+    p.trails.push(f)
+    return f
+  }
+  function tickTrails(p,dt,hit) {
+    for(let i=p.trails.length-1;i>=0;i--) {
+      const f=p.trails[i]
+      f.life-=dt
+      if(f.life<=0) {p.trails.splice(i,1);continue}
+      if((f.next-=dt)>0) continue
+      f.next+=f.kind==='vine'?.12:.36
+      for(const e of G.EnemyMgr.list) {
+        if(e.dead) continue
+        if(f.path) {
+          if(!f.path.some((q,j)=>j && G.Combat.segment(f.path[j-1],q,e,f.width))) continue
+        } else if(dist(f,e)>f.m.range+e.r || !inside(f,e,f.a,f.m.arc)) continue
+        if(f.kind==='vine') control(e,'root',.42)
+        else hit(p,e,f.m,f.kind==='light'?.19:.48)
+      }
+    }
+  }
+  function onKill(p,e) {
+    const u=p.ultimate
+    u.charge=Math.min(u.cost,u.charge+1)
+    const m=p.moves[0]
+    if(m.kind!=='scythe') return
+    p.souls++
+    if(m.lvl>=2 && p.wisps.length<6) p.wisps.push({x:e.x,y:e.y})
+  }
+  function burst(p,m,hit,origin,r,dmg,tint) {
+    weapon().ring(origin.x,origin.y-16,10,r,tint,.4,6)
+    for(const e of near(origin,r)) hit(p,e,{...m,dmg,drain:0,knock:0})
+  }
+  function harvest(p,m,dt,hit) {
+    if(m.lvl===1) return
+    // Resolve after kill credit. A nova can earn new wisps without recursing.
+    const n=p.wisps.length
+    if(n===6 && m.lvl===3) {
+      p.wisps.length=0
+      p.souls=0
+      burst(p,m,hit,p,182,m.dmg*.8,'#e7baff')
+      for(let i=0;i<10;i++) {
+        const q=within(p,i*Math.PI/5,175)
+        weapon().line(p.x,p.y-16,q.x,q.y-16,'#fceadc',5)
+      }
+      return
+    }
+    for(let i=0;i<n;i++) {
+      const w=p.wisps[i],q=within(p,G.Game.st.time*2.6+i*2*Math.PI/n,63)
+      w.x=G.U.damp(w.x,q.x,9,dt)
+      w.y=G.U.damp(w.y,q.y,9,dt)
+      for(const e of near(w,9)) {
+        if(e.wispUntil>G.Game.st.time) continue
+        e.wispUntil=G.Game.st.time+.65
+        hit(p,e,{...m,knock:0,drain:0},.22)
+      }
+    }
+  }
+  function ultimate(p,m,dt,hit) {
+    const u=p.ultimate
+    if(u.flare && (u.flare.life-=dt)<=0) u.flare=null
+    if(u.charge<u.cost || u.flare) return
+    const target=nearest(p,245)
+    if(!target) return
+    u.charge=0
+    const center=m.kind==='breath'?target:p
+    const {x,y}=center,tint=G.U.TYPE_COLOR[m.type]
+    const radius=m.kind==='breath'?145:245
+    u.flare={x,y,radius,life:.7}
+    G.Audio.cast(m.type)
+    weapon().ring(x,y-14,8,radius,tint,.6,5)
+    if(m.kind==='lunge') p.invuln=Math.max(p.invuln,2)
+    if(m.kind==='breath') {
+      for(let i=0;i<3;i++) {
+        const q=within(center,i*Math.PI*2/3,53)
+        weapon().line(q.x+42,q.y-180,q.x,q.y-12,'#ff9544',22)
+        burst(p,m,hit,q,92,36,'#ffcf68')
+      }
+      return
+    }
+    for(const e of near(center,radius)) {
+      if(m.kind==='longbow') control(e,'root',2)
+      if(m.kind==='channel') control(e,'freeze',2)
+      if(m.kind==='scythe') {
+        weapon().line(e.x,e.y-20,x,y-28,tint,7)
+        p.heal(4)
+      }
+      hit(p,e,{...m,dmg:72,drain:0,knock:0})
+    }
+  }
+  function arrow(p,m,origin,a,volley,split,exclude) {
+    const {x,y}=origin
+    const life=m.range/m.speed
+    const vine=m.evolved?trail(p,'vine',life+.65,{path:[{x,y}],width:14,next:0}):null
+    G.Projectiles.spawn({m,x,y,vx:m.speed*Math.cos(a),vy:m.speed*Math.sin(a),
+      r:m.size,life,hits:new Set(exclude),pierce:split?0:Infinity,split,volley,vine,homing:m.evolved?2.1:0})
+  }
+  function arrowHit(p,shot,e) {
+    if(shot.volley || shot.vine) control(e,'root',shot.volley?1.5:.5)
+    if(!shot.split) return
+    const a=Math.atan2(shot.vy,shot.vx),m=shot.m
+    for(const d of [-.31,.31]) arrow(p,{...m,dmg:m.dmg*.78,range:m.range*.64},
+      shot,a+d,shot.volley,false,shot.hits)
+  }
+  function breath(p,s,hit) {
+    const {m}=s
+    const delay=m.lvl===3?.42:.12,count=m.evolved?5:3,interval=.36/(count-1)
+    const spread=m.evolved?m.arc*.68:0
+    s.phase=(s.time-delay)/.18
+    s.a=s.aim+spread*(G.U.clamp(s.phase/2,0,1)*2-1)
+    while(s.ticks<count && s.time>=delay+s.ticks*interval) {
+      const a=s.aim+spread*(s.ticks*2/(count-1)-1)
+      for(const e of near(p,m.range))
+        if(inside(p,e,a,m.arc)) hit(p,e,m)
+      if(m.evolved && s.ticks%2===0) {
+        trail(p,'magma',1.35,{path:[{x:p.x,y:p.y},within(p,a,m.range)],width:38,m})
+      } else if(!m.evolved && m.lvl>=2 && s.ticks===count-1) {
+        trail(p,'fire',1.05,{x:p.x,y:p.y,m,a})
+      }
+      s.ticks++
+    }
+    return s.time>=delay+.54
+  }
+  function throwBlade(p,s,hit) {
+    const {m,a}=s,speed=525
+    // Carry the orbiting souls' echoes, plus one from each outbound hit.
+    G.Projectiles.spawn({m:{...m,dmg:m.dmg*.4,drain:0},spectral:true,harvest:p.wisps.length,
+      x:p.x,y:p.y,vx:speed*Math.cos(a),vy:speed*Math.sin(a),r:24,
+      boom:.39,bsp:710,life:3,pierce:Infinity,hits:new Set(),
+      onReturn(owner,blade) {
+        if(blade.harvest) burst(owner,m,hit,owner,132,m.dmg*.24*Math.min(4,blade.harvest),'#c381ff')
+      }})
+  }
   function reach(p,a,limit) {
     if(p.hover) return limit
     let safe=0
@@ -18,6 +159,7 @@ G.Signatures = (() => {
   function step(p,dt,dx,dy) {
     p.steering=dx||dy?Math.atan2(dy,dx):null
     p.guardTime=Math.max(0,p.guardTime-dt)
+    p.sunShield=Math.max(0,p.sunShield-dt)
     if(p.creature.signature.kind!=='channel' || p.guardTime || p.steering==null ||
        p.snag || !nearest(p,72)) return
     const distance=reach(p,p.steering,96)
@@ -31,9 +173,15 @@ G.Signatures = (() => {
     G.FX.ring(p.x,p.y,6,26,'#9dfaff',.24)
   }
   function block(p) {
-    if(p.creature.signature?.kind!=='lunge' || p.guardTime>0) return false
-    p.guardTime=6
-    p.invuln=.35
+    if(p.creature.signature?.kind!=='lunge') return false
+    if(p.sunShield) {
+      p.sunShield=0
+      p.invuln=.12
+    } else {
+      if(p.guardTime>0) return false
+      p.guardTime=6
+      p.invuln=.35
+    }
     G.FX.ring(p.x,p.y-24,16,52,'#fff2a6',.32)
     G.FX.callout(p.x,p.y-p.bodyH,'BLOCK','#ffe49d')
     G.Audio.keyword('ward')
@@ -43,12 +191,14 @@ G.Signatures = (() => {
     const target=nearest(p,m.range)
     if(!target) return
     const a=m.kind==='breath' && p.steering!=null?p.steering:angle(p,target)
-    const cast={m,a,target,x:p.x,y:p.y,time:0,ticks:0,hit:new Set()}
+    const cast={m,a,aim:a,target,x:p.x,y:p.y,time:0,ticks:0,hit:new Set()}
     if(m.kind==='lunge') {
       if(p.snag) return
       cast.length=reach(p,a,Math.min(m.range,dist(p,target)+52))
       if(cast.length<8) return
+      cast.path=[{x:p.x,y:p.y},within(p,a,cast.length)]
     }
+    if(m.lvl===3 && (m.kind==='longbow' || m.kind==='lunge')) cast.number=++p.strikes
     if(!p.anim.busy()) p.anim.play('Attack')
     G.Audio.cast(m.type)
     return cast
@@ -69,23 +219,74 @@ G.Signatures = (() => {
     }
   }
   function lunge(p,s,hit) {
-    if(s.time<.1) return
-    const u=G.U.clamp((s.time-.1)/.36,0,1)
-    const travel=1-Math.abs(1-2*u)
-    const q=within(s,s.a,s.length*travel)
-    if(u<=.5 || !s.returning) {
-      const tip=u>.5?within(s,s.a,s.length):q
+    if(s.time<.1) return false
+    const {path,m}=s
+    // Retrace each leg to the original guard point, including around obstacles.
+    const progress=(s.time-.1)/.18
+    if(!s.returning) {
+      const i=path.length-2,from=path[i],tip=path[i+1]
+      s.leg=from
+      const u=Math.min(1,progress-i)
+      const q={x:G.U.lerp(from.x,tip.x,u),y:G.U.lerp(from.y,tip.y,u)}
       for(const e of G.EnemyMgr.list) {
-        if(e.dead || s.hit.has(e) || !G.Combat.segment(p,tip,e,s.m.width)) continue
+        if(e.dead || s.hit.has(e) || !G.Combat.segment(p,q,e,m.width)) continue
         s.hit.add(e)
-        hit(p,e,s.m)
+        hit(p,e,m)
       }
-      s.returning=u>=.5
+      p.x=q.x;p.y=q.y
+      if(u===1) {
+        if(m.lvl>=2) trail(p,'light',.95,{path:[from,tip],m:{...m,knock:0},width:m.width})
+        const next=m.evolved && !i && G.Projectiles.nearest(G.EnemyMgr.list,p.x,p.y,m.range,s.hit)
+        if(next && reach(p,angle(p,next),dist(p,next))>=dist(p,next)) {
+          s.a=angle(p,next)
+          path.push({x:next.x,y:next.y})
+        } else {
+          s.returning=true
+          if(s.number%3===0) burst(p,m,hit,p,102,m.dmg*.85,'#fff2a4')
+        }
+      }
+    } else {
+      const pos=Math.max(0,2*(path.length-1)-progress)
+      const i=Math.floor(pos),from=path[i],to=path[i+1]
+      s.leg=from
+      s.a=angle(from,to)
+      p.x=G.U.lerp(from.x,to.x,pos-i)
+      p.y=G.U.lerp(from.y,to.y,pos-i)
+      if(pos===0) {
+        if(m.evolved) {
+          p.sunShield=.48
+          weapon().ring(p.x,p.y-24,16,48,'#ffe697',.48,4)
+        }
+        return true
+      }
     }
-    p.x=q.x; p.y=q.y
     p.invuln=Math.max(p.invuln,.06)
+    return false
+  }
+  function channel(p,s,hit) {
+    const {m,target}=s
+    if(target.dead || dist(p,target)>m.range) return false
+    const targets=[target]
+    if(m.lvl>1) {
+      const extra=near(p,m.range).filter(e=>e!==target)
+      const origin=m.evolved?p:target
+      extra.sort((a,b)=>dist(origin,a)-dist(origin,b))
+      targets.push(...extra.slice(0,m.evolved?2:1))
+    }
+    s.targets=targets
+    while(s.ticks<7 && s.time>=.18+s.ticks*.16 && !target.dead) {
+      for(const e of targets) {
+        if(s.ticks===6 && m.lvl===3 && (m.evolved || e===target)) control(e,'freeze',1.25)
+        hit(p,e,m,(1+.35*s.ticks)*(e===target?1:m.evolved?.72:.53))
+      }
+      s.ticks++
+    }
+    return !target.dead && s.time<1.24
   }
   function tick(p,spell,m,dt,hit) {
+    tickTrails(p,dt,hit)
+    ultimate(p,m,dt,hit)
+    if(m.kind==='scythe') harvest(p,m,dt,hit)
     spell.t-=dt
     if(!p.cast) {
       if(spell.t>0) return
@@ -97,39 +298,33 @@ G.Signatures = (() => {
     // Keep the windup and release in proportion when cast speed changes.
     m=s.m
     s.time+=dt*m.def.params.cd/m.cd
-    if(m.kind==='breath' && p.steering!=null) s.a=p.steering
+    if(m.kind==='breath' && p.steering!=null && (!m.evolved || s.time<.42)) s.aim=p.steering
     if(m.kind==='channel') s.a=angle(p,s.target)
     p.anim.dir=G.Sprites.dirFromAngle(s.a)
     switch(m.kind) {
-      case 'longbow':
+      case 'longbow': {
         if(s.time<.12) return
-        G.Projectiles.spawn({m,x:p.x,y:p.y,vx:m.speed*Math.cos(s.a),vy:m.speed*Math.sin(s.a),
-          r:m.size,life:m.range/m.speed,hits:new Set(),pierce:Infinity})
+        const volley=s.number%5===0
+        arrow(p,m,p,s.a,volley,m.lvl>=2)
+        if(volley) for(const a of [-.45,-.22,.22,.45]) arrow(p,m,p,s.a+a,true,false)
         break
+      }
       case 'breath':
-        while(s.ticks<3 && s.time>=.12+s.ticks*.18) {
-          for(const e of G.EnemyMgr.queryCircle(p.x,p.y,m.range))
-            if(Math.cos(angle(p,e)-s.a)>=Math.cos(m.arc/2)) hit(p,e,m)
-          s.ticks++
-        }
-        if(s.time<.66) return
+        if(!breath(p,s,hit)) return
         break
       case 'scythe':
         if(s.time<.5) sweep(p,s,hit)
+        if(m.evolved && s.time>=.4 && !s.thrown) {
+          s.thrown=true
+          throwBlade(p,s,hit)
+        }
         if(s.time<.62) return
         break
       case 'lunge':
-        lunge(p,s,hit)
-        if(s.time<.46) return
+        if(!lunge(p,s,hit)) return
         break
       case 'channel':
-        if(!s.target.dead && dist(p,s.target)<=m.range) {
-          while(s.ticks<7 && s.time>=.18+s.ticks*.16 && !s.target.dead) {
-            hit(p,s.target,m,1+.35*s.ticks)
-            s.ticks++
-          }
-          if(!s.target.dead && s.time<1.24) return
-        }
+        if(channel(p,s,hit)) return
         // A kill frees the staff for the next windup. A broken lock still
         // costs its recovery and neither carries ramp to a fresh target.
         spell.t=s.target.dead?0:Math.min(spell.t,m.cd*.22)
@@ -137,5 +332,5 @@ G.Signatures = (() => {
     }
     p.cast=null
   }
-  return {tick,step,block}
+  return {tick,step,block,onKill,arrowHit}
 })()

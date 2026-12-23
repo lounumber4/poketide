@@ -30,7 +30,43 @@ G.Champions = [
         "range": 420,
         "size": 6,
         "speed": 630
-      }
+      },
+      "tiers": [
+        {
+          "desc": G.L('text.af3eb72a62')
+        },
+        {
+          "desc": G.L('text.f0a1c2dbdc')
+        },
+        {
+          "desc": G.L('text.89d74eca61')
+        }
+      ],
+      "evolution": {
+        "name": G.L('text.21574326f0'),
+        "desc": G.L('text.6dcb988d3a')
+      },
+      "branches": [
+        {
+          "name": G.L('text.9365804597'),
+          "desc": G.L('text.11b4ff72a5'),
+          "t": G.L('text.40e52f6e58'),
+          "mods": {
+            "cd": 0.75,
+            "size": 0.7
+          }
+        },
+        {
+          "name": G.L('text.467d197a50'),
+          "desc": G.L('text.8988cc854e'),
+          "t": G.L('text.1e56c7e671'),
+          "mods": {
+            "size": 1.4,
+            "dmg": 1.4,
+            "cd": 1.2
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -134,6 +170,28 @@ G.Champions = [
           "ay": 45
         }
       }
+    },
+    "relics": [
+      {
+        "id": "heartwood-seed",
+        "name": G.L('text.88eb14a7b0'),
+        "desc": G.L('text.598115c689'),
+        "stats": {
+          "range": 0.15
+        }
+      },
+      {
+        "id": "falcon-feather",
+        "name": G.L('text.351d6b4502'),
+        "desc": G.L('text.41278a3214'),
+        "stats": {
+          "crit": 0.08
+        }
+      }
+    ],
+    "ultimate": {
+      "name": G.L('text.1ef36d9994'),
+      "desc": G.L('text.2a533b9a05')
     }
   },
   {
@@ -167,7 +225,42 @@ G.Champions = [
         "range": 155,
         "arc": 1.25,
         "burn": 1
-      }
+      },
+      "tiers": [
+        {
+          "desc": G.L('text.b249b2693c')
+        },
+        {
+          "desc": G.L('text.b78510c1f0')
+        },
+        {
+          "desc": G.L('text.192159e29e')
+        }
+      ],
+      "evolution": {
+        "name": G.L('text.ea82f5a06c'),
+        "desc": G.L('text.fb1c3e2596')
+      },
+      "branches": [
+        {
+          "name": G.L('text.00c073077b'),
+          "desc": G.L('text.d92caa5ae8'),
+          "t": G.L('text.8aef082043'),
+          "mods": {
+            "arc": 1.35,
+            "range": 0.85
+          }
+        },
+        {
+          "name": G.L('text.96c40d5709'),
+          "desc": G.L('text.2b6a1b3abd'),
+          "t": G.L('text.54f4b22b87'),
+          "mods": {
+            "range": 1.35,
+            "arc": 0.8
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -268,6 +361,28 @@ G.Champions = [
           "ay": 45
         }
       }
+    },
+    "relics": [
+      {
+        "id": "kiln-scale",
+        "name": G.L('text.5836380a95'),
+        "desc": G.L('text.afce6106c2'),
+        "stats": {
+          "burnPower": 0.2
+        }
+      },
+      {
+        "id": "smoke-buckle",
+        "name": G.L('text.998db89595'),
+        "desc": G.L('text.4afc6cfeca'),
+        "stats": {
+          "contactLess": 0.15
+        }
+      }
+    ],
+    "ultimate": {
+      "name": G.L('text.3d96d2a124'),
+      "desc": G.L('text.6848716bf3')
     }
   },
   {
@@ -290,7 +405,7 @@ G.Champions = [
     "signature": {
       "id": "vhalrik-scythe",
       "name": G.L('text.ba7b2d9ca1'),
-      "desc": G.L('text.ffcf5ee0f6'),
+      "desc": G.L('text.91f51149fd'),
       "kind": "scythe",
       "params": {
         "dmg": 42,
@@ -299,7 +414,42 @@ G.Champions = [
         "arc": 2.85,
         "drain": 1.35,
         "knock": 65
-      }
+      },
+      "tiers": [
+        {
+          "desc": G.L('text.bd9f3832d2')
+        },
+        {
+          "desc": G.L('text.a5013ea1bf')
+        },
+        {
+          "desc": G.L('text.19e2d2db08')
+        }
+      ],
+      "evolution": {
+        "name": G.L('text.b3eee14f87'),
+        "desc": G.L('text.e227387584')
+      },
+      "branches": [
+        {
+          "name": G.L('text.4b68c8f32f'),
+          "desc": G.L('text.7f5cb59cd2'),
+          "t": G.L('text.9bab871933'),
+          "mods": {
+            "drain": 1.75,
+            "range": 0.85
+          }
+        },
+        {
+          "name": G.L('text.432f576f10'),
+          "desc": G.L('text.b4e4649297'),
+          "t": G.L('text.633a6a7ed8'),
+          "mods": {
+            "range": 1.3,
+            "drain": 0.6
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -396,6 +546,28 @@ G.Champions = [
           "ay": 53
         }
       }
+    },
+    "relics": [
+      {
+        "id": "hollow-signet",
+        "name": G.L('text.9a8286cc6b'),
+        "desc": G.L('text.a6b09d84f2'),
+        "stats": {
+          "dmg": 0.1
+        }
+      },
+      {
+        "id": "ossuary-key",
+        "name": G.L('text.0184ebb9f1'),
+        "desc": G.L('text.7865ca99bc'),
+        "stats": {
+          "armor": 8
+        }
+      }
+    ],
+    "ultimate": {
+      "name": G.L('text.06379d3a94'),
+      "desc": G.L('text.67760c568d')
     }
   },
   {
@@ -426,7 +598,42 @@ G.Champions = [
         "range": 172,
         "width": 44,
         "knock": 35
-      }
+      },
+      "tiers": [
+        {
+          "desc": G.L('text.fc146d79fe')
+        },
+        {
+          "desc": G.L('text.e4eaf88cb4')
+        },
+        {
+          "desc": G.L('text.bbc0943616')
+        }
+      ],
+      "evolution": {
+        "name": G.L('text.19e29f0c6c'),
+        "desc": G.L('text.8a03bbf91b')
+      },
+      "branches": [
+        {
+          "name": G.L('text.c383d788f3'),
+          "desc": G.L('text.9dcb851601'),
+          "t": G.L('text.40e52f6e58'),
+          "mods": {
+            "cd": 0.75,
+            "width": 0.7
+          }
+        },
+        {
+          "name": G.L('text.0ce604d51f'),
+          "desc": G.L('text.d847f35b41'),
+          "t": G.L('text.b2cbde1ca8'),
+          "mods": {
+            "width": 1.7,
+            "cd": 1.12
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -526,6 +733,28 @@ G.Champions = [
           "ay": 53
         }
       }
+    },
+    "relics": [
+      {
+        "id": "dawn-clasp",
+        "name": G.L('text.3cc475db76'),
+        "desc": G.L('text.8648ae4d67'),
+        "stats": {
+          "area": 0.2
+        }
+      },
+      {
+        "id": "pilgrim-seal",
+        "name": G.L('text.da7134399c'),
+        "desc": G.L('text.01d91b7512'),
+        "stats": {
+          "hp": 18
+        }
+      }
+    ],
+    "ultimate": {
+      "name": G.L('text.3226b0d2a0'),
+      "desc": G.L('text.9bfb5e67cd')
     }
   },
   {
@@ -555,7 +784,43 @@ G.Champions = [
         "cd": 1.55,
         "range": 330,
         "slow": 0.65
-      }
+      },
+      "tiers": [
+        {
+          "desc": G.L('text.ad3f1cff29')
+        },
+        {
+          "desc": G.L('text.a276d1e336')
+        },
+        {
+          "desc": G.L('text.c2d6d87664')
+        }
+      ],
+      "evolution": {
+        "name": G.L('text.eec7504d3e'),
+        "desc": G.L('text.0ceaab8c71')
+      },
+      "branches": [
+        {
+          "name": G.L('text.59539ddf74'),
+          "desc": G.L('text.abab294c42'),
+          "t": G.L('text.5caf85396a'),
+          "mods": {
+            "cd": 0.8,
+            "range": 0.8
+          }
+        },
+        {
+          "name": G.L('text.bc369c0db0'),
+          "desc": G.L('text.75ff7028b7'),
+          "t": G.L('text.01ee77f973'),
+          "mods": {
+            "range": 1.3,
+            "dmg": 1.3,
+            "cd": 1.18
+          }
+        }
+      ]
     },
     "hovering": false,
     "shadow": 2,
@@ -655,6 +920,28 @@ G.Champions = [
           "ay": 45
         }
       }
+    },
+    "relics": [
+      {
+        "id": "still-lens",
+        "name": G.L('text.44dbe57250'),
+        "desc": G.L('text.2499218e5f'),
+        "stats": {
+          "atkSpd": 0.12
+        }
+      },
+      {
+        "id": "glacial-veil",
+        "name": G.L('text.54b7b6b8ed'),
+        "desc": G.L('text.26d44d1c1a'),
+        "stats": {
+          "slowPower": 0.2
+        }
+      }
+    ],
+    "ultimate": {
+      "name": G.L('text.8e33d220b3'),
+      "desc": G.L('text.dac176e415')
     }
   }
 ];

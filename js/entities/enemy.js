@@ -30,7 +30,7 @@ G.Enemy = class {
     this.bodyH=G.Sprites.bodyHeight(c.dex,this.scale)
     this.cool=G.U.rand(1.3,3.4)
     this.cast=tier.cast||3.8
-    this.burn=this.poison=this.slow=this.stun=this.flash=this.shield=this.dot=0
+    this.root=this.freeze=this.burn=this.poison=this.slow=this.stun=this.flash=this.shield=this.dot=0
     this.trailHp=0
     this.vx=this.vy=0
     if(boss && G.Bosses[c.dex]) G.BossCombat.init(this,slot)
@@ -65,7 +65,7 @@ G.Enemy = class {
     if(!credit) return
     const pl=G.Game.player
     pl.kills++
-    if(pl.creature.signature?.kind==='scythe') pl.souls++
+    if(pl.signature) G.Signatures.onKill(pl,this)
     pl.earnGold(this.goldDrop)
     G.Eco.count('totalKills')
     G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})
@@ -115,7 +115,7 @@ G.Enemy = class {
   update(dt,pl) {
     this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
-    for(const key of ['flash','stun','slow','shield','burn','poison']) this[key]=Math.max(0,this[key]-dt)
+    for(const key of ['flash','stun','slow','shield','burn','poison','root','freeze']) this[key]=Math.max(0,this[key]-dt)
     // Hold during the hit flash, then drain a full bar in 0.4 seconds.
     if(!this.flash && this.trailHp>this.hp) this.trailHp=Math.max(this.hp,this.trailHp-dt*this.maxHp*2.5)
     if((this.dot-=dt)<=0) {
@@ -124,6 +124,7 @@ G.Enemy = class {
       if(dmg) pl.dmgDealt+=this.hurt(dmg*Math.sqrt(pl.atk))
       if(this.dead) return
     }
+    if(this.freeze) return
     if(this.signature) G.BossCombat.update(this,pl,dt)
     const dx=pl.x-this.x,dy=pl.y-this.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
     this.anim.dir=G.Sprites.dirFromAngle(a)
@@ -135,7 +136,7 @@ G.Enemy = class {
     // Scale the final steering velocity, including ranged backsteps and boss
     // pursuit. Impulses and timed attacks keep their original paths and clocks.
     speed*=G.DevMode.values.enemySpeed
-    if(this.stun || this.wind>0) speed=0
+    if(this.root || this.stun || this.wind>0) speed=0
     const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
     if((this.cool-=castDt)<=0 && d<(this.signature?390:320)){
       this.cool=this.cast
@@ -145,11 +146,11 @@ G.Enemy = class {
     }
     this.anim.loop(speed?'Walk':'Idle')
     if(this.wind>0 && (this.wind-=dt)<=0) this.rush=.55
-    if(this.rush>0) {
+    if(this.rush>0 && !this.root) {
       this.rush-=dt
       this.x+=dt*this.charge[0]
       this.y+=dt*this.charge[1]
-    } else {
+    } else if(!this.root) {
       const ox=this.x,oy=this.y
       if(!this.signature || (!this.dash && this.lock<=0))
         G.World.move(this,(Math.cos(a)*speed+this.vx)*dt,(Math.sin(a)*speed+this.vy)*dt)

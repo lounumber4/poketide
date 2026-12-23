@@ -7,6 +7,13 @@ G.UI = (() => {
   const capitalize=s=>s[0].toUpperCase()+s.slice(1)
   const rarity=['#d7cebb','#92da96','#80d4ff','#db9fff','#ffc15e']
   const paths={
+    longbow:'M3 3Q21 3 21 21ZM6 18L20 4M14 4H20V10M6 15V18H9',
+    breath:'M12 2C12 9 4 9 4 15A8 8 0 0 0 20 15Q20 10 16 7L15 12Q16 6 12 2ZM12 13Q6 21 12 22Q18 21 12 13Z',
+    scythe:'M4 21L16 3M6 6Q18 1 22 15Q15 8 6 10Z',
+    lunge:'M3 21L14 10M11 9L20 3L15 13ZM5 12L12 19M4 9L15 20',
+    channel:'M12 2V22M3 7L21 17M3 17L21 7M9 4L12 7L15 4M9 20L12 17L15 20M7 9V5M7 9H3M17 15H21M17 15V19',
+    branch:'M12 22V14L4 6M4 11V4H11M12 14L20 6M13 4H20V11',
+    relic:'M3 8L7 3H17L21 8L12 21ZM3 8H21M12 3L8 8L12 21L16 8Z',
     best:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
     summon:'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',
     sanctum:'M2 9L12 3L22 9ZM5 12V18M12 12V18M19 12V18M2 21H22',
@@ -572,6 +579,17 @@ G.UI = (() => {
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
     blessing.title=plane.blessing.desc
+    if(game.player.signature) {
+      const summary=element('div',vitals,null,'build')
+      summary.style.setProperty('--ink',color(game.player.creature.colors[0]).palette.primary)
+      element('div',summary,null,'weapon-name')
+      element('div',summary,null,'pair-state')
+      element('div',summary,null,'slots')
+      if(game.player.tierFlash) {
+        if(!G.Settings.get('reduceMotion')) summary.classList.add('transform')
+        game.player.tierFlash=false
+      }
+    }
     const badge=element('div',hud)
     badge.id='depth-badge'
     badge.setAttribute('role','group')
@@ -672,7 +690,8 @@ G.UI = (() => {
     const p=game.player
     const box=$('.vitals')
     const title=p.creature.name+' · Lv '+p.level
-    const extra=p.souls?' · '+p.souls+(p.souls===1?' soul':' souls'):''
+    const souls=p.moves[0]?.kind==='scythe' && p.moves[0].lvl>=2?p.wisps.length:p.souls
+    const extra=souls?' · '+souls+(souls===1?' soul':' souls'):''
     const stats='♥ '+Math.ceil(p.hp)+' / '+p.maxHp+' · '+G.U.mmss(game.st.time)+' · '+p.kills+(p.kills===1?' foe':' foes')+extra
     if(box.firstChild.textContent!==title) box.firstChild.textContent=title
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
@@ -690,6 +709,13 @@ G.UI = (() => {
       const fill=queued?100:100*bankedXp/(p.need-p.xp)
       bank.style.setProperty('--bank',fill+'%')
     }
+    if(p.signature) {
+      const summary=box.querySelector('.build')
+      const lines=[weaponName(p),pairState(p),slotCount(p)]
+      lines.forEach((line,i)=>{
+        if(summary.children[i].textContent!==line) summary.children[i].textContent=line
+      })
+    }
     depthHud(p)
     const orb=$('#shop'),cost=G.Chests.price(),ready=!locked && p.gold>=cost
     const text=locked?'Soul Orb '+p.gold+'/'+cost+'\nLocked':
@@ -697,6 +723,34 @@ G.UI = (() => {
     if(orb.textContent!==text) orb.textContent=text
     orb.classList.toggle('ready',ready)
     bossHud()
+  }
+  function weaponName(p) {
+    const m=p.moves[0]
+    return (m.evolved?'✦ Evolved':'T'+m.lvl)+' · '+m.name
+  }
+  function pairState(p) {
+    const m=p.moves[0],pair=p.creature.relics[0]
+    if(m.evolved) return pair.name+' · Bound'
+    if(!p.stacks(pair.id)) return 'Seek '+pair.name
+    return pair.name+(m.lvl===3?' · Seek boss chest':' · Paired')
+  }
+  function slotCount(p) {
+    return 'Skills '+(p.moves.length-1)+'/3 · Relics '+Object.keys(p.items).length+
+      '/4 · Ult '+p.ultimate.charge+'/'+p.ultimate.cost
+  }
+  function buildStrip(panel,p) {
+    if(!p.signature) return
+    const box=element('div',panel,null,'build-strip')
+    box.style.setProperty('--ink',color(p.creature.colors[0]).palette.primary)
+    const img=element('img',box)
+    img.alt=p.creature.name
+    img.src=G.Sprites.portraitSrc(p.dex)
+    const current=element('div',box)
+    element('b',current,weaponName(p))
+    element('div',current,pairState(p))
+    const build=element('div',box)
+    element('b',build,slotCount(p))
+    element('div',build,G.Moves.slots.map(k=>k+(p.moves.some(m=>G.Moves.slot(m)===k)?' ✓':' ○')).join('  ·  '))
   }
   function pause() {
     const panel=page('paused',G.L('pause'),null)
@@ -707,15 +761,28 @@ G.UI = (() => {
     const details=element('div',columns,null,'loadout')
     details.style.setProperty('--ink',color(pl.creature.colors[0]).palette.primary)
     element('strong',details,pl.creature.name+' · Lv '+pl.level)
-    if(pl.creature.signature) {
+    if(pl.signature) {
+      const m=pl.moves[0],u=pl.ultimate
       element('small',details,pl.creature.identity)
-      element('span',details,pl.creature.signature.desc)
+      element('small',details,weaponName(pl))
+      element('span',details,m.evolved?m.def.evolution.desc:m.def.tiers[m.lvl-1].desc)
+      if(m.branch) element('span',details,m.branch.name+' · '+m.branch.t)
+      element('span',details,pairState(pl)+(m.evolved?'':' · Tier 3 + paired relic + boss chest → '+m.def.evolution.name))
+      element('small',details,'Ultimate · '+u.name)
+      element('span',details,u.desc+' Auto-cast every '+u.cost+' kills · '+u.charge+' charged.')
+      element('small',details,'Supporting skills · '+(pl.moves.length-1)+'/3')
+      for(const slot of G.Moves.slots) {
+        const skill=pl.moves.find(s=>G.Moves.slot(s)===slot)
+        element('span',details,slot+' · '+(skill?skill.name+(skill.ascended?' ✦':' · Rank '+skill.lvl):'Empty'))
+      }
     } else traits(details,pl.creature)
     element('small',details,plane.blessing.name,'blessing')
     element('span',details,plane.blessing.desc)
-    element('small',details,'Spells')
-    element('span',details,pl.moves.map(m=>m.name+' · '+(m.ascended?'Ascended':'Lv '+m.lvl)).join('  /  '))
-    element('small',details,'Relics')
+    if(!pl.signature) {
+      element('small',details,'Spells')
+      element('span',details,pl.moves.map(m=>m.name+' · '+(m.ascended?'Ascended':'Lv '+m.lvl)).join('  /  '))
+    }
+    element('small',details,'Relics'+(pl.ultimate?' · '+Object.keys(pl.items).length+'/4':''))
     element('span',details,Object.entries(pl.items).map(([id,n])=>G.Items.BY[id].name+' ×'+n).join('  /  ')||'None yet')
     controls(columns)
     button(panel,'End run',()=>game.finish(),'retire')
@@ -740,29 +807,61 @@ G.UI = (() => {
        e.ctrlKey || e.altKey || e.metaKey || credits.open) return
     main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
   })
+  function card(b,row,chest=false) {
+    shortcut(b)
+    const {category,item}=row
+    b.dataset.category=category
+    const hero=game.player.creature
+    const ink=item?rarity[G.Items.RARITIES.indexOf(item.rarity)]:
+      category==='BRANCH'?'#cca4ff':category==='EVOLUTION'?'#ffdb83':row.color?color(row.color).palette.primary:'#eac485'
+    b.style.setProperty('--ink',ink)
+    const tag=(chest && item?item.rarity+' · ':'')+category+(row.label?' · '+row.label:'')
+    element('small',b,tag)
+    if(item) b.title=item.desc
+    if(item && !item.owner) {
+      const glyph=element('img',b)
+      glyph.alt=''
+      glyph.src='assets/items/'+item.id+'.png'
+    } else if(category==='EVOLUTION') {
+      const heroImage=element('img',b,null,'laureate')
+      heroImage.src=G.Sprites.portraitSrc(hero.dex)
+      heroImage.alt=hero.name
+    } else {
+      const mark=element('div',b,null,'sigil')
+      icon(mark,category==='MILESTONE'?hero.signature.kind:category==='BRANCH'?'branch':item?'relic':'summon')
+    }
+    element('strong',b,row.title)
+    const change=element('span',b,null,'change')
+    element('b',change,row.before,'before')
+    element('i',change,' → ')
+    element('b',change,row.after,'after')
+    if(category==='BRANCH') {
+      const trade=element('span',b,null,'trade')
+      const [benefit,cost]=row.hint.split(' · ')
+      element('b',trade,benefit)
+      element('b',trade,'Cost '+cost)
+    } else if(row.hint) element('span',b,row.hint,'trade')
+  }
   function level(choices,banning=false) {
     if(G.BossEncounter.locked(game.st)) return
     choices??=G.LevelUp.offer(game.player)
     const pl=game.player, panel=page('levelup',banning?'Ban a spell':G.L('level',pl.level),null)
+    buildStrip(panel,pl)
     const grid=element('div',panel,null,'grid')
     for(const row of choices) {
       const b=button(grid,null,()=>{
-        if(!panel.isConnected) return
+        if(!panel.isConnected || G.BossEncounter.locked(game.st)) return
         if(banning) {pl.banned.add(row.id); pl.bans--; level()}
         else {row.apply(); resume()}
       },null,'choice')
-      shortcut(b)
       b.disabled=banning&&!row.id
-      if(row.color) b.style.setProperty('--ink',color(row.color).palette.primary)
-      element('small',b,row.label)
-      element('strong',b,row.title)
-      element('span',b,row.desc)
+      card(b,row)
     }
-    if(pl.rerolls) button(panel,'Reroll · '+pl.rerolls,()=>{pl.rerolls--; level()})
+    if(pl.rerolls) button(panel,'Reroll · '+pl.rerolls,()=>{pl.rerolls--; level(G.LevelUp.offer(pl,true))})
     if(pl.skips) button(panel,'Skip · '+pl.skips,()=>{pl.skips--; resume()})
     if(pl.bans && choices.some(c=>c.id)) button(panel,banning?'Cancel':'Ban · '+pl.bans,()=>level(choices,!banning))
   }
-  function shop(free,chest) {
+  function shop(free,chest,evolution) {
     const pl=game.player,st=game.st
     if(!game.active || G.BossEncounter.locked(st) || (!free && !G.Chests.canOpen(chest,pl,st))) return
     const tier=free?{name:'Boss Relic Chest',boost:2,minTier:2,extraChoices:0}:chest.tier
@@ -778,6 +877,15 @@ G.UI = (() => {
       panel.prepend(art)
       G.Audio.bossChest()
     } else G.Audio.chest()
+    if(free && evolution) {
+      main.classList.add('evolution')
+      element('p',panel,st.slain+' defeated · Signature Evolution')
+      const grid=element('div',panel,null,'grid')
+      card(button(grid,null,()=>{
+        if(panel.isConnected && evolution.apply()) resume()
+      }),evolution)
+      return
+    }
     const choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
     if(free) element('p',panel,st.slain+' defeated · Choose one free relic')
     else {
@@ -792,31 +900,26 @@ G.UI = (() => {
         if(tier.bonusGold) element('span',line,pl.goldPayout(tier.bonusGold,1).coins+' Soul Orb rebate','chest-rebate')
       }
     }
+    buildStrip(panel,pl)
     const grid=element('div',panel,null,'grid')
     if(!free && !choices.length) element('p',panel,'No relics available at this tier. Your Soul Orbs are safe.')
     if(free && !choices.length) {
       const reward=100
-      shortcut(button(grid,'No relics available · Take '+pl.goldPayout(reward).coins+' Soul Orbs',()=>{
-        if(!panel.isConnected) return
+      card(button(grid,null,()=>{
+        if(!panel.isConnected || G.BossEncounter.locked(st)) return
         pl.earnGold(reward);resume()
-      }))
+      }),{category:'RELIC',title:'Soul Orb Cache',before:'No relics available',after:'Take '+pl.goldPayout(reward).coins+' Soul Orbs'})
     }
     for(const id of choices){
       const it=G.Items.BY[id]
       const b=button(grid,null,()=>{
-        if(!panel.isConnected || (!free && !G.Chests.claim(chest,pl,st))) return
+        if(!panel.isConnected || G.BossEncounter.locked(st) || !G.RunItems.canAdd(pl,it) ||
+          (!free && !G.Chests.claim(chest,pl,st))) return
         G.RunItems.add(pl,id)
         G.Audio.relic()
         resume()
       })
-      shortcut(b)
-      b.style.setProperty('--ink',rarity[G.Items.RARITIES.indexOf(it.rarity)])
-      element('small',b,it.rarity+' '+it.type)
-      const glyph=element('img',b)
-      glyph.alt=''
-      glyph.src='assets/items/'+it.id+'.png'
-      element('strong',b,it.name)
-      element('span',b,it.desc)
+      card(b,G.LevelUp.relic(pl,it),true)
     }
     button(panel,'Leave',()=>{
       if(!free) chest.cooldown=st.time+1.8

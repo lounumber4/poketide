@@ -201,6 +201,8 @@ G.Combat = (() => {
           p.hitLog.set(e,now+p.rehit)
         } else if(p.hits.has(e)) continue
         else p.hits.add(e)
+        if(p.m.kind==='longbow') G.Signatures.arrowHit(pl,p,e)
+        if(p.spectral && !p.back) p.harvest++
         hit(pl,e,p.m)
         if(!p.orb && p.pierce--<=0){ shots.splice(i,1); break }
       }
@@ -223,6 +225,7 @@ G.Combat = (() => {
     for(const p of G.Projectiles.all()) {
       if(!p.friendly || main(p.m)!==primary) continue
       if(p.m.kind==='longbow') { G.SignatureArt.arrow(c,p); continue }
+      if(p.spectral) { G.SignatureArt.spectral(c,p); continue }
       const key=p.m.type
       G.VFX.draw(c,({w:'star',u:'drop',b:'shadow',r:'fire',g:'leaf',c:'shard'})[key],key,p.x,p.y-14,
         {scale:p.r/8,angle:Math.atan2(p.vy,p.vx),frame:Math.floor(p.t*10)})

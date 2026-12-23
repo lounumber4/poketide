@@ -10,12 +10,18 @@ G.Player = class {
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
       chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
-    this.guardTime=this.souls=0
+    this.guardTime=this.sunShield=this.souls=0
     this.chain=G.EVOLUTIONS[dex]??[dex]
     this.form(dex)
     this.moves=[G.Moves.instance(this.creature.starterSpell)]
+    if(this.creature.signature) {
+      this.ultimate={...this.creature.ultimate,charge:0,cost:24}
+      this.wisps=[]
+      this.trails=[]
+      this.strikes=0
+    }
     const extra=G.Moves.poolFor(this.creature).find(m=>m.id!==this.moves[0].id)
-    if(perks.startMoves>1 && extra) this.moves.push(G.Moves.instance(extra.id))
+    if(perks.startMoves>1 && extra) G.Moves.learn(this,extra)
   }
   form(dex) {
     this.dex=dex
@@ -38,6 +44,10 @@ G.Player = class {
     this.earned=carry
   }
   stacks(id) { return this.items[id]||0 }
+  get signature() {
+    const first=this.moves[0]
+    return first?.def.tiers?first:null
+  }
   refreshStats() {
     const s=this.S=G.Stats.total(this.mods)
     s.armor*=this.armorK

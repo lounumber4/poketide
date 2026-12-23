@@ -68,13 +68,17 @@ G.Projectiles = (() => {
           const [dx, dy] = G.U.norm(o.x - p.x, o.y - p.y);
           p.vx = G.U.damp(p.vx, dx * p.bsp, 7, dt);
           p.vy = G.U.damp(p.vy, dy * p.bsp, 7, dt);
-          if (G.U.dist2(p.x, p.y, o.x, o.y) < (o.r + 8) ** 2) { list.splice(i, 1); continue; }
+          if (G.U.dist2(p.x, p.y, o.x, o.y) < (o.r + 8) ** 2) {
+            list.splice(i, 1);
+            p.onReturn?.(o,p);
+            continue;
+          }
         }
       }
 
       // Homing gradually bends velocity toward the nearest enemy.
       if (p.homing > 0 && p.friendly) {
-        const tg = nearest(enemies, p.x, p.y, 340);
+        const tg = nearest(enemies, p.x, p.y, 340,p.hits);
         if (tg) {
           const [dx, dy] = G.U.norm(tg.x - p.x, tg.y - p.y);
           const sp = Math.hypot(p.vx, p.vy);
@@ -85,14 +89,18 @@ G.Projectiles = (() => {
 
       p.x += p.vx * dt;
       p.y += p.vy * dt;
+      if(p.vine) {
+        const path=p.vine.path,last=path.at(-1);
+        if(G.U.dist2(last.x,last.y,p.x,p.y)>24**2) path.push({x:p.x,y:p.y});
+      }
 
     }
   }
 
-  function nearest(enemies, x, y, maxDist) {
+  function nearest(enemies, x, y, maxDist, exclude) {
     let best = null, bd = maxDist * maxDist;
     for (const e of enemies) {
-      if (e.dead) continue;
+      if (e.dead || exclude?.has(e)) continue;
       const d = G.U.dist2(x, y, e.x, e.y);
       if (d < bd) { bd = d; best = e; }
     }

@@ -359,6 +359,61 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 .boss-loot h2{color:#ffdf8f;margin-bottom:4px}
 .boss-loot .prize{width:156px;display:block;margin:auto}
 .boss-loot .grid button{background:linear-gradient(#472e53,#161222);border-color:#d9a6fb}
+.build{border-top:1px solid #ffffff24;padding-top:5px;margin-top:6px;font-weight:700;line-height:1.35;font-size:.91em}
+.weapon-name{color:var(--ink)}
+.pair-state{color:var(--gold)}
+.slots{font-variant-numeric:tabular-nums}
+.build.transform .weapon-name{animation:tier-flash .7s ease-out}
+@keyframes tier-flash{from{color:white;text-shadow:0 0 12px var(--ink);background:#ffffff30}}
+.build-strip{
+ display:flex;gap:15px;align-items:center;text-align:left;font-size:.94rem;color:#d6cdda;
+ padding:10px 18px;border-block:1px solid #eac48542;background:#0f0c168c;line-height:1.5
+}
+.build-strip b{color:var(--ink);font-weight:850}
+.build-strip>div:last-child{margin-left:auto;text-align:right}
+.build-strip>div:last-child b{color:#f1ddbc}
+.build-strip img{width:52px;height:52px;border:1px solid var(--ink);background:#181427}
+.levelup section{max-width:1060px}
+.levelup h2{font-size:clamp(2rem,4vw,2.8rem)}
+.levelup .choice::after{display:none}
+.levelup .grid .choice{justify-content:flex-start;padding:20px 14px;gap:15px}
+.levelup .grid .choice small{padding-inline:25px}
+@media(min-width:1024px) and (min-height:521px){
+ .levelup .grid .choice small{font-size:.84rem;padding-inline:12px;letter-spacing:.04em}
+ .levelup .grid .choice strong{display:grid;align-items:center;min-height:2.28em}
+ .levelup .grid .choice .trade{min-height:3.6em;display:grid;align-items:center}
+}
+.grid .sigil{
+ display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--ink);
+ background:radial-gradient(color-mix(in srgb,var(--ink) 20%,#0d0a15),#100f19);
+ box-shadow:0 0 0 3px #100e18,0 0 0 4px color-mix(in srgb,var(--ink) 30%,transparent),0 0 22px #0a091475
+}
+.sigil svg{stroke:var(--ink);width:60%;height:60%;stroke-width:1.5}
+.grid .change{color:#ded6db;font-size:1rem;line-height:1.3}
+.change i{font:700 1rem Text;color:var(--ink)}
+.change .before{font-weight:500}
+.change .after{color:#fff9ed;font-weight:800}
+.levelup .grid .change,.evolution .grid .change{display:grid;gap:5px;text-wrap:balance}
+.levelup .change i,.evolution .change i{justify-self:center;transform:rotate(90deg);line-height:1.45}
+.grid .trade{
+ margin-top:auto;border-top:1px solid color-mix(in srgb,var(--ink) 32%,transparent);width:100%;padding-top:11px;
+ font-weight:800;color:var(--ink);text-wrap:balance
+}
+.grid [data-category="BRANCH"] .trade b{color:#b2edb5;display:block;font-weight:800}
+.grid [data-category="BRANCH"] .trade b+b{color:#ffca93}
+.relics .grid button[data-category]{justify-content:flex-start}
+.relics .grid small{letter-spacing:.04em}
+.relics.evolution section{max-width:650px;padding:20px 36px}
+.evolution .grid button[data-category]{
+ padding:20px 25px;border:2px solid #fed582;align-items:center;gap:15px;
+ background:radial-gradient(ellipse 55% 79% at 50% 20%,#95644655,transparent),linear-gradient(155deg,#352339,#171121 74%);
+ box-shadow:var(--edge),0 0 23px #ffcb5426
+}
+.evolution .grid .laureate{width:96px;filter:drop-shadow(0 0 15px #ffc86466)}
+.evolution .grid button strong{font-size:2.05rem;color:#ffe39a}
+.evolution .grid .change{font-size:1.08rem}
+.evolution .grid .trade{font-size:1.1rem}
+.evolution .grid .trade::before,.evolution .grid .trade::after{content:'✦';margin-inline:10px}
 @media(max-width:580px){.boss-loot .prize{width:108px}}
 @media(max-height:520px) and (min-width:640px){
  .boss-loot .prize{width:76px;position:absolute;left:7px;top:7px}
@@ -663,4 +718,64 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 }
 @media(max-height:580px){
  #dev-panel,#hud:has(.boss-hud)~#dev-layer #dev-panel{bottom:var(--safe-bottom);max-height:calc(100dvh - var(--safe-bottom) - max(12px,env(safe-area-inset-top)))}
+}
+
+/* Compact rewards retain the complete change, including the paired relic hint. */
+@media(max-width:640px){
+ .levelup{padding:10px 3vw}
+ .levelup h2{margin-bottom:10px}
+ .build-strip{font-size:.79rem;gap:8px;line-height:1.32;flex-wrap:wrap;padding:6px 9px}
+ .build-strip img{width:38px;height:38px}
+ .build-strip>div:last-child{text-align:center;width:100%;margin:0}
+ .build-strip>div:last-child div{display:none}
+ .levelup .grid{grid-template-columns:minmax(0,1fr);margin:12px 0 6px;gap:10px}
+ .levelup .grid .choice{
+  display:grid;grid-template-columns:40px minmax(0,1fr);text-align:left;
+  padding:12px;min-height:125px;gap:3px 10px
+ }
+ .grid .sigil{width:34px;height:34px;grid-row:1/3;justify-self:center}
+ .levelup .grid .choice small{padding:0 28px 0 0;align-self:end;font-size:.79rem}
+ .levelup .grid .choice strong{align-self:start;font-size:1.27rem}
+ .levelup .grid kbd{left:auto;right:10px;top:8px;font-size:.83rem}
+ .levelup .grid .change,.levelup .grid .trade,.relics .trade{display:block;grid-column:1/-1;text-wrap:pretty;margin-top:4px;font-size:.9rem}
+ .levelup .grid .trade,.relics .trade{padding-top:6px;font-size:.85rem}
+ .levelup .grid [data-category="BRANCH"] .trade b{display:inline}
+ .grid [data-category="BRANCH"] .trade b+b::before{content:' · '}
+ .levelup .grid:has(.choice:nth-child(4)) .choice{padding:9px 12px;min-height:115px}
+ body:has(#dev-dock) .levelup .grid:has(.choice:nth-child(4)) .choice{min-height:103px;padding-block:7px;gap:1px 10px}
+ .levelup section>button{margin:5px 3px 0;padding:7px 10px;font-size:.89rem}
+ .relics .grid .change{font-size:.8rem}
+ .relics .build-strip{justify-content:center;font-size:.73rem;padding:4px;gap:1px}
+ .relics .build-strip img{display:none}
+ .relics .build-strip>div:first-of-type{text-align:center}
+ .relics .build-strip b,.relics .build-strip b+div{display:inline}
+ .relics .build-strip b+div::before{content:' · '}
+ .relics .build-strip>div:last-child div{display:none}
+ .relics .grid .trade{margin:0;padding:1px 0 0;font-size:.77rem}
+ .relics .grid:has(button:nth-child(5)) button{padding:5px 10px;min-height:70px}
+ .relics.evolution section{padding:16px}
+ .relics.evolution .grid button[data-category]{display:flex;text-align:center;padding:20px 12px}
+ .relics.evolution .grid small{padding:0}
+ .relics.evolution .grid button strong{font-size:1.75rem}
+ .relics.evolution .grid .change{font-size:1rem}
+ .relics.evolution .grid .trade{font-size:.9rem;margin-top:8px;padding-top:12px}
+}
+@media(max-height:520px) and (min-width:640px){
+ .build-strip{justify-content:center;font-size:.75rem;padding:4px}
+ .build-strip img,.build-strip>div:last-child div{display:none}
+ .build-strip>div:first-of-type{display:flex;gap:12px}
+ .levelup .grid .choice{padding:10px;gap:6px}
+ .levelup .grid .choice small{padding:0 0 0 22px}
+ .levelup .grid kbd{font-size:.75rem;padding:1px 3px}
+ .grid .sigil{width:28px;height:28px}
+ .grid .trade{padding-top:4px;font-size:.75rem}
+ .levelup .grid .change{display:block;font-size:.78rem}
+ .relics .grid .change{font-size:.72rem}
+ .relics .prize{display:none}
+ .relics .grid:has(button:nth-child(5)) button{gap:1px 4px}
+ .relics:has(.grid button:nth-child(5)) .build-strip{display:none}
+ .relics.evolution section{padding:12px}
+ .relics.evolution .grid button[data-category]{padding:8px;gap:5px}
+ .relics.evolution .grid .laureate{width:54px}
+ .relics.evolution .grid .change{display:block;font-size:.95rem}
 }

@@ -24,6 +24,7 @@ G.SignatureArt = (() => {
   function arrow(c,p) {
     c.save()
     c.translate(p.x,p.y-29); c.rotate(Math.atan2(p.vy,p.vx))
+    c.scale(p.volley?.76:1,p.r/6)
     const length=Math.min(178,p.t*p.m.speed)
     taper(c,-length,0,10,'#61ff7470')
     taper(c,-length,0,4,'#caff7f')
@@ -42,10 +43,10 @@ G.SignatureArt = (() => {
   }
   function flame(c,s) {
     const {range,arc:spread}=s.m
-    const phase=(s.time-.12)/.18
+    const phase=s.phase
     if(phase<0) {
-      arc(c,'#ffce66',3,30+phase*12,-spread/2,spread/2)
-      star(c,32,0,9,'#fff3ca')
+      arc(c,'#ffce66',3,30-phase*14,-spread/2,spread/2)
+      star(c,32,0,s.m.lvl===3?24+phase*8:9,'#fff3ca')
       return
     }
     const beat=phase%1
@@ -91,7 +92,8 @@ G.SignatureArt = (() => {
     star(c,r-16,0,19,'#ffffff')
   }
   function lance(c,s,p) {
-    const d=Math.hypot(p.x-s.x,p.y-s.y)
+    const origin=s.leg||s
+    const d=Math.hypot(p.x-origin.x,p.y-origin.y)
     if(s.time<.1) {
       for(const y of [-1,1]) line(c,'#ffeb91b0',2,18,y*s.m.width/2,s.length,y*s.m.width/2)
       return
@@ -109,17 +111,18 @@ G.SignatureArt = (() => {
     shape(c,'#fffbe0',[[tip+25,0],[tip-9,10],[tip-4,0],[tip-9,-10]])
     star(c,tip-17,0,19,'#fffbaa')
   }
-  function beam(c,s,p) {
-    const width=4+s.ticks*1.6
+  function beam(c,s,p,target) {
+    const width=(4+s.ticks*1.6)*(target===s.target?1:.66)
     // Bridge the raised staff orb to the victim's torso, even as they move.
-    const hand=Math.cos(s.a)<0?-27:27
-    const dx=s.target.x-p.x-hand,dy=s.target.y-p.y+34
-    c.translate(hand,-34)
+    const fork=!s.m.evolved && target!==s.target
+    const x=fork?s.target.x-p.x:Math.cos(s.a)<0?-27:27,y=fork?0:-34
+    const dx=target.x-p.x-x,dy=target.y-p.y-y
+    c.translate(x,y)
     c.rotate(Math.atan2(dy,dx))
     const span=Math.hypot(dx,dy)
     if(!s.ticks) {line(c,'#bde6ff',2,0,0,span,0);star(c,0,0,12,'#a3fbff');return}
     line(c,'#335aff77',width*2.3,0,0,span,0)
-    line(c,'#35caff',width,0,0,span,0)
+    line(c,s.m.evolved?'#70f5fa':'#35caff',width,0,0,span,0)
     line(c,'#efffff',width*.48,0,0,span,0)
     for(let i=0;i<6;i++) {
       const u=(i/6+s.time*1.6)%1
@@ -136,24 +139,105 @@ G.SignatureArt = (() => {
       c.restore()
     }
   }
+  function spectral(c,p) {
+    c.save()
+    c.translate(p.x,p.y-24)
+    c.rotate(p.t*10)
+    arc(c,'#b953ff80',16,25,0,5)
+    arc(c,'#e2bbff',6,28,0,4)
+    shape(c,'#fff1fe',[[23,-3],[32,-2],[28,18],[10,27],[19,15]])
+    star(c,0,0,12,'#ffffff')
+    for(let i=0;i<Math.min(6,p.harvest);i++) {
+      c.rotate(tau/6)
+      star(c,0,37,6,'#c990ff')
+    }
+    c.restore()
+  }
+  function ground(c,f) {
+    c.save()
+    c.globalAlpha*=.7*Math.min(1,f.life/.28)
+    if(f.kind==='fire') {
+      c.translate(f.x,f.y); c.rotate(f.a)
+      const r=f.m.range,a=f.m.arc/2
+      c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-a,a);c.closePath()
+      c.fillStyle='#f471185e';c.fill()
+      for(let i=0;i<16;i++) {
+        const d=r*(.38+.56*((7*i)%13)/13),t=a*(i/8-1)
+        star(c,d*Math.cos(t),d*Math.sin(t),5+3*Math.sin(f.life*10+i),'#ffc459')
+      }
+    } else {
+      const vine=f.kind==='vine',sun=f.kind==='light'
+      const color=vine?'#b8ff68':sun?'#ffe475':'#ff8924'
+      for(let i=1;i<f.path.length;i++) {
+        const {x,y}=f.path[i-1],q=f.path[i]
+        line(c,vine?'#135535':sun?'#ffc83466':'#b03910a6',vine?6:f.width,x,y,q.x,q.y)
+        line(c,color,vine?2:6,x,y,q.x,q.y)
+        if(vine) {
+          const d=i%2===0?1:-1
+          shape(c,color,[[x-4,y],[x+7,y-11*d],[x+4,y-2*d]])
+        } else {
+          for(let j=1;j<=8;j++) {
+            const dx=G.U.lerp(x,q.x,j/9),dy=G.U.lerp(y,q.y,j/9)
+            star(c,dx,dy+Math.sin(j*4+f.life*5)*9,sun?7:11,sun?'#fffdeb':'#ffdf5f')
+          }
+        }
+      }
+    }
+    c.restore()
+  }
+  function flare(c,f,kind,tint) {
+    c.save()
+    c.translate(f.x,f.y-14)
+    const t=1-f.life/.7,r=f.radius*(.25+.75*Math.min(1,t*2))
+    c.globalAlpha*=Math.min(.9,f.life*3)
+    for(let i=0;i<12;i++) {
+      c.rotate(tau/12)
+      if(kind==='longbow') shape(c,tint,[[r,-15],[r-36,0],[r+2,9],[r-9,0]])
+      if(kind==='channel') {
+        line(c,'#abf3ff',3,r-36,0,r,0)
+        for(const j of [-1,1]) line(c,tint,3,r-26,0,r-8,j*12)
+      }
+      if(kind==='lunge') taper(c,r-58,r,7,'#ffdb68')
+      if(kind==='scythe') arc(c,'#d692ff',5,r,0,.37)
+      star(c,r,0,kind==='breath'?17:8,'#ffffd5')
+    }
+    c.restore()
+  }
   function draw(c,p,now) {
     c.save()
     const kind=p.creature.signature.kind
-    if(kind==='lunge' && !p.guardTime) {
+    for(const f of p.trails) ground(c,f)
+    if(p.ultimate.flare) flare(c,p.ultimate.flare,kind,G.U.TYPE_COLOR[p.creature.types[0]])
+    for(const e of G.EnemyMgr.list) {
+      if(e.dead) continue
+      if(e.root) {
+        G.FXMarker(c,e.x,e.y,e.r+5,'#bcff75')
+        for(const d of [-1,1]) star(c,e.x+d*e.r,e.y-4,9,'#96eb57')
+      }
+      if(e.freeze) for(const d of [-1,0,1]) {
+        const x=e.x+d*(e.r+2),y=e.y+6
+        shape(c,'#8dfcffbb',[[x-9,y],[x+d*7,y-36],[x+9,y]])
+        star(c,x+d*5,y-29,7,'#e9ffff')
+      }
+    }
+    if(kind==='lunge' && (!p.guardTime || p.sunShield)) {
       G.FXMarker(c,p.x,p.y,34,'#fff2ab')
       for(let i=-1;i<=1;i++) star(c,p.x+i*21,p.y+21-i*i*5,7,'#ffdf68')
-    }
-    if(kind==='scythe') {
-      const n=Math.min(6,p.souls)
-      for(let i=0;i<n;i++) {
-        const a=now*1.7+tau*i/n,x=p.x+45*Math.cos(a),y=p.y-21+21*Math.sin(a)
-        shape(c,'#a347fc',[[x-7,y],[x+4,y-14],[x+7,y],[x,y+8]])
-        star(c,x,y,6,'#fff0ff')
+      if(p.sunShield) {
+        c.save()
+        c.translate(p.x,p.y-27)
+        arc(c,'#ffd668',3,40,0,tau)
+        c.restore()
       }
+    }
+    for(const w of p.wisps) {
+      const x=w.x,y=w.y-21+3*Math.sin(now*7)
+      shape(c,'#a347fc',[[x-7,y],[x+4,y-14],[x+7,y],[x,y+8]])
+      star(c,x,y,6,'#fff0ff')
     }
     const s=p.cast
     if(s) {
-      const origin=kind==='lunge'?s:p
+      const origin=kind==='lunge'?(s.leg||s):p
       c.translate(origin.x,origin.y-(kind==='breath'?41:29))
       if(kind!=='channel') c.rotate(s.a)
       switch(kind) {
@@ -164,10 +248,16 @@ G.SignatureArt = (() => {
         case 'breath': flame(c,s); break
         case 'scythe': blade(c,s); break
         case 'lunge': lance(c,s,p); break
-        case 'channel': beam(c,s,p); break
+        case 'channel':
+          for(const target of s.targets) {
+            c.save()
+            beam(c,s,p,target)
+            c.restore()
+          }
+          break
       }
     }
     c.restore()
   }
-  return {draw,arrow}
+  return {draw,arrow,spectral}
 })()

@@ -20,12 +20,14 @@
     mult(atk, types=[]) {
       return G.U.clamp(types.reduce((k,t) => k * ({2:1.6, .5:.6}[CHART[atk]?.[t]] || 1), 1), .3, 2.4)
     }}
-  // Use the current rank system. Only the owner can roll their signature.
-  const signatures=G.STARTERS.map(c=>({...c.signature,color:c.colors[0],
-    ladder:[{t:'+25% damage',m:{dmg:1.25}},{t:'15% faster recovery',m:{cd:.85}},
-      {t:'+20% reach',m:{range:1.2}},{t:'+30% damage',m:{dmg:1.3}}],
-    ascended:{name:c.signature.name+' ✦',mods:{dmg:1.4,cd:.85}}}))
+  const signatures=G.STARTERS.map(c=>({...c.signature,color:c.colors[0]}))
   const spells = by([...G.Spells,...signatures])
+  const slots={
+    Strike:['projectile','cone','melee','dash','boomerang'],
+    Cast:['beam','chain','meteor','mine','turret'],
+    Power:['orbit','nova','aura','buff','trail']
+  }
+  const slot=def=>Object.keys(slots).find(k=>slots[k].includes(def.kind))
   function enhance(m, mods) {
     for (const [k, v] of Object.entries(mods)) {
       if (['count','pierce','stacks'].includes(k)) m[k] = (m[k]||0) + v
@@ -33,6 +35,16 @@
     }
   }
   G.Moves = {
+    slots:Object.keys(slots),slot,
+    canLearn(pl,def) {
+      return pl.moves.length<4 && !def.tiers && !pl.banned.has(def.id) &&
+        !pl.moves.some(m=>m.id===def.id || (pl.creature.signature && slot(m)===slot(def)))
+    },
+    learn(pl,def) {
+      if(!this.canLearn(pl,def) || !this.poolFor(pl.creature).includes(def)) return false
+      pl.moves.push(this.instance(def.id))
+      return true
+    },
     ALL:G.Spells, BY_ID:spells,
     POOL:Object.fromEntries(G.Colors.map(c=>[c.id.toLowerCase(),G.Spells.filter(s=>s.learn.includes(c.id)).map(s=>s.id)])), EVO:Object.fromEntries(G.Spells.map(s=>[s.id,s.ascended])),
     poolFor(c) {
@@ -45,15 +57,35 @@
       return {...def.params, id, def, name:def.name, type:def.color.toLowerCase(), kind:def.kind, t:0, lvl:1}
     },
     levelUp(m) {
+      if(m.def.tiers) {
+        if(m.lvl>=3) return false
+        m.lvl++
+        m.dmg*=1.15
+        if(m.kind==='breath') {
+          if(m.lvl===2) m.arc*=1.4
+          else m.range*=1.55
+        }
+        return true
+      }
       if (m.lvl < 5) enhance(m, m.def.ladder[m.lvl++ - 1].m)
       else if (!m.ascended) {
         enhance(m, m.def.ascended.mods)
         m.name = m.def.ascended.name
         m.ascended = true
       }
+    },
+    specialize(m,branch) {
+      if(m.lvl<2 || m.branch || !m.def.branches?.includes(branch)) return false
+      m.branch=branch
+      enhance(m,branch.mods)
+      m._eff=null
+      return true
     }
   }
-  G.Items = {LIST:G.Artifacts, BY:by(G.Artifacts), RARITIES:['common','uncommon','rare','epic','legendary'],
+  // Exclusive drops are run-only. Keep them out of the permanent archive.
+  const exclusive=G.STARTERS.flatMap(c=>c.relics.map((r,i)=>({...r,owner:c.dex,paired:i===0,
+    rarity:'rare',type:'heirloom',max:1})))
+  G.Items = {LIST:G.Artifacts, BY:by([...G.Artifacts,...exclusive]), RARITIES:['common','uncommon','rare','epic','legendary'],
     hooks:by(G.Artifacts.filter(i=>i.hook && i.hook!=='revive'),'hook'),
     revives:G.Artifacts.filter(i=>i.hook==='revive')}
   G.Regions = {ALL:G.Planes.planes, BY:by(G.Planes.planes),
