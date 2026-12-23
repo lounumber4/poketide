@@ -44,6 +44,7 @@ G.Hazards = (() => {
       case 'b':
         if(pl.venom<1.6) {
           pl.venom=1.6
+          pl.bossVenom=false
           pl.venomRate=dmg*.16
         }
         break

@@ -6,7 +6,9 @@ import {once} from 'node:events'
 import {serve} from './serve.mjs'
 import {mockApi} from './mock-api.mjs'
 
-export async function browser(run,{signedOut=false}={}) {
+// Use a secure loopback subdomain for normal-player tests. The bare loopback
+// hosts deliberately start in Dev Mode, including before account restore.
+export async function browser(run,{signedOut=false,host='manatide.localhost'}={}) {
   const exe=['C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync)
   if(!exe) throw Error('No browser found')
@@ -15,12 +17,12 @@ export async function browser(run,{signedOut=false}={}) {
   const profile=mkdtempSync(prefix)
   const api=mockApi()
   const server=await serve(0,api)
-  const origin='http://127.0.0.1:'+server.address().port
+  const origin='http://'+host+':'+server.address().port
   let socket,send
   const child=spawn(exe,['--headless=new','--remote-debugging-port=0','--user-data-dir='+profile,
     '--no-first-run','--disable-default-apps','--no-default-browser-check','--disable-background-networking',
     '--disable-component-update','--disable-sync','--disable-extensions','--disable-gpu',
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost','about:blank'],
+    '--host-resolver-rules=MAP manatide.test 127.0.0.1, MAP * ~NOTFOUND, EXCLUDE 127.0.0.1, EXCLUDE localhost, EXCLUDE manatide.localhost','about:blank'],
     {stdio:'ignore',windowsHide:true})
   let failure
   child.on('error',err=>failure=err)
@@ -73,7 +75,7 @@ export async function browser(run,{signedOut=false}={}) {
     await send('Page.addScriptToEvaluateOnNewDocument',{source:'window.__MANATIDE_API_URL=location.origin'})
     await send('Page.navigate',{url:origin+'/'})
     for(let i=0;i<100;i++){
-      if(await evaluate('window.G?.UI?.screen==="auth"')) break
+      if(await evaluate('window.G?.UI?.screen')) break
       await wait(50)
     }
     if(!signedOut) await evaluate(`G.Auth.register({email:'fixture@example.test',password:'fixture-only'}).then(()=>G.UI.menu())`)

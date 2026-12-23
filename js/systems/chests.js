@@ -35,6 +35,14 @@ G.Chests = (() => {
   const growth={hpMult:.12,dmgMult:.07,xpMult:.16,goldMult:.20,
     bossHpMult:.08,bossDmgMult:.044,bossXpMult:.16,bossGoldMult:.20}
   const limits={spdMult:1.40,spawnRateMult:1.85,eliteChance:.75}
+  // The panel reports the actual local slope of each piecewise linear curve.
+  function growthPerLevel(dist) {
+    const zone=zoneForDistance(Math.max(0,dist)),next=zones[zone.boost+1]
+    const rates={}
+    for(const key in growth)
+      rates[key]=next?(next[key]-zone[key])*levelSize/(next.from-zone.from):growth[key]
+    return rates
+  }
   function scaleForDistance(dist) {
     const d=Math.max(0,dist),zone=zoneForDistance(d),next=zones[zone.boost+1]
     const scale={zone}
@@ -42,6 +50,12 @@ G.Chests = (() => {
     const t=(d-zone.from)/(next?next.from-zone.from:levelSize)
     for(const key in growth)
       scale[key]=zone[key]+t*(next?next[key]-zone[key]:growth[key])
+    // Scale gains over the center, preserving continuity and the exact
+    // original arithmetic at 1x. Boss HP, boss XP and loot are independent.
+    const {depthStats,depthXp}=G.DevMode.values
+    if(depthStats!==1) for(const key of ['hpMult','dmgMult','bossDmgMult'])
+      scale[key]=zones[0][key]+(scale[key]-zones[0][key])*depthStats
+    if(depthXp!==1) scale.xpMult=zones[0].xpMult+(scale.xpMult-zones[0].xpMult)*depthXp
     // Ease just the crowd pressure toward playable limits over the next dozen levels.
     const pressure=next?t:1-Math.exp(-t/12)
     for(const key in limits)
@@ -389,6 +403,6 @@ G.Chests = (() => {
     c.restore()
   }
   return {reset,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
-    levelSize,depthLevel,densityForDistance,underlevelMult,scaleForDistance,lootLabel,draw,drawCompass,
+    levelSize,depthLevel,densityForDistance,underlevelMult,scaleForDistance,growthPerLevel,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

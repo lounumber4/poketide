@@ -41,6 +41,7 @@ G.DB = (() => {
     return null
   }
   function write(k,value) {
+    if(G.DevMode.sandbox) return
     try {
       if(typeof localStorage==='undefined') return
       if(value===null) localStorage.removeItem(k)
@@ -60,6 +61,7 @@ G.DB = (() => {
     G.Audio?.sync()
   }
   function commit(options) {
+    if(G.DevMode.sandbox) return
     const user=G.Auth?.getUser?.()
     if(user) write(key+'.'+user.id,save)
     write(key,save)

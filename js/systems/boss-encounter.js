@@ -1,13 +1,24 @@
 // Shared encounter rules. All timers belong to the current run or a single boss.
 G.BossEncounter = (() => {
   const tau=Math.PI*2
+  const dueAt=(st,i)=>st.bossTimes?.[i]??G.Enemies.BOSS_SLOTS[i]?.at
+  const lastAt=st=>dueAt(st,G.Enemies.BOSS_SLOTS.length-1)
+  // Move only future warnings. A committed landing and the final grace
+  // minute run on the ordinary simulation clock even when the rate changes.
+  function retime(st,oldRate,rate) {
+    if(oldRate===rate || st.boss===G.Enemies.BOSS_SLOTS.length) return
+    st.bossTimes=G.Enemies.BOSS_SLOTS.map((_,i)=>{
+      const due=dueAt(st,i)
+      return i<st.boss?due:st.time+Math.max(0,due-st.time)*oldRate/rate
+    })
+  }
   function spawnStep(st,dt) {
-    const due=G.Enemies.BOSS_SLOTS[st.boss]?.at
+    const due=dueAt(st,st.boss)
     if(st.landing || st.time+1e-9>=due || G.EnemyMgr.list.some(e=>e.boss&&!e.dead)) {
       st.lastBossTime=st.time
     }
     // The final minute also has the densest underlying wave.
-    const pace=st.time+1e-9>=G.Enemies.BOSS_SLOTS.at(-1).at ? .30 : .32
+    const pace=st.time+1e-9>=lastAt(st) ? .30 : .32
     st.spawnPace=st.lastBossTime==null?1:G.U.lerp(pace,1,G.U.clamp((st.time-st.lastBossTime)/5,0,1))
     // nextFlank is an absolute game time. Postpone only its unelapsed
     // portion, so a camp never accumulates a queue of missed spawns.
@@ -139,5 +150,5 @@ G.BossEncounter = (() => {
       e.figure=null
     }
   }
-  return {spawnStep,retreat,cast,update,figures,covers}
+  return {dueAt,lastAt,retime,spawnStep,retreat,cast,update,figures,covers}
 })()

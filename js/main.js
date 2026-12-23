@@ -52,6 +52,7 @@ G.UI = (() => {
   function page(id,title,back=menu) {
     screen=id
     game.active=false
+    G.DevPanel.refresh()
     document.body.classList.toggle('reduced',G.Settings.get('reduceMotion'))
     main.hidden=false
     main.className=id
@@ -163,15 +164,16 @@ G.UI = (() => {
     }
   }
   function menu() {
+    if(G.DevMode.sandbox && !G.DevMode.enabled) return location.reload()
     const user=G.Auth.getUser()
-    if(!user) return auth()
+    if(!user && !G.DevMode.enabled) return auth()
     const p=titleScreen('menu')
     const bar=element('div',p,null,'account-bar')
     icon(bar,'user')
-    const email=element('span',bar,user.email)
+    const email=element('span',bar,G.DevMode.enabled?'Dev Sandbox · Not saved':user.email)
     email.id='account-email'
-    email.title=user.email
-    button(bar,'Sign Out',async()=>{
+    email.title=email.textContent
+    if(!G.DevMode.enabled) button(bar,'Sign Out',async()=>{
       p.inert=true
       await G.Auth.logout()
       auth()
@@ -505,6 +507,7 @@ G.UI = (() => {
     screen='run'
     previews=[]
     G.Input.reset()
+    G.DevPanel.refresh()
     main.hidden=true
     main.replaceChildren()
     hud.hidden=false
@@ -608,7 +611,7 @@ G.UI = (() => {
     box.style.setProperty('--trail',100*Math.max(hp,focus.trail||0)+'%')
   }
   function updateHud() {
-    if(!game.active) return
+    if(!game.active && !G.DevMode.paused) return
     const p=game.player
     const box=$('.vitals')
     const title=p.creature.name+' · Lv '+p.level
@@ -737,7 +740,7 @@ G.UI = (() => {
     portrait(p,game.player.creature)
     element('strong',p,game.player.creature.name+'  ·  Lv '+game.player.level)
     element('p',p,game.st.plane.name+' · Peak Depth Lv. '+game.st.peakDepth+' · '+G.U.mmss(game.st.time)+' · '+game.player.kills+' defeated')
-    element('p',p,'+ '+reward+' Mana Shards','gold balance')
+    element('p',p,'+ '+reward+' Mana Shards'+(game.st.devSandbox?' · Not saved':''),'gold balance')
     button(p,'Main menu',menu,'home','primary')
   }
   function escape() {
@@ -747,10 +750,14 @@ G.UI = (() => {
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
   return {auth,menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
-    depthBounds:()=>depthBadge.box.getBoundingClientRect(),get screen(){return screen}}
+    depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
 })()
+if(G.DevMode.enabled) G.DevPanel.mount()
+window.addEventListener('popstate',G.DevMode.checkLocation)
+window.navigation?.addEventListener('currententrychange',G.DevMode.checkLocation)
 const restoring=G.Auth.restore()
-if(G.Auth.isSignedIn()) {
+if(G.DevMode.enabled) G.UI.menu()
+else if(G.Auth.isSignedIn()) {
   G.UI.menu()
   restoring.then(({authenticated,online})=>{
     if(!authenticated && !G.Auth.isSignedIn()) G.UI.auth()

@@ -13,6 +13,7 @@ G.Spawner = {
     const e=new G.Enemy(c,x,y,wave)
     e.elite=scale.eliteChance>0 && Math.random()<scale.eliteChance
     e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)*(1+2.1*bonus)
+    e.hp=e.maxHp*=G.DevMode.values.enemyHp
     e.damage*=scale.dmgMult*(e.elite?1.2:1)
     e.speed*=scale.spdMult
     e.xp*=scale.xpMult*(e.elite?2:1)*(1+.65*payout)
@@ -76,10 +77,10 @@ G.Spawner = {
         st.nextFlank=t+7
       }
     }
-    const boss=G.Enemies.BOSS_SLOTS[st.boss]
-    if(!st.landing && boss && t+1e-9>=boss.at) {
+    const due=G.BossEncounter.dueAt(st,st.boss)
+    if(!st.landing && t+1e-9>=due) {
       const pool=G.Enemies.enemies[st.plane.id].bosses[st.boss]
-      const start=Math.max(boss.at,t-dt)
+      const start=Math.max(due,t-dt)
       st.landing=G.BossCombat.warn(G.getCreature(G.U.pick(pool)),st.boss,pl,start)
       st.boss++
     }

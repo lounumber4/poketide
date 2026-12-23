@@ -76,6 +76,8 @@ G.Player = class {
       return false
     }
     // Enemy attacks include projectiles, boss strikes and unthemed danger zones.
+    if(origin && !origin.planeHazard)
+      n*=origin.boss || origin.bossLanding ? G.DevMode.values.bossDamage : G.DevMode.values.enemyDamage
     if(origin && !origin.planeHazard && !origin.bossLanding)
       n*=G.Chests.underlevelMult(Math.hypot(this.x,this.y),this.level)
     this.hp-=n*G.Stats.taken(this.S)*(source?this.S.contactLess:1)
@@ -113,11 +115,11 @@ G.Player = class {
   update(dt,axis) {
     const [dx,dy]=axis, terrain=G.Hazards.movement(this,dt)
     const speed=Math.min(this.chill>0?.68:1,terrain?.speed??1)
-    const step=this.creature.spd*this.S.spd*1.6*speed
+    const step=this.creature.spd*this.S.spd*1.6*speed*G.DevMode.values.playerSpeed
     this.chill=Math.max(0,this.chill-dt)
     if(this.venom>0){
       this.venom=Math.max(0,this.venom-dt)
-      this.hp=Math.max(1,this.hp-this.venomRate*dt)
+      this.hp=Math.max(1,this.hp-this.venomRate*dt*(this.bossVenom?G.DevMode.values.bossDamage:1))
     }
     this.invuln=Math.max(0,this.invuln-dt)
     this.anim.loop(dx||dy?'Walk':'Idle')

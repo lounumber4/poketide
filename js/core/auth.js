@@ -16,6 +16,8 @@ G.Auth = (() => {
   }
   function setApiUrl(url) { override=url }
   async function request(path,method='GET',body,token,timeout=5000) {
+    // Also covers a queued upload that was awaiting an earlier request on entry.
+    if(G.DevMode.sandbox) throw Error('Exit Dev Mode to use your account.')
     if(typeof fetch!=='function' || (typeof navigator!=='undefined' && navigator.onLine===false))
       throw Error('You’re offline. Reconnect to sign in.')
     const headers={}
@@ -81,6 +83,7 @@ G.Auth = (() => {
     return getSession()
   }
   async function logout() {
+    if(G.DevMode.sandbox) return
     const token=getSession()?.token
     // Capture the outgoing account and its last edit before clearing the active slot.
     const flush=current?.dirty?syncNow():null
@@ -89,6 +92,7 @@ G.Auth = (() => {
     if(token) await request('/api/auth/logout','POST',null,token,2000).catch(()=>{})
   }
   async function restore() {
+    if(G.DevMode.sandbox) return {authenticated:false}
     const session=read(sessionKey)
     if(!session?.token || !session.user?.id) {
       if(session || read(ownerKey)) clearSession()
@@ -122,7 +126,7 @@ G.Auth = (() => {
     }
   }
   function scheduleSync() {
-    if(!current) return
+    if(!current || G.DevMode.sandbox) return
     current.revision++
     current.dirty=true
     write(current.pendingKey,true)
@@ -131,7 +135,7 @@ G.Auth = (() => {
   }
   async function syncNow() {
     const state=current
-    if(!state) return false
+    if(!state || G.DevMode.sandbox) return false
     cancelTimer(state)
     const {revision,session,upload}=state
     if(upload && state.uploadRevision===revision) return upload

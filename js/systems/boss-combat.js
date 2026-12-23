@@ -149,7 +149,7 @@ G.BossCombat = (() => {
   function strike(e,pl,damage,effect) {
     if(!pl.hurt(damage,null,e)) return
     if(effect==='frost') pl.chill=1.75
-    if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12}
+    if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12; pl.bossVenom=true}
     if(effect==='drain') {
       e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.025)
       G.FX.line(pl.x,pl.y,e.x,e.y-e.bodyH*.45,'#ff668d',7)

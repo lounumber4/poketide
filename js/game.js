@@ -19,6 +19,7 @@ G.Game = (() => {
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
     st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],falls:[],impact:0,grants:0,orbs:0}
+    if(G.DevMode.enabled) G.DevMode.markRun(st)
     G.Hazards.clear()
     G.Chests.reset(plane)
     canvas.hidden=false
@@ -48,7 +49,8 @@ G.Game = (() => {
         continue
       }
       if(dist<22) {
-        pl.xp+=d.value*pl.S.xp
+        // Only boss drops carry bonus, including all ten burst shards.
+        pl.xp+=d.value*pl.S.xp*(d.bonus?G.DevMode.values.bossXp:G.DevMode.values.enemyXp)
         G.Audio.pickup(d.bonus)
         G.FX.sheet(pl.x,pl.y,'popxp')
         st.drops.splice(i,1)
@@ -75,7 +77,7 @@ G.Game = (() => {
     pl.levelUp()
   }
   function tick(dt,axis) {
-    if(!active) return
+    if(!active || G.DevMode.paused) return
     if(st.rewards.length) return chest()
     if(st.victory){
       // Play out the last burst without exposing the winner to stray damage.
@@ -108,7 +110,7 @@ G.Game = (() => {
     collect(dt)
     // Lock in a win before pausing for the chest. Never run another hostile
     // attack between choosing the final relic and the victory screen.
-    const last=G.Enemies.BOSS_SLOTS.at(-1).at
+    const last=G.BossEncounter.lastAt(st)
     if(st.time>=last && st.boss===G.Enemies.BOSS_SLOTS.length && !st.landing &&
         !G.EnemyMgr.list.some(e=>e.boss&&!e.dead)) st.victory=1.2
     if(st.rewards.length) return chest()
@@ -179,7 +181,7 @@ G.Game = (() => {
   // Only the display clock dilates. Every system still receives the same
   // simulation delta, including movement, cooldowns and the landing timer.
   function frameStep(dt,axis) {
-    if(!active) return
+    if(!active || G.DevMode.paused) return
     if(st.impact>0) {
       const hold=Math.min(dt,st.impact)
       st.impact-=hold
@@ -188,5 +190,5 @@ G.Game = (() => {
     tick(dt,axis)
   }
   return {start,finish,tick,frameStep,draw,trackDepth,get player(){return pl},get st(){return st},
-    get active(){return active},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
+    get active(){return active && !G.DevMode.paused},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
 })()
