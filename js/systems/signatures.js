@@ -28,21 +28,27 @@ G.Signatures = (() => {
       return {a:angle(p,e),d,limit:Math.min(Math.PI,coneLimit(d,e.r,m)+spread(m)),
         rank:e.boss?2:e.elite?1:0}
     }).sort((a,b)=>b.rank-a.rank || a.d-b.d)
-    let aim=p.steering??(Math.PI/2-p.anim.dir*Math.PI/4),best=0,priority=Infinity,offset=Infinity
+    let aim=p.steering??(Math.PI/2-p.anim.dir*Math.PI/4)
+    let best=0,bestBosses=0,bestElites=0,priority=Infinity,offset=Infinity
     // Maximum overlap occurs at an interval edge. Also try the bearings
     // themselves to center the highest-priority foe whenever possible.
     for(const t of targets) for(const a of [t.a,t.a-t.limit,t.a+t.limit]) {
-      let count=0,first=-1
+      let count=0,bosses=0,elites=0,first=-1
       for(let i=0;i<targets.length;i++) {
         const q=targets[i]
         if(gap(a,q.a)>q.limit+1e-9) continue
         if(!count) first=i
+        if(q.rank===2) bosses++
+        else if(q.rank===1) elites++
         count++
       }
       if(!count) continue
       const delta=gap(a,targets[first].a)
-      if(count>best || (count===best && (first<priority || (first===priority && delta<offset)))) {
-        aim=a;best=count;priority=first;offset=delta
+      // With equal coverage, prefer more bosses, then more elites, before
+      // breaking ties by the nearest priority target and alignment.
+      const advantage=count-best || bosses-bestBosses || elites-bestElites || priority-first || offset-delta
+      if(advantage>0) {
+        aim=a;best=count;bestBosses=bosses;bestElites=elites;priority=first;offset=delta
       }
     }
     return aim
