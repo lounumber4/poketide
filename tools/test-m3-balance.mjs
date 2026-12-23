@@ -193,7 +193,7 @@ console.log('PASS pacing | smooth gap damage, retreat, catch-up, plane hazards, 
   fixed=0
   const elite=G.Spawner.spawn(d,0,0,true)
   fixed=.99
-  const boss=G.Spawner.spawn(d,0,0,false,slots[0])
+  const boss=G.Spawner.boss(G.getCreature(30),d,0,0)
   assert(!normal.elite && elite.elite && boss.boss)
   const base=G.Enemies.TIERS[0].dmg*z.dmgMult,bossBase=slots[0].dmg*z.bossDmgMult
   const mult=1.15*G.Chests.underlevelMult(d,p.level)
@@ -210,6 +210,7 @@ console.log('PASS pacing | smooth gap damage, retreat, catch-up, plane hazards, 
   normal.role='zoner'
   normal.special(p,0,0)
   close(loss(()=>G.Hazards.update(1.31,p,game.st)),base*mult)
+  boss.x=p.x-boss.r // The centre shot now starts at the rim.
   G.BossCombat.patterns.venom(boss,p,0)
   G.BossCombat.update(boss,p,1)
   close(loss(()=>G.Combat.tick(0,p,0)),bossBase*.63*mult)
@@ -446,11 +447,12 @@ for(const [i,slot] of slots.entries()){
   st.time=slot.at
   st.boss=i
   st.spawn=10
+  p.moves=[]
   game.tick(1/60,[0,0])
+  frames(180,(_,dt)=>game.tick(dt,[1,0]))
   const e=G.EnemyMgr.list.find(x=>x.boss)
   assert.equal(e.slot,i)
   // Deal the finishing tick inside the game loop.
-  p.moves=[]
   e.hp=1;e.burn=1;e.scorch=2;e.dot=0
   game.tick(1/60,[0,0])
   e.hurt(100)

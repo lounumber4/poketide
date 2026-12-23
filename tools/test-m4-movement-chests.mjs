@@ -162,7 +162,7 @@ function scenarios() {
       check(close(st.spawn,1/(1.8*z.spawnRateMult)),'player spawn rate '+d)
       // The boss can enter a different ring from the player.
       pl.x=pl.y=0
-      const slot=G.Enemies.BOSS_SLOTS[0],boss=G.Spawner.spawn(x,y,0,false,slot)
+      const slot=G.Enemies.BOSS_SLOTS[0],boss=G.Spawner.boss(G.getCreature(30),x,y,0)
       check(!boss.elite && boss.hp===boss.maxHp && close(boss.hp,slot.hp*z.bossHpMult) &&
         close(boss.damage,slot.dmg*z.bossDmgMult*1.15) && close(boss.xp,slot.xp*z.bossXpMult) &&
         close(boss.goldDrop,50*z.bossGoldMult),'boss stats '+d)
@@ -391,7 +391,7 @@ function layout() {
     [-30,40,51,'Outer Reach · 10.3×','#df9bff']
   ]
   for(const withBoss of [false,true]) {
-    if(withBoss) G.Spawner.spawn(180,0,0,false,G.Enemies.BOSS_SLOTS[1])
+    if(withBoss) G.EnemyMgr.list.push(G.Spawner.boss(G.getCreature(56),180,0,1))
     G.Settings.set('reduceMotion',withBoss)
     for(const [x,y,level,info,color] of cases) {
       pl.x=x*Chests.levelSize;pl.y=y*Chests.levelSize

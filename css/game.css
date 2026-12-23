@@ -322,6 +322,8 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 .boss-track b{position:absolute;top:50%;left:-4px;transform:translate(-50%,-50%);border:2px solid var(--accent);
  border-radius:50%;background:#171221;color:var(--accent);text-align:center;width:23px;line-height:19px;font-size:13px}
 .boss-hud.entrance{animation:arrival 1s ease-out;box-shadow:0 0 18px var(--accent)}
+.boss-hud.countdown small{color:#fff1c9;background:#892e28;padding:3px 7px;outline:1px solid #ff985f;font-variant-numeric:tabular-nums}
+.boss-hud.countdown .boss-track i{display:none}
 @keyframes arrival{from{filter:brightness(1.85);transform:translate(-50%,-6px)}}
 
 @media(max-width:1130px){
@@ -416,7 +418,8 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
  #hud .vitals small,.boss-hud small,.boss-title span{font-size:.65rem}
  #hud #mute{padding:7px}
  #hud #shop{max-width:12%}
- .boss-hud{width:40%;top:0;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 8px}
+ .boss-hud{width:40%;top:0;grid-template-columns:30px minmax(0,1fr) auto;gap:4px 8px;padding:4px 9px 6px 6px}
+ .boss-title span{display:none}
  .boss-title strong{font-size:.85rem}
  .boss-track{height:7px}
  .levelup section,.relics section{padding:12px}

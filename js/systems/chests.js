@@ -362,6 +362,10 @@ G.Chests = (() => {
         if(!free) continue
         x=free[0]; y=free[1]
       }
+      // A pointer can move inward on narrow screens. Give the landing
+      // boundary priority until the warning clears.
+      const site=G.Game.st.landing
+      if(site && Math.hypot(x+camX-site.x,y+camY-site.y)<site.r+52*scale) continue
       placed.push({x,y})
       const lit=ping && ch===near,bright=lit || pl.gold>=cost
       const pulse=reduced?0:Math.sin(time*(lit?10:4))

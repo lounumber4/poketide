@@ -568,8 +568,9 @@ G.UI = (() => {
   }
   function bossHud() {
     // When encounters overlap, announce the newcomer and return to the closest threat.
-    let focus,score=Infinity
-    for(const e of G.EnemyMgr.list) if(e.signature && !e.dead){
+    const site=game.st.landing
+    let focus=site||undefined,score=Infinity
+    if(!site) for(const e of G.EnemyMgr.list) if(e.signature && !e.dead){
       const d=e.age<2.6?e.age-3:G.U.dist(e.x,e.y,game.player.x,game.player.y)
       if(d<score){score=d;focus=e}
     }
@@ -577,6 +578,7 @@ G.UI = (() => {
       bossPanel?.box.remove()
       bossPanel=null
       if(!focus) return
+      if(site) G.Sprites.sheet(site.dex,'Idle')
       const box=element('div',hud,null,'boss-hud')
       box.style.setProperty('--accent',focus.accent)
       const img=element('img',box)
@@ -594,14 +596,15 @@ G.UI = (() => {
     }
     if(!focus) return
     const {box,badge}=bossPanel
-    const entering=focus.age<2.6
-    box.classList.toggle('entrance',entering&&!G.Settings.get('reduceMotion'))
+    box.classList.toggle('entrance',!!site&&!G.Settings.get('reduceMotion'))
+    box.classList.toggle('countdown',!!site)
     box.classList.toggle('enraged',focus.phase===2)
-    const label=focus.phase===2?'PHASE II':entering?'BOSS ARRIVAL':'PHASE I'
+    const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
+      focus.phase===2?'PHASE II':'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
-    const hp=focus.hp/focus.maxHp
+    const hp=site?G.BossCombat.remaining(site,game.st.time)/G.BossCombat.countdown:focus.hp/focus.maxHp
     box.style.setProperty('--life',100*hp+'%')
-    box.style.setProperty('--trail',100*Math.max(hp,focus.trail)+'%')
+    box.style.setProperty('--trail',100*Math.max(hp,focus.trail||0)+'%')
   }
   function updateHud() {
     if(!game.active) return

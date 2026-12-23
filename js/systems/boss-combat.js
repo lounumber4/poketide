@@ -5,10 +5,92 @@ G.BossCombat = (() => {
   const step=(p,a,d)=>({x:p.x+Math.cos(a)*d,y:p.y+Math.sin(a)*d})
   const angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)
   const dist=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y)
+  const countdown=3, radius=150
+  function identity(c,slot) {
+    const signature=G.Bosses[c.dex]
+    return {c,dex:c.dex,slot,signature,accent:G.U.TYPE_COLOR[signature.color.toLowerCase()]}
+  }
   function init(e,slot) {
-    e.signature=G.Bosses[e.dex]
-    e.accent=G.U.TYPE_COLOR[e.signature.color.toLowerCase()]
-    Object.assign(e,{slot,phase:1,index:0,cool:.95,age:0,lock:0,marks:[],trail:1,pressure:0})
+    Object.assign(e,identity(e.c,slot),{phase:1,index:0,cool:.95,age:0,contactAt:0,
+      lock:0,marks:[],trail:1,pressure:0})
+  }
+  function landingSpot(pl) {
+    if(pl.hover) return point(pl)
+    // World.move tests the feet against 32-unit tiles, one axis at a time.
+    // Keep a straight exit with room to spare, even at the end of a cul-de-sac.
+    let best=0, exit
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+      for(let d=8;d<radius+32;d+=8) {
+        if(!G.World.floor(pl.x+dx*d,pl.y+dy*d)) break
+        if(d>=radius+24) return point(pl)
+        if(d>best) {best=d;exit={dx,dy}}
+      }
+    }
+    // A grounded form stranded on non-floor must not take an unavoidable hit.
+    if(!exit) return {x:pl.x+radius+24,y:pl.y}
+    const offset=radius-best+Math.min(24,best/2)
+    return {x:pl.x-offset*exit.dx,y:pl.y-offset*exit.dy}
+  }
+  function warn(c,slot,pl,now) {
+    G.Audio.warning()
+    return {...identity(c,slot),...landingSpot(pl),at:now+countdown,r:radius,bossLanding:true}
+  }
+  function land(site,e,pl) {
+    // Environmental kills play the normal death animation without player
+    // rewards or on-kill blasts. Other bosses are immune, even in overlaps.
+    for(const foe of G.EnemyMgr.list)
+      if(!foe.dead && !foe.boss && dist(foe,site)<=site.r) foe.die('#ffae52',false)
+    if(dist(pl,site)<=site.r) pl.hurt(pl.maxHp*.6,null,site)
+    e.contactAt=.9
+    enter(e)
+    G.FX.ring(e.x,e.y,e.r,site.r,'#fff3bd',.32,9)
+    G.FX.ring(e.x,e.y,site.r,site.r+36,'#ff7344',.48,6)
+    G.FX.sparks(e.x,e.y,'#ffb251',36,550)
+    G.Audio.detonate()
+  }
+  const remaining=(site,now)=>G.U.clamp(site.at-now,0,countdown)
+  const seconds=(site,now)=>Math.ceil(remaining(site,now)-1e-9)
+  function shadow(c,site,now) {
+    const k=1-remaining(site,now)/countdown, r=site.r
+    c.save()
+    c.translate(site.x,site.y)
+    c.beginPath();c.arc(0,0,r,0,TAU)
+    c.fillStyle='#470d21a8';c.fill()
+    const size=r*(.23+.58*k*k)
+    c.beginPath();c.ellipse(0,0,size,size*.53,0,0,TAU)
+    c.fillStyle='#080312';c.globalAlpha=.35+.56*k;c.fill()
+    c.restore()
+  }
+  function warning(c,site,now,pl) {
+    const k=1-remaining(site,now)/countdown, r=site.r
+    c.save()
+    c.translate(site.x,site.y)
+    // The outer line is the hit boundary. The gold arc counts up to impact.
+    c.beginPath();c.arc(0,0,r,0,TAU)
+    c.strokeStyle='#260e20';c.lineWidth=11;c.stroke()
+    c.strokeStyle='#ff6346';c.lineWidth=6;c.stroke()
+    c.beginPath();c.arc(0,0,r-8,-TAU/4,TAU*(k-.25))
+    c.strokeStyle='#fff1a6';c.lineWidth=4;c.stroke()
+    for(let i=0;i<24;i++) {
+      c.rotate(TAU/24)
+      if(i%3) {
+        c.fillStyle='#ffb560';c.fillRect(-2,r-17,4,6)
+      } else {
+        c.beginPath()
+        c.moveTo(-11,r+10);c.lineTo(0,r-7);c.lineTo(11,r+10)
+        c.lineTo(0,r+6);c.closePath()
+        c.strokeStyle='#250d1c';c.lineWidth=4;c.stroke()
+        c.fillStyle='#ffcf66';c.fill()
+      }
+    }
+    // Keep the numeral clear of the player's sprite and feet.
+    c.translate(0,pl.y>site.y+38?-90:90)
+    c.beginPath();c.arc(0,0,30,0,TAU)
+    c.fillStyle='#240c20';c.fill()
+    c.lineWidth=4;c.strokeStyle='#ffb455';c.stroke()
+    c.font='700 46px Pixel';c.textAlign='center'
+    c.fillStyle='#fff4cd';c.fillText(seconds(site,now),0,15)
+    c.restore()
   }
   // Diminishing returns for clustered hits. One large strike and many pellets
   // of the same total strength spend the same amount of the burst allowance.
@@ -19,7 +101,7 @@ G.BossCombat = (() => {
     return dealt
   }
   function enter(e) {
-    G.FX.ring(e.x,e.y,18,160,e.accent,.8,5)
+    G.FX.ring(e.x,e.y,18,radius,e.accent,.8,5)
     G.FX.shake(6,e.x-G.Game.player.x,e.y-G.Game.player.y)
     G.Audio.bossEntrance()
   }
@@ -55,7 +137,7 @@ G.BossCombat = (() => {
     if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12}
     if(effect==='drain') {
       e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.025)
-      G.FX.line(pl.x,pl.y,e.x,e.y-32,'#ff668d',7)
+      G.FX.line(pl.x,pl.y,e.x,e.y-e.bodyH*.45,'#ff668d',7)
     }
     if(effect==='push'||effect==='pull') {
       const [u,v]=G.U.norm(pl.x-e.x,pl.y-e.y), force=effect==='push'?690:-410
@@ -73,7 +155,7 @@ G.BossCombat = (() => {
     for(let i=0;i<n;i++){
       const dir=a+(i-(n-1)/2)*span/(span===TAU?n:Math.max(1,n-1))
       const speed=(opts.speed||163)*(e.phase===2?1.15:1)
-      G.Projectiles.spawn({...point(from),boss:e,friendly:false,oa:dir,
+      G.Projectiles.spawn({...step(from,dir,e.r),boss:e,friendly:false,oa:dir,
         vx:Math.cos(dir)*speed,vy:Math.sin(dir)*speed,r:opts.r||7,life:opts.life||3.25,
         dmg:e.damage*.63,color:e.accent,effect:opts.effect,turn:opts.turn,gravity:opts.gravity})
     }
@@ -82,21 +164,22 @@ G.BossCombat = (() => {
     const p=point(e)
     const fire=()=>burst(e,p,a,n,span,opts)
     const warning={delay:opts.delay,wind:opts.wind,fire,power:0}
-    if(span===TAU) mark(e,p,48,warning)
-    else mark(e,p,112,{...warning,aim:a,span:Math.max(.12,span)})
+    if(span===TAU) mark(e,p,e.r+20,warning)
+    else mark(e,p,e.r+80,{...warning,aim:a,span:Math.max(.12,span)})
   }
   function beams(e,a,n,spread,width,opts={}) {
     for(let i=0;i<n;i++){
       const dir=a+(i-(n-1)/2)*spread
-      line(e,e,step(e,dir,440),width,{...opts,delay:i*(opts.interval||0)})
+      line(e,step(e,dir,e.r),step(e,dir,440),width,{...opts,delay:i*(opts.interval||0)})
     }
   }
   function wave(e,r,opts={}) {
     mark(e,e,r,{wave:true,duration:r/208,power:.93,...opts})
   }
   function dive(e,pl,{leap=false,trail=false,chain=1}={}) {
-    const a=angle(e,pl), to=step(e,a,Math.min(435,dist(e,pl)+54))
-    line(e,e,to,42,{wind:e.phase===2?.63:.88,power:0,fire:f=>{
+    const a=angle(e,pl), to=step(e,a,Math.min(435,dist(e,pl)+e.r+24))
+    // Sweep the full body from its foot anchor. Allow a chilled starter to sidestep it.
+    return line(e,e,to,e.r*2,{wind:e.phase===2?.95:1.1,power:0,fire:f=>{
       e.dash={from:f,to,t:0,leap,chain,hit:false}
       if(trail) for(let i=0;i<6;i++)
         mark(e,step(f,a,dist(f,to)*i/6),31,{wind:.42,duration:2.3,power:.48})
@@ -105,7 +188,7 @@ G.BossCombat = (() => {
   function reinforcements(e,wolves) {
     const n=e.phase===2?5:3
     for(let i=0;i<n;i++){
-      const pos=step(e,TAU*i/n+e.age,104)
+      const pos=step(e,TAU*i/n+e.age,e.r+70)
       mark(e,pos,24,{power:0,delay:i*(e.phase===2?.09:.22),fire:()=>{
         const ally=G.Spawner.summon(e,wolves?67+i%2:[38,44,39][i%3],pos.x,pos.y)
         if(ally && wolves && e.phase===2) {ally.speed*=1.3;ally.howled=true}
@@ -206,7 +289,7 @@ G.BossCombat = (() => {
     leapChain(e,pl){dive(e,pl,{leap:true,chain:3})},
     rails(e,pl,a){
       for(const side of [-1,1]){
-        const start=step(e,a+TAU/4,side*26)
+        const start=step(e,a+TAU/4,side*e.r*.75)
         line(e,start,step(start,a,480),34)
       }
     },
@@ -258,8 +341,8 @@ G.BossCombat = (() => {
       if(k===1){
         e.dash=null
         if(d.chain>1) {
-          dive(e,pl,{chain:d.chain-1,leap:d.leap})
-          e.lock=.63; e.cool=Math.max(e.cool,2.1)
+          e.lock=dive(e,pl,{chain:d.chain-1,leap:d.leap}).wind
+          e.cool=Math.max(e.cool,2.1)
         }
       }
     }
@@ -270,7 +353,8 @@ G.BossCombat = (() => {
       if(!f.fired){
         f.fired=true
         f.fire?.(f)
-        if(f.to) G.FX.line(f.x,f.y,f.to.x,f.to.y,e.accent,f.r*2)
+        // The moving sprite already shows a dive. Keep its trace thin.
+        if(f.to) G.FX.line(f.x,f.y,f.to.x,f.to.y,e.accent,f.power?f.r*2:6)
         else if(!f.wave) G.FX.ring(f.x,f.y,6,f.r,e.accent,.34,4)
       }
       if(f.drift) {f.x+=f.drift.x*dt;f.y+=f.drift.y*dt}
@@ -285,7 +369,7 @@ G.BossCombat = (() => {
     }
   }
   function aura(c,e) {
-    const r=e.r+(e.phase===2?17:8)
+    const r=e.r*(e.phase===2?1.45:1.22)
     G.FXMarker(c,e.x,e.y,r,e.accent)
     if(e.phase===2 || e.regen>0) {
       const a=G.Settings.get('reduceMotion')?0:e.age*1.8
@@ -293,6 +377,21 @@ G.BossCombat = (() => {
       c.fillStyle=e.accent
       for(let i=0;i<8;i++) c.fillRect(e.x+Math.cos(a+i*TAU/8)*r-2,e.y+Math.sin(a+i*TAU/8)*r*.65-2,5,5)
     }
+  }
+  function health(c,e) {
+    const w=Math.round(e.r*2.4), h=Math.round(e.scale*2.5)
+    const x=Math.round(e.x-w/2), y=Math.round(e.y+e.r+7)
+    c.save()
+    c.fillStyle='#140d1c';c.fillRect(x-3,y-3,w+6,h+6)
+    c.fillStyle='#592334';c.fillRect(x,y,w,h)
+    c.fillStyle='#fff3ce';c.fillRect(x,y,Math.round(w*e.trail),h)
+    c.fillStyle=e.accent;c.fillRect(x,y,Math.round(w*e.hp/e.maxHp),h)
+    c.fillStyle='#140d1c';c.fillRect(x+w/2-1,y,2,h)
+    c.font='700 '+Math.round(e.scale*6)+'px Pixel';c.textAlign='center'
+    c.lineJoin='round';c.strokeStyle='#140d1c';c.lineWidth=5
+    c.strokeText(e.c.name,e.x,y+h+21)
+    c.fillStyle='#fff2cc';c.fillText(e.c.name,e.x,y+h+21)
+    c.restore()
   }
   function draw(c) {
     c.save()
@@ -306,9 +405,12 @@ G.BossCombat = (() => {
         if(f.to){
           c.rotate(angle(f,f.to))
           const w=dist(f,f.to)
-          c.fillStyle=col+'33'; c.fillRect(0,-f.r,w,f.r*2)
-          c.fillStyle=col+'73'; c.fillRect(0,-f.r,w*k,f.r*2)
-          c.strokeStyle=col; c.lineWidth=2; c.strokeRect(0,-f.r,w,f.r*2)
+          // Include the round end caps of the swept body or beam.
+          c.beginPath(); c.roundRect(-f.r,-f.r,w+2*f.r,f.r*2,f.r)
+          c.fillStyle=col+'33'; c.fill()
+          c.strokeStyle=col; c.lineWidth=2; c.stroke()
+          c.clip()
+          c.fillStyle=col+'73'; c.fillRect(-f.r,-f.r,(w+2*f.r)*k,f.r*2)
           c.fillStyle='#fff1ce'; c.fillRect(0,-1,w*k,2)
         } else {
           const r=f.wave && f.t>=0?f.r*f.t/f.duration:f.r
@@ -342,5 +444,6 @@ G.BossCombat = (() => {
     }
     c.restore()
   }
-  return {init,mitigate,enter,shift,cast,update,speed,strike,draw,aura,reward,patterns}
+  return {init,warn,land,shadow,warning,seconds,remaining,countdown,mitigate,enter,shift,cast,update,
+    speed,strike,draw,aura,health,reward,patterns}
 })()

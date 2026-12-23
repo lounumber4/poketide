@@ -23,7 +23,7 @@ G.Enemy = class {
     this.goldDrop=boss?50+slot*20:2
     this.elite=false
     this.hover=c.hovering
-    this.scale=boss?1.65:.85
+    this.scale=boss?3:.85
     this.anim=new G.Sprites.Animator(c.dex,this.scale)
     this.r=G.Sprites.bodyRadius(c.dex,this.scale)
     this.bodyH=G.Sprites.bodyHeight(c.dex,this.scale)
@@ -49,9 +49,17 @@ G.Enemy = class {
       this.anim.play('Hurt')
       return dealt
     }
+    this.die(color,true)
+    return dealt
+  }
+  die(color,credit) {
+    if(this.dead) return
+    this.hp=0
     this.dead=true
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
+    if(!credit) return
+    const pl=G.Game.player
     pl.kills++
     pl.earnGold(this.goldDrop)
     G.Eco.count('totalKills')
@@ -61,7 +69,6 @@ G.Enemy = class {
       G.BossCombat.reward(this)
     }
     G.RunItems.onKill(pl,this)
-    return dealt
   }
   shoot(a,n) {
     for(let i=0;i<n;i++) {
@@ -140,7 +147,8 @@ G.Enemy = class {
     const drag=Math.exp(-6*dt)
     this.vx*=drag
     this.vy*=drag
-    if(!this.dead && !this.dash && d<pl.r+this.r) pl.hurt(this.damage,this)
+    if(!this.dead && !this.dash && (!this.signature || this.age>=this.contactAt) && d<pl.r+this.r)
+      pl.hurt(this.damage,this)
   }
   draw(c) {
     if(!this.dead && this.wind>0) {
@@ -158,6 +166,7 @@ G.Enemy = class {
     this.anim.draw(c,this.x,this.y-rise,{flash:this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
     G.FXMarker(c,this.x,this.y,this.r,'#ea5566aa')
+    if(this.signature && this.age>=.48) G.BossCombat.health(c,this)
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
     if(this.elite) {
       const x=Math.round(this.x),y=Math.round(this.y-rise-this.bodyH)-12

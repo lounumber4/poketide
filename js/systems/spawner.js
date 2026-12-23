@@ -12,26 +12,25 @@ G.Spawner = {
     e.goldDrop*=scale.goldMult*(e.elite?2:1)
     return e
   },
-  spawn(x,y,tier,minor=false,boss=null){
+  spawn(x,y,tier,minor=false){
     const list=G.EnemyMgr.list
-    if(list.length>=120 && !boss) return
+    if(list.length>=120) return
     const local=G.Enemies.enemies[G.Game.st.plane.id]
-    const slot=G.Enemies.BOSS_SLOTS.indexOf(boss)
-    const pool=boss?local.bosses[slot]:local.tiers[tier]
-    const c=G.getCreature(G.U.pick(pool))
-    const e=boss?new G.Enemy(c,x,y,boss,true,slot):this.foe(c,x,y,this.wave(tier,G.Game.st.time))
-    const cap=boss?Infinity:this.ROLE_CAP[c.role]??3
+    const c=G.getCreature(G.U.pick(local.tiers[tier]))
+    const e=this.foe(c,x,y,this.wave(tier,G.Game.st.time))
+    const cap=this.ROLE_CAP[c.role]??3
     if(minor || list.filter(o=>!o.dead&&o.role===c.role).length>=cap) e.role='chase'
-    if(!boss && e.role==='tank') { e.maxHp*=1.4; e.hp=e.maxHp; e.speed*=.8 }
+    if(e.role==='tank') { e.maxHp*=1.4; e.hp=e.maxHp; e.speed*=.8 }
     list.push(e)
-    if(boss) {
-      const scale=G.Chests.scaleForDistance(Math.hypot(x,y))
-      e.hp=e.maxHp*=scale.bossHpMult
-      e.damage*=scale.bossDmgMult
-      e.xp*=scale.bossXpMult
-      e.goldDrop*=scale.bossGoldMult
-      G.BossCombat.enter(e)
-    }
+    return e
+  },
+  boss(c,x,y,slot){
+    const e=new G.Enemy(c,x,y,G.Enemies.BOSS_SLOTS[slot],true,slot)
+    const scale=G.Chests.scaleForDistance(Math.hypot(x,y))
+    e.hp=e.maxHp*=scale.bossHpMult
+    e.damage*=scale.bossDmgMult
+    e.xp*=scale.bossXpMult
+    e.goldDrop*=scale.bossGoldMult
     return e
   },
   wave(index,time){
@@ -68,8 +67,10 @@ G.Spawner = {
       }
     }
     const boss=G.Enemies.BOSS_SLOTS[st.boss]
-    if(boss && t>=boss.at) {
-      this.spawn(pl.x+240,pl.y-75,tier,false,boss)
+    if(!st.landing && boss && t+1e-9>=boss.at) {
+      const pool=G.Enemies.enemies[st.plane.id].bosses[st.boss]
+      const start=Math.max(boss.at,t-dt)
+      st.landing=G.BossCombat.warn(G.getCreature(G.U.pick(pool)),st.boss,pl,start)
       st.boss++
     }
     const list=G.EnemyMgr.list
@@ -77,8 +78,9 @@ G.Spawner = {
     // Separate overlapping bodies after movement. Keep the bounded crowd around the player.
     for(let i=0;i<list.length;i++) for(let j=0;j<i;j++) {
       const a=list[i],b=list[j],dx=a.x-b.x,dy=a.y-b.y
-      if(a.dead||b.dead||Math.abs(dx)>60||Math.abs(dy)>60) continue
-      const d=Math.hypot(dx,dy)||1,overlap=(a.r+b.r)*.83-d
+      const gap=(a.r+b.r)*.83
+      if(a.dead||b.dead||Math.abs(dx)>gap||Math.abs(dy)>gap) continue
+      const d=Math.hypot(dx,dy)||1,overlap=gap-d
       if(overlap>0) {
         const k=overlap*.45/d
         if(!a.signature){a.x+=dx*k; a.y+=dy*k}
@@ -87,5 +89,14 @@ G.Spawner = {
     }
     G.EnemyMgr.list=list.filter(e=>e.dead ? (e.fade||0)<.65 :
       e.boss || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2)
+    // Resolve against the final positions for this step. The new boss gets
+    // its first movement, cast and contact checks on subsequent steps.
+    const site=st.landing
+    if(site && t+1e-9>=site.at && !pl.dead) {
+      st.landing=null
+      const e=this.boss(site.c,site.x,site.y,site.slot)
+      G.BossCombat.land(site,e,pl)
+      G.EnemyMgr.list.push(e)
+    }
   }
 }

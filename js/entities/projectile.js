@@ -48,7 +48,7 @@ G.Projectiles = (() => {
 
       if (p.t >= p.life) { list.splice(i, 1); continue; }
       if (p.gravity) {
-        const angle=p.oa+p.t*1.85, radius=Math.min(180,45+p.t*58);
+        const angle=p.oa+p.t*1.85, radius=Math.min(180,p.boss.r+p.t*58);
         p.x=p.boss.x+Math.cos(angle)*radius;
         p.y=p.boss.y+Math.sin(angle)*radius;
         continue;

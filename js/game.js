@@ -16,7 +16,7 @@ G.Game = (() => {
     G.FX.clear()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,peakDepth:1,time:0,spawn:0,boss:0,drops:[],rewards:[],grants:0,orbs:0}
+    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],grants:0,orbs:0}
     G.Hazards.clear()
     G.Chests.reset(plane)
     canvas.hidden=false
@@ -31,6 +31,7 @@ G.Game = (() => {
   function finish(win=false) {
     if(!st || st.over) return
     st.over=true
+    st.landing=null
     active=false
     G.UI.end(win,G.Eco.settle(pl,st,win))
   }
@@ -89,7 +90,8 @@ G.Game = (() => {
     // Lock in a win before pausing for the chest. Never run another hostile
     // attack between choosing the final relic and the victory screen.
     const last=G.Enemies.BOSS_SLOTS.at(-1).at
-    if(st.time>=last && !G.EnemyMgr.list.some(e=>e.boss&&!e.dead)) st.victory=1.2
+    if(st.time>=last && st.boss===G.Enemies.BOSS_SLOTS.length && !st.landing &&
+        !G.EnemyMgr.list.some(e=>e.boss&&!e.dead)) st.victory=1.2
     if(st.rewards.length) return chest()
     if(st.victory) return
     if(st.time>=last+60) return finish()
@@ -129,9 +131,11 @@ G.Game = (() => {
     for(const d of st.drops) drop(d)
     const cost=G.Chests.price(pl,st)
     G.Chests.draw(c,pl,cost,st.time)
+    if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
+    for(const e of G.EnemyMgr.list) e.draw(c)
+    // Tall bosses must never cover an active wind-up.
     G.Hazards.draw(c)
     G.BossCombat.draw(c)
-    for(const e of G.EnemyMgr.list) e.draw(c)
     G.Combat.draw(c)
     G.FX.draw(c)
     pl.draw(c)
@@ -143,6 +147,7 @@ G.Game = (() => {
     G.FX.drawLabels(c)
     G.UI.hud()
     G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
+    if(st.landing) G.BossCombat.warning(c,st.landing,st.time,pl)
   }
   return {start,finish,tick,draw,trackDepth,get player(){return pl},get st(){return st},
     get active(){return active},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}

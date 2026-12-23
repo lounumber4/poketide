@@ -76,7 +76,8 @@ G.Player = class {
       return false
     }
     // Enemy attacks include projectiles, boss strikes and unthemed danger zones.
-    if(origin && !origin.planeHazard) n*=G.Chests.underlevelMult(Math.hypot(this.x,this.y),this.level)
+    if(origin && !origin.planeHazard && !origin.bossLanding)
+      n*=G.Chests.underlevelMult(Math.hypot(this.x,this.y),this.level)
     this.hp-=n*G.Stats.taken(this.S)*(source?this.S.contactLess:1)
     this.invuln=.55+this.S.ward
     if(this.S.ward) {

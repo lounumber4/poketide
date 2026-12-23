@@ -298,10 +298,12 @@ async function test({send,evaluate:ev,wait,origin}) {
     await click('.choice')
     await screen('run')
     assert.notEqual(await ev(snapshot),before)
-    // Fast-forward the existing clock only. The normal fixed-step loop spawns
-    // a boss and closes the run at the end of the final overtime window.
+    // Fast-forward to each warning, leave the circle, then let the normal
+    // loop resolve impact and close the run at the end of overtime.
     for(let i=0;i<5;i++){
       await ev('G.Game.st.time=G.Enemies.BOSS_SLOTS['+i+'].at')
+      await until('G.Game.st.landing?.slot==='+i)
+      await ev('G.Game.player.x+=210; G.Game.st.time=G.Game.st.landing.at')
       await until('G.Game.st.boss==='+(i+1)+' && G.EnemyMgr.list.filter(e=>e.boss && e.hp>0 && e.c.boss && e.c.rarity===5).length==='+(i+1))
     }
     await ev('G.Game.st.time=G.Enemies.BOSS_SLOTS.at(-1).at+60')
