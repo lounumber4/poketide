@@ -1,0 +1,6 @@
+{
+  "path": "js/hazards/art.js",
+  "origin": "Original procedural pixel art written for ManaTide by OpenAI Codex.",
+  "method": "Canvas 2D pixel primitives, jointed silhouettes and deterministic motion drawn at runtime. No imported textures, sprites, sampled artwork or external image services.",
+  "effects": ["Sunken Sands", "Riptide Geyser", "Mire Grasp", "Cinderfall", "Briar Snare"]
+}

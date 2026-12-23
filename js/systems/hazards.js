@@ -1,11 +1,11 @@
 G.Hazards = (() => {
-  const tau=Math.PI*2, zones=[]
+  const zones=[], aftermath=[]
   const themes={
-    w:{name:'Solar Spear',color:'#ffd875'},
-    u:{name:'Riptide Geyser',color:'#63d8ff'},
-    b:{name:'Mire Eruption',color:'#c57dff'},
-    r:{name:'Lava Fissure',color:'#ff7847'},
-    g:{name:'Thorn Burst',color:'#76ea8d'}
+    w:{name:'Sunken Sands',color:'#ffd875',life:3,speed:.8,pull:14},
+    u:{name:'Riptide Geyser',color:'#63d8ff',life:.85},
+    b:{name:'Mire Grasp',color:'#c57dff',life:1,snag:.45,speed:.65,pull:24},
+    r:{name:'Cinderfall',color:'#ff7847',life:1.2},
+    g:{name:'Briar Snare',color:'#76ea8d',life:1,snag:.65,speed:.28,pull:0}
   }
   const hostile={name:'Danger',color:'#ff796a'}
   let anchor,campTime,nextSurge,ambient,nextDodge
@@ -15,7 +15,7 @@ G.Hazards = (() => {
     nextSurge=2.2
   }
   function clear() {
-    zones.length=0
+    zones.length=aftermath.length=0
     resetAnchor(G.Game.player)
     ambient=6.2
     nextDodge=0
@@ -28,11 +28,17 @@ G.Hazards = (() => {
   function detonate(z,pl,hit) {
     const {x,y,r,theme,key,dmg}=z, dx=pl.x-x,dy=pl.y-y
     G.Audio.detonate()
-    G.FX.ring(x,y,6,r,theme.color,.32,5)
-    G.FX.sparks(x,y,theme.color,16,r*3.4)
+    if(z.planeHazard) {
+      z.elapsed=0
+      aftermath.push(z)
+    } else {
+      G.FX.ring(x,y,6,r,theme.color,.32,5)
+      G.FX.sparks(x,y,theme.color,16,r*3.4)
+    }
     G.FX.shake(1.4,dx,dy)
-    if(key==='w') G.FX.line(x,y-185,x,y,theme.color,22)
     if(!hit || !pl.hurt(dmg,null,z)) return
+    if(theme.snag && !pl.snag && pl.snagImmune<=1e-9 && !G.Game.st.landing)
+      pl.snag={zone:z,left:theme.snag}
     switch(key) {
       case 'u': pl.chill=Math.max(pl.chill,1.1); break
       case 'b':
@@ -47,19 +53,57 @@ G.Hazards = (() => {
         pl.vy+=Math.sin(a)*170
         break
       }
-      case 'g':
-        pl.chill=Math.max(pl.chill,.85)
-        G.FX.ring(pl.x,pl.y,32,8,theme.color,.4)
-        break
+    }
+  }
+  // Only one patch can pull or tick, even where camp volleys overlap.
+  function sandAt(pl) {
+    for(const z of aftermath)
+      if(z.key==='w' && G.U.dist2(z.x,z.y,pl.x,pl.y)<=z.r*z.r) return z
+  }
+  function release(pl) {
+    pl.snag=null
+    pl.snagImmune=1.6
+  }
+  function escapeNeeded(pl) {
+    // Give back steering before the player reaches another warning, even
+    // if a zoner cast it after our last update. Boss warnings take priority.
+    return G.Game.st.landing || zones.some(z=>G.U.dist2(z.x,z.y,pl.x,pl.y)<=(z.r+pl.r+40)**2)
+  }
+  // The pull is a local velocity, never added to persistent knockback.
+  function movement(pl,dt) {
+    pl.snagImmune=Math.max(0,pl.snagImmune-dt)
+    if(pl.snag && escapeNeeded(pl)) release(pl)
+    const z=pl.snag?.zone || sandAt(pl)
+    if(!z || G.Game.st.landing) return
+    if(pl.snag) {
+      pl.snag.left-=dt
+      if(pl.snag.left<=1e-9) release(pl)
+    }
+    const dx=z.x-pl.x, dy=z.y-pl.y
+    const k=z.theme.pull/Math.max(8,Math.hypot(dx,dy))
+    return {speed:z.theme.speed,x:dx*k,y:dy*k}
+  }
+  function linger(dt,pl) {
+    for(let i=aftermath.length-1;i>=0;i--) {
+      const z=aftermath[i]
+      if((z.elapsed+=dt)+1e-9>=z.theme.life) aftermath.splice(i,1)
+    }
+    const sand=sandAt(pl)
+    if(!sand) {pl.sandTime=0; return}
+    pl.sandTime+=dt
+    if(pl.sandTime+1e-9>=.75) {
+      pl.sandTime-=.75
+      pl.sandTick(sand.dmg*.1)
     }
   }
   function update(dt,pl,st) {
+    linger(dt,pl)
     // Resolve the whole volley before crediting a dodge between adjacent rings.
     let dodged=false,inside=false
     for(let i=zones.length-1;i>=0;i--) {
       const z=zones[i],d=G.U.dist(pl.x,pl.y,z.x,z.y)
       if(d<=z.r) z.entered=true
-      if((z.age+=dt)<z.wind) continue
+      if((z.age+=dt)+1e-9<z.wind) continue
       zones.splice(i,1)
       if(d<=z.r) inside=true
       else if(z.entered && d>z.r+pl.r) dodged=true
@@ -96,6 +140,7 @@ G.Hazards = (() => {
         zone(pl,x-Math.sin(a)*side,y+Math.cos(a)*side,56,dmg,key,1.35)
       }
     }
+    if(pl.snag && escapeNeeded(pl)) release(pl)
   }
 
   function lane(c,x,y,a,length,width,k) {
@@ -113,55 +158,14 @@ G.Hazards = (() => {
     c.stroke()
     c.restore()
   }
-  function draw(c) {
+  function ground(c) {
     const reduced=G.Settings.get('reduceMotion')
-    for(const z of zones) {
-      const {x,y,r,key,theme}=z, col=theme.color,k=z.age/z.wind
-      const pulse=reduced?0:Math.sin(k*16)
-      c.save()
-      c.translate(x,y)
-      // Draw the hit radius at full height, unlike decorative ground ellipses.
-      c.beginPath(); c.arc(0,0,r,0,tau)
-      c.fillStyle='#180b21aa'; c.fill()
-      c.strokeStyle='#130c1a'; c.lineWidth=7; c.stroke()
-      c.strokeStyle=col; c.lineWidth=3; c.stroke()
-      c.beginPath(); c.arc(0,0,r*k,0,tau)
-      c.fillStyle=col+'50'; c.fill()
-      c.strokeStyle=col+'bc'; c.lineWidth=2; c.stroke()
-      c.beginPath(); c.arc(0,0,r-6,-tau/4,tau*(k-.25))
-      c.strokeStyle='#fff6de'; c.lineWidth=3; c.stroke()
-      c.fillStyle=col
-      for(let i=0;i<12;i++) {
-        c.rotate(tau/12)
-        c.fillRect(-1,r-4,2,7)
-        if(i%3===0) {
-          c.beginPath()
-          c.moveTo(-6,r+9); c.lineTo(6,r+9); c.lineTo(0,r-2)
-          c.closePath(); c.fill()
-        }
-      }
-      c.strokeStyle=col
-      c.beginPath(); c.arc(0,0,15+pulse*2,0,tau); c.stroke()
-      // Each plane leaves a distinct silhouette at the center of the warning.
-      c.lineWidth=3
-      c.beginPath()
-      if(key==='u') {
-        c.arc(0,0,10,0,5); c.arc(0,0,5,5,10)
-      } else if(key==='r') {
-        c.moveTo(4,-11); c.lineTo(-5,1); c.lineTo(4,-1); c.lineTo(-4,11)
-      } else if(key==='b') {
-        c.arc(0,-2,7,0,tau); c.moveTo(-4,9); c.lineTo(4,9)
-      } else {
-        if(key==='g') c.rotate(tau/8)
-        for(let i=0;i<4;i++) {
-          c.rotate(tau/4)
-          c.moveTo(0,4); c.lineTo(0,11)
-          if(key==='g') c.lineTo(5,6)
-        }
-      }
-      c.stroke()
-      c.restore()
-    }
+    for(const z of aftermath) G.HazardArt.paint(c,z,reduced)
+    for(const z of zones) if(z.planeHazard) G.HazardArt.paint(c,z,reduced)
   }
-  return {clear,update,zone,draw,lane,themes,zones,get campTime(){return campTime}}
+  function draw(c) {
+    for(const z of aftermath) if(z.key==='w') G.HazardArt.rim(c,z)
+    for(const z of zones) G.HazardArt.rim(c,z)
+  }
+  return {clear,update,zone,ground,draw,lane,movement,themes,zones,aftermath,get campTime(){return campTime}}
 })()
