@@ -16,7 +16,10 @@ G.Spawner = {
     e.damage*=scale.dmgMult*(e.elite?1.2:1)
     e.speed*=scale.spdMult
     e.xp*=scale.xpMult*(e.elite?2:1)*(1+.65*payout)
-    e.goldDrop*=scale.goldMult*(e.elite?2:1)*(1+.36*payout)
+    // Once the first free boss chest arrives, ease the elite Orb premium.
+    // Keep the full reward for opening waves and runs still chasing a boss.
+    const eliteGold=G.Game.st.slain?1.45:2
+    e.goldDrop*=scale.goldMult*(e.elite?eliteGold:1)*(1+.33*payout)
     return e
   },
   spawn(x,y,tier,minor=false){

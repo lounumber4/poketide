@@ -133,20 +133,46 @@ function scenarios() {
     frames(38,east)
     check(p.x>65 && !p.venom,'second hit unavoidable')
 
-    // A real countdown arriving mid-grab, with a second grab during it.
-    p=start()
-    hit(p,'g')
-    game.st.time=180-dt
-    frames(1)
-    check(game.st.landing,'no boss warning')
-    frames(1,east)
-    close(p.motion.x,speed)
-    check(!p.snag,'existing grab during landing')
-    frames(89)
-    hit(p,'b')
-    check(!p.snag && p.venom,'poison without grab during landing')
-    frames(90,east)
-    check(!game.st.landing && p.x>150 && !p.dead,'boss escape')
+    // Trigger the real encounter clock mid-grab, then try another grab.
+    for(const key of ['g','b']) {
+      p=start()
+      hit(p,key)
+      check(p.snag?.zone.key===key,'missing initial grab '+key)
+      game.st.time=180-dt
+      frames(1)
+      check(game.st.landing && game.st.spawnPace===.32,'no boss warning')
+      frames(1,east)
+      close(p.motion.x,speed)
+      check(!p.snag && p.snagImmune,'existing grab during landing '+key)
+      frames(100)
+      check(!p.snagImmune && !p.venom && game.st.landing,'landing must outlast immunity')
+      hit(p,'b')
+      check(!p.snag && p.venom,'poison without grab during landing')
+      frames(79,east)
+      check(!game.st.landing && p.x>150 && !p.dead,'boss escape')
+    }
+
+    // Draw both world bars in the same frame as the portrait HUD.
+    frames(120)
+    const boss=G.EnemyMgr.list.find(e=>e.signature && !e.dead)
+    const foe=G.Spawner.spawn(p.x+110,p.y+110,2,true)
+    boss.hurt(boss.maxHp*.1)
+    foe.hurt(foe.maxHp*.5)
+    const field=document.querySelector('#field').getContext('2d')
+    const fill=field.fillRect,bars=[]
+    field.fillRect=function(x,y,w,h) {
+      if(h===8) bars.push([this.fillStyle,x,y,w])
+      fill.apply(this,arguments)
+    }
+    try { game.draw() } finally { field.fillRect=fill }
+    const bar=(color,x,y,w)=>bars.some(([c,u,v,n])=>c===color && u===x && v===y && n===w)
+    const x=Math.round(foe.x)-23,y=foe.barY(),w=Math.round(boss.r*2.4)
+    check(bar('#fff3ce',x,y,46) && bar('#f34c65',x,y,23),'regular HP and cream trail')
+    check(bar(G.BossEffects.hue(boss),Math.round(boss.x-w/2),Math.round(boss.y+boss.r+7),
+      Math.round(w*boss.hp/boss.maxHp)),'boss world HP')
+    const panel=document.querySelector('.boss-hud:not(.countdown)')
+    check(panel?.querySelector('.boss-track').offsetWidth>0,'missing boss HUD')
+    close(parseFloat(panel.style.getPropertyValue('--life')),100*boss.hp/boss.maxHp)
 
     p=start()
     hit(p,'w')
@@ -163,9 +189,15 @@ function scenarios() {
     p.chill=1
     frames(1,east)
     close(p.motion.x,speed*.68-14)
-    game.st.landing=G.BossCombat.warn(G.getCreature(30),0,p,game.st.time)
+    game.st.time=180-dt
+    frames(1)
+    check(game.st.landing && h.aftermath.length,'no sand under countdown')
     frames(1,east)
     close(p.motion.x,speed*.68)
+    frames(65)
+    frames(1,east)
+    check(game.st.landing && p.sandTime>0 && h.aftermath[0].elapsed>1,'left the patch during countdown')
+    close(p.motion.x,speed)
     p=start()
     hit(p,'w')
     hit(p,'w')
@@ -187,8 +219,8 @@ function scenarios() {
     close(p.hp,1)
 
     p=start()
-    const foe=new G.Enemy(G.getCreature(21),145,0,G.Enemies.TIERS[2])
-    foe.special(p,145,Math.PI)
+    const zoner=new G.Enemy(G.getCreature(21),145,0,G.Enemies.TIERS[2])
+    zoner.special(p,145,Math.PI)
     const z=h.zones[0]
     check(!z.planeHazard && z.theme.name==='Danger' && z.theme.color==='#ff796a' && z.r===62,'zoner')
     boundary(z)
@@ -221,5 +253,6 @@ await browser(async({evaluate})=>{
   const {name,speed,escape}=await evaluate('('+scenarios.toString()+')()')
   console.log('PASS hazards | five planes, four radii, active sand rim, animation, reduced motion, timing and zoners')
   console.log('PASS movement | slow, chill, drag, immunity, landing, consecutive warnings, menus and reset')
+  console.log('PASS combined | epic countdown releases roots and hands, suspends sand drag, renders both HP bars and boss HUD')
   console.log('PASS quicksand | ticks, overlap, escape in '+escape+'/60 s by '+name+' at '+speed)
 })

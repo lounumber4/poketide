@@ -496,7 +496,7 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   const boost=1-66/300
   close(normal.hp,wave.hp*z.hpMult*(1+2.1*boost))
   close(normal.xp,wave.xp*z.xpMult*(1+.65*boost))
-  close(normal.goldDrop,2*z.goldMult*(1+.36*boost))
+  close(normal.goldDrop,2*z.goldMult*(1+.33*boost))
   close(normal.damage,wave.dmg*z.dmgMult*1.15)
   const home=G.Spawner.spawn(0,0,1,true)
   close(home.goldDrop,2*.65)
@@ -519,6 +519,17 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   close(normal.hp,original)
   const deep=G.Spawner.spawn(d*10,0,3,true)
   assert(deep.hp>late.hp)
+
+  // Only new elites change payout after the first free boss chest.
+  st.slain=boss.c.name
+  close(G.Spawner.spawn(d,0,3,true).goldDrop,late.goldDrop)
+  fixed=0
+  const rewarded=G.Spawner.spawn(d,0,3,true)
+  assert(rewarded.elite)
+  close(rewarded.goldDrop,late.goldDrop*1.45)
+  close(rewarded.xp,late.xp*2)
+  close(elite.goldDrop,normal.goldDrop*2)
+  fixed=.99
 
   // Execute a shielded target through the real spell path, then land on
   // another at full health. Only the spell should award XP, Orbs and a kill.
