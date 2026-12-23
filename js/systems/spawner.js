@@ -78,6 +78,65 @@ G.Spawner = {
     G.EnemyMgr.list.push(e)
     return e
   },
+  // One bit per body in each hashed cell, grouped in list order. The normal
+  // crowd (120 plus bosses) fits in four blocks. Collisions only add candidates.
+  separate:(()=>{
+    let grid=new Uint32Array(4*1024)
+    const cell=(e,size)=>(Math.floor(e.x/size)+32*Math.floor(e.y/size))&1023
+    function neighbors(base,c) {
+      return grid[base+((c-33)&1023)] | grid[base+((c-32)&1023)] | grid[base+((c-31)&1023)] |
+             grid[base+((c-1)&1023)]  | grid[base+c]             | grid[base+((c+1)&1023)]  |
+             grid[base+((c+31)&1023)] | grid[base+((c+32)&1023)] | grid[base+((c+33)&1023)]
+    }
+    return function separate(list) {
+      const length=Math.ceil(list.length/32)*1024
+      if(length>grid.length) grid=new Uint32Array(length)
+      else grid.fill(0,0,length)
+      let radius=1
+      for(let i=0;i<list.length;i++) if(!list[i].dead) radius=Math.max(radius,list[i].r)
+      const size=2*radius*.83
+      for(let i=0;i<list.length;i++) {
+        const a=list[i]
+        if(a.dead) continue
+        let c=cell(a,size)
+        // Insert only after resolving earlier bodies. Visit low bits first
+        // so each push sees exactly the positions left by the previous pair.
+        for(let start=0;start<i;start+=32) {
+          const base=(start>>>5)*1024
+          let bits=neighbors(base,c)
+          while(bits) {
+            const bit=bits&-bits
+            bits^=bit
+            const b=list[start+31-Math.clz32(bit)],dx=a.x-b.x,dy=a.y-b.y
+            const gap=(a.r+b.r)*.83
+            if(Math.abs(dx)>gap || Math.abs(dy)>gap) continue
+            const d=Math.hypot(dx,dy)||1,overlap=gap-d
+            if(overlap<=0) continue
+            const k=overlap*.45/d
+            if(!a.signature && !a.wind && !a.rush && !a.march) {
+              a.x+=dx*k; a.y+=dy*k
+              const next=cell(a,size)
+              if(next!==c) {
+                c=next
+                // A push crossed a boundary. Refresh only as-yet unvisited bits.
+                bits=neighbors(base,c)&-(bit*2)
+              }
+            }
+            if(!b.signature && !b.wind && !b.rush && !b.march) {
+              const old=cell(b,size)
+              b.x-=dx*k; b.y-=dy*k
+              const next=cell(b,size)
+              if(next!==old) {
+                grid[base+old]^=bit
+                grid[base+next]|=bit
+              }
+            }
+          }
+        }
+        grid[(i>>>5)*1024+c]|=1<<(i&31)
+      }
+    }
+  })(),
   update(dt,pl,st) {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
     G.Formations.update(dt,pl,st,tier)
@@ -106,17 +165,7 @@ G.Spawner = {
     const list=G.EnemyMgr.list
     for(const e of list) e.update(dt,pl)
     // Separate overlapping bodies after movement. Keep the bounded crowd around the player.
-    for(let i=0;i<list.length;i++) for(let j=0;j<i;j++) {
-      const a=list[i],b=list[j],dx=a.x-b.x,dy=a.y-b.y
-      const gap=(a.r+b.r)*.83
-      if(a.dead||b.dead||Math.abs(dx)>gap||Math.abs(dy)>gap) continue
-      const d=Math.hypot(dx,dy)||1,overlap=gap-d
-      if(overlap>0) {
-        const k=overlap*.45/d
-        if(!a.signature && !a.wind && !a.rush && !a.march){a.x+=dx*k; a.y+=dy*k}
-        if(!b.signature && !b.wind && !b.rush && !b.march){b.x-=dx*k; b.y-=dy*k}
-      }
-    }
+    this.separate(list)
     G.EnemyMgr.list=list.filter(e=>e.dead ? (e.fade||0)<.65 :
       e.boss || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2)
     // Resolve against the final positions for this step. The new boss gets
