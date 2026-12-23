@@ -12,7 +12,7 @@ const G={}, canvas={getContext(){return {}}}
 const ctx=createContext({G,Math:math,document:{documentElement:{lang:'en'},querySelector:()=>canvas},
   localStorage:{getItem(){return null},setItem(){}}})
 const read=path=>readFileSync(path,'utf8')
-for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"]+)"/g))
+for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+)/g))
   if(!['js/core/input.js','js/main.js'].includes(file)) runInContext(read(file),ctx,{filename:file})
 const game=G.Game, planes=G.Regions.ALL, slots=G.Enemies.BOSS_SLOTS
 let chests=[],won,offers=0

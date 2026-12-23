@@ -101,9 +101,11 @@ export function build(check=false){
     writeFileSync(path,code)
   }
   // Hash the bytes that will actually be served, including the shell and fonts.
-  const files=['index.html','css/game.css','manifest.webmanifest','favicon.ico',
+  // Keep the HTML's exact cache keys. Versioned URLs bypass old workers
+  // that still serve pre-sandbox JS/CSS for an uncached /?dev=1 navigation.
+  const files=['index.html','manifest.webmanifest','favicon.ico',
     'assets/fonts/PixelifyPS-700.ttf','assets/fonts/Nunito.ttf',
-    ...[...read('index.html').matchAll(/<script defer src="([^"]+)"/g)].map(m=>m[1])]
+    ...[...read('index.html').matchAll(/<(?:script defer src|link rel="stylesheet" href)="([^"]+)"/g)].map(m=>m[1])]
   for(const folder of ['creatures','regions','icons','items','vfx']){
     for(const name of readdirSync('assets/'+folder,{recursive:true})){
       if(name.endsWith('.png')) files.push('assets/'+folder+'/'+name.replaceAll('\\','/'))
@@ -111,7 +113,7 @@ export function build(check=false){
   }
   files.sort()
   const hash=createHash('sha256')
-  for(const file of files) hash.update(file).update(readFileSync(file))
+  for(const file of files) hash.update(file).update(readFileSync(file.split('?')[0]))
   const offline='// Generated offline distribution list.\nself.contentVersion="'+hash.digest('hex').slice(0,16)+'"\nself.gameFiles='+pretty(['./',...files])+'\n'
   if(!existsSync('offline.js')||read('offline.js')!==offline){
     if(check) throw Error('Offline cache is stale. Run npm run build.')

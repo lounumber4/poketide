@@ -128,6 +128,9 @@ G.Enemy = class {
     const far=['beamer','ranged','fan','zoner'].includes(this.role)
     let speed=this.speed*(this.slow?1-this.chill:1)
     if(far && d<155) speed=d<105?-speed*.6:0
+    // Read each step so live enemies respond without compounding their
+    // spawn speed. Rushes, forced movement and boss AI use separate paths.
+    if(!this.boss) speed*=G.DevMode.values.enemySpeed
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
     if(this.stun || this.wind>0) speed=0

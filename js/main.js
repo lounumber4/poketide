@@ -164,7 +164,6 @@ G.UI = (() => {
     }
   }
   function menu() {
-    if(G.DevMode.sandbox && !G.DevMode.enabled) return location.reload()
     const user=G.Auth.getUser()
     if(!user && !G.DevMode.enabled) return auth()
     const p=titleScreen('menu')
@@ -752,9 +751,16 @@ G.UI = (() => {
   return {auth,menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
     depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
 })()
-if(G.DevMode.enabled) G.DevPanel.mount()
-window.addEventListener('popstate',G.DevMode.checkLocation)
+G.DevMode.checkLocation()
+for(const event of ['popstate','pageshow','focus'])
+  window.addEventListener(event,G.DevMode.checkLocation)
+document.addEventListener('visibilitychange',G.DevMode.checkLocation)
 window.navigation?.addEventListener('currententrychange',G.DevMode.checkLocation)
+// Some browsers don't emit currententrychange for pushState/replaceState.
+// Also repair detached controls in a long-running, continuously focused tab.
+setInterval(()=>{
+  if(G.DevMode.enabled || location.search.includes('dev')) G.DevMode.checkLocation()
+},1000)
 const restoring=G.Auth.restore()
 if(G.DevMode.enabled) G.UI.menu()
 else if(G.Auth.isSignedIn()) {

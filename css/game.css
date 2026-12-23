@@ -472,15 +472,21 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 }
 
 /* The sandbox dock sits just above Depth. Only the DEV button takes taps. */
-#dev-dock,#dev-panel{
+#dev-layer{
  --safe-bottom:max(12px,env(safe-area-inset-bottom));--safe-right:max(12px,env(safe-area-inset-right));
- position:fixed;z-index:12;bottom:var(--safe-bottom);font-variant-numeric:tabular-nums
+ --dock-offset:0px;--panel-offset:0px;
+ position:fixed;inset:0;z-index:1000;pointer-events:none;font-variant-numeric:tabular-nums;
+ background:none;border:0;margin:0;padding:0;width:auto;height:auto;overflow:visible
 }
-#dev-dock{right:var(--safe-right);display:flex;align-items:center;gap:8px;pointer-events:none}
+#dev-backdrop{position:absolute;inset:0;background:#06041080;pointer-events:auto;touch-action:none}
+#dev-dock{
+ position:absolute;right:var(--safe-right);bottom:calc(var(--safe-bottom) + var(--dock-offset));
+ display:flex;align-items:center;gap:8px;z-index:2
+}
 /* Keep menu buttons inside the scrollport, clear of the fixed dock. */
 body:has(#dev-dock) main{border-bottom:calc(48px + max(12px,env(safe-area-inset-bottom))) solid transparent;padding-bottom:6px}
 body:has(#dev-dock) .account-bar{padding:7px 12px}
-#hud:not([hidden])~#dev-dock{bottom:calc(var(--safe-bottom) + 84px)}
+#hud:not([hidden])~#dev-layer{--dock-offset:84px}
 #dev-sandbox,#dev-toggle{
  border:1px solid #ddb06a;background:#19131ef7;box-shadow:0 2px 0 #0b0611,0 0 0 2px #120e1bec;
  border-radius:6px;padding:6px 11px;color:var(--light);font:700 14px/1.2 Pixel
@@ -490,8 +496,9 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 #dev-toggle.modified,#dev-toggle[aria-expanded=true]{background:#f2cb87;color:#291923}
 #dev-panel{
  --safe-left:max(12px,env(safe-area-inset-left));--mint:#90e6cc;
- left:var(--safe-left);width:min(456px,100vw - var(--safe-left) - var(--safe-right));
- max-height:calc(100dvh - var(--safe-bottom) - max(150px,env(safe-area-inset-top)));
+ position:absolute;z-index:1;pointer-events:auto;bottom:calc(var(--safe-bottom) + var(--panel-offset));
+ left:var(--safe-left);width:min(500px,100vw - var(--safe-left) - var(--safe-right));
+ max-height:calc(100dvh - var(--safe-bottom) - var(--panel-offset) - max(12px,env(safe-area-inset-top)));
  display:flex;flex-direction:column;isolation:isolate;overflow:hidden;
  border:2px solid var(--gold);border-radius:7px;box-shadow:var(--edge),0 0 0 3px #0a0910;
  background:linear-gradient(112deg,#28222f,#14121f 78%);padding:4px;color:var(--light);
@@ -500,7 +507,8 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 #dev-panel header,#dev-panel footer{flex:none;display:flex;align-items:center;gap:8px;padding:7px 10px}
 #dev-panel header{background:linear-gradient(100deg,#483245,#211b29);border-bottom:1px solid var(--bronze)}
 #dev-panel strong{color:var(--gold);font-size:23px;white-space:nowrap}
-.dev-status{font-size:12px;color:var(--muted)}
+.dev-state{display:grid;gap:1px;font-size:12px;color:var(--muted);white-space:nowrap}
+.dev-saved{font-size:11px;color:#dfd4cb}
 .dev-status.modified,.dev-row.modified label{color:var(--mint)}
 #dev-panel header label{display:flex;align-items:center;font-size:13px;margin-left:auto;gap:6px;cursor:pointer}
 #dev-panel input[type=checkbox]{width:17px;height:17px;accent-color:var(--gold);margin:0}
@@ -508,8 +516,8 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 #dev-panel #dev-close{flex:none;font-size:22px;min-width:36px;box-shadow:none}
 .dev-list{overflow:auto;overscroll-behavior:contain;scrollbar-color:var(--bronze) #13101b;scrollbar-width:thin}
 .dev-row{
- display:grid;grid-template-columns:115px minmax(0,1fr) 72px 69px;align-items:center;gap:2px 10px;
- padding:4px 12px 5px;border-bottom:1px solid #eac4852e
+ display:grid;grid-template-columns:137px minmax(0,1fr) 72px 69px;align-items:center;gap:3px 10px;
+ padding:6px 12px;border-bottom:1px solid #eac4852e
 }
 .dev-row:nth-child(even){background:#0c09152b}
 .dev-row.modified{background:#275c542e;box-shadow:inset 3px 0 var(--mint)}
@@ -537,14 +545,14 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 #dev-panel textarea{margin:5px;min-height:50px}
 #dev-panel footer{border-top:1px solid var(--bronze);padding-block:9px 11px}
 #dev-panel #dev-copy{flex:1.4;background:linear-gradient(#ffe1a2,#d6a059);color:#241724;box-shadow:inset 0 0 0 2px #8d5c35,0 3px #090710}
-#dev-exit{color:#ffb3a6}
+#dev-panel #dev-exit{margin-left:12px;color:#ffb3a6;border-color:#ad675e;box-shadow:none;background:#301e27}
+#dev-panel #dev-exit.confirm{background:#8d333a;color:#fff3df;border-color:#ffb3a6}
 @media(max-width:740px),(max-height:520px){
- #hud:not([hidden])~#dev-dock{bottom:calc(var(--safe-bottom) + 70px)}
- #dev-panel{bottom:calc(var(--safe-bottom) + 116px);max-height:calc(100dvh - var(--safe-bottom) - 264px - env(safe-area-inset-top))}
- #hud:has(.boss-hud)~#dev-panel{max-height:calc(100dvh - var(--safe-bottom) - 374px - env(safe-area-inset-top))}
+ #hud:not([hidden])~#dev-layer{--dock-offset:70px}
  #dev-panel header,#dev-panel footer{gap:6px;padding-inline:7px}
  #dev-panel strong{font-size:19px}
  #dev-panel header label{font-size:12px}
+ #dev-panel #dev-exit{margin-left:3px}
  .dev-row{grid-template-columns:108px minmax(0,1fr) 68px 62px;gap:4px 7px;padding:9px}
  .dev-row label{font-size:13px}
  .dev-default{font-size:11px}
@@ -552,14 +560,16 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
  .dev-row input[type=range]::-webkit-slider-thumb{width:18px;height:22px}
  #dev-panel button,#dev-toggle{min-height:40px}
 }
-@media(max-width:385px){
+@media(max-width:780px){
+ #dev-layer{--panel-offset:calc(var(--dock-offset) + 52px)}
+}
+@media(max-width:440px){
  #dev-panel header{flex-wrap:wrap}
- #dev-panel header label{order:1;width:100%}
+ #dev-panel header label{order:1;width:100%;margin-block:2px}
  #dev-panel #dev-close{margin-left:auto}
+}
+@media(max-width:385px){
  .dev-row{grid-template-columns:106px minmax(0,1fr) 70px}
  .dev-default{grid-row:2;grid-column:3;text-align:center}
  .dev-note{grid-row:2;grid-column:1/3}
-}
-@media(max-height:580px){
- #dev-panel,#hud:has(.boss-hud)~#dev-panel{bottom:var(--safe-bottom);max-height:calc(100dvh - var(--safe-bottom) - max(12px,env(safe-area-inset-top)))}
 }

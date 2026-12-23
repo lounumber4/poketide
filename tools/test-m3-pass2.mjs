@@ -10,7 +10,7 @@ function load() {
   const ctx=createContext({G,Math:Object.assign(Object.create(Math),{random:()=>roll}),
     document:{documentElement:{lang:'en'}},
     localStorage:{getItem:()=>stored,setItem:(_,value)=>stored=value}})
-  for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"]+)"/g)) {
+  for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+)/g)) {
     if(!['js/core/input.js','js/main.js','js/game.js'].includes(file)) runInContext(read(file),ctx,{filename:file})
   }
   return G

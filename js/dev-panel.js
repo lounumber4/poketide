@@ -4,14 +4,16 @@ G.DevPanel = (() => {
     ['enemyXp','Enemy XP','Regular and elite shards, applied at pickup.'],
     ['enemyHp','Enemy HP','Keeps current health percentages when changed.'],
     ['enemyDamage','Enemy damage','Contact, shots, beams, blasts and hostile zones.'],
+    ['enemySpeed','Enemy move speed','Regular & elite walking only. Bosses, dashes, charges, jumps and knockback are unchanged.'],
     ['bossRate','Boss frequency'],
     ['bossXp','Boss XP','Boss drops and burst shards only, applied at pickup.'],
     ['bossDamage','Boss damage','Contact, strikes, shots, poison and landing impact.'],
-    ['playerSpeed','Move speed','Scales steering, keeping knockback and pulls intact.'],
+    ['playerSpeed','Player move speed','Scales steering, keeping knockback and pulls intact.'],
     ['depthStats','Stats per depth','New spawns · HP, enemy damage and boss damage.'],
     ['depthXp','XP per depth','New spawns · Regular and elite XP growth.']
   ]
-  let dock,badge,pill,panel,status,pause,copy,manual,timer,feedback
+  let layer,dock,badge,pill,backdrop,panel,status,pause,copy,manual,timer,feedback
+  let savedNote,exitButton,confirmTimer,confirmUntil=0
   const rows={}
   function add(tag,parent,text,cls) {
     const el=document.createElement(tag)
@@ -61,7 +63,8 @@ G.DevPanel = (() => {
     live()
   }
   function refresh() {
-    if(!dock) return
+    if(!dev.enabled) return
+    mount()
     badge.hidden=!G.Game.st?.devSandbox || G.Game.st.over
     if(!panel || panel.hidden) return
     dev.pause(pause.checked && !badge.hidden)
@@ -69,24 +72,29 @@ G.DevPanel = (() => {
   }
   function toggle() {
     panel.hidden=!panel.hidden
+    backdrop.hidden=panel.hidden
     pill.setAttribute('aria-expanded',String(!panel.hidden))
     clearInterval(timer)
     if(panel.hidden) {
+      cancelExit()
       dev.pause(false)
       manual.hidden=true
       pill.focus({preventScroll:true})
     } else {
       render()
       refresh()
+      document.getElementById('dev-close').focus({preventScroll:true})
       timer=setInterval(live,250)
     }
   }
   function keydown(e) {
-    if(!dev.enabled || e.target.matches?.('input,textarea,[contenteditable]')) return
-    if((e.code==='Backquote'||e.key==='`') && !e.repeat && !document.querySelector('dialog[open]')) {
-      e.preventDefault()
-      toggle()
-    }
+    const backtick=e.code==='Backquote'||e.key==='`'
+    if(!backtick && (panel.hidden || e.key!=='Escape')) return
+    if(panel.hidden && e.target.matches?.('input,textarea,[contenteditable]')) return
+    // Capture before the game's Escape handler, including from a focused field.
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    if(!e.repeat) toggle()
   }
   async function copySettings() {
     const json=JSON.stringify(dev.values,null,2)
@@ -106,6 +114,12 @@ G.DevPanel = (() => {
     clearTimeout(feedback)
     feedback=setTimeout(()=>copy.textContent='Copy Settings JSON',2200)
   }
+  function save(changes,editing) {
+    cancelExit()
+    dev.set(changes)
+    savedNote.hidden=!dev.saved
+    render(editing)
+  }
   function field(list,[key,label,help]) {
     const row=add('div',list,null,'dev-row')
     const name=add('label',row,label)
@@ -120,45 +134,56 @@ G.DevPanel = (() => {
     const note=add('div',row,help,'dev-note')
     const detail=key.startsWith('depth')?add('div',row,null,'dev-growth'):null
     rows[key]={row,slider,num,note,detail}
-    slider.oninput=()=>{dev.set({[key]:slider.valueAsNumber});render()}
+    slider.oninput=()=>save({[key]:slider.valueAsNumber})
     num.oninput=()=>{
       if(!num.validity.valid || !num.value) return
-      dev.set({[key]:num.valueAsNumber})
-      render(num)
+      save({[key]:num.valueAsNumber},num)
     }
     num.onblur=()=>{num.value=dev.values[key]}
     num.onkeydown=e=>{if(e.key==='Enter') num.blur()}
   }
-  function exit() {
-    clearInterval(timer)
-    window.removeEventListener('keydown',keydown)
-    panel.remove()
-    panel=null
-    pill.remove()
-    dev.exit()
+  function cancelExit() {
+    clearTimeout(confirmTimer)
+    confirmUntil=0
+    exitButton.textContent='Exit Dev Mode'
+    exitButton.classList.remove('confirm')
   }
-  function mount() {
-    if(panel || !dev.enabled) return
-    if(!dock) {
-      dock=add('div',document.body)
-      dock.id='dev-dock'
-      badge=add('div',dock,'DEV SANDBOX · Not saved')
-      badge.id='dev-sandbox'
-    }
+  function exit() {
+    if(performance.now()<confirmUntil) return dev.exit()
+    cancelExit()
+    confirmUntil=performance.now()+3500
+    exitButton.textContent='Confirm Exit?'
+    exitButton.classList.add('confirm')
+    confirmTimer=setTimeout(cancelExit,3500)
+  }
+  function build() {
+    layer=add('div',document.body)
+    layer.id='dev-layer'
+    backdrop=add('div',layer)
+    backdrop.id='dev-backdrop'
+    backdrop.hidden=true
+    backdrop.onclick=toggle
+    dock=add('div',layer)
+    dock.id='dev-dock'
+    badge=add('div',dock,'DEV SANDBOX · Not saved')
+    badge.id='dev-sandbox'
     pill=button(dock,'DEV','dev-toggle',toggle)
     pill.title='Toggle Dev Mode (`)'
     pill.setAttribute('aria-controls','dev-panel')
     pill.setAttribute('aria-expanded','false')
-    panel=add('aside',document.body)
+    panel=add('aside',layer)
     panel.id='dev-panel'
     panel.hidden=true
     panel.setAttribute('aria-label','Dev Mode tuning')
     panel.addEventListener('keydown',e=>{
-      if(e.target.matches('input,textarea')) e.stopPropagation()
+      if(e.target.matches('input,textarea') || /^[1-9]$/.test(e.key)) e.stopPropagation()
     })
     const header=add('header',panel)
     add('strong',header,'✦ Dev Mode')
-    status=add('span',header,null,'dev-status')
+    const state=add('div',header,null,'dev-state')
+    status=add('span',state,null,'dev-status')
+    savedNote=add('span',state,'Auto-saved locally','dev-saved')
+    savedNote.hidden=true
     const label=add('label',header)
     pause=add('input',label)
     pause.id='dev-pause'
@@ -166,7 +191,9 @@ G.DevPanel = (() => {
     pause.checked=true
     pause.onchange=refresh
     label.append('Pause while open')
-    button(header,'×','dev-close',toggle).setAttribute('aria-label','Close panel')
+    const close=button(header,'×','dev-close',toggle)
+    close.setAttribute('aria-label','Close panel')
+    close.title='Close panel (Esc or `) · Keep Dev Mode on'
     const list=add('div',panel,null,'dev-list')
     for(const item of fields) field(list,item)
     manual=add('textarea',panel)
@@ -174,13 +201,38 @@ G.DevPanel = (() => {
     manual.hidden=true
     manual.setAttribute('aria-label','Select and copy settings JSON')
     const footer=add('footer',panel)
-    button(footer,'Reset Defaults','dev-reset',()=>{dev.set(dev.defaults);render()})
+    button(footer,'Reset Defaults','dev-reset',()=>save(dev.defaults))
     copy=button(footer,'Copy Settings JSON','dev-copy',copySettings)
     copy.setAttribute('aria-live','polite')
-    button(footer,'Exit Dev Mode','dev-exit',exit)
-    window.addEventListener('keydown',keydown)
-    refresh()
+    exitButton=button(footer,'Exit Dev Mode','dev-exit',exit)
+    exitButton.title='Discard the sandbox and reload normal play'
+    exitButton.setAttribute('aria-live','polite')
+    window.addEventListener('keydown',keydown,true)
+    document.addEventListener('fullscreenchange',mount)
+    // A native modal makes every sibling inert regardless of z-index.
+    const dialogs=new MutationObserver(mount)
+    for(const dialog of document.querySelectorAll('dialog'))
+      dialogs.observe(dialog,{attributes:true,attributeFilter:['open']})
+    badge.hidden=!G.Game.st?.devSandbox || G.Game.st.over
     render()
+  }
+  function mount() {
+    if(!dev.enabled) return
+    if(!layer) build()
+    const fullscreen=document.fullscreenElement
+    const host=document.querySelector('dialog[open]') ||
+      (fullscreen && fullscreen!==document.documentElement ? fullscreen : document.body)
+    if(layer.parentNode!==host) host.append(layer)
+    // Fullscreen makes siblings inert, and a canvas normally hides its
+    // DOM children. A manual popover inside it stays visible and clickable.
+    if(host.tagName==='CANVAS' && layer.showPopover) {
+      if(layer.popover!=='manual') layer.popover='manual'
+      if(!layer.matches(':popover-open')) layer.showPopover()
+    } else if(layer.hasAttribute('popover')) layer.removeAttribute('popover')
+    for(const child of [backdrop,dock,panel]) if(child.parentNode!==layer) layer.append(child)
+    if(badge.parentNode!==dock) dock.prepend(badge)
+    if(pill.parentNode!==dock) dock.append(pill)
+    if(layer.hidden || dock.hidden || pill.hidden) layer.hidden=dock.hidden=pill.hidden=false
   }
   // Share the Depth badge exclusion rectangle with the chest compass.
   function reserve(rect) {

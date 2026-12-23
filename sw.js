@@ -21,6 +21,10 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||url.origin!==location.origin) return
   event.respondWith((async()=>{
     const cache=await caches.open(cacheName)
-    return await cache.match(event.request) || fetch(event.request)
+    // A query such as /?dev=1 must use the same shell as its cached scripts.
+    // Keep exact cache keys for subresources, including versioned URLs.
+    const shell=event.request.mode==='navigate' &&
+      (url.pathname===new URL(self.registration.scope).pathname || url.pathname.endsWith('/index.html'))
+    return await cache.match(event.request,{ignoreSearch:shell}) || fetch(event.request)
   })())
 })

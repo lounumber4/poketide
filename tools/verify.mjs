@@ -45,7 +45,7 @@ console.log('PASS attribution | README, pipeline, UTF-8, '+records.length+' asse
 // Load real data and systems with just the browser storage and language boundary.
 const G={}
 const ctx=createContext({G,document:{documentElement:{lang:'en'}},localStorage:{getItem(){return null},setItem(){}}})
-for(const [,f] of html.matchAll(/<script defer src="(js\/[^"]+)"/g)){
+for(const [,f] of html.matchAll(/<script defer src="(js\/[^"?]+)/g)){
   if(!['js/core/input.js','js/main.js','js/game.js'].includes(f)) runInContext(read(f),ctx,{filename:f})
 }
 const {Types,Enemies}=G

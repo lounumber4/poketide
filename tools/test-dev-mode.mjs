@@ -53,6 +53,32 @@ function simulation(tuned) {
   eq(elite.hp,54*(2.05*1.35*(1+2.1*bonus)),'elite HP')
   eq(elite.damage,10*1.15*(1.85*1.2),'elite damage')
   eq(elite.xp,7*(2.75*2*(1+.65*bonus)),'elite XP')
+
+  // 3ad5da5d: with an unobstructed target 300 units to the right, a
+  // 125 ms step moves these three bodies 7.755, 9.9 and 8.5 units.
+  const walker=foe(0),leader=spawn.boss(hydra,0,0,0)
+  G.EnemyMgr.list.push(walker,elite,leader)
+  p.x=300
+  function step(e) {
+    Object.assign(e,{x:0,y:0,cool:10,hover:true})
+    e.update(.125,p)
+    return e.x
+  }
+  eq(dev.values.enemySpeed,1,'default enemy speed')
+  for(const enemySpeed of [1,.5,2,1]) {
+    set({enemySpeed})
+    const k=tuned?enemySpeed:1
+    eq(step(walker),7.755*k,'existing regular movement')
+    eq(step(elite),9.9*k,'existing elite movement')
+    eq(step(foe(0)),7.755*k,'new regular movement')
+    eq(step(leader),8.5,'boss speed excluded')
+    eq(walker.speed,66*.94,'base speed retained')
+  }
+  set({enemySpeed:2})
+  Object.assign(walker,{vx:8,slow:1,chill:.25})
+  eq(step(walker),(66*.94*.75*(tuned?2:1)+8)*.125,'slow scales, knockback does not')
+  Object.assign(elite,{rush:.55,charge:[350,0]})
+  eq(step(elite),350*.125,'rush excluded')
   p=start()
   const grunt=foe(0),titan=spawn.boss(hydra,0,0,0)
   eq(grunt.maxHp,54*.85,'regular HP')
@@ -145,19 +171,54 @@ function simulation(tuned) {
   game.active=false
 }
 
-await browser(async({evaluate:ev,api,wait,send,origin})=>{
-  const normalKeys=()=>ev(`Object.fromEntries(Object.entries(localStorage).filter(([k])=>!k.startsWith('manatide_dev_')))`)
-  const run=tuned=>ev('('+simulation+')('+tuned+')')
+function controls({evaluate:ev,wait,send,origin}) {
   const click=id=>ev("document.getElementById('"+id+"').click()")
+  async function until(expression) {
+    for(let i=0;i<250;i++) {
+      if(await ev(expression)) return
+      await wait(30)
+    }
+    throw Error('Timeout waiting for '+expression)
+  }
   async function navigate(path) {
     await ev('window.oldDocument=true')
     await send('Page.navigate',{url:origin+path})
-    for(let i=0;i<150;i++) {
-      if(await ev('!window.oldDocument && !!window.G?.UI?.screen')) return
-      await wait(30)
-    }
-    throw Error('Navigation timeout')
+    await until('!window.oldDocument && !!window.G?.UI?.screen')
   }
+  async function key(key) {
+    const code=key==='Escape'?key:'Backquote'
+    for(const type of ['keyDown','keyUp'])
+      await send('Input.dispatchKeyEvent',{type,key,code,windowsVirtualKeyCode:code==='Escape'?27:192})
+  }
+  async function visible(screen,open=false) {
+    assert.equal(await ev('G.UI.screen'),screen)
+    assert(await ev(`(()=>{
+      const pill=document.querySelector('#dev-toggle'),panel=document.querySelector('#dev-panel')
+      if(!G.DevMode.enabled || !pill || !panel || panel.hidden===${open} ||
+         document.querySelectorAll('#dev-toggle').length!==1 || pill.getAttribute('aria-expanded')!=='${open}') return false
+      const r=pill.getBoundingClientRect()
+      return r.width>0 && r.height>0 && r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight &&
+        document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)===pill
+    })()`),'DEV pill must be visible and clickable on '+screen)
+  }
+  async function confirmExit() {
+    await click('dev-exit')
+    assert(await ev("G.DevMode.enabled && document.querySelector('#dev-exit').textContent==='Confirm Exit?'"))
+    await ev('window.oldDocument=true')
+    await click('dev-exit')
+    await until('!window.oldDocument && !!window.G?.UI?.screen')
+    assert(await ev(`!new URL(location.href).searchParams.has('dev') && !G.DevMode.enabled && !G.DevMode.sandbox &&
+      !sessionStorage.getItem('manatide_dev_mode_session') && !document.querySelector('[id^="dev-"]') &&
+      !G.Game.st && performance.getEntriesByType('navigation')[0].type==='reload'`))
+  }
+  return {click,until,navigate,key,visible,confirmExit}
+}
+
+await browser(async context=>{
+  const {evaluate:ev,api,wait,send}=context
+  const {click,until,navigate,key,visible,confirmExit}=controls(context)
+  const normalKeys=()=>ev(`Object.fromEntries(Object.entries(localStorage).filter(([k])=>!k.startsWith('manatide_dev_')))`)
+  const run=tuned=>ev('('+simulation+')('+tuned+')')
   assert(await ev(`!G.DevMode.enabled && !document.querySelector('[id^="dev-"]')`))
   await run(false)
   assert(await ev('G.Auth.syncNow()'))
@@ -171,7 +232,7 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   const before=await normalKeys(),calls=api.calls.length
   await run(false)
   await run(true)
-  console.log('PASS dev math | exact defaults, all nine controls, delayed hits, drops, cadence and depth')
+  console.log('PASS dev math | ten defaults, 3ad5da5d movement, live 0.5x/2x, bosses, charges, knockback, hits, drops, cadence and depth')
   await ev(`G.Game.start(9,G.Regions.BY.plains)
     G.Game.trackDepth(25);G.Settings.toggle('sound');G.Summon.pull(G.Regions.BY.plains)
     G.Game.player.earnGold(60);G.Game.finish(true);G.Auth.scheduleSync()
@@ -180,22 +241,92 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   await wait(900)
   assert.deepEqual(await normalKeys(),before)
   assert.equal(api.calls.length,calls)
-  await ev('G.DevMode.set({enemyHp:1.75})')
+  await ev(`const legacy={...G.DevMode.defaults,enemyHp:1.75}
+    delete legacy.enemySpeed
+    localStorage.manatide_dev_tuning_v1=JSON.stringify(legacy)
+    sessionStorage.manatide_dev_mode_session='0'
+    sessionStorage.manatide_dev_local_exit='1'`)
   await navigate('/?dev=1')
+  await visible('menu')
+  assert(await ev(`G.DevMode.values.enemySpeed===1 && G.DevMode.values.enemyHp===1.75 &&
+    sessionStorage.manatide_dev_mode_session==='1' && !sessionStorage.manatide_dev_local_exit`))
   assert.deepEqual(await normalKeys(),before)
   assert.equal(api.calls.length,calls)
   await navigate('/')
   assert(await ev(`G.DevMode.enabled && G.DevMode.values.enemyHp===1.75 && G.UI.screen==='menu'`))
-  await ev(`G.Game.start(9,G.Regions.BY.plains);window.key=()=>window.dispatchEvent(
-    new KeyboardEvent('keydown',{key:'\\x60',code:'Backquote'}));window.key()`)
+  await navigate('/?dev=1')
+  await ev("document.querySelector('dialog').showModal()")
+  await visible('menu')
+  await click('dev-toggle')
+  await visible('menu',true)
+  await key('Escape')
+  assert(await ev("document.querySelector('dialog').open"))
+  await ev("document.querySelector('dialog').close()")
+  await visible('menu')
+  await click('play')
+  await visible('pick')
+  await ev("document.querySelector('.grid button').click()")
+  await visible('planes')
+  await click('plains')
+  await visible('run')
+  assert(await ev(`G.Game.st.devSandbox && document.querySelector('#dev-sandbox').getClientRects().length &&
+    document.querySelector('#dev-dock').getBoundingClientRect().bottom<=document.querySelector('#depth-badge').getBoundingClientRect().top`))
+  await ev('G.Game.grantLevels(1);G.Game.tick(0,[0,0])')
+  await visible('levelup')
+  for(const action of ['close','Escape','`','outside']) {
+    await click('dev-toggle')
+    await visible('levelup',true)
+    if(action==='close') await click('dev-close')
+    else if(action==='outside') {
+      // A click over the rightmost card must be consumed by the backdrop.
+      const point=await ev(`(()=>{
+        const r=[...document.querySelectorAll('.choice')].at(-1).getBoundingClientRect()
+        return {x:r.x+r.width/2,y:r.y+r.height/2}
+      })()`)
+      for(const type of ['mousePressed','mouseReleased'])
+        await send('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
+    } else {
+      await ev("document.querySelector('#dev-enemySpeed').focus()")
+      await key(action)
+    }
+    await visible('levelup')
+  }
+  await ev(`document.querySelector('#dev-dock').remove();window.dispatchEvent(new Event('focus'))`)
+  await visible('levelup')
+  await ev(`document.querySelector('#dev-toggle').remove();document.querySelector('#dev-panel').remove()`)
+  await until("!!document.querySelector('#dev-toggle') && !!document.querySelector('#dev-panel')")
+  await visible('levelup')
+  await ev("document.querySelector('.choice').click()")
+  await click('pause')
+  await visible('paused')
+  await click('resume')
+  await ev('G.UI.shop(true)')
+  await visible('relics')
+  await ev("document.querySelector('.relics section > button:last-child').click();G.Game.finish()")
+  await visible('end')
+  await click('home')
+  await visible('menu')
+  console.log('PASS dev visibility | stale session, old preset, Credits, pick, run, level-up, four closes, detached controls, pause, chest and end')
+  await ev('G.Game.start(9,G.Regions.BY.plains)')
+  await key('`')
   assert(await ev(`!G.Game.active && !document.querySelector('#dev-panel').hidden &&
-    document.querySelectorAll('#dev-panel input[type="number"]').length===9`))
+    document.querySelectorAll('#dev-panel input[type="number"]').length===10`))
+  await click('dev-reset')
+  await ev(`const speed=document.querySelector('#dev-enemySpeed-slider')
+    speed.value='0.5';speed.dispatchEvent(new Event('input'))`)
+  assert(await ev(`speed.min==='0.1' && speed.max==='5' && speed.step==='0.05' &&
+    document.querySelector('#dev-enemySpeed').min==='0.1' && document.querySelector('#dev-enemySpeed').max==='20' &&
+    G.DevMode.values.enemySpeed===.5 && JSON.parse(localStorage.manatide_dev_tuning_v1).enemySpeed===.5 &&
+    document.querySelector('.dev-status').textContent==='Modified' && !document.querySelector('.dev-saved').hidden`))
   await ev(`const num=document.querySelector('#dev-bossRate')
-    num.value='6.125';num.dispatchEvent(new Event('input'))
-    num.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,code:'Backquote'}))`)
+    num.value='6.125';num.dispatchEvent(new Event('input'))`)
   assert(await ev('G.DevMode.values.bossRate===6.125 && G.DevMode.paused'))
   await click('dev-pause')
   assert(await ev('G.Game.active'))
+  await key('Escape')
+  await visible('run')
+  assert(await ev('G.Game.active'))
+  await key('`')
   await click('dev-pause')
   assert(await ev('G.DevMode.paused'))
   // Keep the test off the operating system clipboard, including the legacy path.
@@ -203,36 +334,91 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
     value:{writeText:async json=>{window.copied=JSON.parse(json)}}})`)
   await click('dev-copy')
   assert.deepEqual(await ev('window.copied'),await ev('G.DevMode.values'))
+  assert.deepEqual(await ev('Object.keys(window.copied).sort()'),
+    ['enemyXp','enemyHp','enemyDamage','enemySpeed','bossRate','bossXp','bossDamage','playerSpeed','depthStats','depthXp'].sort())
   await ev(`Object.defineProperty(navigator,'clipboard',{value:undefined})
     document.execCommand=cmd=>{window.fallback=JSON.parse(document.activeElement.value);return cmd==='copy'}`)
   await click('dev-copy')
   assert.deepEqual(await ev('window.fallback'),await ev('G.DevMode.values'))
   assert.equal(await ev('document.querySelector("#dev-copy").textContent'),'Copied!')
   await click('dev-reset')
-  assert(await ev('Object.values(G.DevMode.values).length===9 && Object.values(G.DevMode.values).every(n=>n===1)'))
-  await ev('window.key()')
+  assert(await ev(`Object.values(G.DevMode.values).length===10 && Object.values(G.DevMode.values).every(n=>n===1) &&
+    document.querySelector('.dev-status').textContent==='Defaults'`))
+  await key('`')
   assert(await ev('G.Game.active'))
-  await ev('G.UI.pause();window.key();window.key()')
+  await ev('G.UI.pause()')
+  await key('`')
+  await key('Escape')
   assert(await ev("!G.Game.active && G.UI.screen==='paused'"))
-  await ev('G.UI.resume();window.key()')
+  await ev("G.UI.resume();history.pushState(null,'','/?dev=1&keep=yes#here')")
+  await key('`')
   await ev(`const slider=document.querySelector('#dev-playerSpeed-slider')
     slider.value='1.35';slider.dispatchEvent(new Event('input'))`)
   assert.equal(await ev("JSON.parse(localStorage.manatide_dev_tuning_v1).playerSpeed"),1.35)
   await click('dev-exit')
-  assert(await ev(`G.Game.active && !G.DevMode.enabled && G.Game.st.devSandbox &&
-    !sessionStorage.getItem('manatide_dev_mode_session') && !document.querySelector('#dev-panel')`))
-  await ev(`G.Game.trackDepth(80);G.Game.finish(true);G.DB.commit();G.Auth.syncNow()`)
+  await visible('run',true)
+  assert(await ev(`location.search.includes('dev=1') && document.querySelector('#dev-exit').textContent==='Confirm Exit?'`))
+  await until("document.querySelector('#dev-exit').textContent==='Exit Dev Mode'")
+  await click('dev-exit')
+  await click('dev-close')
+  await click('dev-toggle')
+  assert(await ev("document.querySelector('#dev-exit').textContent==='Exit Dev Mode'"))
+  await ev('G.Game.trackDepth(80);G.DB.commit();G.Auth.syncNow()')
   assert.deepEqual(await normalKeys(),before)
   assert.equal(api.calls.length,calls)
-  await navigate('/')
-  assert(await ev(`!G.DevMode.enabled && !document.querySelector('[id^="dev-"]') &&
-    G.DevMode.values.playerSpeed===1 && G.Auth.isSignedIn()`))
-  console.log('PASS dev sandbox | mid-run entry, pending sync, local keys, session, copy, pause, exit and settlement')
+  await confirmExit()
+  assert(await ev(`location.search==='?keep=yes' && location.hash==='#here' && G.DevMode.values.playerSpeed===1 &&
+    G.Auth.isSignedIn() && G.DB.save.bestDepthByPlane.plains<80`))
+  await ev('history.back()')
+  await until("location.search==='?dev=1' && window.G?.DevMode?.enabled && !!window.G?.UI?.screen")
+  await visible('menu')
+  assert.equal(await ev('G.DevMode.values.playerSpeed'),1.35)
+  console.log('PASS dev sandbox | mid-run entry, pending sync, local keys, ten-key copy, pause, expiry, confirmed reload, Back and settlement')
 },{host:'manatide.test'})
 
-await browser(async({evaluate:ev,api})=>{
+await browser(async context=>{
+  const {evaluate:ev,api,send}=context
+  const {click,until,navigate,visible,confirmExit}=controls(context)
   assert(await ev(`G.DevMode.enabled && document.querySelector('#dev-panel').hidden &&
     !document.querySelector('#dev-toggle').hidden && localStorage.length===0`))
   assert.equal(api.calls.length,0)
-  console.log('PASS loopback | auto-enabled, collapsed, no account requests')
+  await until('!!navigator.serviceWorker.controller')
+  await click('dev-toggle')
+  await confirmExit()
+  assert(await ev("G.UI.screen==='auth' && sessionStorage.manatide_dev_local_exit==='1'"))
+  // The legacy worker used exact keys. None of these pre-sandbox responses
+  // can be used with the new index, even on the first ?dev=1 navigation.
+  await ev(`(async()=>{
+    const cache=await caches.open((await caches.keys())[0])
+    for(const file of ['js/main.js','js/core/dev-mode.js','js/core/auth.js','js/core/db.js','js/dev-panel.js'])
+      await cache.put(file,new Response('window.staleScript=true',{headers:{'Content-Type':'text/javascript'}}))
+    await cache.put('css/game.css',new Response('#dev-dock{display:none}',{headers:{'Content-Type':'text/css'}}))
+  })()`)
+  await send('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0})
+  await navigate('/?dev=1')
+  await visible('menu')
+  assert(await ev("!window.staleScript && !sessionStorage.manatide_dev_local_exit"))
+  await ev('G.UI.auth()')
+  await visible('auth')
+  await send('Page.bringToFront')
+  await send('Emulation.setFocusEmulationEnabled',{enabled:true})
+  await ev("G.Game.start(9,G.Regions.BY.plains);document.querySelector('#field').requestFullscreen()")
+  await until("!!document.fullscreenElement?.querySelector('#dev-toggle')")
+  await visible('run')
+  await ev('document.exitFullscreen()')
+  await until("!!document.querySelector('body > #dev-layer')")
+  await visible('run')
+  await click('dev-toggle')
+  for(const [width,height] of [[1280,800],[390,844],[844,390]]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
+    await visible('run',true)
+    assert(await ev(`document.fonts.ready.then(()=>{
+      const list=document.querySelector('.dev-list'),panel=document.querySelector('#dev-panel')
+      return list.clientHeight>0 && (innerWidth!==1280 || list.scrollHeight===list.clientHeight) &&
+        panel.scrollWidth===panel.clientWidth && list.scrollWidth===list.clientWidth &&
+        panel.getBoundingClientRect().top>=0 && panel.getBoundingClientRect().bottom<=innerHeight
+    })`),'Dev panel layout at '+width+'x'+height)
+  }
+  assert.equal(api.calls.length,0)
+  console.log('PASS loopback | auto-enable, confirmed opt-out, offline ?dev=1, stale cache, auth, fullscreen, phone and desktop')
 },{host:'127.0.0.1',signedOut:true})

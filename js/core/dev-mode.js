@@ -1,13 +1,13 @@
-// Decide isolation before DB or Auth can write. A sandbox document is never
-// promoted to a normal one, even if the panel is dismissed during a run.
+// Decide isolation before DB or Auth can write. Only a new document can
+// restore normal saves after leaving the sandbox.
 G.DevMode = (() => {
   const sessionKey='manatide_dev_mode_session', presetKey='manatide_dev_tuning_v1'
   const localExit='manatide_dev_local_exit'
   const local=typeof location!=='undefined' && ['localhost','127.0.0.1'].includes(location.hostname)
-  const defaults=Object.freeze({enemyXp:1,enemyHp:1,enemyDamage:1,bossRate:1,bossXp:1,
+  const defaults=Object.freeze({enemyXp:1,enemyHp:1,enemyDamage:1,enemySpeed:1,bossRate:1,bossXp:1,
     bossDamage:1,playerSpeed:1,depthStats:1,depthXp:1})
   const values={...defaults}
-  let enabled=false,sandbox=false,paused=false,saved=true
+  let enabled=false,sandbox=false,paused=false,saved=true,exiting=false
   function limits(key) {
     const depth=key==='depthStats'||key==='depthXp'
     return {min:depth?0:.1,max:depth?3:5,step:.05,ceiling:depth?10:20}
@@ -47,16 +47,17 @@ G.DevMode = (() => {
     catch {saved=false}
   }
   function checkLocation() {
-    if(enabled || typeof location==='undefined') return
-    const flagged=new URLSearchParams(location.search).get('dev')==='1'
-    let requested=flagged || local
+    if(exiting || typeof location==='undefined') return
+    if(enabled) return G.DevPanel?.mount()
+    const flagged=new URLSearchParams(location.search).getAll('dev').includes('1')
+    let requested=flagged || (local && !history.state?.[localExit])
     try {
       if(flagged) {
         sessionStorage.setItem(sessionKey,'1')
         sessionStorage.removeItem(localExit)
       }
       requested=flagged || sessionStorage.getItem(sessionKey)==='1' ||
-        (local && !sessionStorage.getItem(localExit))
+        (local && !sessionStorage.getItem(localExit) && !history.state?.[localExit])
     } catch {}
     if(!requested) return
     enabled=sandbox=true
@@ -73,19 +74,21 @@ G.DevMode = (() => {
     G.Audio.sync()
   }
   function exit() {
-    pause(false)
-    apply(defaults)
-    enabled=false
+    if(!enabled || exiting) return
+    exiting=true
+    // A replaceState can itself dispatch currententrychange. Keep the old
+    // document isolated and its controls intact until the reload commits.
+    let state=history.state
     try {
       sessionStorage.removeItem(sessionKey)
       if(local) sessionStorage.setItem(localExit,'1')
-    } catch {}
+    } catch {
+      if(local) state={...state,[localExit]:true}
+    }
     const url=new URL(location.href)
     url.searchParams.delete('dev')
-    history.replaceState(history.state,'',url)
-    // Keep the current run isolated through settlement. The Main menu
-    // action will discard this in-memory save and restore the normal one.
-    if(!G.Game.st || G.Game.st.over) location.reload()
+    history.replaceState(state,'',url)
+    location.reload()
   }
   checkLocation()
   return {defaults,values,limits,markRun,set,checkLocation,pause,exit,
