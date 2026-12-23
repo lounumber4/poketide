@@ -132,6 +132,7 @@ G.Game = (() => {
     const cost=G.Chests.price(pl,st)
     G.Chests.draw(c,pl,cost,st.time)
     if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
+    G.Hazards.ground(c)
     for(const e of G.EnemyMgr.list) e.draw(c)
     // Tall bosses must never cover an active wind-up.
     G.Hazards.draw(c)
@@ -139,6 +140,7 @@ G.Game = (() => {
     G.Combat.draw(c)
     G.FX.draw(c)
     pl.draw(c)
+    if(pl.snag) G.HazardArt.bind(c,pl)
     G.World.ambient(c,w,h,st.time)
     if(active && G.FX.flash) {
       c.fillStyle='rgba(255,212,97,'+G.FX.flash+')'

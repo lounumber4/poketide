@@ -30,8 +30,8 @@ function scenarios() {
     }
   }
   const expected=[
-    ['Solar Spear','#ffd875'],['Riptide Geyser','#63d8ff'],['Mire Eruption','#c57dff'],
-    ['Lava Fissure','#ff7847'],['Thorn Burst','#76ea8d']
+    ['Sunken Sands','#ffd875'],['Riptide Geyser','#63d8ff'],['Mire Grasp','#c57dff'],
+    ['Cinderfall','#ff7847'],['Briar Snare','#76ea8d']
   ]
   const random=Math.random
   let seed=441,fixed
@@ -57,7 +57,7 @@ function scenarios() {
       if(i===1) check(pl.chill>1 && pl.chill<=1.1,'geyser chill')
       if(i===2) check(pl.venom>1.5 && pl.venomRate>0,'mire venom')
       if(i===3) check(Math.hypot(pl.vx,pl.vy)>100 && z.dmg>12,'lava burst')
-      if(i===4) check(pl.chill>0,'thorn snare')
+      if(i===4) check(pl.snag?.left>0 && !pl.chill,'thorn snare independent of chill')
       frames(104)
       check(hazards.zones.length===3,plane.id+' camp escalation at '+hazards.campTime)
     }
