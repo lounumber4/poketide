@@ -266,7 +266,7 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
  color:#ffe9b5;animation:unlocked 4s ease-out forwards}
 @keyframes unlocked{0%{filter:brightness(2)}12%,83%{opacity:1;filter:none}100%{opacity:0}}
 #hud button{pointer-events:auto;padding:12px;background:linear-gradient(#25222e,#0e0d17);font-size:.92rem}
-#hud #shop{color:#d1e7ff;border-color:#8ca8c1;font-variant-numeric:tabular-nums;text-wrap:balance}
+#hud #shop{color:#d1e7ff;border-color:#8ca8c1;font-variant-numeric:tabular-nums;white-space:pre-line;text-wrap:balance}
 #hud #shop.ready{color:#ffefb4;background:linear-gradient(#503621,#221826);border-color:#ffda76;
  box-shadow:var(--edge),0 0 14px #ffc45666}
 @media(min-width:1131px) and (min-height:521px){
@@ -280,6 +280,9 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 .vitals i::after{content:"";display:block;height:100%;background:linear-gradient(#a4e998,#59b483);width:var(--hp);transition:width .18s ease}
 .vitals .xp{height:5px;background:#273550}
 .vitals .xp::after{background:#81d7ff;width:var(--xp)}
+.xp-bank{color:#ffe6a4;font:800 .86rem/1.25 Text;text-wrap:balance}
+.xp-bank .bank-meter{height:5px;background:#523639}
+.xp-bank .bank-meter::after{width:var(--bank);background:linear-gradient(#fff3ae,#ffb54c);box-shadow:0 0 6px #ffb54c88}
 .vitals small{font:700 .8rem Text;letter-spacing:.01em;padding:2px 9px}
 #depth-badge{
  --accent:#c8a06a;
@@ -301,10 +304,16 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 }
 #depth-badge b{font:700 1.85rem Pixel;color:var(--light);text-shadow:0 2px #07060e}
 #depth-badge[data-zone="IV"] b{color:#ffdf8f}
+.depth-danger{grid-column:3;grid-row:1/3;border-left:2px solid #ff8369;padding:5px 9px;
+ color:#fff0cd;background:linear-gradient(90deg,#712332,#3e1725);text-align:center}
+.depth-danger strong{font-size:1.06rem;color:#ffab8b;letter-spacing:.03em}
 @media(max-width:580px),(max-height:520px){
  #depth-badge{column-gap:6px;padding:5px 11px 6px 7px;font-size:.76rem}
  #depth-badge svg{width:36px;height:36px}
  #depth-badge b{font-size:1.45rem}
+ .depth-danger{padding:4px 6px;font-size:.72rem}
+ .depth-danger strong{font-size:.85rem}
+ .xp-bank{font-size:.71rem}
 }
 .boss-hud{position:absolute;left:50%;transform:translateX(-50%);top:0;width:min(42%,660px);
  display:grid;grid-template-columns:64px minmax(0,1fr) auto;align-items:center;gap:7px 14px;
@@ -538,6 +547,9 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 #dev-panel footer{border-top:1px solid var(--bronze);padding-block:9px 11px}
 #dev-panel #dev-copy{flex:1.4;background:linear-gradient(#ffe1a2,#d6a059);color:#241724;box-shadow:inset 0 0 0 2px #8d5c35,0 3px #090710}
 #dev-exit{color:#ffb3a6}
+@media(min-width:741px) and (min-height:581px){
+ #hud:has(.boss-hud)~#dev-panel{max-height:calc(100dvh - var(--safe-bottom) - max(208px,env(safe-area-inset-top)))}
+}
 @media(max-width:740px),(max-height:520px){
  #hud:not([hidden])~#dev-dock{bottom:calc(var(--safe-bottom) + 70px)}
  #dev-panel{bottom:calc(var(--safe-bottom) + 116px);max-height:calc(100dvh - var(--safe-bottom) - 264px - env(safe-area-inset-top))}

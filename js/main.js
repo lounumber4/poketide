@@ -518,6 +518,10 @@ G.UI = (() => {
     element('div',vitals)
     element('i',vitals,null,'hp')
     element('i',vitals,null,'xp')
+    const bank=element('div',vitals,null,'xp-bank')
+    element('span',bank)
+    element('i',bank,null,'bank-meter')
+    bank.hidden=true
     const plane=game.st.plane
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
@@ -527,7 +531,11 @@ G.UI = (() => {
     badge.setAttribute('role','group')
     badge.setAttribute('aria-label','Depth level, zone and Soul Orb multiplier')
     icon(badge,'skull')
-    depthBadge={box:badge,title:element('b',badge),info:element('span',badge)}
+    const title=element('b',badge),info=element('span',badge)
+    const danger=element('div',badge,null,'depth-danger')
+    danger.setAttribute('role','status')
+    element('strong',danger,'! UNDER-LEVELED')
+    depthBadge={box:badge,title,info,danger,gap:element('div',danger)}
     const orb=button(hud,'',()=>{
       if(game.active) G.Chests.ping(game.player,G.Chests.price())
     },'shop')
@@ -556,7 +564,10 @@ G.UI = (() => {
       setTimeout(()=>banner.remove(),4000)
     }
     const scale=G.Chests.scaleForDistance(dist),{zone}=scale
-    const {box,title,info}=depthBadge
+    const {box,title,info,danger,gap}=depthBadge
+    danger.hidden=p.level>=level
+    const warning='LVL '+p.level+' vs DEPTH '+level
+    if(!danger.hidden && gap.textContent!==warning) gap.textContent=warning
     if(level!==depthBadge.level) {
       title.textContent='Lv. '+level
       depthBadge.pulse?.cancel()
@@ -620,9 +631,22 @@ G.UI = (() => {
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
     box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
     box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
+    const locked=G.BossEncounter.locked(game.st),bank=box.querySelector('.xp-bank')
+    bank.hidden=!locked
+    if(locked) {
+      const {bankedXp,grants}=game.st,queued=p.queuedLevels(bankedXp,grants)
+      const label='Banked XP · '+Number(bankedXp.toFixed(1))+(queued?' · '+queued+' queued':'')
+      if(bank.firstChild.textContent!==label) {
+        bank.firstChild.textContent=label
+        bank.title=queued+' level-ups waiting for the boss to fall'
+      }
+      const fill=queued?100:100*bankedXp/(p.need-p.xp)
+      bank.style.setProperty('--bank',fill+'%')
+    }
     depthHud(p)
-    const orb=$('#shop'),cost=G.Chests.price(),ready=p.gold>=cost
-    const text='Soul Orb · '+p.gold+' / '+cost+(ready?' · Seek Chest':'')
+    const orb=$('#shop'),cost=G.Chests.price(),ready=!locked && p.gold>=cost
+    const text=locked?'Soul Orb '+p.gold+'/'+cost+'\nLocked':
+      'Soul Orb · '+p.gold+' / '+cost+(ready?' · Seek Chest':'')
     if(orb.textContent!==text) orb.textContent=text
     orb.classList.toggle('ready',ready)
     bossHud()
@@ -655,11 +679,14 @@ G.UI = (() => {
        e.ctrlKey || e.altKey || e.metaKey || credits.open) return
     main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
   })
-  function level(choices=G.LevelUp.offer(game.player),banning=false) {
+  function level(choices,banning=false) {
+    if(G.BossEncounter.locked(game.st)) return
+    choices??=G.LevelUp.offer(game.player)
     const pl=game.player, panel=page('levelup',banning?'Ban a spell':G.L('level',pl.level),null)
     const grid=element('div',panel,null,'grid')
     for(const row of choices) {
       const b=button(grid,null,()=>{
+        if(!panel.isConnected) return
         if(banning) {pl.banned.add(row.id); pl.bans--; level()}
         else {row.apply(); resume()}
       },null,'choice')
@@ -676,7 +703,7 @@ G.UI = (() => {
   }
   function shop(free,chest) {
     const pl=game.player,st=game.st
-    if(!game.active || (!free && !G.Chests.canOpen(chest,pl,st))) return
+    if(!game.active || G.BossEncounter.locked(st) || (!free && !G.Chests.canOpen(chest,pl,st))) return
     const tier=free?{name:'Boss Relic Chest',boost:2,minTier:2,extraChoices:0}:chest.tier
     const panel=page('relics',tier.name,null)
     if(free) {

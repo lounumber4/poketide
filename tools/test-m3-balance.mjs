@@ -96,35 +96,34 @@ fixed=.99
 {
   const {levelSize,underlevelMult}=G.Chests
   const mult=gap=>underlevelMult((9+gap)*levelSize,10)
-  for(const gap of [-5,0,1,2,3]) close(mult(gap),1)
-  close(mult(3.5),1.05)
-  close(mult(4),1.2)
-  close(mult(8),6)
-  for(let gap=3;gap<12;gap+=.25) {
-    assert(mult(gap+.25)>mult(gap))
-    close(mult(gap-1e-9),mult(gap+1e-9))
+  for(const gap of [-5,0,.99]) close(mult(gap),1)
+  for(let gap=1;gap<=12;gap++) {
+    close(mult(gap),1+.35*gap**2)
+    assert(mult(gap)>mult(gap-1e-9))
+    close(mult(gap),mult(gap+.99))
   }
   const p=start(3),e=unit()
+  p.hp=p.maxHp=1024
   const hit=(source,origin=source)=>{
     p.invuln=0
     const hp=p.hp
     assert(p.hurt(1,source,origin))
     return (hp-p.hp)/G.Stats.taken(p.S)
   }
-  close(hit(e),1)
+  close(hit(e),1.45)
   p.x=8*levelSize
-  close(hit(e),6)
-  close(hit(null,{x:0,y:0,friendly:false}),6)
-  close(hit(null,{x:0,y:0,boss:true}),6)
+  close(hit(e),23.4*1.45)
+  close(hit(null,{x:0,y:0,friendly:false}),23.4)
+  close(hit(null,{x:0,y:0,boss:true}),23.4)
   for(const key of ['w',undefined]) {
     G.Hazards.zone(p,p.x,p.y,62,1,key)
     const zone=G.Hazards.zones.pop()
-    close(hit(null,zone),key?1:6)
+    close(hit(null,zone),key?1:23.4)
   }
   p.x=7.5*levelSize
-  close(hit(e),5.05)
-  for(let i=0;i<5;i++) p.levelUp()
-  close(hit(e),1)
+  close(hit(e),18.15*1.45)
+  for(let i=0;i<7;i++) p.levelUp()
+  close(hit(e),1.45)
 }
 {
   const p=start(3),coil='scholar-coil'
@@ -144,7 +143,7 @@ fixed=.99
   }
   assert.equal(total,164712)
 }
-console.log('PASS pacing | smooth gap damage, retreat, catch-up, plane hazards, Coil once per run and XP to 30')
+console.log('PASS pacing | whole-level gap damage, retreat, catch-up, plane hazards, Coil once per run and XP to 30')
 {
   const p=start(3),plume='phoenix-tithe'
   assert.equal(G.Items.BY[plume].max,1)
@@ -197,6 +196,8 @@ console.log('PASS pacing | smooth gap damage, retreat, catch-up, plane hazards, 
   assert(!normal.elite && elite.elite && boss.boss)
   const base=G.Enemies.TIERS[0].dmg*z.dmgMult,bossBase=slots[0].dmg*z.bossDmgMult
   const mult=1.15*G.Chests.underlevelMult(d,p.level)
+  // Measure the uncapped contact curve independently of the one-hit limit.
+  p.maxHp=1024
   function loss(action) {
     p.invuln=0
     p.hp=p.maxHp
@@ -204,7 +205,7 @@ console.log('PASS pacing | smooth gap damage, retreat, catch-up, plane hazards, 
     return (p.maxHp-p.hp)/G.Stats.taken(p.S)
   }
   for(const [e,raw] of [[normal,base],[elite,base*1.2],[boss,bossBase]])
-    close(loss(()=>e.update(0,p)),raw*mult*p.S.contactLess)
+    close(loss(()=>e.update(0,p)),raw*mult*1.45*p.S.contactLess)
   normal.shoot(0,1)
   close(loss(()=>G.Combat.tick(0,p,0)),base*.8*mult)
   normal.role='zoner'
@@ -233,7 +234,7 @@ console.log('PASS playtest | Plume odds and run cap, fractional Soul Orbs, enemy
   close(p.S.contactLess,.92)
   const hp=p.hp
   assert(p.hurt(10,e))
-  close(hp-p.hp,10*.94*.9*.92*45/50.5)
+  close(hp-p.hp,10*1.45*.94*.9*.92*45/50.5)
   assert(p.invuln>.55)
   assert(!p.hurt(1))
 }
@@ -495,7 +496,7 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   const normal=G.Spawner.spawn(d,0,1,true)
   const boost=1-66/300
   close(normal.hp,wave.hp*z.hpMult*(1+2.1*boost))
-  close(normal.xp,wave.xp*z.xpMult*(1+.65*boost))
+  close(normal.xp,wave.xp*.5*z.xpMult*(1+.65*boost))
   close(normal.goldDrop,2*z.goldMult*(1+.33*boost))
   close(normal.damage,wave.dmg*z.dmgMult*1.15)
   const home=G.Spawner.spawn(0,0,1,true)

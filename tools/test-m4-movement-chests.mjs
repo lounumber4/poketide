@@ -108,8 +108,8 @@ function scenarios() {
     const rings=distances.map(chests.zoneForDistance)
     const anchors=distances.map(chests.scaleForDistance)
     const curves={
-      hpMult:[.85,1.18,1.55,2.05],dmgMult:[.85,1.15,1.45,1.85],spdMult:[.94,1.04,1.12,1.20],
-      spawnRateMult:[.90,1.12,1.30,1.48],eliteChance:[0,.12,.25,.40],
+      hpMult:[.85,1.66,2.66,4.09],dmgMult:[.85,1.39,2.09,3.13],spdMult:[.94,1.04,1.12,1.20],
+      spawnRateMult:[.90,1.24,1.54,1.80],eliteChance:[0,.12,.25,.40],
       xpMult:[.72,1.30,1.95,2.75],goldMult:[.65,1.45,2.35,3.50],
       bossHpMult:[1,1,1.35,1.85],bossDmgMult:[1,1,1.22,1.50],
       bossXpMult:[1,1,1.8,2.84],bossGoldMult:[1,1,2,3.30]
@@ -125,11 +125,11 @@ function scenarios() {
       }
     }
     const deep=chests.scaleForDistance(1000000)
-    check(close(deep.spdMult,1.4) && close(deep.spawnRateMult,1.85) && close(deep.eliteChance,.75),'pressure limits')
+    check(close(deep.spdMult,1.4) && close(deep.spawnRateMult,2.10) && close(deep.eliteChance,.75),'pressure limits')
     for(const key of ['hpMult','dmgMult','xpMult','goldMult','bossHpMult','bossDmgMult','bossXpMult','bossGoldMult'])
       check(deep[key]>scales.at(-1)[key] && chests.scaleForDistance(distances.at(-1)+1)[key]>anchors.at(-1)[key],key+' uncapped')
     const at30=chests.scaleForDistance(29*step)
-    check(close(at30.hpMult,3.61) && close(at30.dmgMult,2.76) && close(at30.xpMult,4.83) &&
+    check(close(at30.hpMult,7.21) && close(at30.dmgMult,5.47) && close(at30.xpMult,4.83) &&
       close(at30.goldMult,6.1) && close(at30.bossXpMult,4.92),'Depth 30 scaling')
     const wave=G.Enemies.TIERS[0]
     for(const d of new Set([...distances,...samples])) {
@@ -144,7 +144,7 @@ function scenarios() {
         e.x=e.y=0
         e.hurt(999)
       }
-      check(st.drops.length===10 && st.drops.every(drop=>close(drop.value,wave.xp*z.xpMult)) &&
+      check(st.drops.length===10 && st.drops.every(drop=>close(drop.value,wave.xp*.5*z.xpMult)) &&
         close(pl.gold+pl.earned,20*z.goldMult/1.5) && pl.gold===Math.floor(20*z.goldMult/1.5+1e-8),'kill rewards '+d)
       fixed=0
       const elite=G.Spawner.spawn(x,y,0,true)
@@ -431,6 +431,9 @@ function layout() {
   Chests.update(pl,game.st)
   const outer=Chests.active.find(ch=>ch.tier.roman==='IV')
   pl.x=outer.x;pl.y=outer.y
+  UI.shop(false,outer)
+  check(UI.screen==='run' && !outer.opened,'boss locks the grid')
+  G.EnemyMgr.list=[]
   RunItems.add(pl,'choice-comb')
   const roll=RunItems.roll
   try {

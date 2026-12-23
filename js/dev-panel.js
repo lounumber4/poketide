@@ -9,7 +9,11 @@ G.DevPanel = (() => {
     ['bossDamage','Boss damage','Contact, strikes, shots, poison and landing impact.'],
     ['playerSpeed','Move speed','Scales steering, keeping knockback and pulls intact.'],
     ['depthStats','Stats per depth','New spawns · HP, enemy damage and boss damage.'],
-    ['depthXp','XP per depth','New spawns · Regular and elite XP growth.']
+    ['depthXp','XP per depth','New spawns · Regular and elite XP growth.'],
+    ['spawnGrowth','Spawn growth','Spawn rate bonus above the center rate.'],
+    ['gapDamage','Level gap','Extra damage per missing level squared. Set to 0 to disable.'],
+    ['contactDamage','Contact hit','Body collisions only. Capped at 45% of max HP per hit.'],
+    ['contactGrace','Contact guard','Scales the 0.55s protection after contact, before Ward.']
   ]
   let dock,badge,pill,panel,status,pause,copy,manual,timer,feedback
   const rows={}

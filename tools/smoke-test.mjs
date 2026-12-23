@@ -290,7 +290,8 @@ async function test({send,evaluate:ev,wait,origin}) {
     await until('G.EnemyMgr.list.some(e=>e.dead && e.anim.cur==="Faint")')
     assert(await ev('G.Game.player.dmgDealt>0 && G.Game.player.kills>0'))
     await until('G.Game.player.xp>0 || G.Game.player.level>1')
-    await screen('levelup')
+    // Smaller shards can take a second wave to reach the first seven XP.
+    await until('G.UI.screen==="levelup"',15000)
     assert(await ev('G.Game.player.level>=2 && document.querySelectorAll(".choice").length>=3'))
     if(!index) await shot('level-up')
     const snapshot='JSON.stringify([G.Game.player.moves.map(m=>[m.id,m.lvl]),G.Game.player.mods.cards])'

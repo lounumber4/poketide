@@ -5,11 +5,11 @@ G.DevMode = (() => {
   const localExit='manatide_dev_local_exit'
   const local=typeof location!=='undefined' && ['localhost','127.0.0.1'].includes(location.hostname)
   const defaults=Object.freeze({enemyXp:1,enemyHp:1,enemyDamage:1,bossRate:1,bossXp:1,
-    bossDamage:1,playerSpeed:1,depthStats:1,depthXp:1})
+    bossDamage:1,playerSpeed:1,depthStats:1,depthXp:1,spawnGrowth:1,gapDamage:1,contactDamage:1,contactGrace:1})
   const values={...defaults}
   let enabled=false,sandbox=false,paused=false,saved=true
   function limits(key) {
-    const depth=key==='depthStats'||key==='depthXp'
+    const depth=['depthStats','depthXp','spawnGrowth','gapDamage'].includes(key)
     return {min:depth?0:.1,max:depth?3:5,step:.05,ceiling:depth?10:20}
   }
   function markRun(st) {

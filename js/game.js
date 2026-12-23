@@ -18,7 +18,8 @@ G.Game = (() => {
     G.FX.clear()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],falls:[],impact:0,grants:0,orbs:0}
+    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],falls:[],impact:0,
+      grants:0,bankedXp:0,releasingXp:false,orbs:0}
     if(G.DevMode.enabled) G.DevMode.markRun(st)
     G.Hazards.clear()
     G.Chests.reset(plane)
@@ -35,11 +36,13 @@ G.Game = (() => {
     if(!st || st.over) return
     st.over=true
     st.landing=null
+    st.grants=st.bankedXp=0
+    st.releasingXp=false
     st.falls.length=st.rewards.length=st.impact=0
     active=false
     G.UI.end(win,G.Eco.settle(pl,st,win))
   }
-  function collect(dt) {
+  function collect(dt,locked) {
     for(let i=st.drops.length-1;i>=0;i--){
       const d=st.drops[i],dist=Math.hypot(d.x-pl.x,d.y-pl.y)
       if(d.burst>0) {
@@ -50,7 +53,9 @@ G.Game = (() => {
       }
       if(dist<22) {
         // Only boss drops carry bonus, including all ten burst shards.
-        pl.xp+=d.value*pl.S.xp*(d.bonus?G.DevMode.values.bossXp:G.DevMode.values.enemyXp)
+        const xp=d.value*pl.S.xp*(d.bonus?G.DevMode.values.bossXp:G.DevMode.values.enemyXp)
+        if(locked) st.bankedXp+=xp
+        else pl.xp+=xp
         G.Audio.pickup(d.bonus)
         G.FX.sheet(pl.x,pl.y,'popxp')
         st.drops.splice(i,1)
@@ -62,10 +67,6 @@ G.Game = (() => {
       } else d.prevX=d.prevY=undefined
     }
   }
-  function chest() {
-    st.slain=st.rewards.shift()
-    G.UI.shop(true)
-  }
   function aftermath(dt) {
     for(const f of st.falls) f.age+=dt
     while(st.falls.length && st.falls[0].age>=st.falls[0].duration)
@@ -76,16 +77,39 @@ G.Game = (() => {
     else pl.xp-=pl.need
     pl.levelUp()
   }
+  function offerReward() {
+    if(!st.releasingXp && !st.bankedXp && !st.rewards.length && !st.grants && pl.xp<pl.need) return false
+    if(G.BossEncounter.locked(st)) return false
+    if(st.bankedXp>0) {
+      pl.xp+=st.bankedXp
+      st.bankedXp=0
+      st.releasingXp=true
+    }
+    // Drain the bank before another hostile tick. The later boss burst
+    // still flies home during the fall and pays out after the relic.
+    const ordinary=!st.falls.length && !st.rewards.length && !st.victory
+    if(st.grants>0 || (pl.xp>=pl.need && (st.releasingXp || ordinary))) {
+      advance()
+      G.UI.level()
+      return true
+    }
+    st.releasingXp=false
+    if(!st.rewards.length) return false
+    st.slain=st.rewards.shift()
+    G.UI.shop(true)
+    return true
+  }
   function tick(dt,axis) {
     if(!active || G.DevMode.paused) return
-    if(st.rewards.length) return chest()
+    if(pl.dead) return finish()
+    if(offerReward()) return
     if(st.victory){
       // Play out the last burst without exposing the winner to stray damage.
-      collect(dt)
+      collect(dt,false)
       G.FX.tick(dt)
       for(const e of G.EnemyMgr.list) if(e.dead) e.anim.update(dt)
       aftermath(dt)
-      if(st.rewards.length) return chest()
+      if(st.rewards.length) return offerReward()
       if(st.falls.length) return
       st.victory-=dt
       if(st.victory<=0) {
@@ -107,20 +131,16 @@ G.Game = (() => {
     G.FX.tick(dt)
     G.BossEffects.track(st,pl,dt)
     G.Audio.update(st.plane,st)
-    collect(dt)
+    const locked=G.BossEncounter.locked(st)
+    collect(dt,locked)
     // Lock in a win before pausing for the chest. Never run another hostile
     // attack between choosing the final relic and the victory screen.
     const last=G.BossEncounter.lastAt(st)
-    if(st.time>=last && st.boss===G.Enemies.BOSS_SLOTS.length && !st.landing &&
-        !G.EnemyMgr.list.some(e=>e.boss&&!e.dead)) st.victory=1.2
-    if(st.rewards.length) return chest()
+    if(st.time>=last && st.boss===G.Enemies.BOSS_SLOTS.length && !locked) st.victory=1.2
+    if(!locked && offerReward()) return
     if(st.victory) return
     if(st.time>=last+60) return finish()
-    if(st.falls.length) return
-    if(st.grants>0 || pl.xp>=pl.need) {
-      advance()
-      G.UI.level()
-    } else G.Chests.update(pl,st)
+    G.Chests.update(pl,st)
   }
   function drop(d) {
     const key=d.bonus?'w':'u'

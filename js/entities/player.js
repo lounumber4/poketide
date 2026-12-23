@@ -1,9 +1,11 @@
 const SOUL_ORB_RATE = 1 / 1.5
+const CONTACT_DAMAGE = 1.45
+const CONTACT_PUSH = 175
 
 G.Player = class {
   constructor(dex,plane) {
     const perks=G.Upgrades.perks(G.DB.save.levels)
-    Object.assign(this,{x:0,y:0,r:12,hp:0,maxHp:0,invuln:0,level:1,xp:0,need:7,
+    Object.assign(this,{x:0,y:0,r:12,hp:0,maxHp:0,invuln:0,hitFlash:0,level:1,xp:0,need:7,
       gold:0,earned:0,kills:0,dmgDealt:0,statsVer:0,armorK:1,items:{},buffs:[],bank:0,
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
@@ -45,10 +47,23 @@ G.Player = class {
     this.maxHp=max
     this.atk=this.creature.atk*s.dmg*(1+.032*(this.level-1))
   }
+  static xpNeeded(level) {
+    return Math.ceil(7+3.1*(level-1)**1.95+.125*Math.max(0,level-7)**4)
+  }
+  // Preview grants first, exactly as the reward queue spends them.
+  queuedLevels(bankedXp,grants) {
+    let xp=this.xp+bankedXp,levels=grants
+    let need=grants?G.Player.xpNeeded(this.level+levels):this.need
+    while(xp>=need) {
+      xp-=need
+      levels++
+      need=G.Player.xpNeeded(this.level+levels)
+    }
+    return levels
+  }
   levelUp() {
     this.level++
-    // Keep both early ascensions accessible, then account for rising shard payouts.
-    this.need=Math.ceil(7+3.1*(this.level-1)**1.95+.125*Math.max(0,this.level-7)**4)
+    this.need=G.Player.xpNeeded(this.level)
     const next=this.chain[this.chain.indexOf(this.dex)+1]
     if(next && this.level>=4*(this.chain.indexOf(this.dex)+1)){
       this.form(next)
@@ -80,8 +95,17 @@ G.Player = class {
       n*=origin.boss || origin.bossLanding ? G.DevMode.values.bossDamage : G.DevMode.values.enemyDamage
     if(origin && !origin.planeHazard && !origin.bossLanding)
       n*=G.Chests.underlevelMult(Math.hypot(this.x,this.y),this.level)
-    this.hp-=n*G.Stats.taken(this.S)*(source?this.S.contactLess:1)
-    this.invuln=.55+this.S.ward
+    // Only body collisions supply a source. All attackers share the same guard.
+    let loss=n*G.Stats.taken(this.S)
+    if(source) {
+      loss=Math.min(this.maxHp*.45,loss*CONTACT_DAMAGE*G.DevMode.values.contactDamage*this.S.contactLess)
+      const [dx,dy]=G.U.norm(this.x-source.x,this.y-source.y)
+      this.vx+=CONTACT_PUSH*dx
+      this.vy+=CONTACT_PUSH*(dx||dy?dy:1)
+    }
+    this.hp-=loss
+    this.invuln=.55*(source?G.DevMode.values.contactGrace:1)+this.S.ward
+    this.hitFlash=.12
     if(this.S.ward) {
       G.FX.ring(this.x,this.y,16,48,'#9deaff',this.S.ward)
       if(G.FX.callout(this.x,this.y-this.bodyH,'WARD','#9deaff')) G.Audio.keyword('ward')
@@ -122,6 +146,7 @@ G.Player = class {
       this.hp=Math.max(1,this.hp-this.venomRate*dt*(this.bossVenom?G.DevMode.values.bossDamage:1))
     }
     this.invuln=Math.max(0,this.invuln-dt)
+    this.hitFlash=Math.max(0,this.hitFlash-dt)
     this.anim.loop(dx||dy?'Walk':'Idle')
     if(dx||dy) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(dy,dx))
     const x=this.x,y=this.y
@@ -147,6 +172,6 @@ G.Player = class {
     c.beginPath()
     c.moveTo(this.x-7,tip-6); c.lineTo(this.x+7,tip-6); c.lineTo(this.x,tip+3)
     c.closePath(); c.fill(); c.strokeStyle='#100c13'; c.stroke()
-    this.anim.draw(c,this.x,this.y,{color:G.U.TYPE_COLOR[this.creature.types[0]],flash:this.invuln>.4+this.S.ward,softFlash:true})
+    this.anim.draw(c,this.x,this.y,{color:G.U.TYPE_COLOR[this.creature.types[0]],flash:this.hitFlash>0,softFlash:true})
   }
 }

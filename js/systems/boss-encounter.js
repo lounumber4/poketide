@@ -3,6 +3,8 @@ G.BossEncounter = (() => {
   const tau=Math.PI*2
   const dueAt=(st,i)=>st.bossTimes?.[i]??G.Enemies.BOSS_SLOTS[i]?.at
   const lastAt=st=>dueAt(st,G.Enemies.BOSS_SLOTS.length-1)
+  // A committed landing and every living boss share one reward lock.
+  const locked=st=>!!st.landing || G.EnemyMgr.list.some(e=>e.boss&&!e.dead)
   // Move only future warnings. A committed landing and the final grace
   // minute run on the ordinary simulation clock even when the rate changes.
   function retime(st,oldRate,rate) {
@@ -14,7 +16,7 @@ G.BossEncounter = (() => {
   }
   function spawnStep(st,dt) {
     const due=dueAt(st,st.boss)
-    if(st.landing || st.time+1e-9>=due || G.EnemyMgr.list.some(e=>e.boss&&!e.dead)) {
+    if(st.time+1e-9>=due || locked(st)) {
       st.lastBossTime=st.time
     }
     // The final minute also has the densest underlying wave.
@@ -150,5 +152,5 @@ G.BossEncounter = (() => {
       e.figure=null
     }
   }
-  return {dueAt,lastAt,retime,spawnStep,retreat,cast,update,figures,covers}
+  return {dueAt,lastAt,locked,retime,spawnStep,retreat,cast,update,figures,covers}
 })()

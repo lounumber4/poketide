@@ -9,15 +9,15 @@ G.Chests = (() => {
       bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
       maxTier:1,extraChoices:0,bonusHeal:0,bonusXpPct:0,bonusGold:0},
     {from:4.5*levelSize,zoneName:'Deep',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',
-      hpMult:1.18,dmgMult:1.15,spdMult:1.04,spawnRateMult:1.12,eliteChance:.12,xpMult:1.30,goldMult:1.45,
+      hpMult:1.66,dmgMult:1.39,spdMult:1.04,spawnRateMult:1.24,eliteChance:.12,xpMult:1.30,goldMult:1.45,
       bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
       extraChoices:0,bonusHeal:.15,bonusXpPct:.03,bonusGold:0},
     {from:9.5*levelSize,zoneName:'Distant',roman:'III',color:'#ffd866',loot:'Rare+ relics',
-      hpMult:1.55,dmgMult:1.45,spdMult:1.12,spawnRateMult:1.30,eliteChance:.25,xpMult:1.95,goldMult:2.35,
+      hpMult:2.66,dmgMult:2.09,spdMult:1.12,spawnRateMult:1.54,eliteChance:.25,xpMult:1.95,goldMult:2.35,
       bossHpMult:1.35,bossDmgMult:1.22,bossXpMult:1.8,bossGoldMult:2,
       extraChoices:1,bonusHeal:.25,bonusXpPct:.06,bonusGold:20},
     {from:16*levelSize,zoneName:'Outer Reach',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',
-      hpMult:2.05,dmgMult:1.85,spdMult:1.20,spawnRateMult:1.48,eliteChance:.40,xpMult:2.75,goldMult:3.50,
+      hpMult:4.09,dmgMult:3.13,spdMult:1.20,spawnRateMult:1.80,eliteChance:.40,xpMult:2.75,goldMult:3.50,
       bossHpMult:1.85,bossDmgMult:1.50,bossXpMult:2.84,bossGoldMult:3.30,
       extraChoices:2,bonusHeal:.35,bonusXpPct:.10,bonusGold:40}
   ].map((zone,rank)=>({...zone,name:zone.zoneName+' Reliquary',boost:rank,minTier:rank}))
@@ -27,14 +27,14 @@ G.Chests = (() => {
   // Chance per sector at its center. Half at spawn, a quarter at Depth 30,
   // approaching one eighth so even the deepest regions have nearby sites.
   const densityForDistance=d=>.125+.375/(1+2*depthSteps(d)/29)
-  // Use fractional depth at impact so retreat helps immediately, even within a level.
+  // Match the visible whole level at impact, including on retreat.
   function underlevelMult(dist,level) {
-    const gap=1+depthSteps(dist)-level
-    return 1+.2*Math.max(0,gap-3)**2
+    const gap=Math.max(0,depthLevel(dist)-level)
+    return 1+.35*gap**2*G.DevMode.values.gapDamage
   }
-  const growth={hpMult:.12,dmgMult:.07,xpMult:.16,goldMult:.20,
+  const growth={hpMult:.24,dmgMult:.18,xpMult:.16,goldMult:.20,
     bossHpMult:.08,bossDmgMult:.044,bossXpMult:.16,bossGoldMult:.20}
-  const limits={spdMult:1.40,spawnRateMult:1.85,eliteChance:.75}
+  const limits={spdMult:1.40,spawnRateMult:2.10,eliteChance:.75}
   // The panel reports the actual local slope of each piecewise linear curve.
   function growthPerLevel(dist) {
     const zone=zoneForDistance(Math.max(0,dist)),next=zones[zone.boost+1]
@@ -52,7 +52,7 @@ G.Chests = (() => {
       scale[key]=zone[key]+t*(next?next[key]-zone[key]:growth[key])
     // Scale gains over the center, preserving continuity and the exact
     // original arithmetic at 1x. Boss HP, boss XP and loot are independent.
-    const {depthStats,depthXp}=G.DevMode.values
+    const {depthStats,depthXp,spawnGrowth}=G.DevMode.values
     if(depthStats!==1) for(const key of ['hpMult','dmgMult','bossDmgMult'])
       scale[key]=zones[0][key]+(scale[key]-zones[0][key])*depthStats
     if(depthXp!==1) scale.xpMult=zones[0].xpMult+(scale.xpMult-zones[0].xpMult)*depthXp
@@ -60,6 +60,7 @@ G.Chests = (() => {
     const pressure=next?t:1-Math.exp(-t/12)
     for(const key in limits)
       scale[key]=G.U.lerp(zone[key],(next||limits)[key],pressure)
+    if(spawnGrowth!==1) scale.spawnRateMult=zones[0].spawnRateMult+(scale.spawnRateMult-zones[0].spawnRateMult)*spawnGrowth
     return scale
   }
   const lootLabel=scale=>(Math.round(scale.goldMult*10)/10).toFixed(1)+'×'
@@ -157,11 +158,13 @@ G.Chests = (() => {
     const ch=nearest(pl)
     if(!ch) return
     pingUntil=G.Game.st.time+2.5
-    notice=pl.gold>=cost?'Nearest Reliquary · '+units(distance(ch,pl)):'Need '+cost+' Soul Orbs · Explore for Chests'
+    notice=G.BossEncounter.locked(G.Game.st)?'Chests locked · Defeat the boss':
+      pl.gold>=cost?'Nearest Reliquary · '+units(distance(ch,pl)):'Need '+cost+' Soul Orbs · Explore for Chests'
     G.Audio.compass()
   }
   function canOpen(ch,pl,st) {
-    return active.includes(ch) && st.time>=ch.cooldown && distance(ch,pl)<=reach && pl.gold>=price(pl,st)
+    return !G.BossEncounter.locked(st) && active.includes(ch) && st.time>=ch.cooldown &&
+      distance(ch,pl)<=reach && pl.gold>=price(pl,st)
   }
   function update(pl,st) {
     const dist=Math.hypot(pl.x,pl.y),zone=zoneForDistance(dist)
@@ -173,7 +176,15 @@ G.Chests = (() => {
     currentZone=zone
     if(distance(center,pl)>240) populate(pl)
     const ch=nearest(pl)
-    if(!ch || distance(ch,pl)>reach || st.time<ch.cooldown) return
+    if(!ch || distance(ch,pl)>reach) return
+    if(G.BossEncounter.locked(st)) {
+      if(!ch.lockUntil || st.time>=ch.lockUntil+1) {
+        ch.lockUntil=st.time+1.4
+        G.Audio.locked()
+      }
+      return
+    }
+    if(st.time<ch.cooldown) return
     const cost=price(pl,st)
     if(pl.gold<cost) {
       if(st.time>=ch.remind) {
@@ -254,7 +265,8 @@ G.Chests = (() => {
   }
   function draw(c,pl,cost,time) {
     const t=G.Settings.get('reduceMotion')?0:time
-    const ready=pl.gold>=cost,pinged=time<pingUntil?nearest(pl):null
+    const locked=G.BossEncounter.locked(G.Game.st)
+    const ready=!locked && pl.gold>=cost,pinged=time<pingUntil?nearest(pl):null
     const scale=Math.max(1,c.canvas.width/innerWidth*.86)
     const camera=c.getTransform()
     for(const ch of active) {
@@ -293,9 +305,11 @@ G.Chests = (() => {
       }
       c.translate(0,-4+Math.round(2*pulse))
       sprite(c,tier)
-      if((ready || ch===pinged || distance(ch,pl)<260) &&
+      if(locked && ch.lockUntil>time)
+        label(c,'Locked · Defeat boss',24+15*scale,'#ffb37a',scale)
+      else if((ready || ch===pinged || distance(ch,pl)<260) &&
           visible(ch.x+camera.e,ch.y+camera.f,c.canvas.width,c.canvas.height))
-        label(c,'Tier '+tier.roman+' · '+(ready?'Open':cost),-45-13*scale,ready?col:'#aba3af',scale)
+        label(c,'Tier '+tier.roman+' · '+(locked?'Locked':ready?'Open':cost),-45-13*scale,ready?col:'#aba3af',scale)
       c.restore()
     }
   }
@@ -381,7 +395,7 @@ G.Chests = (() => {
       const site=G.Game.st.landing
       if(site && Math.hypot(x+camX-site.x,y+camY-site.y)<site.r+52*scale) continue
       placed.push({x,y})
-      const lit=ping && ch===near,bright=lit || pl.gold>=cost
+      const lit=ping && ch===near,bright=lit || (pl.gold>=cost && !G.BossEncounter.locked(G.Game.st))
       const pulse=reduced?0:Math.sin(time*(lit?10:4))
       c.save()
       c.translate(Math.round(x),Math.round(y)); c.scale(scale,scale)

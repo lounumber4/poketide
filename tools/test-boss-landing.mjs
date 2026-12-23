@@ -107,8 +107,11 @@ function scenarios() {
     const chest=Chests.nearest(p)
     p.gold=Chests.price()
     p.x=chest.x;p.y=chest.y
-    for(const [screen,open] of [['paused',UI.pause],['levelup',()=>UI.level()],
-        ['relics',()=>UI.shop(false,chest)],['relics',()=>UI.shop(true)],['menu',UI.menu]]) {
+    for(const open of [()=>UI.level(),()=>UI.shop(false,chest),()=>UI.shop(true)]) {
+      open()
+      check(UI.screen==='run' && game.active && !chest.opened,'landing reward lock')
+    }
+    for(const [screen,open] of [['paused',UI.pause],['menu',UI.menu]]) {
       const {landing,time}=game.st
       open()
       check(UI.screen===screen && !game.active,screen)
@@ -149,8 +152,8 @@ function scenarios() {
     frames(1,east)
     check(!game.st.victory && game.st.falls.length===1,'final defeat before the chest')
     frames(150,east)
-    check(!game.st.victory && UI.screen==='relics','still one boss')
-    UI.resume()
+    check(!game.st.victory && UI.screen==='run' && game.st.rewards[0]===final.c.name &&
+      game.st.bankedXp>0,'still one boss, chest deferred')
     frames(1)
     check(!game.st.victory && live().length===1,'old boss still counts')
     p=start(4)
