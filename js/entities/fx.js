@@ -1,5 +1,6 @@
 G.FX = (() => {
-  const procs=[],other=[],primary=[],impacts=[],labels=[],numbers=[],cooldown=new Map(),tau=Math.PI*2
+  const procs=[],other=[],primary=[],impacts=[],hostile=[],labels=[],numbers=[],cooldown=new Map(),tau=Math.PI*2
+  const queues=[procs,other,primary,impacts,hostile,numbers,labels]
   const maxBursts=24,maxParticles=72,maxNumbers=10
   let particles=0
   const reduced=()=>G.Settings.get('reduceMotion')
@@ -55,12 +56,12 @@ G.FX = (() => {
     add(procs,x,y,G.FXSheets.duration(name),(c,k)=>G.FXSheets.draw(c,name,k*G.FXSheets.frames(name),0,0,{scale:1}))
   }
   // Each burst uses one effect slot and never consumes a gameplay random roll.
-  function sparks(x,y,color,count=7,speed=155) {
+  function sparks(x,y,color,count=7,speed=155,group=procs) {
     if(reduced()) {count=Math.ceil(count/2); speed*=.5}
     count=Math.min(16,count,maxParticles-particles)
     if(!count) return
     const phase=(x+y+clock)%tau
-    add(procs,x,y,.32,(c,k)=>{
+    add(group,x,y,.32,(c,k)=>{
       const distance=speed*.32*k*(2-k)
       for(let i=0;i<count;i++) {
         const a=i*tau/count+phase,d=distance*(1-(i*7%5)*.085)
@@ -95,14 +96,20 @@ G.FX = (() => {
     })
     return true
   }
-  function text(c,k,value,color,rise,size) {
-    c.font='700 '+size+'px Pixel'
+  function text(c,k,value,color,rise,size,crit=false) {
+    c.font=(crit?'900 ':'700 ')+size+'px Pixel'
     c.textAlign='center'
     c.lineJoin='round'
     c.strokeStyle='#090812'
-    c.lineWidth=5
+    c.lineWidth=crit?7:5
     const dy=Math.round(-k*rise)
     c.strokeText(value,0,dy)
+    // Pixel has a single weight. Thicken the face as well as the shadow.
+    if(crit) {
+      c.strokeStyle=color
+      c.lineWidth=1.2
+      c.strokeText(value,0,dy)
+    }
     c.fillStyle=color
     c.fillText(value,0,dy)
   }
@@ -112,7 +119,7 @@ G.FX = (() => {
     if(value<=0) return
     // Fold same-target pellets into one total. A later crit promotes the
     // whole number, even if the screen is already full of smaller hits.
-    const priority=crit?2:value>=50?1:0
+    const priority=target && target===G.Game?.player?3:crit?2:value>=50?1:0
     const recent=target && numbers.find(t=>t.target===target && t.age<.24)
     if(recent) {
       recent.value+=value
@@ -128,14 +135,20 @@ G.FX = (() => {
       numbers.splice(numbers.indexOf(lowest),1)
     }
     const number={x:Math.round(x),y:Math.round(y),value,target,priority,color,age:0,life:.48,
-      paint:(c,k)=>text(c,k,number.value,number.color,rise,number.priority?20:16)}
+      paint:(c,k)=>text(c,k,Math.ceil(number.value),number.color,rise,
+        number.priority===2?26:number.priority?20:17,number.priority===2)}
     numbers.push(number)
+  }
+  function damage(target,amount,crit=false) {
+    const incoming=target===G.Game?.player
+    const y=incoming?target.y-target.bodyH-23:target.boss || target.hp<=0?target.y-target.bodyH:target.barY()-5
+    dmgText(target.x,y,amount,incoming?'#ff515e':crit?'#88ff53':'#4bff89',target,crit)
   }
   function heal(p,gain,boss) {
     const green='#76ff9d'
     ring(procs,p.x,p.y-10,12,boss?82:48,green,.43,4)
     sparks(p.x,p.y-22,green,boss?14:7,108)
-    callout(p.x,p.y-p.bodyH,'+'+Math.max(1,Math.round(gain)),green,true)
+    callout(p.x,p.y-p.bodyH,'+'+Math.max(1,Math.round(gain)),'#7cfaff',true)
   }
   function callout(x,y,label,color,healing=false) {
     if(!healing && clock<cooldown.get(label)) return false
@@ -146,6 +159,7 @@ G.FX = (() => {
     }
     // Keep stacked status effects clear of damage numbers and each other.
     y-=32
+    if(numbers.some(t=>t.target===G.Game?.player && Math.abs(t.x-x)<72 && Math.abs(t.y-y)<26)) y-=28
     for(let row=0;labels.some(t=>Math.abs(x-t.x)<108 && Math.abs(y-t.y)<26);row++){
       if(row===2 && !major) return false
       y-=27
@@ -183,7 +197,7 @@ G.FX = (() => {
     power*=Math.exp(-10*dt)
     if(reduced() || power<.05) power=0
     flash=reduced()?0:Math.max(0,flash-dt)
-    for(const group of [procs,other,primary,impacts,numbers,labels]) {
+    for(const group of queues) {
       for(let i=group.length-1;i>=0;i--) if((group[i].age+=dt)>=group[i].life) {
         particles-=group[i].count||0
         group.splice(i,1)
@@ -201,13 +215,15 @@ G.FX = (() => {
     }
   }
   function clear() {
-    procs.length=other.length=primary.length=impacts.length=numbers.length=labels.length=0
+    for(const group of queues) group.length=0
     particles=clock=nextCast=flash=power=age=0
     cooldown.clear()
   }
-  return {...shapes(procs),impact:shapes(impacts),dmgText,sheet,draw,tick,clear,sparks,castRing,callout,heal,shake,offset,ascend,
+  return {...shapes(procs),impact:shapes(impacts),dmgText,damage,sheet,draw,tick,clear,sparks,castRing,callout,heal,shake,offset,ascend,
     weapon(main){return main?mainWeapon:extraWeapon},
     drawWeapon(c,main){draw(c,main?primary:other)},
+    hostile:{ring:ring.bind(null,hostile),sparks:(x,y,color,count,speed)=>sparks(x,y,color,count,speed,hostile)},
+    drawHostile(c){draw(c,hostile)},
     drawImpacts(c){draw(c,impacts)},
     drawLabels(c){draw(c,numbers);draw(c,labels)},get flash(){return reduced()?0:flash},
     get callouts(){return labels.map(t=>t.label)}}

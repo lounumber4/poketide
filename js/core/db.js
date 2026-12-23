@@ -26,6 +26,9 @@ G.DB = (() => {
       settings[k]=Number.isFinite(settings[k])?G.U.clamp(settings[k],0,1):0
     settings.effectOpacity=Number.isFinite(settings.effectOpacity)?
       G.U.clamp(settings.effectOpacity,.1,1):base.settings.effectOpacity
+    // Older saves omit dangerOpacity. Full visibility is the implicit default.
+    if(Number.isFinite(settings.dangerOpacity)) settings.dangerOpacity=G.U.clamp(settings.dangerOpacity,.1,1)
+    else delete settings.dangerOpacity
     return target
   }
   function hasProgress(obj) {
@@ -35,7 +38,7 @@ G.DB = (() => {
       ['owned','foil','archive','claimed'].some(k=>obj[k]?.length>0) ||
       ['levels','itemsUnlocked','best','bestDepthByPlane','stats','pity'].some(k=>
         Object.values(obj[k]||{}).some(v=>v>0)) ||
-      Object.entries(obj.settings||{}).some(([k,v])=>v!==base.settings[k])
+      Object.entries(obj.settings||{}).some(([k,v])=>v!==(k==='dangerOpacity'?1:base.settings[k]))
   }
   function read(k) {
     try { if(typeof localStorage!=='undefined') return JSON.parse(localStorage.getItem(k)) }

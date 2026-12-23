@@ -39,6 +39,10 @@ function scenarios() {
       arc.apply(this,arguments)
     }
     try { h.draw(c) } finally { c.arc=arc }
+    if(z.planeHazard && z.elapsed==null) {
+      check(!arcs.length,'pre-impact ring '+z.key)
+      return
+    }
     const expected=[1,0,0,1,Math.fround(z.x),Math.fround(z.y),z.r,0,Math.PI*2]
     check(arcs.length && arcs[0].every((v,i)=>Math.abs(v-expected[i])<1e-7),
       'wrong boundary '+z.key+' '+arcs[0]+' expected '+expected)

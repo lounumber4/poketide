@@ -393,10 +393,13 @@ G.Chests = (() => {
     // Convert the live badge bounds (including safe area and pulse) to canvas pixels.
     // Reserve the full chevron and glow, whichever way the arrow points.
     const badge=G.UI.depthBounds()
+    const dock=G.UI.dockBounds()
     const badgeLeft=badge.width?badge.left*w/innerWidth:w
     const badgeTop=badge.height?badge.top*h/innerHeight:h
     const beside=badgeLeft-mx,above=badgeTop-my
-    const clear=(x,y)=>x<=beside || y<=above
+    const dockTop=dock.top*h/innerHeight-my
+    const clear=(x,y)=>(x<=beside || y<=above) &&
+      (y<=dockTop || x<dock.left*w/innerWidth-mx || x>dock.right*w/innerWidth+mx)
     const px=pl.x-camX,py=pl.y-camY
     // The compass can share an edge with a boss, especially in portrait.
     // Slide along that edge to leave the world health bar and title clear.
@@ -423,10 +426,11 @@ G.Chests = (() => {
       // A short landscape viewport can leave very little space above the player.
       if(py-y<pl.bodyH+38*scale && y<py && Math.abs(x-px)<75*scale)
         x=px+(dx<0?-75:75)*scale
-      if(!clear(x,y)) {
+      if(x>beside && y>above) {
         if(beside>=mx && (above<top || x-beside<y-above)) x=beside
         else y=above
       }
+      if(!clear(x,y)) y=dockTop
       const first=placed[0]
       const stacked=(u,v)=>first && Math.abs(first.x-u)<94*scale && Math.abs(first.y-v)<85*scale
       if(stacked(x,y) || crowded(x,y)) {

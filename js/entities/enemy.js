@@ -35,7 +35,7 @@ G.Enemy = class {
     this.vx=this.vy=0
     if(boss && G.Bosses[c.dex]) G.BossCombat.init(this,slot)
   }
-  hurt(n,color,dx=0,dy=0,knock=0,{credit=true,ultHits=0}={}) {
+  hurt(n,color,dx=0,dy=0,knock=0,{credit=true,ultHits=0}={},crit=false) {
     if(this.dead) return 0
     const pl=G.Game.player
     const [u,v]=G.U.norm(dx,dy)
@@ -50,6 +50,7 @@ G.Enemy = class {
     // Account here before on-kill chains. Each hit has passed armor, boss
     // pressure and the remaining-HP cap. Uncredited damage grants nothing.
     if(credit && dealt>0) {
+      G.FX.damage(this,dealt,crit)
       pl.dmgDealt+=dealt
       if(pl.ultimate) G.Signatures.charge(pl,dealt)
     }
@@ -104,7 +105,7 @@ G.Enemy = class {
       case 'healer':
         for(const e of G.EnemyMgr.queryCircle(x,y,110))
           if(!e.boss) e.hp=Math.min(e.maxHp,e.hp+Math.min(this.maxHp*.16,e.maxHp*.12))
-        G.FX.ring(x,y,8,110,'#8bf7c6',.55)
+        G.FX.hostile.ring(x,y,8,110,'#8bf7c6',.55)
         break
       case 'tank': this.shield=2; break
       case 'beamer': G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y}); break
@@ -218,7 +219,10 @@ G.Enemy = class {
     const rise=this.rise()
     this.anim.draw(c,this.x,this.y-rise,{gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
+    c.save()
+    c.globalAlpha*=G.Settings.get('dangerOpacity')
     G.FXMarker(c,this.x,this.y,this.r,G.Danger.crimson)
+    c.restore()
     if(this.signature && this.age>=.48) G.BossCombat.health(c,this)
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
     if(!this.boss) G.Tactics.badge(c,this,rise)

@@ -6,7 +6,7 @@ G.Combat = (() => {
   const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
   const color=m=>G.U.TYPE_COLOR[m.type]
   const main=m=>m.id===G.Game.player.moves[0]?.id
-  const tint={crit:'#ffed82',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
+  const tint={crit:'#88ff53',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
   function hit(pl,e,m,k=1) {
     if(e.dead) return
     const s=pl.S, crit=Math.random()<s.crit+.05
@@ -34,7 +34,7 @@ G.Combat = (() => {
       proc??='stun'
       e.stun=Math.max(e.stun,G.Items.BY['still-hammer'].stunDur)
     }
-    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,m)
+    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,m,crit)
     if(m.drain) {
       const scale=e.boss ? (G.Signatures.drainPair(pl)?.bossDrain ?? 1) : 1
       pl.heal(m.drain*Math.sqrt(pl.atk)*scale)
@@ -43,7 +43,6 @@ G.Combat = (() => {
     const steal=m.kind==='dash'?pl.mods.keywords.lifesteal||0:s.lifesteal
     pl.bank=Math.min(pl.maxHp*.08,pl.bank+steal*dealt)
     const textY=e.boss||e.dead?e.y-e.bodyH:e.barY()-5
-    G.FX.dmgText(e.x,textY,Math.ceil(dealt),crit?tint.crit:'#fff5de',e,crit)
     if(!e.dead || crit) G.FX.sparks(e.x,e.y-e.bodyH*.5,color(m),crit?13:5,crit?240:130)
     G.Audio.hit(m.type,crit)
     if(proc) {
@@ -53,7 +52,7 @@ G.Combat = (() => {
       G.FX.callout(e.x,e.y-e.bodyH,'TRAMPLE','#a4fa83')
     }
     if((steal || m.drain) && pl.hp<pl.maxHp && dealt>0 &&
-       G.FX.callout(pl.x,pl.y-pl.bodyH,'LIFELINK','#ff9db9')) G.Audio.keyword('lifelink')
+       G.FX.callout(pl.x,pl.y-pl.bodyH,'LIFELINK','#7cfaff')) G.Audio.keyword('lifelink')
     if(crit) {
       G.FX.sheet(e.x,e.y-16,'crit')
       if(n>=25) G.FX.shake(1.6,e.x-pl.x,e.y-pl.y)
@@ -79,7 +78,7 @@ G.Combat = (() => {
     const a=target?angle(pl,target):0,r=m.radius,col=color(m)
     const weapon=G.FX.weapon(main(m))
     G.FX.castRing(pl.x,pl.y,col)
-    G.Audio.cast(m.type)
+    G.Audio.cast(m)
     switch(m.kind) {
       case 'projectile': case 'boomerang': case 'nova': case 'cone':
         shoot(pl,m,a)
@@ -168,7 +167,7 @@ G.Combat = (() => {
         if(spell.version!==m){
           G.Projectiles.clearOrbs(pl,m.id)
           G.FX.castRing(pl.x,pl.y,color(m),m.radius)
-          G.Audio.cast(m.type)
+          G.Audio.cast(m)
           for(let i=0;i<m.count;i++) G.Projectiles.spawnOrb({owner:pl,m,oa:i*TAU/m.count,
             ospeed:m.speed,orad:m.radius,r:m.size,color:color(m),rehit:m.cd})
           spell.version=m

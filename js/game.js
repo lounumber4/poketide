@@ -162,15 +162,17 @@ G.Game = (() => {
       c.restore()
     }
   }
-  // Only this pass inherits Effect Opacity. The first equipped spell keeps
-  // its silhouette above supporting weapons, trails and cosmetic bursts.
+  // The first equipped spell keeps its silhouette above supporting weapons.
   function effects(x,y,w,h) {
     const opacity=G.Settings.get('effectOpacity')
     c.save()
-    c.globalAlpha=opacity*.45
+    c.globalAlpha=.36
     G.World.ambient(c,w,h,st.time)
     for(const d of st.drops) dropTrail(d)
     for(const f of st.falls) G.BossEffects.shards(c,f)
+    c.globalAlpha*=G.Settings.get('dangerOpacity')
+    G.FX.drawHostile(c)
+    c.globalAlpha=opacity*.45
     if(active && G.FX.flash) {
       c.fillStyle='rgba(255,212,97,'+G.FX.flash+')'
       c.fillRect(x,y,w,h)
@@ -203,12 +205,19 @@ G.Game = (() => {
     for(const d of st.drops) G.VFX.draw(c,'shard',d.bonus?'w':'u',d.x,d.y,{scale:d.bonus?1.4:1,angle:Math.PI/2})
     const cost=G.Chests.price(pl,st)
     G.Chests.draw(c,pl,cost,st.time)
+    const danger=G.Settings.get('dangerOpacity')
+    c.save()
+    c.globalAlpha=danger
     if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
     G.Hazards.ground(c)
     G.Scenery.ground(c)
+    c.restore()
     for(const heart of st.hearts) G.Hearts.draw(c,heart,st.time)
+    c.save()
+    c.globalAlpha=danger
     G.Tactics.ground(c,st)
     G.FX.drawImpacts(c)
+    c.restore()
     for(const e of G.EnemyMgr.list) if(!e.dead || !st.victory || st.falls[0]?.age<.65) e.draw(c)
     pl.draw(c)
     if(pl.snag) G.HazardArt.bind(c,pl)
@@ -216,6 +225,8 @@ G.Game = (() => {
     G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
     G.BossEffects.banner(c,st,pl,w,h)
     // Critical boundaries and airborne threats get the last combat pass.
+    c.save()
+    c.globalAlpha=danger
     for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
     G.Formations.draw(c,st.formation)
     G.Combat.drawDanger(c)
@@ -224,6 +235,7 @@ G.Game = (() => {
     G.BossCombat.draw(c)
     if(st.landing) G.BossCombat.warning(c,st.landing,st.time,pl)
     G.Combat.drawHostileShots(c)
+    c.restore()
     G.FX.drawLabels(c)
   }
   // Only the display clock dilates. Every system still receives the same

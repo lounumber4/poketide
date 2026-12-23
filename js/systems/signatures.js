@@ -108,6 +108,7 @@ G.Signatures = (() => {
     if(n===6 && m.lvl===3) {
       p.wisps.length=0
       p.souls=0
+      G.Audio.cue('soul')
       burst(p,m,hit,p,182,m.dmg*.8,'#e7baff')
       for(let i=0;i<10;i++) {
         const q=within(p,i*Math.PI/5,175)
@@ -126,6 +127,10 @@ G.Signatures = (() => {
       }
     }
   }
+  function ultStats(m) {
+    const damage=m.evolved?320:[160,200,250][m.lvl-1]
+    return m.kind==='breath'?{damage:damage/2,radius:145,hits:3,blast:92}:{damage,radius:245,hits:1}
+  }
   function ultimate(p,m,dt,hit) {
     const u=p.ultimate
     if(u.flare && (u.flare.life-=dt)<=0) u.flare=null
@@ -133,19 +138,18 @@ G.Signatures = (() => {
     const target=nearest(p,245)
     if(!target) return
     u.charge=0
-    const damage=m.evolved?320:[160,200,250][m.lvl-1]
+    const {damage,radius,hits,blast}=ultStats(m)
     const center=m.kind==='breath'?target:p
     const {x,y}=center,tint=G.U.TYPE_COLOR[m.type]
-    const radius=m.kind==='breath'?145:245
     u.flare={x,y,radius,life:.7}
-    G.Audio.cast(m.type)
+    G.Audio.cast(m,'ult')
     weapon().ring(x,y-14,8,radius,tint,.6,5)
     if(m.kind==='lunge') p.invuln=Math.max(p.invuln,2)
     if(m.kind==='breath') {
-      for(let i=0;i<3;i++) {
-        const q=within(center,i*Math.PI*2/3,53)
+      for(let i=0;i<hits;i++) {
+        const q=within(center,i*Math.PI*2/hits,53)
         weapon().line(q.x+42,q.y-180,q.x,q.y-12,'#ff9544',22)
-        burst(p,{...m,ultHits:3},hit,q,92,damage/2,'#ffcf68')
+        burst(p,{...m,ultHits:hits},hit,q,blast,damage,'#ffcf68')
       }
       return
     }
@@ -201,7 +205,10 @@ G.Signatures = (() => {
       x:p.x,y:p.y,vx:speed*Math.cos(a),vy:speed*Math.sin(a),r:24,
       boom:.39,bsp:710,life:3,pierce:Infinity,hits:new Set(),
       onReturn(owner,blade) {
-        if(blade.harvest) burst(owner,m,hit,owner,132,m.dmg*.24*Math.min(4,blade.harvest),'#c381ff')
+        if(blade.harvest) {
+          G.Audio.cue('soul')
+          burst(owner,m,hit,owner,132,m.dmg*.24*Math.min(4,blade.harvest),'#c381ff')
+        }
       }})
   }
   function reach(p,a,limit) {
@@ -227,6 +234,7 @@ G.Signatures = (() => {
     G.FX.ring(p.x,p.y,26,6,'#9dfaff',.24)
     p.x=end.x; p.y=end.y
     p.guardTime=5
+    G.Audio.cue('blink')
     p.invuln=Math.max(p.invuln,.18)
     G.FX.ring(p.x,p.y,6,26,'#9dfaff',.24)
   }
@@ -249,7 +257,7 @@ G.Signatures = (() => {
     }
     G.FX.ring(p.x,p.y-24,16,52,'#fff2a6',.32)
     G.FX.callout(p.x,p.y-p.bodyH,'BLOCK','#ffe49d')
-    G.Audio.keyword('ward')
+    G.Audio.cue('block')
     return true
   }
   function start(p,m) {
@@ -265,7 +273,7 @@ G.Signatures = (() => {
     }
     if(m.lvl===3 && (m.kind==='longbow' || m.kind==='lunge')) cast.number=++p.strikes
     if(!p.anim.busy()) p.anim.play('Attack')
-    G.Audio.cast(m.type)
+    G.Audio.cast(m)
     return cast
   }
   function sweep(p,s,hit) {
@@ -400,5 +408,5 @@ G.Signatures = (() => {
     }
     p.cast=null
   }
-  return {tick,step,block,drainPair,onKill,arrowHit,breathAim,charge,ultCost}
+  return {tick,step,block,drainPair,onKill,arrowHit,breathAim,charge,ultCost,ultStats}
 })()

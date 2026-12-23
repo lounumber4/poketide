@@ -155,7 +155,14 @@ function fixture() {
     start('peaks')
     environment(190)
     check(env.embers.length===3 && p.hp===p.maxHp,'first barrage')
-    hostile(G.Danger.amber)
+    // Barrage warnings now consist solely of the animated meteor artwork.
+    const c=document.createElement('canvas').getContext('2d')
+    let meteors=0
+    c.drawImage=()=>{check(c.globalAlpha===1,'meteor opacity');meteors++}
+    c.arc=()=>{throw Error('barrage ring')}
+    G.Scenery.ground(c)
+    G.Scenery.danger(c)
+    check(meteors===3,'missing barrage art')
     environment(55)
     check(p.hp<p.maxHp && env.embers[0].elapsed!=null,'lava impact')
     Object.assign(p,{x:40000,y:0})

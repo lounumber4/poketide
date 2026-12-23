@@ -79,7 +79,7 @@ G.BossCombat = (() => {
     enter(e)
     G.FX.impact.ring(e.x,e.y,e.r,site.r,light,.32,9)
     G.FX.impact.ring(e.x,e.y,site.r,site.r+36,crimson,.48,6)
-    G.FX.sparks(e.x,e.y,'#ffb251',36,550)
+    G.FX.hostile.sparks(e.x,e.y,'#ffb251',36,550)
     G.Audio.detonate()
   }
   const remaining=(site,now)=>G.U.clamp(site.at-now,0,countdown)
@@ -92,7 +92,7 @@ G.BossCombat = (() => {
     c.fillStyle=crimson+'52';c.fill()
     const size=r*(.23+.58*k*k)
     c.beginPath();c.ellipse(0,0,size,size*.53,0,0,TAU)
-    c.fillStyle='#080312';c.globalAlpha=.35+.56*k;c.fill()
+    c.fillStyle='#080312';c.globalAlpha*=.35+.56*k;c.fill()
     c.restore()
   }
   function warning(c,site,now,pl) {
@@ -140,7 +140,7 @@ G.BossCombat = (() => {
     return dealt*(e.exposed?1.5:1)
   }
   function enter(e) {
-    G.FX.ring(e.x,e.y,18,radius,e.accent,.8,5)
+    G.FX.hostile.ring(e.x,e.y,18,radius,e.accent,.8,5)
     G.FX.shake(6,e.x-G.Game.player.x,e.y-G.Game.player.y)
     G.Audio.bossEntrance(e.slot===4)
   }
@@ -159,9 +159,9 @@ G.BossCombat = (() => {
     e.dash=null
     e.lock=0
     e.marching=e.dex===63
-    G.FX.ring(e.x,e.y,15,135,e.accent,.55,6)
+    G.FX.hostile.ring(e.x,e.y,15,135,e.accent,.55,6)
     G.FX.shake(7,e.x-pl.x,e.y-pl.y)
-    if(!G.Settings.get('reduceMotion')) G.FX.ring(e.x,e.y,40,270,'#ff9562',.72,4)
+    if(!G.Settings.get('reduceMotion')) G.FX.hostile.ring(e.x,e.y,40,270,'#ff9562',.72,4)
     G.Audio.bossPhase()
     if(e.exposed) {
       e.lock=e.cool=e.recovery
@@ -344,7 +344,7 @@ G.BossCombat = (() => {
       mark(e,e,108,{fire:()=>{
         for(const wolf of G.EnemyMgr.list) if(wolf.leader===e && !wolf.howled){
           wolf.speed*=1.3; wolf.howled=true
-          G.FX.ring(wolf.x,wolf.y,4,35,e.accent)
+          G.FX.hostile.ring(wolf.x,wolf.y,4,35,e.accent)
         }
       }})
       reinforcements(e,true)
@@ -408,7 +408,7 @@ G.BossCombat = (() => {
     e.cool=Math.max(e.cool,1.5+(e.phase===2?.16:.82))
     clearShots(e)
     if(e.figure) G.Audio.detonate()
-    G.FX.sparks(e.x,e.y-e.bodyH*.5,'#fff2a3',16,300)
+    G.FX.hostile.sparks(e.x,e.y-e.bodyH*.5,'#fff2a3',16,300)
   }
   function update(e,pl,dt) {
     e.age+=dt

@@ -94,11 +94,13 @@ G.Player = class {
     }
     this.refreshStats()
   }
+  healFactor(fromItem=false) {
+    // Mercy Cup affects relic heals only. Form and plane bonuses also affect drains.
+    return fromItem?this.S.heal:this.S.heal/(1+(this.mods.items.heal||0))
+  }
   heal(n,fromItem=false) {
     if(this.dead || this.hp<=0) return
-    // Mercy Cup affects relic heals only. Form and plane bonuses also affect drains.
-    const k=fromItem?this.S.heal:this.S.heal/(1+(this.mods.items.heal||0))
-    this.hp=Math.min(this.maxHp,this.hp+n*k)
+    this.hp=Math.min(this.maxHp,this.hp+n*this.healFactor(fromItem))
   }
   // Fixed max-HP rewards bypass heal modifiers and the lifesteal bank.
   restoreHealth(fraction,size) {
@@ -130,6 +132,7 @@ G.Player = class {
       this.vy+=CONTACT_PUSH*(dx||dy?dy:1)
     }
     this.hp-=loss
+    G.FX.damage(this,loss)
     this.invuln=.55*(source?G.DevMode.values.contactGrace:1)+this.S.ward
     this.hitFlash=.12
     if(this.S.ward) {
@@ -147,7 +150,9 @@ G.Player = class {
   // Like venom, attrition cannot kill or grant protection against a real hit.
   sandTick(n) {
     if(this.invuln>0 || this.dead || this.hp<=1) return
+    const before=this.hp
     this.hp=Math.max(1,this.hp-n*G.Stats.taken(this.S))
+    G.FX.damage(this,before-this.hp)
     G.FX.dmgText(this.x,this.y-this.bodyH,'SINKING','#ffdb78')
   }
   guard(m) {
@@ -169,7 +174,9 @@ G.Player = class {
     this.chill=Math.max(0,this.chill-dt)
     if(this.venom>0){
       this.venom=Math.max(0,this.venom-dt)
+      const before=this.hp
       this.hp=Math.max(1,this.hp-this.venomRate*dt*(this.bossVenom?bossDamage():1))
+      G.FX.damage(this,before-this.hp)
     }
     this.invuln=Math.max(0,this.invuln-dt)
     this.hitFlash=Math.max(0,this.hitFlash-dt)

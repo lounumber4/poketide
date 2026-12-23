@@ -17,7 +17,7 @@ G.Audio = (() => {
       silence(bed)
       next=0
     }
-    if(!sound || !G.Game?.active) silence(effects)
+    if(!sfxGain.gain.value || !G.Game?.active) silence(effects)
   }
   function unlock() {
     if(typeof window==='undefined' || typeof AudioContext==='undefined' ||
@@ -50,7 +50,7 @@ G.Audio = (() => {
     return true
   }
   function note(hz,length,volume,type='sine',delay=0,end=hz,attack=.009,bus=sfxGain) {
-    if(!ctx || (bus===sfxGain && !sfxGain.gain.value) || !(volume>0 && hz>0 && length>0)) return
+    if(!ctx || (bus===sfxGain && (!sfxGain.gain.value || effects.size>=limit)) || !(volume>0 && hz>0 && length>0)) return
     const osc=ctx.createOscillator(),env=ctx.createGain(),t=ctx.currentTime+delay
     osc.type=type
     osc.frequency.setValueAtTime(hz,t)
@@ -72,29 +72,85 @@ G.Audio = (() => {
   function phrase(notes,step=.09,length=.52,volume=.055,type='triangle') {
     notes.forEach((hz,i)=>note(hz,length,volume,type,i*step))
   }
-  const roots={w:659,u:880,b:147,r:220,g:330,c:494}
-  function cast(color='c') {
-    if(!ready('cast',.07)) return
-    const key=color.toLowerCase(),hz=roots[key]||440
-    switch(key) {
-      case 'w': note(hz,.48,.047); note(hz*2.01,.23,.014); break
-      case 'u': note(hz,.32,.032,'sine',0,hz*1.015); note(1320,.32,.019,'sine',.04); break
-      case 'b': note(hz,.44,.075,'triangle',0,123); note(294,.18,.027); break
-      case 'r': note(330,.17,.053,'triangle',0,75,.022); note(125,.14,.046,'sine',.04,65); break
-      case 'g': note(hz,.36,.06,'triangle'); note(660,.09,.021,'triangle',0,630); break
-      default: note(hz,.28,.04); note(hz*2.71,.2,.014)
-    }
+  // [wave, start Hz, end Hz, seconds, noise band Hz, overtone ratio].
+  // Short transients stay clear of the sustained notes on the music bus.
+  const timbres={
+    longbow:['triangle',970,248,.11,4100,1.5],
+    breath:['sawtooth',182,57,.38,850,.5],
+    scythe:['triangle',330,71,.25,2100,1.414],
+    lunge:['square',470,160,.12,3200,2.73],
+    channel:['sine',392,784,.44,0,2.01],
+    projectile:['triangle',620,255,.095,0,2],
+    boomerang:['sine',330,656,.22,1380,1.5],
+    cone:['sawtooth',285,100,.165,1710,.75],
+    melee:['triangle',193,65,.14,2460,2.58],
+    dash:['square',350,112,.1,1610,1.5],
+    beam:['sine',494,1046,.23,0,1.505],
+    chain:['square',1280,148,.078,5300,1.87],
+    meteor:['triangle',490,60,.36,540,.5],
+    mine:['sine',185,360,.15,0,3.1],
+    turret:['square',415,196,.09,0,1.33],
+    orbit:['sine',659,987,.28,0,1.25],
+    aura:['sine',165,220,.32,0,2.02],
+    nova:['triangle',146,588,.27,2900,1.5],
+    buff:['sine',523,523,.34,0,1.5],
+    trail:['triangle',277,138,.12,1150,1.2],
+    block:['sine',1080,1050,.23,3900,2.76],
+    soul:['triangle',105,420,.39,610,1.49],
+    drain:['sine',330,494,.22,0,1.25],
+    blink:['sine',1174,587,.16,0,1.5],
+    hit:['triangle',208,68,.078,0,2.4],
+    crit:['triangle',412,72,.12,4500,2.85]
   }
-  function hit(color='c',crit=false) {
-    if(!ready('hit',.055)) return
-    const hz=160+(roots[color.toLowerCase()]||440)*.22
-    note(hz,.085,.065,'triangle',0,69,.003)
-    if(crit) phrase([784,1175],.018,.27,.038,'sine')
+  const tuning={w:1.12,u:1.06,b:.84,r:.94,g:1,c:1.19}
+  const limit=48
+  let latest=null
+  function profile(move,event='cast') {
+    const m=typeof move==='string'?{type:move.toLowerCase()}:move
+    const kind=timbres[event]?event:timbres[m.kind]?m.kind:'projectile'
+    const [wave,start,end,life,band,partial]=timbres[kind]
+    const harmony=m.def?.learn?.[1]?.toLowerCase()
+    const branch=m.branch?(m.branch===m.def.branches[0]?'A':'B'):''
+    const evolved=!!(m.evolved||m.ascended)
+    const ult=event==='ult',accent=ult||event==='ascend'||evolved
+    const rate=(branch==='A'?1.25:branch==='B'?.8:1)*(evolved?1.122:1)*(ult?.667:1)
+    const pitch=rate*(tuning[m.type]||1)
+    return {key:[event,m.kind,m.type,harmony,branch,evolved?'evolved':''].filter(Boolean).join('.'),
+      kind,wave,hz:start*pitch,end:end*pitch,length:life/rate,band:band*pitch,
+      partial:harmony?partial*1.5*tuning[harmony]:partial,accent,ult,
+      gap:ult?.48:kind==='hit'?.065:kind==='crit'?.09:event==='cast'?.095:.18}
   }
-  const cues={ward:[440,660],lifelink:[330,415],frost:[988,1319],burn:[247,147],
+  function play(move,event) {
+    if(!ctx || !sfxGain.gain.value) return
+    const v=profile(move,event)
+    // Leave headroom for the ult, an incoming strike and encounter warnings.
+    const budget=v.ult || event==='block' || event==='ascend'?limit:limit-12
+    const count=2+Number(!!v.band)+Number(v.accent)+Number(v.ult)
+    if(effects.size+count>budget || !ready(v.key,v.gap)) return
+    const {wave,hz,end,length,band,partial}=v
+    const gain=wave==='square'?.021:wave==='sawtooth'?.032:.054
+    note(hz,length,gain,wave,0,end,.003)
+    const ring=v.kind==='block' || v.kind==='crit'
+    const delay=v.kind==='chain'?.045:ring?.008:length*.14
+    note(hz*partial,ring?.245:length*.65,ring?.034:.019,'sine',delay,ring?hz*partial:end*partial,.004)
+    if(band) wash(band,length*(ring?.25:.87),v.kind==='breath'?.15:.083,.004)
+    if(v.accent) note(hz*1.5,length+.09,.027,'triangle',.052,end*2,.012)
+    if(v.ult) note(126,.42,.087,'sine',0,39,.004)
+    latest=v
+    return v.key
+  }
+  function cast(move='c',event='cast') {return play(move,event)}
+  function hit(color='c',crit=false) {return play(color,crit?'crit':'hit')}
+  function cue(event) {return play('c',event)}
+  function inspect() {
+    return {last:latest && {...latest},voices:effects.size,limit,
+      sfx:sfxGain?.gain.value||0,music:musicGain?.gain.value||0}
+  }
+  const cues={ward:[440,660],frost:[988,1319],burn:[247,147],
     deathtouch:[196,139],dodge:[740,494]}
   function keyword(kind) {
-    if(cues[kind] && ready('keyword',.14)) phrase(cues[kind],.045,.21,.029,'sine')
+    if(kind==='lifelink') return cue('drain')
+    if(cues[kind] && ready('keyword.'+kind,.2)) phrase(cues[kind],.045,.21,.026,'sine')
   }
   function pickup(bonus) {
     if(!ready('pickup',.065)) return
@@ -102,9 +158,11 @@ G.Audio = (() => {
     note(hz,.24,.031)
     if(bonus) note(hz*1.5,.32,.027,'sine',.025)
   }
-  function ascend() {
-    phrase([262,392,523,659],.045,1.35,.064)
-    phrase([523,784,1047,1319],.045,.92,.025,'sine')
+  function ascend(move) {
+    if(!ready('ascension',.35)) return
+    if(move) play(move,'ascend')
+    phrase([262,392,523,659],.045,1.1,.046)
+    phrase([523,784,1047,1319],.045,.85,.019,'sine')
   }
   function roar(root) {
     for(const ratio of [1,1.025,1.49,2.03]) {
@@ -148,6 +206,7 @@ G.Audio = (() => {
   // A short, filtered noise envelope gives natural textures without samples.
   let noise
   function wash(cut,length,volume,attack=.02) {
+    if(!sfxGain.gain.value || effects.size>=limit) return
     if(!noise) {
       noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
       const data=noise.getChannelData(0)
@@ -305,7 +364,7 @@ G.Audio = (() => {
     next=now+score.step
   }
   return {unlock,sync,tone,update,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,
-    warning,detonate,compass,locked,
+    warning,detonate,compass,locked,cue,inspect,profile,
     heal:boss=>{
       if(ready('heal',.09)) phrase(boss?[659,988,1319]:[659,988],.075,.38,.033,'sine')
     },

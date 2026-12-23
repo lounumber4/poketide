@@ -248,7 +248,7 @@ G.HazardArt = (() => {
     if(t<0) {
       oval('#381522',0,0,r,r)
       cracks(r,k,'#ec5132')
-      oval('#ab3c24',0,0,5+k*16,4+k*9)
+      // Keep the falling rock's shadow without a growing red outline.
       oval('#120b17',0,0,4+k*16,3+k*9)
       const h=round(100*(1-k*k)), x=round(-h*.37),y=-h
       // Split the tail into uneven, flickering tongues of flame.
@@ -332,8 +332,7 @@ G.HazardArt = (() => {
     }
     blit(c,pl.x,pl.y,1)
   }
-  // The outside stroke is always the exact world-space hit circle. Draw it
-  // above enemy sprites, below boss marks. Only active sand retains a border.
+  // Only hostile attacks and active sand use a hit-circle overlay.
   function rim(c,z) {
     const {x,y,r,theme,planeHazard}=z
     const {crimson,violet,amber}=G.Danger,col=planeHazard?violet:amber

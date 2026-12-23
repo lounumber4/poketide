@@ -29,7 +29,7 @@ G.LevelUp = (() => {
     const m=pl.moves[0],{tiers,branches,color}=m.def,rows=[]
     if(m.lvl>=2 && !m.branch) {
       for(const branch of branches) rows.push({
-        category:'BRANCH',title:branch.name,color,before:'Balanced',after:branch.desc,
+        category:'BRANCH',branch,title:branch.name,color,before:'Balanced',after:branch.desc,
         hint:branch.t,apply:()=>G.Moves.specialize(m,branch)})
     }
     if(m.lvl<3) {
@@ -68,7 +68,11 @@ G.LevelUp = (() => {
         label:next?'Ascend':m?'Rank '+(m.lvl+1):slot,
         before:next?m.name:m?'Rank '+m.lvl:'Empty '+slot+' slot',
         after:next?ascension(def):m?def.ladder[m.lvl-1].t:def.desc,
-        apply:()=>m?G.Moves.levelUp(m):G.Moves.learn(pl,def)}]
+        apply(){
+          if(!m) return G.Moves.learn(pl,def)
+          G.Moves.levelUp(m)
+          if(next) G.Audio.ascend(m)
+        }}]
     })
     const hero=pl.signature
     // A reroll trades the guaranteed champion offers for support skills.
@@ -83,13 +87,26 @@ G.LevelUp = (() => {
     }
     return choices
   }
+  function training(pl) {
+    return stats.flatMap(([name,effect,mods])=>{
+      const [key]=Object.keys(mods)
+      const count=Math.round((pl.mods.cards[key]||0)/mods[key])
+      return count?[{name,count,effect}]:[]
+    })
+  }
+  function evolutionText(pl,brief=false) {
+    const evo=pl.signature.def.evolution
+    // The second sentence group names a specific ascended support skill.
+    const paired=pl.moves.some(m=>m.ascended && m.id===evo.drainSupport)
+    return paired && !brief?evo.desc:evo.desc.split(' With ')[0]
+  }
   // Only the game reward queue requests this card, before consuming a fallen boss.
   function evolution(pl,st) {
     const m=pl.signature,pair=pl.creature.relics?.[0]
     const ready=()=>m && !m.evolved && m.lvl===3 && pl.stacks(pair.id) && !G.BossEncounter.locked(st)
     if(!st.rewards.length || !ready()) return
     const evo=m.def.evolution
-    return {category:'EVOLUTION',title:evo.name,before:m.name+' · T3',after:evo.desc,
+    return {category:'EVOLUTION',title:evo.name,before:m.name+' · T3',after:evolutionText(pl),
       hint:pair.name+' · Evolve signature',color:m.def.color,
       apply(){
         if(!ready() || G.Game.player!==pl || st.over) return false
@@ -99,9 +116,9 @@ G.LevelUp = (() => {
         if(m.kind==='channel') m.range*=1.5
         m._eff=null
         G.FX.ascend(pl.x,pl.y,'EVOLVED!')
-        G.Audio.ascend()
+        G.Audio.ascend(m)
         return true
       }}
   }
-  return {offer,relic,evolution}
+  return {offer,relic,evolution,ascension,evolutionText,training}
 })()

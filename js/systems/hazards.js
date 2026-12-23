@@ -34,7 +34,7 @@ G.Hazards = (() => {
       aftermath.push(z)
     } else {
       G.FX.impact.ring(x,y,6,r,theme.color,.32,5)
-      G.FX.sparks(x,y,theme.color,16,r*3.4)
+      G.FX.hostile.sparks(x,y,theme.color,16,r*3.4)
     }
     G.FX.shake(1.4,dx,dy)
     if(!hit || !pl.hurt(dmg,null,z)) return
@@ -168,7 +168,7 @@ G.Hazards = (() => {
   }
   function draw(c) {
     for(const z of aftermath) if(z.key==='w') G.HazardArt.rim(c,z)
-    for(const z of zones) G.HazardArt.rim(c,z)
+    for(const z of zones) if(!z.planeHazard) G.HazardArt.rim(c,z)
   }
   return {clear,update,zone,ground,draw,lane,movement,themes,zones,aftermath,get campTime(){return campTime}}
 })()

@@ -169,7 +169,7 @@ G.Environment=(()=>{
       wall.hp--
       cut=.48/Math.max(.6,p.S.atkSpd)
       if(!p.anim.busy()) p.anim.play('Attack')
-      G.FX.impact.line(p.x,p.y-18,wall.x,wall.y-18,'#ffeba6',5)
+      G.FX.weapon(true).line(p.x,p.y-18,wall.x,wall.y-18,'#ffeba6',5)
       G.Audio.environment('brambleSnap')
       if(!wall.hp) walls.delete(key(wall.x,wall.y))
       break

@@ -12,8 +12,9 @@ export async function browser(run,{signedOut=false,host='manatide.localhost'}={}
   const exe=['C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(existsSync)
   if(!exe) throw Error('No browser found')
-  mkdirSync('artifacts/smoke',{recursive:true})
-  const prefix=resolve('artifacts','profile-')
+  const artifacts=resolve(process.env.MANATIDE_ARTIFACTS||'artifacts')
+  mkdirSync(resolve(artifacts,'smoke'),{recursive:true})
+  const prefix=resolve(artifacts,'profile-')
   const profile=mkdtempSync(prefix)
   const api=mockApi()
   const server=await serve(0,api)
@@ -95,7 +96,7 @@ export async function browser(run,{signedOut=false,host='manatide.localhost'}={}
     socket?.close()
     server.close()
     api.close()
-    if(profile.startsWith(prefix) && resolve(profile,'..')===resolve('artifacts'))
+    if(profile.startsWith(prefix) && resolve(profile,'..')===artifacts)
       rmSync(profile,{recursive:true,force:true,maxRetries:6,retryDelay:200})
   }
 }

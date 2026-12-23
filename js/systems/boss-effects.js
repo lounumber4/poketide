@@ -96,7 +96,7 @@ G.BossEffects = (() => {
     rect(c,x,y,w,h,G.Colors.find(a=>a.id===st.plane.color).palette.dark+(site?'88':'48'))
     c.globalAlpha=site ? .15+.5*k : final ? .32 : .18
     rect(c,x,y,w,h,'#080318')
-    c.globalAlpha=1
+    c.globalAlpha=G.Settings.get('dangerOpacity')
     for(const b of G.EnemyMgr.list) if(!b.dead && b.crater) {
       const {x:u,y:v}=b.crater
       if(u<x-240 || u>x+w+240 || v<y-240 || v>y+h+240) continue
@@ -121,7 +121,7 @@ G.BossEffects = (() => {
     for(const b of G.EnemyMgr.list) if(b.exposed && b.figure && !b.dead) impact(c,b)
     if(site || final || e.phase===2) {
       c.save()
-      c.globalAlpha=G.Settings.get('effectOpacity')*.45
+      c.globalAlpha*=.36
       for(let i=0;i<(final?32:20);i++) {
         const u=x+(i*173.6)%w,v=y+h-((i*361+t*(23+i%7*10))%h)
         if(i%8===0) gem(c,u,v,4,col)
@@ -145,7 +145,9 @@ G.BossEffects = (() => {
   }
   function aura(c,e) {
     const rage=e.phase===2,col=hue(e),r=e.r,t=reduced()?0:e.age
+    const opacity=G.Settings.get('dangerOpacity')
     c.save()
+    c.globalAlpha=opacity
     c.translate(e.x,e.y)
     const surge=rage?clamp(1-(e.age-e.rageAt)/1.2):clamp(1-e.age/1.15)
     const casting=e.figure && !e.exposed
@@ -154,11 +156,11 @@ G.BossEffects = (() => {
       c.translate(0,-e.bodyH*.53)
       const size=e.slot===4?155:122
       glow(c,0,0,size*1.6,col+(rage?'b0':'73'))
-      c.globalAlpha=surge || casting ? .69 : .45
+      c.globalAlpha*=surge || casting ? .69 : .45
       seal(c,size,t*.36,col,e.slot===4?12:8)
       if(e.slot===4) seal(c,size+24,-t*.23,light,6)
       if(surge && !reduced()) {
-        c.globalAlpha=surge*.65
+        c.globalAlpha=opacity*surge*.65
         for(let i=0;i<16;i++) {
           c.rotate(tau/16)
           rect(c,-2,48,4,size*(2-surge),col)
@@ -188,7 +190,7 @@ G.BossEffects = (() => {
     const k=(e.age-e.figure.at)/.48
     if(k<0 || k>=1 || reduced()) return
     c.save()
-    c.globalAlpha=1-k
+    c.globalAlpha*=1-k
     const col=G.Danger.crimson
     for(const m of e.figure.marks) {
       const dx=m.to?m.to.x-m.x:0,dy=m.to?m.to.y-m.y:0
@@ -279,7 +281,7 @@ G.BossEffects = (() => {
     const accent=fall?gold:hue(e)
     c.save();c.resetTransform()
     const scale=Math.min(w/564,small?1.02:1.22)
-    const bottom=innerWidth<580?134:small?10:18
+    const bottom=innerWidth<580?158:small?68:98
     const y=h-bottom*h/innerHeight-53*scale
     c.translate(Math.round(w/2),Math.round(y))
     c.scale(scale,scale)

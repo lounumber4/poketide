@@ -516,8 +516,9 @@ G.UI = (() => {
       show()
     }
     toggle('sound','Master sound')
-    for(const [key,name] of [['sfxVolume','SFX volume'],['musicVolume','Music volume'],['effectOpacity','Effect Opacity']]){
-      const opacity=key==='effectOpacity'
+    for(const [key,name] of [['sfxVolume','SFX volume'],['musicVolume','Music volume'],
+      ['dangerOpacity','Danger Zones opacity'],['effectOpacity','Attacks opacity']]){
+      const opacity=key.endsWith('Opacity')
       const label=element('label',group,name)
       const range=element('input',label)
       range.id=key
@@ -531,13 +532,14 @@ G.UI = (() => {
         G.Settings.set(key,range.value/100)
         value.value=range.value+'%'
         range.setAttribute('aria-valuetext',value.value)
+        if(opacity && screen==='paused') game.draw()
       }
       range.onchange=()=>G.Audio.ui('click')
-      if(opacity) {
-        const hint=element('div',group,'Enemy attacks and danger zones stay fully visible.','effect-hint')
+      if(key==='effectOpacity') {
+        const hint=element('div',group,'Set hostile warnings and your own spell effects separately.','effect-hint')
         hint.id='effect-hint'
         range.setAttribute('aria-describedby',hint.id)
-        element('span',hint,'Adjust during play with [ and ].')
+        element('span',hint,'Adjust Attacks during play with [ and ].')
       }
     }
     toggle('reduceMotion','Reduce motion')
@@ -570,8 +572,7 @@ G.UI = (() => {
     const vitals=element('div',hud,null,'vitals')
     element('b',vitals)
     element('div',vitals)
-    element('i',vitals,null,'hp')
-    element('i',vitals,null,'xp')
+    element('i',vitals,null,'xp').setAttribute('aria-label','XP')
     const bank=element('div',vitals,null,'xp-bank')
     element('span',bank)
     element('i',bank,null,'bank-meter')
@@ -587,13 +588,19 @@ G.UI = (() => {
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
     blessing.title=plane.blessing.desc
+    const dock=element('div',hud,null,'run-dock')
+    const hp=element('div',dock,null,'hp')
+    hp.setAttribute('role','meter')
+    hp.setAttribute('aria-label','Health')
+    element('span',hp)
+    element('i',hp)
     if(game.player.signature) {
       const summary=element('div',vitals,null,'build')
       summary.style.setProperty('--ink',color(game.player.creature.colors[0]).palette.primary)
       element('div',summary,null,'weapon-name')
       element('div',summary,null,'pair-state')
       element('div',summary,null,'slots')
-      const ult=element('div',summary,null,'ult-meter')
+      const ult=element('div',dock,null,'ult-meter')
       ult.setAttribute('role','meter')
       ult.setAttribute('aria-label','Ultimate charge from damage dealt')
       element('span',ult)
@@ -624,11 +631,52 @@ G.UI = (() => {
     },'mute')
     muteIcon(mute)
     button(hud,'Ⅱ Pause',pause,'pause')
+    const moves=button(hud,'Moves',moveTree,'moves')
+    moves.title='Move tree (T)'
+    moves.setAttribute('aria-keyshortcuts','T')
+    moves.setAttribute('aria-haspopup','dialog')
+    moves.setAttribute('aria-expanded','false')
+    icon(moves,'branch')
+    element('kbd',moves,'T')
     game.active=true
     updateHud()
   }
   function hudBottom() {
-    return Math.max(hud.getBoundingClientRect().bottom,bossPanel?.box.getBoundingClientRect().bottom||0)
+    return Math.max(hud.getBoundingClientRect().bottom,bossPanel?.box.getBoundingClientRect().bottom||0,
+      $('#moves')?.getBoundingClientRect().bottom||0)
+  }
+  function moveTree() {
+    if(screen==='moves') return $('#move-tree')?.close()
+    if(!game.active || screen!=='run') return
+    const toggle=$('#moves')
+    const dialog=element('dialog',document.body)
+    dialog.id='move-tree'
+    dialog.setAttribute('aria-labelledby','move-title')
+    screen='moves'
+    game.active=false
+    G.Input.reset()
+    const panel=element('section',dialog)
+    const head=element('header',panel)
+    // Keep the same toggle within reach and in the modal focus order on phones.
+    if(innerWidth<700) head.append(toggle)
+    toggle.setAttribute('aria-expanded','true')
+    element('h2',head,'Move tree').id='move-title'
+    element('span',head,'Paused')
+    button(head,'Close ×',()=>dialog.close(),'close-moves').autofocus=true
+    G.MoveTree.live(panel,game.player,{element,icon,color})
+    dialog.onclick=e=>{if(e.target===dialog) dialog.close()}
+    dialog.onclose=()=>{
+      dialog.remove()
+      if(screen!=='moves') return
+      if(toggle.parentNode!==hud) hud.append(toggle)
+      toggle.setAttribute('aria-expanded','false')
+      toggle.focus({preventScroll:true})
+      G.Input.reset()
+      screen='run'
+      game.active=true
+      G.DevPanel.refresh()
+    }
+    dialog.showModal()
   }
   function depthHud(p) {
     const dist=Math.hypot(p.x,p.y),level=G.Chests.depthLevel(dist)
@@ -703,13 +751,20 @@ G.UI = (() => {
     if(!game.active && !G.DevMode.paused) return
     const p=game.player
     const box=$('.vitals')
-    const title=p.creature.name+' · Lv '+p.level
+    const title=p.creature.name+' · Lv '+p.level
     const souls=p.moves[0]?.kind==='scythe' && p.moves[0].lvl>=2?p.wisps.length:p.souls
     const extra=souls?' · '+souls+(souls===1?' soul':' souls'):''
-    const stats='♥ '+Math.ceil(p.hp)+' / '+p.maxHp+' · '+G.U.mmss(game.st.time)+' · '+p.kills+(p.kills===1?' foe':' foes')+extra
+    const stats=G.U.mmss(game.st.time)+' · '+p.kills+(p.kills===1?' foe':' foes')+extra
     if(box.firstChild.textContent!==title) box.firstChild.textContent=title
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
-    box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
+    const hp=$('.run-dock .hp'),life=Math.max(0,Math.ceil(p.hp))
+    const health='HP '+life+' / '+p.maxHp
+    if(hp.firstChild.textContent!==health) {
+      hp.firstChild.textContent=health
+      hp.setAttribute('aria-valuenow',life)
+      hp.setAttribute('aria-valuemax',p.maxHp)
+    }
+    hp.style.setProperty('--hp',100*Math.max(0,p.hp)/p.maxHp+'%')
     box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
     const air=box.querySelector('.breath')
     if(air) {
@@ -742,7 +797,7 @@ G.UI = (() => {
       lines.forEach((line,i)=>{
         if(summary.children[i].textContent!==line) summary.children[i].textContent=line
       })
-      const meter=summary.querySelector('.ult-meter'),label=ultLabel(p)
+      const meter=$('.ult-meter'),label=ultLabel(p)
       if(meter.firstChild.textContent!==label) {
         const percent=Math.floor(100*p.ultimate.charge)
         meter.firstChild.textContent=label
@@ -767,7 +822,7 @@ G.UI = (() => {
   function pairState(p) {
     const m=p.moves[0],pair=p.creature.relics[0]
     if(m.evolved) return pair.name+' · Bound'
-    if(!p.stacks(pair.id)) return 'Seek '+pair.name
+    if(!p.stacks(pair.id)) return 'Paired relic · Unbound'
     return pair.name+(m.lvl===3?' · Seek boss chest':' · Paired')
   }
   function slotCount(p) {
@@ -803,9 +858,9 @@ G.UI = (() => {
       const m=pl.moves[0],u=pl.ultimate
       element('small',details,pl.creature.identity)
       element('small',details,weaponName(pl))
-      element('span',details,m.evolved?m.def.evolution.desc:m.def.tiers[m.lvl-1].desc)
+      element('span',details,m.evolved?G.LevelUp.evolutionText(pl):m.def.tiers[m.lvl-1].desc)
       if(m.branch) element('span',details,m.branch.name+' · '+m.branch.t)
-      element('span',details,pairState(pl)+(m.evolved?'':' · Tier 3 + paired relic + boss chest → '+m.def.evolution.name))
+      element('span',details,pairState(pl)+(m.evolved?'':' · Evolve at Tier 3 with a paired relic and boss chest'))
       element('small',details,'Ultimate · '+u.name)
       const remaining=Math.ceil((1-u.charge)*G.Signatures.ultCost(pl))
       element('span',details,u.desc+' '+ultLabel(pl)+(remaining?' · About '+remaining+' more damage at the current charge rate.':'.')+
@@ -832,6 +887,12 @@ G.UI = (() => {
     if(n<=9) element('kbd',b,n)
   }
   window.addEventListener('keydown',e=>{
+    if(e.code==='KeyT' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
+       !e.target.matches?.('input,textarea,[contenteditable]') && !credits.open) {
+      if(screen==='moves') $('#move-tree')?.close()
+      else if(game.active) $('#moves')?.click()
+      return
+    }
     if(game.active && (e.key==='[' || e.key===']') && !e.ctrlKey && !e.altKey && !e.metaKey &&
        !e.target.matches?.('input,textarea,[contenteditable]') && !credits.open) {
       e.preventDefault()
@@ -886,7 +947,7 @@ G.UI = (() => {
     if(G.BossEncounter.locked(game.st)) return
     choices??=G.LevelUp.offer(game.player)
     const pl=game.player, panel=page('levelup',banning?'Ban a spell':G.L('level',pl.level),null)
-    buildStrip(panel,pl)
+    G.MoveTree.progress(panel,pl,choices,{element,icon,color})
     const grid=element('div',panel,null,'grid')
     for(const row of choices) {
       const b=button(grid,null,()=>{
@@ -981,6 +1042,7 @@ G.UI = (() => {
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
   return {auth,menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
+    dockBounds:()=>$('.run-dock').getBoundingClientRect(),
     depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
 })()
 G.DevMode.checkLocation()

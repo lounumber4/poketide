@@ -226,12 +226,7 @@ G.Scenery=(()=>{
   }
   function ground(c) {
     const reduced=G.Settings.get('reduceMotion')
-    for(const z of G.Environment.embers) {
-      G.HazardArt.paint(c,z,reduced)
-      if(z.elapsed==null) {
-        c.beginPath();c.arc(z.x,z.y,z.r,0,tau);c.fillStyle=G.Danger.crimson+'44';c.fill()
-      }
-    }
+    for(const z of G.Environment.embers) G.HazardArt.paint(c,z,reduced)
     for(const l of G.Environment.lashes) if(l.age<=l.wind+.18) {
       c.beginPath();c.moveTo(l.x,l.y);c.arc(l.x,l.y,l.r,l.angle-l.arc,l.angle+l.arc)
       c.fillStyle=G.Danger.crimson+'54';c.fill()
@@ -247,12 +242,12 @@ G.Scenery=(()=>{
         else G.HazardArt.paint(c,{...t,age:t.age%1,wind:1},reduced)
         continue
       }
-      const k=t.armed?1:t.age/t.wind
+      if(!t.armed) continue
       c.fillStyle=ink
       c.beginPath();c.arc(t.x,t.y,t.r*.78,0,tau);c.fill()
       c.fillStyle=G.Hazards.themes[t.key].color
       for(let i=0;i<12;i++) {
-        const a=i*tau/12,d=t.r*(.34+.28*(i%2))*k
+        const a=i*tau/12,d=t.r*(.34+.28*(i%2))
         c.fillRect(round(t.x+cos(a)*d)-3,round(t.y+sin(a)*d)-3,6,6)
       }
       if(t.solid) c.drawImage(sprite(t.type==='standard'?'pillar':'hedge',0,0,false),t.x-60,t.y-96,120,120)
@@ -279,19 +274,17 @@ G.Scenery=(()=>{
       }
       c.restore()
     }
-    for(const z of G.Environment.embers) if(z.elapsed==null) {
-      c.beginPath();c.arc(z.x,z.y,z.r,0,tau)
-      G.Danger.outline(c,amber,4)
-      c.beginPath();c.arc(z.x,z.y,z.r-7,-tau/4,tau*(z.age/z.wind-.25))
-      G.Danger.outline(c,light,2)
-    }
     for(const t of G.Environment.traps) {
       c.save();c.translate(t.x,t.y)
       c.beginPath()
       if(t.to) {
         c.rotate(Math.atan2(t.to.y-t.y,t.to.x-t.x))
         c.roundRect(-t.r,-t.r,88+2*t.r,2*t.r,t.r)
-      } else c.arc(0,0,t.r,0,tau)
+      } else if(t.armed) c.arc(0,0,t.r,0,tau)
+      else {
+        // Keep a stationary warning under a fallen foe without a countdown ring.
+        c.moveTo(0,-t.r);c.lineTo(t.r,0);c.lineTo(0,t.r);c.lineTo(-t.r,0);c.closePath()
+      }
       c.fillStyle=violet+'22';c.fill()
       G.Danger.outline(c,violet,3)
       const tint=G.Hazards.themes[t.key].color
@@ -311,9 +304,10 @@ G.Scenery=(()=>{
         G.Danger.outline(c,tint,3)
       }
       c.restore()
-      const progress=t.armed?(t.life-t.age)/(t.life-t.wind):t.age/t.wind
+      if(!t.armed) continue
+      const progress=(t.life-t.age)/(t.life-t.wind)
       c.beginPath();c.arc(t.x,t.y,t.r-6,-tau/4,tau*(progress-.25))
-      G.Danger.outline(c,t.armed?amber:light,2)
+      G.Danger.outline(c,amber,2)
     }
     c.restore()
   }
