@@ -70,7 +70,7 @@ G.Chests = (() => {
   const lootLabel=scale=>(Math.round(scale.goldMult*10)/10).toFixed(1)+'×'
   const distance=(ch,pl)=>Math.hypot(ch.x-pl.x,ch.y-pl.y)
   const units=d=>d>=1000?(d/1000).toFixed(1)+'km':Math.round(d)+'m'
-  const sectors=new Map(), frontier=[]
+  const sectors=new Map(), placements=new Map(), frontier=[]
   let active=[],seed,center,pingUntil,notice,currentZone,nextCallout
   function price(pl=G.Game.player,st=G.Game.st) {
     const n=st.orbs
@@ -90,31 +90,44 @@ G.Chests = (() => {
     const dist=Math.hypot(x,y)
     return {x,y,dist,tier:zoneForDistance(dist),opened:false,cooldown:0,remind:0}
   }
-  // Roll once per sector, independently of the 24 pairs of placement hashes.
-  // Cache misses too, so floor retries and revisits never reroll density.
+  // Keep one byte per sector in sparse 16x16 pages. Zero is unseen, 1..24
+  // replay the original candidate, and 255 means blocked or already claimed.
+  // The player and temporary walls can move between visits.
+  const unavailable=255
+  function page(i,j) {
+    const key=Math.floor(i/16)+','+Math.floor(j/16)
+    if(!placements.has(key)) placements.set(key,new Uint8Array(256))
+    return placements.get(key)
+  }
+  const offset=(i,j)=>(i&15)+16*(j&15)
   function site(i,j,pl) {
     const id=i+','+j
-    if(!sectors.has(id)) {
-      if(G.U.hash(i,j,seed+48)>=densityForDistance(Math.hypot(i,j)*size)) {
-        sectors.set(id,null)
-        return null
-      }
-      let found=null
-      for(let k=0;k<24;k++) {
-        const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
-        const y=j*size+Math.round((G.U.hash(i,j,seed+2*k+1)-.5)*700)
-        // Populate the expanded Frontier too, leaving the inner sector to the starter pair.
-        if(Math.hypot(x,y)<size || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !room(x,y)) continue
-        found=chest(x,y)
-        break
-      }
+    if(sectors.has(id)) return sectors.get(id)
+    // A density miss is a pure function of sector and seed. Never cache it.
+    if(G.U.hash(i,j,seed+48)>=densityForDistance(Math.hypot(i,j)*size)) return null
+    const cells=page(i,j),index=offset(i,j),roll=cells[index]
+    if(roll===unavailable) return null
+    for(let k=roll?roll-1:0;k<24;k++) {
+      const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
+      const y=j*size+Math.round((G.U.hash(i,j,seed+2*k+1)-.5)*700)
+      if(!roll && (Math.hypot(x,y)<size || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !room(x,y))) continue
+      const found=chest(x,y)
+      cells[index]=k+1
       sectors.set(id,found)
+      return found
     }
-    return sectors.get(id)
+    cells[index]=unavailable
+    return null
   }
   function populate(pl) {
     center={x:pl.x,y:pl.y}
     const cx=Math.round(pl.x/size),cy=Math.round(pl.y/size)
+    // Retain live objects (including cooldowns) only in the local scan.
+    // Placement jitter is smaller than half a sector on either axis.
+    for(const [id,ch] of sectors) {
+      if(Math.abs(Math.round(ch.x/size)-cx)>5 || Math.abs(Math.round(ch.y/size)-cy)>5)
+        sectors.delete(id)
+    }
     const sites=frontier.filter(ch=>!ch.opened)
     function scan(radius,inner=0) {
       for(let i=cx-radius;i<=cx+radius;i++) for(let j=cy-radius;j<=cy+radius;j++) {
@@ -147,6 +160,7 @@ G.Chests = (() => {
   function reset(plane) {
     seed=G.World.seed+plane.color.charCodeAt(0)*137
     sectors.clear()
+    placements.clear()
     frontier.length=0
     pingUntil=0
     currentZone=zones[0]
@@ -223,6 +237,11 @@ G.Chests = (() => {
     st.orbs++
     G.Eco.count('orbsOpened')
     ch.opened=true
+    if(!frontier.includes(ch)) {
+      const i=Math.round(ch.x/size),j=Math.round(ch.y/size)
+      page(i,j)[offset(i,j)]=unavailable
+      sectors.delete(i+','+j)
+    }
     const {bonusHeal,bonusXpPct,bonusGold}=ch.tier
     if(bonusHeal) pl.heal(pl.maxHp*bonusHeal)
     pl.xp+=pl.need*bonusXpPct
