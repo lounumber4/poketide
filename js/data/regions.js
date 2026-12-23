@@ -27,7 +27,9 @@ G.Planes = {
       ],
       "tree": 0.027,
       "grass": 0.105,
-      "music": "field",
+      "music": "sunroad",
+      "sound": "sandDrift",
+      "ambientSound": "wind",
       "card": {
         "sky": "#ffd780",
         "feature": "citadel"
@@ -54,7 +56,7 @@ G.Planes = {
           "#a08c61"
         ]
       },
-      "flavor": G.L('text.392ab8959c'),
+      "flavor": G.L('text.1adefd3fcb'),
       "landmarks": [
         "obelisk",
         "arch",
@@ -92,7 +94,9 @@ G.Planes = {
       ],
       "tree": 0.036,
       "grass": 0.046,
-      "music": "field",
+      "music": "blueCurrent",
+      "sound": "wade",
+      "ambientSound": "bubbles",
       "card": {
         "sky": "#66dced",
         "feature": "isles"
@@ -119,7 +123,7 @@ G.Planes = {
           "#a17c40"
         ]
       },
-      "flavor": G.L('text.4ed8378cf7'),
+      "flavor": G.L('text.385c943013'),
       "landmarks": [
         "tidegate",
         "coral",
@@ -157,7 +161,9 @@ G.Planes = {
       ],
       "tree": 0.045,
       "grass": 0.067,
-      "music": "field",
+      "music": "hollowBell",
+      "sound": "treeLash",
+      "ambientSound": "creak",
       "card": {
         "sky": "#a575c3",
         "feature": "marsh"
@@ -184,7 +190,7 @@ G.Planes = {
           "#806398"
         ]
       },
-      "flavor": G.L('text.4a1282a93f'),
+      "flavor": G.L('text.f3500b911e'),
       "landmarks": [
         "shrine",
         "lantern",
@@ -223,7 +229,9 @@ G.Planes = {
       ],
       "tree": 0.034,
       "grass": 0.025,
-      "music": "field",
+      "music": "ironRain",
+      "sound": "lavaSizzle",
+      "ambientSound": "rumble",
       "card": {
         "sky": "#ff8241",
         "feature": "volcano"
@@ -250,7 +258,7 @@ G.Planes = {
           "#e56523"
         ]
       },
-      "flavor": G.L('text.999e791aa0'),
+      "flavor": G.L('text.12f7efdfeb'),
       "landmarks": [
         "vent",
         "cairn",
@@ -287,7 +295,9 @@ G.Planes = {
       ],
       "tree": 0.052,
       "grass": 0.125,
-      "music": "field",
+      "music": "leafsong",
+      "sound": "brambleSnap",
+      "ambientSound": "rustle",
       "card": {
         "sky": "#fbdf87",
         "feature": "grove"
@@ -314,7 +324,7 @@ G.Planes = {
           "#6c8242"
         ]
       },
-      "flavor": G.L('text.5bf3b732c0'),
+      "flavor": G.L('text.1d8667209e'),
       "landmarks": [
         "runestone",
         "heartwood",

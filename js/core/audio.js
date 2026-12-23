@@ -61,6 +61,7 @@ G.Audio = (() => {
     osc.connect(env).connect(bus)
     const voices=bus===filter?bed:effects
     voices.add(osc)
+    if(bus===filter) osc.envelope=env.gain
     osc.onended=()=>voices.delete(osc)
     osc.start(t)
     osc.stop(t+length)
@@ -144,15 +145,103 @@ G.Audio = (() => {
     phrase(uiNotes[kind]||uiNotes.click,rich ? .075 : .035,rich ? .6 : .145,rich ? .05 : .033,'sine')
   }
 
-  // Semitones above the tonic, with a different pulse and envelope per plane.
-  const themes={
-    plains:{root:147,mode:[0,2,3,5,7,9,10],step:.65,cut:1300,attack:.026,wave:'triangle'}, // Dorian
-    tides: {root:196,mode:[0,2,4,6,7,9,11],step:.79,cut:2100,attack:.21,wave:'sine'}, // Lydian
-    bog:   {root:82.4,mode:[0,1,3,5,7,8,10],step:.94,cut:380,attack:.13,wave:'triangle'}, // Phrygian
-    peaks: {root:110,mode:[0,2,3,5,7,8,10],step:.56,cut:540,attack:.08,wave:'triangle'}, // Aeolian
-    wilds: {root:165,mode:[0,2,4,5,7,9,10],step:.72,cut:940,attack:.018,wave:'triangle'} // Mixolydian
+  // A short, filtered noise envelope gives natural textures without samples.
+  let noise
+  function wash(cut,length,volume,attack=.02) {
+    if(!noise) {
+      noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
+      const data=noise.getChannelData(0)
+      let h=37
+      for(let i=0;i<data.length;i++) {
+        h=Math.imul(h,1664525)+1013904223|0
+        data[i]=h/2147483648
+      }
+    }
+    const source=ctx.createBufferSource(),band=ctx.createBiquadFilter(),gain=ctx.createGain()
+    const now=ctx.currentTime
+    source.buffer=noise
+    band.type='bandpass'
+    band.frequency.value=cut
+    gain.gain.setValueAtTime(0,now)
+    gain.gain.linearRampToValueAtTime(volume,now+attack)
+    gain.gain.exponentialRampToValueAtTime(.0001,now+length)
+    source.connect(band).connect(gain).connect(sfxGain)
+    effects.add(source)
+    source.onended=()=>effects.delete(source)
+    source.start(now)
+    source.stop(now+length)
   }
-  const melody=[0,4,7,9,5,4,2,null,0,7,8,6,4,3,1,null]
+  const sounds={
+    wind(){wash(590,1.94,.055,.72)},
+    sandDrift(){wash(2850,.6,.08);note(212,.22,.045,'triangle',0,96)},
+    creak(){note(117,.75,.038,'triangle',0,153,.21);wash(390,1,.08,.16)},
+    treeLash(){wash(1250,.36,.16);note(346,.19,.084,'sawtooth',0,48,.003)},
+    wade(){wash(1350,.42,.104);note(228,.15,.05,'sine',.055,480)},
+    bubbles(){for(let i=0;i<3;i++) note(405+i*107,.14,.037,'sine',i*.16,880+i*135)},
+    gasp(){wash(920,.68,.12,.13);note(234,.46,.043,'triangle',0,96)},
+    heartbeat(){for(const delay of [0,.18]) note(112,.2,.12,'sine',delay,48)},
+    rumble(){wash(115,1.66,.19,.34);note(62,1.6,.084,'sine',0,37,.34)},
+    lavaSizzle(){wash(3560,.77,.12);note(98,.48,.111,'triangle',0,35)},
+    rustle(){wash(4400,.9,.049,.18);wash(2300,.46,.038)},
+    brambleSnap(){wash(1840,.14,.17,.004);note(580,.082,.065,'triangle',0,104,.002)}
+  }
+  function environment(id) {
+    if(!sounds[id] || !ready(id,.22)) return
+    sounds[id]()
+    return id
+  }
+
+  // Each phrase pairs a modal melody with one bass degree per measure.
+  // Negative entries are rests. Instrument envelopes share the music bus.
+  const themes={
+    sunroad:{root:147,mode:[0,2,4,5,7,9,11],step:.34,cut:1860,bar:4,bass:[0,3,5,4],
+      tune:[7,9,11,-1,10,9,7,5,4,7,9,11,8,-1,4,-1]},
+    blueCurrent:{root:196,mode:[0,2,4,6,7,9,11],step:.41,cut:2400,bar:6,bass:[0,1,4,0],
+      tune:[4,-1,7,10,-1,11,12,8,-1,5,4,-1,8,-1,11,12,11,-1,10,9,7,-1,4,-1]},
+    hollowBell:{root:82.4,mode:[0,1,3,5,7,8,10],step:.55,cut:830,bar:4,bass:[0,1,0,6],
+      tune:[7,-1,-1,8,9,-1,8,-1,4,5,-1,4,1,-1,0,-1]},
+    ironRain:{root:110,mode:[0,2,3,5,7,8,10],step:.23,cut:1580,bar:4,bass:[0,0,5,6],
+      tune:[7,7,-1,11,10,-1,7,4,5,5,7,-1,6,8,6,4]},
+    leafsong:{root:165,mode:[0,2,4,5,7,9,10],step:.365,cut:1480,bar:5,bass:[0,6,3,0],
+      tune:[11,12,14,-1,13,11,10,-1,8,-1,10,11,12,14,15,14,-1,11,7,-1]}
+  }
+  function phraseStep(key,i,boss=false) {
+    const {root,mode,step,tune,bar,bass}=themes[key]
+    const degree=tune[i%tune.length],beat=i%bar
+    const pitch=n=>root*2**(mode[n%7]/12+Math.floor(n/7))
+    const low=pitch(bass[Math.floor(i/bar)%bass.length])/2
+    function voice(hz,beats,vol,type='sine',attack=.01,end=hz) {
+      note(hz,beats*step,vol*(boss?.46:1),type,0,end,attack,filter)
+    }
+    if(!beat && !boss) voice(low,bar*1.32,.062,'sine',.14)
+    if(key==='ironRain' && beat%2===0) voice(153,1.25,.104,'sine',.003,44)
+    if(key==='leafsong' && (beat===0 || beat===3)) voice(138,.66,.062,'sine',.004,69)
+    if(degree<0) return
+    const f=pitch(degree)
+    switch(key) {
+      case 'sunroad': // Picked strings, with a soft horn on the downbeat.
+        voice(f,2.6,.052,'triangle',.005)
+        voice(f*2.01,1.2,.017)
+        if(!beat) voice(low*3,4,.021,'sawtooth',.19)
+        break
+      case 'blueCurrent': // Marimba partial and ringing harp.
+        voice(f,1.46,.052)
+        voice(f*3.99,.46,.019)
+        if(beat%3===0) voice(f*.5,4.5,.037,'triangle',.04)
+        break
+      case 'hollowBell': // Reed and a long, slightly inharmonic bell.
+        voice(f,2.6,.058,'triangle',.16)
+        if(!beat) for(const k of [2,3.01,4.16]) voice(f*k,4,.044/k)
+        break
+      case 'ironRain': // Short brass calls and an offbeat anvil.
+        voice(f,1.64,.036,'sawtooth',.05)
+        if(beat===1) for(const k of [5,7.74]) voice(f*k,1.45,.019,'sine',.002)
+        break
+      case 'leafsong': // Breath attack over a softly detuned choir.
+        voice(f,2,.049,'sine',.084,f*1.004)
+        if(!beat) for(const k of [2,3.01]) voice(low*k,6,.024,'triangle',.34)
+    }
+  }
   // Eight-beat march in D minor. The low strings double in the second
   // phase. The Titans add a descending answer over the brass.
   function march(i,rage,final) {
@@ -182,11 +271,18 @@ G.Audio = (() => {
     if(!ctx || !musicGain.gain.value || !plane?.music) return
     const live=st && G.EnemyMgr.list.filter(e=>e.boss&&!e.dead)
     const final=live?.some(e=>e.slot===4),rage=live?.some(e=>e.phase===2)
-    const theme=st?.landing?'omen':st?.falls.length?'coda':live?.length?
-      (final?'titan':'march')+(rage?2:1):themes[plane.id]
+    const theme=st?.landing?'omen':live?.length?(final?'titan':'march')+(rage?2:1):
+      st?.falls.length?'coda':themes[plane.music]
     if(!theme) return
     if(score!==theme || (st && st.score!==theme)) {
-      silence(bed)
+      // Release the old score without cutting a waveform at full amplitude.
+      for(const voice of bed) {
+        if(!voice.envelope.cancelAndHoldAtTime) {voice.stop();continue}
+        voice.envelope.cancelAndHoldAtTime(ctx.currentTime)
+        voice.envelope.linearRampToValueAtTime(0,ctx.currentTime+.085)
+        voice.stop(ctx.currentTime+.09)
+      }
+      bed.clear()
       if(st) st.score=theme
       score=theme
       beat=next=0
@@ -201,22 +297,14 @@ G.Audio = (() => {
       return
     }
     if(live?.length) {
+      if(beat%4===0) phraseStep(plane.music,beat>>2,true)
       next=now+march(beat++,rage,final)
       return
     }
-    const {root,mode,step,wave,attack}=score
-    next=now+step
-    const i=beat++%melody.length,degree=melody[i]
-    if(degree===null) return
-    const hz=root*2**(mode[degree%7]/12+Math.floor(degree/7))
-    note(hz,step*3,.045,wave,0,hz,attack,filter)
-    if(i%4===0) note(root/2,step*5,.042,'sine',0,root/2,.24,filter)
-    if(plane.id==='peaks' || plane.id==='tides' || i%3===0) {
-      const overtone=hz*(plane.id==='peaks'?1.5:2)
-      note(overtone,step*2,.016,'sine',.02,overtone,attack,filter)
-    }
+    phraseStep(plane.music,beat++)
+    next=now+score.step
   }
-  return {unlock,sync,tone,update,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,
+  return {unlock,sync,tone,update,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,
     warning,detonate,compass,locked,
     levelUp:()=>phrase([392,494,587]),
     chest:()=>phrase([587,880,1175],.07,.58,.038,'sine'),

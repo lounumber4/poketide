@@ -6,17 +6,29 @@ G.World = (() => {
     plane=p
     biome=G.Tiles.REGION_BIOMES[p.id]
     seed=mapSeed
+    G.Routes.reset(p,seed)
+    G.Environment.reset(p)
     particles=Array.from({length:40},(_,i)=>({
       kind:p.ambient[i%3?0:1],x:G.U.hash(i,1,seed),y:G.U.hash(i,2,seed),
       speed:G.U.hash(i,3,seed)+.6,phase:G.U.hash(i,4,seed)*Math.PI*2
     }))
   }
-  const kind=(x,y)=>G.Terrain.terrain(plane.id,x,y,seed,G.Terrain.fbm)
+  const kind=(x,y)=>G.Routes.obstacle(x,y)?.kind
   const path=(x,y)=>G.Terrain.path(plane,x,y,seed,G.Terrain.fbm)
-  const floor=(x,y)=>kind(Math.floor(x/32),Math.floor(y/32))===0
+  const floor=(x,y)=>!kind(Math.floor(x/32),Math.floor(y/32)) && !G.Environment.blocked(x,y)
+  function openArena(site) {
+    G.Routes.open(site)
+    G.Environment.clearThreats()
+    cache.clear()
+  }
   function move(unit,dx,dy) {
-    if (unit.hover || floor(unit.x+dx,unit.y)) unit.x+=dx
-    if (unit.hover || floor(unit.x,unit.y+dy)) unit.y+=dy
+    // Subdivide large impulses and accelerated movement so a single update
+    // cannot skip an entire wall.
+    const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/16))
+    for(let i=0;i<steps;i++) {
+      if (unit.hover || floor(unit.x+dx/steps,unit.y)) unit.x+=dx/steps
+      if (unit.hover || floor(unit.x,unit.y+dy/steps)) unit.y+=dy/steps
+    }
   }
   // At most one large prop per chunk. Keep the footprint off roads and out of
   // the starting clearing. Scenery never participates in collision queries.
@@ -33,12 +45,13 @@ G.World = (() => {
   function chunk(cx,cy) {
     const k=cx+','+cy
     if (cache.has(k)) return cache.get(k)
-    const image=G.Tiles.paintChunk(cx,cy,tiles,(x,y)=>['floor','wall','liquid'][kind(x,y)],
+    const image=G.Tiles.paintChunk(cx,cy,tiles,(x,y)=>({rock:'wall',pool:'liquid'}[kind(x,y)]||'floor'),
       (x,y)=>Number(path(x/16,y/16)),biome,seed)
     const props=[], mark=landmark(cx,cy)
     for(let y=1;y<tiles;y++) for(let x=0;x<tiles;x++){
       const i=cx*tiles+x,j=cy*tiles+y, h=G.U.hash(i,j,seed)
       if(h>plane.tree+plane.grass || kind(i,j) || path(i,j) || Math.hypot(i,j)<3) continue
+      if(h<plane.tree && G.Routes.nearby(i*32+16,j*32+16,55).length) continue
       if(mark && Math.abs(i-mark.x)<=2 && j>=mark.y-4 && j<=mark.y+1) continue
       const sprite=G.Tiles.propSprite(biome,h<plane.tree?'tree':'grass',Number(h<plane.tree*.5))
       props.push({sprite,x:i*32+16-sprite.width,y:j*32+32-sprite.height*2})
@@ -48,7 +61,8 @@ G.World = (() => {
       props.push({sprite,x:mark.x*32+16-sprite.width,y:mark.y*32+32-sprite.height*2})
     }
     if(cache.size>=64) cache.delete(cache.keys().next().value)
-    const record={image,props}
+    const shore=plane.id==='tides'?G.Scenery.coast(cx*size,cy*size,size,seed):null
+    const record={image,props,shore}
     cache.set(k,record)
     return record
   }
@@ -57,15 +71,18 @@ G.World = (() => {
     for(let i=Math.floor((x-32)/size);i*size<x+w+32;i++) for(let j=Math.floor(y/size);j*size<y+h+64;j++){
       const entry=chunk(i,j)
       c.drawImage(entry.image,i*size,j*size,size,size)
+      if(entry.shore) entry.shore(c,G.Routes.tide(G.Game.st.time))
       visible.push(...entry.props)
     }
     for(const p of visible) {
+      if(plane.id==='tides' && p.sprite.width>=32) continue
       if(p.sprite.width===64) {
         c.fillStyle='#100d193f'
         c.beginPath(); c.ellipse(p.x+64,p.y+130,54,10,0,0,Math.PI*2); c.fill()
       }
       c.drawImage(p.sprite,p.x,p.y,p.sprite.width*2,p.sprite.height*2)
     }
+    G.Scenery.draw(c,x,y,w,h,G.Game.st.time,seed)
   }
   const wrap=(p,n)=>Math.round((p%n+n)%n)
   function ambient(c,w,h,time) {
@@ -109,5 +126,5 @@ G.World = (() => {
     }
     c.restore()
   }
-  return {reset,move,floor,draw,ambient,landmark,get seed(){return seed}}
+  return {reset,move,floor,openArena,draw,ambient,landmark,get seed(){return seed}}
 })()

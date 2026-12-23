@@ -576,6 +576,13 @@ G.UI = (() => {
     element('i',bank,null,'bank-meter')
     bank.hidden=true
     const plane=game.st.plane
+    if(plane.id==='tides') {
+      const air=element('div',vitals,null,'breath')
+      air.setAttribute('role','meter')
+      air.setAttribute('aria-label','Drowning')
+      element('span',air)
+      element('i',air)
+    }
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
     blessing.style.color=color(plane.color).palette.primary
     blessing.title=plane.blessing.desc
@@ -697,6 +704,19 @@ G.UI = (() => {
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
     box.style.setProperty('--hp',100*p.hp/p.maxHp+'%')
     box.style.setProperty('--xp',Math.min(100,100*p.xp/p.need)+'%')
+    const air=box.querySelector('.breath')
+    if(air) {
+      const used=Math.floor(p.drowning*100)
+      const terrain={sandbar:'Sandbar',outcrop:'Rock',shallow:'Shallow',deep:'Deep'}[p.water]
+      const label=used===100?'Drowning!':('Breath '+(100-used)+'% · '+terrain)
+      if(air.firstChild.textContent!==label) {
+        air.firstChild.textContent=label
+        air.setAttribute('aria-valuenow',used)
+        air.setAttribute('aria-valuetext',label)
+        air.classList.toggle('low',used>=70)
+        air.style.setProperty('--used',used+'%')
+      }
+    }
     const locked=G.BossEncounter.locked(game.st),bank=box.querySelector('.xp-bank')
     bank.hidden=!locked
     if(locked) {

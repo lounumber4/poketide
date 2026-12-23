@@ -33,6 +33,10 @@ G.DevPanel = (() => {
   }
   const fmt=n=>String(Number(n.toFixed(4)))
   function live() {
+    if(panel && !panel.hidden && G.UI?.screen==='run') {
+      const top=Math.ceil(G.UI.hudBottom())+10
+      panel.style.setProperty('--hud-clearance',top+'px')
+    }
     const st=G.Game.st,pl=G.Game.player,running=st && !st.over
     const slot=running?st.boss:0
     const due=running?G.BossEncounter.dueAt(st,slot):G.Enemies.BOSS_SLOTS[0].at/dev.values.bossRate

@@ -73,6 +73,7 @@ G.Enemy = class {
       G.Eco.count('bossesTotal')
       G.BossCombat.reward(this)
     }
+    G.Environment.death(this)
     G.RunItems.onKill(pl,this)
   }
   shoot(a,n) {

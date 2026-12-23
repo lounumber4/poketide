@@ -82,6 +82,7 @@ G.Spawner = {
       const pool=G.Enemies.enemies[st.plane.id].bosses[st.boss]
       const start=Math.max(due,t-dt)
       st.landing=G.BossCombat.warn(G.getCreature(G.U.pick(pool)),st.boss,pl,start)
+      G.World.openArena(st.landing)
       st.boss++
     }
     const list=G.EnemyMgr.list

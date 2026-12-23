@@ -26,7 +26,9 @@
       ],
       "tree": 0.027,
       "grass": 0.105,
-      "music": "field",
+      "music": "sunroad",
+      "sound": "sandDrift",
+      "ambientSound": "wind",
       "card": {
         "sky": "#ffd780",
         "feature": "citadel"
@@ -53,7 +55,7 @@
           "#a08c61"
         ]
       },
-      "flavor": "Wheat bends around the marble road to the high keep.",
+      "flavor": "Skirt broken pillars and keep moving to escape quicksand.",
       "landmarks": [
         "obelisk",
         "arch",
@@ -91,7 +93,9 @@
       ],
       "tree": 0.036,
       "grass": 0.046,
-      "music": "field",
+      "music": "blueCurrent",
+      "sound": "wade",
+      "ambientSound": "bubbles",
       "card": {
         "sky": "#66dced",
         "feature": "isles"
@@ -118,7 +122,7 @@
           "#a17c40"
         ]
       },
-      "flavor": "Brass gates rise from bright tidepools as the sea draws back.",
+      "flavor": "Catch your breath on sandbars and rocks as the tide rises.",
       "landmarks": [
         "tidegate",
         "coral",
@@ -156,7 +160,9 @@
       ],
       "tree": 0.045,
       "grass": 0.067,
-      "music": "field",
+      "music": "hollowBell",
+      "sound": "treeLash",
+      "ambientSound": "creak",
       "card": {
         "sky": "#a575c3",
         "feature": "marsh"
@@ -183,7 +189,7 @@
           "#806398"
         ]
       },
-      "flavor": "Violet moss lights a path between the drowned trees.",
+      "flavor": "Dodge grasping hands and sidestep the waking trees.",
       "landmarks": [
         "shrine",
         "lantern",
@@ -222,7 +228,9 @@
       ],
       "tree": 0.034,
       "grass": 0.025,
-      "music": "field",
+      "music": "ironRain",
+      "sound": "lavaSizzle",
+      "ambientSound": "rumble",
       "card": {
         "sky": "#ff8241",
         "feature": "volcano"
@@ -249,7 +257,7 @@
           "#e56523"
         ]
       },
-      "flavor": "Rivers of fire run below the basalt ridges.",
+      "flavor": "Weave between obsidian spires as lava rains down.",
       "landmarks": [
         "vent",
         "cairn",
@@ -286,7 +294,9 @@
       ],
       "tree": 0.052,
       "grass": 0.125,
-      "music": "field",
+      "music": "leafsong",
+      "sound": "brambleSnap",
+      "ambientSound": "rustle",
       "card": {
         "sky": "#fbdf87",
         "feature": "grove"
@@ -313,7 +323,7 @@
           "#6c8242"
         ]
       },
-      "flavor": "Shafts of sunlight cross a trail of roots and emerald moss.",
+      "flavor": "Steer into thorn gates to cut through the shifting grove.",
       "landmarks": [
         "runestone",
         "heartwood",

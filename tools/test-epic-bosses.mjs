@@ -154,7 +154,18 @@ function scenarios() {
     frames(120)
     check(age===st.falls[0]?.age,'relic freeze')
     close(p.xp,xp)
+    const coil=p.stacks('scholar-coil')
     pick.click();pick.click()
+    // A randomly offered Scholar Coil queues two choices before the next
+    // chest or victory. Verify both without consuming any of the banked XP.
+    if(p.stacks('scholar-coil')>coil) {
+      for(let i=0;i<G.Items.BY['scholar-coil'].levels;i++) {
+        frames(1)
+        check(UI.screen==='levelup' && !game.active,'missing bonus level')
+        document.querySelector('.choice').click()
+        close(p.xp,xp)
+      }
+    }
     awarded.push(Object.values(p.items).reduce((a,b)=>a+b,0))
   }
   check(awarded.join()==='1,2','duplicate relic')

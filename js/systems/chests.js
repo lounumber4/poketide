@@ -72,6 +72,16 @@ G.Chests = (() => {
     const n=st.orbs
     return Math.ceil((12+8*n+1.35*n*n)*pl.S.orbCost)
   }
+  function room(x,y) {
+    for(const dx of [0,-28,28]) for(const dy of [0,-28,28])
+      if(!G.World.floor(x+dx,y+dy)) return false
+    return true
+  }
+  function reserved(x,y) {
+    const ch=sectors.get(Math.round(x/size)+','+Math.round(y/size))
+    const close=ch=>ch && !ch.opened && G.U.dist2(ch.x,ch.y,x,y)<64**2
+    return close(ch) || frontier.some(close)
+  }
   function chest(x,y) {
     const dist=Math.hypot(x,y)
     return {x,y,dist,tier:zoneForDistance(dist),opened:false,cooldown:0,remind:0}
@@ -90,7 +100,7 @@ G.Chests = (() => {
         const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
         const y=j*size+Math.round((G.U.hash(i,j,seed+2*k+1)-.5)*700)
         // Populate the expanded Frontier too, leaving the inner sector to the starter pair.
-        if(Math.hypot(x,y)<size || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !G.World.floor(x,y)) continue
+        if(Math.hypot(x,y)<size || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !room(x,y)) continue
         found=chest(x,y)
         break
       }
@@ -138,13 +148,17 @@ G.Chests = (() => {
     currentZone=zones[0]
     nextCallout=0
     // Search opposite arcs of the starting ring for two walkable sites.
-    const bearing=G.U.hash(0,0,seed)*tau
+    const bearing=Math.floor(G.U.hash(0,0,seed)*4)*tau/4
     for(const offset of [0,Math.PI]) {
-      for(let i=0;i<128;i++) {
-        const a=bearing+offset+(i%2?1:-1)*Math.floor((i+1)/2)*tau/144
-        const d=levelSize*(.16+.10*G.U.hash(i,1,seed))
+      for(let i=0;i<=24;i++) {
+        // The last candidate is a guaranteed clearing. Both approaches
+        // cross a broken wall, but the perimeter remains open on either side.
+        // Offset the destination from the cardinal boss escape lanes.
+        const sign=G.U.hash(i,2,seed)<.5?-1:1
+        const a=bearing+offset+sign*(.12+(i===24?0:.08*G.U.hash(i,3,seed)))
+        const d=i===24?512:levelSize*(.16+.084*G.U.hash(i,1,seed))
         const x=Math.round(d*Math.cos(a)),y=Math.round(d*Math.sin(a))
-        if(!G.World.floor(x,y) || frontier.some(ch=>G.U.dist2(x,y,ch.x,ch.y)<550**2)) continue
+        if(!room(x,y) || frontier.some(ch=>G.U.dist2(x,y,ch.x,ch.y)<550**2)) continue
         frontier.push(chest(x,y))
         break
       }
@@ -364,7 +378,10 @@ G.Chests = (() => {
     // The compass can share an edge with a boss, especially in portrait.
     // Slide along that edge to leave the world health bar and title clear.
     const bosses=G.EnemyMgr.list.filter(e=>e.signature && !e.dead)
-    const overBoss=(x,y)=>bosses.some(e=>
+    const crowded=(x,y)=>G.Environment.embers.some(z=>z.elapsed==null &&
+      Math.hypot(x+camX-z.x,y+camY-z.y)<z.r+58*scale) ||
+      G.Environment.lashes.some(l=>l.age<l.wind+.18 &&
+        Math.hypot(x+camX-l.x,y+camY-l.y)<l.r+42*scale) || bosses.some(e=>
       Math.abs(x+camX-e.x)<Math.max(110,e.r*1.2)+48*scale &&
       Math.abs(y+camY-e.y-e.r-22)<24+48*scale)
     c.save()
@@ -388,14 +405,15 @@ G.Chests = (() => {
       }
       const first=placed[0]
       const stacked=(u,v)=>first && Math.abs(first.x-u)<94*scale && Math.abs(first.y-v)<85*scale
-      if(stacked(x,y) || overBoss(x,y)) {
+      if(stacked(x,y) || crowded(x,y)) {
         const base=stacked(x,y)?first:{x,y}
         const vertical=[[x,base.y+95*scale],[x,base.y-95*scale]]
         const step=(base.x>w/2?-100:100)*scale
         const horizontal=[[base.x+step,y],[base.x-step,y]]
         const options=x===mx || x===w-mx?vertical.concat(horizontal):horizontal.concat(vertical)
         const free=options.find(([u,v])=>u>=mx && u<=w-mx && v>=top && v<=h-my &&
-          clear(u,v) && !stacked(u,v) && !overBoss(u,v))
+          clear(u,v) && !stacked(u,v) && !crowded(u,v) &&
+          (Math.abs(u-px)>72*scale || Math.abs(v-py)>pl.bodyH+40*scale))
         if(!free) continue
         x=free[0]; y=free[1]
       }
@@ -425,7 +443,7 @@ G.Chests = (() => {
     }
     c.restore()
   }
-  return {reset,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
+  return {reset,reserved,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
     levelSize,depthLevel,densityForDistance,underlevelMult,scaleForDistance,growthPerLevel,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

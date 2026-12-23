@@ -29,6 +29,7 @@ G.Hazards = (() => {
     const {x,y,r,theme,key,dmg}=z, dx=pl.x-x,dy=pl.y-y
     G.Audio.detonate()
     if(z.planeHazard) {
+      G.Audio.environment(G.Game.st.plane.sound)
       z.elapsed=0
       aftermath.push(z)
     } else {

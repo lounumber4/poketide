@@ -9,7 +9,7 @@ G.Player = class {
       gold:0,earned:0,kills:0,dmgDealt:0,statsVer:0,armorK:1,items:{},buffs:[],bank:0,
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
-      chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
+      drowning:0,water:plane?.id==='tides'?'sandbar':null,chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
     this.guardTime=this.sunShield=this.souls=0
     this.chain=G.EVOLUTIONS[dex]??[dex]
     this.form(dex)
@@ -150,7 +150,7 @@ G.Player = class {
   }
   update(dt,axis) {
     const [dx,dy]=axis, terrain=G.Hazards.movement(this,dt)
-    const speed=Math.min(this.chill>0?.68:1,terrain?.speed??1)
+    const speed=Math.min(this.chill>0?.68:1,terrain?.speed??1,G.Environment.speed(this))
     const step=this.creature.spd*this.S.spd*1.6*speed*G.DevMode.values.playerSpeed
     this.chill=Math.max(0,this.chill-dt)
     if(this.venom>0){
