@@ -30,6 +30,7 @@ G.Enemy = class {
     this.cool=G.U.rand(1.3,3.4)
     this.cast=tier.cast||3.8
     this.burn=this.poison=this.slow=this.stun=this.flash=this.shield=this.dot=0
+    this.trailHp=0
     this.vx=this.vy=0
     if(boss && G.Bosses[c.dex]) G.BossCombat.init(this,slot)
   }
@@ -42,6 +43,8 @@ G.Enemy = class {
     this.vy+=v*knock
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
     const dealt=Math.min(this.hp,this.signature?G.BossCombat.mitigate(this,incoming):incoming)
+    // Keep the leading edge across a volley, including same-frame pellets.
+    if(!this.boss && dealt>0) this.trailHp=Math.max(this.trailHp,this.hp)
     this.hp-=dealt
     this.flash=.09
     if(this.hp>0) {
@@ -111,6 +114,8 @@ G.Enemy = class {
     this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
     for(const key of ['flash','stun','slow','shield','burn','poison']) this[key]=Math.max(0,this[key]-dt)
+    // Hold during the hit flash, then drain a full bar in 0.4 seconds.
+    if(!this.flash && this.trailHp>this.hp) this.trailHp=Math.max(this.hp,this.trailHp-dt*this.maxHp*2.5)
     if((this.dot-=dt)<=0) {
       this.dot=.5
       const dmg=(this.burn?this.scorch*3*pl.S.burnPower:0)+(this.poison?this.venom*2*pl.S.poisonPower:0)
@@ -150,6 +155,30 @@ G.Enemy = class {
     if(!this.dead && !this.dash && (!this.signature || this.age>=this.contactAt) && d<pl.r+this.r)
       pl.hurt(this.damage,this)
   }
+  rise() {
+    return this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
+      this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
+  }
+  barY(rise=this.rise()) {
+    return Math.round(this.y-rise-this.bodyH)-(this.elite?36:12)
+  }
+  drawHealth(c,rise) {
+    const w=46,h=8,x=Math.round(this.x)-w/2,y=this.barY(rise)
+    const hp=G.U.clamp(Math.round(w*this.hp/this.maxHp),1,w-1)
+    const motion=!G.Settings.get('reduceMotion')
+    c.fillStyle=motion && this.flash?'#fff9df':'#100b1b'
+    c.fillRect(x-2,y-2,w+4,h+4)
+    c.fillStyle='#401728'
+    c.fillRect(x,y,w,h)
+    if(motion && this.trailHp>this.hp) {
+      c.fillStyle='#fff3ce'
+      c.fillRect(x,y,Math.round(w*this.trailHp/this.maxHp),h)
+    }
+    c.fillStyle='#f34c65'
+    c.fillRect(x,y,hp,h)
+    c.fillStyle='#ff9e99'
+    c.fillRect(x,y,hp,2)
+  }
   draw(c) {
     if(!this.dead && this.wind>0) {
       const [vx,vy]=this.charge
@@ -161,8 +190,7 @@ G.Enemy = class {
       G.FXMarker(c,this.x,this.y,this.r+3,'#ffda68')
     }
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
-    const rise=this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
-      this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
+    const rise=this.rise()
     this.anim.draw(c,this.x,this.y-rise,{flash:this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
     G.FXMarker(c,this.x,this.y,this.r,'#ea5566aa')
@@ -180,12 +208,6 @@ G.Enemy = class {
       c.fillStyle='#fff9d6'; c.fillRect(-5,-2,10,2)
       c.restore()
     }
-    if(!this.boss && this.hp<this.maxHp) {
-      const w=30,y=this.y-this.bodyH-5
-      c.fillStyle='#0b0711'
-      c.fillRect(this.x-w/2-1,y-1,w+2,6)
-      c.fillStyle='#fc7384'
-      c.fillRect(this.x-w/2,y,w*this.hp/this.maxHp,4)
-    }
+    if(!this.boss && this.hp<this.maxHp) this.drawHealth(c,rise)
   }
 }
