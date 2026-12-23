@@ -57,7 +57,7 @@ async function encounter(){
       game.tick(1/60,[0,0])
     }
     game.active=false
-    const sprites=[pl,...G.EnemyMgr.list].map(e=>G.Sprites.sheet(e.dex,e.anim.cur))
+    const sprites=[pl,...G.EnemyMgr.list].map(e=>G.Sprites.sheet(e.anim.dex,e.anim.cur))
     await Promise.all(sprites.map(s=>s.img.decode()))
     if(sprites.some(s=>!s.ready)) throw Error('Animation did not load')
     G.FXSheets.preload('crit')

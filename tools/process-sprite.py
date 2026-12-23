@@ -7,7 +7,7 @@ from collections import Counter
 from pathlib import Path
 from statistics import median
 
-from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageColor, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 BOX = Image.Resampling.BOX
 PIXEL = Image.Resampling.NEAREST
@@ -105,13 +105,20 @@ def cutout(raw, key, minimum):
     return rgba.crop(alpha.getbbox())
 
 
-def downsample(src, limit, exposure=1.22, highlight=.7):
+def downsample(src, limit, exposure=1.22, highlight=.7, *, boss=False, target=None):
     scale = limit / max(src.size)
-    size = tuple(max(1, round(v * scale)) for v in src.size)
+    size = target or tuple(max(1, round(v * scale)) for v in src.size)
     # Premultiply so the transparent background never bleeds into a dark outline.
     img = src.convert("RGBa").resize(size, BOX if scale < 1 else PIXEL).convert("RGBA")
     a = img.getchannel("A").point(lambda v: 255 if v >= 128 else 0)
-    if scale < .33:
+    if boss:
+        # Resolve fine armour and feathers into coherent bands at 96px. Use the
+        # box coverage above for the silhouette so ringing cannot grow a fringe.
+        img = src.convert("RGBa").resize(size, Image.Resampling.LANCZOS).convert("RGBA")
+        img = ImageEnhance.Contrast(img).enhance(1.20)
+        img = ImageEnhance.Color(img).enhance(1.12)
+        img = ImageEnhance.Brightness(img).enhance(exposure)
+    elif scale < .33:
         # Preserve the hue of fine highlights. A 5x5 subgrid lets a bright
         # metal edge win a pixel without independently maximising RGB channels.
         detail = src.resize(tuple(5*v for v in size), BOX).load()
@@ -142,7 +149,9 @@ def downsample(src, limit, exposure=1.22, highlight=.7):
                 img.putpixel((x, y), img.getpixel((x, y + 1)))
                 a.putpixel((x, y), 255)
     img.putalpha(components(a, 2))
-    return img.crop(img.getbbox())
+    img = img.crop(img.getbbox())
+    # A very fine wingtip can disappear at the coverage cutoff.
+    return img.resize(target, PIXEL) if target and img.size != target else img
 
 
 def samples(img):
@@ -312,7 +321,7 @@ def footfall(src, splits, step, scuttle, stride_range):
 
 def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1,
          motion=None, beat=0, stride_range=None, neck_splits=None,
-         leg_splits=None, flash=0, erode=0, energy=LIGHT, flare=None, phase=0):
+         leg_splits=None, flash=0, erode=0, energy=LIGHT, flare=None, phase=0, density=1):
     """Work in foot-relative coordinates before choosing a common cell."""
     src = base
     if motion == "channel":
@@ -396,7 +405,7 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
     if flare:
         if emitter is None:
             raise ValueError("--flare must stay on the caster through all three attack beats")
-        flare_cast(pixels, *emitter, phase, energy)
+        flare_cast(pixels, *emitter, phase, energy, density)
     if erode:
         # Follow the shrinking top edge with a few rising sparks. Keep the
         # bottom contiguous so the final held frame has visible weight.
@@ -410,12 +419,12 @@ def pose(base, *, shift=0, lift=0, stretch=0, lean=0, stride=0, tilt=0, height=1
     return pixels
 
 
-def slash(pixels, phase, energy, extent, height):
+def slash(pixels, phase, energy, extent, height, density=1):
     # A crescent grows past the leading edge then falls away under the weapon.
     start, end = [(-1.5, -.18), (-1.24, .95), (.22, 1.35)][phase]
-    radius = min(21, extent+4)
-    for i in range(49):
-        t = i/48
+    radius = min(21*density, extent+4*density)
+    for i in range(48*density+1):
+        t = i/(48*density)
         angle = start + (end-start)*t
         width = round((3 if phase == 1 else 2)*math.sin(math.pi*t))
         for j in range(width+1):
@@ -449,20 +458,20 @@ def bow_release(base, bow, phase, energy):
     return out
 
 
-def flare_cast(pixels, x, y, phase, energy):
+def flare_cast(pixels, x, y, phase, energy, density=1):
     """A four-point flash at a staff tip, crystal or other spell source."""
-    radius = (3, 5, 2)[phase]
+    radius = (3, 5, 2)[phase]*density
     for step in range(radius+1):
         color = LIGHT if step < radius-1 else energy
         for dx, dy in [(0, -1), (0, 1), (-1, 0), (1, 0)]:
             # Leave space for the leading ray inside the usual attack margin.
-            if x+step*dx <= 22:
+            if x+step*dx <= 22*density:
                 pixels[x+step*dx, y+step*dy] = color
     if phase == 1:
         for dx in (-1, 1):
             for dy in (-1, 1):
                 pixels[x+dx, y+dy] = energy
-        for u in range(x, 23):
+        for u in range(x, 22*density+1):
             pixels[u, y] = LIGHT
 
 
@@ -511,7 +520,7 @@ def closing_hands(base, phase, energy):
 
 
 def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=None, bow=None,
-            leg_splits=None, flare=None):
+            leg_splits=None, flare=None, density=1):
     if stride_range and not 0 <= stride_range[0] < stride_range[1] <= base.width:
         raise ValueError("--stride-range needs start and stop columns within the outlined pose")
     if leg_splits is not None:
@@ -531,12 +540,15 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
         if motion != "necks" or not (0 < a < b < base.width and 0 < y < base.height*.5):
             raise ValueError("--neck-splits needs two ordered columns and a top row for the leading head")
         neck_splits = a, b, y/base.height
-    air = 3 if hovering else 0
+    air = 3*density if hovering else 0
     # A hovering horse still cycles its hooves above the shadow.
     stride = (not hovering or leg_splits is not None) and motion not in FINS
     heavy = motion == "heavy"
     leap = motion == "bound"
     fall = .32 if leg_splits or motion in ("flight", "swept") or base.width > 1.15*base.height else 1
+    if density == 2 and motion in ("membrane", "spread", "flight", "swept"):
+        # Keep broad wings within the fixed cell throughout the collapse.
+        fall = .20
     if leap:
         fall = -.32
 
@@ -562,7 +574,7 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
         "Attack": [pose(base, lift=air+dy*(4 if leap else 1), shift=min(dx, 2) if neck_splits else dx,
                         stretch=max(-2, dh) if motion == "scuttle" else dh, lean=lean, flash=lit,
                         energy=energy, motion=motion, beat=beat, neck_splits=neck_splits,
-                        flare=flare if 2 <= i <= 4 else None, phase=i-2)
+                        flare=flare if 2 <= i <= 4 else None, phase=i-2, density=density)
                    for i, (dx, dy, dh, lean, lit, beat) in enumerate(attack)],
         "Hurt": [pose(base, lift=air+1, shift=-2, lean=-2, flash=2, energy=energy),
                  pose(base, lift=air, shift=-2, lean=-2, stretch=-2), pose(base, lift=air, lean=-1)],
@@ -606,22 +618,29 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
                     pixels[x+dx, top+4] = energy
                 pixels[x, top] = LIGHT
         elif not flare:
-            slash(actions["Attack"][phase+2], phase, energy, base.width//2, base.height)
+            slash(actions["Attack"][phase+2], phase, energy, base.width//2, base.height, density)
     return actions
 
 
-def bake(actions, frame):
+def bake(actions, frame, boss_box=None):
     points = [xy for frames in actions.values() for pixels in frames for xy in pixels]
     extent = max(max(abs(x), abs(x+1)) for x, y in points)
     above = max(-y for x, y in points)
     size = max(frame, math.ceil(max(2*extent+2, above+4)/8)*8)
     ax, ay = size//2, size-3
+    offset = 0
+    if boss_box:
+        # Keep the half-cell bias of an odd-width 48px pose as well as its feet.
+        size, ax, ay = 96, 48, 90
+        offset = boss_box[0]+boss_box[2]-ax
     sheets, meta = {}, {}
     for name, frames in actions.items():
         sheet = Image.new("RGBA", (size*len(frames), size))
         for i, pixels in enumerate(frames):
             for (x, y), color in pixels.items():
-                assert 0 < ax+x < size-1 and 0 < ay+y < size-1
+                x += offset
+                if not (0 < ax+x < size-1 and 0 < ay+y < size-1):
+                    raise ValueError(f"{name} frame {i} outside {size}px cell at {ax+x},{ay+y}")
                 sheet.putpixel((i*size + ax+x, ay+y), color)
         sheets[name] = sheet
         meta[name] = dict(w=size, h=size, n=len(frames), r=1, d=TIMES[name], ax=ax, ay=ay)
@@ -654,7 +673,7 @@ def contact(slug, sheets, portrait, meta):
     out.save(dest/(slug+".png"))
 
 
-def process(c, args):
+def process(c, args, boss_box=None):
     previous = c["art"]
     options = dict(frame=48, paletteSize=28, minPixels=64, key=None, flip=False,
                    outline=True, portraitBox=None, subjectSize=None)
@@ -686,11 +705,18 @@ def process(c, args):
     if not 12 <= limit <= frame:
         raise ValueError("--subject-size needs 12..frame")
     highlight = .45 if "exposure" in options else .7
-    body = downsample(src, limit, exposure, highlight)
+    target = None
+    if boss_box:
+        # Only the bounds come from the ordinary form. Sample all colour and
+        # detail from the new raw pose, leaving room for one pixel of ink.
+        l, t, r, b = boss_box
+        target = (2*(r-l)-2, 2*(b-t)-2)
+    body = downsample(src, limit, exposure, highlight, boss=bool(boss_box), target=target)
     energy = (*ImageColor.getrgb(ENERGY[previous.get("palette", "C")]), 255)
     rim = (*(round(v*.59+35) for v in energy[:3]), 255)
-    champion = "signature" in c
-    head = downsample(src, 90, exposure, highlight) if champion else bust(src, options["portraitBox"], highlight)
+    full = "signature" in c or boss_box is not None
+    head = (downsample(src, 90, exposure, highlight, boss=bool(boss_box)) if full
+            else bust(src, options["portraitBox"], highlight))
     colors = palette_for([body, head], options["paletteSize"])
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
     if details:
@@ -698,14 +724,19 @@ def process(c, args):
         amber = min(colors, key=lambda p: abs(255-p[0])+abs(164-p[1])+p[2])
         accents(base, details.get("body", []), energy, rim, (*amber, 255))
         accents(face, details.get("portrait", []), energy, rim, (*amber, 255))
-    side = 96 if champion else 40
+    side = 96 if full else 40
     portrait = Image.new("RGBA", (side, side))
     portrait.paste(face, ((side-face.width)//2, (side-face.height)//2))
-    if not champion:
+    if not full:
         ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
     actions = animate(base, c["hovering"], energy, motion, options.get("strideRange"),
-                      options.get("neckSplits"), options.get("bow"), options.get("legSplits"), options.get("flare"))
-    sheets, meta = bake(actions, frame)
+                      options.get("neckSplits"), options.get("bow"), options.get("legSplits"), options.get("flare"),
+                      density=2 if boss_box else 1)
+    sheets, meta = bake(actions, frame, boss_box)
+    if boss_box:
+        bounds = sheets["Idle"].crop((0, 0, 96, 96)).getbbox()
+        if bounds != tuple(2*v for v in boss_box):
+            raise ValueError(f"{c['slug']} has incorrect idle bounds {bounds}")
     options["bodyHeight"] = base.height
     dest = Path("assets/creatures")/str(c["dex"])
     dest.mkdir(parents=True, exist_ok=True)
@@ -726,11 +757,36 @@ def process(c, args):
     c["art"].pop("fl", None)
 
 
+def bosses(cast, args):
+    recipes = json.loads(Path("art-raw/boss-recipes.json").read_text(encoding="utf8"))
+    roster = json.loads(Path("content/bosses.json").read_text(encoding="utf8"))
+    if set(recipes) != {str(b["dex"]) for b in roster}:
+        raise ValueError("Boss recipes must cover the boss roster exactly")
+    if args.dex is not None and not any(b["dex"] == args.dex for b in roster):
+        raise ValueError("Unknown boss dex")
+    for b in roster:
+        dex = b["dex"]
+        if args.dex is not None and dex != args.dex:
+            continue
+        creature = next(c for c in cast if c["dex"] == dex)
+        with Image.open(Path("assets/creatures")/str(dex)/"Idle.png") as idle:
+            box = idle.crop((0, 0, 48, 48)).getbbox()
+        key = f"boss-{dex}"
+        slug = key+"-"+b["name"].lower().replace(" ", "-")
+        options = dict(frame=96, paletteSize=32, exposure=1.10)
+        options.update(recipes[str(dex)])
+        variant = dict(dex=key, slug=slug, hovering=creature["hovering"],
+                       art=dict(palette=b["color"], options=options))
+        process(variant, args, box)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("input", type=Path, nargs="?", help="defaults to art-raw/<slug>.png")
     group = parser.add_mutually_exclusive_group(required=True)
-    parser.add_argument("--champions", action="store_true", help="use the starting champion catalog")
+    catalog = parser.add_mutually_exclusive_group()
+    catalog.add_argument("--champions", action="store_true", help="use the starting champion catalog")
+    catalog.add_argument("--bosses", action="store_true", help="render boss variants without modifying base art")
     group.add_argument("--dex", type=int)
     group.add_argument("--all-bespoke", action="store_true")
     parser.add_argument("--key", help="override auto key, e.g. #FF00FF")
@@ -757,6 +813,8 @@ def main():
         parser.error("Batch mode reads one art-raw file per creature.")
     path = Path("content/champions.json" if args.champions else "content/creatures.json")
     cast = json.loads(path.read_text(encoding="utf8"))
+    if args.bosses:
+        return bosses(cast, args)
     selected = [c for c in cast if (c["art"]["source"] == "bespoke" if args.all_bespoke else c["dex"] == args.dex)]
     if not selected and args.dex is not None:
         parser.error("Unknown dex")

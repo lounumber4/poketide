@@ -19,7 +19,7 @@ console.log('PASS parse | '+js.length+' JS files | two identical compiler passes
 const html=read('index.html')
 const credit=read('LICENSE').split('\n').find(l=>l.includes('by Mnilax (')).trim()
 const creditMd=credit.replace(/https:[^ )]+/g,l=>'['+l+']('+l+')')
-assert.equal(read('README.md').split(/\r?\n/)[2],creditMd)
+assert.equal(read('README.md').split(/\r?\n/)[2],credit)
 assert.equal(read('docs/CONTENT-PIPELINE.md').split(/\r?\n/)[2],creditMd)
 assert.equal(credit.charCodeAt(3),233)
 assert(html.includes('<meta charset="utf-8">'))

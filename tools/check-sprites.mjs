@@ -56,6 +56,10 @@ export function validate(dex,meta) {
     assert(sheets.Idle||sheets.Walk,path+' needs Idle or Walk')
     for(const [anim,m] of Object.entries(sheets)){
       const file=path+anim+'.png'
+      if(String(dex).startsWith('boss-')){
+        assert.equal(meta.density,2,file+' pixel density')
+        assert.deepEqual([m.w,m.h,m.ax,m.ay],[96,96,48,90],file+' boss cell')
+      }
       assert([1,8].includes(m.r),file+' rows')
       assert([m.w,m.h,m.n].every(n=>Number.isInteger(n)&&n>0),file+' size')
       assert(m.w%8===0&&m.h%8===0,file+' eight-pixel grid')
@@ -77,5 +81,7 @@ if(import.meta.main){
   const rows=Object.entries(G.SPRITE_META)
   assert(rows.length,'No creature metadata')
   for(const [dex,meta] of rows) validate(dex,meta)
-  console.log('Sprites OK | '+rows.length+' creatures | '+rows.reduce((n,[,m])=>n+Object.keys(m.a).length,0)+' sheets')
+  const bosses=JSON.parse(readFileSync('content/bosses.json'))
+  for(const b of bosses) assert(G.SPRITE_META['boss-'+b.dex],'missing boss '+b.dex)
+  console.log('Sprites OK | '+(rows.length-bosses.length)+' creatures and champions | '+bosses.length+' bosses | '+rows.reduce((n,[,m])=>n+Object.keys(m.a).length,0)+' sheets')
 }

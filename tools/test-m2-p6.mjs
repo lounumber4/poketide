@@ -315,7 +315,7 @@ function fixture() {
       foe(34,-277,135);foe(12,-223,150);foe(8,328,18);foe(12,86,-116)
     }
     game.active=false
-    await Promise.all([p,...foes.list].map(e=>G.Sprites.sheet(e.dex,e.anim.cur).img.decode()))
+    await Promise.all([p,...foes.list].map(e=>G.Sprites.sheet(e.anim.dex,e.anim.cur).img.decode()))
     await document.fonts.ready
     game.active=true
     game.draw()

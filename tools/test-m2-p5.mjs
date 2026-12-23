@@ -283,7 +283,7 @@ function fixture() {
       EnemyMgr.list.push(e)
     }
     game.active=false
-    await Promise.all([p,...EnemyMgr.list].map(e=>G.Sprites.sheet(e.dex,e.anim.cur).img.decode()))
+    await Promise.all([p,...EnemyMgr.list].map(e=>G.Sprites.sheet(e.anim.dex,e.anim.cur).img.decode()))
     await document.fonts.ready
     game.active=true
     game.draw()

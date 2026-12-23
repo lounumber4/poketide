@@ -41,7 +41,7 @@
       "<p>Based in part on pokesurvivor (MIT). Effects by Patch and Hugo Duprez (pixelfx, MIT).</p>"
     ],
     "README.md": [
-      "PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original repository: [https://github.com/Mnilax/poketide](https://github.com/Mnilax/poketide)"
+      "PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide"
     ],
     "assets/fonts/cjk-provenance.json": [
       "      \"localModification\": \"16 small Ainu katakana derived from upstream outlines at 80%, snapped to 100-unit pixels; derivative family renamed PokeTide CJK\","

@@ -1,6 +1,6 @@
 # ManaTide
 
-PokéTide by Mnilax ([https://x.com/Mnilax](https://x.com/Mnilax)). Original repository: [https://github.com/Mnilax/poketide](https://github.com/Mnilax/poketide)
+PokéTide by Mnilax (https://x.com/Mnilax). Original repository: https://github.com/Mnilax/poketide
 
 Cross the Sunlit Plains, Sapphire Shoals, Dreadmire Swamp, Cinderfang Peaks and Elderwood Forest. Lead a champion past the horde while your spells fire automatically. Bring Mana Shards home to unlock Sanctum upgrades and summon more champions.
 

@@ -2,6 +2,28 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## ManaTide 2.0 · Phase 6B boss redraws
+
+On 23 December 2026 the built-in Codex image_gen tool returned 13 transparent poses in 13 requests. All were accepted on the first request. There were no throttles or image retries. Each source has its own exact prompt. The [Pillow recipes](boss-recipes.json) specify motion, casting points, exposure and small pixel corrections for eyes, fangs and other highlights. The [provenance file](../assets/provenance-bespoke.json) records SHA-256 hashes for each source, prompt, five strips and HUD portrait.
+
+|Dex|Source|Request|96 × 96 art|
+|---:|---|---|---|
+|10|[Keeper of the Briar Pass](boss-10-keeper-of-the-briar-pass.png)|[Prompt](boss-10-keeper-of-the-briar-pass.prompt.txt)|[Portrait and strips](../assets/creatures/boss-10/)|
+|11|[The Unbroken Halo](boss-11-the-unbroken-halo.png)|[Prompt](boss-11-the-unbroken-halo.prompt.txt)|[Portrait and strips](../assets/creatures/boss-11/)|
+|17|[Talon of the High Gale](boss-17-talon-of-the-high-gale.png)|[Prompt](boss-17-talon-of-the-high-gale.prompt.txt)|[Portrait and strips](../assets/creatures/boss-17/)|
+|24|[Oracle of the Glass Sea](boss-24-oracle-of-the-glass-sea.png)|[Prompt](boss-24-oracle-of-the-glass-sea.prompt.txt)|[Portrait and strips](../assets/creatures/boss-24/)|
+|30|[Voice of the Squall](boss-30-voice-of-the-squall.png)|[Prompt](boss-30-voice-of-the-squall.prompt.txt)|[Portrait and strips](../assets/creatures/boss-30/)|
+|37|[Warden of the Drowned Court](boss-37-warden-of-the-drowned-court.png)|[Prompt](boss-37-warden-of-the-drowned-court.prompt.txt)|[Portrait and strips](../assets/creatures/boss-37/)|
+|43|[Mistress of the Red Masque](boss-43-mistress-of-the-red-masque.png)|[Prompt](boss-43-mistress-of-the-red-masque.prompt.txt)|[Portrait and strips](../assets/creatures/boss-43/)|
+|50|[Furnace of the Deep](boss-50-furnace-of-the-deep.png)|[Prompt](boss-50-furnace-of-the-deep.prompt.txt)|[Portrait and strips](../assets/creatures/boss-50/)|
+|56|[Heart of the Solar Forge](boss-56-heart-of-the-solar-forge.png)|[Prompt](boss-56-heart-of-the-solar-forge.prompt.txt)|[Portrait and strips](../assets/creatures/boss-56/)|
+|63|[The Walking Earthquake](boss-63-the-walking-earthquake.png)|[Prompt](boss-63-the-walking-earthquake.prompt.txt)|[Portrait and strips](../assets/creatures/boss-63/)|
+|69|[Fang of the First Hunt](boss-69-fang-of-the-first-hunt.png)|[Prompt](boss-69-fang-of-the-first-hunt.prompt.txt)|[Portrait and strips](../assets/creatures/boss-69/)|
+|113|[The Wandering Axis](boss-113-the-wandering-axis.png)|[Prompt](boss-113-the-wandering-axis.prompt.txt)|[Portrait and strips](../assets/creatures/boss-113/)|
+|114|[Bearer of the Last Sky](boss-114-bearer-of-the-last-sky.png)|[Prompt](boss-114-bearer-of-the-last-sky.prompt.txt)|[Portrait and strips](../assets/creatures/boss-114/)|
+
+Each boss has 24 action frames and a full-body portrait with one shared palette of 32 opaque colours. The two hydras use different poses and motion. The Keeper strides on four feet while the Monarch swings its three necks. The Oracle folds her wings in a shallower fall to keep every tip in the cell. The Masque uses a brighter exposure to separate the red cape from the lightest terrain. The dragon casts from its jaws and the Phoenix from its chest. The Last Sky draws both hands inward during the cast.
+
 ## ManaTide 2.0 · Five starting champions
 
 The built-in Codex image generator produced one transparent pose per champion. Each pose supplies the 96×96 selection portrait and five action strips. The [champion recipes](../content/champions.json) specify the palette, exposure and animation options. Each set uses 32 opaque colours with a one-pixel outline. The [asset hashes](../assets/provenance-bespoke.json) cover the original image, prompt and six outputs.

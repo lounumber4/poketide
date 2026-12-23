@@ -442,7 +442,8 @@ async function test({send,evaluate:ev,wait,origin}) {
     G.BossCombat.enter(boss)
     return boss.c.name
   })()`)
-  await until('document.querySelector(".boss-hud img")?.naturalWidth===40')
+  await until('document.querySelector(".boss-hud img")?.naturalWidth===96')
+  assert(await ev('document.querySelector(".boss-hud img").src.endsWith("/boss-56/portrait.png")'))
   assert((await ev('document.querySelector(".boss-hud").textContent')).includes(name))
   await ev('G.EnemyMgr.list[0].hp=G.EnemyMgr.list[0].maxHp/2;G.EnemyMgr.list[0].hurt(5)')
   await until('document.querySelector(".boss-hud.enraged")?.textContent.includes("PHASE II")')

@@ -58,6 +58,22 @@ For hovering constructs, use `--motion orrery` to rotate the ring assembly up to
 
 Use `--motion converge` for two stars cupped in outstretched hands. The outlined pose must be at least 24 px wide and 20 px high. Keep the hands in the outer thirds below the shoulders, with the stars about three quarters of the way down. Check that the palms stay attached and their lights meet on Attack frame 4. This motion supplies its own effect and cannot take a bow or flare.
 
+## 96 × 96 boss variants
+
+Each row of [the boss roster](../content/bosses.json) has a separate transparent pose in `art-raw/boss-<dex>-<slug>.png`. The [raw log](../art-raw/README.md) links to the prompts and the [recipes](../art-raw/boss-recipes.json) hold the processor settings. Edit the recipe to persist changes. Command-line overrides in boss mode apply only to that bake.
+
+```sh
+python -B tools/process-sprite.py --bosses --dex 50 --preview
+python -B tools/process-sprite.py --bosses --all-bespoke
+npm run build:data
+npm run check:sprites
+node tools/test-m2-p6b.mjs artifacts/boss-review
+```
+
+Boss mode reads the first 48 px Idle cell only to measure its silhouette bounds. It doubles that box and samples the new source directly, reserving one pixel for the outline. Premultiplied Lanczos colour sampling keeps fine details, and box coverage gives a hard alpha mask. Adjust exposure after checking the highlight contrast on every plane. Each of the five strips and the 96 px HUD portrait shares the same 32-colour budget. Boss mode writes only to `assets/creatures/boss-<dex>/` and the optional previews. It rejects any pose that crosses the frame margin.
+
+The compiler doubles the cell and foot anchor to 96 × 96 and (48, 90). Timing, hit radius, height, shadow and hovering come from the ordinary species. The animator draws at 1.5× with two world units per pixel, retaining the original 288 × 288 destination. Capture tools should load `e.anim.dex` for the sheet and use `e.dex` for gameplay. The Phase 6B test compares the first frame bounds, inspects all 312 source and destination rectangles and captures a seeded Phase II encounter at two viewport sizes.
+
 ## Review before commit
 
 1. Inspect `artifacts/previews/<slug>.png` at 100%. Check the native strips, enlarged portrait and 4× checker rows. Compare the printed pixel counts, silhouette bounds, palette and anchor. Check for a smooth loop, a readable attack and an intact last Faint image.

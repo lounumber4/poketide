@@ -1,4 +1,17 @@
 import {dimensions,validate} from './check-sprites.mjs'
+
+// Share timing and world measurements with the base species. Only source
+// rectangles and their foot anchors are expressed in double-resolution pixels.
+export function bossVariant(boss,creature) {
+  const dex='boss-'+boss.dex
+  const slug=dex+'-'+boss.name.toLowerCase().replaceAll(' ','-')
+  const sheets={}
+  for(const [name,m] of Object.entries(creature.art.sheets)){
+    sheets[name]={...m,w:m.w*2,h:m.h*2,ax:m.ax*2,ay:m.ay*2}
+  }
+  return {...creature,dex,slug,baseDex:boss.dex,art:{...creature.art,sheets,foil:false}}
+}
+
 export function sheetsFor(art){
   if(art.source==='bespoke') return art.sheets
   const w=art.size==='large'?48:32
@@ -21,7 +34,8 @@ export function metadata(c) {
   try {
     const a=measure(sheetsFor(c.art),'')
     const meta={s:c.shadow,hv:c.hovering,a,fl:c.art.fl,sh:!!c.art.foil}
-    if(c.signature) meta.portraitSize=96
+    if(c.signature || c.baseDex) meta.portraitSize=96
+    if(c.baseDex) meta.density=2
     if(c.art.source==='bespoke'){
       meta.paletteSize=c.art.options.paletteSize
       meta.bodySize=c.art.size==='large'?48:32

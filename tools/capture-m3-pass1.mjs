@@ -95,7 +95,7 @@ async function encounter(){
     p.moves[3].t=.22
     for(let i=0;i<36;i++) game.tick(1/60,[0,0])
     game.active=false
-    const sheets=[p,...G.EnemyMgr.list].map(e=>G.Sprites.sheet(e.dex,e.anim.cur))
+    const sheets=[p,...G.EnemyMgr.list].map(e=>G.Sprites.sheet(e.anim.dex,e.anim.cur))
     await Promise.all(sheets.map(s=>s.img.decode()))
     if(sheets.some(s=>!s.ready)) throw Error('Missing combat animation')
     game.active=true;game.draw();game.active=false

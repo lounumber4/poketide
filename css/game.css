@@ -697,6 +697,13 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 @media(min-width:741px) and (min-height:581px){
  #hud:not([hidden])~#dev-layer #dev-panel{max-height:calc(100dvh - var(--safe-bottom) - var(--hud-clearance,208px))}
 }
+/* On wide screens keep both banks of seven controls in view, clear of the dock. */
+@media(min-width:1220px) and (min-height:750px){
+ #dev-panel{width:min(900px,100vw - var(--safe-left) - var(--safe-right) - 374px)}
+ .dev-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(7,auto);grid-auto-flow:column}
+ .dev-row{padding-block:3px}
+ .dev-row:nth-child(n+8){border-left:1px solid #eac4852e}
+}
 @media(max-width:740px),(max-height:520px){
  #hud:not([hidden])~#dev-layer{--dock-offset:70px}
  #dev-panel{bottom:calc(var(--safe-bottom) + 116px);max-height:calc(100dvh - var(--safe-bottom) - 264px - env(safe-area-inset-top))}

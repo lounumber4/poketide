@@ -183,7 +183,7 @@ async function scene(duel) {
       throw Error('Duel opened a chest, applied XP or paused play')
   }
   game.active=false
-  await Promise.all([p,...EnemyMgr.list].map(e=>G.Sprites.sheet(e.dex,e.anim.cur).img.decode()))
+  await Promise.all([p,...EnemyMgr.list].map(e=>G.Sprites.sheet(e.anim.dex,e.anim.cur).img.decode()))
   game.active=true
   game.draw()
   game.active=false

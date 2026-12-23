@@ -5,6 +5,11 @@ G.Sprites = (() => {
   const sheets = new Map();          // "dex/Anim[/s]" -> {img, ready, failed}
 
   function meta(dex) { return G.SPRITE_META[dex] || null; }
+  // A boss and an ordinary creature can share a species, but never a sheet lease.
+  function bossKey(dex) {
+    const key = 'boss-' + dex;
+    return meta(key) ? key : dex;
+  }
 
   /* Whether the artwork visibly floats; hovering creatures cross rocks and water. */
   function hovers(dex) { const m = meta(dex); return !!(m && m.hv); }
@@ -177,7 +182,7 @@ G.Sprites = (() => {
     return s;
   }
 
-  // 40x40 portraits: assets/creatures/{dex}/portrait.png, foil in s/.
+  // Creature portraits are 40px, champions and boss variants use 96px.
   // A missing foil portrait falls back to the normal one.
   const portraits = new Map();
   let fallback;
@@ -305,6 +310,9 @@ G.Sprites = (() => {
     /* Whether a one-shot animation is still playing. */
     busy() { return this.once && !this.done; }
 
+    // World geometry stays in the original units, even for double-resolution art.
+    get drawScale() { return this.scale / (meta(this.dex)?.density ?? 1); }
+
     // Host teardown for a scoped Animator. Legacy Animators own no module lease.
     dispose() {
       if (this.scope) this.scope.close();
@@ -357,7 +365,6 @@ G.Sprites = (() => {
       let m = animMeta(this.dex, this.cur, this.foil);
       let s = getSheet(this.cur);
       const current = s;
-      const k = PX * this.scale;
       if (!s || !s.ready) {
         // Use an already loaded Idle sheet while the requested animation loads.
         const idle = getSheet('Idle');
@@ -376,6 +383,7 @@ G.Sprites = (() => {
       const frame = s === current ? (skipFlash ? 1 : this.frame) : 0;
       if (!m || !s || !s.ready) {
         // Fallback sphere when an asset is missing.
+        const k = PX * this.scale;
         ctx.fillStyle = opts.silhouette ? '#000000' : (opts.color || '#6b7a94');
         ctx.beginPath(); ctx.arc(x, y - 12 * k, 8 * k, 0, 6.2832); ctx.fill();
         return;
@@ -391,6 +399,7 @@ G.Sprites = (() => {
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
       if (flipX) ctx.scale(-1, 1);
+      const k = PX * this.drawScale;
       const dx = -m.ax * k, dy = -m.ay * k;
       const prev = ctx.globalAlpha;
       if (alpha < 1) ctx.globalAlpha = prev * alpha;
@@ -415,7 +424,7 @@ G.Sprites = (() => {
     }
   }
 
-  return { PX, meta, hasFoil, hovers, white, black, animMeta, sheet, createScope, portrait, portraitSrc, preload, dirFromAngle, bodyRadius, bodyHeight,
+  return { PX, meta, bossKey, hasFoil, hovers, white, black, animMeta, sheet, createScope, portrait, portraitSrc, preload, dirFromAngle, bodyRadius, bodyHeight,
            get resources() { return { cached: sheets.size, borrowed: borrowed.size, pendingBorrowed: pendingCount(), leases: leaseCount }; },
            drawShadow, Animator, ANIMS, get sheetCount() { return sheets.size; } };
 })();

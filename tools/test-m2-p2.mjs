@@ -40,7 +40,7 @@ async function layers() {
     FX.sparks(35,24,'#61cafe')
     FX.weapon(true).line(0,0,136,0,'#77bedf',12)
     FX.dmgText(200,150,77,'#fff',boss)
-    await Promise.all([p,foe,boss].map(e=>G.Sprites.sheet(e.dex,e.anim.cur).img.decode()))
+    await Promise.all([p,foe,boss].map(e=>G.Sprites.sheet(e.anim.dex,e.anim.cur).img.decode()))
     const frames=[]
     for(const opacity of [1,.1]) {
       G.Settings.set('effectOpacity',opacity)
@@ -221,7 +221,7 @@ async function encounter() {
   boss.anim.play('Attack')
   p.anim.dir=6
   game.active=false
-  await Promise.all([p,...EnemyMgr.list].map(e=>G.Sprites.sheet(e.dex,e.anim.cur).img.decode()))
+  await Promise.all([p,...EnemyMgr.list].map(e=>G.Sprites.sheet(e.anim.dex,e.anim.cur).img.decode()))
   game.active=true
   game.draw()
   game.active=false

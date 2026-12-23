@@ -659,12 +659,13 @@ G.UI = (() => {
       bossPanel?.box.remove()
       bossPanel=null
       if(!focus) return
-      if(site) G.Sprites.sheet(site.dex,'Idle')
+      const art=G.Sprites.bossKey(focus.dex)
+      if(site) G.Sprites.preload([art])
       const box=element('div',hud,null,'boss-hud')
       box.classList.toggle('titan',focus.slot===4)
       const img=element('img',box)
       img.alt=''
-      img.src=G.Sprites.portraitSrc(focus.dex,false)
+      img.src=G.Sprites.portraitSrc(art)
       const text=element('div',box,null,'boss-title')
       element('strong',text,focus.c.name)
       element('span',text,focus.signature.name)
