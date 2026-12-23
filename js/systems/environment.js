@@ -48,7 +48,8 @@ G.Environment=(()=>{
     if(p.drowning<1) {drain=0; return}
     if((drain-=dt)<=0) {
       drain=1
-      p.hurt(Math.max(8,p.maxHp*.09),null,{x:p.x,y:p.y,planeHazard:true})
+      // Keep the early danger floor, but let higher-health builds weather longer crossings.
+      p.hurt(Math.max(8,p.maxHp*.04),null,{x:p.x,y:p.y,planeHazard:true})
       G.Audio.environment('gasp')
     }
   }
