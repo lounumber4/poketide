@@ -6,6 +6,7 @@ G.BossCombat = (() => {
   const angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)
   const dist=(p,q)=>Math.hypot(q.x-p.x,q.y-p.y)
   const countdown=3, radius=150
+  const {crimson,amber,light}=G.Danger
   // Share of maximum HP available to a single burst. Later builds can
   // saturate this budget on every cast, so scale it separately from HP.
   const allowance=[.035,.032,.03,.028,.0205]
@@ -49,8 +50,8 @@ G.BossCombat = (() => {
     e.nextFigure=0
     G.Game.st.impact=.07
     enter(e)
-    G.FX.ring(e.x,e.y,e.r,site.r,'#fff3bd',.32,9)
-    G.FX.ring(e.x,e.y,site.r,site.r+36,'#ff7344',.48,6)
+    G.FX.impact.ring(e.x,e.y,e.r,site.r,light,.32,9)
+    G.FX.impact.ring(e.x,e.y,site.r,site.r+36,crimson,.48,6)
     G.FX.sparks(e.x,e.y,'#ffb251',36,550)
     G.Audio.detonate()
   }
@@ -61,7 +62,7 @@ G.BossCombat = (() => {
     c.save()
     c.translate(site.x,site.y)
     c.beginPath();c.arc(0,0,r,0,TAU)
-    c.fillStyle='#470d21a8';c.fill()
+    c.fillStyle=crimson+'52';c.fill()
     const size=r*(.23+.58*k*k)
     c.beginPath();c.ellipse(0,0,size,size*.53,0,0,TAU)
     c.fillStyle='#080312';c.globalAlpha=.35+.56*k;c.fill()
@@ -73,27 +74,26 @@ G.BossCombat = (() => {
     c.translate(site.x,site.y)
     // The outer line is the hit boundary. The gold arc counts up to impact.
     c.beginPath();c.arc(0,0,r,0,TAU)
-    c.strokeStyle='#260e20';c.lineWidth=11;c.stroke()
-    c.strokeStyle='#ff6346';c.lineWidth=6;c.stroke()
+    G.Danger.outline(c,amber,6)
     c.beginPath();c.arc(0,0,r-8,-TAU/4,TAU*(k-.25))
-    c.strokeStyle='#fff1a6';c.lineWidth=4;c.stroke()
+    G.Danger.outline(c,light,4)
     for(let i=0;i<24;i++) {
       c.rotate(TAU/24)
       if(i%3) {
-        c.fillStyle='#ffb560';c.fillRect(-2,r-17,4,6)
+        c.fillStyle=amber;c.fillRect(-2,r-17,4,6)
       } else {
         c.beginPath()
         c.moveTo(-11,r+10);c.lineTo(0,r-7);c.lineTo(11,r+10)
         c.lineTo(0,r+6);c.closePath()
         c.strokeStyle='#250d1c';c.lineWidth=4;c.stroke()
-        c.fillStyle='#ffcf66';c.fill()
+        c.fillStyle=crimson;c.fill()
       }
     }
     // Keep the numeral clear of the player's sprite and feet.
     c.translate(0,pl.y>site.y+38?-90:90)
     c.beginPath();c.arc(0,0,30,0,TAU)
     c.fillStyle='#240c20';c.fill()
-    c.lineWidth=4;c.strokeStyle='#ffb455';c.stroke()
+    c.lineWidth=4;c.strokeStyle=amber;c.stroke()
     c.font='700 46px Pixel';c.textAlign='center'
     c.fillStyle='#fff4cd';c.fillText(seconds(site,now),0,15)
     c.restore()
@@ -152,7 +152,7 @@ G.BossCombat = (() => {
     if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12; pl.bossVenom=true}
     if(effect==='drain') {
       e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.025)
-      G.FX.line(pl.x,pl.y,e.x,e.y-e.bodyH*.45,'#ff668d',7)
+      G.FX.impact.line(pl.x,pl.y,e.x,e.y-e.bodyH*.45,crimson,7)
     }
     if(effect==='push'||effect==='pull') {
       const [u,v]=G.U.norm(pl.x-e.x,pl.y-e.y), force=effect==='push'?690:-410
@@ -172,7 +172,7 @@ G.BossCombat = (() => {
       const speed=(opts.speed||163)*(e.phase===2?1.15:1)
       G.Projectiles.spawn({...step(from,dir,e.r),boss:e,friendly:false,oa:dir,
         vx:Math.cos(dir)*speed,vy:Math.sin(dir)*speed,r:opts.r||7,life:opts.life||3.25,
-        dmg:e.damage*.63,color:e.accent,effect:opts.effect,turn:opts.turn,gravity:opts.gravity})
+        dmg:e.damage*.63,color:crimson,effect:opts.effect,turn:opts.turn,gravity:opts.gravity})
     }
   }
   function volley(e,a,n,span,opts={}) {
@@ -379,8 +379,8 @@ G.BossCombat = (() => {
         f.fired=true
         f.fire?.(f)
         // The moving sprite already shows a dive. Keep its trace thin.
-        if(f.to) G.FX.line(f.x,f.y,f.to.x,f.to.y,e.accent,f.power?f.r*2:6)
-        else if(!f.wave) G.FX.ring(f.x,f.y,6,f.r,e.accent,.34,4)
+        if(f.to) G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,crimson,f.power?f.r*2:6)
+        else if(!f.wave) G.FX.impact.ring(f.x,f.y,6,f.r,crimson,.34,4)
       }
       if(f.drift) {f.x+=f.drift.x*dt;f.y+=f.drift.y*dt}
       if(f.power && !(f.wave && f.hit)){
@@ -422,7 +422,7 @@ G.BossCombat = (() => {
       if(!e.signature || e.dead) continue
       for(const f of e.marks){
         if(f.t < -f.wind) continue
-        const k=1+Math.min(f.t,0)/f.wind, col=f.power||f.to?'#ff6264':e.accent
+        const k=1+Math.min(f.t,0)/f.wind
         c.save()
         c.translate(f.x,f.y)
         if(f.to){
@@ -430,12 +430,11 @@ G.BossCombat = (() => {
           const w=dist(f,f.to)
           // Include the round end caps of the swept body or beam.
           c.beginPath(); c.roundRect(-f.r,-f.r,w+2*f.r,f.r*2,f.r)
-          if(f.figure) {c.strokeStyle='#230d1a';c.lineWidth=7;c.stroke()}
-          c.fillStyle=col+'33'; c.fill()
-          c.strokeStyle=col; c.lineWidth=f.figure?3:2; c.stroke()
+          c.fillStyle=crimson+'38'; c.fill()
+          G.Danger.outline(c)
           c.clip()
-          c.fillStyle=col+'73'; c.fillRect(-f.r,-f.r,(w+2*f.r)*k,f.r*2)
-          c.fillStyle='#fff1ce'; c.fillRect(0,-1,w*k,2)
+          c.fillStyle=crimson+'55'; c.fillRect(-f.r,-f.r,(w+2*f.r)*k,f.r*2)
+          c.fillStyle=light; c.fillRect(0,-1,w*k,2)
           if(f.figure) G.BossEffects.glyph(c,e,w*k,0,k,0)
         } else {
           const r=f.wave && f.t>=0?f.r*f.t/f.duration:f.r
@@ -446,22 +445,23 @@ G.BossCombat = (() => {
             c.arc(0,0,r,0,TAU)
             if(f.inner){c.moveTo(f.inner,0);c.arc(0,0,f.inner,0,TAU,true)}
           }
-          if(f.figure) {c.strokeStyle='#230d1a';c.lineWidth=7;c.stroke()}
-          c.lineWidth=f.wave && f.t>=0?10:f.figure?3:2
-          c.strokeStyle=col; c.stroke()
-          if(!f.wave || f.t<0) {
-            c.fillStyle=col+(f.t<0?'24':'64');c.fill()
+          const moving=f.wave && f.t>=0
+          G.Danger.outline(c,amber,moving?14:3)
+          if(moving) {
+            c.strokeStyle=crimson; c.lineWidth=8; c.stroke()
+          } else {
+            c.fillStyle=crimson+(f.t<0?'26':'54');c.fill()
             c.save();c.clip()
-            c.fillStyle=col+'3a'; c.beginPath(); c.arc(0,0,r*k,0,TAU); c.fill()
+            c.fillStyle=crimson+'36'; c.beginPath(); c.arc(0,0,r*k,0,TAU); c.fill()
             c.restore()
           }
-          if(!f.span) {
-            c.beginPath(); c.arc(0,0,r,-TAU/4,TAU*(k-.25))
-            c.strokeStyle='#fff1cd'; c.lineWidth=3; c.stroke()
+          if(!f.span && f.t<0) {
+            c.beginPath(); c.arc(0,0,r-6,-TAU/4,TAU*(k-.25))
+            G.Danger.outline(c,light,2)
           }
           if(f.figure) G.BossEffects.glyph(c,e,0,0,k,TAU/4)
           else if(f.fall && f.t<0) {
-            c.fillStyle=e.accent
+            c.fillStyle=amber
             c.fillRect(-2,-(1-k)*130-20,4,20)
             c.fillRect(-5,-(1-k)*130-8,10,6)
           }

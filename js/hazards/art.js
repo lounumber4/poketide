@@ -316,7 +316,7 @@ G.HazardArt = (() => {
     const fade=hit && z.key!=='w'?unit((z.theme.life-z.elapsed)/.32):1
     begin()
     painters[z.key](Math.floor(z.r/2)-2,k,t)
-    blit(c,z.x,z.y,fade*(hit?.94:.88))
+    blit(c,z.x,z.y,fade)
   }
   function bind(c,pl) {
     const {zone,left}=pl.snag
@@ -335,23 +335,22 @@ G.HazardArt = (() => {
   // The outside stroke is always the exact world-space hit circle. Draw it
   // above enemy sprites, below boss marks. Only active sand retains a border.
   function rim(c,z) {
-    const {x,y,r,theme,planeHazard}=z, col=theme.color
+    const {x,y,r,theme,planeHazard}=z
+    const {crimson,violet,amber}=G.Danger,col=planeHazard?violet:amber
     const active=z.elapsed!=null
     const k=active?1-z.elapsed/theme.life:z.wind?z.age/z.wind:1
     c.save()
     c.translate(x,y)
     c.beginPath(); c.arc(0,0,r,0,tau)
-    if(!planeHazard) {c.fillStyle='#180b21aa'; c.fill()}
-    c.strokeStyle='#130c1a'; c.lineWidth=7; c.stroke()
-    c.strokeStyle=col; c.lineWidth=3; c.stroke()
+    c.fillStyle=planeHazard?violet+'1a':crimson+'38'; c.fill()
+    G.Danger.outline(c,col,4)
     if(!planeHazard) {
       c.beginPath(); c.arc(0,0,r*k,0,tau)
-      c.fillStyle=col+'50'; c.fill()
-      c.strokeStyle=col+'bc'; c.lineWidth=2; c.stroke()
+      c.fillStyle=crimson+'50'; c.fill()
+      c.strokeStyle=crimson; c.lineWidth=2; c.stroke()
     }
     c.beginPath(); c.arc(0,0,r-6,-tau/4,tau*(k-.25))
-    c.strokeStyle='#201225'; c.lineWidth=6; c.stroke()
-    c.strokeStyle=light; c.lineWidth=3; c.stroke()
+    G.Danger.outline(c,light,2)
     if(!active) for(let i=0;i<12;i++) {
       c.rotate(tau/12)
       c.fillStyle=col; c.fillRect(-1,r-3,2,6)
@@ -363,8 +362,8 @@ G.HazardArt = (() => {
       }
     }
     if(!planeHazard) {
-      c.strokeStyle=col; c.lineWidth=3
-      c.beginPath(); c.arc(0,0,15,0,tau); c.stroke()
+      c.beginPath(); c.arc(0,0,15,0,tau)
+      G.Danger.outline(c,col)
       c.fillStyle=col
       c.fillRect(-10,-2,20,4); c.fillRect(-2,-10,4,20)
     }

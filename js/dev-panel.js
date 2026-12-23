@@ -4,10 +4,11 @@ G.DevPanel = (() => {
     ['enemyXp','Enemy XP','Regular and elite shards, applied at pickup.'],
     ['enemyHp','Enemy HP','Keeps current health percentages when changed.'],
     ['enemyDamage','Enemy damage','Contact, shots, beams, blasts and hostile zones.'],
+    ['enemySpeed','Enemy movement speed','Regular, elite and boss steering. Attack timing stays fixed.'],
     ['bossRate','Boss frequency'],
     ['bossXp','Boss XP','Boss drops and burst shards only, applied at pickup.'],
     ['bossDamage','Boss damage','Contact, strikes, shots, poison and landing impact.'],
-    ['playerSpeed','Move speed','Scales steering, keeping knockback and pulls intact.'],
+    ['playerSpeed','Player speed','Scales steering, keeping knockback and pulls intact.'],
     ['depthStats','Stats per depth','New spawns · HP, enemy damage and boss damage.'],
     ['depthXp','XP per depth','New spawns · Regular and elite XP growth.'],
     ['spawnGrowth','Spawn growth','Spawn rate bonus above the center rate.'],
@@ -15,7 +16,7 @@ G.DevPanel = (() => {
     ['contactDamage','Contact hit','Body collisions only. Capped at 45% of max HP per hit.'],
     ['contactGrace','Contact guard','Scales the 0.55s protection after contact, before Ward.']
   ]
-  let dock,badge,pill,panel,status,pause,copy,manual,timer,feedback
+  let dock,badge,pill,panel,status,pause,copy,manual,timer,feedback,exitButton,confirmTimer
   const rows={}
   function add(tag,parent,text,cls) {
     const el=document.createElement(tag)
@@ -76,6 +77,7 @@ G.DevPanel = (() => {
     pill.setAttribute('aria-expanded',String(!panel.hidden))
     clearInterval(timer)
     if(panel.hidden) {
+      cancelExit()
       dev.pause(false)
       manual.hidden=true
       pill.focus({preventScroll:true})
@@ -133,7 +135,21 @@ G.DevPanel = (() => {
     num.onblur=()=>{num.value=dev.values[key]}
     num.onkeydown=e=>{if(e.key==='Enter') num.blur()}
   }
+  function cancelExit() {
+    clearTimeout(confirmTimer)
+    confirmTimer=null
+    exitButton.textContent='Exit Dev Mode'
+    exitButton.classList.remove('confirm')
+  }
   function exit() {
+    if(!confirmTimer) {
+      exitButton.textContent='Confirm Exit?'
+      exitButton.classList.add('confirm')
+      confirmTimer=setTimeout(cancelExit,3500)
+      return
+    }
+    cancelExit()
+    clearTimeout(feedback)
     clearInterval(timer)
     window.removeEventListener('keydown',keydown)
     panel.remove()
@@ -170,7 +186,7 @@ G.DevPanel = (() => {
     pause.checked=true
     pause.onchange=refresh
     label.append('Pause while open')
-    button(header,'×','dev-close',toggle).setAttribute('aria-label','Close panel')
+    button(header,'Hide','dev-close',toggle).title='Hide panel and keep the DEV button'
     const list=add('div',panel,null,'dev-list')
     for(const item of fields) field(list,item)
     manual=add('textarea',panel)
@@ -181,7 +197,10 @@ G.DevPanel = (() => {
     button(footer,'Reset Defaults','dev-reset',()=>{dev.set(dev.defaults);render()})
     copy=button(footer,'Copy Settings JSON','dev-copy',copySettings)
     copy.setAttribute('aria-live','polite')
-    button(footer,'Exit Dev Mode','dev-exit',exit)
+    const leave=add('div',panel,null,'dev-leave')
+    add('span',leave,'Exiting removes the DEV button.')
+    exitButton=button(leave,'Exit Dev Mode','dev-exit',exit)
+    exitButton.setAttribute('aria-live','polite')
     window.addEventListener('keydown',keydown)
     refresh()
     render()

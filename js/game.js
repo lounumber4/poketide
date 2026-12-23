@@ -142,10 +142,9 @@ G.Game = (() => {
     if(st.time>=last+60) return finish()
     G.Chests.update(pl,st)
   }
-  function drop(d) {
-    const key=d.bonus?'w':'u'
+  function dropTrail(d) {
     if(d.prevX!=null && !G.Settings.get('reduceMotion')) {
-      const tint=G.U.TYPE_COLOR[key]
+      const tint=G.U.TYPE_COLOR[d.bonus?'w':'u']
       const trail=c.createLinearGradient(d.prevX,d.prevY,d.x,d.y)
       trail.addColorStop(0,tint+'00')
       trail.addColorStop(.78,tint)
@@ -154,11 +153,31 @@ G.Game = (() => {
       c.beginPath()
       c.moveTo(d.prevX,d.prevY); c.lineTo(d.x,d.y)
       c.strokeStyle=trail
-      c.lineWidth=9; c.globalAlpha=.32; c.stroke()
-      c.lineWidth=3; c.globalAlpha=1; c.stroke()
+      c.lineWidth=3; c.stroke()
+      c.lineWidth=8; c.globalAlpha*=.32; c.stroke()
       c.restore()
     }
-    G.VFX.draw(c,'shard',key,d.x,d.y,{scale:d.bonus?1.4:1,angle:Math.PI/2})
+  }
+  // Only this pass inherits Effect Opacity. The first equipped spell keeps
+  // its silhouette above supporting weapons, trails and cosmetic bursts.
+  function effects(x,y,w,h) {
+    const opacity=G.Settings.get('effectOpacity')
+    c.save()
+    c.globalAlpha=opacity*.45
+    G.World.ambient(c,w,h,st.time)
+    for(const d of st.drops) dropTrail(d)
+    for(const f of st.falls) G.BossEffects.shards(c,f)
+    if(active && G.FX.flash) {
+      c.fillStyle='rgba(255,212,97,'+G.FX.flash+')'
+      c.fillRect(x,y,w,h)
+    }
+    G.Combat.drawTrails(c)
+    G.FX.draw(c)
+    c.globalAlpha=opacity*.7
+    G.Combat.drawWeapon(c,false)
+    c.globalAlpha=opacity
+    G.Combat.drawWeapon(c,true)
+    c.restore()
   }
   function draw() {
     if(canvas.hidden || !pl) return
@@ -173,30 +192,28 @@ G.Game = (() => {
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
     G.BossEffects.ground(c,st,pl,x,y,w,h)
-    for(const d of st.drops) drop(d)
+    effects(x,y,w,h)
+    // Solid pickups and hazard artwork stay above even a full volley.
+    for(const d of st.drops) G.VFX.draw(c,'shard',d.bonus?'w':'u',d.x,d.y,{scale:d.bonus?1.4:1,angle:Math.PI/2})
     const cost=G.Chests.price(pl,st)
     G.Chests.draw(c,pl,cost,st.time)
     if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
     G.Hazards.ground(c)
+    G.FX.drawImpacts(c)
     for(const e of G.EnemyMgr.list) if(!e.dead || !st.victory || st.falls[0]?.age<.65) e.draw(c)
-    for(const f of st.falls) G.BossEffects.shards(c,f)
-    G.Combat.draw(c,st.victory ? .1 : st.falls.length ? .25 : st.spawnPace<1 ? .56 : 1)
-    G.FX.draw(c)
-    G.World.ambient(c,w,h,st.time)
-    if(active && G.FX.flash) {
-      c.fillStyle='rgba(255,212,97,'+G.FX.flash+')'
-      c.fillRect(x,y,w,h)
-    }
-    G.FX.drawLabels(c)
+    pl.draw(c)
+    if(pl.snag) G.HazardArt.bind(c,pl)
     G.UI.hud()
     G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
     G.BossEffects.banner(c,st,pl,w,h)
-    // Keep danger boundaries above the celebration, spells and tall sprites.
+    // Critical boundaries and airborne threats get the last combat pass.
+    for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
+    G.Combat.drawDanger(c)
     G.Hazards.draw(c)
     G.BossCombat.draw(c)
-    pl.draw(c)
-    if(pl.snag) G.HazardArt.bind(c,pl)
     if(st.landing) G.BossCombat.warning(c,st.landing,st.time,pl)
+    G.Combat.drawHostileShots(c)
+    G.FX.drawLabels(c)
   }
   // Only the display clock dilates. Every system still receives the same
   // simulation delta, including movement, cooldowns and the landing timer.

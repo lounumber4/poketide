@@ -78,7 +78,7 @@ G.Enemy = class {
     for(let i=0;i<n;i++) {
       const angle=a+(i-(n-1)/2)*.32
       G.Projectiles.spawn({x:this.x,y:this.y,friendly:false,vx:155*Math.cos(angle),
-        vy:155*Math.sin(angle),r:7,life:3,color:'#ff6064',dmg:this.damage*.8})
+        vy:155*Math.sin(angle),r:7,life:3,color:G.Danger.crimson,dmg:this.damage*.8})
     }
   }
   special(pl,d,a) {
@@ -131,6 +131,9 @@ G.Enemy = class {
     if(far && d<155) speed=d<105?-speed*.6:0
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
+    // Scale the final steering velocity, including ranged backsteps and boss
+    // pursuit. Impulses and timed attacks keep their original paths and clocks.
+    speed*=G.DevMode.values.enemySpeed
     if(this.stun || this.wind>0) speed=0
     const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
     if((this.cool-=castDt)<=0 && d<(this.signature?390:320)){
@@ -182,11 +185,11 @@ G.Enemy = class {
     c.fillStyle='#ff9e99'
     c.fillRect(x,y,hp,2)
   }
+  drawWarning(c) {
+    const [vx,vy]=this.charge
+    G.Hazards.lane(c,this.x,this.y,Math.atan2(vy,vx),Math.hypot(vx,vy)*.55,this.r*2,1-this.wind/.75)
+  }
   draw(c) {
-    if(!this.dead && this.wind>0) {
-      const [vx,vy]=this.charge
-      G.Hazards.lane(c,this.x,this.y,Math.atan2(vy,vx),Math.hypot(vx,vy)*.55,this.r*2,1-this.wind/.75)
-    }
     G.Sprites.drawShadow(c,this.dex,this.x,this.y,this.scale)
     if(this.elite && !this.dead) {
       G.FXMarker(c,this.x,this.y,this.r+5,'#25132b')
@@ -196,7 +199,7 @@ G.Enemy = class {
     const rise=this.rise()
     this.anim.draw(c,this.x,this.y-rise,{flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
-    G.FXMarker(c,this.x,this.y,this.r,'#ea5566aa')
+    G.FXMarker(c,this.x,this.y,this.r,G.Danger.crimson)
     if(this.signature && this.age>=.48) G.BossCombat.health(c,this)
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
     if(this.elite) {

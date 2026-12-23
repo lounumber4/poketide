@@ -1,9 +1,20 @@
+// A solid dark keyline keeps hostile edges visible on both light and dark terrain.
+G.Danger = Object.freeze({
+  crimson:'#ff3b4f', amber:'#ffb020', violet:'#c84bff', ink:'#180b21', light:'#fff5cf',
+  outline(c,color=this.amber,width=3) {
+    c.lineJoin='round'
+    c.strokeStyle=this.ink; c.lineWidth=width+4; c.stroke()
+    c.strokeStyle=color; c.lineWidth=width; c.stroke()
+  }
+})
+
 /* Procedural pixel-art attack sprites. Generate flame, droplet, bubble, leaf, beam and other shapes at art resolution, colored by type palettes. Shared pixel scale and dark outlines keep them consistent with entity sprites. draw accepts angle, scale, frame and alpha. */
 G.VFX = (() => {
   const PX = G.Sprites.PX;
 
   const PAL = Object.fromEntries(G.Colors.map(({id, palette:p}) =>
     [id.toLowerCase(), [p.dark, p.secondary, p.primary, p.accent, "#ffffff"]]));
+  PAL.hostile = [G.Danger.ink, '#8c142c', G.Danger.crimson, G.Danger.amber, G.Danger.light];
   const IDX = { o: 0, d: 1, m: 2, l: 3, w: 4 };
   const H = (a, b, c) => G.U.hash(a, b, c);
 

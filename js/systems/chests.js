@@ -361,6 +361,12 @@ G.Chests = (() => {
     const beside=badgeLeft-mx,above=badgeTop-my
     const clear=(x,y)=>x<=beside || y<=above
     const px=pl.x-camX,py=pl.y-camY
+    // The compass can share an edge with a boss, especially in portrait.
+    // Slide along that edge to leave the world health bar and title clear.
+    const bosses=G.EnemyMgr.list.filter(e=>e.signature && !e.dead)
+    const overBoss=(x,y)=>bosses.some(e=>
+      Math.abs(x+camX-e.x)<Math.max(110,e.r*1.2)+48*scale &&
+      Math.abs(y+camY-e.y-e.r-22)<24+48*scale)
     c.save()
     c.resetTransform()
     const placed=[]
@@ -381,12 +387,15 @@ G.Chests = (() => {
         else y=above
       }
       const first=placed[0]
-      if(first && Math.abs(first.x-x)<94*scale && Math.abs(first.y-y)<85*scale) {
-        const vertical=[[x,first.y+95*scale],[x,first.y-95*scale]]
-        const step=(first.x>w/2?-100:100)*scale
-        const horizontal=[[first.x+step,y],[first.x-step,y]]
+      const stacked=(u,v)=>first && Math.abs(first.x-u)<94*scale && Math.abs(first.y-v)<85*scale
+      if(stacked(x,y) || overBoss(x,y)) {
+        const base=stacked(x,y)?first:{x,y}
+        const vertical=[[x,base.y+95*scale],[x,base.y-95*scale]]
+        const step=(base.x>w/2?-100:100)*scale
+        const horizontal=[[base.x+step,y],[base.x-step,y]]
         const options=x===mx || x===w-mx?vertical.concat(horizontal):horizontal.concat(vertical)
-        const free=options.find(([u,v])=>u>=mx && u<=w-mx && v>=top && v<=h-my && clear(u,v))
+        const free=options.find(([u,v])=>u>=mx && u<=w-mx && v>=top && v<=h-my &&
+          clear(u,v) && !stacked(u,v) && !overBoss(u,v))
         if(!free) continue
         x=free[0]; y=free[1]
       }

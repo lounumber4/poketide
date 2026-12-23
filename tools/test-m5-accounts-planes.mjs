@@ -238,7 +238,7 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   await submit('legacy@example.test',true)
   const legacy=api.save('legacy@example.test')
   assert.deepEqual(legacy.bestDepthByPlane,{plains:7,tides:0,bog:0,peaks:0,wilds:0})
-  assert.deepEqual(legacy.settings,{sound:true,reduceMotion:false,sfxVolume:1,musicVolume:0})
+  assert.deepEqual(legacy.settings,{sound:true,reduceMotion:false,sfxVolume:1,musicVolume:0,effectOpacity:.8})
   assert.deepEqual(legacy.owned,[])
   assert.deepEqual(legacy.claimed,[])
   assert.equal(legacy.levels.hp,1)

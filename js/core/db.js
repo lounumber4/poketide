@@ -4,7 +4,7 @@ G.DB = (() => {
     owned:[],foil:[],shards:120,levels:{},itemsUnlocked:{},archive:[],best:{},
     bestDepthByPlane:{plains:0,tides:0,bog:0,peaks:0,wilds:0},
     stats:{},pity:{},claimed:[],
-    settings:{sound:true,reduceMotion:false,sfxVolume:.75,musicVolume:.45}
+    settings:{sound:true,reduceMotion:false,sfxVolume:.75,musicVolume:.45,effectOpacity:.8}
   })
   const object=v=>v && typeof v==='object' && !Array.isArray(v)
   function normalize(target) {
@@ -24,6 +24,8 @@ G.DB = (() => {
       if(typeof settings[k]!=='boolean') settings[k]=base.settings[k]
     for(const k of ['sfxVolume','musicVolume'])
       settings[k]=Number.isFinite(settings[k])?G.U.clamp(settings[k],0,1):0
+    settings.effectOpacity=Number.isFinite(settings.effectOpacity)?
+      G.U.clamp(settings.effectOpacity,.1,1):base.settings.effectOpacity
     return target
   }
   function hasProgress(obj) {

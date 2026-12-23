@@ -4,7 +4,7 @@ G.DevMode = (() => {
   const sessionKey='manatide_dev_mode_session', presetKey='manatide_dev_tuning_v1'
   const localExit='manatide_dev_local_exit'
   const local=typeof location!=='undefined' && ['localhost','127.0.0.1'].includes(location.hostname)
-  const defaults=Object.freeze({enemyXp:1,enemyHp:1,enemyDamage:1,bossRate:1,bossXp:1,
+  const defaults=Object.freeze({enemyXp:1,enemyHp:1,enemyDamage:1,enemySpeed:1,bossRate:1,bossXp:1,
     bossDamage:1,playerSpeed:1,depthStats:1,depthXp:1,spawnGrowth:1,gapDamage:1,contactDamage:1,contactGrace:1})
   const values={...defaults}
   let enabled=false,sandbox=false,paused=false,saved=true

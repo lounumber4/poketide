@@ -189,7 +189,7 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   await ev(`G.Game.start(9,G.Regions.BY.plains);window.key=()=>window.dispatchEvent(
     new KeyboardEvent('keydown',{key:'\\x60',code:'Backquote'}));window.key()`)
   assert(await ev(`!G.Game.active && !document.querySelector('#dev-panel').hidden &&
-    document.querySelectorAll('#dev-panel input[type="number"]').length===13`))
+    document.querySelectorAll('#dev-panel input[type="number"]').length===14`))
   await ev(`const num=document.querySelector('#dev-bossRate')
     num.value='6.125';num.dispatchEvent(new Event('input'))
     num.dispatchEvent(new KeyboardEvent('keydown',{bubbles:true,code:'Backquote'}))`)
@@ -209,7 +209,7 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   assert.deepEqual(await ev('window.fallback'),await ev('G.DevMode.values'))
   assert.equal(await ev('document.querySelector("#dev-copy").textContent'),'Copied!')
   await click('dev-reset')
-  assert(await ev('Object.values(G.DevMode.values).length===13 && Object.values(G.DevMode.values).every(n=>n===1)'))
+  assert(await ev('Object.values(G.DevMode.values).length===14 && Object.values(G.DevMode.values).every(n=>n===1)'))
   await ev('window.key()')
   assert(await ev('G.Game.active'))
   await ev('G.UI.pause();window.key();window.key()')
@@ -218,6 +218,8 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   await ev(`const slider=document.querySelector('#dev-playerSpeed-slider')
     slider.value='1.35';slider.dispatchEvent(new Event('input'))`)
   assert.equal(await ev("JSON.parse(localStorage.manatide_dev_tuning_v1).playerSpeed"),1.35)
+  await click('dev-exit')
+  assert(await ev("G.DevMode.enabled && document.querySelector('#dev-exit').textContent==='Confirm Exit?'"))
   await click('dev-exit')
   assert(await ev(`G.Game.active && !G.DevMode.enabled && G.Game.st.devSandbox &&
     !sessionStorage.getItem('manatide_dev_mode_session') && !document.querySelector('#dev-panel')`))

@@ -7,7 +7,7 @@ G.Hazards = (() => {
     r:{name:'Cinderfall',color:'#ff7847',life:1.2},
     g:{name:'Briar Snare',color:'#76ea8d',life:1,snag:.65,speed:.28,pull:0}
   }
-  const hostile={name:'Danger',color:'#ff796a'}
+  const hostile={name:'Danger',color:G.Danger.crimson}
   let anchor,campTime,nextSurge,ambient,nextDodge
   function resetAnchor(pl) {
     anchor={x:pl.x,y:pl.y}
@@ -32,7 +32,7 @@ G.Hazards = (() => {
       z.elapsed=0
       aftermath.push(z)
     } else {
-      G.FX.ring(x,y,6,r,theme.color,.32,5)
+      G.FX.impact.ring(x,y,6,r,theme.color,.32,5)
       G.FX.sparks(x,y,theme.color,16,r*3.4)
     }
     G.FX.shake(1.4,dx,dy)
@@ -145,18 +145,19 @@ G.Hazards = (() => {
   }
 
   function lane(c,x,y,a,length,width,k) {
+    const {crimson,light}=G.Danger,r=width/2
     c.save()
     c.translate(x,y); c.rotate(a)
-    c.fillStyle='#260d19aa'; c.fillRect(0,-width/2-2,length,width+4)
-    c.fillStyle='#ff604755'; c.fillRect(0,-width/2,length*k,width)
-    c.strokeStyle='#ff8e64'; c.lineWidth=2
-    c.strokeRect(0,-width/2,length,width)
-    c.strokeStyle='#fff6ce'
+    c.beginPath(); c.roundRect(-r,-r,length+width,width,r)
+    c.fillStyle=crimson+'36'; c.fill()
+    G.Danger.outline(c)
+    c.clip()
+    c.fillStyle=crimson+'55'; c.fillRect(-r,-r,(length+width)*k,width)
     c.beginPath()
     for(let i=length-10;i>0;i-=40) {
       c.moveTo(i-6,-5); c.lineTo(i,0); c.lineTo(i-6,5)
     }
-    c.stroke()
+    G.Danger.outline(c,light,2)
     c.restore()
   }
   function ground(c) {

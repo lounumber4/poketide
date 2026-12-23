@@ -5,6 +5,7 @@ G.Combat = (() => {
   const angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)
   const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
   const color=m=>G.U.TYPE_COLOR[m.type]
+  const main=m=>m.id===G.Game.player.moves[0]?.id
   const tint={crit:'#ffed82',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
   function hit(pl,e,m,k=1) {
     if(e.dead) return
@@ -40,7 +41,7 @@ G.Combat = (() => {
     const steal=m.kind==='dash'?pl.mods.keywords.lifesteal||0:s.lifesteal
     pl.bank=Math.min(pl.maxHp*.08,pl.bank+steal*dealt)
     const textY=e.boss||e.dead?e.y-e.bodyH:e.barY()-5
-    G.FX.dmgText(e.x,textY,Math.ceil(dealt),crit?tint.crit:'#fff5de',e)
+    G.FX.dmgText(e.x,textY,Math.ceil(dealt),crit?tint.crit:'#fff5de',e,crit)
     if(!e.dead || crit) G.FX.sparks(e.x,e.y-e.bodyH*.5,color(m),crit?13:5,crit?240:130)
     G.Audio.hit(m.type,crit)
     if(proc) {
@@ -74,6 +75,7 @@ G.Combat = (() => {
   }
   function cast(pl,m,target) {
     const a=target?angle(pl,target):0,r=m.radius,col=color(m)
+    const weapon=G.FX.weapon(main(m))
     G.FX.castRing(pl.x,pl.y,col)
     G.Audio.cast(m.type)
     switch(m.kind) {
@@ -87,7 +89,7 @@ G.Combat = (() => {
           if(m.kind==='dash' && !pl.hover && !G.World.floor(x,y)) break
           q.x=x; q.y=y
         }
-        G.FX.line(pl.x,pl.y-16,q.x,q.y-16,col,m.width,G.Game.st.spawnPace<1 ? .5 : 1)
+        weapon.line(pl.x,pl.y-16,q.x,q.y-16,col,m.width)
         for(const e of near(pl,r+m.width)) if(segment(pl,q,e,m.width)) hit(pl,e,m)
         if(m.kind==='dash') {pl.x=q.x; pl.y=q.y; pl.invuln=Math.max(pl.invuln,.28)}
         break
@@ -96,7 +98,7 @@ G.Combat = (() => {
         const struck=new Set()
         let from=pl,to=target
         while(to && struck.size<m.count) {
-          G.FX.line(from.x,from.y-18,to.x,to.y-18,col,8)
+          weapon.line(from.x,from.y-18,to.x,to.y-18,col,8)
           hit(pl,to,m,.85**struck.size)
           struck.add(to)
           from=to
@@ -108,11 +110,11 @@ G.Combat = (() => {
         for(const e of near(pl,r)){
           if(m.kind==='aura'||Math.cos(angle(pl,e)-a)>=Math.cos(Math.min(TAU,m.arc)/2)) hit(pl,e,m)
         }
-        G.FX.ring(pl.x,pl.y,8,r,col)
+        weapon.ring(pl.x,pl.y,8,r,col)
         break
       case 'buff':
         pl.guard(m)
-        G.FX.ring(pl.x,pl.y,50,18,col)
+        weapon.ring(pl.x,pl.y,50,18,col)
         break
       case 'mine': case 'meteor': case 'trail': case 'turret': {
         const meteor=m.kind==='meteor'
@@ -127,7 +129,7 @@ G.Combat = (() => {
       }
     }
   }
-  function danger(x,y,r,dmg,origin) {fields.push({x,y,r,dmg,origin,life:.85,age:0})}
+  function danger(x,y,r,dmg,origin) {fields.push({x,y,r,dmg,origin,wind:.85,life:.85,age:0})}
   function tickFields(pl,dt) {
     for(let i=fields.length-1;i>=0;i--){
       const f=fields[i],m=f.m
@@ -136,8 +138,8 @@ G.Combat = (() => {
       if(!m) {
         if(f.life<=0){
           if(f.origin?segment(f.origin,f,pl,f.r):distance(pl,f)<f.r+pl.r) pl.hurt(f.dmg,null,f.origin||f)
-          if(f.origin) G.FX.line(f.origin.x,f.origin.y,f.x,f.y,'#ff654d',f.r)
-          else G.FX.ring(f.x,f.y,5,f.r,'#fe6452')
+          if(f.origin) G.FX.impact.line(f.origin.x,f.origin.y,f.x,f.y,G.Danger.crimson,f.r)
+          else G.FX.impact.ring(f.x,f.y,5,f.r,G.Danger.crimson)
         }
       } else if(m.kind==='turret') {
         const target=nearest(f,m.range)
@@ -146,7 +148,7 @@ G.Combat = (() => {
         if(f.age>=f.next){ for(const e of near(f,m.radius)) hit(pl,e,m); f.next+=.45 }
       } else if((m.kind==='meteor' && f.life<=0) || (m.kind==='mine' && f.age>.3 && near(f,18).length)) {
         for(const e of near(f,m.radius)) hit(pl,e,m)
-        G.FX.ring(f.x,f.y,6,m.radius,color(m))
+        G.FX.weapon(main(m)).ring(f.x,f.y,6,m.radius,color(m))
         f.life=0
       }
       if(f.life<=0) fields.splice(i,1)
@@ -199,19 +201,51 @@ G.Combat = (() => {
       }
     }
   }
-  function draw(c,friendlyAlpha=1) {
-    for(const f of fields){
-      if(f.origin) {
-        G.Hazards.lane(c,f.origin.x,f.origin.y,angle(f.origin,f),distance(f.origin,f),f.r,f.age/.85)
-      } else G.FXMarker(c,f.x,f.y,f.m?.kind==='mine'?12:f.m?.radius||f.r||16,f.m?color(f.m):'#ff5f67')
-      if(f.m) G.VFX.draw(c,f.m.kind==='meteor'?'rock':'star',f.m.type,f.x,f.y-(f.m.kind==='meteor'?f.life*180:10))
-    }
-    for(const p of G.Projectiles.all()) {
-      const key=p.m?.type||p.boss?.types[0]||'r'
-      G.VFX.draw(c,({w:'star',u:'drop',b:'shadow',r:'fire',g:'leaf',c:'shard'})[key],key,p.x,p.y-14,
-        {scale:p.r/8,angle:Math.atan2(p.vy,p.vx),frame:Math.floor(p.t*10),alpha:p.friendly?friendlyAlpha:1})
-      if(!p.friendly) G.FXMarker(c,p.x,p.y-14,p.r+3,'#ff6363')
+  function drawTrails(c) {
+    for(const f of fields) if(f.m?.kind==='trail') {
+      G.FXMarker(c,f.x,f.y,f.m.radius,color(f.m))
+      G.VFX.draw(c,'star',f.m.type,f.x,f.y-10)
     }
   }
-  return {tick,draw,danger,segment,clear:()=>fields.length=0}
+  function drawWeapon(c,primary) {
+    for(const {m,x,y,life} of fields) {
+      if(!m || m.kind==='trail' || main(m)!==primary) continue
+      G.FXMarker(c,x,y,m.kind==='mine'?12:m.radius||16,color(m))
+      G.VFX.draw(c,m.kind==='meteor'?'rock':'star',m.type,x,y-(m.kind==='meteor'?life*180:10))
+    }
+    for(const p of G.Projectiles.all()) {
+      if(!p.friendly || main(p.m)!==primary) continue
+      const key=p.m.type
+      G.VFX.draw(c,({w:'star',u:'drop',b:'shadow',r:'fire',g:'leaf',c:'shard'})[key],key,p.x,p.y-14,
+        {scale:p.r/8,angle:Math.atan2(p.vy,p.vx),frame:Math.floor(p.t*10)})
+    }
+    G.FX.drawWeapon(c,primary)
+  }
+  function drawDanger(c) {
+    for(const f of fields) if(!f.m) {
+      if(f.origin) {
+        G.Hazards.lane(c,f.origin.x,f.origin.y,angle(f.origin,f),distance(f.origin,f),f.r,f.age/f.wind)
+      } else G.HazardArt.rim(c,f)
+    }
+  }
+  function drawHostileShots(c) {
+    // Keep the bright core at the collision point, even on a curving volley.
+    const {ink,crimson,light}=G.Danger
+    for(const p of G.Projectiles.all()) if(!p.friendly) {
+      c.save()
+      c.translate(Math.round(p.x),Math.round(p.y))
+      if(!p.gravity) {
+        c.rotate(Math.atan2(p.vy,p.vx))
+        c.beginPath(); c.moveTo(0,-p.r); c.lineTo(-p.r*2.6,0); c.lineTo(0,p.r)
+        c.strokeStyle=ink; c.lineWidth=4; c.stroke()
+        c.fillStyle=crimson; c.fill()
+      }
+      c.beginPath(); c.arc(0,0,p.r,0,TAU)
+      c.fillStyle=crimson; c.fill()
+      G.Danger.outline(c,G.Danger.amber,2)
+      c.fillStyle=light; c.fillRect(-2,-2,4,4)
+      c.restore()
+    }
+  }
+  return {tick,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,clear:()=>fields.length=0}
 })()

@@ -6,7 +6,7 @@ G.World = (() => {
     plane=p
     biome=G.Tiles.REGION_BIOMES[p.id]
     seed=mapSeed
-    particles=Array.from({length:64},(_,i)=>({
+    particles=Array.from({length:40},(_,i)=>({
       kind:p.ambient[i%3?0:1],x:G.U.hash(i,1,seed),y:G.U.hash(i,2,seed),
       speed:G.U.hash(i,3,seed)+.6,phase:G.U.hash(i,4,seed)*Math.PI*2
     }))
@@ -72,22 +72,23 @@ G.World = (() => {
     if(G.Settings.get('reduceMotion')) return
     c.save()
     c.resetTransform()
+    const alpha=c.globalAlpha
     for(const p of particles){
       const t=time*p.speed+p.phase,pulse=.5+.5*Math.sin(t*2)
       const rising=p.kind==='embers'||p.kind==='spores',falling=['petals','leaves','ash'].includes(p.kind)
       const vx=falling?25:p.kind==='motes'?14:p.kind==='ripples'?0:6
       const x=wrap(p.x*w+vx*t+(vx?Math.sin(t)*8:0),w)
       const y=wrap(p.y*h+(rising?-22:falling?14:0)*t+Math.cos(t)*4,h)
-      c.globalAlpha=.26+.42*pulse
+      c.globalAlpha=alpha*(.26+.42*pulse)
       switch(p.kind){
         case 'wisps': case 'spray':
           c.fillStyle=p.kind==='wisps'?'#c986ff':'#abebff'
-          c.globalAlpha=.035+.05*pulse
+          c.globalAlpha=alpha*(.035+.05*pulse)
           for(let j=-1;j<=1;j++) c.fillRect(x-24+j*8,y+4*j,48-j*6,5)
           break
         case 'ripples': {
           const k=(t*.37)%1
-          c.globalAlpha=.38*(1-k)
+          c.globalAlpha=alpha*.38*(1-k)
           c.lineWidth=1.5; c.strokeStyle='#a6f9ff'
           c.beginPath(); c.ellipse(x,y,22*k,9*k,0,0,Math.PI*2); c.stroke()
           break

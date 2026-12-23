@@ -472,19 +472,29 @@ G.UI = (() => {
       show()
     }
     toggle('sound','Master sound')
-    for(const [key,name] of [['sfxVolume','SFX volume'],['musicVolume','Music volume']]){
+    for(const [key,name] of [['sfxVolume','SFX volume'],['musicVolume','Music volume'],['effectOpacity','Effect Opacity']]){
+      const opacity=key==='effectOpacity'
       const label=element('label',group,name)
       const range=element('input',label)
       range.id=key
       range.type='range'
-      range.min=0;range.max=100
+      range.min=opacity?10:0;range.max=100
       range.value=Math.round(G.Settings.get(key)*100)
       const value=element('output',label,range.value+'%')
+      range.setAttribute('aria-label',name)
+      range.setAttribute('aria-valuetext',value.value)
       range.oninput=()=>{
         G.Settings.set(key,range.value/100)
         value.value=range.value+'%'
+        range.setAttribute('aria-valuetext',value.value)
       }
       range.onchange=()=>G.Audio.ui('click')
+      if(opacity) {
+        const hint=element('div',group,'Enemy attacks and danger zones stay fully visible.','effect-hint')
+        hint.id='effect-hint'
+        range.setAttribute('aria-describedby',hint.id)
+        element('span',hint,'Adjust during play with [ and ].')
+      }
     }
     toggle('reduceMotion','Reduce motion')
   }
@@ -675,6 +685,17 @@ G.UI = (() => {
     if(n<=9) element('kbd',b,n)
   }
   window.addEventListener('keydown',e=>{
+    if(game.active && (e.key==='[' || e.key===']') && !e.ctrlKey && !e.altKey && !e.metaKey &&
+       !e.target.matches?.('input,textarea,[contenteditable]') && !credits.open) {
+      e.preventDefault()
+      const percent=Math.round(G.Settings.get('effectOpacity')*100)+(e.key==='['?-5:5)
+      const next=G.Settings.set('effectOpacity',percent/100)
+      const toast=$('.effect-toast')||element('output',hud,null,'effect-toast')
+      toast.value='Effect Opacity · '+Math.round(next*100)+'%'
+      clearTimeout(toast.timer)
+      toast.timer=setTimeout(()=>toast.remove(),1100)
+      return
+    }
     if(!['levelup','relics'].includes(screen) || !/^[1-9]$/.test(e.key) || e.repeat ||
        e.ctrlKey || e.altKey || e.metaKey || credits.open) return
     main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()

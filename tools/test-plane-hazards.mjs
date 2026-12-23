@@ -222,7 +222,7 @@ function scenarios() {
     const zoner=new G.Enemy(G.getCreature(21),145,0,G.Enemies.TIERS[2])
     zoner.special(p,145,Math.PI)
     const z=h.zones[0]
-    check(!z.planeHazard && z.theme.name==='Danger' && z.theme.color==='#ff796a' && z.r===62,'zoner')
+    check(!z.planeHazard && z.theme.name==='Danger' && z.theme.color==='#ff3b4f' && z.r===62,'zoner')
     boundary(z)
     frames(78)
     check(p.hp<p.maxHp && !p.snag && !h.aftermath.length && !h.zones.length,'zoner aftermath')

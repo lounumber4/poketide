@@ -86,7 +86,7 @@ G.BossEffects = (() => {
     const e=focus(st,pl)||st.falls[0]?.boss
     if(!e) return
     const site=st.landing,k=site?1-G.BossCombat.remaining(site,st.time)/3:0
-    const t=reduced()?0:st.time,col=hue(e),final=e.slot===4
+    const t=reduced()?0:st.time,col=site?G.Danger.crimson:hue(e),final=e.slot===4
     c.save()
     const shade=c.createRadialGradient(pl.x,pl.y,55,pl.x,pl.y,Math.hypot(w,h)*.53)
     shade.addColorStop(0,'#0c07242b')
@@ -120,11 +120,14 @@ G.BossEffects = (() => {
     }
     for(const b of G.EnemyMgr.list) if(b.exposed && !b.dead) impact(c,b)
     if(site || final || e.phase===2) {
-      for(let i=0;i<(final?76:42);i++) {
+      c.save()
+      c.globalAlpha=G.Settings.get('effectOpacity')*.45
+      for(let i=0;i<(final?32:20);i++) {
         const u=x+(i*173.6)%w,v=y+h-((i*361+t*(23+i%7*10))%h)
         if(i%8===0) gem(c,u,v,4,col)
         else rect(c,u,v,3,3+i%6,col+'99')
       }
+      c.restore()
     }
     if(site) {
       c.translate(site.x,site.y)
@@ -178,7 +181,7 @@ G.BossEffects = (() => {
   const glyphs={10:'leaf',11:'star',17:'claw',24:'shard',30:'bolt',37:'shadow',43:'crescent',
     50:'fire',56:'wind',63:'rock',69:'jaws',113:'streak',114:'star'}
   function glyph(c,e,x,y,k,angle) {
-    G.VFX.draw(c,glyphs[e.dex],e.signature.color.toLowerCase(),x,y,
+    G.VFX.draw(c,glyphs[e.dex],'hostile',x,y,
       {scale:1+k*.48,angle,frame:reduced()?0:Math.floor(k*6)})
   }
   function impact(c,e) {
@@ -186,7 +189,7 @@ G.BossEffects = (() => {
     if(k<0 || k>=1 || reduced()) return
     c.save()
     c.globalAlpha=1-k
-    const col=e.phase===2?'#ff745a':e.accent
+    const col=G.Danger.crimson
     for(const m of e.figure.marks) {
       const dx=m.to?m.to.x-m.x:0,dy=m.to?m.to.y-m.y:0
       const count=m.to?Math.ceil(Math.hypot(dx,dy)/65):1
@@ -206,7 +209,7 @@ G.BossEffects = (() => {
     if(k>=1) return
     c.save()
     c.translate(e.x,e.y-e.bodyH*.46)
-    c.globalAlpha=clamp((1-k)*2.2)
+    c.globalAlpha*=clamp((1-k)*2.2)
     const radius=final?235:160
     glow(c,0,0,radius,light+'c0')
     if(!reduced()) {
@@ -217,7 +220,7 @@ G.BossEffects = (() => {
         rect(c,x-w,-h,2*w,h+45,col+'76')
         rect(c,x-2,-h,4,h+45,light)
       }
-      for(let i=0;i<(final?90:46);i++) {
+      for(let i=0;i<(final?36:22);i++) {
         const a=i*2.4,r=radius*(.3+1.5*k)*(.45+i%9/12)
         gem(c,Math.cos(a)*r,Math.sin(a)*r-90*k,4+i%8,i%3?gold:col)
       }
