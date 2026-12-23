@@ -15,6 +15,6 @@
     "test:smoke": "node tools/smoke-test.mjs",
     "test:m5": "node tools/test-m5-accounts-planes.mjs",
     "capture:m5": "node tools/capture-m5.mjs",
-    "test": "node tools/build-data.mjs --check && node tools/catalog-report.mjs && node tools/check-originality.mjs && node tools/check-originality.mjs --strings && node tools/check-sprites.mjs && node tools/check-facing.mjs && node tools/test-processor.mjs && node tools/verify.mjs && node tools/test-m3-balance.mjs && node tools/test-m3-pass2.mjs && node tools/test-m4-movement-chests.mjs && node tools/test-m5-accounts-planes.mjs && node tools/test-boss-landing.mjs && node tools/test-plane-hazards.mjs && node tools/smoke-test.mjs"
+    "test": "node tools/build-data.mjs --check && node tools/catalog-report.mjs && node tools/check-originality.mjs && node tools/check-originality.mjs --strings && node tools/check-sprites.mjs && node tools/check-facing.mjs && node tools/test-processor.mjs && node tools/verify.mjs && node tools/test-m3-balance.mjs && node tools/test-m3-pass2.mjs && node tools/test-m4-movement-chests.mjs && node tools/test-m5-accounts-planes.mjs && node tools/test-boss-landing.mjs && node tools/test-plane-hazards.mjs && node tools/test-epic-bosses.mjs && node tools/smoke-test.mjs"
   }
 }

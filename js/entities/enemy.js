@@ -49,7 +49,7 @@ G.Enemy = class {
     this.flash=.09
     if(this.hp>0) {
       if(this.signature) G.BossCombat.shift(this,pl)
-      this.anim.play('Hurt')
+      else this.anim.play('Hurt')
       return dealt
     }
     this.die(color,true)
@@ -129,8 +129,10 @@ G.Enemy = class {
     let speed=this.speed*(this.slow?1-this.chill:1)
     if(far && d<155) speed=d<105?-speed*.6:0
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
+    else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
     if(this.stun || this.wind>0) speed=0
-    if((this.cool-=dt)<=0 && d<(this.signature?390:320)){
+    const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
+    if((this.cool-=castDt)<=0 && d<(this.signature?390:320)){
       this.cool=this.cast
       if(!this.signature && (this.role==='ranged'||this.role==='fan'))
         this.cool=G.U.clamp(this.cast*.72,2.3,3.2)
@@ -191,7 +193,7 @@ G.Enemy = class {
     }
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
     const rise=this.rise()
-    this.anim.draw(c,this.x,this.y-rise,{flash:this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
+    this.anim.draw(c,this.x,this.y-rise,{flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
     G.FXMarker(c,this.x,this.y,this.r,'#ea5566aa')
     if(this.signature && this.age>=.48) G.BossCombat.health(c,this)

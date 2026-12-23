@@ -424,7 +424,7 @@ fixed=undefined
 seed=12345
 {
   const p=start()
-  let first,shifted=false
+  let first,shifted=false,burst=false
   for(let frame=0;frame<60*260 && !game.st.over && !chests.length;frame++){
     const t=game.st.time
     game.tick(1/60,[Math.cos(t*1.7),Math.sin(t*1.7)])
@@ -434,12 +434,13 @@ seed=12345
     const e=G.EnemyMgr.list.find(x=>x.boss)
     if(e && !first) {first=e;assert.equal(e.phase,1)}
     if(e?.phase===2 && !e.dead) shifted=true
+    if(game.st.drops.some(d=>d.bonus)) burst=true
     finite(p,'x y hp maxHp level xp gold need dmgDealt')
   }
   assert(first && shifted && first.dead && chests.length===1,'first boss progression')
   assert.equal(chests[0],first.c.name)
   assert(offers>=7 && p.dex===p.chain[2] && p.kills>50)
-  assert(game.st.drops.some(d=>d.bonus))
+  assert(burst && !game.st.drops.some(d=>d.bonus),'bonus drops fly home before the chest')
   console.log('PASS progression | '+p.kills+' kills, level '+p.level+', '+first.c.name+' in '+first.age.toFixed(2)+' s, chest awarded')
 }
 for(const [i,slot] of slots.entries()){
@@ -460,6 +461,9 @@ for(const [i,slot] of slots.entries()){
   close(p.gold+p.earned,(50+20*i)/1.5)
   assert.equal(st.drops.filter(d=>d.bonus).length,11)
   close(st.drops.reduce((a,d)=>a+d.value,0),slot.xp*1.25)
+  assert.equal(st.falls.length,1)
+  assert.equal(chests.length,0)
+  for(let frame=0;frame<155 && !chests.length;frame++) game.tick(1/60,[0,0])
   assert.deepEqual(chests,[e.c.name]);assert.equal(won,undefined)
   for(const r of [0,.3,.7,.99]){
     const ids=G.RunItems.roll(p,3,{boost:2,minTier:2,rng:()=>r})

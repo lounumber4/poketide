@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="829c468fbbe7017d"
+self.contentVersion="662100e40506a8e7"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -845,6 +845,8 @@ self.gameFiles=[
   "js/hazards/art.js",
   "js/main.js",
   "js/systems/boss-combat.js",
+  "js/systems/boss-effects.js",
+  "js/systems/boss-encounter.js",
   "js/systems/chests.js",
   "js/systems/combat.js",
   "js/systems/economy.js",

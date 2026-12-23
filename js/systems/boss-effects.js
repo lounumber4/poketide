@@ -1,0 +1,322 @@
+// Presentation only. No gameplay RNG, wall clock or particles carried across runs.
+G.BossEffects = (() => {
+  const tau=Math.PI*2,gold='#ffcf69',light='#fff5c5',ink='#100c20'
+  const reduced=()=>G.Settings.get('reduceMotion')
+  const clamp=k=>G.U.clamp(k,0,1)
+  const hue=e=>e.exposed?'#8fffe7':e.phase===2?'#ff745a':e.slot===4?'#b499ff':e.accent
+  function focus(st,pl) {
+    if(st.landing) return st.landing
+    let best,score=Infinity
+    for(const e of G.EnemyMgr.list) if(e.signature && !e.dead) {
+      const d=e.age<2.6?e.age-3:G.U.dist(e.x,e.y,pl.x,pl.y)
+      if(d<score) {score=d;best=e}
+    }
+    return best
+  }
+  function rect(c,x,y,w,h,col) {
+    c.fillStyle=col
+    c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))
+  }
+  function gem(c,x,y,r,col) {
+    rect(c,x-r,y-r*.32,2*r,r*.64,col)
+    rect(c,x-r*.32,y-r,r*.64,2*r,col)
+    rect(c,x-r*.5,y-r*.5,r,r,col)
+    rect(c,x-r*.24,y-r*.24,r*.48,r*.48,light)
+  }
+  function glow(c,x,y,r,col) {
+    const g=c.createRadialGradient(x,y,0,x,y,r)
+    g.addColorStop(0,col);g.addColorStop(1,col.slice(0,7)+'00')
+    rect(c,x-r,y-r,r*2,r*2,g)
+  }
+  function arc(c,r,col,width=2,start=0,end=tau) {
+    c.beginPath();c.arc(0,0,r,start,end)
+    c.lineWidth=width;c.strokeStyle=col;c.stroke()
+  }
+  // An astrolabe of nested, counter-rotating stars.
+  function seal(c,r,t,col,n) {
+    c.save()
+    c.rotate(t)
+    arc(c,r,col)
+    arc(c,r-6,col,1)
+    c.beginPath()
+    for(let i=0;i<n;i++) {
+      c.rotate(tau/n)
+      c.moveTo(0,-r+6)
+      c.lineTo(Math.sin(tau*2/n)*(r-6),-Math.cos(tau*2/n)*(r-6))
+      rect(c,-2,-r-4,4,11,light)
+    }
+    c.strokeStyle=col;c.lineWidth=1.5;c.stroke()
+    c.rotate(-2*t)
+    for(let i=0;i<n;i++) {
+      c.rotate(tau/n)
+      arc(c,r+9,col,3,.07,tau/n-.07)
+      gem(c,r+10,0,6,col)
+    }
+    c.restore()
+  }
+  function tremor(st) {
+    if(!st.landing || reduced()) return 0
+    return (1-G.BossCombat.remaining(st.landing,st.time)/3)*2.6
+  }
+  // Frame the upper half of the sprite, while keeping movement centred
+  // on the player. Never chase a boss that has left the immediate fight.
+  function track(st,pl,dt) {
+    if(reduced()) {
+      st.panX=st.panY=0
+      return
+    }
+    const e=focus(st,pl)||st.falls[0]?.boss
+    let x=0,y=0
+    if(e) {
+      const dx=e.x-pl.x,dy=e.y-pl.y
+      if(st.landing) {
+        x=G.U.clamp(dx*.65,-125,125)
+        y=G.U.clamp(dy*.85,-130,115)
+      } else {
+        const k=clamp((560-Math.hypot(dx,dy))/200)
+        x=G.U.clamp(dx*.35,-95,95)*k
+        y=G.U.clamp((dy-e.bodyH*.55)*.52,-100,68)*k
+      }
+    }
+    const rate=st.landing?11:5
+    st.panX=G.U.damp(st.panX||0,x,rate,dt)
+    st.panY=G.U.damp(st.panY||0,y,rate,dt)
+  }
+  function ground(c,st,pl,x,y,w,h) {
+    const e=focus(st,pl)||st.falls[0]?.boss
+    if(!e) return
+    const site=st.landing,k=site?1-G.BossCombat.remaining(site,st.time)/3:0
+    const t=reduced()?0:st.time,col=hue(e),final=e.slot===4
+    c.save()
+    const shade=c.createRadialGradient(pl.x,pl.y,55,pl.x,pl.y,Math.hypot(w,h)*.53)
+    shade.addColorStop(0,'#0c07242b')
+    shade.addColorStop(.58,col+'19')
+    shade.addColorStop(1,'#060417de')
+    rect(c,x,y,w,h,shade)
+    rect(c,x,y,w,h,G.Colors.find(a=>a.id===st.plane.color).palette.dark+(site?'88':'48'))
+    c.globalAlpha=site ? .15+.5*k : final ? .32 : .18
+    rect(c,x,y,w,h,'#080318')
+    c.globalAlpha=1
+    for(const b of G.EnemyMgr.list) if(!b.dead && b.crater) {
+      const {x:u,y:v}=b.crater
+      if(u<x-240 || u>x+w+240 || v<y-240 || v>y+h+240) continue
+      c.save()
+      c.translate(u,v)
+      c.scale(1,.74)
+      glow(c,0,0,205,'#0c041bee')
+      c.beginPath()
+      for(let i=0;i<15;i++) {
+        c.rotate(2.41)
+        c.moveTo(0,26)
+        for(let j=1;j<=5;j++) {
+          const a=(i*37+j*53)%31-15,d=35+j*(21+i%4*6)
+          c.lineTo(a,d)
+          if(j===3) {c.lineTo(a+35,d+22);c.moveTo(a,d)}
+        }
+      }
+      c.strokeStyle=ink;c.lineWidth=7;c.stroke()
+      c.strokeStyle=hue(b)+(b.age<1?'ee':'85');c.lineWidth=2;c.stroke()
+      c.restore()
+    }
+    for(const b of G.EnemyMgr.list) if(b.exposed && !b.dead) impact(c,b)
+    if(site || final || e.phase===2) {
+      for(let i=0;i<(final?76:42);i++) {
+        const u=x+(i*173.6)%w,v=y+h-((i*361+t*(23+i%7*10))%h)
+        if(i%8===0) gem(c,u,v,4,col)
+        else rect(c,u,v,3,3+i%6,col+'99')
+      }
+    }
+    if(site) {
+      c.translate(site.x,site.y)
+      glow(c,0,0,238,col+'70')
+      seal(c,168,t*.45,col,12)
+      if(final) seal(c,214,-t*.33,gold,8)
+      for(let i=0;i<24;i++) {
+        const a=tau*i/24+t*.5,u=Math.cos(a)*137,v=Math.sin(a)*137
+        const length=(35+92*k)*(1+.32*Math.sin(2*t+i))*(final?1.6:1)
+        rect(c,u,v-length,4,length,col+'44')
+        gem(c,u,v-length,5,col)
+      }
+    }
+    c.restore()
+  }
+  function aura(c,e) {
+    const rage=e.phase===2,col=hue(e),r=e.r,t=reduced()?0:e.age
+    c.save()
+    c.translate(e.x,e.y)
+    const surge=rage?clamp(1-(e.age-e.rageAt)/1.2):clamp(1-e.age/1.15)
+    const casting=e.figure && !e.exposed
+    if(rage || surge || casting || e.slot===4) {
+      c.save()
+      c.translate(0,-e.bodyH*.53)
+      const size=e.slot===4?155:122
+      glow(c,0,0,size*1.6,col+(rage?'b0':'73'))
+      c.globalAlpha=surge || casting ? .69 : .45
+      seal(c,size,t*.36,col,e.slot===4?12:8)
+      if(e.slot===4) seal(c,size+24,-t*.23,light,6)
+      if(surge && !reduced()) {
+        c.globalAlpha=surge*.65
+        for(let i=0;i<16;i++) {
+          c.rotate(tau/16)
+          rect(c,-2,48,4,size*(2-surge),col)
+        }
+      }
+      c.restore()
+    }
+    if(e.flash>0 && !reduced()) glow(c,0,-40,96,'#ffeba852')
+    c.scale(1,.6)
+    arc(c,r+9,ink,6);arc(c,r+9,col,3)
+    if(rage || casting || e.exposed) {
+      arc(c,r+17,col,2)
+      for(let i=0;i<12;i++) {
+        const a=t+i*tau/12
+        gem(c,Math.cos(a)*(r+17),Math.sin(a)*(r+17),7,col)
+      }
+    }
+    c.restore()
+  }
+  const glyphs={10:'leaf',11:'star',17:'claw',24:'shard',30:'bolt',37:'shadow',43:'crescent',
+    50:'fire',56:'wind',63:'rock',69:'jaws',113:'streak',114:'star'}
+  function glyph(c,e,x,y,k,angle) {
+    G.VFX.draw(c,glyphs[e.dex],e.signature.color.toLowerCase(),x,y,
+      {scale:1+k*.48,angle,frame:reduced()?0:Math.floor(k*6)})
+  }
+  function impact(c,e) {
+    const k=(e.age-e.figure.at)/.48
+    if(k<0 || k>=1 || reduced()) return
+    c.save()
+    c.globalAlpha=1-k
+    const col=e.phase===2?'#ff745a':e.accent
+    for(const m of e.figure.marks) {
+      const dx=m.to?m.to.x-m.x:0,dy=m.to?m.to.y-m.y:0
+      const count=m.to?Math.ceil(Math.hypot(dx,dy)/65):1
+      for(let i=0;i<count;i++) {
+        const x=m.x+dx*(i+.5)/count,y=m.y+dy*(i+.5)/count
+        const h=32+60*Math.sin(k*Math.PI)
+        rect(c,x-7,y-h,14,h,col+'70')
+        rect(c,x-2,y-h,4,h,light)
+        glyph(c,e,x,y-h,1,-tau/4)
+      }
+    }
+    c.restore()
+  }
+  function shards(c,f) {
+    const e=f.boss,col=hue(e),final=e.slot===4
+    const t=f.age,k=clamp(t/(final?1.85:1.32))
+    if(k>=1) return
+    c.save()
+    c.translate(e.x,e.y-e.bodyH*.46)
+    c.globalAlpha=clamp((1-k)*2.2)
+    const radius=final?235:160
+    glow(c,0,0,radius,light+'c0')
+    if(!reduced()) {
+      const beams=final?11:5
+      for(let i=0;i<beams;i++) {
+        const x=(i-(beams-1)/2)*24,w=i%2?6:13
+        const h=radius*(2+Math.cos(i*2.6))*(1-k)
+        rect(c,x-w,-h,2*w,h+45,col+'76')
+        rect(c,x-2,-h,4,h+45,light)
+      }
+      for(let i=0;i<(final?90:46);i++) {
+        const a=i*2.4,r=radius*(.3+1.5*k)*(.45+i%9/12)
+        gem(c,Math.cos(a)*r,Math.sin(a)*r-90*k,4+i%8,i%3?gold:col)
+      }
+    }
+    c.restore()
+  }
+  // Shared pixel chest. Lift the lid during the in-world victory beat,
+  // then keep the opened chest above the choices while the world is paused.
+  function chest(c,k) {
+    c.save()
+    glow(c,0,-3,26,'#ffd6579c')
+    for(const s of [-1,1]) {
+      c.save();c.scale(s,1)
+      for(let i=0;i<4;i++) {
+        rect(c,14+i*2,-4-i*3,11-i,4,ink)
+        rect(c,14+i*2,-4-i*3,10-i,2,i%2?gold:light)
+      }
+      gem(c,24,-18,2,gold)
+      c.restore()
+    }
+    rect(c,-16,-4,32,16,ink)
+    rect(c,-14,-3,28,13,'#b35335')
+    rect(c,-14,1,28,6,'#642443')
+    for(const x of [-14,-9,6,11]) {
+      rect(c,x,-3,3,13,gold);rect(c,x,0,1,8,light)
+    }
+    rect(c,-14,-4,28,2,light)
+    rect(c,-14,8,28,2,gold)
+    const lid=-13-7*k
+    rect(c,-14,lid,28,4,ink);rect(c,-16,lid+3,32,7,ink)
+    rect(c,-13,lid+1,26,2,light);rect(c,-14,lid+3,28,5,'#c06137')
+    for(const x of [-13,-9,6,10]) rect(c,x,lid+2,3,6,gold)
+    rect(c,-13,lid+7,26,2,gold)
+    if(k>.1) {
+      rect(c,-13,-4-k*6,26,k*6,light)
+      glow(c,0,-7,16,'#fff9d5')
+      gem(c,0,-4-k*9,5,'#65dfff')
+    }
+    rect(c,-5,-4,10,9,ink)
+    rect(c,-4,-4,8,8,gold)
+    gem(c,0,0,3,'#2a8cc7')
+    c.restore()
+  }
+  function banner(c,st,pl,w,h) {
+    const fall=st.falls[0],e=fall?.boss||focus(st,pl)
+    if(!e || st.landing) return
+    const rage=!fall && e.phase===2
+    const age=fall?fall.age:rage?e.age-e.rageAt:e.age
+    const duration=fall?fall.duration:rage?1.5:1.85
+    if(age>=duration) return
+    // A boss below the player can fill the entire lower third with a wave.
+    // In that case the HUD announces rage in the attack ribbon instead.
+    if(rage && e.rageAbove) return
+    const small=innerHeight<520
+    const line=fall?'DEFEATED':rage?'PHASE II   •   ENRAGED':e.signature.name
+    const accent=fall?gold:hue(e)
+    c.save();c.resetTransform()
+    const scale=Math.min(w/564,small?1.02:1.22)
+    const bottom=innerWidth<580?134:small?10:18
+    const y=h-bottom*h/innerHeight-53*scale
+    c.translate(Math.round(w/2),Math.round(y))
+    c.scale(scale,scale)
+    c.globalAlpha=clamp(Math.min((duration-age)*4,fall?(age-.2)*6:age*8+.2))
+    const bg=c.createLinearGradient(-280,0,280,0)
+    for(const [pos,color] of [[0,ink+'00'],[.14,ink+'d9'],[.5,ink+'fa'],[.86,ink+'d9'],[1,ink+'00']])
+      bg.addColorStop(pos,color)
+    rect(c,-280,-42,560,87,bg)
+    const width=reduced()?224:116+108*clamp(age*3.4)
+    for(const side of [-1,1]) {
+      c.save();c.scale(side,1)
+      for(const y of [-42,44]) {
+        rect(c,0,y,width,2,gold)
+        rect(c,width-60,y+4,58,1,accent)
+        gem(c,width+6,y+1,6,light)
+        gem(c,width+20,y+1,3,gold)
+      }
+      for(let i=0;i<4;i++) rect(c,9+i*6,-48-i*2,38-i*6,3,i%2?gold:light)
+      c.restore()
+    }
+    if(fall) {
+      c.save()
+      c.translate(0,-57)
+      c.scale(1.36,1.36)
+      chest(c,reduced()?1:clamp((age-.54)*3.2))
+      c.restore()
+    } else {
+      glow(c,0,-45,32,accent+'77')
+      gem(c,0,-45,13,gold)
+      gem(c,0,-45,7,accent)
+    }
+    c.textAlign='center'
+    c.lineJoin='round';c.strokeStyle=ink;c.lineWidth=5
+    function label(text,y,font,color) {
+      c.font=font
+      c.strokeText(text,0,y,502);c.fillStyle=color;c.fillText(text,0,y,502)
+    }
+    label(e.c.name.toUpperCase(),1,'700 36px Pixel',light)
+    label(line,31,fall||rage?'700 25px Pixel':'800 21px Text',accent)
+    c.restore()
+  }
+  return {ground,aura,banner,shards,focus,hue,chest,tremor,track,glyph}
+})()

@@ -60,10 +60,10 @@ G.Spawner = {
   },
   update(dt,pl,st) {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
-    if((st.spawn-=dt)<=0) {
+    if((st.spawn-=G.BossEncounter.spawnStep(st,dt))<=0) {
       const rate=t<180?1.8+t/180:t<540?2.8+2*(t-180)/360:4.8+2*Math.min(1,(t-540)/360)
       const scale=G.Chests.scaleForDistance(Math.hypot(pl.x,pl.y))
-      st.spawn=(G.EnemyMgr.list.some(e=>e.boss&&!e.dead)?1.5:1)/(rate*scale.spawnRateMult)
+      st.spawn=1/(rate*scale.spawnRateMult)
       const a=Math.random()*Math.PI*2
       const distance=t<4?145:360
       const dx=Math.cos(a)*distance,dy=Math.sin(a)*distance

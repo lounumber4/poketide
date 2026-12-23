@@ -10,13 +10,15 @@ G.Game = (() => {
   const canvas=document.querySelector('#field'), c=canvas.getContext('2d')
   let pl,st,active=false
   function start(dex,plane) {
+    active=false
+    G.Audio.sync()
     G.EnemyMgr.list=[]
     G.Projectiles.clear()
     G.Combat.clear()
     G.FX.clear()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],grants:0,orbs:0}
+    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],falls:[],impact:0,grants:0,orbs:0}
     G.Hazards.clear()
     G.Chests.reset(plane)
     canvas.hidden=false
@@ -32,12 +34,19 @@ G.Game = (() => {
     if(!st || st.over) return
     st.over=true
     st.landing=null
+    st.falls.length=st.rewards.length=st.impact=0
     active=false
     G.UI.end(win,G.Eco.settle(pl,st,win))
   }
   function collect(dt) {
     for(let i=st.drops.length-1;i>=0;i--){
       const d=st.drops[i],dist=Math.hypot(d.x-pl.x,d.y-pl.y)
+      if(d.burst>0) {
+        d.burst-=dt
+        d.x+=dt*d.vx*d.burst
+        d.y+=dt*d.vy*d.burst
+        continue
+      }
       if(dist<22) {
         pl.xp+=d.value*pl.S.xp
         G.Audio.pickup(d.bonus)
@@ -55,6 +64,11 @@ G.Game = (() => {
     st.slain=st.rewards.shift()
     G.UI.shop(true)
   }
+  function aftermath(dt) {
+    for(const f of st.falls) f.age+=dt
+    while(st.falls.length && st.falls[0].age>=st.falls[0].duration)
+      st.rewards.push(st.falls.shift().boss.c.name)
+  }
   function advance() {
     if(st.grants>0) st.grants--
     else pl.xp-=pl.need
@@ -68,6 +82,9 @@ G.Game = (() => {
       collect(dt)
       G.FX.tick(dt)
       for(const e of G.EnemyMgr.list) if(e.dead) e.anim.update(dt)
+      aftermath(dt)
+      if(st.rewards.length) return chest()
+      if(st.falls.length) return
       st.victory-=dt
       if(st.victory<=0) {
         while(st.grants>0 || pl.xp>=pl.need) advance()
@@ -76,6 +93,7 @@ G.Game = (() => {
       return
     }
     st.time+=dt
+    aftermath(dt)
     pl.update(dt,axis)
     trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)))
     G.Hazards.update(dt,pl,st)
@@ -85,7 +103,8 @@ G.Game = (() => {
     G.Combat.tick(dt,pl,st.time)
     if(pl.dead) return finish()
     G.FX.tick(dt)
-    G.Audio.update(st.plane)
+    G.BossEffects.track(st,pl,dt)
+    G.Audio.update(st.plane,st)
     collect(dt)
     // Lock in a win before pausing for the chest. Never run another hostile
     // attack between choosing the final relic and the victory screen.
@@ -95,6 +114,7 @@ G.Game = (() => {
     if(st.rewards.length) return chest()
     if(st.victory) return
     if(st.time>=last+60) return finish()
+    if(st.falls.length) return
     if(st.grants>0 || pl.xp>=pl.need) {
       advance()
       G.UI.level()
@@ -125,22 +145,21 @@ G.Game = (() => {
     if(canvas.width!==w||canvas.height!==h) {canvas.width=w; canvas.height=h}
     c.imageSmoothingEnabled=false
     const [dx,dy]=G.FX.offset()
-    const x=Math.round(pl.x-w/2+dx),y=Math.round(pl.y-h/2+dy)
+    const tremor=G.BossEffects.tremor(st)
+    const x=Math.round(pl.x-w/2+(st.panX||0)+dx+tremor*Math.sin(st.time*42))
+    const y=Math.round(pl.y-h/2+(st.panY||0)+dy+tremor*Math.cos(st.time*36))
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
+    G.BossEffects.ground(c,st,pl,x,y,w,h)
     for(const d of st.drops) drop(d)
     const cost=G.Chests.price(pl,st)
     G.Chests.draw(c,pl,cost,st.time)
     if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
     G.Hazards.ground(c)
-    for(const e of G.EnemyMgr.list) e.draw(c)
-    // Tall bosses must never cover an active wind-up.
-    G.Hazards.draw(c)
-    G.BossCombat.draw(c)
-    G.Combat.draw(c)
+    for(const e of G.EnemyMgr.list) if(!e.dead || !st.victory || st.falls[0]?.age<.65) e.draw(c)
+    for(const f of st.falls) G.BossEffects.shards(c,f)
+    G.Combat.draw(c,st.victory ? .1 : st.falls.length ? .25 : st.spawnPace<1 ? .56 : 1)
     G.FX.draw(c)
-    pl.draw(c)
-    if(pl.snag) G.HazardArt.bind(c,pl)
     G.World.ambient(c,w,h,st.time)
     if(active && G.FX.flash) {
       c.fillStyle='rgba(255,212,97,'+G.FX.flash+')'
@@ -149,8 +168,25 @@ G.Game = (() => {
     G.FX.drawLabels(c)
     G.UI.hud()
     G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
+    G.BossEffects.banner(c,st,pl,w,h)
+    // Keep danger boundaries above the celebration, spells and tall sprites.
+    G.Hazards.draw(c)
+    G.BossCombat.draw(c)
+    pl.draw(c)
+    if(pl.snag) G.HazardArt.bind(c,pl)
     if(st.landing) G.BossCombat.warning(c,st.landing,st.time,pl)
   }
-  return {start,finish,tick,draw,trackDepth,get player(){return pl},get st(){return st},
+  // Only the display clock dilates. Every system still receives the same
+  // simulation delta, including movement, cooldowns and the landing timer.
+  function frameStep(dt,axis) {
+    if(!active) return
+    if(st.impact>0) {
+      const hold=Math.min(dt,st.impact)
+      st.impact-=hold
+      if(!G.Settings.get('reduceMotion') && !st.landing) dt-=hold*(st.falls.length ? .72 : .9)
+    }
+    tick(dt,axis)
+  }
+  return {start,finish,tick,frameStep,draw,trackDepth,get player(){return pl},get st(){return st},
     get active(){return active},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
 })()
