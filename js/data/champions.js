@@ -580,15 +580,13 @@ G.Champions = [
     "title": G.L('text.94288ff706'),
     "archetype": G.L('text.9c3465964b'),
     "flavor": G.L('text.0ca172222f'),
-    "identity": G.L('text.fa1c17ee78'),
+    "identity": G.L('text.cdc20b71da'),
     "stats": {
-      "hp": 128,
+      "hp": 118,
       "spd": 110,
       "atk": 1.12
     },
-    "bonuses": {
-      "contactLess": 0.12
-    },
+    "bonuses": {},
     "signature": {
       "id": "kaelis-lunge",
       "name": G.L('text.7e463d3be1'),
@@ -614,7 +612,7 @@ G.Champions = [
       ],
       "evolution": {
         "name": G.L('text.19e29f0c6c'),
-        "desc": G.L('text.aa094968ea')
+        "desc": G.L('text.8a03bbf91b')
       },
       "branches": [
         {

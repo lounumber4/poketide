@@ -579,15 +579,13 @@
     "title": "Shield of the First Light",
     "archetype": "Catfolk Paladin",
     "flavor": "A catfolk sworn to guard the pilgrims who cross the Sunlit Plains. Kaelis fights with a spear-length sunblade and charges straight through danger rather than around it. Her oath is simple: nothing reaches those behind her.",
-    "identity": "Blocks 1 hit every 6s · −12% contact damage",
+    "identity": "Shield · Blocks 1 hit every 6s",
     "stats": {
-      "hp": 128,
+      "hp": 118,
       "spd": 110,
       "atk": 1.12
     },
-    "bonuses": {
-      "contactLess": 0.12
-    },
+    "bonuses": {},
     "signature": {
       "id": "kaelis-lunge",
       "name": "Sunblade Lunge",
@@ -613,7 +611,7 @@
       ],
       "evolution": {
         "name": "Oath of the Rising Sun",
-        "desc": "Stay protected on the way out. Chain to a second foe to gain a brief shield on return."
+        "desc": "Chain to a second foe and gain a brief shield."
       },
       "branches": [
         {
