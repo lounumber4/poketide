@@ -427,7 +427,9 @@
       ],
       "evolution": {
         "name": "Reaper's Covenant",
-        "desc": "Throw a spectral blade. Returning souls explode around you."
+        "desc": "Throw a spectral blade. Souls burst on return. With Feast of the Hollow Crown, hits drain 60% less HP from bosses.",
+        "drainSupport": "murk-siphon",
+        "bossDrain": 0.4
       },
       "branches": [
         {
@@ -579,7 +581,7 @@
     "title": "Shield of the First Light",
     "archetype": "Catfolk Paladin",
     "flavor": "A catfolk sworn to guard the pilgrims who cross the Sunlit Plains. Kaelis fights with a spear-length sunblade and charges straight through danger rather than around it. Her oath is simple: nothing reaches those behind her.",
-    "identity": "Blocks 1 hit every 6s · −12% contact damage",
+    "identity": "Blocks 1 hit every 6s (21s with Oath + Volley) · −12% contact damage",
     "stats": {
       "hp": 128,
       "spd": 110,
@@ -613,7 +615,11 @@
       ],
       "evolution": {
         "name": "Oath of the Rising Sun",
-        "desc": "Lunge hits briefly protect you. Chain to a second foe for a shield on return."
+        "desc": "Lunge hits briefly protect you. Chain for a return shield. With Volley of the High Sun, both are shorter and passive blocks recharge in 21s.",
+        "drainSupport": "helio-thread",
+        "hitProtection": 0.03,
+        "returnShield": 0.18,
+        "blockCooldown": 21
       },
       "branches": [
         {

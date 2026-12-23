@@ -428,7 +428,9 @@ G.Champions = [
       ],
       "evolution": {
         "name": G.L('text.b3eee14f87'),
-        "desc": G.L('text.e227387584')
+        "desc": G.L('text.e074946fe5'),
+        "drainSupport": "murk-siphon",
+        "bossDrain": 0.4
       },
       "branches": [
         {
@@ -580,7 +582,7 @@ G.Champions = [
     "title": G.L('text.94288ff706'),
     "archetype": G.L('text.9c3465964b'),
     "flavor": G.L('text.0ca172222f'),
-    "identity": G.L('text.fa1c17ee78'),
+    "identity": G.L('text.b3a4c442ad'),
     "stats": {
       "hp": 128,
       "spd": 110,
@@ -614,7 +616,11 @@ G.Champions = [
       ],
       "evolution": {
         "name": G.L('text.19e29f0c6c'),
-        "desc": G.L('text.cbe172bc47')
+        "desc": G.L('text.a62eb751e5'),
+        "drainSupport": "helio-thread",
+        "hitProtection": 0.03,
+        "returnShield": 0.18,
+        "blockCooldown": 21
       },
       "branches": [
         {

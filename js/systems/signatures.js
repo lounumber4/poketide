@@ -230,6 +230,13 @@ G.Signatures = (() => {
     p.invuln=Math.max(p.invuln,.18)
     G.FX.ring(p.x,p.y,6,26,'#9dfaff',.24)
   }
+  // Limit stacked sustain only when both upgrades are active, in either order.
+  function drainPair(p) {
+    const m=p.signature
+    if(!m?.evolved) return
+    const evo=m.def.evolution
+    if(evo.drainSupport && p.moves.some(s=>s.ascended && s.id===evo.drainSupport)) return evo
+  }
   function block(p) {
     if(p.creature.signature?.kind!=='lunge') return false
     if(p.sunShield) {
@@ -237,7 +244,7 @@ G.Signatures = (() => {
       p.invuln=.12
     } else {
       if(p.guardTime>0) return false
-      p.guardTime=6
+      p.guardTime=drainPair(p)?.blockCooldown ?? 6
       p.invuln=.35
     }
     G.FX.ring(p.x,p.y-24,16,52,'#fff2a6',.32)
@@ -313,14 +320,15 @@ G.Signatures = (() => {
       p.y=G.U.lerp(from.y,to.y,pos-i)
       if(pos===0) {
         if(m.evolved && path.length>2) {
-          p.sunShield=.2
+          p.sunShield=drainPair(p)?.returnShield ?? .2
           weapon().ring(p.x,p.y-24,16,48,'#ffe697',p.sunShield,4)
         }
         return true
       }
     }
     // Evolved lunges refresh protection only on frames that hit a new foe.
-    if(!m.evolved || s.hit.size>hitsBefore) p.invuln=Math.max(p.invuln,.06)
+    if(!m.evolved || s.hit.size>hitsBefore)
+      p.invuln=Math.max(p.invuln,drainPair(p)?.hitProtection ?? .06)
     return false
   }
   function channel(p,s,hit) {
@@ -392,5 +400,5 @@ G.Signatures = (() => {
     }
     p.cast=null
   }
-  return {tick,step,block,onKill,arrowHit,breathAim,charge,ultCost}
+  return {tick,step,block,drainPair,onKill,arrowHit,breathAim,charge,ultCost}
 })()
