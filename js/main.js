@@ -569,18 +569,14 @@ G.UI = (() => {
   function bossHud() {
     // When encounters overlap, announce the newcomer and return to the closest threat.
     const site=game.st.landing
-    let focus=site||undefined,score=Infinity
-    if(!site) for(const e of G.EnemyMgr.list) if(e.signature && !e.dead){
-      const d=e.age<2.6?e.age-3:G.U.dist(e.x,e.y,game.player.x,game.player.y)
-      if(d<score){score=d;focus=e}
-    }
+    const focus=G.BossEffects.focus(game.st,game.player)
     if(focus!==bossPanel?.boss) {
       bossPanel?.box.remove()
       bossPanel=null
       if(!focus) return
       if(site) G.Sprites.sheet(site.dex,'Idle')
       const box=element('div',hud,null,'boss-hud')
-      box.style.setProperty('--accent',focus.accent)
+      box.classList.toggle('titan',focus.slot===4)
       const img=element('img',box)
       img.alt=''
       img.src=G.Sprites.portraitSrc(focus.dex,false)
@@ -592,13 +588,18 @@ G.UI = (() => {
       element('i',track)
       const pip=element('b',track,color(focus.signature.color).glyph)
       pip.title=color(focus.signature.color).name
-      bossPanel={box,badge,boss:focus}
+      const cue=element('small',box,null,'boss-cue')
+      bossPanel={box,badge,cue,boss:focus}
     }
     if(!focus) return
-    const {box,badge}=bossPanel
-    box.classList.toggle('entrance',!!site&&!G.Settings.get('reduceMotion'))
+    const {box,badge,cue}=bossPanel
+    box.style.setProperty('--accent',G.BossEffects.hue(focus))
     box.classList.toggle('countdown',!!site)
     box.classList.toggle('enraged',focus.phase===2)
+    box.classList.toggle('exposed',!!focus.exposed)
+    const attack=focus.rageAbove && focus.age-focus.rageAt<1.5?'✦  ENRAGED  ✦':
+      focus.exposed?'EXPOSED  +50% DAMAGE':focus.figure?.name.toUpperCase()||''
+    if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
       focus.phase===2?'PHASE II':'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
@@ -675,7 +676,17 @@ G.UI = (() => {
     if(!game.active || (!free && !G.Chests.canOpen(chest,pl,st))) return
     const tier=free?{name:'Boss Relic Chest',boost:2,minTier:2,extraChoices:0}:chest.tier
     const panel=page('relics',tier.name,null)
-    G.Audio.chest()
+    if(free) {
+      main.classList.add('boss-loot')
+      const art=element('canvas',panel,null,'prize')
+      art.width=64;art.height=36
+      const ctx=art.getContext('2d')
+      ctx.imageSmoothingEnabled=false
+      ctx.translate(32,22)
+      G.BossEffects.chest(ctx,1)
+      panel.prepend(art)
+      G.Audio.bossChest()
+    } else G.Audio.chest()
     const choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
     if(free) element('p',panel,st.slain+' defeated · Choose one free relic')
     else {
@@ -694,7 +705,10 @@ G.UI = (() => {
     if(!free && !choices.length) element('p',panel,'No relics available at this tier. Your Soul Orbs are safe.')
     if(free && !choices.length) {
       const reward=100
-      shortcut(button(grid,'No relics available · Take '+pl.goldPayout(reward).coins+' Soul Orbs',()=>{pl.earnGold(reward);resume()}))
+      shortcut(button(grid,'No relics available · Take '+pl.goldPayout(reward).coins+' Soul Orbs',()=>{
+        if(!panel.isConnected) return
+        pl.earnGold(reward);resume()
+      }))
     }
     for(const id of choices){
       const it=G.Items.BY[id]
@@ -749,7 +763,7 @@ function frame(now) {
   lastTime=now
   const axis=G.Input.axis(G.Input.pad())
   if(G.Game.active) {
-    for(let left=dt;left>0;left-=1/60) G.Game.tick(Math.min(1/60,left),axis)
+    for(let left=dt;left>0;left-=1/60) G.Game.frameStep(Math.min(1/60,left),axis)
     G.Game.draw()
   }
   G.UI.animate(dt)

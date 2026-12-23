@@ -15,8 +15,9 @@ G.FX = (() => {
       c.stroke()
     })
   }
-  function line(x,y,u,v,color,width) {
+  function line(x,y,u,v,color,width,alpha=1) {
     add(x,y,.23,(c,k)=>{
+      c.globalAlpha*=alpha
       c.strokeStyle=color
       c.lineWidth=width*(1-k)
       c.beginPath()

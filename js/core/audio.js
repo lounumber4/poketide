@@ -2,7 +2,11 @@
 G.Audio = (() => {
   let ctx,sfxGain,musicGain,filter,score,beat=0,next=0,pick=0
   const get=key=>G.Settings.get(key)
-  const last=new Map(),bed=new Set()
+  const last=new Map(),bed=new Set(),effects=new Set()
+  function silence(voices) {
+    for(const voice of voices) voice.stop()
+    voices.clear()
+  }
   function sync() {
     if(!ctx) return
     const sound=get('sound')
@@ -10,10 +14,10 @@ G.Audio = (() => {
     sfxGain.gain.value=sound?get('sfxVolume'):0
     musicGain.gain.value=music
     if(!music) {
-      for(const voice of bed) voice.stop()
-      bed.clear()
+      silence(bed)
       next=0
     }
+    if(!sound || !G.Game?.active) silence(effects)
   }
   function unlock() {
     if(typeof window==='undefined' || typeof AudioContext==='undefined' ||
@@ -55,10 +59,9 @@ G.Audio = (() => {
     env.gain.linearRampToValueAtTime(volume,t+Math.min(attack,length*.4))
     env.gain.exponentialRampToValueAtTime(.0001,t+length)
     osc.connect(env).connect(bus)
-    if(bus===filter) {
-      bed.add(osc)
-      osc.onended=()=>bed.delete(osc)
-    }
+    const voices=bus===filter?bed:effects
+    voices.add(osc)
+    osc.onended=()=>voices.delete(osc)
     osc.start(t)
     osc.stop(t+length)
   }
@@ -102,11 +105,21 @@ G.Audio = (() => {
     phrase([262,392,523,659],.045,1.35,.064)
     phrase([523,784,1047,1319],.045,.92,.025,'sine')
   }
-  function bossEntrance() {
+  function roar(root) {
+    for(const ratio of [1,1.025,1.49,2.03]) {
+      const hz=root*ratio
+      note(hz*.58,.21,.052,'sawtooth',0,hz,.07)
+      note(hz,.91,.046,'sawtooth',.13,hz*.37,.025)
+    }
+  }
+  function bossEntrance(final) {
+    roar(final?77:103)
+    if(final) phrase([440,587,880,1175],.14,1.8,.044,'sine')
     for(const hz of [73.4,110,147]) note(hz,1.65,.086,'triangle',0,hz*.98,.18)
     note(55,1.9,.1,'sine',0,38,.34)
   }
   function bossPhase() {
+    roar(126)
     phrase([123,130],0,.55,.09)
     note(98,1.1,.1,'triangle',.22)
     note(147,1.1,.082,'triangle',.22)
@@ -140,18 +153,59 @@ G.Audio = (() => {
     wilds: {root:165,mode:[0,2,4,5,7,9,10],step:.72,cut:940,attack:.018,wave:'triangle'} // Mixolydian
   }
   const melody=[0,4,7,9,5,4,2,null,0,7,8,6,4,3,1,null]
-  function update(plane) {
+  // Eight-beat march in D minor. The low strings double in the second
+  // phase. The Titans add a descending answer over the brass.
+  function march(i,rage,final) {
+    const step=rage ? .184 : .232,bar=i>>3&3,pulse=i%8
+    const hz=n=>73.416*2**(n/12)
+    const bass=[0,-4,-2,-5][bar]
+    function play(n,duration,gain,type='triangle',attack=.014) {
+      note(hz(n),duration*step,gain,type,0,hz(n),attack,filter)
+    }
+    if(pulse===0 || pulse===4 || (rage && pulse===7))
+      note(144,.36,.16,'sine',0,39,.005,filter)
+    if(!(pulse%2) || rage) play(bass+[0,12,7,12,0,12,7,19][pulse],1.7,.082)
+    if(!pulse) {
+      play(bass+12,8,.052,'sawtooth',.11)
+      play(bass+19,8,.039,'triangle',.14)
+    }
+    const call=[24,31,29,27,27,26,22,24,29,31,34,33,31,26,25,21]
+    if(pulse%2===0) play(call[i%32>>1],pulse%4?2:4,.063,'triangle',.055)
+    if(final && pulse%4===0) {
+      const high=[43,41,39,38,41,39,37,33][i%32>>2]
+      play(high,7,.04,'sine',.13)
+      play(high-12,6,.034,'triangle',.08)
+    }
+    return step
+  }
+  function update(plane,st) {
     if(!ctx || !musicGain.gain.value || !plane?.music) return
-    const theme=themes[plane.id]
+    const live=st && G.EnemyMgr.list.filter(e=>e.boss&&!e.dead)
+    const final=live?.some(e=>e.slot===4),rage=live?.some(e=>e.phase===2)
+    const theme=st?.landing?'omen':st?.falls.length?'coda':live?.length?
+      (final?'titan':'march')+(rage?2:1):themes[plane.id]
     if(!theme) return
-    if(score!==theme) {
+    if(score!==theme || (st && st.score!==theme)) {
+      silence(bed)
+      if(st) st.score=theme
       score=theme
       beat=next=0
-      filter.frequency.value=score.cut
+      filter.frequency.value=score.cut??(rage?1700:1100)
     }
-    if(ctx.currentTime<next) return
+    const now=st?.time??ctx.currentTime
+    if(now<next || theme==='coda') return
+    if(theme==='omen') {
+      note(110,.88,.09,'triangle',0,55,.02,filter)
+      note(36.7,1.25,.1,'sine',0,41,.18,filter)
+      next=now+1
+      return
+    }
+    if(live?.length) {
+      next=now+march(beat++,rage,final)
+      return
+    }
     const {root,mode,step,wave,attack}=score
-    next=ctx.currentTime+step
+    next=now+step
     const i=beat++%melody.length,degree=melody[i]
     if(degree===null) return
     const hz=root*2**(mode[degree%7]/12+Math.floor(degree/7))
@@ -167,6 +221,13 @@ G.Audio = (() => {
     levelUp:()=>phrase([392,494,587]),
     chest:()=>phrase([587,880,1175],.07,.58,.038,'sine'),
     relic:()=>phrase([659,988,1319],.06,.46,.04,'sine'),
-    bossDefeat:()=>phrase([196,294,392,494,587,784],.105,1.25,.065),
+    bossChest:()=>{
+      note(181,.24,.095,'triangle',0,68)
+      phrase([294,440,587,740,880,1175,1480],.067,1.1,.058,'sine')
+    },
+    bossDefeat:final=>{
+      phrase([196,294,392,494,587,784],.105,1.25,.065)
+      if(final) phrase([392,494,587,784,988,1175,1568],.18,1.7,.055,'sine')
+    },
     hurt:()=>note(123,.3,.12,'sine',0,39)}
 })()

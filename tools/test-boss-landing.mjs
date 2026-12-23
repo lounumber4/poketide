@@ -146,7 +146,9 @@ function scenarios() {
     check(live().length===2 && !game.st.victory,'final overlap')
     const final=live()[1]
     final.hp=1;final.hurt(100)
-    frames(1)
+    frames(1,east)
+    check(!game.st.victory && game.st.falls.length===1,'final defeat before the chest')
+    frames(150,east)
     check(!game.st.victory && UI.screen==='relics','still one boss')
     UI.resume()
     frames(1)

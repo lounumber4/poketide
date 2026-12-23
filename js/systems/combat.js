@@ -86,7 +86,7 @@ G.Combat = (() => {
           if(m.kind==='dash' && !pl.hover && !G.World.floor(x,y)) break
           q.x=x; q.y=y
         }
-        G.FX.line(pl.x,pl.y-16,q.x,q.y-16,col,m.width)
+        G.FX.line(pl.x,pl.y-16,q.x,q.y-16,col,m.width,G.Game.st.spawnPace<1 ? .5 : 1)
         for(const e of near(pl,r+m.width)) if(segment(pl,q,e,m.width)) hit(pl,e,m)
         if(m.kind==='dash') {pl.x=q.x; pl.y=q.y; pl.invuln=Math.max(pl.invuln,.28)}
         break
@@ -198,7 +198,7 @@ G.Combat = (() => {
       }
     }
   }
-  function draw(c) {
+  function draw(c,friendlyAlpha=1) {
     for(const f of fields){
       if(f.origin) {
         G.Hazards.lane(c,f.origin.x,f.origin.y,angle(f.origin,f),distance(f.origin,f),f.r,f.age/.85)
@@ -208,7 +208,7 @@ G.Combat = (() => {
     for(const p of G.Projectiles.all()) {
       const key=p.m?.type||p.boss?.types[0]||'r'
       G.VFX.draw(c,({w:'star',u:'drop',b:'shadow',r:'fire',g:'leaf',c:'shard'})[key],key,p.x,p.y-14,
-        {scale:p.r/8,angle:Math.atan2(p.vy,p.vx),frame:Math.floor(p.t*10)})
+        {scale:p.r/8,angle:Math.atan2(p.vy,p.vx),frame:Math.floor(p.t*10),alpha:p.friendly?friendlyAlpha:1})
       if(!p.friendly) G.FXMarker(c,p.x,p.y-14,p.r+3,'#ff6363')
     }
   }
