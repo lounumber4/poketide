@@ -101,39 +101,20 @@ G.BossEncounter = (() => {
       if(rage) orb(-120,-80,47,pick(2))
     }]
   }
-  function reachable(pl,exit,wind) {
-    // Allow 400 ms to react, then steer toward the exit each frame. A wall
-    // can stop one axis while the other slides, even between open samples.
-    const dt=1/60,reaction=.4,frames=Math.round((wind-reaction)/dt)
-    const base=pl.creature.spd*pl.S.spd*1.68*G.DevMode.values.playerSpeed
-    const p={x:pl.x,y:pl.y,r:pl.r,hover:pl.hover,snagImmune:pl.snagImmune}
-    if(pl.snag?.left>reaction) p.snag={...pl.snag,left:pl.snag.left-reaction}
-    for(let i=0;i<frames;i++) {
-      const {x,y}=p,dx=exit.x-x,dy=exit.y-y,d=Math.hypot(dx,dy)
-      const terrain=G.Hazards.movement(p,dt)
-      const chill=pl.chill>reaction+i*dt ? .68 : 1
-      const speed=base*Math.min(chill,terrain?.speed??1,G.Environment.speed(p))
-      if(d<=Math.max(1,speed*dt/2)) return true
-      G.World.move(p,(speed*(dx/d)+(terrain?.x??0))*dt,(speed*(dy/d)+(terrain?.y??0))*dt)
-      if(p.x===x && p.y===y) return false
-    }
-    return Math.hypot(exit.x-p.x,exit.y-p.y)<=1
-  }
-  function safePoint(pl,marks,wind) {
-    // Keep the feet as a fallback. Try the original bearings first, then
-    // the gaps between them before omitting any strokes in a dead end.
-    let best={x:pl.x,y:pl.y,r:pl.r+6},score=marks.filter(f=>covers(f,best)).length
-    if(!score) return best
-    for(let i=0;i<32;i++) {
-      const a=(i%16+(i<16?0:.5))*tau/16,dx=Math.cos(a),dy=Math.sin(a)
-      for(let d=8;d<=96;d+=8) {
+  function safePoint(pl,marks) {
+    // The slowest chilled starter covers 96 units in under a second.
+    // Prefer a corridor that preserves every stroke. In a dead end omit
+    // only the marks covering the best reachable exit, including the feet.
+    let best=pl,score=Infinity
+    // Check diagonal gaps too, especially between the two judgment beams.
+    for(let i=0;i<16;i++) {
+      const dx=Math.cos(i*tau/16),dy=Math.sin(i*tau/16)
+      for(let d=0;d<=96;d+=8) {
         const p={x:pl.x+dx*d,y:pl.y+dy*d,r:pl.r+6}
+        if(!pl.hover && !G.World.floor(p.x,p.y)) break
         const hits=marks.filter(f=>covers(f,p)).length
-        if(hits>score || (hits===score && d!==96)) continue
-        if(!pl.hover && !G.World.floor(p.x,p.y)) continue
-        if(!reachable(pl,p,wind)) continue
         if(!hits) return p
-        best=p;score=hits
+        if(hits<score || (hits===score && d===96)) {best=p;score=hits}
       }
     }
     return best
@@ -152,7 +133,7 @@ G.BossEncounter = (() => {
     const turn=e.turn||0
     e.turn=turn+2
     figure({lane,orb,ray,rage,turn})
-    const exit=safePoint(pl,marks,wind)
+    const exit=safePoint(pl,marks)
     const strike={name,exit,wind,at:e.age+wind,hit:false,marks:marks.filter(f=>!covers(f,exit))}
     // In a sealed pocket all strokes may cover the only exit. Announce
     // one offset impact instead of forcing a hit or casting an empty figure.
