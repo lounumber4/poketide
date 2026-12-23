@@ -170,7 +170,8 @@ async function encounter() {
   const p=game.player,st=game.st
   G.World.reset(plane,722)
   for(let i=1;i<14;i++) p.levelUp()
-  Object.assign(st,{time:738,spawn:99,boss:4,orbs:5,bankedXp:492,panX:40,panY:-18})
+  // Resume into the fourth encounter, before the final grace period expires.
+  Object.assign(st,{time:G.Enemies.BOSS_SLOTS[3].at+18,spawn:99,boss:4,orbs:5,bankedXp:492,panX:40,panY:-18})
   Object.assign(p,{x:30240,y:0,kills:1468,gold:143,xp:215,hp:p.maxHp*.79})
   Chests.reset(plane)
   Chests.update(p,st)
@@ -191,6 +192,7 @@ async function encounter() {
     [25,-179,209],[36,397,-14],[31,85,-156],[27,-57,-155]]) {
     const e=Spawner.foe(G.getCreature(dex),p.x+x,p.y+y,G.Enemies.TIERS[5])
     e.elite=dex===32
+    e.affix=e.elite?'Swift':null
     e.anim.dir=x<0?2:6
     EnemyMgr.list.push(e)
     foes.push(e)
@@ -320,13 +322,13 @@ await browser(async({evaluate:ev,send,wait,api})=>{
   await click('dev-exit')
   await click('dev-close')
   assert(await ev(`G.Game.active && G.DevMode.enabled && document.querySelector('#dev-panel').hidden &&
-    document.querySelector('#dev-toggle').offsetWidth && document.querySelector('#dev-close').textContent==='Hide'`))
+    document.querySelector('#dev-toggle').offsetWidth && document.querySelector('#dev-close').textContent==='Hide'`),'hide resumes the same encounter')
   await click('dev-toggle')
   await click('dev-exit')
   assert(await ev("G.DevMode.enabled && document.querySelector('#dev-exit').textContent==='Confirm Exit?'"))
   await click('dev-exit')
   assert(await ev(`G.Game.active && G.Game.st.devSandbox && G.DevMode.sandbox && !G.DevMode.enabled &&
-    !document.querySelector('#dev-toggle') && !location.search`))
+    !document.querySelector('#dev-toggle') && !location.search`),'exit resumes the sandboxed encounter')
   await ev("G.Settings.set('effectOpacity',.15);G.Game.finish();G.Auth.syncNow()")
   assert.equal(await save(),before)
   assert.equal(api.calls.length,calls)

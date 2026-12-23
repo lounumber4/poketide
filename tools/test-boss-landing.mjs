@@ -25,7 +25,7 @@ function scenarios() {
     p.moves=[G.Moves.instance('rimewake')]
     frames(1)
     const site=game.st.landing
-    close(site.at,183)
+    close(site.at,slots[0].at+3)
     check(!site.hurt && !site.update && !live().length,'only a ground warning')
     for(let i=0;i<180;i++) {
       if(i) frames(1)
@@ -39,7 +39,7 @@ function scenarios() {
     const hurt=p.hurt
     p.hurt=function(...args){hits++;return hurt.apply(this,args)}
     frames(1)
-    close(game.st.time,183)
+    close(game.st.time,slots[0].at+3)
     check(!game.st.landing && live().length===1 && live()[0].age===0,'exact impact')
     check(G.FX.offset().some(v=>v!==0),'missing shake')
     frames(35,east)
@@ -141,7 +141,7 @@ function scenarios() {
     }
     p=start(3)
     frames(181,east)
-    game.st.time=900
+    game.st.time=slots[4].at
     frames(1,east)
     UI.hud()
     check(document.querySelector('.boss-hud strong').textContent===game.st.landing.c.name,'arrival priority')
@@ -157,10 +157,10 @@ function scenarios() {
     frames(1)
     check(!game.st.victory && live().length===1,'old boss still counts')
     p=start(4)
-    game.st.time=958
+    game.st.time=slots[4].at+58
     frames(1)
     check(game.st.landing && !game.st.victory,'late arrival')
-    game.st.time=960
+    game.st.time=slots[4].at+60
     frames(1)
     check(game.st.over && !game.st.landing && !live().length,'timeout cancels')
     p=start()
@@ -192,8 +192,9 @@ function scenarios() {
     const caster=Spawner.boss(G.getCreature(24),0,0,2)
     BossCombat.patterns.runes(caster,p,0)
     for(const f of caster.marks) close(Math.hypot(f.x,f.y),caster.r)
+    caster.marks.length=0
     BossCombat.patterns.frostNova(caster)
-    BossCombat.update(caster,p,1)
+    BossCombat.update(caster,p,1.1)
     check(G.Projectiles.all().length===9,'frost volley')
     for(const shot of G.Projectiles.all()) close(Math.hypot(shot.x,shot.y),caster.r)
     const diver=Spawner.boss(G.getCreature(17),0,0,0)
@@ -225,7 +226,7 @@ function escapeAtSize() {
   game.start(9,G.Regions.BY.tides)
   const p=game.player
   p.moves=[]
-  game.st.time=180;game.st.spawn=99
+  game.st.time=G.Enemies.BOSS_SLOTS[0].at;game.st.spawn=99
   game.tick(0,[0,0])
   game.draw()
   const {x,y,r}=game.st.landing, field=document.querySelector('#field')
@@ -235,7 +236,7 @@ function escapeAtSize() {
   for(let i=0;i<180;i++) game.tick(1/60,i<90?[0,0]:[1,0])
   game.active=false
   return {clear,label,centred:x===0 && y===0,escaped:p.x>r+p.r && p.hp===p.maxHp,
-    offset:G.FX.offset(),speed:p.creature.spd*p.S.spd*1.6,landed:G.EnemyMgr.list.some(e=>e.boss)}
+    offset:G.FX.offset(),speed:p.creature.spd*p.S.spd*1.68,landed:G.EnemyMgr.list.some(e=>e.boss)}
 }
 
 await browser(async({evaluate,send})=>{
@@ -247,7 +248,7 @@ await browser(async({evaluate,send})=>{
     const r=await evaluate('('+escapeAtSize.toString()+')()')
     assert(r.clear && r.centred && r.escaped && r.landed && r.label.includes('3s'),JSON.stringify(r))
     assert.deepEqual(r.offset,[0,0])
-    assert(Math.abs(r.speed-147.2)<1e-7)
+    assert(Math.abs(r.speed-154.56)<1e-7)
   }
   console.log('PASS escape | slowest starter after 1.5 s reaction, three viewports, reduced motion and terrain')
 })

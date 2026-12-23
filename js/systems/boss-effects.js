@@ -118,7 +118,7 @@ G.BossEffects = (() => {
       c.strokeStyle=hue(b)+(b.age<1?'ee':'85');c.lineWidth=2;c.stroke()
       c.restore()
     }
-    for(const b of G.EnemyMgr.list) if(b.exposed && !b.dead) impact(c,b)
+    for(const b of G.EnemyMgr.list) if(b.exposed && b.figure && !b.dead) impact(c,b)
     if(site || final || e.phase===2) {
       c.save()
       c.globalAlpha=G.Settings.get('effectOpacity')*.45
@@ -275,7 +275,7 @@ G.BossEffects = (() => {
     // In that case the HUD announces rage in the attack ribbon instead.
     if(rage && e.rageAbove) return
     const small=innerHeight<520
-    const line=fall?'DEFEATED':rage?'PHASE II   •   ENRAGED':e.signature.name
+    const line=fall?'DEFEATED':rage?'PHASE II   •   FRENZY':e.signature.name
     const accent=fall?gold:hue(e)
     c.save();c.resetTransform()
     const scale=Math.min(w/564,small?1.02:1.22)

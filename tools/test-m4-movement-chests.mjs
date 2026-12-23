@@ -89,7 +89,9 @@ function scenarios() {
       const e=enemy(dex)
       e.cool=0
       e.update(1/60,pl)
-      check(e.cool>=2 && e.cool<=3.2 && G.Projectiles.all().some(p=>p.vx<0 && close(p.vy,0)),'aimed volley')
+      check(e.wind>=.6 && !G.Projectiles.all().length,'aim before volley')
+      for(let i=0;i<45;i++) e.update(1/60,pl)
+      check(e.cool>=1.5 && e.cool<=3.2 && G.Projectiles.all().some(p=>p.vx<0 && close(p.vy,0)),'aimed volley')
     }
     pl=start()
     enemy(4).special(pl,145,Math.PI)
@@ -110,7 +112,7 @@ function scenarios() {
     const curves={
       hpMult:[.85,1.66,2.66,4.09],dmgMult:[.85,1.39,2.09,3.13],spdMult:[.94,1.04,1.12,1.20],
       spawnRateMult:[.90,1.24,1.54,1.80],eliteChance:[0,.12,.25,.40],
-      xpMult:[.72,1.30,1.95,2.75],goldMult:[.65,1.45,2.35,3.50],
+      xpMult:[.72,1.56,2.50,3.66],goldMult:[.65,1.45,2.35,3.50],
       bossHpMult:[1,1,1.35,1.85],bossDmgMult:[1,1,1.22,1.50],
       bossXpMult:[1,1,1.8,2.84],bossGoldMult:[1,1,2,3.30]
     }
@@ -129,7 +131,7 @@ function scenarios() {
     for(const key of ['hpMult','dmgMult','xpMult','goldMult','bossHpMult','bossDmgMult','bossXpMult','bossGoldMult'])
       check(deep[key]>scales.at(-1)[key] && chests.scaleForDistance(distances.at(-1)+1)[key]>anchors.at(-1)[key],key+' uncapped')
     const at30=chests.scaleForDistance(29*step)
-    check(close(at30.hpMult,7.21) && close(at30.dmgMult,5.47) && close(at30.xpMult,4.83) &&
+    check(close(at30.hpMult,7.21) && close(at30.dmgMult,5.47) && close(at30.xpMult,6.676) &&
       close(at30.goldMult,6.1) && close(at30.bossXpMult,4.92),'Depth 30 scaling')
     const wave=G.Enemies.TIERS[0]
     for(const d of new Set([...distances,...samples])) {
@@ -144,7 +146,7 @@ function scenarios() {
         e.x=e.y=0
         e.hurt(999)
       }
-      check(st.drops.length===10 && st.drops.every(drop=>close(drop.value,wave.xp*.5*z.xpMult)) &&
+      check(st.drops.length===10 && st.drops.every(drop=>close(drop.value,wave.xp*.25*z.xpMult)) &&
         close(pl.gold+pl.earned,20*z.goldMult/1.5) && pl.gold===Math.floor(20*z.goldMult/1.5+1e-8),'kill rewards '+d)
       fixed=0
       const elite=G.Spawner.spawn(x,y,0,true)

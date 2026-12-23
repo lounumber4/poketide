@@ -238,6 +238,11 @@ G.Scenery=(()=>{
     }
     for(const t of G.Environment.traps) {
       if(t.armed && !t.solid) {
+        if(t.to) {
+          c.beginPath();c.moveTo(t.x,t.y);c.lineTo(t.to.x,t.to.y)
+          c.strokeStyle=G.Hazards.themes[t.key].color+'80'
+          c.lineWidth=t.r*2;c.lineCap='round';c.stroke();c.lineCap='butt'
+        }
         if(t.type==='sapling') c.drawImage(sprite('corrupt',0,0,true),t.x-45,t.y-72,90,90)
         else G.HazardArt.paint(c,{...t,age:t.age%1,wind:1},reduced)
         continue
@@ -281,9 +286,31 @@ G.Scenery=(()=>{
       G.Danger.outline(c,light,2)
     }
     for(const t of G.Environment.traps) {
-      c.beginPath();c.arc(t.x,t.y,t.r,0,tau)
+      c.save();c.translate(t.x,t.y)
+      c.beginPath()
+      if(t.to) {
+        c.rotate(Math.atan2(t.to.y-t.y,t.to.x-t.x))
+        c.roundRect(-t.r,-t.r,88+2*t.r,2*t.r,t.r)
+      } else c.arc(0,0,t.r,0,tau)
       c.fillStyle=violet+'22';c.fill()
       G.Danger.outline(c,violet,3)
+      const tint=G.Hazards.themes[t.key].color
+      if(t.to) {
+        for(let x=32;x<=88;x+=18) {
+          c.beginPath();c.moveTo(x-7,-8);c.lineTo(x,0);c.lineTo(x-7,8)
+          G.Danger.outline(c,tint,3)
+        }
+      } else if(t.role===5) {
+        for(let i=0;i<8;i++) {
+          c.rotate(tau/8)
+          c.beginPath();c.moveTo(-6,t.r-9);c.lineTo(0,t.r-24);c.lineTo(6,t.r-9)
+          G.Danger.outline(c,tint,3)
+        }
+      } else if(t.role===1) {
+        c.beginPath();c.moveTo(0,-19);c.lineTo(14,0);c.lineTo(0,19);c.lineTo(-14,0);c.closePath()
+        G.Danger.outline(c,tint,3)
+      }
+      c.restore()
       const progress=t.armed?(t.life-t.age)/(t.life-t.wind):t.age/t.wind
       c.beginPath();c.arc(t.x,t.y,t.r-6,-tau/4,tau*(progress-.25))
       G.Danger.outline(c,t.armed?amber:light,2)

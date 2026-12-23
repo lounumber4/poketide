@@ -35,7 +35,34 @@ G.BossCombat = (() => {
     const offset=radius-best+Math.min(24,best/2)
     return {x:pl.x-offset*exit.dx,y:pl.y-offset*exit.dy}
   }
+  // Count every reserved shape, including delayed volleys and moving bodies.
+  // A landing has priority if Dev Mode advances the schedule mid-cast.
+  function reserved(b) {
+    const ground=b.exposed && b.figure?b.figure.marks.length:0
+    return ground+b.marks.length+Number(!!b.dash)
+  }
+  function zones(owner) {
+    let n=G.Game.st.landing?1:0
+    for(const b of G.EnemyMgr.list) if(b!==owner && !b.dead && b.signature)
+      n+=reserved(b)
+    if(owner) n+=reserved(owner)
+    return n
+  }
   function warn(c,slot,pl,now) {
+    if(zones()>=3) {
+      const caster=G.EnemyMgr.list.find(b=>!b.dead && b.marks?.length)
+      if(caster) {
+        const f=caster.marks.pop()
+        if(f.figure) f.figure.marks.pop()
+      } else {
+        const ground=G.EnemyMgr.list.find(b=>!b.dead && b.exposed && b.figure?.marks.length)
+        if(ground) ground.figure.marks.pop()
+        else {
+          const diver=G.EnemyMgr.list.find(b=>!b.dead && b.dash)
+          if(diver) diver.dash=null
+        }
+      }
+    }
     G.Audio.warning()
     return {...identity(c,slot),...landingSpot(pl),at:now+countdown,r:radius,bossLanding:true}
   }
@@ -116,8 +143,10 @@ G.BossCombat = (() => {
     e.phase=2
     e.rageAt=e.age
     e.rageAbove=e.y>pl.y+55
-    e.figure=null
-    e.exposed=false
+    if(!e.exposed) e.figure=null
+    e.attacking=false
+    e.shotTime=0
+    clearShots(e)
     e.nextFigure=1
     e.index=0
     e.marks.length=0
@@ -128,12 +157,21 @@ G.BossCombat = (() => {
     G.FX.shake(7,e.x-pl.x,e.y-pl.y)
     if(!G.Settings.get('reduceMotion')) G.FX.ring(e.x,e.y,40,270,'#ff9562',.72,4)
     G.Audio.bossPhase()
-    cast(e,pl)
+    if(e.exposed) {
+      e.lock=e.cool=e.recovery
+      e.frenzyPending=true
+    } else cast(e,pl)
+  }
+  function clearShots(e) {
+    // A player projectile can trigger frenzy inside the collision loop.
+    // Expire the volley in place so the iterator never skips a friendly shot.
+    for(const p of G.Projectiles.all()) if(p.boss===e) p.life=0
   }
   function reward(e) {
     const st=G.Game.st
     e.marks.length=0
     e.dash=null
+    clearShots(e)
     st.falls.push({boss:e,age:0,duration:e.slot===4?2.45:1.95})
     st.impact=.24
     for(let i=0;i<10;i++) {
@@ -149,6 +187,9 @@ G.BossCombat = (() => {
   function strike(e,pl,damage,effect) {
     if(!pl.hurt(damage,null,e)) return
     if(effect==='frost') pl.chill=1.75
+    if(effect==='grasp') {pl.chill=1.2;effect='pull'}
+    if(effect==='flood') {pl.chill=1;effect='push'}
+    if(effect==='pack' || effect==='meteor') effect='push'
     if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12; pl.bossVenom=true}
     if(effect==='drain') {
       e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.025)
@@ -160,13 +201,15 @@ G.BossCombat = (() => {
     }
   }
   function mark(e,from,r,opts={}) {
-    const wind=opts.wind??(e.phase===2?.76:.94)
+    if(zones(e)>=3) return
+    const wind=Math.max(.84,opts.wind??(e.phase===2?.88:1.06))
     const f={...point(from),r,power:.86,...opts,wind,t:-wind-(opts.delay||0)}
     e.marks.push(f)
     return f
   }
   function line(e,from,to,width,opts) {return mark(e,from,width/2,{to,...opts})}
   function burst(e,from,a,n,span,opts={}) {
+    e.shotTime=Math.max(e.shotTime||0,Math.min(1.65,opts.life||1.65))
     for(let i=0;i<n;i++){
       const dir=a+(i-(n-1)/2)*span/(span===TAU?n:Math.max(1,n-1))
       const speed=(opts.speed||163)*(e.phase===2?1.15:1)
@@ -196,12 +239,11 @@ G.BossCombat = (() => {
     // Sweep the full body from its foot anchor. Allow a chilled starter to sidestep it.
     return line(e,e,to,e.r*2,{wind:e.phase===2?.95:1.1,power:0,fire:f=>{
       e.dash={from:f,to,t:0,leap,chain,hit:false}
-      if(trail) for(let i=0;i<6;i++)
-        mark(e,step(f,a,dist(f,to)*i/6),31,{wind:.42,duration:2.3,power:.48})
+      if(trail) line(e,f,to,54,{wind:.91,duration:1.45,power:.48,effect:'magma'})
     }})
   }
   function reinforcements(e,wolves) {
-    const n=e.phase===2?5:3
+    const n=e.phase===2?3:2
     for(let i=0;i<n;i++){
       const pos=step(e,TAU*i/n+e.age,e.r+70)
       mark(e,pos,24,{power:0,delay:i*(e.phase===2?.09:.22),fire:()=>{
@@ -224,37 +266,35 @@ G.BossCombat = (() => {
     },
     scales(e){
       const rapid=e.phase===2
-      mark(e,e,82,{fire:()=>{
-        e.shield=rapid?1.5:1.1
-        e.regen=rapid?2:1.3
-      }})
+      e.shield=e.regen=rapid?1.1:1.35
+      mark(e,e,82,{wind:e.shield})
     },
     splitBurst(e,pl,a){
       e.regen=2
       for(let i=-1;i<=1;i++) volley(e,a+i*1.05,6,.77,{turn:i*.22})
     },
-    cross(e,pl,a){beams(e,a+Math.PI/4,4,TAU/4,34)},
+    cross(e,pl,a){beams(e,a+Math.PI/4,3,TAU/3,34)},
     bastion(e){
       mark(e,e,148,{power:.55,fire:()=>{
-        for(const ally of G.EnemyMgr.queryCircle(e.x,e.y,148)) ally.shield=2.2
+        for(const ally of G.EnemyMgr.queryCircle(e.x,e.y,148)) if(!ally.boss) ally.shield=2.2
       }})
     },
-    judgment(e,pl){cluster(e,pl,5,54,84,{inner:16}); wave(e,185)},
+    judgment(e,pl){cluster(e,pl,2,54,84,{inner:26}); wave(e,185)},
     dive(e,pl){dive(e,pl)},
     feathers(e,pl,a){beams(e,a,2,.24,32)},
     vortex(e){wave(e,240,{effect:'push'}); volley(e,0,10,TAU,{turn:.8})},
     twinDive(e,pl){dive(e,pl,{chain:2})},
-    runes(e,pl,a){beams(e,a,5,.28,26,{interval:.19})},
+    runes(e,pl,a){beams(e,a,3,.32,26,{interval:.19})},
     frostNova(e){wave(e,235,{effect:'frost'}); volley(e,0,9,TAU,{effect:'frost'})},
     mandala(e,pl,a){
-      for(let i=0;i<4;i++) volley(e,a+i*TAU/32,8,TAU,{delay:i*.28,turn:.36,speed:130})
+      for(let i=0;i<3;i++) volley(e,a+i*TAU/32,8,TAU,{delay:i*.28,turn:.36,speed:130})
     },
     lightning(e,pl){
       for(let i=0;i<3;i++) mark(e,{x:pl.x+(pl.motion?.x||0)*i*.33,y:pl.y+(pl.motion?.y||0)*i*.33},
         48,{fall:true,delay:i*.28})
     },
     cyclone(e,pl,a){
-      for(let i=0;i<4;i++) volley(e,a+i*.43,5,TAU,{delay:i*.25,turn:.7})
+      for(let i=0;i<3;i++) volley(e,a+i*.43,5,TAU,{delay:i*.25,turn:.7})
     },
     tempest(e,pl,a){
       for(const side of [-1,1]) mark(e,step(pl,a+Math.PI/2,side*49),74,{fall:true,duration:1.1})
@@ -265,19 +305,20 @@ G.BossCombat = (() => {
     soulDrain(e){wave(e,270,{effect:'drain'})},
     bloodLance(e,pl,a){beams(e,a,1,0,38,{effect:'drain'})},
     bats(e,pl,a){
-      for(let i=0;i<5;i++) volley(e,a+i*.45,4,TAU,{delay:i*.21,turn:-.65,r:9})
+      for(let i=0;i<3;i++) volley(e,a+i*.45,4,TAU,{delay:i*.21,turn:-.65,r:9})
     },
     ambush(e,pl){dive(e,pl)},
     siphon(e){wave(e,225,{effect:'drain'});volley(e,0,12,TAU,{effect:'drain'})},
     breath(e,pl,a){
-      for(let i=-2;i<=2;i++) volley(e,a+i*.29,5,.55,{delay:(i+2)*.16,speed:215,life:1.4,r:10})
+      for(const i of [-1,1]) volley(e,a+i*.29,5,.55,{delay:(i+1)*.16,speed:215,life:1.4,r:10})
+      line(e,step(e,a,e.r),step(e,a,245),55,{wind:1.24,duration:1.55,power:.48,effect:'magma'})
     },
-    bombs(e,pl){cluster(e,pl,4,53,63)},
-    meteors(e,pl){cluster(e,pl,8,61,70,{power:1.08})},
+    bombs(e,pl){cluster(e,pl,3,53,63)},
+    meteors(e,pl){cluster(e,pl,3,61,82,{power:1.08})},
     scorch(e){mark(e,e,192,{inner:125,duration:2.8,power:.65});wave(e,220)},
     salvo(e,pl,a){
       const fast=e.phase===2
-      for(let i=0;i<(fast?4:3);i++) volley(e,a+.12*(i%2),3,.42,{delay:i*(fast?.18:.34),speed:245})
+      for(let i=0;i<(fast?3:2);i++) volley(e,a+.12*(i%2),3,.42,{delay:i*(fast?.18:.34),speed:245})
     },
     fireDive(e,pl){dive(e,pl,{trail:true})},
     rebirth(e){
@@ -310,23 +351,28 @@ G.BossCombat = (() => {
       }
     },
     gravity(e,pl,a){volley(e,a,6,TAU,{gravity:true,effect:'pull',r:11,life:4})},
-    matrix(e,pl,a){beams(e,a+Math.PI/8,8,TAU/8,28)},
+    matrix(e,pl,a){beams(e,a+Math.PI/8,3,TAU/3,28)},
     shockwave(e){wave(e,315,{effect:'push'})},
     pillars(e,pl,a){
-      for(let i=-2;i<=2;i++) mark(e,step(pl,a+TAU/4,i*65),48,{delay:(i+2)*.19,fall:true})
+      for(let i=-1;i<=1;i++) mark(e,step(pl,a+TAU/4,i*78),48,{delay:(i+1)*.19,fall:true})
     },
     cosmic(e,pl,a){
       for(let i=0;i<3;i++) volley(e,a+i*.23,14,TAU,{delay:i*.38,turn:i%2?.25:-.25})
     },
     constellation(e,pl,a){
-      for(let i=0;i<6;i++){
-        const p=step(pl,a+i*TAU/5,i===5?0:104)
+      for(let i=0;i<3;i++){
+        const p=step(pl,a+i*TAU/3,i===2?0:104)
         mark(e,p,49,{drift:step({x:0,y:0},a+i,44),delay:i*.16,fall:true,duration:1.1})
       }
     },
     resonance(e){wave(e,310);wave(e,230,{delay:.83});volley(e,0,12,TAU,{delay:.42})}
   }
   function cast(e,pl) {
+    if(e.attacking || e.exposed || zones(e)>=3) {
+      e.cool=.15
+      return
+    }
+    e.attacking=true
     if(e.nextFigure===0) {
       e.nextFigure=3
       return G.BossEncounter.cast(e,pl,mark)
@@ -338,20 +384,37 @@ G.BossCombat = (() => {
     e.anim.play('Attack')
     patterns[e.pattern](e,pl,angle(e,pl))
     const wind=Math.max(...e.marks.map(f=>-f.t))
-    e.lock=wind
-    e.cool=wind+(e.phase===1?1.95:1.23)
+    e.lock=e.cool=Math.max(0,wind)
   }
   function speed(e,v,d) {
-    if(e.dash || e.lock>0) return 0
+    if(e.dash || e.exposed || e.lock>0) return 0
     // A runner can cover over 600 units during the warning alone. Close
     // that offscreen gap without accelerating a single in-range attack.
     if(d>390) return Math.max(v*1.55,Math.min(345,d-90))
     if(e.marching) return e.speed*1.42
     return v*(e.phase===2?1.22:1)
   }
+  function recover(e) {
+    e.attacking=false
+    e.exposed=true
+    e.shield=e.regen=e.vx=e.vy=0
+    e.lock=e.recovery=1.5
+    e.cool=Math.max(e.cool,1.5+(e.phase===2?.16:.82))
+    clearShots(e)
+    if(e.figure) G.Audio.detonate()
+    G.FX.sparks(e.x,e.y-e.bodyH*.5,'#fff2a3',16,300)
+  }
   function update(e,pl,dt) {
     e.age+=dt
-    G.BossEncounter.update(e)
+    if(e.exposed) {
+      G.BossEncounter.terrain(e,pl,dt)
+      if((e.recovery-=dt)<=1e-9) {
+        e.exposed=false
+        e.figure=null
+        if(e.frenzyPending) {e.frenzyPending=false;e.cool=0}
+      }
+    }
+    if(e.shotTime>0) e.shotTime-=dt
     e.pressure*=Math.exp(-1.15*dt)
     e.trail=G.U.damp(e.trail,e.hp/e.maxHp,2.3,dt)
     e.lock-=dt
@@ -366,7 +429,7 @@ G.BossCombat = (() => {
       if(k===1){
         e.dash=null
         if(d.chain>1) {
-          e.lock=dive(e,pl,{chain:d.chain-1,leap:d.leap}).wind
+          e.lock=dive(e,pl,{chain:d.chain-1,leap:d.leap})?.wind||0
           e.cool=Math.max(e.cool,2.1)
         }
       }
@@ -378,6 +441,11 @@ G.BossCombat = (() => {
       if(!f.fired){
         f.fired=true
         f.fire?.(f)
+        if(f.effect==='ambush') {e.x=f.x;e.y=f.y}
+        if(f.effect==='pack' && G.EnemyMgr.list.filter(o=>!o.dead && o.leader===e).length<4) {
+          const ally=G.Spawner.summon(e,67,f.x,f.y)
+          if(ally) ally.speed*=.78
+        }
         // The moving sprite already shows a dive. Keep its trace thin.
         if(f.to) G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,crimson,f.power?f.r*2:6)
         else if(!f.wave) G.FX.impact.ring(f.x,f.y,6,f.r,crimson,.34,4)
@@ -395,6 +463,7 @@ G.BossCombat = (() => {
       }
       if(f.t>=(f.duration||0)) e.marks.splice(i,1)
     }
+    if(e.attacking && !e.marks.length && !e.dash && !(e.shotTime>0)) recover(e)
   }
   function aura(c,e) {
     G.BossEffects.aura(c,e)
@@ -420,6 +489,7 @@ G.BossCombat = (() => {
     c.save()
     for(const e of G.EnemyMgr.list){
       if(!e.signature || e.dead) continue
+      G.BossEncounter.terrainArt(c,e)
       for(const f of e.marks){
         if(f.t < -f.wind) continue
         const k=1+Math.min(f.t,0)/f.wind
@@ -471,6 +541,6 @@ G.BossCombat = (() => {
     }
     c.restore()
   }
-  return {init,warn,land,shadow,warning,seconds,remaining,countdown,mitigate,enter,shift,cast,update,
+  return {init,zones,warn,land,shadow,warning,seconds,remaining,countdown,mitigate,enter,shift,cast,update,
     speed,strike,draw,aura,health,reward,patterns}
 })()

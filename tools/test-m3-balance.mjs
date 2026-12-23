@@ -205,7 +205,7 @@ console.log('PASS pacing | whole-level gap damage, retreat, catch-up, plane haza
     return (p.maxHp-p.hp)/G.Stats.taken(p.S)
   }
   for(const [e,raw] of [[normal,base],[elite,base*1.2],[boss,bossBase]])
-    close(loss(()=>e.update(0,p)),raw*mult*1.45*p.S.contactLess)
+    close(loss(()=>e.update(0,p)),raw*mult*(e.boss?1:1.45)*p.S.contactLess)
   normal.shoot(0,1)
   close(loss(()=>G.Combat.tick(0,p,0)),base*.8*mult)
   normal.role='zoner'
@@ -213,7 +213,7 @@ console.log('PASS pacing | whole-level gap damage, retreat, catch-up, plane haza
   close(loss(()=>G.Hazards.update(1.31,p,game.st)),base*mult)
   boss.x=p.x-boss.r // The centre shot now starts at the rim.
   G.BossCombat.patterns.venom(boss,p,0)
-  G.BossCombat.update(boss,p,1)
+  G.BossCombat.update(boss,p,1.1)
   close(loss(()=>G.Combat.tick(0,p,0)),bossBase*.63*mult)
   close(p.venomRate,bossBase*.12*1.15)
   const hp=p.hp
@@ -390,7 +390,7 @@ for(const c of bosses){
       e.phase=phase;e.index=idx
       e.special(p,135,Math.PI)
       assert.equal(e.pattern,id)
-      assert(e.marks.length && e.marks.every(f=>f.t<0 && f.r>0 && f.wind>=.4),id)
+      assert(e.marks.length && e.marks.every(f=>f.t<0 && f.r>0 && f.wind>=.8),id)
       // Freeze recasting, then let every delayed event and chained dash resolve.
       e.cool=99
       frames(330,(t,dt)=>{
@@ -440,6 +440,8 @@ seed=12345
   }
   assert(first && shifted && first.dead && chests.length===1,'first boss progression')
   assert.equal(chests[0],first.c.name)
+  // The earlier boss now supplies the XP for the last form after the relic.
+  for(let i=0;i<16 && p.level<8;i++) game.tick(1/60,[1,0])
   assert(offers>=7 && p.dex===p.chain[2] && p.kills>50)
   assert(burst && !game.st.drops.some(d=>d.bonus),'bonus drops fly home before the chest')
   console.log('PASS progression | '+p.kills+' kills, level '+p.level+', '+first.c.name+' in '+first.age.toFixed(2)+' s, chest awarded')
@@ -487,7 +489,7 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   fixed=.99
   const p=start(3),st=game.st,d=4*G.Chests.levelSize
   const z=G.Chests.scaleForDistance(d)
-  close(G.Spawner.spawn(d,0,0,true).hp,16*z.hpMult)
+  close(G.Spawner.spawn(d,0,0,true).hp,31.2*z.hpMult)
   st.time=66
   for(let i=1;i<4;i++) p.levelUp()
   const wave=G.Spawner.wave(1,st.time)
@@ -496,7 +498,7 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   const normal=G.Spawner.spawn(d,0,1,true)
   const boost=1-66/300
   close(normal.hp,wave.hp*z.hpMult*(1+2.1*boost))
-  close(normal.xp,wave.xp*.5*z.xpMult*(1+.65*boost))
+  close(normal.xp,wave.xp*.25*z.xpMult*(1+.65*boost))
   close(normal.goldDrop,2*z.goldMult*(1+.33*boost))
   close(normal.damage,wave.dmg*z.dmgMult*1.15)
   const home=G.Spawner.spawn(0,0,1,true)

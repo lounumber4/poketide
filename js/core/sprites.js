@@ -10,18 +10,18 @@ G.Sprites = (() => {
   function hovers(dex) { const m = meta(dex); return !!(m && m.hv); }
 
   /* Cache a white source-in version of each sheet for damage flashes. Reusing it is much cheaper than applying ctx.filter during every enemy draw. */
-  const whites = new WeakMap();
-  function white(img) {
-    let c = whites.get(img);
+  const whites = new WeakMap(), golds = new WeakMap();
+  function white(img, cache=whites) {
+    let c = cache.get(img);
     if (c) return c;
     c = document.createElement('canvas');
     c.width = img.width; c.height = img.height;
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'source-in';
-    x.fillStyle = '#ffffff';
+    x.fillStyle = cache===golds?'#ffda52':'#ffffff';
     x.fillRect(0, 0, c.width, c.height);
-    whites.set(img, c);
+    cache.set(img, c);
     return c;
   }
 
@@ -394,6 +394,11 @@ G.Sprites = (() => {
       const dx = -m.ax * k, dy = -m.ay * k;
       const prev = ctx.globalAlpha;
       if (alpha < 1) ctx.globalAlpha = prev * alpha;
+      if (opts.gold) {
+        const gold = white(s.img, golds);
+        for (let u=-2; u<=2; u+=2) for (let v=-2; v<=2; v+=2)
+          if (u || v) ctx.drawImage(gold, sx, sy, m.w, m.h, dx+u, dy+v, m.w*k, m.h*k);
+      }
       if (opts.silhouette) {
         ctx.drawImage(black(s.img), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
       } else {

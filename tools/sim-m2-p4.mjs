@@ -11,11 +11,12 @@ for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+
   compileFunction(read(file),['G','Math','document'],{filename:file})(G,math,doc)
 }
 const game=G.Game,startSeed=317
-function trial(c) {
+function trial(c,veteran) {
   let seed=startSeed
   math.random=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296
-  // Same defensive perks and orbit as the Phase 3 survival check.
-  const levels=Object.fromEntries(['hp','def','regen'].map(k=>[k,G.Upgrades.BY[k].max]))
+  // Replay the original defensive profile separately from the veteran test.
+  const perks=veteran?G.Upgrades.LIST.map(u=>u.id):['hp','def','regen']
+  const levels=Object.fromEntries(perks.map(k=>[k,G.Upgrades.BY[k].max]))
   G.DB.replace({...G.DB.defaults(),levels})
   const log=[]
   let evolved,atWarning
@@ -46,7 +47,8 @@ function trial(c) {
     if(boss) {
       const dx=boss.x-p.x,dy=boss.y-p.y
       const breath=c.signature.kind==='breath'
-      const k=(Math.hypot(dx,dy)-(breath?165:110))/32
+      const range=breath?165:veteran && c.signature.kind==='longbow'?180:110
+      const k=(Math.hypot(dx,dy)-range)/32
       // Face the target at release, then strafe out of its attack.
       steer=breath && p.cast && p.cast.time>=.39 && p.cast.time<=.8 ?
         (p.cast.time<.43?G.U.norm(dx,dy):[0,0]) : G.U.norm(k*dx-dy,k*dy+dx)
@@ -60,9 +62,16 @@ function trial(c) {
   return {name:c.slug,seconds:Math.round(st.time),level:p.level,atWarning,evolved,kills:p.kills,
     damage:Math.round(p.dmgDealt),hp:Math.ceil(p.hp)}
 }
-const runs=G.STARTERS.map(trial)
+console.log('Original defensive perks and orbit, seed '+startSeed)
+const defense=G.STARTERS.map(c=>trial(c,false))
+console.table(defense)
+const red=defense.find(c=>c.name==='rhogar')
+assert(red && red.seconds>G.Enemies.BOSS_SLOTS[0].at+3 && red.kills>red.atWarning,
+  'Rhogar should keep fighting past the first landing with defensive perks')
+console.log('Veteran perks, bow at range, seed '+startSeed)
+const runs=G.STARTERS.map(c=>trial(c,true))
 console.table(runs)
-for(const row of runs) assert(row.seconds===240 && row.hp>0 && row.evolved>=180 && row.kills>row.atWarning)
+for(const row of runs) assert(row.seconds===240 && row.hp>0 && row.evolved>=G.Enemies.BOSS_SLOTS[0].at+3 && row.kills>row.atWarning)
 const kills=runs.map(r=>r.kills),levels=runs.map(r=>r.level)
 assert(Math.max(...kills)/Math.min(...kills)<1.25 && Math.max(...levels)-Math.min(...levels)<=2)
 console.log('PASS same seed '+startSeed+' | five post-boss evolutions, 240s each, kill spread <25%, level spread ≤2')

@@ -183,7 +183,9 @@ function fixture() {
   }
   function chest(i,tier=3,paired=true) {
     fresh(i,tier)
-    for(let n=1;n<10;n++) p.levelUp()
+    // Keep the first boss payout to a single choice in this isolated
+    // evolution fixture. Additional branches would change attack geometry.
+    for(let n=1;n<14;n++) p.levelUp()
     if(paired) check(RunItems.add(p,p.creature.relics[0].id),'pair')
     const site=G.Chests.nearest(p)
     Object.assign(p,{x:site.x,y:site.y,gold:50})
@@ -192,7 +194,7 @@ function fixture() {
     $('.relics section > button:last-child').click()
     p.x=p.y=0
     m.t=30
-    st.time=213;st.boss=1
+    st.time=G.Enemies.BOSS_SLOTS[0].at+33;st.boss=1;st.nextFormation=st.time+10
     const boss=G.Spawner.boss(G.getCreature(10),243,0,0)
     foes.list.push(boss)
     UI.shop(true)

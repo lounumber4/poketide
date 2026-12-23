@@ -188,7 +188,7 @@ G.Combat = (() => {
     for(let i=shots.length-1;i>=0;i--){
       const p=shots[i]
       if(!p.friendly) {
-        if(distance(p,pl)<p.r+pl.r) {
+        if(p.life>0 && distance(p,pl)<p.r+pl.r) {
           if(p.boss) G.BossCombat.strike(p.boss,pl,p.dmg,p.effect)
           else pl.hurt(p.dmg,null,p)
           shots.splice(i,1)
@@ -242,7 +242,7 @@ G.Combat = (() => {
   function drawHostileShots(c) {
     // Keep the bright core at the collision point, even on a curving volley.
     const {ink,crimson,light}=G.Danger
-    for(const p of G.Projectiles.all()) if(!p.friendly) {
+    for(const p of G.Projectiles.all()) if(!p.friendly && p.life>0) {
       c.save()
       c.translate(Math.round(p.x),Math.round(p.y))
       if(!p.gravity) {

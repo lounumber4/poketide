@@ -91,8 +91,8 @@ function scenarios() {
     }
 
     let p=start()
-    const speed=p.creature.spd*p.S.spd*1.6
-    close(speed,147.2)
+    const speed=p.creature.spd*p.S.spd*1.68
+    close(speed,154.56)
     for(const [key,length,factor] of [['g',39,.28],['b',27,.65]]) {
       p=start()
       p.chill=2
@@ -138,7 +138,7 @@ function scenarios() {
       p=start()
       hit(p,key)
       check(p.snag?.zone.key===key,'missing initial grab '+key)
-      game.st.time=180-dt
+      game.st.time=G.Enemies.BOSS_SLOTS[0].at-dt
       frames(1)
       check(game.st.landing && game.st.spawnPace===.32,'no boss warning')
       frames(1,east)
@@ -189,7 +189,7 @@ function scenarios() {
     p.chill=1
     frames(1,east)
     close(p.motion.x,speed*.68-14)
-    game.st.time=180-dt
+    game.st.time=G.Enemies.BOSS_SLOTS[0].at-dt
     frames(1)
     check(game.st.landing && h.aftermath.length,'no sand under countdown')
     frames(1,east)

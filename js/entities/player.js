@@ -53,7 +53,10 @@ G.Player = class {
     s.armor*=this.armorK
     this.statsVer++
     this.luck=s.luck
-    const max=Math.round((this.creature.hp+s.hp)*s.hpPct)
+    // The original forms gain HP on ascension. The five signatures instead
+    // grow steadily through the first two boss cycles.
+    const growth=this.creature.signature?Math.min(8,this.level-1)*16:0
+    const max=Math.round((this.creature.hp+s.hp+growth)*s.hpPct)
     if(!this.maxHp || this.hp>0) this.hp=G.U.clamp(this.hp+max-this.maxHp,1,max)
     this.maxHp=max
     this.atk=this.creature.atk*s.dmg*(1+.032*(this.level-1))
@@ -110,7 +113,7 @@ G.Player = class {
     // Only body collisions supply a source. All attackers share the same guard.
     let loss=n*G.Stats.taken(this.S)
     if(source) {
-      loss=Math.min(this.maxHp*.45,loss*CONTACT_DAMAGE*G.DevMode.values.contactDamage*this.S.contactLess)
+      loss=Math.min(this.maxHp*.45,loss*(source.boss?1:CONTACT_DAMAGE)*G.DevMode.values.contactDamage*this.S.contactLess)
       const [dx,dy]=G.U.norm(this.x-source.x,this.y-source.y)
       this.vx+=CONTACT_PUSH*dx
       this.vy+=CONTACT_PUSH*(dx||dy?dy:1)
@@ -151,7 +154,7 @@ G.Player = class {
   update(dt,axis) {
     const [dx,dy]=axis, terrain=G.Hazards.movement(this,dt)
     const speed=Math.min(this.chill>0?.68:1,terrain?.speed??1,G.Environment.speed(this))
-    const step=this.creature.spd*this.S.spd*1.6*speed*G.DevMode.values.playerSpeed
+    const step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed
     this.chill=Math.max(0,this.chill-dt)
     if(this.venom>0){
       this.venom=Math.max(0,this.venom-dt)

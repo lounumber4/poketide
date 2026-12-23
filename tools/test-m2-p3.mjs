@@ -66,7 +66,7 @@ function encounter(index) {
       frames(10)
       check(a.scorch===1 && b.scorch===1 && !hit(side),'first pulse follows facing, not closest')
       frames(14)
-      check(a.scorch===2 && b.scorch===2 && p.S.contactLess===.72,'second pulse and resistance')
+      check(a.scorch===2 && b.scorch===2 && p.S.contactLess===.4,'second pulse and resistance')
       verify=()=>{
         frames(15)
         const hp=a.hp
@@ -150,25 +150,34 @@ function trial(index) {
   let seed=317
   Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   const game=G.Game
-  // Veteran defensive perks let the same steering script run to the warning.
-  for(const id of ['hp','def','regen']) G.DB.save.levels[id]=G.Upgrades.BY[id].max
+  // Use the veteran loadout for three minutes, including the first fight.
+  for(const {id} of G.Upgrades.LIST) G.DB.save.levels[id]=G.Upgrades.BY[id].max
   game.start(G.STARTERS[index].dex,G.Regions.BY.plains)
   const {player:p,st}=game
   let attacks=0,casting=false
   for(let i=0;st.time<180 && !st.over && i<12000;i++) {
     if(!game.active) {
-      const choice=document.querySelector('.choice,.relics section > button:last-child')
+      const choice=document.querySelector('.choice,.relics .grid button,.relics section > button:last-child')
       if(!choice) throw Error('Unexpected interruption at '+st.time)
       choice.click()
     }
     const a=st.time*1.65
     const aim=p.creature.signature.kind==='breath' && G.Projectiles.nearest(G.EnemyMgr.list,p.x,p.y,120)
-    game.tick(1/60,aim && (p.cast || p.moves[0].t<=.02)?[0,0]:[Math.cos(a),Math.sin(a)])
+    let axis=aim && (p.cast || p.moves[0].t<=.02)?[0,0]:[Math.cos(a),Math.sin(a)]
+    const boss=G.EnemyMgr.list.find(e=>e.boss && !e.dead)
+    if(boss) {
+      const x=boss.x-p.x,y=boss.y-p.y,breath=p.creature.signature.kind==='breath'
+      const k=(Math.hypot(x,y)-(breath?165:145))/32
+      // Face the boss through the breath pulses as in the Phase 4 trial.
+      axis=breath && p.cast && p.cast.time>=.39 && p.cast.time<=.8 ?
+        (p.cast.time<.43?G.U.norm(x,y):[0,0]) : G.U.norm(k*x-y,k*y+x)
+    }
+    game.tick(1/60,st.landing?[1,0]:axis)
     if(!casting && p.cast) attacks++
     casting=!!p.cast
   }
   game.active=false
-  return {name:p.creature.name,seconds:Math.round(st.time),level:p.level,kills:p.kills,attacks,hp:Math.ceil(p.hp),warning:!!st.landing}
+  return {name:p.creature.name,seconds:Math.round(st.time),level:p.level,kills:p.kills,attacks,hp:Math.ceil(p.hp),warning:st.boss>0}
 }
 
 await browser(async({evaluate:ev,send,wait})=>{

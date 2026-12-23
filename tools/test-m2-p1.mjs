@@ -31,7 +31,7 @@ function rules() {
   let p=start()
   const wave=G.Enemies.TIERS[0],unit=G.getCreature(12)
   const foe=Spawner.foe(unit,0,0,wave)
-  eq(foe.xp,3.5*.5*.72,'center shard')
+  eq(foe.xp,3.5*.25*.72,'center shard')
   const far=Chests.scaleForDistance(40000)
   eq(far.hpMult,4.09,'outer HP')
   eq(far.dmgMult,3.13,'outer damage')
@@ -42,10 +42,10 @@ function rules() {
   eq(scaled.dmgMult,.85+(3.13-.85)*1.5,'damage bonus')
   eq(scaled.bossDmgMult,1+.5*1.5,'boss damage bonus')
   eq(scaled.spawnRateMult,.90,'center spawn rate')
-  eq(scaled.xpMult,.72+(2.75-.72)*2,'XP bonus')
+  eq(scaled.xpMult,.72+(3.66-.72)*2,'XP bonus')
   eq(Chests.underlevelMult(5000,1),1+.35*4*2,'gap control')
   const deep=Spawner.foe(unit,40000,0,wave)
-  eq(deep.xp,3.5*.5*(scaled.xpMult*(deep.elite?2:1)),'depth shard')
+  eq(deep.xp,3.5*.25*(scaled.xpMult*(deep.elite?2:1)),'depth shard')
   deep.x=0
   deep.die(null,true)
   dev.set({depthXp:0,enemyXp:2,bossXp:3})
@@ -54,7 +54,7 @@ function rules() {
   tick()
   eq(p.xp,deep.xp*1.25*2,'snapshot at spawn, tuning at pickup')
   const boss=addBoss()
-  eq(boss.xp,300,'independent boss XP')
+  eq(boss.xp,900,'independent boss XP')
   game.st.drops.push({x:0,y:0,value:2,bonus:true},{x:0,y:0,value:foe.xp})
   tick()
   eq(game.st.bankedXp,foe.xp*1.25*2+2*1.25*3,'bank both rates')
@@ -120,13 +120,13 @@ function rules() {
   // Stagger the last two deaths. Neither a ready chest nor a grant may
   // stall the surviving boss, and victory must preserve the bank choices.
   const st=game.st
-  Object.assign(st,{time:906,boss:5})
+  Object.assign(st,{time:G.BossEncounter.lastAt(st)+6,boss:5})
   const older=addBoss(3),final=addBoss(4)
   older.die(null,true)
   st.drops=[{x:0,y:0,value:12}]
   game.grantLevels(1)
   for(let i=0;i<130;i++) tick(1/60)
-  check(st.time>908 && st.rewards.length===1 && st.bankedXp===12 && UI.screen==='run','overlap')
+  check(st.time>G.BossEncounter.lastAt(st)+8 && st.rewards.length===1 && st.bankedXp===12 && UI.screen==='run','overlap')
   Object.assign(final,{burn:1,scorch:3,hp:1,dot:0})
   tick(1/60)
   check(st.victory && UI.screen==='levelup' && p.level===2 && p.xp===12,'victory grant')
@@ -149,7 +149,7 @@ async function scene(duel) {
   Chests.reset(plane)
   for(let i=1;i<5;i++) p.levelUp()
   G.FX.clear()
-  Object.assign(st,{time:duel?186:168,spawn:99,boss:duel?1:0,orbs:2})
+  Object.assign(st,{time:G.Enemies.BOSS_SLOTS[0].at+(duel?6:-12),nextFormation:999,spawn:99,boss:duel?1:0,orbs:2})
   p.x=16000
   Chests.update(p,st)
   const ch=Chests.active.find(c=>c.dist>15100 && c.dist<17300)

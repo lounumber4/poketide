@@ -12,6 +12,7 @@ G.Spawner = {
     const payout=bonus*Math.min(1,dist/(4*G.Chests.levelSize))
     const e=new G.Enemy(c,x,y,wave)
     e.elite=scale.eliteChance>0 && Math.random()<scale.eliteChance
+    if(e.elite) e.affix=G.U.pick(G.Tactics.affixes)
     e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)*(1+2.1*bonus)
     e.hp=e.maxHp*=G.DevMode.values.enemyHp
     e.damage*=scale.dmgMult*(e.elite?1.2:1)
@@ -50,8 +51,23 @@ G.Spawner = {
     const k=G.U.clamp((time-a.from)/((b?.from||900)-a.from),0,1)
     const wave={...a}
     for(const stat of ['hp','spd','dmg','xp','cast'])
-      wave[stat]=G.U.lerp(a[stat],b?b[stat]:({hp:1650,spd:115,dmg:32,xp:27,cast:3})[stat],k)
+      wave[stat]=G.U.lerp(a[stat],b?b[stat]:({hp:3217.5,spd:310.5,dmg:32,xp:27,cast:3})[stat],k)
     return wave
+  },
+  minion(owner,x,y){
+    const list=G.EnemyMgr.list
+    if(list.length>=120) return
+    const pool=G.Enemies.enemies[G.Game.st.plane.id].tiers[0]
+    const e=new G.Enemy(G.getCreature(G.U.pick(pool)),x,y,{
+      hp:owner.maxHp*.16,dmg:owner.damage*.42/1.15,spd:owner.speed*1.1,xp:0})
+    e.role='chase'
+    e.caller=owner
+    e.goldDrop=0
+    e.scale=e.anim.scale=.53
+    e.r=G.Sprites.bodyRadius(e.dex,e.scale)
+    e.bodyH=G.Sprites.bodyHeight(e.dex,e.scale)
+    list.push(e)
+    return e
   },
   summon(owner,dex,x,y){
     if(G.EnemyMgr.list.length>=120) return
@@ -64,6 +80,8 @@ G.Spawner = {
   },
   update(dt,pl,st) {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
+    G.Formations.update(dt,pl,st,tier)
+    G.Tactics.fields(dt,pl,st)
     if((st.spawn-=G.BossEncounter.spawnStep(st,dt))<=0) {
       const rate=t<180?1.8+t/180:t<540?2.8+2*(t-180)/360:4.8+2*Math.min(1,(t-540)/360)
       const scale=G.Chests.scaleForDistance(Math.hypot(pl.x,pl.y))
@@ -95,8 +113,8 @@ G.Spawner = {
       const d=Math.hypot(dx,dy)||1,overlap=gap-d
       if(overlap>0) {
         const k=overlap*.45/d
-        if(!a.signature){a.x+=dx*k; a.y+=dy*k}
-        if(!b.signature){b.x-=dx*k; b.y-=dy*k}
+        if(!a.signature && !a.wind && !a.rush && !a.march){a.x+=dx*k; a.y+=dy*k}
+        if(!b.signature && !b.wind && !b.rush && !b.march){b.x-=dx*k; b.y-=dy*k}
       }
     }
     G.EnemyMgr.list=list.filter(e=>e.dead ? (e.fade||0)<.65 :

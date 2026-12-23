@@ -1115,5 +1115,5 @@ G.I18n.register('en', {
   "text.0d956d4190": "zombie",
   "text.5caf85396a": "−20% cooldown · −20% reach",
   "text.40e52f6e58": "−25% cooldown · −30% width",
-  "text.7cf3493cbd": "−28% contact damage · +15% damage"
+  "text.de8b8291ac": "−60% contact damage · +15% damage"
 });

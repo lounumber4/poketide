@@ -31,7 +31,7 @@ G.Environment=(()=>{
     if(G.Game.st.landing) return 1
     const zone=plane.id==='tides'?water(p):null
     let factor=zone==='deep'?.56:zone==='shallow'?.8:1
-    for(const t of traps) if(t.armed && t.slow && distance(t,p)<=t.r) factor=Math.min(factor,t.slow)
+    for(const t of traps) if(t.armed && t.slow && inside(t,p)) factor=Math.min(factor,t.slow)
     return factor
   }
   function breathe(dt,p,st) {
@@ -175,30 +175,41 @@ G.Environment=(()=>{
     }
   }
 
-  // Columns correspond to heavy, caster, swarm, charger and elite deaths.
+  const inside=(t,p)=>t.to?G.Combat.segment(t,t.to,{x:p.x,y:p.y,r:0},t.r*2):distance(t,p)<=t.r
+  // Heavy, caster, swarm, charger, elite and burster deaths respectively.
   const effects={
-    plains:['rubble','flare','grassFire','dust','standard'],
-    bog:['mud','spores','leech','root','sapling'],
-    tides:['undertow','rime','foam','kelp','whirlpool'],
-    peaks:['slag','ember','cinders','magma','vent'],
-    wilds:['log','thorn','snare','vine','thicket']
+    plains:['rubble','flare','grassFire','dust','standard','spikes'],
+    bog:['mud','spores','leech','root','sapling','mire'],
+    tides:['undertow','rime','foam','kelp','whirlpool','eddy'],
+    peaks:['slag','ember','cinders','magma','vent','scald'],
+    wilds:['log','thorn','snare','vine','thicket','briars']
   }
   function death(e) {
     const st=G.Game.st
-    if(e.boss || traps.length>=3 || trapDelay>0 || G.BossEncounter.locked(st)) return
-    const role=e.elite?4:['tank','shielder'].includes(e.role)?0:
+    const burst=e.role==='bomber'
+    if(e.boss || e.caller || traps.length>=3 || (!burst && trapDelay>0) || G.BossEncounter.locked(st)) return
+    const role=burst?5:e.elite?4:['tank','shielder'].includes(e.role)?0:
       ['ranged','beamer','zoner','fan','summoner'].includes(e.role)?1:
       ['charger','jumper'].includes(e.role)?3:2
     // Sparse, deterministic rolls leave combat and reward randomness untouched.
-    if(!e.elite && G.U.hash(e.x,e.y,G.World.seed+e.dex)>(role===2?.09:.32)) return
+    if(!burst && !e.elite && G.U.hash(e.x,e.y,G.World.seed+e.dex)>(role===2?.07:.54)) return
     const type=effects[plane.id][role]
     const barrier=['log','standard','thicket'].includes(type)
     const x=barrier?Math.floor(e.x/32)*32+16:e.x,y=barrier?Math.floor(e.y/32)*32+16:e.y
     const slow=['mud','dust','rubble','foam','rime','snare','root','kelp','vine','whirlpool'].includes(type)
     const snare=['root','snare','kelp','vine'].includes(type)
-    traps.push({x,y,type,barrier,slow:snare?.38:slow?.62:0,r:e.elite?54:39,age:0,wind:1,life:3.8,
-      key:plane.color.toLowerCase(),planeHazard:true,next:1})
-    trapDelay=1.6
+    const wind=burst?.9:1,life=burst?2.7:3.8
+    const t={x,y,type,role,barrier,slow:snare?.38:slow?.62:0,r:burst?56:e.elite?54:39,
+      age:0,wind,life,key:plane.color.toLowerCase(),planeHazard:true,next:wind}
+    if(role===3) {
+      const a=e.aim??Math.atan2(st.time%2-1,1)
+      t.r=24
+      t.to={x:x+Math.cos(a)*88,y:y+Math.sin(a)*88}
+    }
+    if(type==='briars' || type==='mire') t.slow=type==='briars'?.38:.54
+    traps.push(t)
+    trapDelay=e.elite?1.6:.62
+    return t
   }
   function updateTraps(dt,p) {
     trapDelay=Math.max(0,trapDelay-dt)
@@ -208,6 +219,18 @@ G.Environment=(()=>{
       if(t.age<t.wind) continue
       if(!t.armed) {
         t.armed=true
+        if(t.role===5) {
+          if(inside(t,p) && p.hurt(11,null,t)) {
+            if(t.type==='spikes') {
+              const [u,v]=G.U.norm(p.x-t.x,p.y-t.y)
+              p.vx+=u*245;p.vy+=v*245
+            }
+            if(t.type==='briars') p.chill=1.2
+            if(t.type==='mire') {p.venom=1.6;p.venomRate=2;p.bossVenom=false}
+          }
+          t.next=t.type==='scald'?t.wind+.86:t.life
+          G.FX.impact.ring(t.x,t.y,6,t.r,G.Danger.violet,.28,4)
+        }
         if(t.barrier) {
           t.solid=p.cast?.m.kind!=='lunge' && canGrow(t.x,t.y,p) && !separates(t.x,t.y)
           if(!t.solid) t.slow=.55
@@ -217,14 +240,16 @@ G.Environment=(()=>{
         if(t.age<t.life-.85) wake(t,p,102)
         continue
       }
-      if(t.type==='whirlpool' && distance(p,t)<t.r) {
+      if((t.type==='whirlpool'||t.type==='eddy') && inside(t,p)) {
         const [u,v]=G.U.norm(t.x-p.x,t.y-p.y)
         G.World.move(p,u*dt*24,v*dt*24)
       }
       if(t.solid || t.slow || t.type==='undertow' || t.age<t.next) continue
       t.next+=['flare','thorn','ember'].includes(t.type)?t.life:1.1
-      if(distance(t,p)>t.r) continue
-      if(p.hurt(7,null,t) && t.type==='spores') {
+      if(!inside(t,p)) continue
+      const hit=p.hurt(7,null,t)
+      if(hit && t.type==='thorn') p.chill=1.1
+      if(hit && t.type==='spores') {
         p.venom=1.6;p.venomRate=2;p.bossVenom=false
       }
     }

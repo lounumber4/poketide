@@ -10,7 +10,7 @@ function scenarios() {
   function start(slot=0) {
     game.start(9,G.Regions.BY.tides)
     const p=game.player
-    Object.assign(game.st,{time:180*(slot+1)-dt,boss:slot,spawn:999})
+    Object.assign(game.st,{time:G.Enemies.BOSS_SLOTS[slot].at-dt,boss:slot,spawn:999})
     p.S.dodge=0
     p.moves=[]
     p.invuln=500
@@ -34,7 +34,7 @@ function scenarios() {
   let p=start()
   frames(1)
   const site=game.st.landing
-  close(site.r,150);close(site.at,183);close(game.st.spawnPace,.32)
+  close(site.r,150);close(site.at,100.3);close(game.st.spawnPace,.32)
   check(game.st.score==='omen','music transition')
   const grunt=Spawner.spawn(58,0,0,true)
   frames(24)
@@ -99,8 +99,8 @@ function scenarios() {
       check(Math.hypot(exit.x,exit.y)<=96 && !e.marks.some(f=>enc.covers(f,exit)),'exit '+name)
       p.chill=2
       p.invuln=0
-      const velocity=p.creature.spd*p.S.spd*1.6*.68
-      close(velocity,100.096)
+      const velocity=p.creature.spd*p.S.spd*1.68*.68
+      close(velocity,105.1008)
       for(let j=0;j<Math.ceil(wind/dt)+2;j++) {
         const x=exit.x-p.x,y=exit.y-p.y
         p.update(dt,j<24 || Math.hypot(x,y)<velocity*dt*.5?idle:G.U.norm(x,y))
@@ -196,7 +196,8 @@ function spawns() {
   try {
     // Identical wave, depth and duration. Count actual attempts, without
     // ever filling the population cap or triggering a level-up.
-    st.boss=1
+    st.boss=3
+    st.nextFormation=Infinity
     st.time=185
     run(3600)
     const normal=times.length
@@ -211,7 +212,9 @@ function spawns() {
     for(let i=0;i<180;i++) summoner.update(dt,p)
     check(times.length===slowed,'summoner unaffected')
     for(let i=0;i<12;i++) summoner.update(dt,p)
-    check(times.length===slowed+1,'summoner stopped')
+    check(summoner.wind>0,'summoner channel')
+    for(let i=0;i<64;i++) summoner.update(dt,p)
+    check(foes.list.filter(e=>e.caller===summoner).length===2,'summoner stopped')
     for(let i=0;i<3;i++) {
       G.BossCombat.patterns.raise(boss)
       G.BossCombat.update(boss,p,2)

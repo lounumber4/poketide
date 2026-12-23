@@ -204,14 +204,14 @@ G.Champions = [
     "title": G.L('text.72b3d6b796'),
     "archetype": G.L('text.96839a3277'),
     "flavor": G.L('text.107e547acc'),
-    "identity": G.L('text.7cf3493cbd'),
+    "identity": G.L('text.de8b8291ac'),
     "stats": {
       "hp": 146,
       "spd": 92,
       "atk": 1.16
     },
     "bonuses": {
-      "contactLess": 0.28,
+      "contactLess": 0.6,
       "dmg": 0.15
     },
     "signature": {
@@ -220,7 +220,7 @@ G.Champions = [
       "desc": G.L('text.3167d2fa80'),
       "kind": "breath",
       "params": {
-        "dmg": 10,
+        "dmg": 15,
         "cd": 1.16,
         "range": 155,
         "arc": 1.25,

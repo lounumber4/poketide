@@ -40,70 +40,75 @@ G.BossEncounter = (() => {
 
   // Coordinates relative to the locked target, along the aim and across it.
   // Each figure is one simultaneous strike, even where its strokes intersect.
+  // Two strokes define each home terrain. Frenzy closes a third approach.
   const figures={
-    10:['Briar Crown',({orb})=>{
-      orb(0,0,49)
-      for(let i=-2;i<=2;i++) orb(116-32*i*i,i*84,36)
+    10:['Briar Crown',({lane,orb,rage})=>{
+      orb(0,0,42,'briar')
+      for(const s of rage?[-1,1]:[1]) lane(-85,s*108,120,s*72,22,'briar')
     }],
-    11:['Halo of Judgment',({ray,ring})=>{
-      ring(6,172,26)
-      for(let i=0;i<4;i++) ray(i*tau/4,0,140,16)
+    11:['Halo of Judgment',({ray,orb,rage})=>{
+      ray(0,-174,174,19)
+      ray(tau/4,-174,174,19)
+      if(rage) orb(86,-86,46)
     }],
-    17:['Gale Talons',({lane})=>{
-      for(let i=-1;i<=1;i++) lane(-215,i*144,215,i*78,20)
+    17:['Gale Talons',({lane,rage})=>{
+      for(let i=-1;i<=(rage?1:0);i++) lane(-215,i*144,215,i*78,20,'push')
     }],
-    24:['Glass Labyrinth',({lane,orb})=>{
-      orb(0,0,42)
-      for(const i of [-1,1]) for(const j of [-1,1]) lane(i*168,0,0,j*168,14)
+    24:['Glass Labyrinth',({lane,orb,rage})=>{
+      for(const s of [-1,1]) lane(-145,0,24,s*128,18,'ice')
+      if(rage) orb(42,0,44,'ice')
     }],
-    30:['Forked Thunder',({lane})=>{
-      for(let i=-2;i<2;i++) lane(108*i,i%2*96,108*(i+1),(i+1)%2*96,23)
-      lane(0,0,80,-160,16)
+    30:['Forked Thunder',({lane,orb,rage})=>{
+      for(const s of [-1,1]) lane(-148,s*87,140,0,24,'flood')
+      if(rage) orb(0,0,47,'flood')
     }],
-    37:['Sunken Court',({orb,lane})=>{
-      for(const s of [-1,1]) for(const i of [-1,0,1]) orb(i*125,105*s,38)
-      lane(-188,0,188,0,17)
+    37:['Sunken Court',({orb,rage})=>{
+      orb(0,0,49,'grasp')
+      orb(-95,85,46,'grasp')
+      if(rage) orb(95,-85,46,'grasp')
     }],
-    43:['Crimson Waltz',({ray,ring})=>{
-      ring(3,185,42)
-      for(let i=0;i<3;i++) ray(i*tau/3,-196,196,13)
+    43:['Crimson Waltz',({ray,orb,rage})=>{
+      orb(120,0,40,'ambush')
+      ray(0,-92,120,16,'drain')
+      if(rage) ray(1.13,-174,174,16,'drain')
     }],
-    50:['Caldera Fall',({orb})=>{
-      orb(0,0,62)
-      for(let i=1;i<=7;i++) orb(Math.cos(2.4*i)*i*32,Math.sin(2.4*i)*i*32,21+3*i)
+    50:['Caldera Fall',({orb,rage})=>{
+      orb(0,0,55,'magma')
+      orb(109,42,44,'magma')
+      if(rage) orb(-98,-68,44,'magma')
     }],
-    56:['Solar Wings',({lane})=>{
-      lane(-165,0,165,0,16)
-      for(const s of [-1,1]) for(let i=0;i<3;i++) lane(86-i*81,s*39,28-i*100,s*(230-i*48),15)
+    56:['Solar Wings',({orb,rage})=>{
+      for(const s of [-1,1]) orb(45,s*68,48,'meteor')
+      if(rage) orb(-46,0,54,'meteor')
     }],
-    63:['Worldsplitter',({lane,orb})=>{
-      orb(0,0,54)
-      for(const s of [-1,1]) {
-        lane(0,0,68,s*138,25)
-        lane(68,s*138,-38,s*255,19)
-        lane(68,s*138,202,s*212,14)
-      }
+    63:['Worldsplitter',({lane,orb,rage})=>{
+      for(const s of [-1,1]) lane(0,0,91,s*209,24,'fissure')
+      if(rage) orb(0,0,55,'push')
     }],
-    69:['Hunting Pack',({orb,lane})=>{
-      orb(0,0,38)
-      for(const s of [-1,1]) for(const j of [-1,1]) lane(j*180,s*155,j*52,s*67,22)
+    69:['Hunting Pack',({lane,orb,rage})=>{
+      for(const s of [-1,1]) lane(-192,s*150,50,s*34,20,'pack')
+      if(rage) orb(0,0,48,'briar')
     }],
-    113:['Axis of Stars',({lane,ray})=>{
-      for(const s of [-1,1]) lane(-325,s*128,325,s*128,20)
-      for(const a of [-.7,.7]) ray(a,-320,320,16)
+    113:['Axis of Stars',({ray,rage,turn})=>{
+      for(let i=0;i<(rage?3:2);i++) ray(turn+i*tau/(rage?6:4),-292,292,15,'pull')
     }],
-    114:['Skyfall',({ring,orb})=>{
-      orb(0,0,58)
-      ring(5,144,34)
-      ring(10,263,28,tau/20)
+    114:['Skyfall',({orb,lane,rage,turn})=>{
+      // Cycle a pair of different plane hazards even in the first phase.
+      const cycle=['push','flood','grasp','magma','briar']
+      const pick=i=>cycle[(turn+i)%cycle.length]
+      orb(0,0,53,pick(0))
+      lane(-172,108,172,108,24,pick(1))
+      if(rage) orb(-120,-80,47,pick(2))
     }]
   }
   function safePoint(pl,marks) {
-    // A 96-unit cardinal exit takes .96 s even chilled (147.2 * .68).
+    // The slowest chilled starter covers 96 units in under a second.
     // Prefer a corridor that preserves every stroke. In a dead end omit
     // only the marks covering the best reachable exit, including the feet.
     let best=pl,score=Infinity
-    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
+    // Check diagonal gaps too, especially between the two judgment beams.
+    for(let i=0;i<16;i++) {
+      const dx=Math.cos(i*tau/16),dy=Math.sin(i*tau/16)
       for(let d=0;d<=96;d+=8) {
         const p={x:pl.x+dx*d,y:pl.y+dy*d,r:pl.r+6}
         if(!pl.hover && !G.World.floor(p.x,p.y)) break
@@ -122,35 +127,57 @@ G.BossEncounter = (() => {
     const angle=Math.atan2(pl.y-e.y,pl.x-e.x),cos=Math.cos(angle),sin=Math.sin(angle)
     const point=(x,y)=>({x:pl.x+cos*x-sin*y,y:pl.y+sin*x+cos*y})
     const marks=[],wind=rage?1.45:1.8
-    const orb=(x,y,r)=>marks.push({...point(x,y),r})
-    const lane=(x,y,u,v,r)=>marks.push({...point(x,y),to:point(u,v),r})
-    const ray=(a,l,h,r)=>lane(Math.cos(a)*l,Math.sin(a)*l,Math.cos(a)*h,Math.sin(a)*h,r)
-    function ring(n,d,r,offset=0) {
-      for(let i=0;i<n;i++) orb(d*Math.cos(offset+i*tau/n),d*Math.sin(offset+i*tau/n),r)
-    }
-    figure({lane,orb,ray,ring})
+    const orb=(x,y,r,effect)=>marks.push({...point(x,y),r,effect})
+    const lane=(x,y,u,v,r,effect)=>marks.push({...point(x,y),to:point(u,v),r,effect})
+    const ray=(a,l,h,r,effect)=>lane(Math.cos(a)*l,Math.sin(a)*l,Math.cos(a)*h,Math.sin(a)*h,r,effect)
+    const turn=e.turn||0
+    e.turn=turn+2
+    figure({lane,orb,ray,rage,turn})
     const exit=safePoint(pl,marks)
     const strike={name,exit,wind,at:e.age+wind,hit:false,marks:marks.filter(f=>!covers(f,exit))}
+    // In a sealed pocket all strokes may cover the only exit. Announce
+    // one offset impact instead of forcing a hit or casting an empty figure.
+    if(!strike.marks.length) strike.marks.push({...point(112,0),r:34,effect:marks[0].effect})
     e.figure=strike
     e.pattern=name
     e.anim.play('Attack')
-    for(const f of strike.marks)
-      mark(e,f,f.r,{wind,figure:strike,to:f.to,fall:!f.to})
-    e.cool=e.lock=wind+1.65
+    strike.marks=strike.marks.filter(f=>mark(e,f,f.r,{wind,figure:strike,to:f.to,fall:!f.to,effect:f.effect}))
+    e.cool=e.lock=wind
     G.Audio.warning()
   }
-  function update(e) {
-    if(!e.figure || e.age<e.figure.at) return
-    if(!e.exposed) {
-      e.exposed=true
-      e.shield=0
-      G.Audio.detonate()
-      G.FX.sparks(e.x,e.y-e.bodyH*.5,'#fff2a3',16,300)
-    }
-    if(e.age>=e.figure.at+1.6) {
-      e.exposed=false
-      e.figure=null
+  // Only stamped shapes affect the ground, and only for this recovery.
+  const terrainColors={ice:'#c5faff',flood:'#4ccfff',briar:'#84dc6b',fissure:'#ffc066'}
+  function terrain(e,p,dt) {
+    if(!e.exposed || !e.figure) return
+    for(const f of e.figure.marks) {
+      if(!covers(f,p)) continue
+      if(f.effect==='ice') {
+        const [x,y]=G.U.norm(p.motion?.x||0,p.motion?.y||0)
+        p.vx+=x*dt*410;p.vy+=y*dt*410
+      }
+      if(['briar','flood','fissure'].includes(f.effect)) p.chill=Math.max(p.chill,.15)
     }
   }
-  return {dueAt,lastAt,locked,retime,spawnStep,retreat,cast,update,figures,covers}
+  function terrainArt(c,e) {
+    if(!e.figure) return
+    const {exit,marks}=e.figure
+    if(e.dex===11 && !e.exposed) {
+      c.beginPath();c.arc(exit.x,exit.y,15,0,tau)
+      c.fillStyle='#fff7ac69';c.fill()
+      G.Danger.outline(c,'#fffdd7',3)
+      c.fillRect(exit.x-3,exit.y-59,6,56)
+    }
+    if(!e.exposed) return
+    for(const f of marks) {
+      const color=terrainColors[f.effect]
+      if(!color) continue
+      c.save()
+      c.lineCap='round'
+      c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.to?.x??f.x,f.to?.y??f.y)
+      c.lineWidth=f.r*2;c.strokeStyle=color+'55';c.stroke()
+      c.setLineDash([7,7]);c.lineWidth=5;c.strokeStyle=color;c.stroke()
+      c.restore()
+    }
+  }
+  return {dueAt,lastAt,locked,retime,spawnStep,retreat,cast,terrain,terrainArt,figures,covers}
 })()

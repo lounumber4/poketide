@@ -70,7 +70,7 @@ function fixture() {
       far+=Routes.nearby(52000,0,900).length
       // Place the player beside a real wall before committing a boss landing.
       Object.assign(p,{x:179,y:0})
-      st.time=180-dt
+      st.time=G.Enemies.BOSS_SLOTS[0].at-dt
       frames(1)
       const site=st.landing
       check(site && World.floor(site.x,site.y) && !env.walls.size,'blocked landing')
@@ -131,7 +131,7 @@ function fixture() {
     for(const [zone,k] of [['shallow',.8],['deep',.56]]) {
       Object.assign(p,findWater(zone))
       p.update(dt,[1,0])
-      check(Math.abs(p.motion.x-p.creature.spd*p.S.spd*1.6*k)<1e-6,zone+' speed')
+      check(Math.abs(p.motion.x-p.creature.spd*p.S.spd*1.68*k)<1e-6,zone+' speed')
     }
     const deep=findWater('deep')
     Object.assign(p,deep)
@@ -176,7 +176,7 @@ function fixture() {
     check(!env.walls.size,'corridor reopens')
     environment(340)
     check([...env.walls.values()].some(w=>w.hp && w.x===Math.floor(p.x/32)*32+16),'rotating gates')
-    st.time=180-dt
+    st.time=G.Enemies.BOSS_SLOTS[0].at-dt
     frames(1)
     check(!env.walls.size && st.landing,'grove releases arena')
     for(const plane of Regions.ALL) {

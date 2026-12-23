@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {browser} from './browser.mjs'
 
 // Run synchronously against the real pickup, collision and spawn paths. The
-// expectations below are independent Phase 1 values, including operation order.
+// expectations below are independent Phase 6A values, including operation order.
 function simulation(tuned) {
   const {Game:game,DevMode:dev,Spawner:spawn,Chests:ch,BossEncounter:enc,BossCombat:boss}=G
   const eq=(a,b,label)=>{if(a!==b) throw Error(label+' | '+a+' !== '+b)}
@@ -30,12 +30,12 @@ function simulation(tuned) {
   eq(ch.underlevelMult(7.5*2500,2),1+.35*6**2,'underlevel')
   for(const [u,h,d,b,x] of [
     [0,.85,.85,1,.72],
-    [2.25,.85+.5*(1.66-.85),.85+.5*(1.39-.85),1,.72+.5*(1.30-.72)],
-    [4.5,1.66,1.39,1,1.30],
-    [7,1.66+.5*(2.66-1.66),1.39+.5*(2.09-1.39),1+.5*(1.22-1),1.30+.5*(1.95-1.30)],
-    [9.5,2.66,2.09,1.22,1.95],
-    [16,4.09,3.13,1.5,2.75],
-    [18.5,4.09+2.5*.24,3.13+2.5*.18,1.5+2.5*.044,2.75+2.5*.16]
+    [2.25,.85+.5*(1.66-.85),.85+.5*(1.39-.85),1,.72+.5*(1.56-.72)],
+    [4.5,1.66,1.39,1,1.56],
+    [7,1.66+.5*(2.66-1.66),1.39+.5*(2.09-1.39),1+.5*(1.22-1),1.56+.5*(2.50-1.56)],
+    [9.5,2.66,2.09,1.22,2.50],
+    [16,4.09,3.13,1.5,3.66],
+    [18.5,4.09+2.5*.24,3.13+2.5*.18,1.5+2.5*.044,3.66+2.5*.232]
   ]) {
     const scale=ch.scaleForDistance(u*2500)
     eq(scale.hpMult,h,'depth HP')
@@ -52,14 +52,14 @@ function simulation(tuned) {
   eq(elite.elite,true,'elite roll')
   eq(elite.hp,54*(4.09*1.35*(1+2.1*bonus)),'elite HP')
   eq(elite.damage,10*1.15*(3.13*1.2),'elite damage')
-  eq(elite.xp,7*.5*(2.75*2*(1+.65*bonus)),'elite XP')
+  eq(elite.xp,7*.25*(3.66*2*(1+.65*bonus)),'elite XP')
   p=start()
   const grunt=foe(0),titan=spawn.boss(hydra,0,0,0)
   eq(grunt.maxHp,54*.85,'regular HP')
   eq(grunt.damage,10*1.15*.85,'regular damage')
-  eq(grunt.xp,7*.5*.72,'regular XP')
-  eq(titan.damage,22*1.15,'boss damage')
-  eq(titan.xp,300,'boss XP')
+  eq(grunt.xp,7*.25*.72,'regular XP')
+  eq(titan.damage,60.5*1.15,'boss damage')
+  eq(titan.xp,900,'boss XP')
   G.EnemyMgr.list.push(grunt,titan)
   grunt.hp/=2
   set({enemyHp:2})
@@ -71,10 +71,10 @@ function simulation(tuned) {
   const far=ch.scaleForDistance(40000),farBoss=spawn.boss(hydra,40000,0,0)
   eq(far.hpMult,tuned?.85:4.09,'stat slope HP')
   eq(far.dmgMult,tuned?.85:3.13,'stat slope damage')
-  eq(farBoss.damage,22*1.15*(tuned?1:1.5),'stat slope boss')
-  eq(far.xpMult,tuned?.72+(2.75-.72)*2:2.75,'XP slope')
-  eq(farBoss.xp,300*2.84,'boss XP slope excluded')
-  eq(grunt.xp,7*.5*.72,'spawn snapshot')
+  eq(farBoss.damage,60.5*1.15*(tuned?1:1.5),'stat slope boss')
+  eq(far.xpMult,tuned?.72+(3.66-.72)*2:3.66,'XP slope')
+  eq(farBoss.xp,900*2.84,'boss XP slope excluded')
+  eq(grunt.xp,7*.25*.72,'spawn snapshot')
   G.EnemyMgr.list=[]
   grunt.die(null,true)
   titan.die(null,true)
@@ -84,9 +84,9 @@ function simulation(tuned) {
   p.need=1e6
   game.tick(0,idle)
   let xp=0
-  for(let i=0;i<10;i++) xp+=300*.025*1.25*(tuned?3:1)
-  xp+=300*1.25*(tuned?3:1)
-  xp+=7*.5*.72*1.25*(tuned?2:1)
+  for(let i=0;i<10;i++) xp+=900*.025*1.25*(tuned?3:1)
+  xp+=900*1.25*(tuned?3:1)
+  xp+=7*.25*.72*1.25*(tuned?2:1)
   eq(p.xp,xp,'payout at collection')
 
   p=start()
@@ -107,10 +107,10 @@ function simulation(tuned) {
   hit(damage*factor,'zoner',()=>G.Hazards.update(1.3,p,game.st))
   hit(damage*factor*1.45,'contact',()=>enemy.update(0,p))
   hit(10,'plane hazard excluded',()=>p.hurt(10,null,{planeHazard:true,x:0,y:0}))
-  const k=tuned?.5:1,D=22*1.15
+  const k=tuned?.5:1,D=60.5*1.15
   hit(1024*.6*k,'landing',()=>boss.land(boss.warn(hydra,0,p,0),e,p))
   hit(D*.86*k,'signature',()=>{boss.cast(e,p);boss.update(e,p,1.8)})
-  hit(D*k*1.45,'boss contact',()=>p.hurt(e.damage,e))
+  hit(D*k,'boss contact',()=>p.hurt(e.damage,e))
   G.Projectiles.spawn({friendly:false,boss:e,dmg:e.damage*.63})
   hit(D*.63*k,'boss shot',()=>G.Combat.tick(0,p,0))
   hit(D*k,'poison strike',()=>boss.strike(e,p,e.damage,'poison'))
@@ -119,15 +119,15 @@ function simulation(tuned) {
   set({playerSpeed:2})
   p.chill=1
   p.update(.125,[1,0])
-  eq(p.x,p.creature.spd*p.S.spd*1.6*.68*factor*.125,'chilled movement')
+  eq(p.x,p.creature.spd*p.S.spd*1.68*.68*factor*.125,'chilled movement')
 
   p=start()
   const st=game.st
   st.time=60
   set({bossRate:2})
-  const due=tuned?120:180
+  const due=tuned?78.65:97.3
   eq(enc.dueAt(st,0),due,'pending timer')
-  eq(enc.lastAt(st),tuned?480:900,'final warning')
+  eq(enc.lastAt(st),tuned?273.25:486.5,'final warning')
   st.time=due-.01
   spawn.update(.01,p,st)
   eq(st.boss,0,'before warning')
@@ -137,7 +137,7 @@ function simulation(tuned) {
   eq(st.landing.at,due+3,'first warning')
   set({bossRate:4})
   eq(st.landing.at,due+3,'landing unchanged')
-  eq(enc.dueAt(st,1),tuned?165:360,'next interval')
+  eq(enc.dueAt(st,1),tuned?102.975:194.6,'next interval')
   st.time=enc.lastAt(st)
   enc.spawnStep(st,.01)
   eq(st.spawnPace,.30,'final slowdown')

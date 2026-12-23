@@ -682,11 +682,11 @@ G.UI = (() => {
     box.classList.toggle('countdown',!!site)
     box.classList.toggle('enraged',focus.phase===2)
     box.classList.toggle('exposed',!!focus.exposed)
-    const attack=focus.rageAbove && focus.age-focus.rageAt<1.5?'✦  ENRAGED  ✦':
+    const attack=focus.rageAbove && focus.age-focus.rageAt<1.5?'✦  FRENZY  ✦':
       focus.exposed?'EXPOSED  +50% DAMAGE':focus.figure?.name.toUpperCase()||''
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
-      focus.phase===2?'PHASE II':'PHASE I'
+      focus.phase===2?'PHASE II · FRENZY':'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
     const hp=site?G.BossCombat.remaining(site,game.st.time)/G.BossCombat.countdown:focus.hp/focus.maxHp
     box.style.setProperty('--life',100*hp+'%')

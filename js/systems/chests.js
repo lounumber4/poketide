@@ -9,15 +9,15 @@ G.Chests = (() => {
       bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
       maxTier:1,extraChoices:0,bonusHeal:0,bonusXpPct:0,bonusGold:0},
     {from:4.5*levelSize,zoneName:'Deep',roman:'II',color:'#6bd4ff',loot:'Uncommon+ relics',
-      hpMult:1.66,dmgMult:1.39,spdMult:1.04,spawnRateMult:1.24,eliteChance:.12,xpMult:1.30,goldMult:1.45,
+      hpMult:1.66,dmgMult:1.39,spdMult:1.04,spawnRateMult:1.24,eliteChance:.12,xpMult:1.56,goldMult:1.45,
       bossHpMult:1,bossDmgMult:1,bossXpMult:1,bossGoldMult:1,
       extraChoices:0,bonusHeal:.15,bonusXpPct:.03,bonusGold:0},
     {from:9.5*levelSize,zoneName:'Distant',roman:'III',color:'#ffd866',loot:'Rare+ relics',
-      hpMult:2.66,dmgMult:2.09,spdMult:1.12,spawnRateMult:1.54,eliteChance:.25,xpMult:1.95,goldMult:2.35,
+      hpMult:2.66,dmgMult:2.09,spdMult:1.12,spawnRateMult:1.54,eliteChance:.25,xpMult:2.50,goldMult:2.35,
       bossHpMult:1.35,bossDmgMult:1.22,bossXpMult:1.8,bossGoldMult:2,
       extraChoices:1,bonusHeal:.25,bonusXpPct:.06,bonusGold:20},
     {from:16*levelSize,zoneName:'Outer Reach',roman:'IV',color:'#e09bff',loot:'Epic or Legendary relics',
-      hpMult:4.09,dmgMult:3.13,spdMult:1.20,spawnRateMult:1.80,eliteChance:.40,xpMult:2.75,goldMult:3.50,
+      hpMult:4.09,dmgMult:3.13,spdMult:1.20,spawnRateMult:1.80,eliteChance:.40,xpMult:3.66,goldMult:3.50,
       bossHpMult:1.85,bossDmgMult:1.50,bossXpMult:2.84,bossGoldMult:3.30,
       extraChoices:2,bonusHeal:.35,bonusXpPct:.10,bonusGold:40}
   ].map((zone,rank)=>({...zone,name:zone.zoneName+' Reliquary',boost:rank,minTier:rank}))
@@ -32,7 +32,7 @@ G.Chests = (() => {
     const gap=Math.max(0,depthLevel(dist)-level)
     return 1+.35*gap**2*G.DevMode.values.gapDamage
   }
-  const growth={hpMult:.24,dmgMult:.18,xpMult:.16,goldMult:.20,
+  const growth={hpMult:.24,dmgMult:.18,xpMult:.232,goldMult:.20,
     bossHpMult:.08,bossDmgMult:.044,bossXpMult:.16,bossGoldMult:.20}
   const limits={spdMult:1.40,spawnRateMult:2.10,eliteChance:.75}
   // The panel reports the actual local slope of each piecewise linear curve.
@@ -382,6 +382,7 @@ G.Chests = (() => {
       Math.hypot(x+camX-z.x,y+camY-z.y)<z.r+58*scale) ||
       G.Environment.lashes.some(l=>l.age<l.wind+.18 &&
         Math.hypot(x+camX-l.x,y+camY-l.y)<l.r+42*scale) || bosses.some(e=>
+      e.marks.some(f=>G.BossEncounter.covers(f,{x:x+camX,y:y+camY,r:50*scale})) ||
       Math.abs(x+camX-e.x)<Math.max(110,e.r*1.2)+48*scale &&
       Math.abs(y+camY-e.y-e.r-22)<24+48*scale)
     c.save()

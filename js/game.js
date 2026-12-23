@@ -19,7 +19,7 @@ G.Game = (() => {
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
     st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],rewards:[],falls:[],impact:0,
-      grants:0,bankedXp:0,releasingXp:false,orbs:0}
+      enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,releasingXp:false,orbs:0}
     if(G.DevMode.enabled) G.DevMode.markRun(st)
     G.Hazards.clear()
     G.Chests.reset(plane)
@@ -204,6 +204,7 @@ G.Game = (() => {
     if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
     G.Hazards.ground(c)
     G.Scenery.ground(c)
+    G.Tactics.ground(c,st)
     G.FX.drawImpacts(c)
     for(const e of G.EnemyMgr.list) if(!e.dead || !st.victory || st.falls[0]?.age<.65) e.draw(c)
     pl.draw(c)
@@ -213,6 +214,7 @@ G.Game = (() => {
     G.BossEffects.banner(c,st,pl,w,h)
     // Critical boundaries and airborne threats get the last combat pass.
     for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
+    G.Formations.draw(c,st.formation)
     G.Combat.drawDanger(c)
     G.Hazards.draw(c)
     G.Scenery.danger(c)

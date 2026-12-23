@@ -1,6 +1,6 @@
 // Contact, attacks, shots and boss poison all derive from the same base damage.
 const ENEMY_DAMAGE_MULT = 1.15
-const ENEMY_XP_MULT = .5
+const ENEMY_XP_MULT = .25
 
 G.EnemyMgr = {
   list:[],
@@ -43,7 +43,7 @@ G.Enemy = class {
     this.vx+=u*knock
     this.vy+=v*knock
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
-    const dealt=Math.min(this.hp,this.signature?G.BossCombat.mitigate(this,incoming):incoming)
+    const dealt=Math.min(this.hp,this.signature?G.BossCombat.mitigate(this,incoming):G.Tactics.protect(this,incoming))
     // Keep the leading edge across a volley, including same-frame pellets.
     if(!this.boss && dealt>0) this.trailHp=Math.max(this.trailHp,this.hp)
     this.hp-=dealt
@@ -68,7 +68,7 @@ G.Enemy = class {
     if(pl.signature) G.Signatures.onKill(pl,this)
     pl.earnGold(this.goldDrop)
     G.Eco.count('totalKills')
-    G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})
+    if(this.xp>0) G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})
     if(this.boss) {
       G.Eco.count('bossesTotal')
       G.BossCombat.reward(this)
@@ -79,8 +79,8 @@ G.Enemy = class {
   shoot(a,n) {
     for(let i=0;i<n;i++) {
       const angle=a+(i-(n-1)/2)*.32
-      G.Projectiles.spawn({x:this.x,y:this.y,friendly:false,vx:155*Math.cos(angle),
-        vy:155*Math.sin(angle),r:7,life:3,color:G.Danger.crimson,dmg:this.damage*.8})
+      G.Projectiles.spawn({x:this.x,y:this.y,friendly:false,vx:440*Math.cos(angle),
+        vy:440*Math.sin(angle),r:6,life:1.07,color:G.Danger.crimson,dmg:this.damage*.8})
     }
   }
   special(pl,d,a) {
@@ -88,29 +88,19 @@ G.Enemy = class {
     this.anim.play('Attack')
     if(this.signature) return G.BossCombat.cast(this,pl)
     switch(this.role) {
-      case 'ranged': this.shoot(a,1); break
-      case 'fan': this.shoot(a,3); break
+      case 'ranged':
+      case 'fan':
+      case 'summoner':
+      case 'charger':
+      case 'jumper': G.Tactics.channel(this,a); break
       case 'healer':
-      case 'shielder':
-        for(const e of G.EnemyMgr.queryCircle(x,y,110)){
-          if(this.role==='shielder') e.shield=2
-          else e.hp=Math.min(e.maxHp,e.hp+Math.min(this.maxHp*.16,e.maxHp*.12))
-        }
+        for(const e of G.EnemyMgr.queryCircle(x,y,110))
+          if(!e.boss) e.hp=Math.min(e.maxHp,e.hp+Math.min(this.maxHp*.16,e.maxHp*.12))
         G.FX.ring(x,y,8,110,'#8bf7c6',.55)
         break
-      case 'summoner': G.Spawner.spawn(x+25,y,0,true); break
       case 'tank': this.shield=2; break
-      case 'charger':
-      case 'jumper':
-        this.wind=.75
-        this.charge=[Math.cos(a)*350,Math.sin(a)*350]
-        break
       case 'beamer': G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y}); break
       case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage); break
-      case 'bomber':
-        if(d<90) {G.Combat.danger(x,y,94,this.damage*2); if(!this.boss) this.hurt(this.hp*3)}
-        else this.cool=.25
-        break
     }
   }
   update(dt,pl) {
@@ -126,12 +116,14 @@ G.Enemy = class {
       if(this.dead) return
     }
     if(this.freeze) return
+    if(this.affix) G.Tactics.affix(this,dt,pl)
+    if(this.broken>0 && (this.broken-=dt)<=0) {this.broken=0;this.ward=null}
     if(this.signature) G.BossCombat.update(this,pl,dt)
     const dx=pl.x-this.x,dy=pl.y-this.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
     this.anim.dir=G.Sprites.dirFromAngle(a)
-    const far=['beamer','ranged','fan','zoner'].includes(this.role)
-    let speed=this.speed*(this.slow?1-this.chill:1)
-    if(far && d<155) speed=d<105?-speed*.6:0
+    const far=['beamer','ranged','fan','zoner','summoner'].includes(this.role)
+    let speed=this.speed*(this.slow?1-this.chill:1)*(this.sprint?1.65:1)
+    if(far && !this.signature && d<(this.role==='summoner'?250:205)) speed=d<144?-speed*.55:0
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
     // Scale the final steering velocity, including ranged backsteps and boss
@@ -139,19 +131,31 @@ G.Enemy = class {
     speed*=G.DevMode.values.enemySpeed
     if(this.root || this.stun || this.wind>0) speed=0
     const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
-    if((this.cool-=castDt)<=0 && d<(this.signature?390:320)){
+    if(!this.wind && !this.rush && !this.march && (this.cool-=castDt)<=0 && !this.attacking && !this.exposed && d<(this.signature?390:320)){
       this.cool=this.cast
       if(!this.signature && (this.role==='ranged'||this.role==='fan'))
         this.cool=G.U.clamp(this.cast*.72,2.3,3.2)
       this.special(pl,d,a)
     }
     this.anim.loop(speed?'Walk':'Idle')
-    if(this.wind>0 && (this.wind-=dt)<=0) this.rush=.55
-    if(this.rush>0 && !this.root) {
-      this.rush-=dt
-      this.x+=dt*this.charge[0]
-      this.y+=dt*this.charge[1]
-    } else if(!this.root) {
+    if(this.wind>0) {
+      if((this.wind-=dt)<=0) {
+        this.wind=0
+        G.Tactics.release(this)
+      }
+    } else if(this.rush>0 && !this.root && !this.stun) {
+      const step=Math.min(dt,this.rush)
+      this.rush-=step
+      this.x+=step*this.charge[0]
+      this.y+=step*this.charge[1]
+    } else if(this.march && !this.root && !this.stun) {
+      const m=this.march
+      if(!G.Game.st.landing) {
+        this.x+=m.dx*m.speed*dt*G.DevMode.values.enemySpeed
+        this.y+=m.dy*m.speed*dt*G.DevMode.values.enemySpeed
+      }
+      if((m.left-=dt)<=0 || G.Game.st.landing) this.march=null
+    } else if(!this.root && !this.rush) {
       const ox=this.x,oy=this.y
       if(!this.signature || (!this.dash && this.lock<=0))
         G.World.move(this,(Math.cos(a)*speed+this.vx)*dt,(Math.sin(a)*speed+this.vy)*dt)
@@ -161,8 +165,15 @@ G.Enemy = class {
     const drag=Math.exp(-6*dt)
     this.vx*=drag
     this.vy*=drag
-    if(!this.dead && !this.dash && (!this.signature || this.age>=this.contactAt) && d<pl.r+this.r)
-      pl.hurt(this.damage,this)
+    if(!this.dead && !this.dash && (!this.signature || (this.lock<=0 && !this.exposed && this.age>=this.contactAt)) &&
+       G.U.dist2(this.x,this.y,pl.x,pl.y)<(pl.r+this.r)**2 &&
+       pl.hurt(this.damage,this) && !this.boss && !this.rush && !this.wind) {
+      // A body hit separates both combatants. Slow melee builds need room
+      // to turn and fire before the same pursuer can make contact again.
+      this.vx-=Math.cos(a)*430
+      this.vy-=Math.sin(a)*430
+      this.stun=Math.max(this.stun,.45)
+    }
   }
   rise() {
     return this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
@@ -188,10 +199,7 @@ G.Enemy = class {
     c.fillStyle='#ff9e99'
     c.fillRect(x,y,hp,2)
   }
-  drawWarning(c) {
-    const [vx,vy]=this.charge
-    G.Hazards.lane(c,this.x,this.y,Math.atan2(vy,vx),Math.hypot(vx,vy)*.55,this.r*2,1-this.wind/.75)
-  }
+  drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
     G.Sprites.drawShadow(c,this.dex,this.x,this.y,this.scale)
     if(this.elite && !this.dead) {
@@ -200,23 +208,12 @@ G.Enemy = class {
     }
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
     const rise=this.rise()
-    this.anim.draw(c,this.x,this.y-rise,{flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
+    this.anim.draw(c,this.x,this.y-rise,{gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(this.dead) return
     G.FXMarker(c,this.x,this.y,this.r,G.Danger.crimson)
     if(this.signature && this.age>=.48) G.BossCombat.health(c,this)
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
-    if(this.elite) {
-      const x=Math.round(this.x),y=Math.round(this.y-rise-this.bodyH)-12
-      c.save()
-      c.translate(x,y)
-      c.beginPath()
-      c.moveTo(-6,0); c.lineTo(-8,-9); c.lineTo(-3,-5); c.lineTo(0,-11)
-      c.lineTo(3,-5); c.lineTo(8,-9); c.lineTo(6,0); c.closePath()
-      c.lineJoin='round'; c.lineWidth=3; c.strokeStyle='#1c0b20'; c.stroke()
-      c.fillStyle='#ffda68'; c.fill()
-      c.fillStyle='#fff9d6'; c.fillRect(-5,-2,10,2)
-      c.restore()
-    }
+    if(!this.boss) G.Tactics.badge(c,this,rise)
     if(!this.boss && this.hp<this.maxHp) this.drawHealth(c,rise)
   }
 }

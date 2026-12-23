@@ -104,7 +104,7 @@ for(const role of roles) assert(cast.some(c=>c.role===role),'missing role '+role
 console.log('Tiers | '+count(cast,[0,1,2,3,4,5],c=>c.tier))
 const byDex=new Map(cast.map(c=>[c.dex,c]))
 const reached=new Set(),bosses=new Set()
-assert.deepEqual(world.waves.BOSS_SLOTS.map(s=>s.at),[180,360,540,720,900])
+assert.deepEqual(world.waves.BOSS_SLOTS.map(s=>s.at),[97.3,194.6,291.9,389.2,486.5])
 for(const {id} of world.planes){
   const {tiers,bosses:slots}=enemies[id]
   assert(regions[id].some(d=>byDex.get(d).rarity>=4),id+' pity pool empty')

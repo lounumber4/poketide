@@ -203,14 +203,14 @@
     "title": "Heir of the Cinderfang Wyrms",
     "archetype": "Dragonkin",
     "flavor": "Born of a dragon line that traded wings for hands and a forge-hot heart. Rhogar breathes the embers of his ancestors and treats every battle as a test of who burns longer. He is slow to anger and slower to cool.",
-    "identity": "−28% contact damage · +15% damage",
+    "identity": "−60% contact damage · +15% damage",
     "stats": {
       "hp": 146,
       "spd": 92,
       "atk": 1.16
     },
     "bonuses": {
-      "contactLess": 0.28,
+      "contactLess": 0.6,
       "dmg": 0.15
     },
     "signature": {
@@ -219,7 +219,7 @@
       "desc": "Steer to aim three pulses of fire. Enemies in the cone keep burning for 3 seconds.",
       "kind": "breath",
       "params": {
-        "dmg": 10,
+        "dmg": 15,
         "cd": 1.16,
         "range": 155,
         "arc": 1.25,
