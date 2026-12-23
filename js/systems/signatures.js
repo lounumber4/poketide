@@ -361,6 +361,7 @@ G.Signatures = (() => {
     switch(m.kind) {
       case 'longbow': {
         if(s.time<.12) return
+        if(m.evolved) m={...m,drain:1}
         const volley=s.number%5===0
         arrow(p,m,p,s.a,volley,m.lvl>=2)
         if(volley) for(const a of [-.45,-.22,.22,.45]) arrow(p,m,p,s.a+a,true,false)

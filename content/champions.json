@@ -11,7 +11,7 @@
     "flavor": "Last sentinel of a forest that the Mana Tide drowned in green fire. She walks the planes with a bow strung from living heartwood, loosing arrows that root where they land. Where she stands, the wild grows back.",
     "identity": "Fastest · +25% range",
     "stats": {
-      "hp": 84,
+      "hp": 96,
       "spd": 134,
       "atk": 1.12
     },
@@ -24,10 +24,10 @@
       "desc": "Shoots through the nearest foe and every enemy in line behind it.",
       "kind": "longbow",
       "params": {
-        "dmg": 22,
+        "dmg": 30,
         "cd": 0.52,
         "range": 420,
-        "size": 6,
+        "size": 9,
         "speed": 630
       },
       "tiers": [
@@ -43,7 +43,7 @@
       ],
       "evolution": {
         "name": "Heartseeker Bow",
-        "desc": "Arrows curve toward foes and leave vines that root pursuers."
+        "desc": "Homing arrows restore a little HP on hit and leave vines that root pursuers."
       },
       "branches": [
         {

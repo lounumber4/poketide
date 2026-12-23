@@ -12,7 +12,7 @@ G.Champions = [
     "flavor": G.L('text.0e31bce8f0'),
     "identity": G.L('text.76f9f3411c'),
     "stats": {
-      "hp": 84,
+      "hp": 96,
       "spd": 134,
       "atk": 1.12
     },
@@ -25,10 +25,10 @@ G.Champions = [
       "desc": G.L('text.7f3a07fc10'),
       "kind": "longbow",
       "params": {
-        "dmg": 22,
+        "dmg": 30,
         "cd": 0.52,
         "range": 420,
-        "size": 6,
+        "size": 9,
         "speed": 630
       },
       "tiers": [
@@ -44,7 +44,7 @@ G.Champions = [
       ],
       "evolution": {
         "name": G.L('text.21574326f0'),
-        "desc": G.L('text.6dcb988d3a')
+        "desc": G.L('text.31e8f59f58')
       },
       "branches": [
         {
