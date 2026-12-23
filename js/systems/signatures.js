@@ -311,14 +311,15 @@ G.Signatures = (() => {
       p.x=G.U.lerp(from.x,to.x,pos-i)
       p.y=G.U.lerp(from.y,to.y,pos-i)
       if(pos===0) {
-        if(m.evolved) {
-          p.sunShield=.48
-          weapon().ring(p.x,p.y-24,16,48,'#ffe697',.48,4)
+        if(m.evolved && path.length>2) {
+          p.sunShield=.2
+          weapon().ring(p.x,p.y-24,16,48,'#ffe697',p.sunShield,4)
         }
         return true
       }
     }
-    p.invuln=Math.max(p.invuln,.06)
+    // The evolved lunge trades return protection for a shield after a chain.
+    if(!m.evolved || !s.returning) p.invuln=Math.max(p.invuln,.06)
     return false
   }
   function channel(p,s,hit) {
