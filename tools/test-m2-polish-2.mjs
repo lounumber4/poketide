@@ -223,6 +223,7 @@ function fixture() {
     Moves.specialize(m,m.def.branches[0])
     Moves.levelUp(m)
     G.RunItems.add(p,p.creature.relics[0].id)
+    st.bossChests=2
     st.rewards.push('boss')
     G.LevelUp.evolution(p,st).apply()
     st.rewards=[]
@@ -232,7 +233,7 @@ function fixture() {
     start(live?2:fight?1:0,peak?'peaks':fight?'wilds':live?'bog':'plains')
     G.World.reset(st.plane,722)
     G.Chests.reset(st.plane)
-    for(let j=0;j<(live?11:5);j++) p.levelUp()
+    for(let j=0;j<(live?11:name==='level'?3:5);j++) p.levelUp()
     Object.assign(st,{time:live?172:85,boss:live?1:0,orbs:2})
     Object.assign(p,{hp:p.maxHp-34,xp:Math.floor(p.need*.57),kills:live?305:132,gold:36})
     p.ultimate.charge=.62

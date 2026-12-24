@@ -27,12 +27,7 @@ G.LevelUp = (() => {
   }
   function signature(pl) {
     const m=pl.moves[0],{tiers,branches,color}=m.def,rows=[]
-    if(m.lvl>=2 && !m.branch) {
-      for(const branch of branches) rows.push({
-        category:'BRANCH',branch,title:branch.name,color,before:'Balanced',after:branch.desc,
-        hint:branch.t,apply:()=>G.Moves.specialize(m,branch)})
-    }
-    if(m.lvl<3) {
+    if((m.lvl===1 && pl.level>=2) || (m.lvl===2 && pl.level>=5)) {
       const tier=m.lvl
       rows.push({category:'MILESTONE',title:m.name,color,label:'T'+tier+' → T'+(tier+1),
         before:tiers[tier-1].desc,after:tiers[tier].desc,hint:'+15% signature damage',
@@ -41,7 +36,15 @@ G.LevelUp = (() => {
         }})
     }
     const [pair,other]=pl.creature.relics.map(r=>G.Items.BY[r.id])
-    if(G.RunItems.canAdd(pl,pair)) rows.push(relic(pl,pair))
+    // Prioritize the key once T3 is owned. Rotate the fork when a player
+    // passes on a branch and only has room for one champion card.
+    if(m.lvl===3 && G.RunItems.canAdd(pl,pair)) rows.push(relic(pl,pair))
+    if(m.lvl>=2 && !m.branch) {
+      for(const branch of pl.level%4===2?[...branches].reverse():branches) rows.push({
+        category:'BRANCH',branch,title:branch.name,color,before:'Balanced',after:branch.desc,
+        hint:branch.t,apply:()=>G.Moves.specialize(m,branch)})
+    }
+    if(m.lvl<3 && G.RunItems.canAdd(pl,pair)) rows.push(relic(pl,pair))
     const ult=pl.ultimate
     if(m.lvl===3 && !ult.quick) rows.push({
       category:'ULTIMATE',title:ult.name,color,before:'Charge by dealing damage',after:'+50% charge per damage dealt',
@@ -75,8 +78,13 @@ G.LevelUp = (() => {
         }}]
     })
     const hero=pl.signature
-    // A reroll trades the guaranteed champion offers for support skills.
-    const choices=hero && !reroll?signature(pl).slice(0,pl.choices):[]
+    // Every other level, starting at Lv 2. Reserve two slots for skills.
+    const slots=Math.min(2,Math.max(0,pl.choices-2))
+    const choices=[]
+    if(hero && slots && (reroll || pl.level%2===0)) {
+      const eligible=signature(pl)
+      choices.push(...(reroll?G.U.pickN(eligible,1):eligible.slice(0,slots)))
+    }
     const learned=rows.filter(row=>row.owned),ready=learned.filter(row=>row.label==='Ascend')
     const budget=hero?pl.choices:pl.choices-1
     if(choices.length<budget) choices.push(...G.U.pickN(ready.length?ready:learned,1))
@@ -103,7 +111,8 @@ G.LevelUp = (() => {
   // Only the game reward queue requests this card, before consuming a fallen boss.
   function evolution(pl,st) {
     const m=pl.signature,pair=pl.creature.relics?.[0]
-    const ready=()=>m && !m.evolved && m.lvl===3 && pl.stacks(pair.id) && !G.BossEncounter.locked(st)
+    const ready=()=>m && !m.evolved && m.lvl===3 && pl.stacks(pair.id) &&
+      st.bossChests>=2 && !G.BossEncounter.locked(st)
     if(!st.rewards.length || !ready()) return
     const evo=m.def.evolution
     return {category:'EVOLUTION',title:evo.name,before:m.name+' · T3',after:evolutionText(pl),

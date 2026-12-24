@@ -21,14 +21,31 @@ G.World = (() => {
     G.Environment.clearThreats()
     cache.clear()
   }
-  function move(unit,dx,dy) {
+  // Ease a grazing player toward a passable corner. Check both legs of
+  // the turn so even a diagonal gap between two solids stays closed.
+  function slide(unit,axis,step,across) {
+    if(Math.abs(across)>.25*Math.abs(step)) return false
+    const other=axis==='x'?'y':'x',v=unit[other]
+    const edge=Math.round(v/32)*32,offset=edge-v+(v<edge ? .01 : -.01)
+    if(Math.abs(offset)>5 || across*offset<0) return false
+    const open=(u,v)=>axis==='x'?floor(u,v):floor(v,u)
+    if(!open(unit[axis],v+offset) || !open(unit[axis]+step,v+offset)) return false
+    unit[other]+=Math.sign(offset)*Math.min(Math.abs(step),Math.abs(offset))
+    return true
+  }
+  function move(unit,dx,dy,steering=false) {
     // Subdivide large impulses and accelerated movement so a single update
     // cannot skip an entire wall.
     const steps=Math.max(1,Math.ceil(Math.max(Math.abs(dx),Math.abs(dy))/16))
+    dx/=steps;dy/=steps
+    let blocked=false
     for(let i=0;i<steps;i++) {
-      if (unit.hover || floor(unit.x+dx/steps,unit.y)) unit.x+=dx/steps
-      if (unit.hover || floor(unit.x,unit.y+dy/steps)) unit.y+=dy/steps
+      if (unit.hover || floor(unit.x+dx,unit.y)) unit.x+=dx
+      else if(!steering || !slide(unit,'x',dx,dy)) blocked=true
+      if (unit.hover || floor(unit.x,unit.y+dy)) unit.y+=dy
+      else if(!steering || !slide(unit,'y',dy,dx)) blocked=true
     }
+    return blocked
   }
   // At most one large prop per chunk. Keep the footprint off roads and out of
   // the starting clearing. Scenery never participates in collision queries.

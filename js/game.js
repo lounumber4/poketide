@@ -18,7 +18,7 @@ G.Game = (() => {
     G.FX.clear()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,peakDepth:1,time:0,spawn:0,boss:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
+    st={plane,peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
       enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,releasingXp:false,orbs:0}
     if(G.DevMode.enabled) G.DevMode.markRun(st)
     G.Hazards.clear()
@@ -97,6 +97,8 @@ G.Game = (() => {
     }
     st.releasingXp=false
     if(!st.rewards.length) return false
+    // Overlapping bosses can leave several chests queued at once.
+    st.bossChests++
     const evolution=G.LevelUp.evolution(pl,st)
     st.slain=st.rewards.shift()
     G.UI.shop(true,null,evolution)

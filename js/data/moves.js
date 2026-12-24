@@ -412,7 +412,7 @@ G.Spells = [
       "cd": 0.55,
       "dmg": 9,
       "radius": 76,
-      "drain": 1.5
+      "drain": 0.9
     },
     "ladder": [
       {

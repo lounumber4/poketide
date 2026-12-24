@@ -341,7 +341,7 @@ G.I18n.register('en', {
   "text.96839a3277": "Dragonkin",
   "text.290a4209b8": "Drain a chain of enemies. Afflictions amplify the bite.",
   "text.3c8c2226da": "Drain foes to raise a brief guard.",
-  "text.67760c568d": "Drain nearby foes for 4 HP each.",
+  "text.f4f21cbac3": "Drain nearby foes for 4 HP each, up to 18 HP per cast.",
   "text.22d3757f25": "Drain on hit and gain a brief 8% guard.",
   "text.d6b1aa04a9": "Drake",
   "text.311dc950ec": "Dreadmire Swamp",

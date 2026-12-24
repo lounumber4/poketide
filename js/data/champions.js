@@ -412,7 +412,7 @@ G.Champions = [
         "cd": 1.04,
         "range": 146,
         "arc": 2.85,
-        "drain": 1.35,
+        "drain": 1.6,
         "knock": 65
       },
       "tiers": [
@@ -569,7 +569,7 @@ G.Champions = [
     ],
     "ultimate": {
       "name": G.L('text.06379d3a94'),
-      "desc": G.L('text.67760c568d')
+      "desc": G.L('text.f4f21cbac3')
     }
   },
   {

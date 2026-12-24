@@ -6,6 +6,9 @@ G.Combat = (() => {
   const distance=(p,q)=>Math.hypot(p.x-q.x,p.y-q.y)
   const color=m=>G.U.TYPE_COLOR[m.type]
   const main=m=>m.id===G.Game.player.moves[0]?.id
+  // Effective moves are cached. Give each cast a fresh counter shared by
+  // its projectiles (including splits), mines or successive sweep frames.
+  const activation=m=>m.drain?{...m,drainHits:{count:0}}:m
   const tint={crit:'#88ff53',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
   function hit(pl,e,m,k=1) {
     if(e.dead) return
@@ -37,7 +40,8 @@ G.Combat = (() => {
     const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,m,crit)
     if(m.drain) {
       const scale=e.boss ? (G.Signatures.drainPair(pl)?.bossDrain ?? 1) : 1
-      pl.heal(m.drain*Math.sqrt(pl.atk)*scale)
+      const falloff=m.drainHits && ++m.drainHits.count>2 ? .35 : 1
+      pl.drain(m.drain*Math.sqrt(pl.atk)*scale*falloff)
     }
     if(m.guard) pl.guard({amount:m.guard,dur:1.25,stacks:1,id:m.id})
     const steal=m.kind==='dash'?pl.mods.keywords.lifesteal||0:s.lifesteal
@@ -179,7 +183,7 @@ G.Combat = (() => {
       const target=nearest(pl,reach)
       if(!['buff','aura','mine','turret','trail','nova'].includes(m.kind) && !target) continue
       if(['melee','beam','dash'].includes(m.kind) && distance(pl,target)>m.radius+target.r) continue
-      cast(pl,m,target)
+      cast(pl,activation(m),target)
       spell.t=m.cd
       if(!pl.anim.busy()) pl.anim.play('Attack')
     }
@@ -259,5 +263,5 @@ G.Combat = (() => {
       c.restore()
     }
   }
-  return {tick,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,clear:()=>fields.length=0}
+  return {tick,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,activation,clear:()=>fields.length=0}
 })()

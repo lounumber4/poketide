@@ -98,6 +98,7 @@ function fixture() {
     for(let j=1;j<Math.min(stage,3);j++) Moves.levelUp(m)
     if(stage===4) {
       G.RunItems.add(p,p.creature.relics[0].id)
+      st.bossChests=2
       st.rewards.push('reward')
       check(G.LevelUp.evolution(p,st).apply(),'evolve')
       st.rewards.pop()

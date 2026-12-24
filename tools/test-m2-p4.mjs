@@ -22,6 +22,8 @@ function fixture() {
     st.spawn=999
     m=p.moves[0]
     for(let j=1;j<tier;j++) {
+      // Advance offer eligibility without scaling the damage/charge fixture.
+      p.level=j===1?2:6
       const card=LevelUp.offer(p).find(r=>r.category==='MILESTONE')
       check(card?.before && card.after,'missing milestone')
       card.apply()
@@ -69,6 +71,8 @@ function fixture() {
     UI.resume()
     for(const b of [0,1]) {
       fresh(i,2)
+      p.choices=4
+      p.levelUp();p.levelUp()
       const rows=LevelUp.offer(p).filter(r=>r.category==='BRANCH')
       const before=G.Stats.moveFor(p,m)
       check(rows.length===2 && rows[b].apply() && !rows[1-b].apply(),'mutually exclusive branches')
@@ -83,6 +87,7 @@ function fixture() {
     check(!Moves.levelUp(m) && m.lvl===3 && !m.evolved,'cannot ascend by rank')
     check(RunItems.add(p,pair),'paired relic')
     const u=p.ultimate
+    Moves.specialize(m,m.def.branches[0])
     LevelUp.offer(p).find(r=>r.category==='ULTIMATE').apply()
     const cost=G.Signatures.ultCost(p)
     check(u.quick && Math.abs(cost-560*2/3)<1e-8,'faster ultimate')
@@ -187,9 +192,10 @@ function fixture() {
   }
   function chest(i,tier=3,paired=true) {
     fresh(i,tier)
-    // Keep the first boss payout to a single choice in this isolated
+    // Keep the second boss payout to a single choice in this isolated
     // evolution fixture. Additional branches would change attack geometry.
-    for(let n=1;n<14;n++) p.levelUp()
+    while(p.level<14) p.levelUp()
+    st.bossChests=1
     if(paired) check(RunItems.add(p,p.creature.relics[0].id),'pair')
     const site=G.Chests.nearest(p)
     Object.assign(p,{x:site.x,y:site.y,gold:50})
@@ -219,8 +225,9 @@ function fixture() {
     check(!LevelUp.evolution(p,st),'no repeated evolution')
     game.tick(0,[0,0])
     if(UI.screen==='levelup') {
-      check(!!$('[data-category="ULTIMATE"]'),'post-chest XP')
-      $('[data-category="ULTIMATE"]').click()
+      check(!!$('[data-category="SKILL"]'),'post-chest XP')
+      $('[data-category="SKILL"]').click()
+      for(const spell of p.moves.slice(1)) spell.t=30 // Isolate the evolved attack.
     }
     foes.list=[]
     G.FX.clear()
@@ -293,24 +300,25 @@ function fixture() {
     p.levelUp()
     if(stage>1) {
       Moves.levelUp(m)
-      p.levelUp()
+      p.levelUp();p.levelUp()
     }
     if(stage===3) {
       Moves.specialize(m,m.def.branches[0])
       Moves.levelUp(m)
-      p.levelUp()
+      p.levelUp();p.levelUp()
     }
     enemy(-192,-101,13);enemy(248,72,68);enemy(-102,184,20)
     game.draw()
     UI.level()
     const categories=[...document.querySelectorAll('.choice')].map(b=>b.dataset.category)
     check(categories.includes(['','SKILL','BRANCH','ULTIMATE'][stage]),'card selection')
-    check($('.choice[data-category="RELIC"] .trade')?.textContent==='Pairs with Signature for Evolution','synergy')
-    if(stage===2) check(categories.includes('MILESTONE') &&
+    if(stage!==2) check($('.choice[data-category="RELIC"] .trade')?.textContent==='Pairs with Signature for Evolution','synergy')
+    if(stage===2) check(!categories.includes('MILESTONE') && categories.filter(c=>c==='SKILL').length===2 &&
       [...document.querySelectorAll('[data-category="BRANCH"] .trade')].every(b=>b.textContent.includes('Cost ')),'branch trade-offs')
   }
   function queued() {
     fresh(0,2)
+    while(p.level<5) p.levelUp()
     const pair=p.creature.relics[0]
     RunItems.add(p,pair.id)
     m.t=30
@@ -326,7 +334,10 @@ function fixture() {
     check(UI.screen==='levelup' && !m.evolved,'banked level before chest')
     $('[data-category="MILESTONE"]').click()
     game.tick(0,[0,0])
-    check(UI.screen==='relics' && !!$('.evolution') && !m.evolved,'queued milestone unlocks chest')
+    check(UI.screen==='relics' && !$('.evolution') && !m.evolved,'first chest stays ordinary')
+    $('.relics section > button:last-child').click()
+    for(let j=0;j<130 && game.active;j++) game.tick(1/60,[0,0])
+    check(UI.screen==='relics' && !!$('.evolution') && !m.evolved,'queued milestone unlocks second chest')
     $('[data-category="EVOLUTION"]').click()
     check(m.evolved,'banked upgrade evolves')
     fresh(0)

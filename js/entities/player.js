@@ -11,6 +11,8 @@ G.Player = class {
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
       drowning:0,water:plane?.id==='tides'?'sandbar':null,chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
+    this.drainWindow=[]
+    this.bumpTime=0
     this.guardTime=this.sunShield=this.souls=0
     this.chain=G.EVOLUTIONS[dex]??[dex]
     this.form(dex)
@@ -98,9 +100,20 @@ G.Player = class {
     // Mercy Cup affects relic heals only. Form and plane bonuses also affect drains.
     return fromItem?this.S.heal:this.S.heal/(1+(this.mods.items.heal||0))
   }
-  heal(n,fromItem=false) {
+  heal(n,fromItem=false,limit=Infinity) {
     if(this.dead || this.hp<=0) return
-    this.hp=Math.min(this.maxHp,this.hp+n*this.healFactor(fromItem))
+    this.hp=Math.min(this.maxHp,this.hp+Math.min(limit,n*this.healFactor(fromItem)))
+  }
+  get drainLimit() {return this.maxHp*.045}
+  drain(n) {
+    // Count effective healing in the last second of game time, after bonuses.
+    const recent=this.drainWindow,now=G.Game.st.time
+    while(recent.length && recent[0].time<=now-1+1e-9) recent.shift()
+    const left=this.drainLimit-recent.reduce((sum,h)=>sum+h.gain,0)
+    if(left<=0 || this.hp>=this.maxHp) return
+    const hp=this.hp
+    this.heal(n,false,left)
+    if(this.hp>hp) recent.push({time:now,gain:this.hp-hp})
   }
   // Fixed max-HP rewards bypass heal modifiers and the lifesteal bank.
   restoreHealth(fraction,size) {
@@ -184,8 +197,15 @@ G.Player = class {
     if(dx||dy) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(dy,dx))
     const x=this.x,y=this.y
     if(this.creature.signature) G.Signatures.step(this,dt,dx,dy)
-    if(this.cast?.m.kind!=='lunge')
-      G.World.move(this,(step*dx+this.vx+(terrain?.x??0))*dt,(step*dy+this.vy+(terrain?.y??0))*dt)
+    this.bumpTime=Math.max(0,this.bumpTime-dt)
+    if(this.cast?.m.kind!=='lunge') {
+      const blocked=G.World.move(this,(step*dx+this.vx+(terrain?.x??0))*dt,
+        (step*dy+this.vy+(terrain?.y??0))*dt,dx||dy)
+      if(blocked && !this.bumpTime && (dx||dy) && (this.x-x)*dx+(this.y-y)*dy<step*dt*.15) {
+        this.bumpTime=.42
+        this.bumpAngle=Math.atan2(dy,dx)
+      }
+    }
     this.motion={x:(this.x-x)/(dt||1),y:(this.y-y)/(dt||1)}
     this.vx*=Math.exp(-7*dt); this.vy*=Math.exp(-7*dt)
     this.anim.update(dt)
@@ -201,6 +221,15 @@ G.Player = class {
     G.Sprites.drawShadow(c,this.dex,this.x,this.y)
     G.FXMarker(c,this.x,this.y,24,'#080810')
     G.FXMarker(c,this.x,this.y,22,this.chill?'#75e6ff':this.venom?'#cc82f6':'#ffeb83')
+    if(this.bumpTime>.28) {
+      c.save()
+      c.globalAlpha*=(this.bumpTime-.28)/.14
+      c.strokeStyle='#fff1c0';c.lineWidth=3
+      c.beginPath()
+      c.ellipse(this.x,this.y,26,17,0,this.bumpAngle-.65,this.bumpAngle+.65)
+      c.stroke()
+      c.restore()
+    }
     if(this.invuln>0 && this.S.ward) G.FXMarker(c,this.x,this.y,28,'#9deaff')
     const tip=this.y-this.bodyH-12
     c.fillStyle='#fff493'

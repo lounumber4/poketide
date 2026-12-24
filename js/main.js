@@ -724,25 +724,29 @@ G.UI = (() => {
       element('strong',text,focus.c.name)
       element('span',text,focus.signature.name)
       const badge=element('small',box)
-      const track=element('div',box,null,'boss-track')
+      const health=element('span',box,null,'boss-hp')
+      const meter=element('div',box,null,'boss-meter')
+      const track=element('div',meter,null,'boss-track')
       element('i',track)
       const pip=element('b',track,color(focus.signature.color).glyph)
       pip.title=color(focus.signature.color).name
-      const cue=element('small',box,null,'boss-cue')
-      bossPanel={box,badge,cue,boss:focus}
+      const cue=element('small',meter,null,'boss-cue')
+      bossPanel={box,badge,health,cue,boss:focus}
     }
     if(!focus) return
-    const {box,badge,cue}=bossPanel
+    const {box,badge,health,cue}=bossPanel,phone=innerWidth<=580
     box.style.setProperty('--accent',G.BossEffects.hue(focus))
     box.classList.toggle('countdown',!!site)
     box.classList.toggle('enraged',focus.phase===2)
     box.classList.toggle('exposed',!!focus.exposed)
-    const attack=focus.rageAbove && focus.age-focus.rageAt<1.5?'✦  FRENZY  ✦':
-      focus.exposed?'EXPOSED  +50% DAMAGE':focus.figure?.name.toUpperCase()||''
+    const attack=(phone || focus.rageAbove) && focus.age-focus.rageAt<1.5?(phone?'FRENZY':'✦  FRENZY  ✦'):
+      focus.exposed?(phone?'EXPOSED +50%':'EXPOSED  +50% DAMAGE'):focus.figure?.name.toUpperCase()||''
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
-      focus.phase===2?'PHASE II · FRENZY':'PHASE I'
+      focus.phase===2?(phone?'PHASE II':'PHASE II · FRENZY'):'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
+    const numbers=phone && !site?Math.ceil(focus.hp)+' / '+Math.ceil(focus.maxHp):''
+    if(health.textContent!==numbers) health.textContent=numbers
     const hp=site?G.BossCombat.remaining(site,game.st.time)/G.BossCombat.countdown:focus.hp/focus.maxHp
     box.style.setProperty('--life',100*hp+'%')
     box.style.setProperty('--trail',100*Math.max(hp,focus.trail||0)+'%')
@@ -823,7 +827,7 @@ G.UI = (() => {
     const m=p.moves[0],pair=p.creature.relics[0]
     if(m.evolved) return pair.name+' · Bound'
     if(!p.stacks(pair.id)) return 'Paired relic · Unbound'
-    return pair.name+(m.lvl===3?' · Seek boss chest':' · Paired')
+    return pair.name+(m.lvl===3?(game.st.bossChests?' · Seek boss chest':' · Seek 2nd boss chest'):' · Paired')
   }
   function slotCount(p) {
     return 'Skills '+(p.moves.length-1)+'/3 · Relics '+Object.keys(p.items).length+'/4'
@@ -860,7 +864,7 @@ G.UI = (() => {
       element('small',details,weaponName(pl))
       element('span',details,m.evolved?G.LevelUp.evolutionText(pl):m.def.tiers[m.lvl-1].desc)
       if(m.branch) element('span',details,m.branch.name+' · '+m.branch.t)
-      element('span',details,pairState(pl)+(m.evolved?'':' · Evolve at Tier 3 with a paired relic and boss chest'))
+      element('span',details,pairState(pl)+(m.evolved?'':' · Tier 3 requires Lv 5. Evolve with a paired relic at boss chest 2 or later.'))
       element('small',details,'Ultimate · '+u.name)
       const remaining=Math.ceil((1-u.charge)*G.Signatures.ultCost(pl))
       element('span',details,u.desc+' '+ultLabel(pl)+(remaining?' · About '+remaining+' more damage at the current charge rate.':'.')+

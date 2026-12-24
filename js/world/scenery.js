@@ -64,8 +64,54 @@ G.Scenery=(()=>{
         box(col,x-r,y+i,2*r+1,1)
       }
     }
-    oval('#100d19a0',0,4,10,4)
-    if(kind==='ruin' || kind==='pillar') {
+    if(kind!=='pool') oval('#100d19a0',0,4,10,4)
+    if(kind==='rock' || kind==='bog-rock') {
+      const [shade,face,top,light]=kind==='rock'?
+        ['#57414a','#987057','#cda572','#ffe2a1']:['#42344f','#716180','#a398b8','#e3d6ef']
+      // Low, stepped facets. Keep the shoulder and foot on the tile edge.
+      const h=9+variant
+      oval('#0b0814b0',1,6,9,3)
+      box(ink,-8,-4,16,9);box(ink,-6,-7,13,14);box(ink,-4,-h,9,16)
+      box(ink,-6,-h+2,12,4);box(ink,-7,-6,14,11)
+      box(shade,-6,-4,13,8);box(shade,-5,3,11,3)
+      box(face,-7,-4,10,7);box(face,-5,-6,10,7);box(face,-5,2,5,2)
+      box(top,-6,-5,9,4);box(top,-5,-h+3,10,h-5);box(top,-3,1-h,7,4)
+      box(light,-3,1-h,6,1);box(light,-5,3-h,2,1);box(light,-6,-4,1,3)
+      line(shade,3-variant,-1,1-variant,1);box(shade,1-variant,1,1,3)
+      box(face,-3,-h+4,3,1);box(top,-5,0,2,1)
+      if(variant!==1) {
+        box(ink,2,2,6,4);box(ink,3,1,4,6)
+        box(face,3,3,4,2);box(top,4,2,2,2);box(light,3,3)
+      }
+    } else if(kind==='pool') {
+      // Join adjacent water tiles. Continue the recessed lip around inside
+      // corners where the two side neighbours meet a dry diagonal.
+      for(let j=0;j<16;j++) for(let i=0;i<16;i++) {
+        const edges=[15-i,15-j,i,j]
+        let depth=16
+        for(let k=0;k<4;k++) {
+          const next=(k+1)%4,d=edges[k]+edges[next]
+          if(!(links&1<<k)) {
+            depth=Math.min(depth,edges[k])
+            if(!(links&1<<next)) depth=Math.min(depth,d-3)
+          } else if((links&1<<next) && !(links&16<<k)) depth=Math.min(depth,d)
+        }
+        if(depth<0) continue
+        const fleck=(7*i+3*j+variant)%9
+        const col=depth===0?'#0c0a16':depth===1?(fleck<3?'#76a992':'#b7d7a8'):
+          depth===2?(j>8?'#549789':'#27213a'):depth===3?'#1c2943':'#2d5365'
+        box(col,i-8,j-8)
+      }
+      box('#58979b',-4,2-variant,5,1);box('#a6dfc9',-3,2-variant,2,1)
+      box('#72afb3',1,-3+variant,3,1)
+      if(variant===1) {
+        oval('#161329',-1,1,3,2);oval('#669867',-1,0,3,2)
+        box('#c6db76',-3,-1,3,1);box('#223446',1,0,2,1)
+      } else if(variant===2) {
+        line(ink,-5,-3,-6,-8,2);line(ink,-4,-3,-3,-7,2)
+        line('#81a964',-5,-3,-6,-8);line('#c7d588',-4,-3,-3,-7)
+      }
+    } else if(kind==='ruin' || kind==='pillar') {
       const pillar=kind==='pillar',h=pillar?26:8+variant*2
       box(ink,-9,-7,18,13);box('#8d735b',-8,-6,16,11)
       box('#c5a77b',-8,-6,16,6);box('#f4de9c',-8,-6,16,1)
@@ -197,25 +243,29 @@ G.Scenery=(()=>{
   }
 
   function draw(c,x,y,w,h,time,seed) {
-    const env=G.Environment,reduced=G.Settings.get('reduceMotion')
+    const env=G.Environment,reduced=G.Settings.get('reduceMotion'),plane=G.Game.st.plane.id
     const blocks=G.Routes.nearby(x+w/2,y+h/2,Math.max(w,h)/2+82)
     blocks.push(...env.walls.values())
     blocks.sort((a,b)=>a.y-b.y)
     for(const b of blocks) {
-      if(b.hp || b.kind==='rock' || b.kind==='pool' || b.y<y-24 || b.y>y+h+90 ||
+      if(b.hp || b.y<y-24 || b.y>y+h+90 ||
          b.x<x-50 || b.x>x+w+50) continue
+      if((b.kind==='rock' || b.kind==='pool') && plane!=='plains' && plane!=='bog') continue
       const variant=Math.floor(G.U.hash(b.x,b.y,seed)*3),tree=b.kind==='corrupt'
       const lash=tree && env.lashes.find(l=>l.x===b.x && l.y===b.y && l.age<l.wind+.16)
       const pose=tree && !reduced?round(2*sin(time*(lash?12:3)+variant)):0
       let links=0
-      if(b.kind==='fissure' || b.kind==='obsidian') {
+      if(b.kind==='pool' || b.kind==='fissure' || b.kind==='obsidian') {
         const i=Math.floor(b.x/32),j=Math.floor(b.y/32)
-        for(const [n,[u,v]] of [[1,0],[0,1],[-1,0],[0,-1]].entries()) {
+        const dirs=[[1,0],[0,1],[-1,0],[0,-1]]
+        if(b.kind==='pool') dirs.push([1,1],[-1,1],[-1,-1],[1,-1])
+        for(const [n,[u,v]] of dirs.entries()) {
           const kind=G.Routes.obstacle(i+u,j+v)?.kind
-          if(kind==='fissure' || kind==='obsidian') links|=1<<n
+          if(b.kind==='pool'?kind==='pool':kind==='fissure' || kind==='obsidian') links|=1<<n
         }
       }
-      c.drawImage(sprite(b.kind,variant,pose,!!lash,links),b.x-60,b.y-96,120,120)
+      const kind=plane==='bog' && b.kind==='rock'?'bog-rock':b.kind
+      c.drawImage(sprite(kind,variant,pose,!!lash,links),b.x-60,b.y-96,120,120)
     }
     for(const b of env.walls.values()) if(b.hp) {
       c.drawImage(sprite('bramble',0,0,false),b.x-60,b.y-96,120,120)

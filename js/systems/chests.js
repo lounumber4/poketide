@@ -410,7 +410,8 @@ G.Chests = (() => {
         Math.hypot(x+camX-l.x,y+camY-l.y)<l.r+42*scale) || bosses.some(e=>
       e.marks.some(f=>G.BossEncounter.covers(f,{x:x+camX,y:y+camY,r:50*scale})) ||
       Math.abs(x+camX-e.x)<Math.max(110,e.r*1.2)+48*scale &&
-      Math.abs(y+camY-e.y-e.r-22)<24+48*scale)
+      (Math.abs(y+camY-e.y-e.r-22)<24+48*scale ||
+       innerWidth<=580 && Math.abs(y+camY-e.y+e.bodyH/2)<e.bodyH/2+48*scale))
     c.save()
     c.resetTransform()
     const placed=[]

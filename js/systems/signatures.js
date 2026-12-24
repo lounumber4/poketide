@@ -153,13 +153,12 @@ G.Signatures = (() => {
       }
       return
     }
-    for(const e of near(center,radius)) {
+    const victims=near(center,radius)
+    if(m.kind==='scythe') p.heal(4*victims.length,false,18)
+    for(const e of victims) {
       if(m.kind==='longbow') control(e,'root',2)
       if(m.kind==='channel') control(e,'freeze',2)
-      if(m.kind==='scythe') {
-        weapon().line(e.x,e.y-20,x,y-28,tint,7)
-        p.heal(4)
-      }
+      if(m.kind==='scythe') weapon().line(e.x,e.y-20,x,y-28,tint,7)
       hit(p,e,{...m,dmg:damage,ultHits:1,drain:0,knock:0})
     }
   }
@@ -264,7 +263,8 @@ G.Signatures = (() => {
     const target=m.kind==='breath'?near(p,m.range)[0]:nearest(p,m.range)
     if(!target) return
     const a=m.kind==='breath'?breathAim(p,m):angle(p,target)
-    const cast={m,a,aim:a,target,x:p.x,y:p.y,time:0,ticks:0,hit:new Set()}
+    if(m.kind==='longbow' && m.evolved) m={...m,drain:1}
+    const cast={m:G.Combat.activation(m),a,aim:a,target,x:p.x,y:p.y,time:0,ticks:0,hit:new Set()}
     if(m.kind==='lunge') {
       if(p.snag) return
       cast.length=reach(p,a,Math.min(m.range,dist(p,target)+52))
@@ -379,7 +379,6 @@ G.Signatures = (() => {
     switch(m.kind) {
       case 'longbow': {
         if(s.time<.12) return
-        if(m.evolved) m={...m,drain:1}
         const volley=s.number%5===0
         arrow(p,m,p,s.a,volley,m.lvl>=2)
         if(volley) for(const a of [-.45,-.22,.22,.45]) arrow(p,m,p,s.a+a,true,false)

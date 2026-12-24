@@ -52,7 +52,8 @@ G.MoveTree=(()=>{
     const drain=m.kind==='longbow' && m.evolved?1:m.drain
     if(drain) {
       const amount=drain*Math.sqrt(p.atk)*p.healFactor()
-      add('Drain',n(amount)+' HP')
+      add('Drain',n(amount)+' HP · 35% after hit 2')
+      add('Shared cap',n(p.drainLimit)+' HP/s')
       if(pair?.bossDrain) add('Boss drain',n(amount*pair.bossDrain)+' HP')
     }
     if(m.burn) add('Burn',n(3*m.burn*s.burnPower*Math.sqrt(p.atk))+' / tick · 3s')
