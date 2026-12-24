@@ -139,12 +139,17 @@ for(const plane of G.Regions.ALL){
   assert(creature.rarity>=4&&creature.planes.includes(plane.id))
   assert.equal(save.pity[plane.id],0)
   G.Game.st.plane=plane
-  for(let i=0;i<6;i++){
+  // Stat clocks are independent of the species pool at the spawn point.
+  for(const [i,wave] of G.Enemies.TIERS.entries()) for(const [j,ring] of G.Enemies.RINGS.entries()){
+    G.Game.st.time=wave.from
     G.EnemyMgr.list=[]
-    for(let j=0;j<40;j++) G.Spawner.spawn(10,10,i)
-    assert(G.EnemyMgr.list.every(e=>!e.boss&&e.c.tier===i))
+    const x=(ring.from-1)*G.Chests.levelSize+10
+    for(let n=0;n<40;n++) G.Spawner.spawn(x,10,i)
+    assert.equal(G.EnemyMgr.list.length,40)
+    assert(G.EnemyMgr.list.every(e=>!e.boss&&e.c.planes[0]===plane.id &&
+      G.Enemies.enemies[plane.id].rings[j].includes(e.dex) && (e.c.enemyOnly?e.c.ring===j:ring.tiers.includes(e.c.tier))))
     for(const [role,cap] of Object.entries(G.Spawner.ROLE_CAP))
       assert(G.EnemyMgr.list.filter(e=>e.role===role).length<=cap)
   }
 }
-console.log('PASS pools | dual learning, simultaneous orbits, pity and live role caps across 30 waves')
+console.log('PASS pools | dual learning, simultaneous orbits, pity and live role caps across 30 waves x 4 rings')

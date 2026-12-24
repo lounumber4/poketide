@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {compileFunction} from 'node:vm'
+import {evade} from './trial-steering.mjs'
 
 // Headless simulation of the game loop. No rendering, audio device or server.
 const read=file=>readFileSync(file,'utf8')
@@ -53,7 +54,7 @@ function trial(c,veteran) {
       steer=breath && p.cast && p.cast.time>=.39 && p.cast.time<=.8 ?
         (p.cast.time<.43?G.U.norm(dx,dy):[0,0]) : G.U.norm(k*dx-dy,k*dy+dx)
     }
-    game.tick(1/60,st.landing?[1,0]:steer)
+    game.tick(1/60,evade(G,p,st,steer))
     if(st.landing && !atWarning) atWarning=p.kills
     assert([p.x,p.y,p.hp,p.dmgDealt,st.time].every(Number.isFinite))
     assert(p.moves.length<=4 && Object.keys(p.items).length<=4)
@@ -62,13 +63,13 @@ function trial(c,veteran) {
   return {name:c.slug,seconds:Math.round(st.time),level:p.level,atWarning,evolved,kills:p.kills,
     damage:Math.round(p.dmgDealt),hp:Math.ceil(p.hp)}
 }
-console.log('Original defensive perks and orbit, seed '+startSeed)
+console.log('Legacy defensive save, equal start, orbit and evasive steering, seed '+startSeed)
 const defense=G.STARTERS.map(c=>trial(c,false))
 console.table(defense)
 const red=defense.find(c=>c.name==='rhogar')
 assert(red && red.seconds>G.Enemies.BOSS_SLOTS[0].at+3 && red.kills>red.atWarning,
   'Rhogar should keep fighting past the first landing with defensive perks')
-console.log('Veteran perks, bow at range, seed '+startSeed)
+console.log('Legacy veteran save, equal start, bow at range, seed '+startSeed)
 const runs=G.STARTERS.map(c=>trial(c,true))
 console.table(runs)
 for(const row of runs) assert(row.seconds===240 && row.hp>0 && row.evolved>=G.Enemies.BOSS_SLOTS[0].at+3 && row.kills>row.atWarning)

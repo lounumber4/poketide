@@ -1,0 +1,297 @@
+[
+  {
+    "dex": 115,
+    "slug": "elite-115-pride-king",
+    "name": "Pride-King of the Golden Steppe",
+    "short": "Pride-King",
+    "planes": [
+      "plains"
+    ],
+    "colors": [
+      "W"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#ffda5b",
+    "mechanics": [
+      {
+        "kind": "charge",
+        "wind": 1.05,
+        "reach": 290,
+        "length": 342,
+        "r": 30,
+        "speed": 730,
+        "pounce": true,
+        "power": 1.05,
+        "recover": 1.85
+      },
+      {
+        "kind": "rally",
+        "wind": 1,
+        "reach": 325,
+        "r": 240,
+        "life": 4,
+        "speed": 1.28,
+        "damage": 1.25,
+        "limit": 6,
+        "recover": 2.25
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        4,
+        12,
+        44,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "bound",
+        "exposure": 1,
+        "legSplits": [
+          16,
+          29,
+          52
+        ]
+      }
+    }
+  },
+  {
+    "dex": 135,
+    "slug": "elite-135-riptide-tortoise",
+    "name": "Riptide Tortoise",
+    "short": "Riptide",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#67ecff",
+    "mechanics": [
+      {
+        "kind": "pull",
+        "wind": 1,
+        "reach": 265,
+        "r": 102,
+        "force": 630,
+        "life": 2.6,
+        "recover": 1.2
+      },
+      {
+        "kind": "cone",
+        "wind": 1.1,
+        "reach": 154,
+        "r": 182,
+        "arc": 1.98,
+        "power": 1.15,
+        "recover": 2.6
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        4,
+        11,
+        44,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "heavy",
+        "exposure": 1.04
+      }
+    }
+  },
+  {
+    "dex": 155,
+    "slug": "elite-155-barrow-wight-lord",
+    "name": "Barrow Wight Lord",
+    "short": "Wight Lord",
+    "planes": [
+      "bog"
+    ],
+    "colors": [
+      "B"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#d39aff",
+    "mechanics": [
+      {
+        "kind": "summon",
+        "wind": 1.1,
+        "reach": 300,
+        "r": 80,
+        "adds": [
+          38,
+          39,
+          38
+        ],
+        "limit": 5,
+        "recover": 1.8
+      },
+      {
+        "kind": "slow",
+        "wind": 1,
+        "reach": 290,
+        "r": 86,
+        "life": 3.1,
+        "recover": 2.7
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        4,
+        10,
+        44,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "swept",
+        "exposure": 1.29,
+        "strideRange": [
+          17,
+          58
+        ]
+      }
+    }
+  },
+  {
+    "dex": 175,
+    "slug": "elite-175-basalt-minotaur-champion",
+    "name": "Basalt Minotaur Champion",
+    "short": "Basalt Champion",
+    "planes": [
+      "peaks"
+    ],
+    "colors": [
+      "R"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#ff894e",
+    "mechanics": [
+      {
+        "kind": "charge",
+        "wind": 1.15,
+        "reach": 325,
+        "length": 395,
+        "r": 32,
+        "speed": 900,
+        "power": 1.14,
+        "trail": {
+          "kind": "fissure",
+          "r": 20,
+          "life": 3.25,
+          "power": 0.48,
+          "interval": 0.78
+        },
+        "recover": 2.8
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        4,
+        5,
+        44,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "heavy",
+        "exposure": 1.25,
+        "strideRange": [
+          2,
+          54
+        ]
+      }
+    }
+  },
+  {
+    "dex": 195,
+    "slug": "elite-195-elder-briar-bear",
+    "name": "Elder Briar Bear",
+    "short": "Briar Bear",
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#b1f865",
+    "mechanics": [
+      {
+        "kind": "shockwave",
+        "wind": 1.1,
+        "reach": 204,
+        "r": 182,
+        "width": 36,
+        "power": 1.08,
+        "recover": 1.75
+      },
+      {
+        "kind": "snare",
+        "wind": 1,
+        "reach": 310,
+        "length": 350,
+        "r": 21,
+        "power": 0.62,
+        "root": 0.48,
+        "recover": 2.35
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        8,
+        4,
+        40,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "heavy",
+        "exposure": 1.15
+      }
+    }
+  }
+]

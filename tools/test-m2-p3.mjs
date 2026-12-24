@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {browser} from './browser.mjs'
+import {evade} from './trial-steering.mjs'
 import roster from '../content/champions.json' with {type:'json'}
 
 const output=process.argv[2]
@@ -148,11 +149,11 @@ function encounter(index) {
 
 // Three minutes of simulation time per champion, with actual spawns, UI
 // upgrades, hazards, contact damage and the first boss warning enabled.
-function trial(index) {
+function trial(index,evade) {
   let seed=317
   Math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   const game=G.Game
-  // Use the veteran loadout for three minutes, including the first fight.
+  // Retain the veteran save. Legacy perks are disabled, so dodge the warnings.
   for(const {id} of G.Upgrades.LIST) G.DB.save.levels[id]=G.Upgrades.BY[id].max
   game.start(G.STARTERS[index].dex,G.Regions.BY.plains)
   const {player:p,st}=game
@@ -174,7 +175,7 @@ function trial(index) {
       axis=breath && p.cast && p.cast.time>=.39 && p.cast.time<=.8 ?
         (p.cast.time<.43?G.U.norm(x,y):[0,0]) : G.U.norm(k*x-y,k*y+x)
     }
-    game.tick(1/60,st.landing?[1,0]:axis)
+    game.tick(1/60,evade(G,p,st,axis))
     if(!casting && p.cast) attacks++
     casting=!!p.cast
   }
@@ -231,7 +232,7 @@ await browser(async({evaluate:ev,send,wait})=>{
   }
   const trials=[]
   for(const i of names.keys()) {
-    const result=await ev('('+trial+')('+i+')')
+    const result=await ev('('+trial+')('+i+','+evade+')')
     trials.push(result)
   }
   console.table(trials)

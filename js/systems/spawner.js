@@ -1,5 +1,16 @@
 G.Spawner = {
   ROLE_CAP:{healer:3,shielder:3,summoner:3},
+  ring(dist,roll=Math.random) {
+    const level=G.Chests.depthLevel(dist),rings=G.Enemies.RINGS
+    const i=rings.findLastIndex(r=>level>=r.from)
+    if(level+1!==rings[i+1]?.from) return i
+    const blend=2*(dist/G.Chests.levelSize+1.5-rings[i+1].from)
+    return blend>0 && roll()<blend?i+1:i
+  },
+  species(x,y) {
+    const rings=G.Enemies.enemies[G.Game.st.plane.id].rings
+    return G.getCreature(G.U.pick(rings[this.ring(Math.hypot(x,y))]))
+  },
   // Keep the tuned opening tiers. Past the scripted finale, elapsed time
   // and wave number contribute independently of the hero's power. Payouts
   // grow sublinearly so a strong build cannot outrun the pressure forever.
@@ -21,7 +32,7 @@ G.Spawner = {
     return zone
   },
   // Lock in a non-boss enemy's stats and payout where it enters the world.
-  foe(c,x,y,wave){
+  foe(c,x,y,wave,hunter=false){
     const dist=Math.hypot(x,y),scale=this.scale(dist)
     // Leave the first upgrade within reach. Ease off for slow starts, then
     // let the existing wave and endless Depth curves take over at five minutes.
@@ -31,7 +42,10 @@ G.Spawner = {
     // Moving outward costs more kills than circling near spawn.
     const payout=bonus*Math.min(1,dist/(4*G.Chests.levelSize))
     const e=new G.Enemy(c,x,y,wave)
-    e.elite=scale.eliteChance>0 && Math.random()<scale.eliteChance
+    const ring=G.Enemies.RINGS.findLast(r=>G.Chests.depthLevel(dist)>=r.from)
+    // Preserve opening contact geometry. Later silhouettes outgrow their hitboxes.
+    e.resize(ring.scale,Math.min(1.02,ring.scale-.05))
+    e.elite=!hunter && scale.eliteChance>0 && Math.random()<scale.eliteChance
     if(e.elite) e.affix=G.U.pick(G.Tactics.affixes)
     e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)*(1+2.1*bonus)
     e.hp=e.maxHp*=.7*G.DevMode.values.enemyHp
@@ -48,8 +62,7 @@ G.Spawner = {
   spawn(x,y,tier,minor=false){
     const list=G.EnemyMgr.list
     if(list.length>=120) return
-    const local=G.Enemies.enemies[G.Game.st.plane.id]
-    const c=G.getCreature(G.U.pick(local.tiers[tier]))
+    const c=this.species(x,y)
     const e=this.foe(c,x,y,this.wave(tier,G.Game.st.time))
     const cap=this.ROLE_CAP[c.role]??3
     if(minor || list.filter(o=>!o.dead&&o.role===c.role).length>=cap) e.role='chase'
@@ -83,23 +96,24 @@ G.Spawner = {
   minion(owner,x,y){
     const list=G.EnemyMgr.list
     if(list.length>=120) return
-    const pool=G.Enemies.enemies[G.Game.st.plane.id].tiers[0]
-    const e=new G.Enemy(G.getCreature(G.U.pick(pool)),x,y,{
+    const e=new G.Enemy(this.species(x,y),x,y,{
       hp:owner.maxHp*.16,dmg:owner.damage*.42/1.15,spd:owner.speed*1.1,xp:0})
     e.speed=Math.min(365,e.speed)
     e.role='chase'
     e.caller=owner
     e.goldDrop=0
-    e.scale=e.anim.scale=.53
-    e.r=G.Sprites.bodyRadius(e.dex,e.scale)
-    e.bodyH=G.Sprites.bodyHeight(e.dex,e.scale)
+    e.resize(.53)
     list.push(e)
     return e
   },
   summon(owner,dex,x,y){
     if(G.EnemyMgr.list.length>=120) return
-    const tier=this.wave(Math.min(2+owner.slot,5),G.Game.st.time)
-    const e=this.foe(G.getCreature(dex),x,y,{...tier,hp:tier.hp*.8,xp:tier.xp*.5,spd:tier.spd*1.35})
+    const t=G.Game.st.time
+    const tier=this.wave(owner.boss?Math.min(2+owner.slot,5):G.Enemies.TIERS.findLastIndex(w=>w.from<=t),t)
+    // Scripted reinforcements may request a species from a visiting boss's home.
+    const requested=G.getCreature(dex)
+    const local=requested.planes[0]===G.Game.st.plane.id?requested:this.species(x,y)
+    const e=this.foe(local,x,y,{...tier,hp:tier.hp*.8,xp:tier.xp*.5,spd:tier.spd*1.35})
     e.role='chase'
     e.leader=owner
     G.EnemyMgr.list.push(e)
@@ -140,7 +154,7 @@ G.Spawner = {
             const d=Math.hypot(dx,dy)||1,overlap=gap-d
             if(overlap<=0) continue
             const k=overlap*.45/d
-            if(!a.signature && !a.wind && !a.rush && !a.march) {
+            if(!a.signature && !a.intent && !a.wind && !a.rush && !a.march) {
               a.x+=dx*k; a.y+=dy*k
               const next=cell(a,size)
               if(next!==c) {
@@ -149,7 +163,7 @@ G.Spawner = {
                 bits=neighbors(base,c)&-(bit*2)
               }
             }
-            if(!b.signature && !b.wind && !b.rush && !b.march) {
+            if(!b.signature && !b.intent && !b.wind && !b.rush && !b.march) {
               const old=cell(b,size)
               b.x-=dx*k; b.y-=dy*k
               const next=cell(b,size)
@@ -200,12 +214,14 @@ G.Spawner = {
         }
       }
     }
+    G.MiniBoss.update(st,pl,tier)
+    G.EnemyMechanics.fields(st,pl,dt)
     const list=G.EnemyMgr.list
     for(const e of list) e.update(dt,pl)
     // Separate overlapping bodies after movement. Keep the bounded crowd around the player.
     this.separate(list)
     G.EnemyMgr.list=list.filter(e=>e.dead ? (e.fade||0)<.65 :
-      e.boss || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2)
+      e.boss || e.miniBoss || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2)
     // Resolve against the final positions for this step. The new boss gets
     // its first movement, cast and contact checks on subsequent steps.
     const site=st.landing

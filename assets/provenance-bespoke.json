@@ -5278,5 +5278,205 @@
     "dex": 114,
     "path": "assets/creatures/boss-114/portrait.png",
     "sha256": "8a3ceebc399c6165397bde3191914a802663248890e1c1fd4656dd3c871e066f"
+  },
+  {
+    "dex": 115,
+    "path": "art-raw/elite-115-pride-king.png",
+    "sha256": "e1ceb4f42d32cbe9bc43a4e5628ca02e0db1f3a4b40df3ed8955f49a4c3bb8eb"
+  },
+  {
+    "dex": 115,
+    "path": "art-raw/elite-115-pride-king.prompt.txt",
+    "sha256": "fe4ba78658dd0f28922bd2b70fbed6d606fc4f7e9163b1075c8c43141d87eb5b"
+  },
+  {
+    "dex": 115,
+    "path": "assets/creatures/elite-115/Idle.png",
+    "sha256": "64cebff2fc7275b1abcb0a5d9a97b4a2f513790239de2277e9dca0bb6e5bc3ac"
+  },
+  {
+    "dex": 115,
+    "path": "assets/creatures/elite-115/Walk.png",
+    "sha256": "408bec1245fd88f706f5e05902bbc93d80818b988c9f173f4bf3fc4ff1da8293"
+  },
+  {
+    "dex": 115,
+    "path": "assets/creatures/elite-115/Attack.png",
+    "sha256": "35b61f6ca757f1ca0bf89c06107c21e86c1e4edcb651bbb708e9dea9840fbeec"
+  },
+  {
+    "dex": 115,
+    "path": "assets/creatures/elite-115/Hurt.png",
+    "sha256": "fe27b33898280ac5925ac86a946e1263b2e6a223628070e9c1f4927dcf6314eb"
+  },
+  {
+    "dex": 115,
+    "path": "assets/creatures/elite-115/Faint.png",
+    "sha256": "ee9f0ee81efb168ceee00a91d544e18d378b30c666960d7e8ba49580816b8661"
+  },
+  {
+    "dex": 115,
+    "path": "assets/creatures/elite-115/portrait.png",
+    "sha256": "9b50866d7e9fd75b49d8c92ba767dec0b2fb2770da8eed8401d1140267b44447"
+  },
+  {
+    "dex": 135,
+    "path": "art-raw/elite-135-riptide-tortoise.png",
+    "sha256": "14916d2892e1ecb430b9621adf8bd0a2ca4e0f3c1e2172119d4c244aeb9676b3"
+  },
+  {
+    "dex": 135,
+    "path": "art-raw/elite-135-riptide-tortoise.prompt.txt",
+    "sha256": "56b77e179b5e0aad333055180444820d176ca66a759eb1250c964b57949421e4"
+  },
+  {
+    "dex": 135,
+    "path": "assets/creatures/elite-135/Idle.png",
+    "sha256": "7b92c977b0c64a4a5be927fe8ea316f51b280084075cc906b7aa2405a7c8e2b2"
+  },
+  {
+    "dex": 135,
+    "path": "assets/creatures/elite-135/Walk.png",
+    "sha256": "618a065b2b6d43b7d5e66fe0cf8accad6b8c38a98f2d5cb31fa9a2b3e5acd745"
+  },
+  {
+    "dex": 135,
+    "path": "assets/creatures/elite-135/Attack.png",
+    "sha256": "5afa1dc047c688a24582e524e6470271bb0c38a565cb5e8fc6314b8c31159c40"
+  },
+  {
+    "dex": 135,
+    "path": "assets/creatures/elite-135/Hurt.png",
+    "sha256": "0a75709508a2149b8830dd6b2247def378c23fc2dc531b33c47ed71461d0b7c4"
+  },
+  {
+    "dex": 135,
+    "path": "assets/creatures/elite-135/Faint.png",
+    "sha256": "133ecfa1ad3382171081b67259e4b70e2f50f9b59fdda2f516510c9687b352ea"
+  },
+  {
+    "dex": 135,
+    "path": "assets/creatures/elite-135/portrait.png",
+    "sha256": "5115ae594f7c7e9a85ec0087ce365a69a30215eabfa59d08e355a9aa1e0004a4"
+  },
+  {
+    "dex": 155,
+    "path": "art-raw/elite-155-barrow-wight-lord.png",
+    "sha256": "8c14929235a9dbe46a078b44edca98165455c280f97bfa54de915b1805ad4993"
+  },
+  {
+    "dex": 155,
+    "path": "art-raw/elite-155-barrow-wight-lord.prompt.txt",
+    "sha256": "fcf217c9acfda1f7f71c58d0299a949af3ce947b884ec739b1719623999ab9e6"
+  },
+  {
+    "dex": 155,
+    "path": "assets/creatures/elite-155/Idle.png",
+    "sha256": "ec26426fbbd7c9d2e3b3afb43561534bcaa4ebf6faa328f886922724cdd628b5"
+  },
+  {
+    "dex": 155,
+    "path": "assets/creatures/elite-155/Walk.png",
+    "sha256": "4b96692a64e5abc94b49e9515b2c89d84168f44377072a77f45939d54433785b"
+  },
+  {
+    "dex": 155,
+    "path": "assets/creatures/elite-155/Attack.png",
+    "sha256": "bd718a9cdadd8eaa4a04b223d56278d902af45e9234b233be160a056022dccde"
+  },
+  {
+    "dex": 155,
+    "path": "assets/creatures/elite-155/Hurt.png",
+    "sha256": "88058de45f5ec8444f9af96452c15214f9ca949aef540e65243ecd4e9c122e8d"
+  },
+  {
+    "dex": 155,
+    "path": "assets/creatures/elite-155/Faint.png",
+    "sha256": "ac1cae631f88e6993f5e223b0e6a00c181d9f0e7b56fc098837fe0a824926bec"
+  },
+  {
+    "dex": 155,
+    "path": "assets/creatures/elite-155/portrait.png",
+    "sha256": "cb93846aaa71f5959e0688f00abf9ba158062b9250e560e25274bc6607c7fd40"
+  },
+  {
+    "dex": 175,
+    "path": "art-raw/elite-175-basalt-minotaur-champion.png",
+    "sha256": "b6eaa2912264d6a6df912a17f2319b16399698283d25df022e4a1ee4a38a648d"
+  },
+  {
+    "dex": 175,
+    "path": "art-raw/elite-175-basalt-minotaur-champion.prompt.txt",
+    "sha256": "e44e0c93f1e8c015ae6c25d65313b8d78d53bdd07d728b4128b87773feabf24f"
+  },
+  {
+    "dex": 175,
+    "path": "assets/creatures/elite-175/Idle.png",
+    "sha256": "1c6859babec6486a8c3a99c337ecc7d5b9ed68a313bd969db3c99506eb9015cc"
+  },
+  {
+    "dex": 175,
+    "path": "assets/creatures/elite-175/Walk.png",
+    "sha256": "558c69fa340af02e95ed75fbfa85b03f8850e0bed40ef200070d4d31558efde4"
+  },
+  {
+    "dex": 175,
+    "path": "assets/creatures/elite-175/Attack.png",
+    "sha256": "21c80404ec0329ebedda94d3b82a634d5ba87231ce484ae1de87b6daf1957342"
+  },
+  {
+    "dex": 175,
+    "path": "assets/creatures/elite-175/Hurt.png",
+    "sha256": "6fb898087cd01bddd0f124827426df7794bee80cbefa9ffec617fa98f67b61d9"
+  },
+  {
+    "dex": 175,
+    "path": "assets/creatures/elite-175/Faint.png",
+    "sha256": "6ac50d4d2942d37ee544f1315dd9b1c4447a4d4c161b62d226eeebff98cc850a"
+  },
+  {
+    "dex": 175,
+    "path": "assets/creatures/elite-175/portrait.png",
+    "sha256": "d2ffe592a5861f59a7dc7f621b63fab61d8fe48727f84fdfe2d8035519291d39"
+  },
+  {
+    "dex": 195,
+    "path": "art-raw/elite-195-elder-briar-bear.png",
+    "sha256": "206508053bfa6c77c3819a97c0b103f7d8810016212c6d343e062cd1a0b22639"
+  },
+  {
+    "dex": 195,
+    "path": "art-raw/elite-195-elder-briar-bear.prompt.txt",
+    "sha256": "e070491760963e011cea63906ac5c1a97649b77a70713ce9c90fe82a745bfa25"
+  },
+  {
+    "dex": 195,
+    "path": "assets/creatures/elite-195/Idle.png",
+    "sha256": "64268ac2f1c79a87e9b3c91eafb43a785e07d909a547d6534086e0f0167d8be9"
+  },
+  {
+    "dex": 195,
+    "path": "assets/creatures/elite-195/Walk.png",
+    "sha256": "1af0c524fd3234aa3251104ebb2e041be4dacd64d5a925fd89946ad4d65211cf"
+  },
+  {
+    "dex": 195,
+    "path": "assets/creatures/elite-195/Attack.png",
+    "sha256": "5d99c11d04d686e19efb2bc23ff75c06f9aab35a7d7efb374fdcc25d6e3bd0f8"
+  },
+  {
+    "dex": 195,
+    "path": "assets/creatures/elite-195/Hurt.png",
+    "sha256": "99297202b572a178359c5633ca1dc9f0ae3b0ef4e16964eb563884b4865b3d9b"
+  },
+  {
+    "dex": 195,
+    "path": "assets/creatures/elite-195/Faint.png",
+    "sha256": "627faad807c670aaf52fa0a2feacc7f781e7d738eba7e2d0f423cc2293ad5491"
+  },
+  {
+    "dex": 195,
+    "path": "assets/creatures/elite-195/portrait.png",
+    "sha256": "a98044fd81218bd92127ca3db6151a6a772807f47da40a59615a2f541d8fcc0c"
   }
 ]

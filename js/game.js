@@ -194,10 +194,13 @@ G.Game = (() => {
     G.Combat.drawWeapon(c,true)
     c.restore()
   }
+  function viewport(width=globalThis.innerWidth||900,height=globalThis.innerHeight||570) {
+    const scale=Math.max(.58,Math.min(width/900,height/570))
+    return {w:Math.round(width/scale),h:Math.round(height/scale)}
+  }
   function draw() {
     if(canvas.hidden || !pl) return
-    const scale=Math.max(.58,Math.min(innerWidth/900,innerHeight/570))
-    const w=Math.round(innerWidth/scale),h=Math.round(innerHeight/scale)
+    const {w,h}=viewport()
     if(canvas.width!==w||canvas.height!==h) {canvas.width=w; canvas.height=h}
     c.imageSmoothingEnabled=false
     const [dx,dy]=G.FX.offset()
@@ -225,6 +228,7 @@ G.Game = (() => {
     c.save()
     c.globalAlpha=danger
     G.Tactics.ground(c,st)
+    G.EnemyMechanics.ground(c,st)
     G.FX.drawImpacts(c)
     c.restore()
     for(const e of G.EnemyMgr.list) e.draw(c)
@@ -239,6 +243,7 @@ G.Game = (() => {
     c.globalAlpha=danger
     for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
     G.Formations.draw(c,st.formation)
+    G.EnemyMechanics.draw(c,st)
     G.Combat.drawDanger(c)
     G.Hazards.draw(c)
     G.Scenery.danger(c)
@@ -247,6 +252,7 @@ G.Game = (() => {
     G.Combat.drawHostileShots(c)
     c.restore()
     G.FX.drawLabels(c)
+    G.MiniBoss.labels(c,x,y,w,h,st)
   }
   // Only the display clock dilates. Every system still receives the same
   // simulation delta, including movement, cooldowns and the landing timer.
@@ -259,6 +265,6 @@ G.Game = (() => {
     }
     tick(dt,axis)
   }
-  return {start,finish,surrender,tick,frameStep,draw,trackDepth,get player(){return pl},get st(){return st},
+  return {start,finish,surrender,tick,frameStep,draw,viewport,trackDepth,get player(){return pl},get st(){return st},
     get active(){return active && !G.DevMode.paused},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
 })()

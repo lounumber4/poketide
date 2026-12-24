@@ -345,6 +345,12 @@
     }
   ],
   "waves": {
+    "RINGS": [
+      {"from":1, "scale":0.90, "tiers":[0,1]},
+      {"from":4, "scale":1.00, "tiers":[2,3]},
+      {"from":7, "scale":1.15, "tiers":[4]},
+      {"from":10, "scale":1.22, "tiers":[5]}
+    ],
     "TIERS": [
       {
         "from": 0,

@@ -56,7 +56,7 @@ export function validate(dex,meta) {
     assert(sheets.Idle||sheets.Walk,path+' needs Idle or Walk')
     for(const [anim,m] of Object.entries(sheets)){
       const file=path+anim+'.png'
-      if(String(dex).startsWith('boss-')){
+      if(/^(boss|elite)-/.test(dex)){
         assert.equal(meta.density,2,file+' pixel density')
         assert.deepEqual([m.w,m.h,m.ax,m.ay],[96,96,48,90],file+' boss cell')
       }
@@ -83,5 +83,12 @@ if(import.meta.main){
   for(const [dex,meta] of rows) validate(dex,meta)
   const bosses=JSON.parse(readFileSync('content/bosses.json'))
   for(const b of bosses) assert(G.SPRITE_META['boss-'+b.dex],'missing boss '+b.dex)
-  console.log('Sprites OK | '+(rows.length-bosses.length)+' creatures and champions | '+bosses.length+' bosses | '+rows.reduce((n,[,m])=>n+Object.keys(m.a).length,0)+' sheets')
+  const hunters=JSON.parse(readFileSync('content/foes.json')).filter(c=>c.miniBoss)
+  for(const c of hunters) {
+    const m=G.SPRITE_META['elite-'+c.dex]
+    assert.equal(m.portraitSize,96)
+    assert.deepEqual(Object.fromEntries(Object.entries(m.a).map(([key,a])=>[key,a.n])),
+      {Idle:4,Walk:6,Attack:6,Hurt:3,Faint:5})
+  }
+  console.log('Sprites OK | '+(rows.length-bosses.length-hunters.length)+' creatures and champions | '+bosses.length+' bosses | '+hunters.length+' hunters | '+rows.reduce((n,[,m])=>n+Object.keys(m.a).length,0)+' sheets')
 }

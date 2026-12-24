@@ -476,6 +476,9 @@ for(const [i,slot] of slots.entries()){
   }
   if(i===4){
     assert(st.firstClear && !st.over)
+    // The banked level cards rebuild p.S before impact. Keep the projectile
+    // outside the dodge roll even after ascension restores its passive.
+    fixed=.99
     p.S.dodge=p.invuln=0
     G.Projectiles.spawn({x:p.x,y:p.y,friendly:false,dmg:10000})
     frames(90,(_,dt)=>game.tick(dt,[0,0]))
@@ -506,10 +509,15 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   close(normal.damage,wave.dmg*z.dmgMult*1.15)
   const home=G.Spawner.spawn(0,0,1,true)
   close(home.goldDrop,2*.65)
-  fixed=.45
-  const tank=G.Spawner.spawn(d,0,1)
+  // Sunlit tanks now enter at Outer. Compare against a role-neutral
+  // spawn at the same position and clock, including its depth multiplier.
+  const outer=6*G.Chests.levelSize,pool=G.Enemies.enemies.plains.rings[2]
+  fixed=(pool.indexOf(14)+.5)/pool.length
+  const plain=G.Spawner.spawn(outer,0,1,true)
+  const tank=G.Spawner.spawn(outer,0,1)
+  assert.equal(tank.dex,14)
   assert.equal(tank.role,'tank')
-  close(tank.hp,normal.hp*1.4)
+  close(tank.hp,plain.hp*1.4)
   fixed=0
   const elite=G.Spawner.spawn(d,0,1,true)
   close(elite.hp,normal.hp*1.35)

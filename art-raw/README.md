@@ -2,6 +2,18 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## ManaTide 4.0 · Wave 1 hunters
+
+24 December 2026. Six transparent images returned from six built-in image_gen requests. Five accepted, one prompt retry, no throttles. The first hammer description in the Peaks request collided with a blocked title. A second request specified a two-handed forging hammer. Only the accepted PNGs and exact prompts are retained. All five right-facing poses have intact tips and transparent margins. [Recipes](../content/foes.json) specify logical bounds for creatures without a 48 px counterpart. Rebuild with `python -B tools/process-sprite.py --bosses --dex 115` and repeat for the other IDs.
+
+|Dex|Original PNG|Request|Attempts|Bake review|
+|---:|---|---|---:|---|
+|115|[Pride-King of the Golden Steppe](elite-115-pride-king.png)|[Prompt](elite-115-pride-king.prompt.txt)|1|Bound stride separates the paws under a broad sunray mane.|
+|135|[Riptide Tortoise](elite-135-riptide-tortoise.png)|[Prompt](elite-135-riptide-tortoise.prompt.txt)|1|The white crest breaks clear of the blue shell and hooked jaw.|
+|155|[Barrow Wight Lord](elite-155-barrow-wight-lord.png)|[Prompt](elite-155-barrow-wight-lord.prompt.txt)|1|Lifted exposure keeps the runes and crown visible against the mantle.|
+|175|[Basalt Minotaur Champion](elite-175-basalt-minotaur-champion.png)|[Prompt](elite-175-basalt-minotaur-champion.prompt.txt)|2|The hammer head stays clear of the hooves during the heavy stride.|
+|195|[Elder Briar Bear](elite-195-elder-briar-bear.png)|[Prompt](elite-195-elder-briar-bear.prompt.txt)|1|Narrow upright stance leaves room for antlers and both claws.|
+
 ## ManaTide 2.0 · Phase 6B boss redraws
 
 On 23 December 2026 the built-in Codex image_gen tool returned 13 transparent poses in 13 requests. All were accepted on the first request. There were no throttles or image retries. Each source has its own exact prompt. The [Pillow recipes](boss-recipes.json) specify motion, casting points, exposure and small pixel corrections for eyes, fangs and other highlights. The [provenance file](../assets/provenance-bespoke.json) records SHA-256 hashes for each source, prompt, five strips and HUD portrait.

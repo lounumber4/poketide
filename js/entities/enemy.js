@@ -24,10 +24,10 @@ G.Enemy = class {
     this.goldDrop=boss?50+slot*20:2
     this.elite=false
     this.hover=c.hovering
-    this.scale=boss?3:.85
-    this.anim=new G.Sprites.Animator(boss?G.Sprites.bossKey(c.dex):c.dex,this.scale)
-    this.r=G.Sprites.bodyRadius(c.dex,this.scale)
-    this.bodyH=G.Sprites.bodyHeight(c.dex,this.scale)
+    this.miniBoss=!!c.miniBoss
+    const key=this.miniBoss?'elite-'+c.dex:c.dex
+    this.anim=new G.Sprites.Animator(boss?G.Sprites.bossKey(c.dex):key)
+    this.resize(boss?3:.85)
     this.cool=G.U.rand(1.3,3.4)
     this.cast=tier.cast||3.8
     this.root=this.freeze=this.burn=this.poison=this.slow=this.stun=this.flash=this.shield=this.dot=0
@@ -35,11 +35,18 @@ G.Enemy = class {
     this.vx=this.vy=0
     if(boss && G.Bosses[c.dex]) G.BossCombat.init(this,slot)
   }
+  resize(scale,collision=scale) {
+    const key=this.miniBoss?this.anim.dex:this.dex
+    this.scale=this.anim.scale=scale
+    this.r=G.Sprites.bodyRadius(key,collision)
+    this.bodyH=G.Sprites.bodyHeight(key,scale)
+  }
   hurt(n,color,dx=0,dy=0,knock=0,{credit=true,ultHits=0}={},crit=false) {
     if(this.dead) return 0
     const pl=G.Game.player
     const [u,v]=G.U.norm(dx,dy)
     if(this.boss) knock*=this.marching?0:.18
+    if(this.miniBoss) knock*=.32
     this.vx+=u*knock
     this.vy+=v*knock
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
@@ -84,7 +91,8 @@ G.Enemy = class {
     if(pl.signature) G.Signatures.onKill(pl,this)
     pl.earnGold(this.goldDrop)
     G.Eco.count('totalKills')
-    if(this.xp>0) G.Game.st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})
+    if(this.miniBoss) G.MiniBoss.reward(this,pl,st)
+    else if(this.xp>0) st.drops.push({x:this.x,y:this.y,value:this.xp,bonus:this.boss})
     if(this.boss) {
       G.Eco.count('bossesTotal')
       G.BossCombat.reward(this)
@@ -122,6 +130,7 @@ G.Enemy = class {
   update(dt,pl) {
     this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
+    if(this.rally) G.EnemyMechanics.expire(this,dt)
     for(const key of ['flash','stun','slow','shield','burn','poison','root','freeze']) this[key]=Math.max(0,this[key]-dt)
     // Hold during the hit flash, then drain a full bar in 0.4 seconds.
     if(!this.flash && this.trailHp>this.hp) this.trailHp=Math.max(this.hp,this.trailHp-dt*this.maxHp*2.5)
@@ -137,8 +146,10 @@ G.Enemy = class {
     if(this.signature) G.BossCombat.update(this,pl,dt)
     const dx=pl.x-this.x,dy=pl.y-this.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
     this.anim.dir=G.Sprites.dirFromAngle(a)
+    if(this.c.mechanics && G.EnemyMechanics.update(this,pl,dt,d)) return
     const far=['beamer','ranged','fan','zoner','summoner'].includes(this.role)
     let speed=this.speed*(this.slow?1-this.chill:1)*(this.sprint?1.65:1)
+    if(this.miniBoss && d>320) speed=Math.max(speed,Math.min(420,d*.78))
     if(far && !this.signature && d<(this.role==='summoner'?250:205)) speed=d<144?-speed*.55:0
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
@@ -147,7 +158,7 @@ G.Enemy = class {
     speed=G.U.clamp(speed,-480,480)*G.DevMode.values.enemySpeed
     if(this.root || this.stun || this.wind>0) speed=0
     const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
-    if(!this.wind && !this.rush && !this.march && (this.cool-=castDt)<=0 && !this.attacking && !this.exposed && d<(this.signature?390:320)){
+    if(!this.c.mechanics && !this.wind && !this.rush && !this.march && (this.cool-=castDt)<=0 && !this.attacking && !this.exposed && d<(this.signature?390:320)){
       this.cool=this.cast
       if(!this.signature && (this.role==='ranged'||this.role==='fan'))
         this.cool=G.U.clamp(this.cast*.72,2.3,3.2)
@@ -173,15 +184,20 @@ G.Enemy = class {
       if((m.left-=dt)<=0 || G.Game.st.landing) this.march=null
     } else if(!this.root && !this.rush) {
       const ox=this.x,oy=this.y
+      let blocked=false
       if(!this.signature || (!this.dash && this.lock<=0))
-        G.World.move(this,(Math.cos(a)*speed+this.vx)*dt,(Math.sin(a)*speed+this.vy)*dt)
+        blocked=G.World.move(this,(Math.cos(a)*speed+this.vx)*dt,(Math.sin(a)*speed+this.vy)*dt)
       if(speed && ox===this.x && oy===this.y) this.hover=true
-      if(G.World.floor(this.x,this.y)) this.hover=this.c.hovering
+      // A glancing collision can slide indefinitely along the same tree line.
+      // Hunters step through a blocked tile and ground again on the far side.
+      if(this.miniBoss && speed && blocked) this.hover=true
+      else if(G.World.floor(this.x,this.y)) this.hover=this.c.hovering
     }
     const drag=Math.exp(-6*dt)
     this.vx*=drag
     this.vy*=drag
-    if(!this.dead && !this.dash && (!this.signature || (this.lock<=0 && !this.exposed && this.age>=this.contactAt)) &&
+    if(!this.dead && !this.dash && !(this.miniBoss && G.Game.st.landing) &&
+       (!this.signature || (this.lock<=0 && !this.exposed && this.age>=this.contactAt)) &&
        G.U.dist2(this.x,this.y,pl.x,pl.y)<(pl.r+this.r)**2 &&
        pl.hurt(this.damage,this) && !this.boss && !this.rush && !this.wind) {
       // A body hit separates both combatants. Slow melee builds need room
@@ -192,6 +208,8 @@ G.Enemy = class {
     }
   }
   rise() {
+    if(this.intent?.pounce && this.intent.progress) return 34*Math.sin(Math.PI*this.intent.progress)
+    if(this.intent?.kind==='shockwave') return 14*this.intent.age/this.intent.wind
     return this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
       this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
   }
@@ -217,7 +235,8 @@ G.Enemy = class {
   }
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
-    G.Sprites.drawShadow(c,this.dex,this.x,this.y,this.scale)
+    G.Sprites.drawShadow(c,this.miniBoss?this.anim.dex:this.dex,this.x,this.y,this.scale)
+    if(this.miniBoss && !this.dead) G.MiniBoss.ring(c,this)
     if(this.elite && !this.dead) {
       G.FXMarker(c,this.x,this.y,this.r+5,'#25132b')
       G.FXMarker(c,this.x,this.y,this.r+3,'#ffda68')
@@ -232,7 +251,9 @@ G.Enemy = class {
     c.restore()
     if(this.signature && this.age>=.48) G.BossCombat.health(c,this)
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
-    if(!this.boss) G.Tactics.badge(c,this,rise)
-    if(!this.boss && this.hp<this.maxHp) this.drawHealth(c,rise)
+    if(!this.boss && !this.miniBoss) {
+      G.Tactics.badge(c,this,rise)
+      if(this.hp<this.maxHp) this.drawHealth(c,rise)
+    }
   }
 }

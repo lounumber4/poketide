@@ -33,6 +33,9 @@ G.Wilderness = (() => {
   function drop(ch,st) {
     const depth=G.Chests.depthLevel(ch.dist)
     if(!ch.sealed && Math.random()>=Math.min(.7,.22+.028*depth)) return
+    return grantWard(st)
+  }
+  function grantWard(st) {
     const free=colors.filter(c=>!st.wardStock[c.id])
     if(!free.length) {
       G.Records.notify(st,'All five ward slots are full')
@@ -129,5 +132,5 @@ G.Wilderness = (() => {
     G.Records.notify(st,'+'+points+' score · '+(relic?G.Items.BY[relic].name:'Healing'))
     G.Records.check(st,true)
   }
-  return {colors,colorsOf,guards,protected:protectedHit,use,drop,halo,open,hold,cancel,answer}
+  return {colors,colorsOf,guards,protected:protectedHit,use,drop,grantWard,halo,open,hold,cancel,answer}
 })()

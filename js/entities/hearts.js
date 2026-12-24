@@ -5,8 +5,8 @@ G.Hearts = (() => {
   function drop(e,p,st) {
     const roll=G.U.hash(p.kills,e.dex,G.World.seed+417)*10000
     const [large,medium,small]=e.elite || e.leader?[30,130,330]:[8,43,163]
-    if(roll>=small) return
-    const size=roll<large?2:roll<medium?1:0
+    if(!e.miniBoss && roll>=small) return
+    const size=e.miniBoss?(roll<3500?2:1):roll<large?2:roll<medium?1:0
     if(st.hearts.length>=cap) st.hearts.shift()
     st.hearts.push({x:e.x,y:e.y,size,expires:st.time+25})
   }

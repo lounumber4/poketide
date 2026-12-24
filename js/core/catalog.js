@@ -1,11 +1,12 @@
 // Runtime indices. Only stable numeric creature IDs are persisted.
 (() => {
   const by = (rows, key='id') => Object.fromEntries(rows.map(x => [x[key], x]))
-  G.DEX = G.Creatures.map(c => ({...c, ...c.stats, types:c.colors.map(x=>x.toLowerCase())}))
+  const cast = G.Creatures.map(c => ({...c, ...c.stats, types:c.colors.map(x=>x.toLowerCase())}))
+  G.DEX = cast.filter(c=>!c.enemyOnly)
   // Keep encounter, summon and collection pools independent of the picker.
   G.STARTERS = G.Champions.map(c=>({...c,...c.stats,types:c.colors.map(x=>x.toLowerCase()),
     keywords:[],starterSpell:c.signature.id}))
-  G.DEX_BY = by([...G.DEX,...G.STARTERS], 'dex')
+  G.DEX_BY = by([...cast,...G.STARTERS], 'dex')
   G.getCreature = id => G.DEX_BY[id]
   G.LEGACY_STARTERS = G.DEX.filter(c => c.starter)
   G.FIRST_PARTNER = G.STARTER_POOLS.map(pool=>pool[0])

@@ -282,7 +282,7 @@ function fixture() {
       Hazards.zone(p,-78,87,43,10,'g')
       Hazards.update(.78,p,st)
     }
-    const tier=G.Enemies.enemies[id].tiers[0]
+    const tier=G.Enemies.enemies[id].rings[0]
     for(const [i,[x,y]] of [[-280,114],[232,-83],[292,155],[-128,-109]].entries()) {
       if(!World.floor(p.x+x,p.y+y)) continue
       const e=G.Spawner.foe(G.getCreature(tier[i%tier.length]),p.x+x,p.y+y,G.Enemies.TIERS[1])

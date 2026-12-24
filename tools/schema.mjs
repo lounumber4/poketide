@@ -28,7 +28,7 @@ export function load(){
   }
   const {colors,guilds}=read('colors'), creatures=read('creatures'), spells=read('spells')
   const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes'), bosses=read('bosses')
-  const champions=read('champions')
+  const champions=read('champions'),foes=read('foes')
   const {planes,startOpen,unlockLevels,waves}=world
   function require(ok,file,id,field) {
     if(!ok) throw Error('content/'+file+'.json ['+id+'] invalid or missing '+field)
@@ -39,13 +39,15 @@ export function load(){
     for(const [index,x] of rows.entries()){
       const key=x.id??x.dex
       const check=(ok,field)=>require(ok,file,key??index,field)
-      check(!keys.has(key) && (file==='colors'?ids.includes(key):['creatures','champions','bosses'].includes(file)?int(key,1,2147483647):slug(key)),'unique id or dex')
+      check(!keys.has(key) && (file==='colors'?ids.includes(key):['creatures','champions','bosses','foes'].includes(file)?int(key,1,2147483647):slug(key)),'unique id or dex')
       check(text(x.name)&&!names.has(x.name.toLowerCase()),'unique name')
       keys.add(key);names.add(x.name.toLowerCase())
       validate(x,check,index)
     }
   }
   const worldCheck=(valid,field)=>require(valid,'planes','root',field)
+  worldCheck(waves.RINGS.length===4 && waves.RINGS.every((r,i)=>r.from===1+3*i && positive(r.scale)) &&
+    waves.RINGS.flatMap(r=>r.tiers).join(',')==='0,1,2,3,4,5','depth rings')
   rows('planes',planes,(p,check,i)=>{
     check(ids.includes(p.color),'color')
     check(['forest','coast','rivers','garden','crater','ruins','snow','streets','courts'].includes(p.shape),'shape')
@@ -68,6 +70,7 @@ export function load(){
   worldCheck(waves?.TIERS?.length===6 && waves.TIERS[0].from===0,'waves.TIERS')
   worldCheck(list(waves.BOSS_SLOTS,x=>positive(x.at))&&waves.BOSS_SLOTS.length===5,'waves.BOSS_SLOTS')
   for(const [k,rows] of Object.entries(waves)){
+    if(k==='RINGS') continue
     const time=k==='TIERS'?'from':'at'
     rows.forEach((x,i)=>{
       for(const key of ['hp','dmg','xp','spd',...(time==='from'?['cast']:[])]) worldCheck(positive(x[key]),k+'['+i+'].'+key)
@@ -255,5 +258,18 @@ export function load(){
     unique(champions.map(c=>c.signature.kind))&&unique([...spells,...champions.map(c=>c.signature)].map(m=>m.id)),
     'champions','root','five colors and distinct signatures')
   require(unique([...artifacts,...champions.flatMap(c=>c.relics)].map(r=>r.id)),'champions','root','unique relics')
-  return {colors,guilds,creatures,champions,spells,artifacts,upgrades,world,bosses}
+  rows('foes',foes,(c,check)=>{
+    const home=planes[Math.floor((c.dex-115)/20)]
+    check(int(c.dex,115,214)&&c.enemyOnly===true&&!c.boss&&!c.starter,'enemy-only reservation')
+    check(c.planes?.length===1 && c.planes[0]===home.id && c.colors.join('')===home.color,'home')
+    check(slug(c.slug)&&!slugs.has(c.slug)&&c.art.source==='bespoke','bespoke slug')
+    slugs.add(c.slug)
+    check(roles.includes(c.role)&&hex(c.tint)&&typeof c.miniBoss==='boolean','role and tint')
+    check(list(c.mechanics,m=>slug(m.kind)&&range(m.wind,.9,1.2)&&positive(m.reach)&&positive(m.recover)),'mechanics')
+    if(c.miniBoss) {
+      check(int(c.minDepth,3,99)&&text(c.short)&&c.art.options.paletteSize===32,'hunter')
+      check(c.art.box.length===4&&c.art.box.every(x=>int(x,0,48))&&c.art.box[3]===45,'foot bounds')
+    } else check(int(c.ring,0,3),'regular ring')
+  })
+  return {colors,guilds,creatures,foes,champions,spells,artifacts,upgrades,world,bosses}
 }

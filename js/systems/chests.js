@@ -425,7 +425,12 @@ G.Chests = (() => {
     // The compass can share an edge with a boss, especially in portrait.
     // Slide along that edge to leave the world health bar and title clear.
     const bosses=G.EnemyMgr.list.filter(e=>e.signature && !e.dead)
-    const crowded=(x,y)=>G.Environment.embers.some(z=>z.elapsed==null &&
+    const hunters=G.EnemyMgr.list.filter(e=>e.miniBoss && !e.dead)
+    const crowded=(x,y)=>hunters.some(e=>
+      e.intent && G.EnemyMechanics.covers(e.intent,{x:x+camX,y:y+camY,r:50*scale}) ||
+      Math.abs(x+camX-e.x)<e.r*2+57*scale &&
+      Math.abs(y+camY-e.y+e.bodyH/2)<e.bodyH/2+72*scale) ||
+      G.Environment.embers.some(z=>z.elapsed==null &&
       Math.hypot(x+camX-z.x,y+camY-z.y)<z.r+58*scale) ||
       G.Environment.lashes.some(l=>l.age<l.wind+.18 &&
         Math.hypot(x+camX-l.x,y+camY-l.y)<l.r+42*scale) || bosses.some(e=>

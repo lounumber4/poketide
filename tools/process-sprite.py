@@ -2,6 +2,7 @@
 import argparse
 import json
 import math
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -668,7 +669,7 @@ def contact(slug, sheets, portrait, meta):
             draw.rectangle((x0, top, x0+zoom-1, top+zoom-1), outline="#101528", width=2)
         enlarged = sheet.resize((sheet.width*4, zoom), PIXEL)
         out.paste(enlarged, (95, top), enlarged)
-    dest = Path("artifacts/previews")
+    dest = Path(os.environ.get("MANATIDE_PREVIEWS", "artifacts/previews"))
     dest.mkdir(exist_ok=True, parents=True)
     out.save(dest/(slug+".png"))
 
@@ -758,6 +759,18 @@ def process(c, args, boss_box=None):
 
 
 def bosses(cast, args):
+    # A hunter has no 48px counterpart. Its recipe supplies the equivalent
+    # silhouette bounds. Use the same sampling, density and anchor as bosses.
+    hunters = json.loads(Path("content/foes.json").read_text(encoding="utf8"))
+    for hunter in hunters:
+        dex = hunter["dex"]
+        if not hunter.get("miniBoss") or args.dex not in (None, dex):
+            continue
+        variant = dict(hunter, dex=f"elite-{dex}",
+                       art=dict(hunter["art"], palette=hunter["colors"][0]))
+        process(variant, args, hunter["art"]["box"])
+        if args.dex is not None:
+            return
     recipes = json.loads(Path("art-raw/boss-recipes.json").read_text(encoding="utf8"))
     roster = json.loads(Path("content/bosses.json").read_text(encoding="utf8"))
     if set(recipes) != {str(b["dex"]) for b in roster}:

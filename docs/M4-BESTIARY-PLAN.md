@@ -1,0 +1,190 @@
+# ManaTide 4.0 · Living Planes
+
+## Release map
+
+Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. The five rows marked **Live** are the entire Wave 1 addition. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
+
+|Wave|Owner|Range|Deliverable|
+|---|---|---|---|
+|0|Shared systems|115–214|Reserve the roster, lock homes, separate depth selection from stat clocks, add hunter and ability systems|
+|1|Five pilots|115, 135, 155, 175, 195|Hunting, cues, real signature casts, loot, 96 px art, tests and review frames|
+|2|Sunlit Plains · plains|115–134|Finish 116–134 and refine 21 existing regulars|
+|3|Sapphire Shoals · tides|135–154|Finish 136–154 and refine 21 existing regulars|
+|4|Dreadmire Swamp · bog|155–174|Finish 156–174 and refine 21 existing regulars|
+|5|Cinderfang Peaks · peaks|175–194|Finish 176–194 and refine 20 existing regulars|
+|6|Elderwood Forest · wilds|195–214|Finish 196–214 and refine 18 existing regulars|
+|7|Full cast|All|Cross-plane balance runs, retry and save tests, offline audit, final desktop and phone review|
+
+Waves 2–6 can ship in any order. Each fills only its own rows in `content/foes.json`, supplies mechanics and counterplay tests, refines local silhouettes, and owns that plane's atmosphere and escalating hazards. Rebuild shared generated files after merging. Leave the 13 scripted bosses separate. The 101 base regulars are all rows without the boss flag, including IDs above 101.
+
+## Depth, pressure and counterplay
+
+|Ring|Levels|Base species tiers|Visual scale|Mechanical progression|
+|---|---|---|---|---|
+|Frontier|1–3|0, 1|0.90×|One readable action per family. Introduce the first hunter at Lv. 3.|
+|Mid|4–6|2, 3|1.00×|Pair a movement check with a support or area threat. Give each pair a shared escape route.|
+|Outer|7–9|4|1.15×|Add a third beat such as a lingering trail behind a rush. Stagger warnings from two hunters.|
+|Deep Wilderness|10+|5|1.22×|Combine a formation, terrain control and a finisher. Leave an exit through each pattern even with three hunters.|
+
+Regulars use the first plane in the stored array. At each spawn, including formations, sample the next pool with probability rising linearly from zero to one over 3.5–4, 6.5–7 and 9.5–10. Use the actual whole depth for size. Contact scales from the old 0.85 up to 1.02. Time selects the underlying stat curve. The six stat tiers still interpolate and endless scaling still applies. Scripted local summons can call specific species, including the wight's skeletons. Replace visiting bosses' out-of-plane calls with a local draw. Ordinary summoned swarms keep their small bodies.
+
+Each pilot previews Mid at Lv. 3, when the player has had two levels of terrain practice. Eligibility starts at 40 seconds **and** Lv. 3. Each remains eligible deeper. Add the next hunter at 5, two at 7 and 9, then a finale at 10. Spawn just beyond the viewport. A double chevron points toward the arrival, then a short name and health strip travel with the body. Cap live pursuits at 1 / 2 / 3 through Lv. 6, at 7–9 and at 10+ respectively. Wait 44 / 34 / 27 seconds between arrivals. Retreat sheds excess pursuers without credit. One can follow back to the starting area. Stop new arrivals ten seconds before the scheduled warning, throughout the landing, echoes and fight, and for six seconds afterward. Use the actual encounter clock including the 90-second endless cadence. Clear hunter hazards during landing.
+
+**Lv. 10 is inclusive for hunters.** Use player depth when the hunt starts for the hunter's tier, size and 50% Protection eligibility. The concurrent cap follows current depth. `G.Realm.threshold` remains 10. The older strict comparison still starts Reign, its records and sealed puzzle chests at 11. Ordinary chests already roll Protection at any level. Hunter kills use one independent coin flip and the existing ward inventory, with no second chest roll. Full ward stock stays full. The older loot-zone names on the depth badge describe chest economics and have separate boundaries.
+
+A credited kill bursts into ten normal XP shards, pays four times the same-position elite Orb rate, and leaves a medium or large heart. Apply a +1 tier relic roll with an uncommon floor immediately. An exhausted eligible inventory converts it to another Orb payout. XP uses the ordinary boss bank. Hunters have no boss chest, evolution credit or modal reward. They keep the original equal-start rules.
+
+## Ability contract
+
+A foe carries `enemyOnly: true`, one home plane, a tint, and an ordered `mechanics` array. Use `ring` 0–3 for regulars and `miniBoss` with `minDepth` for hunters. A recipe gives `kind`, `reach`, `wind` (seconds), `recover` and shape dimensions in world units. `power` multiplies the attacker's damage. `plan` locks geometry, `covers` tests it, `update` advances the cast, `fields` ticks surviving zones, and `ground` and `draw` split ground art from critical outlines. Gameplay uses simulation time. Reduced motion keeps warning geometry. No new behavior is assigned to legacy families.
+
+|Status|Primitives and parameters|What to do|
+|---|---|---|
+|Live|charge with length, r, speed, optional pounce and trail|Leave the fixed lane sideways. A swept hit can land once. Wait out fissures before crossing back.|
+|Live|rally with r, limit, speed, damage and life|Golden links and crowns mark up to six allies for four seconds. Speed rises by up to 28% within the 365 cap and damage by 25%. Separate the pack or kill the leader. Repeated buffs refresh.|
+|Live|pull with r, force and life, then cone with r and arc in radians|Steer out of the whirlpool, then turn behind the turtle. Pull forces do not stack.|
+|Live|summon with adds, r and limit, slow with r and life|Clear the two or three raised guards before the next call. Leave the hand circle to recover movement.|
+|Live|shockwave with radius r and width, snare with length, r and root|Step inward or outward from the annulus. Dodge across the thorn line. The brief root shares existing snag immunity and landing escape.|
+|Working, unused|blast, push, chill and mire|Targeted burst, radial push, chilling sector and ticking slow pool. Test with explicit power, force, arc, life and interval as appropriate.|
+|Scaffold|guard, reflect, link, reanimate, bounce, flank, fuse, phase|Tested calculations for directional defense and area bypass, capped retaliation, break distance, overkill, ricochet, pack targets, bomb setup and timed phases. Plane waves still own triggers, projectile collisions, timers, visuals and release tuning.|
+
+Later families can build flare, armor loss, poison, corpse bursts, lobs, emerging attackers, bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
+
+## Sunlit Plains · 115–134
+
+Bronze dusk lengthens the shadows in Mid. Outer dust squalls sweep across cavalry tracks. During the Deep eclipse, sunstone cracks light in sequence before splitting the ground. Keep crack edges visible through dust. Refine gold against wheat with cool shadow bands and separate the mounts' feet. Teach frontal shields, then solar links, blinding flares and crossing charges.
+
+|Dex|Name|Ring|Class|Silhouette|Mechanic|
+|---|---|---|---|---|---|
+|115|Pride-King of the Golden Steppe|Mid preview 3|Mini **Live**|Sunray mane and gold shoulders|Pounce lane, then rally nearby allies|
+|116|Bronze Gate Guard|Frontier|Regular|Braided tower shield|Half damage from the front until flanked or struck by an area attack|
+|117|Sunbell Herald|Frontier|Regular|Tall bell on a pole|Link one ally for a speed boost|
+|118|Dawn Courser|Frontier|Regular|Low neck and streaming crest|One straight gallop with a long recovery|
+|119|Halo Hawk|Frontier|Regular|Crescent wings|Flare briefly dims distant terrain outside the safe arc|
+|120|Gilt Spearman|Mid|Regular|Long leaf spear|Brace behind a guard, thrust down its side|
+|121|Beacon Matron|Mid|Regular|Three mirror fans|Link two guards and renew their shields|
+|122|Amber Charioteer|Mid|Regular|Twin wheels and reins|Charge toward a beacon, leaving a safe inside turn|
+|123|Daystar Marshal|Mid 5|Mini|Horse with a split banner|Rally a shield wedge, then signal two parallel lanes|
+|124|Steppe Falconer|Mid|Regular|Raised leather glove|Mark a flare circle before a bird dives|
+|125|Ivory Phalanx|Outer|Regular|Overlapping kite shields|Share frontal reduction until a flank breaks the line|
+|126|Sun Lance Rider|Outer|Regular|Tall lance pennant|Charge past a guard and turn for a second lane|
+|127|Daybreak Oracle|Outer 7|Mini|Ring of brass mirrors|Flash three sectors, then charge through the lit pair|
+|128|Mirror Acolyte|Outer|Regular|Tilted bronze disc|Redirect a solar link into a flare when it breaks|
+|129|Lionheart Standard|Outer|Regular|Broad cloth and spear butt|Plant a stationary rally point that can be destroyed|
+|130|Highwind Hippogriff|Outer 9|Mini|Eagle forequarters and broad sails|Lift guards, rake a lane, land in a flash|
+|131|Eclipse Duelist|Deep|Regular|Paired curved swords|Lunge behind a flare and guard the return stroke|
+|132|Sunstone Mason|Deep|Regular|Hammer and cut stone|Build a shield line over charging cracks|
+|133|Aurora Cataphract|Deep|Regular|Enclosed barding|Tether two riders, then split their charge lanes|
+|134|Sovereign of Noon|Deep 10|Mini|Sun disc above a golden throne|Cycle shield wall, blinding fan and a cavalry break through the center|
+
+## Sapphire Shoals · 135–154
+
+Rising tides cover sandbars, storm rain reveals current direction, then luminous deep channels signal the abyss. Alternate surge and undertow with a still-water seam. Polish fin gaps, pearl rims and blue-on-blue contrast. Pair suction with brine rebounds, pushing waves, chill, armor stripping and submergence.
+
+|Dex|Name|Ring|Class|Silhouette|Mechanic|
+|---|---|---|---|---|---|
+|135|Riptide Tortoise|Mid preview 3|Mini **Live**|Reef plates and a cresting wave|Whirlpool pulls toward the eye before a wide snap|
+|136|Pearl Skipper|Frontier|Regular|Splayed fins|Lob one brine orb that rebounds once|
+|137|Undertow Eel|Frontier|Regular|Hooked tail|Draw the player toward a small eddy|
+|138|Sandbar Crab|Frontier|Regular|One broad claw|Sweep a short push cone|
+|139|Foamfin Hunter|Frontier|Regular|Triangular dorsal fin|Submerge, then surface at a marked point|
+|140|Storm Conch|Mid|Regular|Spiral horn|Send a chilling wave across a current|
+|141|Reef Pike|Mid|Regular|Needle jaw|Dive beneath an orb and erupt in its wake|
+|142|Salt Witch|Mid|Regular|Salt crystal wand|Strip armor briefly with a pale wave|
+|143|Breaker Walrus|Mid 5|Mini|Paired ivory tusks|Push toward a whirlpool, then breach its rim|
+|144|Azure Nautilus|Mid|Regular|Tall ridged shell|Bank brine shots off marked shell fragments|
+|145|Maelstrom Ray|Outer|Regular|Diamond wings|Cast opposing eddies before a central surge|
+|146|Frostwake Diver|Outer|Regular|Trident and veil|Surface behind a slowing wave and thrust|
+|147|Queen of the Coral Hall|Outer 7|Mini|Branching coral fan|Shed orb mirrors, pull inward, fire banked shots|
+|148|Driftglass Nymph|Outer|Regular|Long glass ribbons|Strip armor along the return path of a bouncing orb|
+|149|Deepwater Selkie|Outer|Regular|Seal mantle|Leap from a pool and push across its edge|
+|150|Thunderjaw Whale|Outer 9|Mini|Split fluke and huge jaw|Dive, split the sea with a surge, then close a snapping cone|
+|151|Lantern Angler|Deep|Regular|Glowing lure|Draw into the light and emerge on its far side|
+|152|Abyssal Bell|Deep|Regular|Trailing jellyfish veil|Pulse chill and release rebounding brine inside the pulse|
+|153|Sapphire Harpooner|Deep|Regular|Forked harpoon|Strip armor, then push the target toward a lit trench|
+|154|Lord of the Drowned Strait|Deep 10|Mini|Coiled sea serpent and pearl crown|Chain submergence, paired whirlpools and a sweeping tidal wall|
+
+## Dreadmire Swamp · 155–174
+
+Mist thickens into will-o'-wisp fog, the fen floods with venom, and ghost lights trace a procession under a violet moon. Warn before grave vents open. Preserve the green eye and pale bone against mud. Separate the silhouettes of cloth, ribs and weapons. Mix corpse bursts, severable drains, poison, reanimation and slowing hexes.
+
+|Dex|Name|Ring|Class|Silhouette|Mechanic|
+|---|---|---|---|---|---|
+|155|Barrow Wight Lord|Mid preview 3|Mini **Live**|Crown, mantle and green blade|Raise skeletons and pin routes with grasping hands|
+|156|Bog Bladder|Frontier|Regular|Swollen reed sac|Pop after a short death fuse|
+|157|Grave Wick|Frontier|Regular|Bent candle frame|Drain until the player breaks range|
+|158|Marsh Adder|Frontier|Regular|Flat triangular head|Leave a small poison puddle|
+|159|Ribcage Walker|Frontier|Regular|Exposed rib hoops|Reassemble once unless finished with excess damage|
+|160|Fen Hexer|Mid|Regular|Knot staff|Slow a marked circle before a bite|
+|161|Muck Leech|Mid|Regular|Long hooked mouth|Drain faster while standing in poison|
+|162|Cairn Keeper|Mid|Regular|Stone pack|Rebuild a fallen guard unless its mound is broken|
+|163|Ossuary Abbot|Mid 5|Mini|Bone crozier and heavy robe|Drain through two breakable graves and detonate the surviving link|
+|164|Gravebell Toad|Mid|Regular|Bell throat|Hop into a slow zone and burst on death|
+|165|Pallbearer|Outer|Regular|Long coffin frame|Drag a corpse into a hex then ignite its fuse|
+|166|Fenlight Weaver|Outer|Regular|Skeletal hands and thread|Link to a minion and poison the ground beneath the link|
+|167|Rotwater Colossus|Outer 7|Mini|Mound of peat and ribs|Drop mire pools, raise walkers and consume one to heal|
+|168|Mourning Widow|Outer|Regular|Long spider legs|Weave a slowing web with a drain at its center|
+|169|Bone Trumpeter|Outer|Regular|Curved brass horn|Hasten nearby reassembly until interrupted by burst damage|
+|170|Ferryman of Ash|Outer 9|Mini|Skiff and long oar|Sweep the marsh, tether at shore and pop drifting corpses|
+|171|Burial Knight|Deep|Regular|Broken lance and shroud|Return from a hex unless burst down, leaving poison on final death|
+|172|Mire Lantern Swarm|Deep|Regular|Three linked flames|Spread slowing circles, then detonate them in order|
+|173|Crypt Hound|Deep|Regular|Bony muzzle|Pounce on a drain target and trail venom|
+|174|Monarch Under the Fen|Deep 10|Mini|Antique funeral mask and four arms|Hex a route, drain through bone sentries, then burst unbroken remains|
+
+## Cinderfang Peaks · 175–194
+
+Heat haze gives way to ashfall and a red caldera sky. Vents connect into fissures in Outer and erupt in alternating lanes in Deep. Retain cool silhouettes against lava, separate hammer heads from hands, and distinguish ember seams from hit flashes. Combine magma trails, fuse minions, fissures, chipped or reflecting armor and arcing boulders.
+
+|Dex|Name|Ring|Class|Silhouette|Mechanic|
+|---|---|---|---|---|---|
+|175|Basalt Minotaur Champion|Mid preview 3|Mini **Live**|Bull horns and forged hammer|Rush a locked line and burn along the actual traveled path|
+|176|Coalfoot Hound|Frontier|Regular|Ember paws|Leave short-lived heat prints|
+|177|Fuse Runner|Frontier|Regular|Barrel pack|Light a fuse on approach, disarm by killing early|
+|178|Pumice Hurler|Frontier|Regular|Rock held overhead|Arc a stone to a fixed landing circle|
+|179|Iron Crag Beetle|Frontier|Regular|Ridged metal back|Chip one plate per impact|
+|180|Ember Golem|Mid|Regular|Block fists and furnace core|Open a delayed crack when its last plate breaks|
+|181|Crater Ram|Mid|Regular|Spiral horns|Charge with a short magma trail|
+|182|Powder Chief|Mid|Regular|Cask and torch|Light a nearby fuse runner and rally its speed|
+|183|Anvil Ogre|Mid 5|Mini|Anvil maul|Lob hot blocks and split the ground between them|
+|184|Glassback Drake|Mid|Regular|Black glass spines|Flash before reflecting frontal shots until chipped|
+|185|Cinder Wheel|Outer|Regular|Spiked rolling hoop|Draw a curving trail and detonate at its end|
+|186|Firepit Mason|Outer|Regular|Square stone shield|Lob armor plates that form delayed fissures|
+|187|Kiln Mother|Outer 7|Mini|Towering walking kiln|Release fuse carriers behind a reflecting shell and vent along their tracks|
+|188|Lava Skink|Outer|Regular|Blade tail|Split its retreat trail into two delayed forks|
+|189|Cragbreaker Troll|Outer|Regular|Long stone arms|Shatter an armor plate into two arcing fragments|
+|190|Scoria Roc|Outer 9|Mini|Hooked beak and ember wings|Drop a boulder fan, dive and ignite the impact sites|
+|191|Slagbound Knight|Deep|Regular|Layered pauldrons|Reflect on a timed brace and step through a lava seam|
+|192|Volcanic Salamander|Deep|Regular|Twin flame tails|Cross two trails and erupt their intersection|
+|193|Blasting Foreman|Deep|Regular|Mortar on shoulder|Lob timed charges into existing fissures|
+|194|Heart of the Mountain|Deep 10|Mini|Giant of stacked basalt plates|Shed armor as bomb minions, then connect their craters with cracks|
+
+## Elderwood Forest · 195–214
+
+Sun shafts turn amber, pollen winds drift across paths, and moonlit flowers mark the oldest grove. Roots lift before snaring. Keep safe paths visible beneath the canopy. Separate legs, bowstrings and antlers, with warm fur against cool green edges. Mix roots, pod mines, flanking packs, warned bark reflection and drifting slow clouds.
+
+|Dex|Name|Ring|Class|Silhouette|Mechanic|
+|---|---|---|---|---|---|
+|195|Elder Briar Bear|Mid preview 3|Mini **Live**|Broad bear, antlers and thorn plates|Rear for an annular slam, then root along a locked line|
+|196|Hazel Lynx|Frontier|Regular|Tufted ears|Sprint to a flank before striking|
+|197|Burr Sower|Frontier|Regular|Seed basket|Plant one pod that blooms after a delay|
+|198|Sporecap Stag|Frontier|Regular|Shelf fungi on antlers|Shed a small slowing cloud|
+|199|Willow Binder|Frontier|Regular|Whip branches|Raise one marked root line|
+|200|Heartbark Stag|Mid|Regular|Bark cuirass|Warn with amber thorns before reflecting hits|
+|201|Fern Prowler|Mid|Regular|Long green tail|Flank across a partner's path with a short speed burst|
+|202|Orchid Mantis|Mid|Regular|Petal blades|Plant a pod then cut through its bloom|
+|203|King of the Brambles|Mid 5|Mini|Crown of hooked vines|Root a forked lane and brace behind reflective bark|
+|204|Thistle Satyr|Mid|Regular|Reed pipes|Call flankers toward a drifting slow cloud|
+|205|Moss Giant|Outer|Regular|Mossy club and high shoulders|Slam a spore circle, then root its rim|
+|206|Greenwood Pouncer|Outer|Regular|Heavy saber teeth|Accelerate around a pod and push prey toward it|
+|207|Warden of the Hollow Oak|Outer 7|Mini|Hollow trunk and branch spear|Grow mines in a ring and reflect while they ripen|
+|208|Vine Weaver|Outer|Regular|Leaf cloak and spindle|Connect two pods with a temporary snare|
+|209|Honeycomb Druid|Outer|Regular|Hive staff|Split a cloud and send a pack around both sides|
+|210|Moonhorn Elk|Outer 9|Mini|Pale crescent rack|Call flankers, cross the grove and throw a ring of roots|
+|211|Wild Rose Knight|Deep|Regular|Rose shield and spear|Root on thrust, then reflect behind the shield|
+|212|Thornback Badger|Deep|Regular|Striped head and low spines|Burrow past pods, burst out with a bark brace|
+|213|Bloomwing Moth|Deep|Regular|Wide leaf wings|Fan spores over seeds and shorten their bloom timers|
+|214|Ancient of the First Grove|Deep 10|Mini|Walking canopy and root arch|Divide the pack, bloom a corridor and alternate reflection with exposed slams|
+
+## Review route
+
+Run `npm run build:data`, `node tools/test-m4-pilot.mjs`, `node tools/sim-m4-pilot.mjs` and the full suite. For review, set `MANATIDE_ARTIFACTS` to a screenshot directory and run `node tools/capture-m4-pilot.mjs`. The staged frames show the live renderer. The sim measures short encounters at specified levels with first-card upgrades, without invulnerability. Neither replaces Wave 7 endurance tests.

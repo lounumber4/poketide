@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import themes from '../content/themes.json' with {type:'json'}
 import {load,pairs,roles} from './schema.mjs'
 import {pools} from './pools.mjs'
+import {dimensions} from './check-sprites.mjs'
 
 const data=load()
-const {creatures:cast,guilds,spells,world}=data
+const {creatures:cast,foes,guilds,spells,world}=data
 const {regions,enemies}=pools(data)
 const range=(n,a,b,label)=>assert(n>=a&&n<=b,label+' expected '+a+'..'+b+', got '+n)
 const mono=[...'WUBRG']
@@ -76,8 +77,9 @@ for(const [keys,field,totals] of [
 ]) assert.deepEqual(keys.map(k=>cast.filter(c=>c[field]===k).length),totals,field)
 const canonical=name=>name.toLowerCase().replace(/[^a-z]/g,'').replace(/ies$/,'y')
   .replace(/(s|x|ch|sh)es$/,'$1').replace(/s$/,'')
-assert.equal(new Set(cast.map(c=>canonical(c.name))).size,cast.length,'spacing or plural duplicate')
-for(const [i,a] of cast.entries()) for(const b of cast.slice(i+1))
+const all=cast.concat(foes)
+assert.equal(new Set(all.map(c=>canonical(c.name))).size,all.length,'spacing or plural duplicate')
+for(const [i,a] of all.entries()) for(const b of all.slice(i+1))
   assert(distance(a.name.toLowerCase(),b.name.toLowerCase())>2,a.name+' too close to '+b.name)
 console.log('Catalog | '+cast.length+' | '+byColor(cast,[...mono,'C']))
 assert.equal(group(cast,'C').length,5,'colorless')
@@ -102,16 +104,29 @@ console.log('Rarity | '+count(cast,[1,2,3,4,5],c=>c.rarity))
 console.log('Roles | '+count(cast,roles,c=>c.role))
 for(const role of roles) assert(cast.some(c=>c.role===role),'missing role '+role)
 console.log('Tiers | '+count(cast,[0,1,2,3,4,5],c=>c.tier))
-const byDex=new Map(cast.map(c=>[c.dex,c]))
+const byDex=new Map(all.map(c=>[c.dex,c]))
+const spawns=[]
 const reached=new Set(),bosses=new Set()
 assert.deepEqual(world.waves.BOSS_SLOTS.map(s=>s.at),[97.3,194.6,291.9,389.2,486.5])
 for(const {id} of world.planes){
-  const {tiers,bosses:slots}=enemies[id]
+  const {rings,hunters,bosses:slots}=enemies[id]
   assert(regions[id].some(d=>byDex.get(d).rarity>=4),id+' pity pool empty')
-  for(const d of regions[id]) reached.add(d)
-  for(const [i,t] of tiers.entries()){
-    assert(t.length,id+' has empty tier '+i)
-    for(const d of t) reached.add(d)
+  for(const d of regions[id]) {
+    assert(!byDex.get(d).enemyOnly)
+    reached.add(d)
+  }
+  assert.equal(rings.length,4)
+  for(const [i,t] of rings.entries()) assert(t.length,id+' has empty ring '+i)
+  assert(hunters.length,id+' missing hunter')
+  for(const d of rings.flat().concat(hunters)){
+    const c=byDex.get(d)
+    assert.equal(c.planes[0],id)
+    assert.equal(!!c.miniBoss,hunters.includes(d))
+    spawns.push(d)
+    if(c.miniBoss) {
+      for(const [act,n] of Object.entries({Idle:4,Walk:6,Attack:6,Hurt:3,Faint:5,portrait:1}))
+        assert.deepEqual(dimensions('assets/creatures/elite-'+d+'/'+act+'.png'),[96*n,96])
+    }
   }
   for(const [i,s] of slots.entries()){
     assert(s.length,id+' has empty boss slot '+i)
@@ -122,8 +137,10 @@ for(const {id} of world.planes){
     }
   }
   const counts=lists=>lists.map(a=>a.length).join('/')
-  console.log(id+' | summon '+regions[id].length+' | tiers '+counts(tiers)+' | bosses '+counts(slots))
+  console.log(id+' | summon '+regions[id].length+' | rings '+counts(rings)+' | hunters '+hunters.length+' | bosses '+counts(slots))
 }
+assert.deepEqual(spawns.sort((a,b)=>a-b),all.filter(c=>!c.boss).map(c=>c.dex).sort((a,b)=>a-b))
+console.log('Exclusive spawns | '+spawns.length+' | bespoke enemy-only '+foes.length)
 for(const c of cast) {
   assert(reached.has(c.dex),'unreachable '+c.name)
   assert(!c.boss||bosses.has(c.dex),'ineligible boss '+c.name)
