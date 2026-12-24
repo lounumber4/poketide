@@ -12,6 +12,7 @@ const thresholds=[0,5,10,15,20]
 // browser() mounts the Worker with an in-memory D1 adapter on the local HTTP server.
 await browser(async({send,evaluate:ev,wait,api})=>{
   const click=selector=>ev('document.querySelector('+JSON.stringify(selector)+').click()')
+  const openHiddenPage=id=>ev('document.querySelector(".menu nav #'+id+'[hidden]:disabled").onclick()')
   async function until(test,label) {
     for(let i=0;i<200;i++) {
       if(await test()) return
@@ -140,7 +141,7 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   assert(await ev('window.original===G.DB.save'))
   console.log('PASS depth unlocks | four transitions, locked requirements, live callout, peak after retreat, cached and uploaded')
 
-  await click('#missions')
+  await openHiddenPage('missions')
   await click('.goals .grid button')
   await click('#back')
   await logout()
@@ -150,10 +151,10 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   assert.equal((await load()).bestDepthByPlane.plains,0)
   assert.deepEqual(await open(),[true,false,false,false,false])
   assert(await ev('!G.DB.hasProgress(G.DB.save) && !G.Auth.getUser().marketingOptIn'))
-  await click('#sanctum')
+  await openHiddenPage('sanctum')
   await click('#upgrade-hp')
   await click('#back')
-  await click('#summon')
+  await openHiddenPage('summon')
   await click('#summon-plains')
   await click('#back')
   await click('#back')

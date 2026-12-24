@@ -189,13 +189,16 @@ G.UI = (() => {
     p.prepend(bar)
     const cast=element('div',p,null,'cast')
     for(const c of G.STARTERS) portrait(cast,c)
-    button(p,'Begin a run',pick,'play','primary')
-    const nav=element('nav',p)
-    for(const [id,fn] of Object.entries({best,summon,sanctum,missions,settings,credits:()=>credits.showModal()}))
-      icon(button(nav,G.L(id),fn,id),id)
-    const progress=element('div',p,null,'progress')
-    balance(progress)
-    element('span',progress,G.DEX.filter(c=>save.owned.includes(c.dex)).length+' / '+G.DEX.length+' Champions · '+(save.stats.runs||0)+' Runs')
+    const actions=element('div',p,null,'menu-actions')
+    button(actions,'Begin a run',pick,'play','primary')
+    const nav=element('nav',actions)
+    for(const [id,fn] of Object.entries({best,summon,sanctum,missions,settings})){
+      const entry=button(nav,G.L(id),fn,id)
+      entry.hidden=id!=='settings'
+      entry.disabled=entry.hidden // Gamepad navigation cycles through enabled buttons.
+      icon(entry,id)
+    }
+    button(nav,G.L('credits'),()=>credits.showModal(),'credits')
   }
   function champion(parent,c,fn,still=false) {
     const b=fn?button(parent,null,fn):element('article',parent)

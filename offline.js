@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="27912ffdf8212586"
+self.contentVersion="7225a16266206c0f"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -914,7 +914,7 @@ self.gameFiles=[
   "assets/vfx/strong.png",
   "assets/vfx/zap-light.png",
   "assets/vfx/zap.png",
-  "css/game.css?v=m2polish3",
+  "css/game.css?v=m2polish3b",
   "favicon.ico",
   "index.html",
   "js/core/audio.js?v=m2polish2",
@@ -955,7 +955,7 @@ self.gameFiles=[
   "js/entities/vfx.js",
   "js/game.js?v=m2polish3",
   "js/hazards/art.js?v=m2polish2",
-  "js/main.js?v=m2polish3",
+  "js/main.js?v=m2polish3b",
   "js/move-tree.js?v=m2polish3",
   "js/systems/boss-combat.js?v=m2polish2",
   "js/systems/boss-effects.js?v=m2polish2",

@@ -91,6 +91,12 @@ async function test({send,evaluate:ev,wait,origin}) {
     for(const type of ['mousePressed','mouseReleased'])
       await send('Input.dispatchMouseEvent',{type,...position,button:'left',clickCount:1})
   }
+  // Keep testing the pages behind the temporarily hidden menu entries.
+  async function openHiddenPage(id) {
+    const entry='document.querySelector(".menu nav #'+id+'[hidden]:disabled")'
+    assert(await ev('!'+entry+'.getClientRects().length'),id+' must be hidden')
+    await ev(entry+'.onclick()')
+  }
   async function key(key,down) {
     await send('Input.dispatchKeyEvent',{type:down?'keyDown':'keyUp',key,code:key,windowsVirtualKeyCode:{Escape:27,ArrowLeft:37,ArrowRight:39}[key]})
   }
@@ -137,6 +143,8 @@ async function test({send,evaluate:ev,wait,origin}) {
   console.log('PASS gate | empty storage, public attribution and links, local sign-in')
   await until('!!navigator.serviceWorker?.controller',12000)
   await until('document.querySelector("#play").getClientRects().length && G.Sprites.sheetCount>=5')
+  assert.deepEqual(await ev('[...document.querySelectorAll(".menu nav button")].filter(b=>b.getClientRects().length).map(b=>b.id)'),['settings','credits'])
+  assert(await ev('!document.querySelector(".menu .progress, .menu .balance")'))
   await shot('menu')
   await fit()
   current='attribution'
@@ -151,7 +159,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await until('!document.querySelector("dialog").open')
   await click('#credits'); await click('dialog button')
   await until('!document.querySelector("dialog").open')
-  await click('#best')
+  await openHiddenPage('best')
   await screen('bestiary')
   await until('document.querySelectorAll(".portrait").length===G.DEX.length && [...document.querySelectorAll(".portrait")].every(i=>i.naturalWidth===40 && i.naturalHeight===40 && i.src.startsWith(location.origin))')
   const total=await ev('G.DEX.length')
@@ -167,7 +175,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     return ids.length && ids.join()===G.DEX.filter(c=>!value||c.colors.includes(value)||c.guild===value).map(c=>c.dex).join()
   })`))
   await click('#back')
-  await click('#sanctum'); await screen('upgrades')
+  await openHiddenPage('sanctum'); await screen('upgrades')
   await click('#upgrade-hp')
   assert.equal(await ev('G.DB.save.levels.hp'),1)
   assert(await ev(`G.DB.save.shards===60 && document.querySelector('.balance').textContent.includes('60 Mana Shards') &&
@@ -191,8 +199,8 @@ async function test({send,evaluate:ev,wait,origin}) {
   await click('#settings')
   assert(await ev(`document.querySelector('#sfxVolume').value==='32' && document.querySelector('#musicVolume').value==='21' &&
     document.querySelector('#reduceMotion').getAttribute('aria-pressed')==='true'`))
-  await click('#back'); await click('#missions'); await screen('goals'); await fit(); await click('#back')
-  await click('#summon')
+  await click('#back'); await openHiddenPage('missions'); await screen('goals'); await fit(); await click('#back')
+  await openHiddenPage('summon')
   await fit()
   assert(await ev(`document.querySelector('#summon-plains progress').max===8 &&
     document.querySelector('#summon-plains .pity').textContent.includes('0 / 8')`))
@@ -203,7 +211,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert(await ev(`document.querySelector('#summon-plains progress').value===G.DB.save.pity.plains`))
   await click('#back')
   assert.equal(await ev('location.origin'),origin)
-  await click('#best')
+  await openHiddenPage('best')
   assert.equal(await ev('document.querySelectorAll(".owned").length'),1)
   assert(await ev(`(()=>{
     const filters=[...document.querySelectorAll('.filters select')]
@@ -488,7 +496,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await wait(350)
   await until('!!document.querySelector("#play") && window.G?.DB?.save.stats.runs>=6')
   assert(await ev('!!navigator.serviceWorker.controller && !navigator.onLine'))
-  await tap('#best')
+  await openHiddenPage('best')
   await screen('bestiary')
   await until('document.images.length===G.DEX.length && [...document.images].every(i=>i.naturalWidth===40)')
   assert(await ev('document.querySelector(".owned") && document.querySelector(".locked") && document.querySelector("main").scrollWidth<=innerWidth'))
