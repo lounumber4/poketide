@@ -196,7 +196,7 @@ G.BossCombat = (() => {
     if(effect==='grasp') {pl.chill=1.2;effect='pull'}
     if(effect==='flood') {pl.chill=1;effect='push'}
     if(effect==='pack' || effect==='meteor') effect='push'
-    if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12; pl.bossVenom=true}
+    if(effect==='poison') {pl.venom=2.5; pl.venomRate=e.damage*.12; pl.bossVenom=true;pl.venomTypes=G.Wilderness.colorsOf(e)}
     if(effect==='drain') {
       e.hp=Math.min(e.maxHp,e.hp+e.maxHp*.025)
       G.FX.impact.line(pl.x,pl.y,e.x,e.y-e.bodyH*.45,crimson,7)
@@ -255,7 +255,7 @@ G.BossCombat = (() => {
       mark(e,pos,24,{power:0,delay:i*(e.phase===2?.09:.22),fire:()=>{
         if(G.EnemyMgr.list.filter(o=>!o.dead && o.leader===e).length>=4) return
         const ally=G.Spawner.summon(e,wolves?67+i%2:[38,44,39][i%3],pos.x,pos.y)
-        if(ally && wolves && e.phase===2) {ally.speed*=1.3;ally.howled=true}
+        if(ally && wolves && e.phase===2) {ally.speed=Math.min(365,ally.speed*1.3);ally.howled=true}
       }})
     }
   }
@@ -343,7 +343,7 @@ G.BossCombat = (() => {
     howl(e){
       mark(e,e,108,{fire:()=>{
         for(const wolf of G.EnemyMgr.list) if(wolf.leader===e && !wolf.howled){
-          wolf.speed*=1.3; wolf.howled=true
+          wolf.speed=Math.min(365,wolf.speed*1.3); wolf.howled=true
           G.FX.hostile.ring(wolf.x,wolf.y,4,35,e.accent)
         }
       }})
@@ -389,7 +389,7 @@ G.BossCombat = (() => {
     if(e.pattern==='rebirth' && e.index>1) e.pattern=cycle[e.index++%cycle.length]
     e.anim.play('Attack')
     patterns[e.pattern](e,pl,angle(e,pl))
-    const wind=Math.max(...e.marks.map(f=>-f.t))
+    const wind=Math.max(0,...e.marks.map(f=>-f.t))
     e.lock=e.cool=Math.max(0,wind)
   }
   function speed(e,v,d) {

@@ -167,7 +167,7 @@ G.Signatures = (() => {
     const life=m.range/m.speed
     const vine=m.evolved?trail(p,'vine',life+.65,{path:[{x,y}],width:14,next:0}):null
     G.Projectiles.spawn({m,x,y,vx:m.speed*Math.cos(a),vy:m.speed*Math.sin(a),
-      r:m.size,life,hits:new Set(exclude),pierce:split?0:Infinity,split,volley,vine,homing:m.evolved?2.1:0})
+      r:m.size,life,hits:new Set(exclude),pierce:split?0:Number.MAX_SAFE_INTEGER,split,volley,vine,homing:m.evolved?2.1:0})
   }
   function arrowHit(p,shot,e) {
     if(shot.volley || shot.vine) control(e,'root',shot.volley?1.5:.5)
@@ -202,7 +202,7 @@ G.Signatures = (() => {
     // Carry the orbiting souls' echoes, plus one from each outbound hit.
     G.Projectiles.spawn({m:{...m,dmg:m.dmg*.4,drain:0},spectral:true,harvest:p.wisps.length,
       x:p.x,y:p.y,vx:speed*Math.cos(a),vy:speed*Math.sin(a),r:24,
-      boom:.39,bsp:710,life:3,pierce:Infinity,hits:new Set(),
+      boom:.39,bsp:710,life:3,pierce:Number.MAX_SAFE_INTEGER,hits:new Set(),
       onReturn(owner,blade) {
         if(blade.harvest) {
           G.Audio.cue('soul')
@@ -364,6 +364,7 @@ G.Signatures = (() => {
     ultimate(p,m,dt,hit)
     if(m.kind==='scythe') harvest(p,m,dt,hit)
     spell.t-=dt
+    if(m.kind==='lunge' && G.Game.st.puzzle) return
     if(!p.cast) {
       if(spell.t>0) return
       p.cast=start(p,m)

@@ -123,7 +123,7 @@ await browser(async({send,evaluate:ev,wait,api})=>{
       assert(puts()>0)
       await click('#pause')
       await click('#retire')
-      assert(await ev('document.querySelector(".end").textContent.includes("Peak Depth Lv. 5")'))
+      assert.equal(await ev(`[...document.querySelectorAll(".end .run-totals>div")].find(el=>el.firstChild.textContent==="Best depth").lastChild.textContent`),'Lv. 5')
       await click('#home')
       assert.deepEqual((await planes()).map(p=>p.disabled),[false,false,true,true,true])
       await fit()

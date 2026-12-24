@@ -196,6 +196,75 @@ async function readJsonBody(request) {
   }
 }
 
+const planes = ["plains", "tides", "bog", "peaks", "wilds"];
+const metrics = { depth: "depth", score: "score", survival: "survival_sec", bosses: "bosses_slain" };
+const limits = {
+  depth: [1, 1000000], score: [0, 1e14], survivalSec: [0, 31536000], bossesSlain: [0, 1000000],
+  puzzleChests: [0, 1000000], playerLevel: [1, 10000], reignSec: [0, 31536000],
+};
+
+// Return a fixed public projection, even for the authenticated player's own run.
+const publicColumns = `display_name AS displayName, champion_id AS championId, plane_id AS planeId,
+  depth, score, survival_sec AS survivalSec, bosses_slain AS bossesSlain, puzzle_chests AS puzzleChests,
+  player_level AS playerLevel, reign_sec AS reignSec, created_at AS createdAt`;
+
+async function leaderboard(request, env, query) {
+  const user = (await requireAuth(request, env))?.userRow;
+  const db = env.DB;
+  // Equal values are ordered by first submission. Rank a single row without
+  // materializing the full board, including when the best is outside the top 25.
+  const posting = request.method === "POST";
+  const body = posting ? await readJsonBody(request) : null;
+  if (posting && !user) return json(request, { error: "Unauthorized." }, 401);
+  const plane = posting ? body?.planeId : query.get("plane") ?? "all";
+  const metric = posting ? "depth" : query.get("metric") ?? "depth";
+  const limit = Number(query.get("limit") ?? 25);
+  if ((!planes.includes(plane) && (posting || plane !== "all")) || !Object.hasOwn(metrics, metric) ||
+      !Number.isInteger(limit) || limit < 1 || limit > 100) {
+    return json(request, { error: "Invalid leaderboard options." }, 400);
+  }
+  const column = metrics[metric];
+  const params = plane === "all" ? [] : [plane];
+  const filter = params.length ? "plane_id = ? AND " : "";
+  const order = `ORDER BY ${column} DESC, id ASC`;
+  async function ranked(row) {
+    if (!row) return null;
+    const { id, value, ...entry } = row;
+    const { rank } = await db.prepare(`SELECT COUNT(*) + 1 AS rank FROM leaderboard_runs
+      WHERE ${filter}(${column} > ? OR (${column} = ? AND id < ?))`)
+      .bind(...params, value, value, id).first();
+    return { ...entry, rank };
+  }
+  if (posting) {
+    const version = body.buildVersion ?? "3.0";
+    if (body.devMode || body.devSandbox || ![1001, 1002, 1003, 1004, 1005].includes(body.championId) ||
+        Object.entries(limits).some(([key, [min, max]]) =>
+          !Number.isSafeInteger(body[key]) || body[key] < min || body[key] > max) ||
+        body.reignSec > body.survivalSec || typeof version !== "string" ||
+        version.length > 24 || !/^\d+(\.\d+){1,3}$/.test(version)) {
+      return json(request, { error: "Invalid run." }, 400);
+    }
+    const prefix = user.email.split("@")[0].replace(/[^a-z0-9]/gi, "").slice(0, 3) || "hero";
+    const handle = prefix + "***" + user.id.replace(/[^a-z0-9]/gi, "").slice(-4);
+    const row = await db.prepare(`INSERT INTO leaderboard_runs
+      (user_id, display_name, champion_id, plane_id, depth, score, survival_sec, bosses_slain,
+       puzzle_chests, player_level, reign_sec, created_at, build_version)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      RETURNING id, depth AS value, ${publicColumns}`)
+      .bind(user.id, handle, body.championId, plane, body.depth, body.score, body.survivalSec,
+        body.bossesSlain, body.puzzleChests, body.playerLevel, body.reignSec, new Date().toISOString(),
+        version).first();
+    const entry = await ranked(row);
+    return json(request, { entry, rank: entry.rank }, 201);
+  }
+  const { results } = await db.prepare(`SELECT ${publicColumns} FROM leaderboard_runs
+    ${params.length ? "WHERE plane_id = ?" : ""} ${order} LIMIT ?`).bind(...params, limit).all();
+  const best = user && await db.prepare(`SELECT id, ${column} AS value, ${publicColumns}
+    FROM leaderboard_runs WHERE ${filter}user_id = ? ${order} LIMIT 1`).bind(...params, user.id).first();
+  const ownBest = await ranked(best);
+  return json(request, { entries: results.map((row, i) => ({ ...row, rank: i + 1 })), ownBest });
+}
+
 export default {
   async fetch(request, env) {
     if (request.method === "OPTIONS") {
@@ -206,6 +275,9 @@ export default {
     const path = url.pathname;
 
     try {
+      if (path === "/api/leaderboard" && ["GET", "POST"].includes(request.method)) {
+        return await leaderboard(request, env, url.searchParams);
+      }
       if (request.method === "GET" && path === "/api/health") {
         return json(request, { ok: true, service: "manatide-api" });
       }

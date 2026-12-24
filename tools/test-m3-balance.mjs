@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {createContext,runInContext} from 'node:vm'
 
-// Keep the real game loop, including its chest/level/victory ordering.
+// Keep the real game loop, including its chest/level/milestone ordering.
 let seed=12345, fixed
 const math=Object.create(Math)
 math.random=()=>fixed??((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
@@ -456,14 +456,15 @@ for(const [i,slot] of slots.entries()){
   frames(180,(_,dt)=>game.tick(dt,[1,0]))
   const e=G.EnemyMgr.list.find(x=>x.boss)
   assert.equal(e.slot,i)
+  const reward=G.Spawner.scale(0,{...st,time:st.time-e.age},p,i+1).reward
   // Deal the finishing tick inside the game loop.
   e.hp=1;e.burn=1;e.scorch=2;e.dot=0
   game.tick(1/60,[0,0])
   e.hurt(100)
-  assert.equal(p.gold,Math.floor((50+20*i)/1.5))
-  close(p.gold+p.earned,(50+20*i)/1.5)
+  assert.equal(p.gold,Math.floor((50+20*i)*reward/1.5))
+  close(p.gold+p.earned,(50+20*i)*reward/1.5)
   assert.equal(st.drops.filter(d=>d.bonus).length,11)
-  close(st.drops.reduce((a,d)=>a+d.value,0),slot.xp*1.25)
+  close(st.drops.reduce((a,d)=>a+d.value,0),slot.xp*1.25*reward)
   assert.equal(st.falls.length,1)
   assert.equal(chests.length,0)
   for(let frame=0;frame<155 && !chests.length;frame++) game.tick(1/60,[0,0])
@@ -474,14 +475,16 @@ for(const [i,slot] of slots.entries()){
     assert(ids.every(id=>G.Items.RARITIES.indexOf(G.Items.BY[id].rarity)>=2))
   }
   if(i===4){
-    assert(st.victory>0)
+    assert(st.firstClear && !st.over)
+    p.S.dodge=p.invuln=0
     G.Projectiles.spawn({x:p.x,y:p.y,friendly:false,dmg:10000})
     frames(90,(_,dt)=>game.tick(dt,[0,0]))
-    assert.equal(won,true)
+    assert.equal(won,false)
+    assert(p.dead && st.over)
     assert(!st.drops.some(d=>d.bonus))
   }
 }
-console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chests before victory')
+console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chests and death after clear')
 
 // The opening bonus is fixed at spawn. Keep the first upgrade accessible,
 // including on a slow run where the clock outruns player levels.

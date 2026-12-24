@@ -20,8 +20,8 @@ G.Hazards = (() => {
     ambient=6.2
     nextDodge=0
   }
-  function zone(pl,x,y,r,dmg,key,wind=1.3) {
-    zones.push({x,y,r,dmg,key,wind,age:0,theme:themes[key]||hostile,planeHazard:!!key,
+  function zone(pl,x,y,r,dmg,key,wind=1.3,types) {
+    zones.push({x,y,r,dmg,key,wind,types,age:0,theme:themes[key]||hostile,planeHazard:!!key,
       entered:G.U.dist2(x,y,pl.x,pl.y)<=r*r})
     G.Audio.warning()
   }
@@ -46,6 +46,7 @@ G.Hazards = (() => {
         if(pl.venom<1.6) {
           pl.venom=1.6
           pl.bossVenom=false
+          pl.venomTypes=[key]
           pl.venomRate=dmg*.16
         }
         break
@@ -76,7 +77,7 @@ G.Hazards = (() => {
     pl.snagImmune=Math.max(0,pl.snagImmune-dt)
     if(pl.snag && escapeNeeded(pl)) release(pl)
     const z=pl.snag?.zone || sandAt(pl)
-    if(!z || G.Game.st.landing) return
+    if(!z || G.Game.st.landing || G.Wilderness.guards(z)) return
     if(pl.snag) {
       pl.snag.left-=dt
       if(pl.snag.left<=1e-9) release(pl)

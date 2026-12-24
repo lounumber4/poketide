@@ -40,9 +40,9 @@ G.DevPanel = (() => {
     const st=G.Game.st,pl=G.Game.player,running=st && !st.over
     const slot=running?st.boss:0
     const due=running?G.BossEncounter.dueAt(st,slot):G.Enemies.BOSS_SLOTS[0].at/dev.values.bossRate
-    const interval=G.Enemies.BOSS_SLOTS[0].at/dev.values.bossRate
+    const interval=(slot>=G.Enemies.BOSS_SLOTS.length?G.BossEncounter.cadence:G.Enemies.BOSS_SLOTS[0].at)/dev.values.bossRate
     const remaining=running && st.landing?'Landing in '+Math.ceil(st.landing.at-st.time)+'s':
-      due==null?'Final boss called':'Next warning in '+Math.ceil(due-(running?st.time:0))+'s'
+      'Next warning in '+Math.ceil(due-(running?st.time:0))+'s'
     rows.bossRate.note.textContent='Every '+fmt(interval)+'s · '+remaining+' · '+G.BossCombat.countdown+'s warning'
     const rates=G.Chests.growthPerLevel(running?Math.hypot(pl.x,pl.y):0)
     const outer=G.Chests.growthPerLevel(Infinity)

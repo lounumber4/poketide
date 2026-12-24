@@ -140,10 +140,8 @@ function scenarios() {
   close(p.gold+p.earned,(older.goldDrop+titan.goldDrop)/1.5)
   const xp=(older.xp+titan.xp)*1.25*p.S.xp
   frames(1)
-  check(st.victory && !st.rewards.length && game.active,'victory protection')
+  check(st.firstClear && !st.rewards.length && game.active,'clear milestone')
   stop()
-  p.invuln=0
-  G.Projectiles.spawn({x:p.x,y:p.y,friendly:false,dmg:1e6})
   const awarded=[]
   for(const boss of [older,titan]) {
     frames(180)
@@ -157,7 +155,7 @@ function scenarios() {
     const coil=p.stacks('scholar-coil')
     pick.click();pick.click()
     // A randomly offered Scholar Coil queues two choices before the next
-    // chest or victory. Verify both without consuming any of the banked XP.
+    // chest or regular XP. Verify both without consuming any of the banked XP.
     if(p.stacks('scholar-coil')>coil) {
       for(let i=0;i<G.Items.BY['scholar-coil'].levels;i++) {
         frames(1)
@@ -169,8 +167,17 @@ function scenarios() {
     awarded.push(Object.values(p.items).reduce((a,b)=>a+b,0))
   }
   check(awarded.join()==='1,2','duplicate relic')
-  frames(120)
-  check(st.over && !p.dead && UI.screen==='end' && !st.falls.length,'victory')
+  check(!st.over && !p.dead && game.active && !st.falls.length,'endless continues')
+  // Isolate the shot from an earlier camp hit and random relic defenses.
+  G.Hazards.clear()
+  G.Environment.clearThreats()
+  foes.list=[]
+  p.items={}
+  G.RunItems.rebuild(p)
+  p.S.dodge=p.invuln=p.xp=0
+  G.Projectiles.spawn({x:p.x,y:p.y,friendly:false,dmg:1e6})
+  frames(1)
+  check(st.over && p.dead && UI.screen==='end','hostile shots remain lethal after clear')
   p=start()
   frames(181,east)
   live()[0].die('#fff',true)
@@ -251,6 +258,6 @@ function spawns() {
 
 await browser(async({evaluate})=>{
   console.log('PASS epic bosses | '+await evaluate('('+scenarios+')()')+
-    ' escapes, exposure, score layers, menus, motion, restart, defeat, double chest and victory')
+    ' escapes, exposure, score layers, menus, motion, restart, defeat, double chest and endless')
   console.log('PASS spawns | clocks, overlap, ramp and minions',await evaluate('('+spawns+')()'))
 })

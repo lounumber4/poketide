@@ -193,6 +193,7 @@ G.FX = (() => {
   }
   function tick(dt) {
     clock+=dt
+    if(cooldown.size>64) for(const [key,until] of cooldown) if(until<=clock) cooldown.delete(key)
     age+=dt
     power*=Math.exp(-10*dt)
     if(reduced() || power<.05) power=0
@@ -226,5 +227,6 @@ G.FX = (() => {
     drawHostile(c){draw(c,hostile)},
     drawImpacts(c){draw(c,impacts)},
     drawLabels(c){draw(c,numbers);draw(c,labels)},get flash(){return reduced()?0:flash},
+    get count(){return queues.reduce((n,q)=>n+q.length,0)},get particles(){return particles},
     get callouts(){return labels.map(t=>t.label)}}
 })()

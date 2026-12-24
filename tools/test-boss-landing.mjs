@@ -162,10 +162,10 @@ function scenarios() {
     check(game.st.landing && !game.st.victory,'late arrival')
     game.st.time=slots[4].at+60
     frames(1)
-    check(game.st.over && !game.st.landing && !live().length,'timeout cancels')
+    check(!game.st.over && game.st.landing && !live().length && game.active,'late warning survives overtime')
     p=start()
     frames(1)
-    game.finish()
+    game.surrender()
     check(!game.st.landing && !game.active,'retire cancels')
 
     p=start()

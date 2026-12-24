@@ -29,6 +29,8 @@ async function layers() {
     BossCombat.update(boss,p,.5)
     Hazards.zone(p,130,140,60,10,plane.color.toLowerCase())
     Hazards.zone(p,-130,140,60,10)
+    // Only active sand keeps its violet rim after ground art replaced the plane telegraphs.
+    Hazards.aftermath.push({x:0,y:180,r:60,planeHazard:true,key:'w',elapsed:.25,theme:Hazards.themes.w})
     Combat.danger(-230,-80,42,10)
     Combat.danger(200,-100,22,10,{x:-100,y:-100})
     st.landing=BossCombat.warn(G.getCreature(10),3,{x:-300,y:0,hover:true},st.time-1)
@@ -129,7 +131,7 @@ function density() {
   const full=count()
   check(full.particles===72 && full.bursts===24,'particle and burst caps')
   check(full.numbers.length===10 && full.text.length===16,'damage and status caps')
-  check(full.numbers.some(([v,col,font])=>v===209 && col==='#ffed82' && font.includes('20px')) &&
+  check(full.numbers.some(([v,col,font])=>v===209 && col==='#ffed82' && font.includes('26px')) &&
     [125,44].every(value=>full.numbers.some(([v])=>v===value)),'merged crit or big hit lost')
   FX.tick(1)
   FX.sparks(0,0,'#fff',1000)
@@ -329,7 +331,7 @@ await browser(async({evaluate:ev,send,wait,api})=>{
   await click('dev-exit')
   assert(await ev(`G.Game.active && G.Game.st.devSandbox && G.DevMode.sandbox && !G.DevMode.enabled &&
     !document.querySelector('#dev-toggle') && !location.search`),'exit resumes the sandboxed encounter')
-  await ev("G.Settings.set('effectOpacity',.15);G.Game.finish();G.Auth.syncNow()")
+  await ev("G.Settings.set('effectOpacity',.15);G.Game.surrender();G.Auth.syncNow()")
   assert.equal(await save(),before)
   assert.equal(api.calls.length,calls)
   console.log('PASS Phase 2 | steering, limits, export, reset, Hide, timeout, double exit and sandbox')

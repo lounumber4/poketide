@@ -9,7 +9,9 @@ export function mockApi() {
   const DB={
     prepare(sql) {
       const stmt=db.prepare(sql)
-      return {bind:(...params)=>({first:()=>stmt.get(...params),run:()=>stmt.run(...params)})}
+      return {bind:(...params)=>({
+        first:()=>stmt.get(...params),run:()=>stmt.run(...params),all:()=>({results:stmt.all(...params)})
+      })}
     }
   }
   const calls=[]
@@ -26,5 +28,5 @@ export function mockApi() {
   function save(email) {
     return JSON.parse(db.prepare('SELECT save_json FROM users WHERE email=?').get(email).save_json)
   }
-  return {handle,calls,save,close:()=>db.close()}
+  return {handle,calls,save,fetch:request=>worker.fetch(request,{DB}),close:()=>db.close()}
 }

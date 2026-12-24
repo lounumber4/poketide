@@ -1,8 +1,28 @@
 G.Spawner = {
   ROLE_CAP:{healer:3,shielder:3,summoner:3},
+  // Keep the tuned opening tiers. Past the scripted finale, elapsed time
+  // and wave number contribute independently of the hero's power. Payouts
+  // grow sublinearly so a strong build cannot outrun the pressure forever.
+  scale(dist,st=G.Game.st,p=G.Game.player,index=st.boss) {
+    const zone=G.Chests.scaleForDistance(dist)
+    const seconds=Math.max(0,st.time-G.BossEncounter.lastAt(st))
+    const waves=Math.max(0,index-G.Enemies.BOSS_SLOTS.length)
+    const growth=Math.max(0,p.level-10)/15+Math.max(0,p.S.dmg*p.S.atkSpd-1)*.35
+    const pressure=seconds/480+waves*.065+growth*G.U.clamp((st.time-240)/180,0,1)
+    const reward=Math.sqrt(1+pressure)
+    const speed=1+.23*pressure/(1+pressure)
+    for(const key of ['hpMult','bossHpMult']) zone[key]*=1+pressure*1.1
+    for(const key of ['dmgMult','bossDmgMult']) zone[key]*=1+pressure*.23
+    for(const key of ['xpMult','bossXpMult','goldMult','bossGoldMult']) zone[key]*=reward
+    zone.bossSpdMult=1+(zone.spdMult-.94)*.45
+    zone.bossSpdMult*=speed
+    zone.spdMult*=speed
+    zone.reward=reward
+    return zone
+  },
   // Lock in a non-boss enemy's stats and payout where it enters the world.
   foe(c,x,y,wave){
-    const dist=Math.hypot(x,y),scale=G.Chests.scaleForDistance(dist)
+    const dist=Math.hypot(x,y),scale=this.scale(dist)
     // Leave the first upgrade within reach. Ease off for slow starts, then
     // let the existing wave and endless Depth curves take over at five minutes.
     const t=G.Game.st.time
@@ -16,12 +36,13 @@ G.Spawner = {
     e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)*(1+2.1*bonus)
     e.hp=e.maxHp*=.7*G.DevMode.values.enemyHp
     e.damage*=scale.dmgMult*(e.elite?1.2:1)
-    e.speed*=scale.spdMult
+    e.speed=Math.min(365,e.speed*scale.spdMult)
     e.xp*=scale.xpMult*(e.elite?2:1)*(1+.65*payout)
     // Once the first free boss chest arrives, ease the elite Orb premium.
     // Keep the full reward for opening waves and runs still chasing a boss.
     const eliteGold=G.Game.st.slain?1.45:2
     e.goldDrop*=scale.goldMult*(e.elite?eliteGold:1)*(1+.33*payout)
+    e.points=Math.round((10+wave.xp*2)*scale.xpMult*(e.elite?3:1))
     return e
   },
   spawn(x,y,tier,minor=false){
@@ -36,13 +57,18 @@ G.Spawner = {
     list.push(e)
     return e
   },
-  boss(c,x,y,slot){
+  boss(c,x,y,index){
+    const slot=Math.min(index,G.Enemies.BOSS_SLOTS.length-1)
     const e=new G.Enemy(c,x,y,G.Enemies.BOSS_SLOTS[slot],true,slot)
-    const scale=G.Chests.scaleForDistance(Math.hypot(x,y))
+    e.wave=index+1
+    e.ascended=index>slot
+    const scale=this.scale(Math.hypot(x,y),G.Game.st,G.Game.player,e.wave)
     e.hp=e.maxHp*=scale.bossHpMult
     e.damage*=scale.bossDmgMult
+    e.speed=Math.min(160,e.speed*scale.bossSpdMult)
     e.xp*=scale.bossXpMult
     e.goldDrop*=scale.bossGoldMult
+    e.points=Math.round((1000+slot*500)*scale.bossXpMult)
     return e
   },
   wave(index,time){
@@ -60,6 +86,7 @@ G.Spawner = {
     const pool=G.Enemies.enemies[G.Game.st.plane.id].tiers[0]
     const e=new G.Enemy(G.getCreature(G.U.pick(pool)),x,y,{
       hp:owner.maxHp*.16,dmg:owner.damage*.42/1.15,spd:owner.speed*1.1,xp:0})
+    e.speed=Math.min(365,e.speed)
     e.role='chase'
     e.caller=owner
     e.goldDrop=0
@@ -154,13 +181,24 @@ G.Spawner = {
         st.nextFlank=t+7
       }
     }
-    const due=G.BossEncounter.dueAt(st,st.boss)
+    const due=st.echo?.at??G.BossEncounter.dueAt(st,st.boss)
     if(!st.landing && t+1e-9>=due) {
-      const pool=G.Enemies.enemies[st.plane.id].bosses[st.boss]
+      const pools=G.Enemies.enemies[st.plane.id].bosses
+      const index=st.echo?.index??st.boss, wave=index+1
+      const extra=wave-G.Enemies.BOSS_SLOTS.length
+      const pool=pools[(index+(st.echo?2:0))%pools.length]
       const start=Math.max(due,t-dt)
-      st.landing=G.BossCombat.warn(G.getCreature(G.U.pick(pool)),st.boss,pl,start)
+      st.landing=G.BossCombat.warn(G.getCreature(G.U.pick(pool)),Math.min(index,pools.length-1),pl,start)
+      st.landing.wave=wave
       G.World.openArena(st.landing)
-      st.boss++
+      if(st.echo) st.echo=null
+      else {
+        st.boss++
+        if(extra>0) {
+          st.highestEndlessWave=extra
+          if(extra%3===0) st.echo={index,at:st.landing.at+1}
+        }
+      }
     }
     const list=G.EnemyMgr.list
     for(const e of list) e.update(dt,pl)
@@ -173,7 +211,17 @@ G.Spawner = {
     const site=st.landing
     if(site && t+1e-9>=site.at && !pl.dead) {
       st.landing=null
-      const e=this.boss(site.c,site.x,site.y,site.slot)
+      // Bound even a no-kill kite. Retire only an earlier endless boss,
+      // without triggering loot, score, or a false scripted clear.
+      const live=G.EnemyMgr.list.filter(o=>o.boss&&!o.dead)
+      if(live.length>=6) {
+        const oldest=live.find(o=>o.ascended)
+        if(oldest) {
+          oldest.dead=true
+          G.EnemyMgr.list.splice(G.EnemyMgr.list.indexOf(oldest),1)
+        }
+      }
+      const e=this.boss(site.c,site.x,site.y,site.wave?site.wave-1:site.slot)
       G.BossCombat.land(site,e,pl)
       G.EnemyMgr.list.push(e)
     }

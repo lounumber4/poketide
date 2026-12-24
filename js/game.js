@@ -20,31 +20,44 @@ G.Game = (() => {
     pl=new G.Player(dex,plane)
     st={plane,peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
       enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,releasingXp:false,orbs:0}
-    if(G.DevMode.enabled) G.DevMode.markRun(st)
+    G.Records.init(st,pl)
+    if(G.DevMode.sandbox) G.DevMode.markRun(st)
     G.Hazards.clear()
     G.Chests.reset(plane)
     canvas.hidden=false
     G.UI.resume()
   }
-  function trackDepth(depth) {
+  function trackDepth(depth,dt=0) {
+    G.Records.depth(st,depth,dt)
     st.peakDepth=Math.max(st.peakDepth,depth)
     if(depth<=(G.DB.save.bestDepthByPlane[st.plane.id]||0)) return
     const {unlockedPlane}=G.Regions.recordDepth(st.plane.id,depth)
     if(unlockedPlane) st.unlockedPlane=unlockedPlane
   }
-  function finish(win=false) {
-    if(!st || st.over) return
+  function finish() {
+    if(!st || st.over || (!pl.dead && pl.hp>0)) return
+    pl.hp=0
+    pl.dead=true
     st.over=true
     st.hearts.length=0
-    st.landing=null
+    st.landing=st.echo=st.puzzle=null
     st.grants=st.bankedXp=0
     st.releasingXp=false
     st.falls.length=st.rewards.length=st.impact=0
     active=false
-    G.UI.end(win,G.Eco.settle(pl,st,win))
+    trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)))
+    st.entry=G.Records.settle(st,pl)
+    G.UI.end(false,G.Eco.settle(pl,st,st.firstClear))
+  }
+  function surrender() {
+    if(!st || st.over) return
+    pl.hp=0
+    finish()
   }
   function collect(dt,locked) {
     G.Hearts.collect(st,pl,dt)
+    // Very fast builds can outrun the magnet. Collect overflow at the
+    // same rate and with the same boss lock as an ordinary pickup.
     for(let i=st.drops.length-1;i>=0;i--){
       const d=st.drops[i],dist=Math.hypot(d.x-pl.x,d.y-pl.y)
       if(d.burst>0) {
@@ -53,7 +66,7 @@ G.Game = (() => {
         d.y+=dt*d.vy*d.burst
         continue
       }
-      if(dist<22) {
+      if(dist<22 || st.drops.length>256) {
         // Only boss drops carry bonus, including all ten burst shards.
         const xp=d.value*pl.S.xp*(d.bonus?G.DevMode.values.bossXp:1.3*G.DevMode.values.enemyXp)
         if(locked) st.bankedXp+=xp
@@ -71,8 +84,12 @@ G.Game = (() => {
   }
   function aftermath(dt) {
     for(const f of st.falls) f.age+=dt
-    while(st.falls.length && st.falls[0].age>=st.falls[0].duration)
-      st.rewards.push(st.falls.shift().boss.c.name)
+    while(st.falls.length && st.falls[0].age>=st.falls[0].duration) {
+      const boss=st.falls.shift().boss
+      // A player kiting one boss forever can still kill reinforcements.
+      if(st.rewards.length<8) st.rewards.push(boss.c.name)
+      else pl.earnGold(boss.goldDrop)
+    }
   }
   function advance() {
     if(st.grants>0) st.grants--
@@ -80,6 +97,7 @@ G.Game = (() => {
     pl.levelUp()
   }
   function offerReward() {
+    if(st.puzzle) return false
     if(!st.releasingXp && !st.bankedXp && !st.rewards.length && !st.grants && pl.xp<pl.need) return false
     if(G.BossEncounter.locked(st)) return false
     if(st.bankedXp>0) {
@@ -89,7 +107,7 @@ G.Game = (() => {
     }
     // Drain the bank before another hostile tick. The later boss burst
     // still flies home during the fall and pays out after the relic.
-    const ordinary=!st.falls.length && !st.rewards.length && !st.victory
+    const ordinary=!st.falls.length && !st.rewards.length
     if(st.grants>0 || (pl.xp>=pl.need && (st.releasingXp || ordinary))) {
       advance()
       G.UI.level()
@@ -106,31 +124,20 @@ G.Game = (() => {
   }
   function tick(dt,axis) {
     if(!active || G.DevMode.paused) return
-    if(pl.dead) return finish()
-    if(offerReward()) return
-    if(st.victory){
-      // Play out the last burst without exposing the winner to stray damage.
-      collect(dt,false)
-      G.FX.tick(dt)
-      for(const e of G.EnemyMgr.list) if(e.dead) e.anim.update(dt)
-      aftermath(dt)
-      if(st.rewards.length) return offerReward()
-      if(st.falls.length) return
-      st.victory-=dt
-      if(st.victory<=0) {
-        while(st.grants>0 || pl.xp>=pl.need) advance()
-        finish(true)
-      }
-      return
-    }
+    if(pl.dead || pl.hp<=0) return finish()
+    const moving=axis[0] || axis[1]
+    const escaping=st.puzzle && moving && G.Wilderness.cancel()
+    if(!escaping && offerReward()) return
     st.time+=dt
     aftermath(dt)
     pl.update(dt,axis)
-    trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)))
+    trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)),dt)
     G.Environment.update(dt,pl,st,axis)
+    if(st.puzzle) G.Wilderness.hold(pl,st.puzzle)
     if(!pl.dead) G.Hazards.update(dt,pl,st)
     if(pl.dead) return finish()
     G.Spawner.update(dt,pl,st)
+    if(st.puzzle && G.BossEncounter.locked(st)) G.Wilderness.cancel()
     if(pl.dead) return finish()
     G.Combat.tick(dt,pl,st.time)
     if(pl.dead) return finish()
@@ -139,14 +146,14 @@ G.Game = (() => {
     G.Audio.update(st.plane,st)
     const locked=G.BossEncounter.locked(st)
     collect(dt,locked)
-    // Lock in a win before pausing for the chest. Never run another hostile
-    // attack between choosing the final relic and the victory screen.
-    const last=G.BossEncounter.lastAt(st)
-    if(st.time>=last && st.boss===G.Enemies.BOSS_SLOTS.length && !locked) st.victory=1.2
+    if(st.titanSlain && !st.firstClear && !G.EnemyMgr.list.some(e=>e.boss&&!e.ascended&&!e.dead)) {
+      st.firstClear=true
+      st.alerts.unshift('First Clear Achieved · Endless Continues!')
+      G.Records.check(st,true)
+    }
+    G.Records.check(st)
     if(!locked && offerReward()) return
-    if(st.victory) return
-    if(st.time>=last+60) return finish()
-    G.Chests.update(pl,st)
+    if(!st.puzzle) G.Chests.update(pl,st,moving)
   }
   function dropTrail(d) {
     if(d.prevX!=null && !G.Settings.get('reduceMotion')) {
@@ -220,11 +227,12 @@ G.Game = (() => {
     G.Tactics.ground(c,st)
     G.FX.drawImpacts(c)
     c.restore()
-    for(const e of G.EnemyMgr.list) if(!e.dead || !st.victory || st.falls[0]?.age<.65) e.draw(c)
+    for(const e of G.EnemyMgr.list) e.draw(c)
     pl.draw(c)
+    G.Wilderness.halo(c,pl,st)
     if(pl.snag) G.HazardArt.bind(c,pl)
     G.UI.hud()
-    G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
+    if(!st.puzzle) G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
     G.BossEffects.banner(c,st,pl,w,h)
     // Critical boundaries and airborne threats get the last combat pass.
     c.save()
@@ -251,6 +259,6 @@ G.Game = (() => {
     }
     tick(dt,axis)
   }
-  return {start,finish,tick,frameStep,draw,trackDepth,get player(){return pl},get st(){return st},
+  return {start,finish,surrender,tick,frameStep,draw,trackDepth,get player(){return pl},get st(){return st},
     get active(){return active && !G.DevMode.paused},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
 })()

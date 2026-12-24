@@ -174,7 +174,7 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   console.log('PASS dev math | exact defaults, delayed hits, drops, cadence and depth')
   await ev(`G.Game.start(9,G.Regions.BY.plains)
     G.Game.trackDepth(25);G.Settings.toggle('sound');G.Summon.pull(G.Regions.BY.plains)
-    G.Game.player.earnGold(60);G.Game.finish(true);G.Auth.scheduleSync()
+    G.Game.player.earnGold(60);G.Game.surrender();G.Auth.scheduleSync()
     window.dispatchEvent(new Event('online'))`)
   assert.equal(await ev('G.Auth.syncNow()'),false)
   await wait(900)
@@ -231,7 +231,7 @@ await browser(async({evaluate:ev,api,wait,send,origin})=>{
   await click('dev-exit')
   assert(await ev(`G.Game.active && !G.DevMode.enabled && G.Game.st.devSandbox &&
     !sessionStorage.getItem('manatide_dev_mode_session') && !document.querySelector('#dev-panel')`))
-  await ev(`G.Game.trackDepth(80);G.Game.finish(true);G.DB.commit();G.Auth.syncNow()`)
+  await ev(`G.Game.trackDepth(80);G.Game.surrender();G.DB.commit();G.Auth.syncNow()`)
   assert.deepEqual(await normalKeys(),before)
   assert.equal(api.calls.length,calls)
   await navigate('/')

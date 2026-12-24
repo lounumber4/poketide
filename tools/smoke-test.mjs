@@ -16,7 +16,8 @@ function depthRun() {
     game.draw()
     const r=badge.getBoundingClientRect(),style=getComputedStyle(badge)
     if(!r.width || !r.height || r.left<0 || r.top<0 || Math.abs(innerWidth-r.right-12)>1 ||
-       Math.abs(innerHeight-r.bottom-12)>1 || style.position!=='fixed' || style.pointerEvents!=='none' ||
+       Math.abs(innerHeight-r.bottom-(innerHeight<=520?8:innerWidth<1200?88:12))>1 ||
+       (innerHeight>520 && innerWidth<1200 && r.bottom>=document.querySelector('.run-dock').getBoundingClientRect().top) || style.position!=='fixed' || style.pointerEvents!=='none' ||
        [badge,...badge.children].some(el=>el.scrollWidth>el.clientWidth || el.scrollHeight>el.clientHeight))
       throw Error('Depth badge placement or overflow at '+innerWidth+'x'+innerHeight)
     states.push([badge.querySelector('b').textContent,badge.querySelector('span').textContent])
@@ -104,7 +105,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     await ev('document.fonts.ready.then(()=>true)')
     await wait(110)
     const {data}=await send('Page.captureScreenshot',{format:'png'})
-    writeFileSync('artifacts/smoke/'+name+'.png',Buffer.from(data,'base64'))
+    writeFileSync((process.env.MANATIDE_ARTIFACTS||'artifacts')+'/smoke/'+name+'.png',Buffer.from(data,'base64'))
   }
   async function ping() {
     await until('!!document.querySelector("#shop.ready:enabled")')
@@ -143,7 +144,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   console.log('PASS gate | empty storage, public attribution and links, local sign-in')
   await until('!!navigator.serviceWorker?.controller',12000)
   await until('document.querySelector("#play").getClientRects().length && G.Sprites.sheetCount>=5')
-  assert.deepEqual(await ev('[...document.querySelectorAll(".menu nav button")].filter(b=>b.getClientRects().length).map(b=>b.id)'),['settings','credits'])
+  assert.deepEqual(await ev('[...document.querySelectorAll(".menu nav button")].filter(b=>b.getClientRects().length).map(b=>b.id)'),['leaderboards','mastery','settings','credits'])
   assert(await ev('!document.querySelector(".menu .progress, .menu .balance")'))
   await shot('menu')
   await fit()
@@ -307,7 +308,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     await screen('run')
     assert.notEqual(await ev(snapshot),before)
     // Fast-forward to each warning, leave the circle, then let the normal
-    // loop resolve impact and close the run at the end of overtime.
+    // loop resolve impact and verify overtime no longer ends the run.
     for(let i=0;i<5;i++){
       await ev('G.Game.st.time=G.Enemies.BOSS_SLOTS['+i+'].at')
       await until('G.Game.st.landing?.slot==='+i)
@@ -315,6 +316,8 @@ async function test({send,evaluate:ev,wait,origin}) {
       await until('G.Game.st.boss==='+(i+1)+' && G.EnemyMgr.list.filter(e=>e.boss && e.hp>0 && e.c.boss && e.c.rarity===5).length==='+(i+1))
     }
     await ev('G.Game.st.time=G.Enemies.BOSS_SLOTS.at(-1).at+60')
+    await until('G.Game.st.time>G.Enemies.BOSS_SLOTS.at(-1).at+60.05 && G.Game.active')
+    await ev('G.Game.player.hp=0')
     await screen('end')
     assert.deepEqual(await ev('mixerLevels()'),[75,0])
     assert.equal(await ev('G.DB.save.stats.runs'),1)
@@ -327,7 +330,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     await ev('G.Game.start(G.FIRST_PARTNER['+i+'],G.Regions.ALL['+i+'])')
     await until('G.Game.st.time>.15 && G.EnemyMgr.list.length>0')
     await shot('plane-'+i)
-    await ev('G.Game.finish()')
+    await ev('G.Game.surrender()')
     await click('#home')
   }
   await ev('G.Game.start(G.FIRST_PARTNER[0],G.Regions.ALL[0]); G.Game.st.spawn=30; G.Game.player.gold=50; G.Game.grantLevels(7)')
@@ -387,9 +390,12 @@ async function test({send,evaluate:ev,wait,origin}) {
   await ping()
   await ev(`(()=>{
     const pl=G.Game.player
-    pl.x=20*G.Chests.levelSize; pl.y=0
-    G.Chests.update(pl,G.Game.st)
-    const ch=G.Chests.active.find(site=>site.tier.roman==='IV')
+    let ch
+    for(let i=20;i<40 && !ch;i++) {
+      pl.x=i*G.Chests.levelSize; pl.y=0
+      G.Chests.update(pl,G.Game.st,true)
+      ch=G.Chests.active.find(site=>site.tier.roman==='IV' && !site.sealed)
+    }
     pl.x=ch.x; pl.y=ch.y
   })()`)
   await screen('relics')
@@ -402,7 +408,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await key('2',true);await key('2',false)
   await resolveReward()
   assert(await ev('Object.keys(G.Game.player.items).length===1 && G.Game.st.orbs===1 && G.Game.player.gold===94'))
-  await ev('G.Game.finish()')
+  await ev('G.Game.surrender()')
   await fit()
   await click('#home')
   console.log('PASS polish | combined filters, rank pips, pity, saved mixer, live gain nodes, WARD + CRIT!, motion, choice keys')
@@ -414,7 +420,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     assert.deepEqual(states,[['Lv. 1','Frontier · 0.7×'],['Lv. 2','Frontier · 0.8×'],['Lv. 1','Frontier · 0.8×'],
       ['Lv. 51','Outer Reach · 10.3×'],['Lv. 50','Outer Reach · 10.3×']],width+'x'+height+' depth')
   }
-  await ev('G.Game.finish()')
+  await ev('G.Game.surrender()')
   assert(await ev('!document.querySelector("#depth-badge").getClientRects().length'))
   await click('#home')
   console.log('PASS depth badge | outward and inward movement, live multiplier, zero overflow at all three sizes')
@@ -486,7 +492,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   await tap('.relics .grid button')
   await until('Object.keys(G.Game.player.items).length===1')
   assert.equal(await ev('G.Game.player.gold'),46)
-  await ev('G.Game.finish()')
+  await ev('G.Game.surrender()')
   await tap('#home');await screen('menu')
   console.log('PASS boss UI | portrait, mobile phase bar, named chest, rare-or-better loot and free choice')
   console.log('PASS layout | 1280x800, 390x844 and 844x390, including HUD and boss title')

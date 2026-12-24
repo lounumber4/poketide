@@ -70,7 +70,7 @@ G.Combat = (() => {
         (i-(n-1)/2)*(m.arc?m.arc/Math.max(1,n-1):m.spread||.1)
       const speed=m.speed, boom=m.kind==='boomerang'?m.radius/speed:0
       G.Projectiles.spawn({m,x:p.x,y:p.y,vx:speed*Math.cos(a+offset),vy:speed*Math.sin(a+offset),
-        hits:new Set(),boom,bsp:speed*1.1,r:m.size,life:m.life||(m.range?m.range/speed:3),pierce:boom?Infinity:m.pierce||0,color:color(m)})
+        hits:new Set(),boom,bsp:speed*1.1,r:m.size,life:m.life||(m.range?m.range/speed:3),pierce:boom?Number.MAX_SAFE_INTEGER:m.pierce||0,color:color(m)})
     }
   }
   function segment(p,q,e,width) {
@@ -166,7 +166,7 @@ G.Combat = (() => {
         G.Signatures.tick(pl,spell,m,dt,hit)
         continue
       }
-      if(m.kind==='dash' && pl.cast?.m.kind==='lunge') continue
+      if(m.kind==='dash' && (G.Game.st.puzzle || pl.cast?.m.kind==='lunge')) continue
       if(m.kind==='orbit') {
         if(spell.version!==m){
           G.Projectiles.clearOrbs(pl,m.id)
@@ -263,5 +263,6 @@ G.Combat = (() => {
       c.restore()
     }
   }
-  return {tick,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,activation,clear:()=>fields.length=0}
+  return {tick,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,activation,clear:()=>fields.length=0,
+    get fieldCount(){return fields.length}}
 })()

@@ -166,5 +166,13 @@ G.Auth = (() => {
   if(typeof window!=='undefined' && window.addEventListener) {
     window.addEventListener('online',()=>{if(current?.dirty) syncNow()})
   }
-  return {register,login,logout,restore,syncNow,scheduleSync,getSession,isSignedIn,getUser,setApiUrl}
+  function leaderboard(plane='all',metric='depth') {
+    return request('/api/leaderboard?plane='+encodeURIComponent(plane)+'&metric='+encodeURIComponent(metric)+'&limit=25',
+      'GET',null,getSession()?.token)
+  }
+  function submitRun(entry) {
+    if(!current || G.DevMode.sandbox || G.Game.st?.devSandbox) return
+    return request('/api/leaderboard','POST',entry,getSession().token)
+  }
+  return {leaderboard,submitRun,register,login,logout,restore,syncNow,scheduleSync,getSession,isSignedIn,getUser,setApiUrl}
 })()

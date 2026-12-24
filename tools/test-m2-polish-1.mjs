@@ -341,7 +341,7 @@ function fixture() {
     check(!st.hearts.length,'menu')
     start()
     heart(2,0,0)
-    game.finish()
+    game.surrender()
     check(!st.hearts.length,'settlement')
   }
   async function scene(name) {

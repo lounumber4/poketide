@@ -73,6 +73,13 @@ G.Enemy = class {
     if(!credit) return
     const pl=G.Game.player
     pl.kills++
+    const st=G.Game.st
+    G.Records.score(st,pl,this.points??(this.boss?1000:1))
+    if(this.boss) {
+      st.bossesSlain++
+      if(!this.ascended && this.slot===G.Enemies.BOSS_SLOTS.length-1) st.titanSlain=true
+      G.Records.check(st,true)
+    }
     if(!this.boss) G.Hearts.drop(this,pl,G.Game.st)
     if(pl.signature) G.Signatures.onKill(pl,this)
     pl.earnGold(this.goldDrop)
@@ -88,7 +95,7 @@ G.Enemy = class {
   shoot(a,n) {
     for(let i=0;i<n;i++) {
       const angle=a+(i-(n-1)/2)*.32
-      G.Projectiles.spawn({x:this.x,y:this.y,friendly:false,vx:440*Math.cos(angle),
+      G.Projectiles.spawn({x:this.x,y:this.y,types:this.types,friendly:false,vx:440*Math.cos(angle),
         vy:440*Math.sin(angle),r:6,life:1.07,color:G.Danger.crimson,dmg:this.damage*.8})
     }
   }
@@ -108,8 +115,8 @@ G.Enemy = class {
         G.FX.hostile.ring(x,y,8,110,'#8bf7c6',.55)
         break
       case 'tank': this.shield=2; break
-      case 'beamer': G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y}); break
-      case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage); break
+      case 'beamer': G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y,types:this.types}); break
+      case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage,null,1.3,this.types); break
     }
   }
   update(dt,pl) {
@@ -137,7 +144,7 @@ G.Enemy = class {
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
     // Scale the final steering velocity, including ranged backsteps and boss
     // pursuit. Impulses and timed attacks keep their original paths and clocks.
-    speed*=G.DevMode.values.enemySpeed
+    speed=G.U.clamp(speed,-480,480)*G.DevMode.values.enemySpeed
     if(this.root || this.stun || this.wind>0) speed=0
     const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
     if(!this.wind && !this.rush && !this.march && (this.cool-=castDt)<=0 && !this.attacking && !this.exposed && d<(this.signature?390:320)){

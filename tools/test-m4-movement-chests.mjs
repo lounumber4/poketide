@@ -255,7 +255,7 @@ function scenarios() {
       pl=start()
       pl.x=tier.from+step
       frames(1)
-      const site=chests.active.find(ch=>ch.tier===tier)
+      const site=chests.active.find(ch=>ch.tier===tier && !ch.sealed)
       Object.assign(pl,{x:site.x,y:site.y,gold:cost,hp:10})
       pl.S.choices=1
       // Rebates carry fractions from earlier drops without inheriting gold bonuses.

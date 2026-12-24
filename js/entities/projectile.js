@@ -22,7 +22,7 @@ G.Projectiles = (() => {
   /* Create an owner-anchored orb for its active move group. */
   function spawnOrb(o) {
     return spawn(Object.assign({
-      orb: true, life: Infinity, pierce: Infinity, hitLog: new WeakMap()
+      orb: true, life: Number.MAX_SAFE_INTEGER, pierce: Number.MAX_SAFE_INTEGER, hitLog: new WeakMap()
     }, o));
   }
 

@@ -18,7 +18,7 @@ G.Tactics=(()=>{
         e.pulse=snare?4.6:.48
         if(fields.length>=7 || G.Game.st.landing) break
         const at=snare?p:e
-        fields.push({x:at.x,y:at.y,snare,r:snare?58:22,age:0,wind:snare?.94:.48,
+        fields.push({x:at.x,y:at.y,types:e.types,snare,r:snare?58:22,age:0,wind:snare?.94:.48,
           life:snare?1.12:1.75,dmg:e.damage*.55})
         break
       }
@@ -31,7 +31,9 @@ G.Tactics=(()=>{
       f.age+=dt
       if(f.age>=f.life) {st.enemyFields.splice(i,1);continue}
       if(f.age<f.wind || f.hit || G.U.dist2(f.x,f.y,pl.x,pl.y)>f.r**2) continue
-      if(f.snare) pl.chill=Math.max(pl.chill,1.35)
+      if(f.snare) {
+        if(!G.Wilderness.protected(pl,f)) pl.chill=Math.max(pl.chill,1.35)
+      }
       else pl.hurt(f.dmg,null,f)
       f.hit=true
     }

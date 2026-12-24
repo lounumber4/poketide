@@ -88,7 +88,9 @@ G.Chests = (() => {
   }
   function chest(x,y) {
     const dist=Math.hypot(x,y)
-    return {x,y,dist,tier:zoneForDistance(dist),opened:false,cooldown:0,remind:0}
+    const sealed=G.Realm.isWilderness(depthLevel(dist)) && G.U.hash(x,y,seed+71)<.4
+    const kind=Math.floor(G.U.hash(x,y,seed+72)*3)
+    return {x,y,dist,tier:zoneForDistance(dist),sealed,kind,opened:false,cooldown:0,remind:0}
   }
   // Keep one byte per sector in sparse 16x16 pages. Zero is unseen, 1..24
   // replay the original candidate, and 255 means blocked or already claimed.
@@ -195,10 +197,11 @@ G.Chests = (() => {
     G.Audio.compass()
   }
   function canOpen(ch,pl,st) {
-    return !G.BossEncounter.locked(st) && active.includes(ch) && st.time>=ch.cooldown &&
+    return !G.BossEncounter.locked(st) && active.includes(ch) && !ch.opened && st.time>=ch.cooldown &&
+      (!ch.sealed || G.Realm.isWilderness(depthLevel(Math.hypot(pl.x,pl.y)))) &&
       distance(ch,pl)<=reach && pl.gold>=price(pl,st)
   }
-  function update(pl,st) {
+  function update(pl,st,moving=false) {
     const dist=Math.hypot(pl.x,pl.y),zone=zoneForDistance(dist)
     if(zone.from>currentZone.from && st.time>=nextCallout) {
       const loot=lootLabel(scaleForDistance(dist))
@@ -227,16 +230,22 @@ G.Chests = (() => {
       return
     }
     pingUntil=0
+    if(ch.sealed) {
+      if(!moving && pl.cast?.m.kind!=='lunge') G.Wilderness.open(ch,pl,st)
+      return
+    }
     G.FX.sparks(ch.x,ch.y-18,ch.tier.color,22,260)
     G.FX.ring(ch.x,ch.y,12,85,ch.tier.color,.55,4)
     G.UI.shop(false,ch)
   }
   function claim(ch,pl,st) {
-    if(!canOpen(ch,pl,st)) return false
+    if(!canOpen(ch,pl,st) || (ch.sealed &&
+       (st.puzzle?.ch!==ch || st.puzzle.step!==st.puzzle.code.length))) return false
     pl.gold-=price(pl,st)
     st.orbs++
     G.Eco.count('orbsOpened')
     ch.opened=true
+    G.Wilderness.drop(ch,st)
     if(!frontier.includes(ch)) {
       const i=Math.round(ch.x/size),j=Math.round(ch.y/size)
       page(i,j)[offset(i,j)]=unavailable
@@ -246,7 +255,7 @@ G.Chests = (() => {
     if(bonusHeal) pl.heal(pl.maxHp*bonusHeal)
     pl.xp+=pl.need*bonusXpPct
     // Fixed rebates share the income rate and carry, but ignore gold bonuses.
-    if(bonusGold) pl.earnGold(bonusGold,1)
+    if(bonusGold) pl.earnGold(bonusGold*G.Spawner.scale(ch.dist).reward,1)
     populate(pl)
     return true
   }
@@ -308,7 +317,7 @@ G.Chests = (() => {
     const camera=c.getTransform()
     for(const ch of active) {
       if(Math.abs(ch.x-pl.x)>c.canvas.width/2+110 || Math.abs(ch.y-pl.y)>c.canvas.height/2+110) continue
-      const {tier}=ch,col=tier.color,rank=tier.boost
+      const {tier}=ch,col=ch.sealed?'#7cfff5':tier.color,rank=tier.boost
       const pulse=Math.sin(t*(ch===pinged?9:3.5)),radius=51+rank*6+pulse*3
       c.save()
       c.translate(ch.x,ch.y)
@@ -342,17 +351,29 @@ G.Chests = (() => {
       }
       c.translate(0,-4+Math.round(2*pulse))
       sprite(c,tier)
+      if(ch.sealed) {
+        c.save()
+        c.translate(0,-18)
+        c.rotate(Math.PI/4)
+        c.shadowBlur=10;c.shadowColor=c.strokeStyle=col
+        c.lineWidth=3;c.strokeRect(-22,-22,44,44)
+        c.fillStyle='#171428';c.fillRect(-10,-10,20,20)
+        c.strokeRect(-10,-10,20,20)
+        c.fillStyle=col;c.fillRect(-4,-4,8,8)
+        c.restore()
+      }
       if(locked && ch.lockUntil>time)
         label(c,'Locked · Defeat boss',24+15*scale,'#ffb37a',scale)
-      else if((ready || ch===pinged || distance(ch,pl)<260) &&
+      else if(!G.Game.st.puzzle && (ready || ch===pinged || distance(ch,pl)<260) &&
           visible(ch.x+camera.e,ch.y+camera.f,c.canvas.width,c.canvas.height))
-        label(c,'Tier '+tier.roman+' · '+(locked?'Locked':ready?'Open':cost),-45-13*scale,ready?col:'#aba3af',scale)
+        label(c,(ch.sealed?'Puzzle':'Tier '+tier.roman)+' · '+(locked?'Locked':ready?(ch.sealed?'Stop to solve':'Open'):cost),
+          (ch.sealed?-57:-45)-13*scale,ready?col:'#aba3af',scale)
       c.restore()
     }
   }
 
   function indicator(c,ch,a,d,bright,pulse) {
-    const col=ch.tier.color
+    const col=ch.sealed?'#7cfff5':ch.tier.color
     c.save()
     c.rotate(a)
     c.translate(37,0)
@@ -373,7 +394,7 @@ G.Chests = (() => {
     c.translate(-10,-1); c.scale(.41,.41); sprite(c,ch.tier)
     c.restore()
     c.textAlign='center'; c.font='700 16px Pixel'
-    c.fillStyle=col; c.fillText(ch.tier.roman,11,-3)
+    c.fillStyle=col; c.fillText(ch.sealed?'◈':ch.tier.roman,11,-3)
     c.fillStyle='#fff6da'; c.font='700 14px Pixel'; c.fillText(units(d),0,15)
   }
   function drawCompass(c,camX,camY,w,h,pl,cost,time) {

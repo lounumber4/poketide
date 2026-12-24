@@ -1,25 +1,33 @@
 // Shared encounter rules. All timers belong to the current run or a single boss.
 G.BossEncounter = (() => {
   const tau=Math.PI*2
-  const dueAt=(st,i)=>st.bossTimes?.[i]??G.Enemies.BOSS_SLOTS[i]?.at
-  const lastAt=st=>dueAt(st,G.Enemies.BOSS_SLOTS.length-1)
+  const slots=G.Enemies.BOSS_SLOTS, cadence=90
+  const lastAt=st=>st.bossTimes?.at(-1)??slots.at(-1).at
+  function dueAt(st,i) {
+    if(i<slots.length) return st.bossTimes?.[i]??slots[i].at
+    const anchor=st.endlessClock
+    return (anchor?.time??lastAt(st))+(i-(anchor?.index??slots.length-1))*cadence/(anchor?.rate??1)
+  }
   // A committed landing and every living boss share one reward lock.
-  const locked=st=>!!st.landing || G.EnemyMgr.list.some(e=>e.boss&&!e.dead)
-  // Move only future warnings. A committed landing and the final grace
-  // minute run on the ordinary simulation clock even when the rate changes.
+  const locked=st=>!!st.landing || !!st.echo || G.EnemyMgr.list.some(e=>e.boss&&!e.dead)
+  // Keep a single anchor for the infinite schedule. Committed landings
+  // always use real simulation seconds, including the second of a pair.
   function retime(st,oldRate,rate) {
-    if(oldRate===rate || st.boss===G.Enemies.BOSS_SLOTS.length) return
-    st.bossTimes=G.Enemies.BOSS_SLOTS.map((_,i)=>{
+    if(oldRate===rate) return
+    const index=Math.max(slots.length,st.boss)
+    const time=st.time+Math.max(0,dueAt(st,index)-st.time)*oldRate/rate
+    st.bossTimes=slots.map((_,i)=>{
       const due=dueAt(st,i)
       return i<st.boss?due:st.time+Math.max(0,due-st.time)*oldRate/rate
     })
+    st.endlessClock={index,time,rate}
   }
   function spawnStep(st,dt) {
     const due=dueAt(st,st.boss)
     if(st.time+1e-9>=due || locked(st)) {
       st.lastBossTime=st.time
     }
-    // The final minute also has the densest underlying wave.
+    // Thin the crowd during late boss fights.
     const pace=st.time+1e-9>=lastAt(st) ? .30 : .32
     st.spawnPace=st.lastBossTime==null?1:G.U.lerp(pace,1,G.U.clamp((st.time-st.lastBossTime)/5,0,1))
     // nextFlank is an absolute game time. Postpone only its unelapsed
@@ -169,7 +177,7 @@ G.BossEncounter = (() => {
   // Only stamped shapes affect the ground, and only for this recovery.
   const terrainColors={ice:'#c5faff',flood:'#4ccfff',briar:'#84dc6b',fissure:'#ffc066'}
   function terrain(e,p,dt) {
-    if(!e.exposed || !e.figure) return
+    if(!e.exposed || !e.figure || G.Wilderness.guards(e)) return
     for(const f of e.figure.marks) {
       if(!covers(f,p)) continue
       if(f.effect==='ice') {
@@ -200,5 +208,5 @@ G.BossEncounter = (() => {
       c.restore()
     }
   }
-  return {dueAt,lastAt,locked,retime,spawnStep,retreat,cast,terrain,terrainArt,figures,covers}
+  return {cadence,dueAt,lastAt,locked,retime,spawnStep,retreat,cast,terrain,terrainArt,figures,covers}
 })()

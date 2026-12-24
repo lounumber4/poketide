@@ -121,6 +121,7 @@ G.Routes = (()=>{
     return blocks
   }
   function open(site) {
+    if(arenas.length>=32) arenas.shift()
     arenas.push({x:site.x,y:site.y,r:site.r+118})
   }
 

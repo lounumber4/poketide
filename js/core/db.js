@@ -3,7 +3,7 @@ G.DB = (() => {
   const defaults=()=>({
     owned:[],foil:[],shards:120,levels:{},itemsUnlocked:{},archive:[],best:{},
     bestDepthByPlane:{plains:0,tides:0,bog:0,peaks:0,wilds:0},
-    stats:{},pity:{},claimed:[],
+    stats:{},pity:{},claimed:[],mastery:{},achievements:{},localRecords:{},onboardingSeen:false,
     settings:{sound:true,reduceMotion:false,sfxVolume:.75,musicVolume:.45,effectOpacity:.8}
   })
   const object=v=>v && typeof v==='object' && !Array.isArray(v)
@@ -11,8 +11,9 @@ G.DB = (() => {
     const base=defaults()
     for(const k of ['owned','foil','archive','claimed'])
       if(!Array.isArray(target[k])) target[k]=[]
-    for(const k of ['levels','itemsUnlocked','best','stats','pity','bestDepthByPlane','settings'])
+    for(const k of ['levels','itemsUnlocked','best','stats','pity','bestDepthByPlane','settings','mastery','achievements','localRecords'])
       if(!object(target[k])) target[k]={}
+    target.onboardingSeen=target.onboardingSeen===true
     if(!Number.isFinite(target.shards)) target.shards=base.shards
     // Old saves also store earned levels, so a change in units per level preserves unlocks.
     for(const id of Object.keys(base.bestDepthByPlane)) {
@@ -34,7 +35,8 @@ G.DB = (() => {
   function hasProgress(obj) {
     if(!object(obj)) return false
     const base=defaults()
-    return (obj.shards??base.shards)!==base.shards ||
+    return obj.onboardingSeen===true || ['mastery','achievements','localRecords'].some(k=>Object.keys(obj[k]||{}).length) ||
+      (obj.shards??base.shards)!==base.shards ||
       ['owned','foil','archive','claimed'].some(k=>obj[k]?.length>0) ||
       ['levels','itemsUnlocked','best','bestDepthByPlane','stats','pity'].some(k=>
         Object.values(obj[k]||{}).some(v=>v>0)) ||

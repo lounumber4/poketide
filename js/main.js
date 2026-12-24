@@ -19,6 +19,8 @@ G.UI = (() => {
     sanctum:'M2 9L12 3L22 9ZM5 12V18M12 12V18M19 12V18M2 21H22',
     missions:'M5 22V3L19 6L15 10L19 15L5 12',
     settings:'M3 6H9M13 6H21M9 4V8H13V4ZM3 17H14M18 17H21M14 15V19H18V15Z',
+    leaderboards:'M8 20H2V11H8M8 20V4H16V20ZM16 14H22V20H16',
+    mastery:'M3 6L8 11L12 4L16 11L21 6L18 17H6ZM6 20H18',
     skull:'M8 2H16L20 5L21 10L19 13V16L16 17V21H14V18H13V22H11V18H10V21H8V17L5 16V13L3 10L4 5Z'+
       'M6 9L11 11L10 13H7L6 12ZM18 9L13 11L14 13H17L18 12ZM12 13L10.5 16H13.5ZM12 4L10.5 6L12 8L13.5 6Z',
     credits:'M12 2L21 5V11Q21 17 12 22Q3 17 3 11V5ZM12 8V8.2M12 12V16',
@@ -170,6 +172,8 @@ G.UI = (() => {
       menu()
     }
   }
+  const records=G.RecordsUI({element,button,page,color,portrait,menu})
+  const runUI=G.RunUI({element,button,hud})
   function menu() {
     if(game.st) game.st.hearts.length=0
     if(G.DevMode.sandbox && !G.DevMode.enabled) return location.reload()
@@ -192,9 +196,10 @@ G.UI = (() => {
     const actions=element('div',p,null,'menu-actions')
     button(actions,'Begin a run',pick,'play','primary')
     const nav=element('nav',actions)
-    for(const [id,fn] of Object.entries({best,summon,sanctum,missions,settings})){
-      const entry=button(nav,G.L(id),fn,id)
-      entry.hidden=id!=='settings'
+    const {leaderboards,mastery}=records
+    for(const [id,fn] of Object.entries({best,summon,sanctum,missions,leaderboards,mastery,settings})){
+      const entry=button(nav,['leaderboards','mastery'].includes(id)?capitalize(id):G.L(id),fn,id)
+      entry.hidden=!['leaderboards','mastery','settings'].includes(id)
       entry.disabled=entry.hidden // Gamepad navigation cycles through enabled buttons.
       icon(entry,id)
     }
@@ -299,7 +304,7 @@ G.UI = (() => {
   }
   function planes(id) {
     const p=page('planes',G.L('plane'),()=>pick(G.STARTERS.find(c=>c.dex===id)))
-    element('p',p,G.getCreature(id).name+' · Survive the final wave at 15 minutes.')
+    element('p',p,G.getCreature(id).name+' · Endless waves until you fall.')
     const grid=element('div',p,null,'grid')
     G.Regions.ALL.forEach((plane,i)=>{
       const b=button(grid,null,()=>{
@@ -550,8 +555,13 @@ G.UI = (() => {
   function settings() {
     const p=page('options',G.L('settings'))
     controls(p)
-    element('p',p,G.L('hint')+' Press a numbered key to choose a card and Esc to pause.')
-    element('small',p,'ManaTide 0.2.1 · Cloud saves · English')
+    element('p',p,G.L('hint')+' Use 1–5 for wards during combat or a numbered key to choose a card. Esc pauses or cancels a puzzle.')
+    const tips=button(p,'Replay tips',()=>{
+      save.onboardingSeen=false
+      G.DB.commit()
+      tips.textContent='Tips on next run'
+    },'replay-tips')
+    element('small',p,'ManaTide 3.0 · Cloud saves · English')
     button(p,G.L('credits'),()=>credits.showModal(),'credits')
   }
   function muteIcon(b) {
@@ -641,6 +651,7 @@ G.UI = (() => {
     moves.setAttribute('aria-expanded','false')
     icon(moves,'branch')
     element('kbd',moves,'T')
+    runUI.mount()
     game.active=true
     updateHud()
   }
@@ -649,6 +660,7 @@ G.UI = (() => {
       $('#moves')?.getBoundingClientRect().bottom||0)
   }
   function moveTree() {
+    if(game.st?.puzzle) return
     if(screen==='moves') return $('#move-tree')?.close()
     if(!game.active || screen!=='run') return
     const toggle=$('#moves')
@@ -746,6 +758,7 @@ G.UI = (() => {
       focus.exposed?(phone?'EXPOSED +50%':'EXPOSED  +50% DAMAGE'):focus.figure?.name.toUpperCase()||''
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
+      focus.ascended?'ASCENDED · '+(focus.wave-G.Enemies.BOSS_SLOTS.length):
       focus.phase===2?(phone?'PHASE II':'PHASE II · FRENZY'):'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
     const numbers=phone && !site?Math.ceil(focus.hp)+' / '+Math.ceil(focus.maxHp):''
@@ -821,6 +834,7 @@ G.UI = (() => {
     if(orb.textContent!==text) orb.textContent=text
     orb.classList.toggle('ready',ready)
     bossHud()
+    runUI.update(game.st)
   }
   function weaponName(p) {
     const m=p.moves[0]
@@ -853,6 +867,7 @@ G.UI = (() => {
     element('div',build,G.Moves.slots.map(k=>k+(p.moves.some(m=>G.Moves.slot(m)===k)?' ✓':' ○')).join('  ·  '))
   }
   function pause() {
+    G.Wilderness.cancel()
     const panel=page('paused',G.L('pause'),null)
     const pl=game.player,{plane,time}=game.st
     element('p',panel,[plane.name,G.U.mmss(time),pl.kills+' foes',pl.gold+' Soul Orbs'].join('  ·  '))
@@ -887,13 +902,19 @@ G.UI = (() => {
     element('small',details,'Relics'+(pl.ultimate?' · '+Object.keys(pl.items).length+'/4':''))
     element('span',details,Object.entries(pl.items).map(([id,n])=>G.Items.BY[id].name+' ×'+n).join('  /  ')||'None yet')
     controls(columns)
-    button(panel,'End run',()=>game.finish(),'retire')
+    button(panel,'Surrender · 0 HP',()=>game.surrender(),'retire')
   }
   function shortcut(b) {
     const n=b.parentNode.childElementCount
     if(n<=9) element('kbd',b,n)
   }
   window.addEventListener('keydown',e=>{
+    if(game.active && screen==='run' && /^[1-5]$/.test(e.key) && !e.repeat &&
+       !e.ctrlKey && !e.altKey && !e.metaKey && !document.querySelector('dialog[open]') &&
+       !e.target.matches?.('input,textarea,[contenteditable]')) {
+      G.Wilderness.use(G.Wilderness.colors[Number(e.key)-1].id)
+      return
+    }
     if(e.code==='KeyT' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
        !e.target.matches?.('input,textarea,[contenteditable]') && !credits.open) {
       if(screen==='moves') $('#move-tree')?.close()
@@ -972,7 +993,7 @@ G.UI = (() => {
   function shop(free,chest,evolution) {
     const pl=game.player,st=game.st
     if(!game.active || G.BossEncounter.locked(st) || (!free && !G.Chests.canOpen(chest,pl,st))) return
-    const tier=free?{name:'Boss Relic Chest',boost:2,minTier:2,extraChoices:0}:chest.tier
+    const tier=free?{name:'Boss Relic Chest',boost:st.highestEndlessWave?3:2,minTier:2,extraChoices:0}:chest.tier
     const panel=page('relics',tier.name,null)
     if(free) {
       main.classList.add('boss-loot')
@@ -1005,14 +1026,14 @@ G.UI = (() => {
       if(tier.bonusHeal) {
         const perks='Restore '+Math.round(tier.bonusHeal*100)+'% max HP · +'+Math.round(tier.bonusXpPct*100)+'% level XP'
         const line=element('span',details,perks,'chest-perks')
-        if(tier.bonusGold) element('span',line,pl.goldPayout(tier.bonusGold,1).coins+' Soul Orb rebate','chest-rebate')
+        if(tier.bonusGold) element('span',line,pl.goldPayout(tier.bonusGold*G.Spawner.scale(chest.dist).reward,1).coins+' Soul Orb rebate','chest-rebate')
       }
     }
     buildStrip(panel,pl)
     const grid=element('div',panel,null,'grid')
     if(!free && !choices.length) element('p',panel,'No relics available at this tier. Your Soul Orbs are safe.')
     if(free && !choices.length) {
-      const reward=100
+      const reward=100*G.Spawner.scale(Math.hypot(pl.x,pl.y)).bossGoldMult
       card(button(grid,null,()=>{
         if(!panel.isConnected || G.BossEncounter.locked(st)) return
         pl.earnGold(reward);resume()
@@ -1034,21 +1055,14 @@ G.UI = (() => {
       resume()
     })
   }
-  function end(win,reward) {
-    const p=page('end',G.L(win?'win':'over'),null)
-    portrait(p,game.player.creature)
-    element('strong',p,game.player.creature.name+'  ·  Lv '+game.player.level)
-    element('p',p,game.st.plane.name+' · Peak Depth Lv. '+game.st.peakDepth+' · '+G.U.mmss(game.st.time)+' · '+game.player.kills+' defeated')
-    element('p',p,'+ '+reward+' Mana Shards'+(game.st.devSandbox?' · Not saved':''),'gold balance')
-    button(p,'Main menu',menu,'home','primary')
-  }
   function escape() {
+    if(game.active && G.Wilderness.cancel()) return
     if(game.active) pause()
     else if(screen==='paused') resume()
     else $('#back')?.click()
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
-  return {auth,menu,pause,resume,escape,level,shop,end,animate,hud:updateHud,hudBottom,
+  return {auth,menu,pause,resume,escape,level,shop,end:records.end,animate,hud:updateHud,hudBottom,
     dockBounds:()=>$('.run-dock').getBoundingClientRect(),
     depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
 })()

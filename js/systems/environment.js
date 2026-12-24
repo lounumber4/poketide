@@ -28,7 +28,7 @@ G.Environment=(()=>{
     return G.Routes.water(p.x,p.y,G.Routes.tide(G.Game.st.time))
   }
   function speed(p) {
-    if(G.Game.st.landing) return 1
+    if(G.Game.st.landing || G.Wilderness.guards({planeHazard:true})) return 1
     const zone=plane.id==='tides'?water(p):null
     let factor=zone==='deep'?.56:zone==='shallow'?.8:1
     for(const t of traps) if(t.armed && t.slow && inside(t,p)) factor=Math.min(factor,t.slow)
@@ -227,7 +227,7 @@ G.Environment=(()=>{
               p.vx+=u*245;p.vy+=v*245
             }
             if(t.type==='briars') p.chill=1.2
-            if(t.type==='mire') {p.venom=1.6;p.venomRate=2;p.bossVenom=false}
+            if(t.type==='mire') {p.venom=1.6;p.venomRate=2;p.bossVenom=false;p.venomTypes=[t.key]}
           }
           t.next=t.type==='scald'?t.wind+.86:t.life
           G.FX.impact.ring(t.x,t.y,6,t.r,G.Danger.violet,.28,4)
@@ -237,6 +237,7 @@ G.Environment=(()=>{
           if(!t.solid) t.slow=.55
         }
       }
+      if(G.Wilderness.guards(t) && (t.type==='sapling' || t.type==='whirlpool' || t.type==='eddy')) continue
       if(t.type==='sapling') {
         if(t.age<t.life-.85) wake(t,p,102)
         continue
@@ -251,7 +252,7 @@ G.Environment=(()=>{
       const hit=p.hurt(7,null,t)
       if(hit && t.type==='thorn') p.chill=1.1
       if(hit && t.type==='spores') {
-        p.venom=1.6;p.venomRate=2;p.bossVenom=false
+        p.venom=1.6;p.venomRate=2;p.bossVenom=false;p.venomTypes=[t.key]
       }
     }
   }

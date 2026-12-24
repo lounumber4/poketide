@@ -125,6 +125,7 @@ G.Player = class {
     return gain
   }
   hurt(n,source,origin=source) {
+    if(G.Wilderness.protected(this,origin)) return false
     if(this.invuln>0 || this.dead) return false
     if(G.Signatures.block(this)) return false
     if(Math.random()<this.S.dodge) {
@@ -162,6 +163,7 @@ G.Player = class {
   }
   // Like venom, attrition cannot kill or grant protection against a real hit.
   sandTick(n) {
+    if(G.Wilderness.protected(this,{key:'w'})) return
     if(this.invuln>0 || this.dead || this.hp<=1) return
     const before=this.hp
     this.hp=Math.max(1,this.hp-n*G.Stats.taken(this.S))
@@ -188,7 +190,8 @@ G.Player = class {
     if(this.venom>0){
       this.venom=Math.max(0,this.venom-dt)
       const before=this.hp
-      this.hp=Math.max(1,this.hp-this.venomRate*dt*(this.bossVenom?bossDamage():1))
+      if(!G.Wilderness.protected(this,{types:this.venomTypes}))
+        this.hp=Math.max(1,this.hp-this.venomRate*dt*(this.bossVenom?bossDamage():1))
       G.FX.damage(this,before-this.hp)
     }
     this.invuln=Math.max(0,this.invuln-dt)
@@ -198,7 +201,7 @@ G.Player = class {
     const x=this.x,y=this.y
     if(this.creature.signature) G.Signatures.step(this,dt,dx,dy)
     this.bumpTime=Math.max(0,this.bumpTime-dt)
-    if(this.cast?.m.kind!=='lunge') {
+    if(!G.Game.st.puzzle && this.cast?.m.kind!=='lunge') {
       const blocked=G.World.move(this,(step*dx+this.vx+(terrain?.x??0))*dt,
         (step*dy+this.vy+(terrain?.y??0))*dt,dx||dy)
       if(blocked && !this.bumpTime && (dx||dy) && (this.x-x)*dx+(this.y-y)*dy<step*dt*.15) {

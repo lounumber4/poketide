@@ -118,7 +118,7 @@ function rules() {
     check(!game.st.bankedXp && !game.st.grants && !p.xp && p.level===1,'fresh run')
   }
   // Stagger the last two deaths. Neither a ready chest nor a grant may
-  // stall the surviving boss, and victory must preserve the bank choices.
+  // stall the surviving boss, and the clear milestone must preserve the bank choices.
   const st=game.st
   Object.assign(st,{time:G.BossEncounter.lastAt(st)+6,boss:5})
   const older=addBoss(3),final=addBoss(4)
@@ -129,14 +129,14 @@ function rules() {
   check(st.time>G.BossEncounter.lastAt(st)+8 && st.rewards.length===1 && st.bankedXp===12*1.3 && UI.screen==='run','overlap')
   Object.assign(final,{burn:1,scorch:3,hp:1,dot:0})
   tick(1/60)
-  check(st.victory && UI.screen==='levelup' && p.level===2 && p.xp===12*1.3,'victory grant')
+  check(st.firstClear && !st.over && UI.screen==='levelup' && p.level===2 && p.xp===12*1.3,'the clear milestone grant')
   document.querySelector('.choice').click()
   tick()
-  check(UI.screen==='levelup' && p.level===3 && p.xp===12*1.3-11,'victory bank')
+  check(UI.screen==='levelup' && p.level===3 && p.xp===12*1.3-11,'the clear milestone bank')
   document.querySelector('.choice').click()
   tick()
   check(UI.screen==='relics' && st.slain===older.c.name,'deferred chest')
-  game.finish()
+  game.surrender()
 }
 
 // Hold a seeded, walkable chest site while the actual sprite sheets decode.
@@ -242,7 +242,7 @@ function finishQueue() {
   const items=()=>Object.values(p.items).reduce((a,b)=>a+b,0),before=items()
   choose()
   if(items()!==before+1 || !game.active) throw Error('Boss chest claim')
-  game.finish()
+  game.surrender()
 }
 
 await browser(async({evaluate:ev,send,wait,api})=>{
@@ -296,7 +296,7 @@ await browser(async({evaluate:ev,send,wait,api})=>{
     G.DevMode.paused && G.DevMode.values.contactDamage===1.25 && G.Game.st.bankedXp===130`))
   await run(layout,true)
   await capture('desktop-dev-mode')
-  await ev("document.querySelector('#dev-close').click();G.Game.finish();G.Auth.syncNow()")
+  await ev("document.querySelector('#dev-close').click();G.Game.surrender();G.Auth.syncNow()")
   await wait(850)
   assert.deepEqual(await saves(),before)
   assert.equal(api.calls.length,calls)
