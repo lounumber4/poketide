@@ -5,7 +5,7 @@ const bossDamage=()=>.9*G.DevMode.values.bossDamage
 
 G.Player = class {
   constructor(dex,plane) {
-    const perks=G.Upgrades.perks(G.DB.save.levels)
+    const perks=G.Upgrades.perks({})
     Object.assign(this,{x:0,y:0,r:12,hp:0,maxHp:0,invuln:0,hitFlash:0,level:1,xp:0,need:7,
       gold:0,earned:0,kills:0,dmgDealt:0,statsVer:0,armorK:1,items:{},buffs:[],bank:0,
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,

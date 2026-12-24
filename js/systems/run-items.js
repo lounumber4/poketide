@@ -27,16 +27,17 @@ G.RunItems = (() => {
     return Object.keys(pl.items).length<(reserved?3:4)
   }
 
-  function pool(pl, save) {
+  // Use the fresh-account pool regardless of legacy archive exclusions or purchases.
+  function pool(pl) {
     const own=(pl.creature?.relics||[]).map(r=>G.Items.BY[r.id])
-    return G.Items.LIST.concat(own).filter(it => unlocked(save, it) && !archived(save, it.id) && canAdd(pl,it) &&
+    return G.Items.LIST.concat(own).filter(it => !it.locked && canAdd(pl,it) &&
       !(pl.creature?.signature && it.hook==='unripe'));
   }
 
   function roll(pl, n, opts = {}) {
-    const save = opts.save !== undefined ? opts.save : G.DB.save, rng = opts.rng || Math.random;
+    const rng = opts.rng || Math.random;
     // Only relax the ceiling when the entire starter pool is exhausted.
-    const available = pool(pl, save).filter(it => R.indexOf(it.rarity) >= (opts.minTier ?? 0));
+    const available = pool(pl).filter(it => R.indexOf(it.rarity) >= (opts.minTier ?? 0));
     const capped = available.filter(it => R.indexOf(it.rarity) <= (opts.maxTier ?? R.length - 1));
     const ranks = R.map(() => []), out = [];
     for (const it of capped.length ? capped : available) {
