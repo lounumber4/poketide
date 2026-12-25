@@ -1,5 +1,6 @@
 G.Combat = (() => {
   const fields=[], TAU=Math.PI*2
+  const rushDuration=1/3, rushGrace=.04, rushRecovery=.1
   const near=(p,r)=>G.EnemyMgr.queryCircle(p.x,p.y,r)
   const nearest=(p,r=430)=>G.Projectiles.nearest(G.EnemyMgr.list,p.x,p.y,r)
   const angle=(p,q)=>Math.atan2(q.y-p.y,q.x-p.x)
@@ -80,7 +81,39 @@ G.Combat = (() => {
     const u=G.U.clamp(((e.x-p.x)*dx+(e.y-p.y)*dy)/(dx*dx+dy*dy||1),0,1)
     return Math.hypot(p.x+u*dx-e.x,p.y+u*dy-e.y)<=e.r+width/2
   }
-  function cast(pl,m,target) {
+  function sweepRush(pl,from) {
+    const {m,dx,dy,hits}=pl.rush
+    for(const e of G.EnemyMgr.list) {
+      if(e.dead || e.submerged || hits.has(e) || !segment(from,pl,e,m.width)) continue
+      hits.add(e)
+      // Keep the true impact bearing for shields. Only the impulse follows
+      // the charge, splitting enemies on the centerline to either side.
+      const offset=(e.y-pl.y)*dx-(e.x-pl.x)*dy
+      const side=.35*(Math.sign(offset) || (hits.size%2?1:-1))
+      const push={x:dx-side*dy,y:dy+side*dx}
+      // At the normal exp(-6t) drag this travels about m.knock pixels.
+      const knock=m.knock||0
+      hit(pl,e,{...m,push,knock:e.boss?Math.min(knock,60):knock*6})
+    }
+  }
+  function stepRush(pl,dt,slow,vx,vy) {
+    const rush=pl.rush, time=Math.min(dt,rush.left)
+    const speed=rush.m.radius/rushDuration
+    const steps=Math.max(1,Math.ceil((speed+Math.hypot(vx,vy))*time/4))
+    const slice=time/steps
+    pl.invuln=Math.max(pl.invuln,rushGrace)
+    for(let i=0;i<steps;i++) {
+      const from={x:pl.x,y:pl.y}
+      const rate=speed*Math.min(slow,G.Environment.speed(pl))
+      const blocked=G.World.move(pl,(rush.dx*rate+vx)*slice,(rush.dy*rate+vy)*slice)
+      sweepRush(pl,from)
+      if(blocked) {pl.rush=null;return}
+    }
+    rush.left-=time
+    if(rush.left<1e-9) pl.rush=null
+  }
+  function cast(pl,spell,m,target) {
+    m=activation(m)
     const a=target?angle(pl,target):0,r=m.radius,col=color(m)
     const weapon=G.FX.weapon(main(m))
     G.FX.castRing(pl.x,pl.y,col)
@@ -89,16 +122,17 @@ G.Combat = (() => {
       case 'projectile': case 'boomerang': case 'nova': case 'cone':
         shoot(pl,m,a)
         break
-      case 'beam': case 'dash': {
-        const q={x:pl.x,y:pl.y}
-        for(let i=0;i<r;i+=5){
-          const x=pl.x+Math.min(i+5,r)*Math.cos(a),y=pl.y+Math.min(i+5,r)*Math.sin(a)
-          if(m.kind==='dash' && !pl.hover && !G.World.floor(x,y)) break
-          q.x=x; q.y=y
-        }
+      case 'dash':
+        pl.rush={m,x:pl.x,y:pl.y,dx:Math.cos(a),dy:Math.sin(a),left:rushDuration,hits:new Set()}
+        // Use simulation time for the gap, independent of attack speed.
+        pl.rushReady=G.Game.st.time+rushDuration+rushRecovery
+        pl.invuln=Math.max(pl.invuln,rushGrace)
+        sweepRush(pl,pl)
+        break
+      case 'beam': {
+        const q={x:pl.x+r*Math.cos(a),y:pl.y+r*Math.sin(a)}
         weapon.line(pl.x,pl.y-16,q.x,q.y-16,col,m.width)
         for(const e of near(pl,r+m.width)) if(segment(pl,q,e,m.width)) hit(pl,e,m)
-        if(m.kind==='dash') {pl.x=q.x; pl.y=q.y; pl.invuln=Math.max(pl.invuln,.28)}
         break
       }
       case 'chain': {
@@ -135,6 +169,8 @@ G.Combat = (() => {
         break
       }
     }
+    spell.t=m.cd
+    if(!pl.anim.busy()) pl.anim.play('Attack')
   }
   function danger(x,y,r,dmg,origin) {fields.push({x,y,r,dmg,origin,wind:.85,life:.85,age:0})}
   function tickFields(pl,dt,attackDt) {
@@ -166,6 +202,7 @@ G.Combat = (() => {
     // Time already spent winding up is preserved on every shoreline crossing.
     const attackDt=dt*(pl.attackRate??1)
     pl.attackClock=(pl.attackClock??0)+attackDt
+    let dash
     for(const spell of pl.moves) {
       const m=G.Stats.moveFor(pl,spell)
       if(pl.creature.signature?.id===m.id) {
@@ -185,14 +222,18 @@ G.Combat = (() => {
         continue
       }
       if((spell.t-=attackDt)>0) continue
+      if(m.kind==='dash' && (pl.rush || G.Game.st.time<pl.rushReady)) continue
       const reach=m.kind==='meteor'?360*pl.S.range:m.life?m.life*m.speed:m.kind==='boomerang'?m.radius:430*pl.S.range
       const target=nearest(pl,reach)
       if(!['buff','aura','mine','turret','trail','nova'].includes(m.kind) && !target) continue
       if(['melee','beam','dash'].includes(m.kind) && distance(pl,target)>m.radius+target.r) continue
-      cast(pl,activation(m),target)
-      spell.t=m.cd
-      if(!pl.anim.busy()) pl.anim.play('Attack')
+      // Independent cooldowns, one movement slot. The longest-ready charge
+      // goes first so a fast spell can't starve the other.
+      if(m.kind==='dash') {
+        if(!dash || spell.t<dash.spell.t) dash={spell,m,target}
+      } else cast(pl,spell,m,target)
     }
+    if(dash && !dash.target.dead && pl.cast?.m.kind!=='lunge') cast(pl,dash.spell,dash.m,dash.target)
     tickFields(pl,dt,attackDt)
     G.Projectiles.update(dt,pl,G.EnemyMgr.list,attackDt)
     const shots=G.Projectiles.all()
@@ -227,6 +268,35 @@ G.Combat = (() => {
       G.FXMarker(c,f.x,f.y,f.m.radius,color(f.m))
       G.VFX.draw(c,'star',f.m.type,f.x,f.y-10)
     }
+  }
+  function drawRush(c,pl) {
+    const r=pl.rush, reduced=G.Settings.get('reduceMotion')
+    const length=Math.min(distance(r,pl),reduced?40:104)
+    if(length<1) return
+    c.save()
+    c.globalAlpha*=G.Settings.get('effectOpacity')
+    c.translate(pl.x,pl.y-pl.bodyH*(.42-pl.submersion))
+    c.rotate(angle(r,pl))
+    const flame=c.createLinearGradient(-length,0,0,0)
+    flame.addColorStop(0,color(r.m)+'00')
+    flame.addColorStop(.24,'#ff6226')
+    flame.addColorStop(.54,'#ffbf39')
+    flame.addColorStop(.8,'#fff8be')
+    c.fillStyle=flame
+    for(const side of [-1,0,1]) {
+      const y=side*r.m.width*.32
+      c.beginPath()
+      c.moveTo(-length*(side===1?.76:side===-1?.88:1),y*1.2)
+      c.lineTo(0,y-5)
+      c.lineTo(0,y+5)
+      c.fill()
+    }
+    if(!reduced) for(let i=0;i<12;i++) {
+      const k=(i*.37+1-r.left/rushDuration)%1
+      c.fillStyle=i%2?'#ff963c':'#fff3aa'
+      c.fillRect(-Math.round(k*length),Math.round(((i*7)%13-6)*r.m.width*.07),i%3?4:9,3)
+    }
+    c.restore()
   }
   function drawWeapon(c,primary) {
     if(primary && G.Game.player.creature.signature)
@@ -273,6 +343,6 @@ G.Combat = (() => {
       c.restore()
     }
   }
-  return {tick,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,activation,clear:()=>fields.length=0,
+  return {tick,stepRush,drawRush,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,activation,clear:()=>fields.length=0,
     get fieldCount(){return fields.length}}
 })()

@@ -225,7 +225,7 @@ G.Signatures = (() => {
     p.guardTime=Math.max(0,p.guardTime-dt)
     p.sunShield=Math.max(0,p.sunShield-dt)
     if(p.creature.signature.kind!=='channel' || p.guardTime || p.steering==null ||
-       p.snag || !nearest(p,72)) return
+       p.snag || p.rush || !nearest(p,72)) return
     const distance=reach(p,p.steering,96)
     if(distance<48) return
     const end=within(p,p.steering,distance)
@@ -269,6 +269,7 @@ G.Signatures = (() => {
       if(p.snag) return
       cast.length=reach(p,a,Math.min(m.range,dist(p,target)+52))
       if(cast.length<8) return
+      p.rush=null
       cast.path=[{x:p.x,y:p.y},within(p,a,cast.length)]
     }
     if(m.lvl===3 && (m.kind==='longbow' || m.kind==='lunge')) cast.number=++p.strikes

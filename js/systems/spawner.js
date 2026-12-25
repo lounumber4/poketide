@@ -161,7 +161,8 @@ G.Spawner = {
             if(overlap<=0) continue
             const k=overlap*.45/d
             if(!a.signature && !a.standard && !a.outrider && !a.grave && !a.intent && !a.wind && !a.rush && !a.march) {
-              a.x+=dx*k; a.y+=dy*k
+              if(a.chargePush) G.World.move(a,dx*k,dy*k)
+              else {a.x+=dx*k; a.y+=dy*k}
               const next=cell(a,size)
               if(next!==c) {
                 c=next
@@ -171,7 +172,8 @@ G.Spawner = {
             }
             if(!b.signature && !b.standard && !b.outrider && !b.grave && !b.intent && !b.wind && !b.rush && !b.march) {
               const old=cell(b,size)
-              b.x-=dx*k; b.y-=dy*k
+              if(b.chargePush) G.World.move(b,-dx*k,-dy*k)
+              else {b.x-=dx*k; b.y-=dy*k}
               const next=cell(b,size)
               if(next!==old) {
                 grid[base+old]^=bit

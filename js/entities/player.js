@@ -11,6 +11,8 @@ G.Player = class {
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
       drowning:0,submersion:0,armorBreak:0,water:plane?.id==='tides'?'sandbar':null,chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
+    this.rush=null
+    this.rushReady=0
     this.drainWindow=[]
     this.bumpTime=0
     this.guardTime=this.sunShield=this.souls=0
@@ -202,8 +204,8 @@ G.Player = class {
       else this.armorBreak-=dt
     }
     const [dx,dy]=axis, terrain=G.Hazards.movement(this,dt)
-    const speed=Math.min(this.chill>0?.68:1,terrain?.speed??1,G.Environment.speed(this))
-    const step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed
+    const slow=Math.min(this.chill>0?.68:1,terrain?.speed??1)
+    const vx=this.vx+(terrain?.x??0),vy=this.vy+(terrain?.y??0)
     this.chill=Math.max(0,this.chill-dt)
     if(this.venom>0){
       this.venom=Math.max(0,this.venom-dt)
@@ -214,14 +216,18 @@ G.Player = class {
     }
     this.invuln=Math.max(0,this.invuln-dt)
     this.hitFlash=Math.max(0,this.hitFlash-dt)
-    this.anim.loop(dx||dy?'Walk':'Idle')
-    if(dx||dy) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(dy,dx))
+    this.anim.loop(dx||dy||this.rush?'Walk':'Idle')
+    if(this.rush) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(this.rush.dy,this.rush.dx))
+    else if(dx||dy) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(dy,dx))
     const x=this.x,y=this.y
     if(this.creature.signature) G.Signatures.step(this,dt,dx,dy)
     this.bumpTime=Math.max(0,this.bumpTime-dt)
-    if(!G.Game.st.puzzle && this.cast?.m.kind!=='lunge') {
-      const blocked=G.World.move(this,(step*dx+this.vx+(terrain?.x??0))*dt,
-        (step*dy+this.vy+(terrain?.y??0))*dt,dx||dy)
+    if(G.Game.st.puzzle || this.cast?.m.kind==='lunge') this.rush=null
+    else if(this.rush) G.Combat.stepRush(this,dt,slow,vx,vy)
+    else {
+      const speed=Math.min(slow,G.Environment.speed(this))
+      const step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed
+      const blocked=G.World.move(this,(step*dx+vx)*dt,(step*dy+vy)*dt,dx||dy)
       if(blocked && !this.bumpTime && (dx||dy) && (this.x-x)*dx+(this.y-y)*dy<step*dt*.15) {
         this.bumpTime=.42
         this.bumpAngle=Math.atan2(dy,dx)
