@@ -768,7 +768,43 @@ def process(c, args, boss_box=None):
         colors = [basalt(p) for p in colors]
         rim = (132, 182, 232, 255)
         energy = (255, 113, 36, 255)
+    if options.get("groveRim"):
+        # Cool half-light separates overlapping legs and the interior of a
+        # rack from sunlit bark. Retain the guild accents and deepest ink.
+        def grove(rgb):
+            r, g, b = rgb
+            v = value(rgb)
+            if v < 60:
+                return max(12, round(v*.62)), v+8, v+14
+            if r > g*1.08 and g > b*.9:
+                return min(255, r+21), min(255, g+10), b
+            if g > max(r, b) and v < 156:
+                return r, min(255, g+14), min(255, b+32)
+            return rgb
+        colors = [grove(p) for p in colors]
+        rim = (118, 239, 193, 255)
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
+    if options.get("groveRim"):
+        # Preserve a dark contour around open gaps. Pick out the inside
+        # of far strides, hanging sleeves and the forks of pale antlers.
+        ink = base.load()
+        for y in range(1, base.height-1):
+            for x in range(1, base.width-1):
+                p = ink[x, y]
+                if not p[3] or p == INK or value(p) < 64:
+                    continue
+                if ink[x-1, y] == INK and ink[x+1, y] != INK:
+                    if y > base.height*.64 and value(p) < 130:
+                        ink[x, y] = rim
+                    elif y < base.height*.32 and value(p) > 166 and p[0] > p[2]:
+                        ink[x, y] = LIGHT
+        if options.get("bow"):
+            nock, row, tip, upper, lower, grip = options["bow"]
+            for end in (upper, lower):
+                for y in range(min(row, end)+1, max(row, end)):
+                    x = round(nock+(tip-nock)*(y-row)/(end-row))
+                    if abs(y-row) > 2 and ink[x, y][3]:
+                        ink[x, y] = LIGHT
     if details:
         options["details"] = details
         amber = min(colors, key=lambda p: abs(255-p[0])+abs(164-p[1])+p[2])

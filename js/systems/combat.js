@@ -38,7 +38,7 @@ G.Combat = (() => {
       e.stun=Math.max(e.stun,G.Items.BY['still-hammer'].stunDur)
     }
     // The return leg of a blade can catch the back of a fixed guard.
-    const move=e.guard && shot && !shot.orb?{...m,from:Math.atan2(-shot.vy,-shot.vx)}:m
+    const move=(e.guard || e.bark) && shot && !shot.orb?{...m,from:Math.atan2(-shot.vy,-shot.vx)}:m
     const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,move,crit)
     if(m.drain) {
       const scale=e.boss ? (G.Signatures.drainPair(pl)?.bossDrain ?? 1) : 1

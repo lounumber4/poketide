@@ -1554,6 +1554,7 @@ G.Creatures = [
         "subjectSize": 36,
         "motion": "necks",
         "exposure": 1.05,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12346,6 +12347,7 @@ G.Creatures = [
         "subjectSize": 35,
         "motion": "swept",
         "exposure": 1.22,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12533,6 +12535,7 @@ G.Creatures = [
           24,
           31
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12716,6 +12719,7 @@ G.Creatures = [
           0,
           22
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12908,6 +12912,7 @@ G.Creatures = [
           21,
           28
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13111,6 +13116,7 @@ G.Creatures = [
           17,
           27
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13526,6 +13532,7 @@ G.Creatures = [
           29
         ],
         "exposure": 1.18,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13713,6 +13720,7 @@ G.Creatures = [
         "subjectSize": 36,
         "motion": "bough",
         "exposure": 1.21,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13898,6 +13906,7 @@ G.Creatures = [
           13,
           35
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -14077,6 +14086,7 @@ G.Creatures = [
           5,
           33
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -14271,6 +14281,7 @@ G.Creatures = [
           1,
           36
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -14449,6 +14460,7 @@ G.Creatures = [
         "subjectSize": 38,
         "motion": "swept",
         "exposure": 1.08,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -17543,6 +17555,7 @@ G.Creatures = [
           7,
           14
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -17714,6 +17727,7 @@ G.Creatures = [
         "subjectSize": 35,
         "motion": "spread",
         "exposure": 1,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -17911,6 +17925,7 @@ G.Creatures = [
           6,
           33
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -20463,6 +20478,7 @@ G.Creatures = [
           8
         ],
         "exposure": 1.09,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -20667,6 +20683,7 @@ G.Creatures = [
           5,
           29
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -20869,6 +20886,7 @@ G.Creatures = [
           25,
           10
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -31774,6 +31792,2702 @@ G.Creatures = [
         "paletteSize": 32,
         "motion": "heavy",
         "exposure": 1.15
+      }
+    }
+  },
+  {
+    "dex": 196,
+    "slug": "hazel-lynx",
+    "name": G.L('text.7328207528'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "flank",
+        "reach": 245,
+        "r": 16,
+        "wind": 0.9,
+        "recover": 3.5,
+        "speed": 445,
+        "power": 0.81,
+        "spread": 1.57,
+        "range": 86
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.63,
+          0,
+          1,
+          0.71
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "exposure": 1.13,
+        "groveRim": true,
+        "legSplits": [
+          9,
+          16,
+          25
+        ],
+        "details": {
+          "body": [
+            [
+              32,
+              9,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              24,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 23
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 197,
+    "slug": "burr-sower",
+    "name": G.L('text.a2cc565544'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "zoner",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "seed",
+        "reach": 310,
+        "r": 44,
+        "wind": 0.92,
+        "recover": 4.2,
+        "delay": 1.55,
+        "power": 0.78
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.43,
+          0.06,
+          0.82,
+          0.51
+        ],
+        "subjectSize": 35,
+        "motion": "channel",
+        "exposure": 1.13,
+        "groveRim": true,
+        "strideRange": [
+          5,
+          32
+        ],
+        "details": {
+          "body": [
+            [
+              25,
+              10,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              21,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 35
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 198,
+    "slug": "sporecap-stag",
+    "name": G.L('text.3884bbcefd'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "spores",
+        "reach": 222,
+        "r": 57,
+        "wind": 0.95,
+        "recover": 4.8,
+        "life": 2.65,
+        "drift": 36
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.36,
+          0.13,
+          0.87,
+          0.57
+        ],
+        "subjectSize": 37,
+        "motion": "bound",
+        "exposure": 1.13,
+        "groveRim": true,
+        "legSplits": [
+          6,
+          13,
+          20
+        ],
+        "details": {
+          "body": [
+            [
+              20,
+              13,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              22,
+              18,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 39
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 199,
+    "slug": "willow-binder",
+    "name": G.L('text.aed049e9b0'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "rootline",
+        "reach": 265,
+        "r": 16,
+        "wind": 1.08,
+        "recover": 4,
+        "length": 296,
+        "power": 0.48,
+        "root": 0.34
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.23,
+          0.09,
+          0.59,
+          0.43
+        ],
+        "subjectSize": 35,
+        "motion": "bough",
+        "exposure": 1.13,
+        "groveRim": true,
+        "strideRange": [
+          1,
+          24
+        ],
+        "details": {
+          "body": [
+            [
+              15,
+              10,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              22,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 200,
+    "slug": "heartbark-stag",
+    "name": G.L('text.4e23ca15c7'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#ffcb64",
+    "mechanics": [
+      {
+        "kind": "heartbark",
+        "reach": 227,
+        "r": 47,
+        "wind": 1.14,
+        "recover": 4.9,
+        "life": 1.68,
+        "arc": 6.29,
+        "fraction": 0.18,
+        "cap": 9
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.37,
+          0,
+          1,
+          0.55
+        ],
+        "subjectSize": 37,
+        "motion": "bound",
+        "exposure": 1.13,
+        "groveRim": true,
+        "legSplits": [
+          9,
+          17,
+          25
+        ],
+        "details": {
+          "body": [
+            [
+              25,
+              11,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              18,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 39
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 201,
+    "slug": "fern-prowler",
+    "name": G.L('text.cdb1b7fd93'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "crisscross",
+        "reach": 265,
+        "r": 17,
+        "wind": 0.92,
+        "recover": 3.7,
+        "speed": 505,
+        "power": 0.85,
+        "spread": 1.57,
+        "range": 97
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.62,
+          0.33,
+          1,
+          0.9
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "exposure": 1.13,
+        "groveRim": true,
+        "legSplits": [
+          10,
+          21,
+          30
+        ],
+        "details": {
+          "body": [
+            [
+              32,
+              16,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              25,
+              16,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 29
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 202,
+    "slug": "orchid-mantis",
+    "name": G.L('text.7286013e4a'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "petals",
+        "reach": 235,
+        "r": 16,
+        "wind": 0.94,
+        "recover": 4.6,
+        "delay": 1.32,
+        "speed": 532,
+        "blast": 46,
+        "power": 0.84
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.48,
+          0.01,
+          0.97,
+          0.61
+        ],
+        "subjectSize": 36,
+        "motion": "scuttle",
+        "exposure": 1.13,
+        "groveRim": true,
+        "legSplits": [
+          7,
+          16,
+          28
+        ],
+        "details": {
+          "body": [
+            [
+              29,
+              7,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              15,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 30
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 203,
+    "slug": "elite-203-king-of-the-brambles",
+    "name": G.L('text.9ed1b26529'),
+    "short": G.L('text.65dd95a9ff'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 5,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#ffcb64",
+    "mechanics": [
+      {
+        "kind": "briar-fork",
+        "reach": 310,
+        "r": 19,
+        "wind": 1.15,
+        "recover": 4.45,
+        "length": 340,
+        "root": 0.43,
+        "power": 0.72,
+        "life": 1.88,
+        "arc": 6.29,
+        "fraction": 0.18,
+        "cap": 9
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        6,
+        5,
+        42,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "heavy",
+        "exposure": 1.05,
+        "groveRim": true,
+        "strideRange": [
+          10,
+          70
+        ],
+        "details": {
+          "body": [
+            [
+              45,
+              13,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              50,
+              15,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "dex": 204,
+    "slug": "thistle-satyr",
+    "name": G.L('text.9606b9f93a'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "zoner",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "pipes",
+        "reach": 295,
+        "r": 61,
+        "wind": 1,
+        "recover": 5.35,
+        "drift": 31,
+        "life": 3,
+        "limit": 3
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.26,
+          0.02,
+          0.79,
+          0.44
+        ],
+        "subjectSize": 36,
+        "motion": "standard",
+        "exposure": 1.13,
+        "groveRim": true,
+        "details": {
+          "body": [
+            [
+              16,
+              5,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              12,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 205,
+    "slug": "moss-giant",
+    "name": G.L('text.c96ecddb8e'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "spore-slam",
+        "reach": 265,
+        "r": 85,
+        "wind": 1.1,
+        "recover": 5.25,
+        "life": 2.6,
+        "delay": 1.12,
+        "width": 25,
+        "power": 0.77,
+        "root": 0.39
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.5,
+          0,
+          0.96,
+          0.51
+        ],
+        "subjectSize": 35,
+        "motion": "heavy",
+        "exposure": 1.13,
+        "groveRim": true,
+        "details": {
+          "body": [
+            [
+              28,
+              6,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              22,
+              14,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 33
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 206,
+    "slug": "greenwood-pouncer",
+    "name": G.L('text.e46b7c83f6'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "herd",
+        "reach": 243,
+        "r": 18,
+        "wind": 1,
+        "recover": 4.3,
+        "speed": 530,
+        "power": 0.7,
+        "force": 470,
+        "delay": 1.72,
+        "blast": 50
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.58,
+          0.08,
+          1,
+          0.68
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "exposure": 1.13,
+        "groveRim": true,
+        "legSplits": [
+          9,
+          19,
+          27
+        ],
+        "details": {
+          "body": [
+            [
+              29,
+              11,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              22,
+              20,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 26
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 207,
+    "slug": "elite-207-warden-of-the-hollow-oak",
+    "name": G.L('text.caf207b9cf'),
+    "short": G.L('text.ae2610b774'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 7,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#ffcb64",
+    "mechanics": [
+      {
+        "kind": "oak-ring",
+        "reach": 330,
+        "r": 43,
+        "wind": 1.16,
+        "recover": 5.2,
+        "spread": 116,
+        "power": 0.89,
+        "life": 2.12,
+        "arc": 6.29,
+        "fraction": 0.18,
+        "cap": 9
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        4,
+        5,
+        44,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "roots",
+        "exposure": 1.05,
+        "groveRim": true,
+        "strideRange": [
+          1,
+          63
+        ],
+        "details": {
+          "body": [
+            [
+              46,
+              16,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              52,
+              19,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "dex": 208,
+    "slug": "vine-weaver",
+    "name": G.L('text.f81e042832'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "zoner",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "weave",
+        "reach": 317,
+        "r": 43,
+        "wind": 1,
+        "recover": 5.65,
+        "delay": 2.6,
+        "width": 24,
+        "power": 0.7,
+        "root": 0.38
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.41,
+          0.02,
+          0.9,
+          0.46
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.13,
+        "groveRim": true,
+        "details": {
+          "body": [
+            [
+              25,
+              7,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              12,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 209,
+    "slug": "honeycomb-druid",
+    "name": G.L('text.618f7af15c'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "zoner",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#bbef72",
+    "mechanics": [
+      {
+        "kind": "hive",
+        "reach": 310,
+        "r": 53,
+        "wind": 1.08,
+        "recover": 5.1,
+        "drift": 42,
+        "life": 3.1,
+        "limit": 4
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.24,
+          0.02,
+          0.79,
+          0.44
+        ],
+        "subjectSize": 36,
+        "motion": "channel",
+        "exposure": 1.13,
+        "groveRim": true,
+        "details": {
+          "body": [
+            [
+              16,
+              7,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              21,
+              13,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 210,
+    "slug": "elite-210-moonhorn-elk",
+    "name": G.L('text.c690a856ea'),
+    "short": G.L('text.630bd5eaa2'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 9,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#9ff6ed",
+    "mechanics": [
+      {
+        "kind": "moonrun",
+        "reach": 310,
+        "r": 25,
+        "wind": 1.04,
+        "recover": 0.32,
+        "speed": 470,
+        "power": 0.83,
+        "limit": 4
+      },
+      {
+        "kind": "root-ring",
+        "reach": 390,
+        "r": 125,
+        "wind": 1.05,
+        "recover": 3.4,
+        "width": 31,
+        "power": 0.74,
+        "root": 0.44
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        6,
+        6,
+        42,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "bound",
+        "exposure": 1.01,
+        "groveRim": true,
+        "legSplits": [
+          15,
+          28,
+          48
+        ],
+        "details": {
+          "body": [
+            [
+              53,
+              26,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              61,
+              30,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ]
+        }
+      }
+    }
+  },
+  {
+    "dex": 211,
+    "slug": "wild-rose-knight",
+    "name": G.L('text.123ce1fd26'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#ffcb64",
+    "mechanics": [
+      {
+        "kind": "rose",
+        "reach": 253,
+        "r": 15,
+        "wind": 1.08,
+        "recover": 4.1,
+        "length": 279,
+        "power": 0.68,
+        "root": 0.38,
+        "life": 1.76,
+        "arc": 2.65,
+        "fraction": 0.18,
+        "cap": 9
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.14,
+          0.01,
+          0.55,
+          0.49
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 1.13,
+        "groveRim": true,
+        "details": {
+          "body": [
+            [
+              15,
+              7,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              24,
+              14,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 35
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 212,
+    "slug": "thornback-badger",
+    "name": G.L('text.18a868df5e'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#ffcb64",
+    "mechanics": [
+      {
+        "kind": "burrow",
+        "reach": 260,
+        "r": 60,
+        "wind": 1.07,
+        "recover": 4.9,
+        "speed": 435,
+        "power": 0.82,
+        "life": 1.32,
+        "arc": 6.29,
+        "fraction": 0.18,
+        "cap": 9
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.58,
+          0.06,
+          1,
+          0.74
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "exposure": 1.13,
+        "groveRim": true,
+        "legSplits": [
+          9,
+          17,
+          28
+        ],
+        "details": {
+          "body": [
+            [
+              29,
+              11,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              20,
+              21,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 27
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 213,
+    "slug": "bloomwing-moth",
+    "name": G.L('text.d9dadb3d2f'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 3,
+    "role": "zoner",
+    "hovering": true,
+    "shadow": 1,
+    "tint": "#9ff6ed",
+    "mechanics": [
+      {
+        "kind": "fan",
+        "reach": 312,
+        "r": 155,
+        "wind": 1,
+        "recover": 4.5,
+        "blast": 43,
+        "delay": 1.95,
+        "life": 1.75,
+        "drift": 33,
+        "power": 0.62
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "G",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.48,
+          0.32,
+          1,
+          0.82
+        ],
+        "subjectSize": 36,
+        "motion": "spread",
+        "exposure": 1.13,
+        "groveRim": true,
+        "details": {
+          "body": [
+            [
+              28,
+              20,
+              [
+                "##",
+                ".*"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              19,
+              18,
+              [
+                "###..",
+                ".##*#",
+                "...#."
+              ]
+            ]
+          ]
+        },
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 214,
+    "slug": "elite-214-ancient-of-the-first-grove",
+    "name": G.L('text.a197479ef0'),
+    "short": G.L('text.391df0ff81'),
+    "planes": [
+      "wilds"
+    ],
+    "colors": [
+      "G"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 10,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#ffcb64",
+    "mechanics": [
+      {
+        "kind": "divide",
+        "reach": 355,
+        "r": 46,
+        "wind": 1.2,
+        "recover": 2.25,
+        "power": 0.84,
+        "limit": 6,
+        "life": 2.2,
+        "arc": 6.29,
+        "fraction": 0.18,
+        "cap": 9
+      },
+      {
+        "kind": "grove-slam",
+        "reach": 385,
+        "r": 89,
+        "wind": 1.16,
+        "recover": 0.32,
+        "power": 1.08
+      },
+      {
+        "kind": "grove-slam",
+        "reach": 385,
+        "r": 112,
+        "wind": 1.12,
+        "recover": 3.4,
+        "power": 1.13,
+        "rest": 1.24
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        3,
+        6,
+        45,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "bough",
+        "exposure": 1.05,
+        "groveRim": true,
+        "strideRange": [
+          7,
+          70
+        ],
+        "details": {
+          "body": [
+            [
+              50,
+              22,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ],
+          "portrait": [
+            [
+              54,
+              25,
+              [
+                "###.",
+                ".#*#",
+                "..##"
+              ]
+            ]
+          ]
+        }
       }
     }
   }

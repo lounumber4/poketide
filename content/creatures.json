@@ -1553,6 +1553,7 @@
         "subjectSize": 36,
         "motion": "necks",
         "exposure": 1.05,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12345,6 +12346,7 @@
         "subjectSize": 35,
         "motion": "swept",
         "exposure": 1.22,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12532,6 +12534,7 @@
           24,
           31
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12715,6 +12718,7 @@
           0,
           22
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -12907,6 +12911,7 @@
           21,
           28
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13110,6 +13115,7 @@
           17,
           27
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13525,6 +13531,7 @@
           29
         ],
         "exposure": 1.18,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13712,6 +13719,7 @@
         "subjectSize": 36,
         "motion": "bough",
         "exposure": 1.21,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -13897,6 +13905,7 @@
           13,
           35
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -14076,6 +14085,7 @@
           5,
           33
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -14270,6 +14280,7 @@
           1,
           36
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -14448,6 +14459,7 @@
         "subjectSize": 38,
         "motion": "swept",
         "exposure": 1.08,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -17542,6 +17554,7 @@
           7,
           14
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -17713,6 +17726,7 @@
         "subjectSize": 35,
         "motion": "spread",
         "exposure": 1.0,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -17910,6 +17924,7 @@
           6,
           33
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -20462,6 +20477,7 @@
           8
         ],
         "exposure": 1.09,
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -20666,6 +20682,7 @@
           5,
           29
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [
@@ -20868,6 +20885,7 @@
           25,
           10
         ],
+        "groveRim": true,
         "details": {
           "body": [
             [

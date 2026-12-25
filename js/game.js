@@ -219,6 +219,7 @@ G.Game = (() => {
     if(st.shoals) G.Shoals.light(c,st,x,y,w,h)
     if(st.fen) G.Bog.light(c,st,x,y,w,h)
     if(st.peaks) G.Caldera.light(c,st,x,y,w,h)
+    if(st.forest) G.Grove.light(c,st,x,y,w,h)
     G.BossEffects.ground(c,st,pl,x,y,w,h)
     effects(x,y,w,h)
     // Solid pickups and hazard artwork stay above even a full volley.
@@ -236,7 +237,7 @@ G.Game = (() => {
     c.save()
     c.globalAlpha=danger
     G.Tactics.ground(c,st)
-    if(st.fen || st.peaks) groundWarnings()
+    if(st.fen || st.peaks || st.forest) groundWarnings()
     G.EnemyMechanics.ground(c,st)
     G.FX.drawImpacts(c)
     c.restore()
@@ -250,7 +251,7 @@ G.Game = (() => {
     // Critical boundaries and airborne threats get the last combat pass.
     c.save()
     c.globalAlpha=danger
-    if(!st.fen && !st.peaks) groundWarnings()
+    if(!st.fen && !st.peaks && !st.forest) groundWarnings()
     else if(st.fen) G.EnemyMechanics.draw(c,st)
     G.Combat.drawHostileShots(c)
     c.restore()
@@ -260,7 +261,7 @@ G.Game = (() => {
   function groundWarnings() {
     for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
     G.Formations.draw(c,st.formation)
-    if(!st.fen && !st.peaks) G.EnemyMechanics.draw(c,st)
+    if(!st.fen && !st.peaks && !st.forest) G.EnemyMechanics.draw(c,st)
     G.Combat.drawDanger(c)
     G.Hazards.draw(c)
     G.Scenery.danger(c)

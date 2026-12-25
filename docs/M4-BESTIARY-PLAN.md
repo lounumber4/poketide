@@ -2,7 +2,7 @@
 
 ## Release map
 
-Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Waves 2–5 complete the Plains, Shoals, Swamp and Peaks. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
+Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Waves 2–6 complete all five planes. All 100 rows marked **Live** are in play. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
 
 |Wave|Owner|Range|Deliverable|
 |---|---|---|---|
@@ -15,7 +15,7 @@ Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and
 |6|Elderwood Forest · wilds|195–214|Finish 196–214 and refine 18 existing regulars|
 |7|Full cast|All|Cross-plane balance runs, retry and save tests, offline audit, final desktop and phone review|
 
-Waves 2–6 can ship in any order. Each fills only its own rows in `content/foes.json`, supplies mechanics and counterplay tests, refines local silhouettes, and owns that plane's atmosphere and escalating hazards. Rebuild shared generated files after merging. Leave the 13 scripted bosses separate. The 101 base regulars are all rows without the boss flag, including IDs above 101.
+Each plane owns its own encounter recipes, counterplay tests, silhouettes, atmosphere and escalating hazards. Rebuild shared generated files after merging. Leave the 13 scripted bosses separate. The 101 base regulars are all rows without the boss flag, including IDs above 101.
 
 ## Depth, pressure and counterplay
 
@@ -56,9 +56,10 @@ A foe carries `enemyOnly: true`, one home plane, a tint, and an ordered `mechani
 |Live|prints, ignite, powder, plates, fracture, shatter, glass and parry|Leave footprints and delayed cracks, kill a runner before the fuse runs out, chip armor with impacts, and aim around the blue reflecting arc.|
 |Live|pumice, blocks, slab, mortar, fanfall, plunge, kiln and shed|Dodge fixed landing circles. Leave the split between blocks, the dive path and burning craters. Break the carriers before they erupt.|
 |Live|roll, fork and cross|Step off the curved line before detonation, skirt the retreat forks or leave the intersection before the vent opens.|
-|Scaffold|flank, phase|Tested calculations for pack targets and timed phases. Later waves own triggers and release tuning.|
-
-Later families can build bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
+|Live|flank, crisscross, herd, moonrun and burrow|Mint dashes show the approach. Leave the final strike lane, steer away from the seed or step off the emergence circle.|
+|Live|seed, petals, weave, oak-ring, divide and fan|Leave each bud before its timer fills. Cross the vine after either end opens. Spore fans shorten nearby fuses but leave at least 720 ms on any seed they hasten.|
+|Live|spores, pipes, hive and spore-slam|Walk out of the drifting motes. Watch the pack's dotted paths and step inside the giant's ring before it roots.|
+|Live|rootline, briar-fork, root-ring, heartbark, rose and grove-slam|Cross a lifting root before it closes. Dashed amber thorns precede a solid reflecting guard. Attack behind the rose shield or punish the Ancient's exposed slams.|
 
 ## Sunlit Plains · 115–134
 
@@ -189,30 +190,36 @@ At most six spawned carriers, eight returned shots and 36 Peaks fields (includin
 
 Sun shafts turn amber, pollen winds drift across paths, and moonlit flowers mark the oldest grove. Roots lift before snaring. Keep safe paths visible beneath the canopy. Separate legs, bowstrings and antlers, with warm fur against cool green edges. Mix roots, pod mines, flanking packs, warned bark reflection and drifting slow clouds.
 
+Frontier keeps the rotating gates under sun shafts. Mid adds amber light, pollen and a lifting root across the path. Outer deepens the canopy and adds a parallel bramble eruption. In Deep, blue-white flowers and a drifting slow cloud mark the oldest grove. The first extra warning starts four seconds into a ring. Repeat every 13, 9 or 6.5 seconds. Root, bramble and drift arm at 1.40, 1.71 and 2.02 seconds. Leave by the open side. Each pattern waits for 72 walkable units and reserves that exit against new growth. Protection from Green stops damage, roots, knockback and slows. Landing clears marks, fields, braces and pack calls.
+
+At most 32 creature fields, 16 ripening pods, eight called flankers and three terrain marks coexist. Returning thorns deal 18% of a direct hit, capped at 9 before player modifiers, at most once per 650 ms per defender. The Ancient takes 35% extra damage during slam recovery.
+
 |Dex|Name|Ring|Class|Silhouette|Mechanic|
 |---|---|---|---|---|---|
 |195|Elder Briar Bear|Mid preview 3|Mini **Live**|Broad bear, antlers and thorn plates|Rear for an annular slam, then root along a locked line|
-|196|Hazel Lynx|Frontier|Regular|Tufted ears|Sprint to a flank before striking|
-|197|Burr Sower|Frontier|Regular|Seed basket|Plant one pod that blooms after a delay|
-|198|Sporecap Stag|Frontier|Regular|Shelf fungi on antlers|Shed a small slowing cloud|
-|199|Willow Binder|Frontier|Regular|Whip branches|Raise one marked root line|
-|200|Heartbark Stag|Mid|Regular|Bark cuirass|Warn with amber thorns before reflecting hits|
-|201|Fern Prowler|Mid|Regular|Long green tail|Flank across a partner's path with a short speed burst|
-|202|Orchid Mantis|Mid|Regular|Petal blades|Plant a pod then cut through its bloom|
-|203|King of the Brambles|Mid 5|Mini|Crown of hooked vines|Root a forked lane and brace behind reflective bark|
-|204|Thistle Satyr|Mid|Regular|Reed pipes|Call flankers toward a drifting slow cloud|
-|205|Moss Giant|Outer|Regular|Mossy club and high shoulders|Slam a spore circle, then root its rim|
-|206|Greenwood Pouncer|Outer|Regular|Heavy saber teeth|Accelerate around a pod and push prey toward it|
-|207|Warden of the Hollow Oak|Outer 7|Mini|Hollow trunk and branch spear|Grow mines in a ring and reflect while they ripen|
-|208|Vine Weaver|Outer|Regular|Leaf cloak and spindle|Connect two pods with a temporary snare|
-|209|Honeycomb Druid|Outer|Regular|Hive staff|Split a cloud and send a pack around both sides|
-|210|Moonhorn Elk|Outer 9|Mini|Pale crescent rack|Call flankers, cross the grove and throw a ring of roots|
-|211|Wild Rose Knight|Deep|Regular|Rose shield and spear|Root on thrust, then reflect behind the shield|
-|212|Thornback Badger|Deep|Regular|Striped head and low spines|Burrow past pods, burst out with a bark brace|
-|213|Bloomwing Moth|Deep|Regular|Wide leaf wings|Fan spores over seeds and shorten their bloom timers|
-|214|Ancient of the First Grove|Deep 10|Mini|Walking canopy and root arch|Divide the pack, bloom a corridor and alternate reflection with exposed slams|
+|196|Hazel Lynx|Frontier|Regular **Live**|Tufted ears|Sprint to a flank before striking|
+|197|Burr Sower|Frontier|Regular **Live**|Seed basket|Plant one pod that blooms after a delay|
+|198|Sporecap Stag|Frontier|Regular **Live**|Shelf fungi on antlers|Shed a small slowing cloud|
+|199|Willow Binder|Frontier|Regular **Live**|Whip branches|Raise one marked root line|
+|200|Heartbark Stag|Mid|Regular **Live**|Bark cuirass|Warn with amber thorns before reflecting hits|
+|201|Fern Prowler|Mid|Regular **Live**|Long green tail|Flank across a partner's path with a short speed burst|
+|202|Orchid Mantis|Mid|Regular **Live**|Petal blades|Plant a pod then cut through its bloom|
+|203|King of the Brambles|Mid 5|Mini **Live**|Crown of hooked vines|Root a forked lane and brace behind reflective bark|
+|204|Thistle Satyr|Mid|Regular **Live**|Reed pipes|Call flankers toward a drifting slow cloud|
+|205|Moss Giant|Outer|Regular **Live**|Mossy club and high shoulders|Slam a spore circle, then root its rim|
+|206|Greenwood Pouncer|Outer|Regular **Live**|Heavy saber teeth|Accelerate around a pod and push prey toward it|
+|207|Warden of the Hollow Oak|Outer 7|Mini **Live**|Hollow trunk and branch spear|Grow mines in a ring and reflect while they ripen|
+|208|Vine Weaver|Outer|Regular **Live**|Leaf cloak and spindle|Connect two pods with a temporary snare|
+|209|Honeycomb Druid|Outer|Regular **Live**|Hive staff|Split a cloud and send a pack around both sides|
+|210|Moonhorn Elk|Outer 9|Mini **Live**|Pale crescent rack|Call flankers, cross the grove and throw a ring of roots|
+|211|Wild Rose Knight|Deep|Regular **Live**|Rose shield and spear|Root on thrust, then reflect behind the shield|
+|212|Thornback Badger|Deep|Regular **Live**|Striped head and low spines|Burrow past pods, burst out with a bark brace|
+|213|Bloomwing Moth|Deep|Regular **Live**|Wide leaf wings|Fan spores over seeds and shorten their bloom timers|
+|214|Ancient of the First Grove|Deep 10|Mini **Live**|Walking canopy and root arch|Divide the pack, bloom a corridor and alternate reflection with exposed slams|
 
 ## Review route
+
+Run `npm run test:wave6` and `npm run sim:wave6` for Forest encounters, the completed roster and five seeded 20-second routes per champion at levels 2, 5, 8 and 12. Run `npm run capture:wave6` for two lineups, four staged depth views, phone and mechanic showcase. Set `MANATIDE_ARTIFACTS` to override the sibling logs directory. The trial counts completed casts, blooms, activated terrain marks and first exposures.
 
 Run `npm run test:wave5` and `npm run sim:wave5` for the Peaks mechanics and five seeded 20-second routes per champion at each depth. Set `MANATIDE_ARTIFACTS` to the screenshot directory and run `npm run capture:wave5` for lineups, four depths, phone and overlapping mechanics.
 

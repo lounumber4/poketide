@@ -104,6 +104,8 @@ G.Environment=(()=>{
   }
 
   function canGrow(x,y,p) {
+    const exit=G.Game.st.forest?.exit
+    if(exit && G.Combat.segment(exit,exit.to,{x,y,r:0},52)) return false
     return Math.hypot(x,y)>86 && Math.hypot(p.x-x,p.y-y)>45 &&
       !G.Chests.reserved(x,y) && G.World.floor(x,y)
   }

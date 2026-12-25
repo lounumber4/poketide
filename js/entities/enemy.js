@@ -46,6 +46,7 @@ G.Enemy = class {
   hurt(n,color,dx=0,dy=0,knock=0,move={},crit=false) {
     if(this.dead || this.submerged) return 0
     const {credit=true,ultHits=0}=move
+    if(this.openBark) n*=1.35
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
     if(this.plates && n>0 && !move.dot) n=G.Peaks.chip(this,n)
     if(this.standard || this.outrider || this.grave) knock=0
@@ -62,6 +63,7 @@ G.Enemy = class {
     // Keep the leading edge across a volley, including same-frame pellets.
     if(!this.boss && dealt>0) this.trailHp=Math.max(this.trailHp,this.hp)
     this.hp-=dealt
+    if(this.bark && dealt>0 && credit && !move.dot) G.Forest.reflect(this,dealt,dx,dy,move)
     // Account here before on-kill chains. Each hit has passed armor, boss
     // pressure and the remaining-HP cap. Uncredited damage grants nothing.
     if(credit && dealt>0) {
@@ -172,16 +174,17 @@ G.Enemy = class {
     if(this.broken>0 && (this.broken-=dt)<=0) {this.broken=0;this.ward=null}
     if(this.signature) G.BossCombat.update(this,pl,dt)
     const dx=pl.x-this.x,dy=pl.y-this.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
-    this.anim.dir=G.Sprites.dirFromAngle(this.shell?.a??a)
+    this.anim.dir=G.Sprites.dirFromAngle(this.shell?.a??this.bark?.a??a)
     if(this.c.mechanics && G.EnemyMechanics.update(this,pl,dt,d)) return
     const far=['beamer','ranged','fan','zoner','summoner'].includes(this.role)
     let speed=this.speed*(this.slow?1-this.chill:1)*(this.sprint?1.65:1)
     if(this.solar) speed=Math.min(365,speed*this.solar.speed)
     if(this.miniBoss && d>320) speed=Math.max(speed,Math.min(420,d*.78))
     if(far && !this.signature && d<(this.role==='summoner'?250:205)) speed=d<144?-speed*.55:0
-    const slot=G.Solar.steer(this,pl)
+    const slot=this.flank?.target || G.Solar.steer(this,pl)
     const heading=slot?Math.atan2(slot.y-this.y,slot.x-this.x):a
     if(slot) speed=Math.min(Math.abs(speed)+50,4*Math.hypot(slot.x-this.x,slot.y-this.y))
+    if(this.flank) speed=Math.min(365,speed*1.28)
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
     // Scale the final steering velocity, including ranged backsteps and boss

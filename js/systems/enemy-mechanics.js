@@ -18,7 +18,11 @@ G.EnemyMechanics=(()=>{
     prints:'circle',ignite:'circle',pumice:'target',plates:'circle',fracture:'lane',
     powder:'circle',blocks:'target',glass:'circle',roll:'lane',slab:'target',kiln:'circle',
     fork:'lane',shatter:'target',fanfall:'target',plunge:'lane',parry:'circle',cross:'lane',
-    mortar:'target',shed:'circle'
+    mortar:'target',shed:'circle',
+    flank:'lane',seed:'target',spores:'target',rootline:'lane',heartbark:'circle',
+    crisscross:'lane',petals:'lane','briar-fork':'lane',pipes:'target','spore-slam':'target',
+    herd:'lane','oak-ring':'target',weave:'target',hive:'target',moonrun:'lane',
+    'root-ring':'annulus',rose:'lane',burrow:'target',fan:'target',divide:'target','grove-slam':'target'
   }
   const bearing=(from,to)=>Math.atan2(to.y-from.y,to.x-from.x)
   function lane(start,a,length,r) {
@@ -59,6 +63,7 @@ G.EnemyMechanics=(()=>{
     if(shape==='lane' && spec.length) f.to=offset(e,a,spec.length)
     if(G.Fen.handles(e)) G.Fen.plan(e,p,f)
     if(G.Peaks.handles(e)) G.Peaks.plan(e,p,f)
+    if(G.Forest.handles(e)) G.Forest.plan(e,p,f)
     if(spec.tidal) G.Brine.plan(e,p,f)
     if(f.kind==='push' && f.arc) f.shape='sector'
     if(f.kind==='charge' && f.pattern) {
@@ -81,6 +86,7 @@ G.EnemyMechanics=(()=>{
     return f
   }
   function covers(f,p) {
+    if(f.branches) return f.branches.some(l=>covers(l,p))
     if(f.kind==='wall') return G.Brine.coversWall(f,p)
     if(f.pools) return f.pools.some(pool=>covers(pool,p))
     if(f.tracks) return f.tracks.some(path=>path.some(l=>covers(l,p)))
@@ -132,6 +138,7 @@ G.EnemyMechanics=(()=>{
     G.Plains.tick(st,p,dt)
     if(st.plane.id==='bog') G.Fen.tick(st,p,dt)
     if(st.plane.id==='peaks') G.Peaks.tick(st,p,dt)
+    if(st.plane.id==='wilds') G.Forest.tick(st,p,dt)
     if(st.plane.id==='tides' && (st.landing || st.echo)) {
       G.Shoals.clear(st)
       G.Brine.clear(p)
@@ -169,6 +176,7 @@ G.EnemyMechanics=(()=>{
     const hit=()=>p.hurt(e.damage*f.power,null,e)
     e.anim.play('Attack')
     if(f.tidal) return G.Brine.release(e,p,f,st,zone)
+    if(f.woodland) return G.Forest.release(e,p,f)
     if(f.fen && G.Fen.release(e,p,f,st)) return
     if(f.volcanic && f.kind!=='charge') return G.Peaks.release(e,f)
     switch(f.kind) {
@@ -235,6 +243,7 @@ G.EnemyMechanics=(()=>{
     G.FX.impact.ring(f.x,f.y,10,f.r,f.tint,.32,f.width||5)
   }
   function advance(e,p,f,dt) {
+    if(f.woodland) return G.Forest.advance(e,p,f,dt)
     if(f.kind==='wall') return G.Brine.sweep(e,p,f,dt)
     if(f.tracks) return ride(e,p,f,dt)
     const start={x:e.x,y:e.y}
@@ -286,7 +295,7 @@ G.EnemyMechanics=(()=>{
       e.intent=null
       e.submerged=false
       e.combo=null
-      if(e.c.mechanics.some(m=>m.tidal) || G.Fen.handles(e) || G.Peaks.handles(e)) e.turn=0
+      if(e.c.mechanics.some(m=>m.tidal) || G.Fen.handles(e) || G.Peaks.handles(e) || G.Forest.handles(e)) e.turn=0
       e.lit=null
       e.rest=0
       e.cool=Math.max(e.cool,1.5)
@@ -305,7 +314,7 @@ G.EnemyMechanics=(()=>{
         e.anim.loop('Idle')
         return true
       }
-      if(e.cool>0 || e.stun || e.root || d>spec.reach && !e.lit && !e.combo || e.march) return false
+      if(e.cool>0 || e.stun || e.root || d>spec.reach && !e.lit && !e.combo || e.march || e.flank) return false
       if(spec.kind==='plant' && e.banner && !e.banner.dead && !e.banner.retired) return false
       if(G.Fen.handles(e) && !G.Fen.ready(e,spec,st)) return false
       // Separate the starts of deep hunts. Waiting hunters keep pursuing.
@@ -332,13 +341,13 @@ G.EnemyMechanics=(()=>{
     if(f.progress!=null && !advance(e,p,f,dt)) return true
     e.intent=null
     if(f.rest) e.rest=f.rest
-    if(f.tidal && f.follow || (f.fen || f.volcanic) && (e.turn??0)+1<e.c.mechanics.length) e.rest=f.recover
+    if(f.tidal && f.follow || (f.fen || f.volcanic || f.woodland) && (e.turn??0)+1<e.c.mechanics.length) e.rest=f.recover
     e.cool=f.recover
     e.turn=((e.turn??0)+1)%e.c.mechanics.length
     return true
   }
 
-  // Pure event helpers for later families. No hooks on the legacy roster.
+  // Shared calculations used by the enemy-only families.
   const hooks={
     // Incoming direction points from the defender to the attack source.
     guard({facing,arc,reduction},angle,area=false) {
@@ -362,6 +371,7 @@ G.EnemyMechanics=(()=>{
   }
   function warning(c,f) {
     const k=G.U.clamp(f.age/f.wind,0,1)
+    if(f.woodland) return G.Grove.warning(c,f,k)
     if(f.fen && G.Bog.warning(c,f,k)) return
     if(f.volcanic && G.Caldera.warning(c,f,k)) return
     if(f.tidal && G.Brine.warning(c,f,k,warning)) return
@@ -496,6 +506,10 @@ G.EnemyMechanics=(()=>{
     }
     // Keep aiming lines above active pools, below heads and markers.
     if(st.fen) G.Bog.ground(c,st)
+    if(st.forest) {
+      G.Grove.ground(c,st)
+      draw(c,st)
+    }
     if(st.peaks) {
       G.Caldera.ground(c,st)
       draw(c,st)
