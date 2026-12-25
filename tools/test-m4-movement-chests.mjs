@@ -381,8 +381,6 @@ function layout() {
     }
   }
   game.start(3,G.Regions.BY.peaks)
-  G.World.reset(game.st.plane,722)
-  Chests.reset(game.st.plane)
   const pl=game.player
   pl.gold=218
   game.st.orbs=8
@@ -434,7 +432,8 @@ function layout() {
   // Exercise the maximum grid with the two longest Epic descriptions in separate rows.
   pl.x=20*Chests.levelSize;pl.y=0
   Chests.update(pl,game.st)
-  const outer=Chests.active.find(ch=>ch.tier.roman==='IV' && !ch.sealed)
+  const outer=Chests.active.find(ch=>ch.tier.roman==='IV')
+  outer.sealed=false // The paid grid needs an unsealed chest, even if every nearby site is sealed.
   pl.x=outer.x;pl.y=outer.y
   UI.shop(false,outer)
   check(UI.screen==='run' && !outer.opened,'boss locks the grid')

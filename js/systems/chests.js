@@ -209,13 +209,8 @@ G.Chests = (() => {
       distance(ch,pl)<=reach && pl.gold>=price(pl,st)
   }
   function choices(ch,pl) {
-    if(!ch.choices) {
-      const {tier,x,y}=ch
-      // Start off center so mirror-image frontier sites don't share a hash.
-      let draw=1
-      const rng=()=>G.U.hash(x+draw++,y,seed+73)
-      ch.choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,{...tier,rng})
-    }
+    const {tier}=ch
+    ch.choices??=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
     // Inventory can change between visits. Never refill a lost slot.
     return ch.choices.filter(id=>G.RunItems.canAdd(pl,G.Items.BY[id]))
   }

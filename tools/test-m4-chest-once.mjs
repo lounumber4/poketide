@@ -121,12 +121,18 @@ function scenarios() {
     })
     test('same seed starts a fresh run',()=>{
       start()
-      const old=find(1),first=names()
+      const old=find(1)
       leave().click()
       visit(0,0)
       start()
-      const ch=find(1)
-      check(ch!==old && !C.claim(old,p,st) && names().join()===first.join(),'stale chest or unstable offer')
+      const roll=RunItems.roll
+      let options
+      try {
+        RunItems.roll=(pl,n,tier)=>{options=tier;return roll(pl,n,tier)}
+        const ch=find(1)
+        check(ch!==old && ch.x===old.x && ch.y===old.y && !C.claim(old,p,st),'stale chest')
+        check(options===ch.tier && cards().length,'expected a fresh roll with the original tier')
+      } finally {RunItems.roll=roll}
       pick(false)
       start()
       check(!find(1).opened && cards().length && !st.orbs,'claim persisted into new run')
@@ -220,6 +226,8 @@ function scenarios() {
     })
     for(const kind of ['relic','evolution','cache','Leave']) test('boss '+kind,()=>{
       start(kind==='cache'?3:1001)
+      // Keep the next tick free of Scholar Coil's level-ups, tested separately above.
+      if(kind==='relic') p.items['scholar-coil']=Items.BY['scholar-coil'].max
       if(kind==='cache') for(const it of Items.LIST) p.items[it.id]=it.max
       if(kind==='evolution') {
         st.bossChests=1
