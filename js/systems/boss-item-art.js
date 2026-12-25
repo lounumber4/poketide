@@ -3,6 +3,11 @@
 G.BossItemArt=(()=>{
   const tau=2*Math.PI
   const outlines={
+    foil:'M-9 10 L-4 4 M-9 0 L1 9 M-5 3 L4 -9 3 -3 10 -7 -2 6 Z M-8 3 Q-10 9 -4 8',
+    keywheel:'M-9 -5 L-6 -9 -3 -8 0 -10 4 -6 2 -3 4 0 0 3 -4 1 -7 3 -10 -1 -8 -3 Z M-6 -4 A3 3 0 1 0 0 -4 A3 3 0 1 0 -6 -4 M0 0 L9 9 M5 5 L8 2 M8 8 L10 6',
+    cuff:'M-10 -6 Q0 -10 10 -6 L8 6 Q0 10 -8 6 Z M-9 -2 L-5 2 0 -3 5 2 9 -2 M-9 1 L-5 -3 0 3 5 -3 9 1 M-3 0 L0 -3 3 0 0 3 Z',
+    heel:'M-7 -4 H2 L3 2 9 5 10 9 H-8 L-6 2 Z M-3 -4 L-8 -9 -2 -7 2 -11 1 -6 6 -8 2 -4 M-8 6 H8 M-4 -1 L0 2 -2 4',
+    vane:'M-7 10 V-10 M-7 -8 Q1 -4 10 -8 L6 -2 10 3 Q1 7 -7 3 Z M-1 -3 L2 -1 -1 2 -4 -1 Z M-9 -9 H-5',
     clapper:'M-2 -7 L0 -11 2 -7 1 0 6 5 3 9 -3 9 -6 5 -1 0 Z M-8 -5 Q-12 0 -8 5 M8 -5 Q12 0 8 5 M-2 5 H2',
     minute:'M-8 10 L5 -7 M-5 6 Q-10 -4 9 -10 L7 -4 3 -3 6 -2 3 2 Z M-8 -8 A4 4 0 1 0 0 -8 A4 4 0 1 0 -8 -8 M-4 -10 V-8 H-2',
     toll:'M-6 -7 H6 L10 -1 0 10 -10 -1 Z M-10 -1 H10 M0 10 L-4 -1 0 -7 4 -1 Z M0 -11 V-8',
@@ -39,6 +44,8 @@ G.BossItemArt=(()=>{
     c.beginPath();c.arc(x,y,r,from,to);c.stroke()
   }
   function impact(c,f,col,still) {
+    if(f.kind==='ice') col='#e2fbff'
+    if(f.kind==='ember') col='#ff8148'
     const k=f.age/.4,t=still?1:k
     c.save()
     c.globalAlpha*=Math.min(1,(1-k)*1.6)
@@ -59,6 +66,13 @@ G.BossItemArt=(()=>{
       c.lineTo(x+dx,y+dy)
       c.lineWidth=still?2:f.kind==='cinder'?13:6;c.stroke()
       c.strokeStyle='#fffad9';c.lineWidth=1.6;c.stroke()
+      if(f.kind==='foil') {
+        const q=G.Game.player
+        c.globalAlpha*=.62
+        q.anim.draw(c,x+dx*t,y+dy*t,{flash:true,color:col})
+        c.strokeStyle=col;c.lineWidth=4
+        c.beginPath();c.moveTo(x+dx*t-10,y+dy*t);c.lineTo(x+dx*t+26,y+dy*t-32);c.stroke()
+      }
       if(['prism','crown','cinder'].includes(f.kind)) {
         c.translate(x+dx*t,y+dy*t)
         c.rotate(.35)
@@ -89,6 +103,22 @@ G.BossItemArt=(()=>{
     if(key==='wick') for(const e of G.BossItems.visible(p)) {
       const y=e.y-e.bodyH-12
       sigil(c,item,e.x,y,.65)
+    }
+    for(const s of p.burst.slabs||[]) {
+      c.save()
+      c.translate(s.x,s.y)
+      c.globalAlpha*=Math.min(1,s.left*3)
+      c.fillStyle='#38404b';c.fillRect(-38,-18,76,41)
+      c.fillStyle=s.spent?'#738477':'#a0ba85';c.fillRect(-35,-19,70,34)
+      c.strokeStyle=col;c.lineWidth=4
+      c.stroke(new Path2D('M-34 -13 L-4 -5 -14 1 22 15 M-9 0 L17 -4 21 -15'))
+      c.restore()
+    }
+    if(p.burst.flag) {
+      const f=p.burst.flag
+      c.strokeStyle=col;c.lineWidth=3;arc(c,f.x,f.y,110)
+      c.setLineDash([6,7]);arc(c,f.x,f.y,102);c.setLineDash([])
+      G.DuelArt.banner(c,f,true,t)
     }
     c.translate(p.x,p.y)
     const glow=c.createRadialGradient(0,0,0,0,0,r)
@@ -132,7 +162,11 @@ G.BossItemArt=(()=>{
       }
       c.restore()
     }
-    const count=key==='halo'?blocks:key==='prism'?4:3
+    for(const i of p.burst.teeth||[]) {
+      const q=G.BossItems.tooth(p,i)
+      sigil(c,item,q.x-p.x,q.y-p.y,1.36)
+    }
+    const count=key==='keywheel'?0:key==='halo'?blocks:key==='prism'?4:key==='foil'?1:3
     for(let i=0;i<count;i++) {
       const a=i*tau/count-t*.86
       sigil(c,item,Math.cos(a)*r,Math.sin(a)*r,1.12)

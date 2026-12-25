@@ -57,7 +57,7 @@ for(const a of 'wubrg'){
 }
 assert.equal(Types.mult('w',['u','b']),2.4)
 assert.equal(Types.mult('w',['r','g']),.36)
-assert(G.DEX.length>=110 && G.DEX.length<=120)
+assert.equal(G.DEX.length,123)
 for(const c of G.DEX){
   const pool=G.Moves.poolFor(c)
   assert(pool.some(s=>s.id===c.starterSpell))

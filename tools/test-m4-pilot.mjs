@@ -24,7 +24,7 @@ for(let i=0;i<5;i++) {
 }
 console.log('PASS 100 reserved IDs, 75 regulars, 25 hunters, five live pilots')
 const seen=[]
-assert.deepEqual(G.DEX.map(c=>c.dex),[...Array.from({length:114},(_,i)=>i+1),215,216,217,218])
+assert.deepEqual(G.DEX.map(c=>c.dex),[...Array.from({length:114},(_,i)=>i+1),215,216,217,218,219,220,221,222,223])
 for(const [index,plane] of G.Regions.ALL.entries()) {
   const {st}=start(index)
   const {rings,hunters}=G.Enemies.enemies[plane.id]
@@ -68,7 +68,7 @@ for(const [index,plane] of G.Regions.ALL.entries()) {
 }
 assert.equal(seen.length,101)
 assert.deepEqual(seen.sort((a,b)=>a-b),G.DEX.filter(c=>!c.boss).map(c=>c.dex))
-console.log('PASS 101 exclusive homes, 20 pools, half-level blends, 500 summons and 118 Bestiary entries')
+console.log('PASS 101 exclusive homes, 20 pools, half-level blends, 500 summons and 123 Bestiary entries')
 
 for(const depth of [2,3,6,7,9,10,12]) {
   const {st,p}=start(0,depth)

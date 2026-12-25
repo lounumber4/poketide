@@ -15,7 +15,7 @@ G.World = (() => {
   }
   const kind=(x,y)=>G.Routes.obstacle(x,y)?.kind
   const path=(x,y)=>G.Terrain.path(plane,x,y,seed,G.Terrain.fbm)
-  const floor=(x,y)=>!kind(Math.floor(x/32),Math.floor(y/32)) && !G.Environment.blocked(x,y)
+  const floor=(x,y)=>!kind(Math.floor(x/32),Math.floor(y/32)) && !G.Environment.blocked(x,y) && !G.Cairns.blocked(x,y)
   function openArena(site) {
     G.Routes.open(site)
     G.Environment.clearThreats()

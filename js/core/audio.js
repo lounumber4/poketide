@@ -187,10 +187,19 @@ G.Audio = (() => {
   }
   // Paired effects share the voice ceiling and coalesce simultaneous summons.
   function rite(dex,beat) {
-    const hz=({215:148,216:858,217:93,218:323})[dex]
+    const tones={step:124,glass:1210,key1:293,key2:370,key3:440,wrong:122,
+      ice:1100,thunder:96,bolt:740,ember:182,stone:77,sun:392,wind:523,cloth:312}
+    const hz=tones[beat]||({215:148,216:858,217:93,218:323,219:886,220:208,221:491,222:82,223:349})[dex]
     if(!hz || !ready('rite'+dex+beat,.16)) return
     if(beat==='break') return note(720,.23,.043,'triangle',0,138)
     if(beat==='loot') return note(1120,.18,.026,'sine',0,1410)
+    if(dex>=219 && beat!=='fall') {
+      const horn=beat==='wind'||beat==='sun'
+      const snap=['step','bolt','cloth','ember','stone'].includes(beat)
+      note(hz,horn?.44:.15,.046,beat==='ember'?'sawtooth':'triangle',0,hz*(snap?.28:.97))
+      if(!snap) note(hz*(horn?1.5:1.94),.19,.022,'sine',beat==='glass'?.11:.025,hz*1.5)
+      return
+    }
     const end=beat==='fall'?hz*.32:beat==='pulse'?hz*1.7:hz*.84
     note(hz,dex===216?.13:.52,.041,dex===217?'sawtooth':'triangle',0,end)
     note(hz*(dex===215?2.7:1.04),.39,.023,'sine',dex===216?.17:.05,end*1.5)

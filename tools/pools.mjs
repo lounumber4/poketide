@@ -2,7 +2,8 @@
 export function pools({creatures,foes,world:{waves,planes}}){
   const ids=list=>list.map(c=>c.dex)
   const cast=creatures.concat(foes)
-  const bosses=waves.BOSS_SLOTS.map(({bst:[lo,hi]})=>creatures.filter(c=>c.boss&&c.bst>=lo&&c.bst<=hi))
+  const bosses=waves.BOSS_SLOTS.map(({bst:[lo,hi]},i)=>creatures.filter(c=>
+    c.boss && (c.bossSlots?c.bossSlots.includes(i+1):c.bst>=lo && c.bst<=hi)))
   const byPlane=fn=>Object.fromEntries(planes.map((p,i)=>[p.id,fn(p,i)]))
   const regions=byPlane(p=>ids(cast.filter(c=>!c.enemyOnly&&c.planes.includes(p.id))))
   const enemies=byPlane((p,i)=>{

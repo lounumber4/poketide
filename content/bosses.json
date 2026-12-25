@@ -263,5 +263,81 @@
       "pollenFork",
       "hatchComb"
     ]
+  },
+  {
+    "dex": 219,
+    "name": "Blade of the Second Shore",
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "splitStep",
+      "pearlThrust"
+    ],
+    "phase2": [
+      "crossedWake",
+      "splitStep",
+      "pearlThrust"
+    ]
+  },
+  {
+    "dex": 220,
+    "name": "Pilgrim of the Nine Locks",
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "lockwheel",
+      "procession"
+    ],
+    "phase2": [
+      "countermarch",
+      "procession",
+      "lockwheel"
+    ]
+  },
+  {
+    "dex": 221,
+    "name": "Chancellor of the Broken Sky",
+    "color": "U",
+    "weight": 0.5,
+    "threshold": 0.5,
+    "phase1": [
+      "quietThunder",
+      "copperFork"
+    ],
+    "phase2": [
+      "reverseScript",
+      "quietThunder",
+      "copperFork"
+    ]
+  },
+  {
+    "dex": 222,
+    "name": "The Cairn That Walks",
+    "color": "G",
+    "threshold": 0.5,
+    "phase1": [
+      "ridgeRise",
+      "rootStone"
+    ],
+    "phase2": [
+      "screeRun",
+      "ridgeRise",
+      "rootStone"
+    ]
+  },
+  {
+    "dex": 223,
+    "name": "Marshal of the Goldwind",
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "raiseColors",
+      "processionalLance"
+    ],
+    "phase2": [
+      "joiningDay",
+      "processionalLance",
+      "raiseColors"
+    ]
   }
 ]

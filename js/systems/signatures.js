@@ -76,7 +76,7 @@ G.Signatures = (() => {
           if(!f.path.some((q,j)=>j && G.Combat.segment(f.path[j-1],q,e,f.width))) continue
         } else if(!inside(f,e,f.a,f.m)) continue
         if(f.kind==='vine') control(e,'root',.42)
-        else hit(p,e,f.m,.48)
+        else hit(p,e,{...f.m,indirect:true},.48)
       }
     }
   }
@@ -163,19 +163,19 @@ G.Signatures = (() => {
       hit(p,e,{...m,dmg:damage,ultHits:1,drain:0,knock:0})
     }
   }
-  function arrow(p,m,origin,a,volley,split,exclude) {
+  function arrow(p,m,origin,a,volley,split,mirrorVolley,exclude) {
     const {x,y}=origin
     const life=m.range/m.speed
     const vine=m.evolved?trail(p,'vine',life+.65,{path:[{x,y}],width:14,next:0}):null
     G.Projectiles.spawn({m,x,y,vx:m.speed*Math.cos(a),vy:m.speed*Math.sin(a),
-      r:m.size,life,hits:new Set(exclude),pierce:split?0:Number.MAX_SAFE_INTEGER,split,volley,vine,homing:m.evolved?2.1:0})
+      r:m.size,life,hits:new Set(exclude),pierce:split?0:Number.MAX_SAFE_INTEGER,split,volley,mirrorVolley,vine,homing:m.evolved?2.1:0})
   }
   function arrowHit(p,shot,e) {
     if(shot.volley || shot.vine) control(e,'root',shot.volley?1.5:.5)
     if(!shot.split) return
     const a=Math.atan2(shot.vy,shot.vx),m=shot.m
     for(const d of [-.31,.31]) arrow(p,{...m,dmg:m.dmg*.78,range:m.range*.64},
-      shot,a+d,shot.volley,false,shot.hits)
+      shot,a+d,shot.volley,false,shot.mirrorVolley,shot.hits)
   }
   function breath(p,s,hit) {
     const {m}=s
@@ -372,9 +372,9 @@ G.Signatures = (() => {
     switch(m.kind) {
       case 'longbow': {
         if(s.time<.12) return
-        const volley=s.number%5===0
-        arrow(p,m,p,s.a,volley,m.lvl>=2)
-        if(volley) for(const a of [-.45,-.22,.22,.45]) arrow(p,m,p,s.a+a,true,false)
+        const volley=s.number%5===0,mirrorVolley={}
+        arrow(p,m,p,s.a,volley,m.lvl>=2,mirrorVolley)
+        if(volley) for(const a of [-.45,-.22,.22,.45]) arrow(p,m,p,s.a+a,true,false,mirrorVolley)
         break
       }
       case 'breath':

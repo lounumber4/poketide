@@ -147,6 +147,7 @@ G.BossCombat = (() => {
   function shift(e,pl) {
     if(e.phase!==1 || e.hp>e.maxHp*e.signature.threshold) return
     e.phase=2
+    e.pendingFan=null
     e.rageAt=e.age
     e.rageAbove=e.y>pl.y+55
     if(!e.exposed) e.figure=null
@@ -278,6 +279,7 @@ G.BossCombat = (() => {
   }
   // The first entry of the second cycle is also the immediate half-health response.
   const patterns={
+    ...G.BossDuels.patterns({mark,line,beams}),
     ...G.BossRites.patterns({mark,line,step,beams}),
     thornSweep(e,pl,a){
       for(let i=-1;i<=1;i++) volley(e,a+i*.38,5,1.1,{delay:(i+1)*.24})
@@ -433,6 +435,8 @@ G.BossCombat = (() => {
         if(e.frenzyPending) {e.frenzyPending=false;e.cool=0}
       }
     }
+    if(e.dex>=219) G.BossDuels.tick(e,pl,dt)
+    if(e.dead) return
     if(e.shotTime>0) e.shotTime-=dt
     e.pressure*=Math.exp(-1.15*dt)
     e.trail=G.U.damp(e.trail,e.hp/e.maxHp,2.3,dt)
@@ -457,7 +461,8 @@ G.BossCombat = (() => {
       const f=e.marks[i]
       f.t+=dt
       if(f.rite) {
-        G.BossRites.update(e,pl,f,dt)
+        if(e.dex>=219) G.BossDuels.update(e,pl,f)
+        else G.BossRites.update(e,pl,f,dt)
         if(e.dead) return // reflected damage can clear the entire attack
         if(f.t>=0) f.fired=true
         if(f.t>=f.duration) e.marks.splice(i,1)
@@ -497,7 +502,7 @@ G.BossCombat = (() => {
   function health(c,e) {
     if(e.age<1.85 || e.age-e.rageAt<1.5) return
     const w=Math.round(e.r*2.4), h=Math.round(e.scale*2.5)
-    const x=Math.round(e.x-w/2), y=Math.round(e.y+e.r+7)
+    const x=Math.round(e.x-w/2), y=Math.round(e.y+(e.wheel?171:e.r+7))
     c.save()
     c.fillStyle='#140d1c';c.fillRect(x-3,y-3,w+6,h+6)
     c.fillStyle='#592334';c.fillRect(x,y,w,h)
@@ -567,6 +572,6 @@ G.BossCombat = (() => {
     }
     c.restore()
   }
-  return {init,zones,warn,land,shadow,warning,seconds,remaining,countdown,mitigate,enter,shift,cast,update,
+  return {mark,recover,init,zones,warn,land,shadow,warning,seconds,remaining,countdown,mitigate,enter,shift,cast,update,
     speed,strike,draw,aura,health,reward,patterns}
 })()

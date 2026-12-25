@@ -75,6 +75,12 @@ G.Spawner = {
     list.push(e)
     return e
   },
+  drawBoss(pool,roll=Math.random()) {
+    const weight=id=>G.Bosses[id].weight??1
+    let left=roll*pool.reduce((total,id)=>total+weight(id),0)
+    for(const id of pool) if((left-=weight(id))<0) return id
+    return pool.at(-1)
+  },
   boss(c,x,y,index){
     const slot=Math.min(index,G.Enemies.BOSS_SLOTS.length-1)
     const e=new G.Enemy(c,x,y,G.Enemies.BOSS_SLOTS[slot],true,slot)
@@ -160,7 +166,7 @@ G.Spawner = {
             const d=Math.hypot(dx,dy)||1,overlap=gap-d
             if(overlap<=0) continue
             const k=overlap*.45/d
-            if(!a.signature && !a.standard && !a.outrider && !a.grave && !a.intent && !a.wind && !a.rush && !a.march) {
+            if(!a.signature && !a.fixture && !a.standard && !a.outrider && !a.grave && !a.intent && !a.wind && !a.rush && !a.march) {
               if(a.chargePush) G.World.move(a,dx*k,dy*k)
               else {a.x+=dx*k; a.y+=dy*k}
               const next=cell(a,size)
@@ -170,7 +176,7 @@ G.Spawner = {
                 bits=neighbors(base,c)&-(bit*2)
               }
             }
-            if(!b.signature && !b.standard && !b.outrider && !b.grave && !b.intent && !b.wind && !b.rush && !b.march) {
+            if(!b.signature && !b.fixture && !b.standard && !b.outrider && !b.grave && !b.intent && !b.wind && !b.rush && !b.march) {
               const old=cell(b,size)
               if(b.chargePush) G.World.move(b,-dx*k,-dy*k)
               else {b.x-=dx*k; b.y-=dy*k}
@@ -212,7 +218,7 @@ G.Spawner = {
       const extra=wave-G.Enemies.BOSS_SLOTS.length
       const pool=pools[(index+(st.echo?2:0))%pools.length]
       const start=Math.max(due,t-dt)
-      st.landing=G.BossCombat.warn(G.getCreature(G.U.pick(pool)),Math.min(index,pools.length-1),pl,start)
+      st.landing=G.BossCombat.warn(G.getCreature(this.drawBoss(pool)),Math.min(index,pools.length-1),pl,start)
       st.landing.wave=wave
       G.World.openArena(st.landing)
       if(st.echo) st.echo=null
@@ -232,7 +238,8 @@ G.Spawner = {
     this.separate(list)
     G.EnemyMgr.list=list.filter(e=>{
       if(e.dead) return (e.fade||0)<.65
-      if(e.boss || e.miniBoss || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2) return true
+      if(e.boss || e.miniBoss || e.recruit==='tablets' || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2) return true
+      if(e.fixture) e.die(null,false)
       e.retired=true
       if(e.solar || e.c.enemyOnly) G.Solar.leave(e,st)
       return false
@@ -257,5 +264,8 @@ G.Spawner = {
       G.BossCombat.land(site,e,pl)
       G.EnemyMgr.list.push(e)
     }
+    // Check the pre-cull list so the final banner also clears its recipients,
+    // even when it leaves view or is crushed by this frame’s landing.
+    if(list.some(o=>o.recruit==='banners')) G.BossDuels.gifts()
   }
 }

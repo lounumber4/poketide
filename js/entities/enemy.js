@@ -46,6 +46,8 @@ G.Enemy = class {
   hurt(n,color,dx=0,dy=0,knock=0,move={},crit=false) {
     if(this.dead || this.submerged) return 0
     const {credit=true,ultHits=0}=move
+    if(n>0 && (G.BossDuels.block(this) || G.BossDuels.deflect(this))) return 0
+    if(this.fixture) knock=0
     if(this.recruit && (G.BossRites.shared(this)&2)) n*=.68
     if(this.openBark) n*=1.35
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
@@ -69,7 +71,10 @@ G.Enemy = class {
     // Keep the leading edge across a volley, including same-frame pellets.
     if(!this.boss && dealt>0) this.trailHp=Math.max(this.trailHp,this.hp)
     this.hp-=dealt
-    if(this.signature && credit && dealt>0) G.BossRites.hit(this,dealt)
+    if(this.signature && credit && dealt>0 && this.hp>0) {
+      G.BossRites.hit(this,dealt)
+      G.BossDuels.hit(this,dealt)
+    }
     if(this.bark && dealt>0 && credit && !move.dot) G.Forest.reflect(this,dealt,dx,dy,move)
     // Account here before on-kill chains. Each hit has passed armor, boss
     // pressure and the remaining-HP cap. Uncredited damage grants nothing.
@@ -85,6 +90,7 @@ G.Enemy = class {
       return dealt
     }
     this.die(color,credit,net-dealt)
+    if(this.fixture && credit) G.BossDuels.broken(this,move)
     return dealt
   }
   die(color,credit,overkill=0) {
@@ -102,6 +108,7 @@ G.Enemy = class {
       if(G.Game.st.plane.id==='bog') G.Fen.death(this,overkill,claimed)
     }
     if(this.returned) return
+    if(credit && !this.boss) G.BossDuels.kill(this,G.Game.player)
     if(this.boss) G.Game.player.restoreHealth(.5)
     if(!credit) return
     const pl=G.Game.player
@@ -158,6 +165,8 @@ G.Enemy = class {
   update(dt,pl) {
     if(!this.falling) this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
+    if(this.fixture) {this.stun=Math.max(0,this.stun-dt);return}
+    if(this.stoneLife && (this.stoneLife-=dt)<=0) return this.die(null,false)
     if(this.guard || this.solar || this.station || this.reflected || this.lift)
       G.Solar.tick(this,dt,G.Game.st,pl)
     if(this.rally) G.EnemyMechanics.expire(this,dt)
@@ -197,6 +206,7 @@ G.Enemy = class {
       if(gifts&1) speed*=1.35
       if(gifts&4) this.hp=Math.min(this.maxHp,this.hp+this.maxHp*.055*dt)
     }
+    if(this.tailwind) speed*=1.25
     if(this.solar) speed=Math.min(365,speed*this.solar.speed)
     if(this.miniBoss && d>320) speed=Math.max(speed,Math.min(420,d*.78))
     if(far && !this.signature && d<(this.role==='summoner'?250:205)) speed=d<144?-speed*.55:0
@@ -210,6 +220,7 @@ G.Enemy = class {
     // pursuit. Impulses and timed attacks keep their original paths and clocks.
     speed=G.U.clamp(speed,-480,480)*G.DevMode.values.enemySpeed
     const aura=pl.burst?.item
+    if(G.BossItems.onSlab(pl,this)) speed*=.55
     if(aura?.snare && d<=aura.radius+this.r) speed*=1-aura.snare
     if(this.root || this.stun || this.wind>0) speed=0
     const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
@@ -308,6 +319,7 @@ G.Enemy = class {
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
     if(this.submerged || this.falling) return
+    if(this.fixture) {if(!this.dead) G.DuelArt.prop(c,this);return}
     if(this.grave && (!this.grave.sentry || this.dead)) return
     if(this.outrider && this.dead) return
     if(this.standard) {
@@ -328,6 +340,7 @@ G.Enemy = class {
     this.anim.draw(c,this.x,this.y-rise,{sink:sink+emerge,gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(sink) G.Shoals.collar(c,this)
     if(this.recruit && !this.dead) G.BossRiteArt.badge(c,this)
+    if(!this.dead && (this.sunWard || this.tailwind || this.signature)) G.DuelArt.badge(c,this)
     if(this.dead) return
     c.save()
     c.globalAlpha*=G.Settings.get('dangerOpacity')

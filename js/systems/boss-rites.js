@@ -1,7 +1,7 @@
 // Long casts use the same three telegraph slots, pause clock, phase cancellation
 // and exposure window as strikes. Only the run owns remains, never the save.
 G.BossRites=(()=>{
-  const caps={graves:24,zombies:6,brood:6,life:18}
+  const caps={graves:24,zombies:6,brood:6,mirrors:2,tablets:3,banners:2,sentinels:2,life:18}
   const tau=2*Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
   const live=e=>!e.dead && !e.retired
   const reach=260
@@ -26,6 +26,7 @@ G.BossRites=(()=>{
       st.remains=[]
     for(const ally of e.retinue||[]) if(live(ally)) ally.die(null,false)
     if(e.retinue) e.retinue.length=0
+    G.BossDuels.dismiss(e,st)
     e.marks.length=0
   }
   // A bound recruit has one chase AI. The source art must never activate a
@@ -113,6 +114,7 @@ G.BossRites=(()=>{
     sweep:'FLAME SWEEP',hatch:'BREAK THE HIVE'}
   function cue(e) {
     const f=e.marks?.find(m=>m.rite)
+    if(e.dex>=219) return G.BossDuels.cue(e)
     if(!f) return ''
     if(f.broken) return 'BROKEN'
     if(f.rite==='bell' && f.t>=0) return f.raised.length?'THE DEAD RISE':'SILENT BELL'
@@ -212,5 +214,5 @@ G.BossRites=(()=>{
         break
     }
   }
-  return {patterns,record,expire,dismiss,hit,update,clockRate,cue,caps,traits,shared,hiveRadius,reach}
+  return {recruit,patterns,record,expire,dismiss,hit,update,clockRate,cue,caps,traits,shared,hiveRadius,reach}
 })()

@@ -400,6 +400,6 @@ await browser(async({send,evaluate:ev,wait})=>{
   }
   if(!baseline) {
     await ev('test.cues()')
-    console.log('PASS 17 bosses, attack names, exposed and frenzy at 390x844')
+    console.log('PASS 22 bosses, attack names, exposed and frenzy at 390x844')
   }
 })

@@ -13,6 +13,8 @@ G.Combat = (() => {
   const tint={crit:'#88ff53',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
   function hit(pl,e,m,k=1,shot=null) {
     if(e.dead || e.submerged) return
+    // A ward or a dark plate also stops status, drain and on-hit procs.
+    if(G.BossDuels.block(e) || G.BossDuels.deflect(e)) return
     const s=pl.S, crit=Math.random()<s.crit+.05
     const mult=G.Types.mult(m.type,e.types)
     const base=m.dmg*pl.atk*k*mult*G.RunItems.superK(pl,mult)
@@ -40,8 +42,9 @@ G.Combat = (() => {
     }
     // The return leg of a blade can catch the back of a fixed guard.
     const move=(e.guard || e.bark) && shot && !shot.orb?{...m,from:Math.atan2(-shot.vy,-shot.vx)}:m
-    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,move,crit)
-    if(pl.burst) G.BossItems.onHit(pl,e,dealt,shot)
+    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,
+      e.recruit==='mirrors' && shot?{...move,mirrorVolley:shot.mirrorVolley??={}}:move,crit)
+    if(pl.burst) G.BossItems.onHit(pl,e,dealt,shot,m)
     if(m.kind==='sword' && m.evolved && !m.ultHits && dealt>0) G.Signatures.ward(pl)
     if(m.drain) {
       const scale=e.boss ? (G.Signatures.drainPair(pl)?.bossDrain ?? 1) : 1
@@ -68,13 +71,14 @@ G.Combat = (() => {
     }
   }
   function shoot(p,m,a) {
+    const mirrorVolley={}
     const n=m.count
     for(let i=0;i<n;i++){
       // Leave one shot on target even with an even number of returning blades.
       const offset=m.kind==='nova'?i*TAU/n:m.kind==='boomerang'?(i-Math.floor(n/2))*m.spread:
         (i-(n-1)/2)*(m.arc?m.arc/Math.max(1,n-1):m.spread||.1)
       const speed=m.speed, boom=m.kind==='boomerang'?m.radius/speed:0
-      G.Projectiles.spawn({m,x:p.x,y:p.y,vx:speed*Math.cos(a+offset),vy:speed*Math.sin(a+offset),
+      G.Projectiles.spawn({m,mirrorVolley,x:p.x,y:p.y,vx:speed*Math.cos(a+offset),vy:speed*Math.sin(a+offset),
         hits:new Set(),boom,bsp:speed*1.1,r:m.size,life:m.life||(m.range?m.range/speed:3),pierce:boom?Number.MAX_SAFE_INTEGER:m.pierce||0,color:color(m)})
     }
   }
@@ -203,7 +207,7 @@ G.Combat = (() => {
   function tick(dt,pl) {
     // Advance work remaining, never bake water drag into a move or cooldown.
     // Time already spent winding up is preserved on every shoreline crossing.
-    const attackDt=dt*(pl.attackRate??1)*(pl.burst?.item.haste??1)
+    const attackDt=dt*(pl.attackRate??1)*G.BossItems.haste(pl)
     pl.attackClock=(pl.attackClock??0)+attackDt
     let dash
     for(const spell of pl.moves) {
@@ -242,6 +246,10 @@ G.Combat = (() => {
     const shots=G.Projectiles.all()
     for(let i=shots.length-1;i>=0;i--){
       const p=shots[i]
+      if(G.Cairns.cover(p) || (!p.friendly && G.BossItems.intercept(pl,p))) {
+        shots.splice(i,1)
+        continue
+      }
       if(!p.friendly) {
         if(p.life>0 && !(p.strip && !p.bounced) && distance(p,pl)<p.r+pl.r) {
           if(p.boss) G.BossCombat.strike(p.boss,pl,p.dmg,p.effect)
@@ -252,6 +260,8 @@ G.Combat = (() => {
         continue
       }
       for(const e of near(p,p.r)){
+        if(e.recruit==='tablets' && e.darkUntil>e.leader.age) continue
+        if(!p.orb && G.BossDuels.deflect(e)) {shots.splice(i,1);break}
         if(p.orb){
           if((p.hitLog.get(e)??-1)>pl.attackClock) continue
           p.hitLog.set(e,pl.attackClock+p.rehit)

@@ -2,6 +2,11 @@
 // never the persistent save, relic pool, or boss chest queue.
 G.BossItems=(()=>{
   const items={
+    219:{key:'foil',name:'Shoreglass Foil',label:'Echo a strike',seconds:7,color:'#80f5ff',hz:924},
+    220:{key:'keywheel',name:'Ninth Keywheel',label:'3 shield teeth',seconds:8,color:'#ffce65',hz:282},
+    221:{key:'cuff',name:'Squallweft Cuff',label:'Every third hit',seconds:6,color:'#92caff',hz:639},
+    222:{key:'heel',name:'Cairnrunner Heel',label:'Leave stone cover',seconds:8,color:'#abf477',hz:103},
+    223:{key:'vane',name:'Vane of the Dawnroad',label:'Haste & one ward',seconds:9,color:'#ffdf81',hz:449},
     215:{key:'clapper',name:'Ashbell Clapper',label:'Echo slain foes',seconds:7,color:'#8dffce',period:.35,radius:110,hz:174},
     216:{key:'minute',name:'Minute Feather',label:'Return shots',seconds:6,color:'#70eeff',period:.23,radius:174,hz:812,haste:1.35},
     217:{key:'toll',name:'Tollfire Ruby',label:'Gold at the rim',seconds:8,color:'#ffac4a',period:.6,radius:152,hz:126},
@@ -36,6 +41,16 @@ G.BossItems=(()=>{
     p.bossItemNotice=false
     if(st.toast===st.heldNotice) st.toastUntil=0
     p.burst={item,left:item.seconds,next:0,pulse:0,blocks:3,art:[],burns:new Set(),echoAt:0}
+    const b=p.burst
+    if(item.key==='foil') b.next=1
+    if(item.key==='keywheel') b.teeth=[0,1,2]
+    if(item.key==='cuff') b.hits=0
+    if(item.key==='heel' || item.key==='vane') {
+      b.last={x:p.x,y:p.y}
+      b.travel=0
+      if(item.key==='heel') b.slabs=[]
+      else {b.flag=b.last;b.blocks=1}
+    }
     if(item.stats) {
       p.mods.bossItem=item.stats
       p.refreshStats()
@@ -76,6 +91,12 @@ G.BossItems=(()=>{
     b.art.push({kind,x:from.x,y:from.y,u:to.x,v:to.y,r,age:0})
   }
   function absorb(p) {
+    if(is(p,'vane') && p.burst.blocks && distance(p,p.burst.flag)<=110) {
+      p.burst.blocks=0
+      trace(p.burst,'wave',p,p,72)
+      G.Audio.rite(223,'sun')
+      return true
+    }
     if(!is(p,'halo')) return false
     if(G.Game.st.time<p.burst.blockUntil) return true
     if(!p.burst.blocks) return false
@@ -85,10 +106,42 @@ G.BossItems=(()=>{
     G.FX.callout(p.x,p.y-p.bodyH,'ABSORBED',p.burst.item.color)
     return true
   }
-  function onHit(p,e,dealt,shot) {
+  function onHit(p,e,dealt,shot,move={}) {
     const b=p.burst
     if(!b || !dealt) return
     const key=b.item.key
+    if(key==='foil' || key==='cuff') {
+      if(move.dot || move.indirect || move.area || ['trail','aura','mine','meteor','orbit'].includes(move.kind)) return
+      if(key==='foil') b.lastHit={e,dealt,x:e.x,y:e.y}
+      else if(++b.hits%3===0 && G.Game.st.time>=b.echoAt) {
+        b.echoAt=G.Game.st.time+.4
+        const link=b.pulse++%3
+        G.Audio.rite(221,['bolt','ice','ember'][link])
+        if(link===0) {
+          const used=new Set([e])
+          let q=e
+          trace(b,'storm',p,e)
+          strike(p,e,.8)
+          for(let i=0;i<2;i++) {
+            const target=G.Projectiles.nearest(G.EnemyMgr.list,q.x,q.y,148,used)
+            if(!target) break
+            used.add(target)
+            trace(b,'storm',q,target)
+            strike(p,target,.8)
+            q=target
+          }
+        } else if(link===1) {
+          trace(b,'ice',p,e,45)
+          e.chill=Math.max(e.slow?e.chill:0,.52)
+          e.slow=Math.max(e.slow,1.25)
+          strike(p,e,1.35)
+        } else {
+          trace(b,'ember',p,e,88)
+          for(const o of near(e,88)) strike(p,o,1.12)
+        }
+      }
+      return
+    }
     if(key==='solar') {
       trace(b,'wave',e,e,53)
       for(const foe of near(e,53)) if(foe!==e) strike(p,foe,.32)
@@ -217,9 +270,61 @@ G.BossItems=(()=>{
       volley(p,b,key)
     }
   }
+  function tooth(p,i) {
+    const a=i*Math.PI*2/3-(8-p.burst.left)*2.3
+    return {x:p.x+Math.cos(a)*62,y:p.y+Math.sin(a)*62}
+  }
+  function intercept(p,s) {
+    const b=p.burst
+    if(!b || s.life<=0 || s.friendly) return false
+    if(b.teeth) {
+      const i=b.teeth.findIndex(n=>distance(s,tooth(p,n))<=s.r+23)
+      if(i<0) return false
+      const q=tooth(p,b.teeth.splice(i,1)[0])
+      const target=G.Projectiles.nearest(G.EnemyMgr.list,s.x,s.y,520)
+      trace(b,'keywheel',q,target||s,22)
+      if(target) strike(p,target,2.4)
+      G.Audio.rite(220,'key'+(3-b.teeth.length))
+      return true
+    }
+    const slab=b.slabs?.find(q=>!q.spent && distance(s,q)<=s.r+46)
+    if(!slab) return false
+    slab.spent=true
+    trace(b,'wave',slab,slab,46)
+    G.Audio.rite(222,'stone')
+    return true
+  }
+  const haste=p=>is(p,'vane')?(distance(p,p.burst.flag)<=110?1.3:1):(p.burst?.item.haste??1)
+  const onSlab=(p,e)=>p.burst?.slabs?.some(q=>distance(q,e)<=46+e.r)
+  function travel(p,b,dt) {
+    if(b.slabs) b.slabs=b.slabs.filter(q=>(q.left-=dt)>1e-8)
+    const stride=b.slabs?110:160,d=distance(p,b.last)
+    b.travel+=d
+    // Only the last two footfalls can survive even a very large displacement.
+    if(b.travel>=stride) {
+      const n=Math.min(Math.floor(b.travel/stride),b.slabs?2:1)
+      b.travel%=stride
+      for(let i=n-1;i>=0;i--) {
+        const k=(b.travel+i*stride)/d
+        const q={x:G.U.lerp(p.x,b.last.x,k),y:G.U.lerp(p.y,b.last.y,k)}
+        if(b.slabs) {
+          if(b.slabs.length>=2) b.slabs.shift()
+          b.slabs.push({...q,left:1.5})
+          trace(b,'wave',q,q,46)
+          G.Audio.rite(222,'stone')
+        } else {
+          trace(b,'vane',b.flag,q)
+          b.flag=q
+          G.Audio.rite(223,'cloth')
+        }
+      }
+    }
+    b.last={x:p.x,y:p.y}
+  }
   function tick(p,dt) {
     const b=p.burst
     if(!b) return
+    if(b.last) travel(p,b,dt)
     b.art=b.art.filter(f=>(f.age+=dt)<.4)
     if(!b.item.period || b.next>1e-8) return
     if(b.item.key==='quake' && !p.motion.x && !p.motion.y) {b.next=0;return}
@@ -228,8 +333,20 @@ G.BossItems=(()=>{
   }
   function advance(p,dt) {
     if(!p.burst) return
-    p.burst.next-=dt
+    const b=p.burst
+    b.next-=dt
+    if(b.item.key==='foil' && b.next<1e-8) {
+      b.next+=1
+      const h=b.lastHit
+      b.lastHit=null
+      const target=h && G.Projectiles.nearest(G.EnemyMgr.list,h.x,h.y,275,new Set([h.e]))
+      if(target) {
+        trace(b,'foil',h,target)
+        target.hurt(h.dealt*.7,b.item.color,0,0,0,{kind:'burst',area:true})
+        G.Audio.rite(219,'glass')
+      }
+    }
     if((p.burst.left-=dt)<1e-8) clear(p,false)
   }
-  return {items,give,activate,clear,is,enemyRate,visible,absorb,onHit,onKill,tick,advance}
+  return {intercept,tooth,haste,onSlab,items,give,activate,clear,is,enemyRate,visible,absorb,onHit,onKill,tick,advance}
 })()

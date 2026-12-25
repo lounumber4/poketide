@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
 import {readFileSync} from 'node:fs'
-import {browser} from './browser.mjs'
+import {challenge} from './boss-sandbox.mjs'
 import {harness} from './m4-harness.mjs'
 
 const {G,start}=harness()
 const {EnemyMgr:units,BossRites:R,BossCombat:C,Spawner:S,BossItems:items}=G
 const batch=[215,216,217,218]
-const all=[10,11,17,24,30,37,43,50,56,63,69,113,114,...batch]
+const all=[10,11,17,24,30,37,43,50,56,63,69,113,114,...batch,219,220,221,222,223]
 const close=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' vs '+b)
 const dt=1/60
 const recruits=()=>units.list.filter(e=>e.recruit && !e.dead)
@@ -236,7 +236,7 @@ for(const [i,region] of G.Regions.ALL.entries()) {
 }
 assert.deepEqual([...drawn].sort((a,b)=>a-b),all)
 assert.equal(new Set(G.Creatures.map(c=>c.dex)).size,G.Creatures.length)
-assert.equal(new Set(all.map(d=>items.items[d].name)).size,17)
+assert.equal(new Set(all.map(d=>items.items[d].name)).size,22)
 for(const dex of batch) {
   const records=JSON.parse(readFileSync('assets/provenance-bespoke.json')).filter(r=>r.dex===dex)
   assert.equal(records.length,16)
@@ -253,7 +253,7 @@ const reserved=new Set(readFileSync('tools/denylist-mtg.txt','utf8').split(/\r?\
 const labels=roster.flatMap(([,id,name,title],i)=>{
   const [,item,duration]=rewards[i]
   assert(+duration>=5 && +duration<=10)
-  if(batch.includes(+id)) {
+  if(all.includes(+id)) {
     assert.equal(G.getCreature(id).name,name)
     assert.equal(G.Bosses[id].name,title)
     assert.equal(items.items[id].name,item)
@@ -265,52 +265,6 @@ assert.equal(new Set(labels).size,51)
 for(const name of labels) assert(!reserved.has(name),name)
 // Run the project's complete content + client string matcher independently of npm test.
 execFileSync(process.execPath,['tools/check-originality.mjs','--strings'])
-console.log('PASS all 17 landings, four rare item lifecycles and effects, original strings and dual sprite sets')
+console.log('PASS all 22 landings, four rare item lifecycles and effects, original strings and dual sprite sets')
 
-// Exercise the actual sandbox selector, landing, draw and tap handler on a phone.
-await browser(async({send,evaluate})=>{
-  await send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true})
-  const result=await evaluate(`(()=>{
-    const {Game:g,EnemyMgr:m}=G,seen=[]
-    const $=s=>document.querySelector(s)
-    G.DB.save.onboardingSeen=true
-    for(const dex of [215,216,217,218]) {
-      g.start(1001,G.Regions.BY[G.getCreature(dex).planes[0]])
-      const p=g.player
-      p.need=1e7;p.invuln=99;p.signature.t=99
-      g.st.spawn=999
-      $('#dev-toggle').click()
-      const menu=$('#dev-challenge')
-      if(menu.hidden || menu.disabled || menu.options.length!==18) throw Error('disabled challenge')
-      menu.value=dex
-      menu.dispatchEvent(new Event('change'))
-      if(g.st.landing?.dex!==dex || !g.active) throw Error('challenge '+dex)
-      for(let j=0;j<182;j++) g.frameStep(1/60,[1,0])
-      const b=m.list.find(e=>e.signature)
-      if(b?.dex!==dex) throw Error('missing landing')
-      b.age=4
-      b.hp=b.maxHp*.45
-      b.hurt(1)
-      for(let j=0;j<48;j++) g.frameStep(1/60,[0,0])
-      g.draw()
-      const cue=$('.boss-cue')
-      if(!cue.textContent || cue.scrollWidth>cue.clientWidth+1) throw Error('cue '+cue.textContent)
-      b.die(null,true)
-      for(let j=0;j<180 && g.active;j++) g.frameStep(1/60,[0,0])
-      $('.relics section > button').click()
-      g.frameStep(1/60,[0,0])
-      g.draw()
-      $('#boss-item').click()
-      g.frameStep(1/60,[0,0])
-      g.draw()
-      if(!$('#boss-item.active') || p.burst?.item!==G.BossItems.items[dex]) throw Error('tap '+dex)
-      const box=$('#boss-item').getBoundingClientRect()
-      if(box.x<0 || box.right>innerWidth) throw Error('chip '+dex)
-      seen.push(dex)
-    }
-    g.active=false
-    return seen
-  })()`)
-  assert.deepEqual(result,batch)
-},{signedOut:true,host:'127.0.0.1'})
-console.log('PASS sandbox challenge selector, arrivals, mobile cues, collapses and active tap chips')
+await challenge(batch)

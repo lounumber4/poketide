@@ -139,6 +139,7 @@ export function load(){
       if(!c.starter) for(const [k,v] of Object.entries(expected.stats)) check(c.stats[k]===v,'budget stats.'+k+' (expected '+v+')')
       check(c.bst===expected.bst,'budget bst (expected '+expected.bst+')')
     }
+    if(c.bossSlots) check(c.boss && list(c.bossSlots,n=>int(n,1,waves.BOSS_SLOTS.length)) && unique(c.bossSlots),'boss slots')
     check(list(c.planes,affinity)&&unique(c.planes),'planes')
     const identity=c.colors.join('')
     check(c.colors.length===2?pairs.includes(identity)&&c.guild===identity:c.guild===undefined,'guild')
@@ -198,6 +199,7 @@ export function load(){
   rows('bosses',bosses,(b,check)=>{
     const c=creatures.find(c=>c.dex===b.dex)
     check(c?.boss&&b.color===c.colors[0],'boss and color')
+    if(b.weight!==undefined) check(positive(b.weight),'encounter weight')
     check(b.threshold===.5,'threshold')
     for(const k of ['phase1','phase2']) check(list(b[k],text)&&new Set(b[k]).size>=2,k)
     check(b.phase2.some(id=>!b.phase1.includes(id)),'phase change')

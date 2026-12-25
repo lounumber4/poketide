@@ -264,5 +264,81 @@ G.Bosses = {
       "pollenFork",
       "hatchComb"
     ]
+  },
+  "219": {
+    "dex": 219,
+    "name": G.L('text.4155295085'),
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "splitStep",
+      "pearlThrust"
+    ],
+    "phase2": [
+      "crossedWake",
+      "splitStep",
+      "pearlThrust"
+    ]
+  },
+  "220": {
+    "dex": 220,
+    "name": G.L('text.56a9e9cb06'),
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "lockwheel",
+      "procession"
+    ],
+    "phase2": [
+      "countermarch",
+      "procession",
+      "lockwheel"
+    ]
+  },
+  "221": {
+    "dex": 221,
+    "name": G.L('text.29c228283d'),
+    "color": "U",
+    "weight": 0.5,
+    "threshold": 0.5,
+    "phase1": [
+      "quietThunder",
+      "copperFork"
+    ],
+    "phase2": [
+      "reverseScript",
+      "quietThunder",
+      "copperFork"
+    ]
+  },
+  "222": {
+    "dex": 222,
+    "name": G.L('text.704e272906'),
+    "color": "G",
+    "threshold": 0.5,
+    "phase1": [
+      "ridgeRise",
+      "rootStone"
+    ],
+    "phase2": [
+      "screeRun",
+      "ridgeRise",
+      "rootStone"
+    ]
+  },
+  "223": {
+    "dex": 223,
+    "name": G.L('text.08e21d1125'),
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "raiseColors",
+      "processionalLance"
+    ],
+    "phase2": [
+      "joiningDay",
+      "processionalLance",
+      "raiseColors"
+    ]
   }
 };

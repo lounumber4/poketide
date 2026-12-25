@@ -22533,5 +22533,723 @@
         }
       }
     }
+  },
+  {
+    "dex": 219,
+    "name": "Velisca",
+    "slug": "velisca",
+    "title": "Blade of the Second Shore",
+    "archetype": "illusionist",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Illusionist"
+    ],
+    "keywords": [
+      "Illusion",
+      "Precision"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 140,
+      "spd": 125,
+      "atk": 1.51
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "rimewake",
+    "role": "charger",
+    "tier": 4,
+    "boss": true,
+    "bossSlots": [
+      1,
+      2,
+      3
+    ],
+    "ascension": [
+      219
+    ],
+    "planes": [
+      "tides"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Her sister lives beyond the silver surface. They finish each other’s duels.",
+    "art": {
+      "source": "bespoke",
+      "palette": "U",
+      "silhouette": "illusionist",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.31,
+          0.02,
+          0.76,
+          0.5
+        ],
+        "subjectSize": 36,
+        "motion": "standard",
+        "exposure": 1.06,
+        "bodyHeight": 32
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 220,
+    "name": "Bronnekar",
+    "slug": "bronnekar",
+    "title": "Pilgrim of the Nine Locks",
+    "archetype": "sentinel",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Sentinel"
+    ],
+    "keywords": [
+      "Vigilance",
+      "Ward"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 159,
+      "spd": 110,
+      "atk": 1.47
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "shielder",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      2,
+      3,
+      4
+    ],
+    "ascension": [
+      220
+    ],
+    "planes": [
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Nine locks guard an empty room. The pilgrim carries the last key in his heart.",
+    "art": {
+      "source": "bespoke",
+      "palette": "W",
+      "silhouette": "sentinel",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.27,
+          0.065,
+          0.83,
+          0.63
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 221,
+    "name": "Neruvain",
+    "slug": "neruvain",
+    "title": "Chancellor of the Broken Sky",
+    "archetype": "wizard",
+    "colors": [
+      "U",
+      "R"
+    ],
+    "guild": "UR",
+    "creatureTypes": [
+      "Wizard"
+    ],
+    "keywords": [
+      "Frost",
+      "Burn"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "quenchline",
+    "role": "beamer",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      3,
+      4
+    ],
+    "ascension": [
+      221
+    ],
+    "planes": [
+      "plains",
+      "tides",
+      "bog",
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "He knots a storm into every line of his lectures and leaves the last verse to the wind.",
+    "art": {
+      "source": "bespoke",
+      "palette": "U",
+      "silhouette": "wizard",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.39,
+          0,
+          0.77,
+          0.39
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 222,
+    "name": "Dorrunel",
+    "slug": "dorrunel",
+    "title": "The Cairn That Walks",
+    "archetype": "beast",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Beast"
+    ],
+    "keywords": [
+      "Trample",
+      "Regeneration"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 164,
+      "spd": 107,
+      "atk": 1.53
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "tank",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      3,
+      4
+    ],
+    "ascension": [
+      222
+    ],
+    "planes": [
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "The oak remembers a valley where the mountain once knelt to drink.",
+    "art": {
+      "source": "bespoke",
+      "palette": "G",
+      "silhouette": "beast",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.52,
+          0.26,
+          1,
+          0.8
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "bodyHeight": 35
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 223,
+    "name": "Maerelle",
+    "slug": "maerelle",
+    "title": "Marshal of the Goldwind",
+    "archetype": "knight",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Knight"
+    ],
+    "keywords": [
+      "Rally",
+      "Charge"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 140,
+      "spd": 125,
+      "atk": 1.51
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "charger",
+    "tier": 4,
+    "boss": true,
+    "bossSlots": [
+      1,
+      2
+    ],
+    "ascension": [
+      223
+    ],
+    "planes": [
+      "plains"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Where her two colors meet, even a handful of farmers can hold the pass.",
+    "art": {
+      "source": "bespoke",
+      "palette": "W",
+      "silhouette": "knight",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.32,
+          0.105,
+          0.69,
+          0.46
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
   }
 ]

@@ -130,6 +130,7 @@ G.BossRiteArt=(()=>{
     c.closePath();c.fillStyle='#96702c46';c.fill();c.lineWidth=3;c.strokeStyle=col;c.stroke()
   }
   function ground(c,st) {
+    G.DuelArt.ground(c,st)
     const t=reduced()?0:st.time
     for(const g of st.remains) skull(c,g,false)
     for(const e of G.EnemyMgr.list) if(e.signature && !e.dead) {
@@ -165,7 +166,10 @@ G.BossRiteArt=(()=>{
   function badge(c,e) {
     c.save()
     const p={x:e.x,y:e.barY()-18}
-    if(e.recruit==='zombies') {
+    if(e.recruit==='sentinels') {
+      G.FXMarker(c,e.x,e.y,e.r+5,'#bef771')
+      star(c,p.x,p.y,11,'#bef771')
+    } else if(e.recruit==='zombies') {
       skull(c,p,true)
       G.FXMarker(c,e.x,e.y,e.r+3,mint)
     } else {
@@ -178,6 +182,7 @@ G.BossRiteArt=(()=>{
     c.restore()
   }
   function collapse(c,e,k,y) {
+    if(e.dex>=219) return G.DuelArt.collapse(c,e,k,y)
     if(e.dex===215) {
       for(let i=0;i<6;i++) skull(c,{x:Math.cos(i*tau/6)*172*(1-k),y:y*k+Math.sin(i*tau/6)*76*(1-k)},true)
     } else if(e.dex===216) {
