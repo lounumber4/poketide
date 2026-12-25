@@ -1,12 +1,13 @@
 G.World = (() => {
   const tiles=12, size=tiles*32, cache=new Map()
-  let plane, biome, seed, particles
-  function reset(p,mapSeed=G.U.randInt(1,100000)) {
+  let plane, biome, seed, particles, arena
+  function reset(p,mapSeed=G.U.randInt(1,100000),openFloor=false) {
     cache.clear()
+    arena=openFloor
     plane=p
     biome=G.Tiles.REGION_BIOMES[p.id]
     seed=mapSeed
-    G.Routes.reset(p,seed)
+    G.Routes.reset(p,seed,openFloor)
     G.Environment.reset(p)
     particles=Array.from({length:40},(_,i)=>({
       kind:p.ambient[i%3?0:1],x:G.U.hash(i,1,seed),y:G.U.hash(i,2,seed),
@@ -15,7 +16,11 @@ G.World = (() => {
   }
   const kind=(x,y)=>G.Routes.obstacle(x,y)?.kind
   const path=(x,y)=>G.Terrain.path(plane,x,y,seed,G.Terrain.fbm)
-  const floor=(x,y)=>!kind(Math.floor(x/32),Math.floor(y/32)) && !G.Environment.blocked(x,y) && !G.Cairns.blocked(x,y)
+  function floor(x,y) {
+    const edge=arena && G.Game.st?.arena?.bounds
+    if(edge && (Math.abs(x)>edge.x || Math.abs(y)>edge.y)) return false
+    return !kind(Math.floor(x/32),Math.floor(y/32)) && !G.Environment.blocked(x,y) && !G.Cairns.blocked(x,y)
+  }
   function openArena(site) {
     G.Routes.open(site)
     G.Environment.clearThreats()
@@ -45,11 +50,13 @@ G.World = (() => {
       if (unit.hover || floor(unit.x,unit.y+dy)) unit.y+=dy
       else if(!steering || !slide(unit,'y',dy,dx)) blocked=true
     }
+    if(arena && G.Game.st?.arena && G.ArenaFloor.contain(unit,G.Game.st.arena.bounds)) return true
     return blocked
   }
   // At most one large prop per chunk. Keep the footprint off roads and out of
   // the starting clearing. Scenery never participates in collision queries.
   function landmark(cx,cy){
+    if(arena) return
     if(G.U.hash(cx,cy,seed+16)<.14) return
     for(let i=0;i<14;i++){
       const x=cx*tiles+2+Math.floor(G.U.hash(cx,cy,seed+100+i)*8)
@@ -62,6 +69,12 @@ G.World = (() => {
   function chunk(cx,cy) {
     const k=cx+','+cy
     if (cache.has(k)) return cache.get(k)
+    if(arena) {
+      const image=G.Tiles.paintChunk(cx,cy,tiles,()=> 'floor',()=>0,biome,seed)
+      const entry={image,props:[]}
+      cache.set(k,entry)
+      return entry
+    }
     const image=G.Tiles.paintChunk(cx,cy,tiles,(x,y)=>({rock:'wall',pool:'liquid'}[kind(x,y)]||'floor'),
       (x,y)=>Number(path(x/16,y/16)),biome,seed)
     const props=[], mark=landmark(cx,cy)
@@ -99,7 +112,7 @@ G.World = (() => {
       }
       c.drawImage(p.sprite,p.x,p.y,p.sprite.width*2,p.sprite.height*2)
     }
-    G.Scenery.draw(c,x,y,w,h,G.Game.st.time,seed)
+    if(!arena) G.Scenery.draw(c,x,y,w,h,G.Game.st.time,seed)
   }
   const wrap=(p,n)=>Math.round((p%n+n)%n)
   function ambient(c,w,h,time) {

@@ -242,7 +242,7 @@ await browser(async({evaluate:ev,wait,api,send})=>{
   assert(await ev("!G.Auth.isSignedIn()"))
   await ev("document.querySelector('dialog').close();G.Auth.register({email:'run@private.test',password:'fixture123'}).then(G.UI.menu)")
   assert.deepEqual(await ev("[...document.querySelectorAll('.menu-actions button')].filter(b=>b.offsetWidth).map(b=>b.textContent)"),
-    ['Begin a run','Leaderboards','Mastery','Settings','Credits'])
+    ['Begin a run','Bestiary','Leaderboards','Mastery','Settings','Credits'])
   assert.equal(await ev("document.querySelectorAll('.cast canvas').length"),5)
   console.log('PASS menu | 5 portraits, public Credits, no legacy navigation')
   await ev('('+mechanics+')()')

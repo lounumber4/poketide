@@ -109,8 +109,12 @@ G.Enemy = class {
       const claimed=G.BossRites.record(this,G.Game.st)
       if(G.Game.st.plane.id==='bog') G.Fen.death(this,overkill,claimed)
     }
+    if(credit && !this.boss && !this.returned) G.BossDuels.kill(this,G.Game.player)
+    if(G.Game.st.arena) {
+      if(credit) G.Bestiary.kill(G.Game.st.arena,this)
+      return
+    }
     if(this.returned) return
-    if(credit && !this.boss) G.BossDuels.kill(this,G.Game.player)
     if(this.boss) G.Game.player.restoreHealth(.5)
     if(!credit) return
     const pl=G.Game.player

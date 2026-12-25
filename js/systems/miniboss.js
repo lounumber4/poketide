@@ -23,7 +23,7 @@ G.MiniBoss=(()=>{
     e.goldDrop*=4*(st.slain?1.45:2)
     e.points*=10
     G.EnemyMgr.list.push(e)
-    G.Audio.warning()
+    if(!st.arena) G.Audio.warning()
     return e
   }
   function update(st,p,tier) {

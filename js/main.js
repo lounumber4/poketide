@@ -94,6 +94,7 @@ G.UI = (() => {
   }
   function balance(parent) {element('div',parent,'✦  '+save.shards+' Mana Shards','gold balance')}
   function titleScreen(id) {
+    game.leavePractice()
     $('#field').hidden=true
     hud.replaceChildren()
     bossPanel=null
@@ -176,6 +177,7 @@ G.UI = (() => {
   const records=G.RecordsUI({element,button,page,color,portrait,menu})
   const runUI=G.RunUI({element,button,hud})
   const demoUI=G.DemoUI({element,button,icon,main})
+  const arenaUI=G.BestiaryUI({element,button,icon,page,hud,menu,color,pause,resume})
   function menu() {
     if(game.st) game.st.hearts.length=0
     if(G.DevMode.sandbox && !G.DevMode.enabled) return location.reload()
@@ -196,7 +198,9 @@ G.UI = (() => {
     const cast=element('div',p,null,'cast')
     for(const c of G.STARTERS) portrait(cast,c)
     const actions=element('div',p,null,'menu-actions')
-    button(actions,'Begin a run',pick,'play','primary')
+    const modes=element('div',actions,null,'play-modes')
+    button(modes,'Begin a run',pick,'play','primary')
+    icon(button(modes,'Bestiary',()=>arenaUI.picker(),'bestiary'),'best')
     const nav=element('nav',actions)
     const {leaderboards,mastery}=records
     for(const [id,fn] of Object.entries({best,summon,sanctum,missions,leaderboards,mastery,settings})){
@@ -604,6 +608,12 @@ G.UI = (() => {
     hud.hidden=false
     hud.replaceChildren()
     bossPanel=null
+    if(game.st.arena) {
+      screen='arena'
+      arenaUI.mount()
+      game.active=true
+      return updateHud()
+    }
     const vitals=element('div',hud,null,'vitals')
     element('b',vitals)
     element('div',vitals)
@@ -797,6 +807,7 @@ G.UI = (() => {
   }
   function updateHud() {
     if(!game.active && !G.DevMode.paused) return
+    if(game.st?.arena) return arenaUI.update()
     const p=game.player
     const box=$('.vitals')
     const title=p.creature.name+' · Lv '+p.level
@@ -902,6 +913,7 @@ G.UI = (() => {
     element('div',build,G.Moves.slots.map(k=>k+(p.moves.some(m=>G.Moves.slot(m)===k)?' ✓':' ○')).join('  ·  '))
   }
   function pause() {
+    if(game.st?.arena) return arenaUI.controls()
     G.Wilderness.cancel()
     const panel=page('paused',G.L('pause'),null)
     const pl=game.player,{plane,time}=game.st
@@ -945,6 +957,13 @@ G.UI = (() => {
   }
   window.addEventListener('keydown',e=>{
     if(screen==='demo') return demoUI.keydown(e)
+    if(game.st?.arena) {
+      if(e.code==='KeyP' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
+        e.preventDefault()
+        escape()
+      }
+      return
+    }
     if(e.code==='KeyE' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
        !e.target.matches?.('input,textarea,[contenteditable]')) {
       if(G.BossItems.activate()) updateHud()
@@ -1165,7 +1184,7 @@ G.UI = (() => {
     if(screen==='relics') return $('#cancel-sacrifice')?.click()
     if(game.active && G.Wilderness.cancel()) return
     if(game.active) pause()
-    else if(screen==='paused') resume()
+    else if(screen==='paused' || screen==='arena-pause') resume()
     else $('#back')?.click()
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}

@@ -118,7 +118,8 @@ G.Hazards = (() => {
       nextDodge=st.time+1.2
       G.FX.sparks(pl.x,pl.y,'#9fffe1',6,110)
     }
-    if(pl.dead) return
+    // Monster casts use the same warning renderer as environmental zones.
+    if(pl.dead || st.arena) return
     if(G.U.dist2(pl.x,pl.y,anchor.x,anchor.y)>56**2) resetAnchor(pl)
     else campTime+=dt
     const key=st.plane.color.toLowerCase(),dmg=(10+st.time/45)*(key==='r'?1.3:1)

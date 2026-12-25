@@ -120,15 +120,20 @@ G.LevelUp = (() => {
       hint:pair.name+' · Evolve signature',color:m.def.color,
       apply(){
         if(!ready() || G.Game.player!==pl || st.over) return false
-        m.evolved=pl.tierFlash=true
-        m.name=evo.name
-        m.dmg*=1.2
-        if(m.kind==='channel') m.range*=1.5
-        m._eff=null
+        evolve(m)
+        pl.tierFlash=true
         G.FX.ascend(pl.x,pl.y,'EVOLVED!')
         G.Audio.ascend(m)
         return true
       }}
   }
-  return {offer,relic,summary,evolution,ascension,evolutionText,training}
+  function evolve(m) {
+    if(m.evolved || m.lvl!==3) return
+    m.evolved=true
+    m.name=m.def.evolution.name
+    m.dmg*=1.2
+    if(m.kind==='channel') m.range*=1.5
+    m._eff=null
+  }
+  return {offer,relic,summary,evolution,evolve,ascension,evolutionText,training,stats}
 })()

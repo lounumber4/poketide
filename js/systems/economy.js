@@ -7,7 +7,8 @@ G.Eco = (() => {
   ]
   function count(stat,n=1) {
     // Status procs (burn, slow) count on impact, even against a dummy.
-    if(G.Game?.st?.demo) return
+    const st=G.Game?.st
+    if(st?.demo || st?.arena) return
     s.stats[stat]=(s.stats[stat]||0)+n
   }
   function spend(price,apply) {

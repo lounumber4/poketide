@@ -15,6 +15,8 @@ G.Spawner = {
   // and wave number contribute independently of the hero's power. Payouts
   // grow sublinearly so a strong build cannot outrun the pressure forever.
   scale(dist,st=G.Game.st,p=G.Game.player,index=st.boss) {
+    // Duel stats are independent of position, elapsed time and hero build.
+    if(st.arena) return {...G.Chests.scaleForDistance(0),bossSpdMult:1,reward:1}
     const zone=G.Chests.scaleForDistance(dist)
     const seconds=Math.max(0,st.time-G.BossEncounter.lastAt(st))
     const waves=Math.max(0,index-G.Enemies.BOSS_SLOTS.length)
@@ -38,7 +40,7 @@ G.Spawner = {
     // let the existing wave and endless Depth curves take over at five minutes.
     const t=G.Game.st.time
     const ramp=G.U.clamp((G.Game.player.level-1-t/22)/3,0,1)
-    const bonus=ramp*Math.max(0,1-t/300)
+    const bonus=G.Game.st.arena?0:ramp*Math.max(0,1-t/300)
     // Moving outward costs more kills than circling near spawn.
     const payout=bonus*Math.min(1,dist/(4*G.Chests.levelSize))
     const e=new G.Enemy(c,x,y,wave)
@@ -198,8 +200,13 @@ G.Spawner = {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
     G.BossRites.expire(st)
     const enemyDt=dt*G.BossItems.enemyRate(pl)
-    G.Formations.update(enemyDt,pl,st,tier)
+    if(!st.arena) G.Formations.update(enemyDt,pl,st,tier)
     G.Tactics.fields(enemyDt,pl,st)
+    if(!st.arena) this.populate(dt,pl,st,tier)
+    this.advance(enemyDt,pl,st)
+  },
+  populate(dt,pl,st,tier) {
+    const t=st.time
     if((st.spawn-=G.BossEncounter.spawnStep(st,dt))<=0) {
       const rate=t<180?1.8+t/180:t<540?2.8+2*(t-180)/360:4.8+2*Math.min(1,(t-540)/360)
       const scale=G.Chests.scaleForDistance(Math.hypot(pl.x,pl.y))
@@ -233,6 +240,9 @@ G.Spawner = {
       }
     }
     G.MiniBoss.update(st,pl,tier)
+  },
+  advance(enemyDt,pl,st) {
+    const t=st.time
     G.EnemyMechanics.fields(st,pl,enemyDt)
     const list=G.EnemyMgr.list
     for(const e of list) e.update(enemyDt,pl)
@@ -240,7 +250,7 @@ G.Spawner = {
     this.separate(list)
     G.EnemyMgr.list=list.filter(e=>{
       if(e.dead) return (e.fade||0)<.65
-      if(e.boss || e.miniBoss || e.recruit==='tablets' || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2) return true
+      if(st.arena || e.boss || e.miniBoss || e.recruit==='tablets' || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2) return true
       if(e.fixture) e.die(null,false)
       e.retired=true
       if(e.solar || e.c.enemyOnly) G.Solar.leave(e,st)
