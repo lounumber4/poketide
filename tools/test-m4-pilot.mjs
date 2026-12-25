@@ -84,7 +84,7 @@ for(const depth of [2,3,6,7,9,10,12]) {
 }
 {
   const {st,p}=start(0,8)
-  st.time=39.99
+  st.time=31.99
   assert(!H.update(st,p,0))
   for(const boss of [0,5,12]) {
     st.boss=boss
@@ -97,7 +97,7 @@ for(const depth of [2,3,6,7,9,10,12]) {
   st.lastBossTime=37;assert(!H.update(st,p,0));st.lastBossTime=33
   assert(H.update(st,p,0))
   assert(!H.update(st,p,0))
-  assert.equal(st.nextHunt,74)
+  assert.equal(st.nextHunt,67.2)
 }
 {
   const {st,p}=start(3,10)

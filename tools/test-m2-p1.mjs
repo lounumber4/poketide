@@ -61,6 +61,11 @@ function rules() {
   const total=p.xp+game.st.bankedXp
   dev.set({enemyXp:5,bossXp:5})
   boss.die(null,true)
+  // Isolate the already priced bank from the new pickup burst during the fall.
+  game.st.drops=[]
+  for(let i=0;i<130 && game.active;i++) tick(1/60)
+  check(UI.screen==='relics' && game.st.bankedXp===total-p.xp,'bank held for loot')
+  document.querySelector('.boss-loot section > button:last-child').click()
   tick()
   eq(p.xp,total,'release without reapplying rates')
   eq(game.st.bankedXp,0,'bank empty')
@@ -129,13 +134,21 @@ function rules() {
   check(st.time>G.BossEncounter.lastAt(st)+8 && st.rewards.length===1 && st.bankedXp===12*1.3 && UI.screen==='run','overlap')
   Object.assign(final,{burn:1,scorch:3,hp:1,dot:0})
   tick(1/60)
+  st.drops=[]
+  for(let i=0;i<155 && game.active;i++) tick(1/60)
+  for(const boss of [older,final]) {
+    check(UI.screen==='relics' && st.slain===boss.c.name && p.level===1 &&
+      st.bankedXp===12*1.3 && st.grants===1,'deferred chest '+boss.slot)
+    document.querySelector('.boss-loot section > button:last-child').click()
+    tick()
+  }
   check(st.firstClear && !st.over && UI.screen==='levelup' && p.level===2 && p.xp===12*1.3,'the clear milestone grant')
   document.querySelector('.choice').click()
   tick()
   check(UI.screen==='levelup' && p.level===3 && p.xp===12*1.3-11,'the clear milestone bank')
   document.querySelector('.choice').click()
   tick()
-  check(UI.screen==='relics' && st.slain===older.c.name,'deferred chest')
+  check(UI.screen==='run' && !st.rewards.length && st.bossChests===2,'both chests consumed')
   game.surrender()
 }
 
@@ -219,7 +232,18 @@ function defeat() {
   const ch=Chests.nearest(p)
   Object.assign(boss,{hp:1,burn:1,scorch:5,dot:0})
   game.tick(1/60,[0,0])
-  if(!boss.dead || st.bankedXp || UI.screen!=='levelup' || p.level!==6 ||
+  if(!boss.dead || st.bankedXp!==130 || UI.screen!=='run' || p.level!==5) throw Error('Hold bank during fall')
+  // Keep this two-choice fixture independent of the flying boss XP.
+  st.drops=[]
+  for(let i=0;i<130 && game.active;i++) game.tick(1/60,[0,0])
+  if(!document.querySelector('.boss-loot .prize') || st.rewards.length || st.bankedXp!==130 ||
+      ch.opened || p.level!==5) throw Error('Missing boss relic')
+  const items=()=>Object.values(p.items).reduce((a,b)=>a+b,0),before=items()
+  const time=st.time
+  Array.from(document.querySelectorAll('.boss-loot .grid button')).find(b=>!b.innerText.includes('Scholar Coil')).click()
+  if(items()!==before+1 || !game.active) throw Error('Boss chest claim')
+  game.tick(1/60,[0,0])
+  if(st.time!==time || st.bankedXp || UI.screen!=='levelup' || p.level!==6 ||
       p.xp!==151-G.Player.xpNeeded(5) || !Chests.canOpen(ch,p,st)) throw Error('First queued choice')
 }
 
@@ -237,11 +261,6 @@ function finishQueue() {
   const gold=p.gold,cost=Chests.price()
   choose()
   if(!ch.opened || st.orbs!==3 || p.gold!==gold-cost || Chests.claim(ch,p,st)) throw Error('World chest debit')
-  for(let i=0;i<130 && game.active;i++) game.tick(1/60,[0,0])
-  if(!document.querySelector('.boss-loot .prize') || st.rewards.length) throw Error('Missing boss relic')
-  const items=()=>Object.values(p.items).reduce((a,b)=>a+b,0),before=items()
-  choose()
-  if(items()!==before+1 || !game.active) throw Error('Boss chest claim')
   game.surrender()
 }
 

@@ -11,7 +11,6 @@ G.Game = (() => {
   let pl,st,active=false
   function start(dex,plane) {
     active=false
-    G.Audio.sync()
     G.EnemyMgr.list=[]
     G.Projectiles.clear()
     G.Combat.clear()
@@ -19,7 +18,8 @@ G.Game = (() => {
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
     st={plane,peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
-      enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,releasingXp:false,orbs:0}
+      enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,celebrating:false,orbs:0}
+    G.Audio.sync()
     G.Records.init(st,pl)
     if(G.DevMode.sandbox) G.DevMode.markRun(st)
     G.Hazards.clear()
@@ -39,10 +39,10 @@ G.Game = (() => {
     pl.hp=0
     pl.dead=true
     st.over=true
+    st.celebrating=false
     st.hearts.length=0
     st.landing=st.echo=st.puzzle=null
     st.grants=st.bankedXp=0
-    st.releasingXp=false
     st.falls.length=st.rewards.length=st.impact=0
     active=false
     trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)))
@@ -83,7 +83,10 @@ G.Game = (() => {
     }
   }
   function aftermath(dt) {
-    for(const f of st.falls) f.age+=dt
+    for(const f of st.falls) {
+      f.age+=dt
+      f.boss.anim.update(dt)
+    }
     while(st.falls.length && st.falls[0].age>=st.falls[0].duration) {
       const boss=st.falls.shift().boss
       // A player kiting one boss forever can still kill reinforcements.
@@ -97,30 +100,27 @@ G.Game = (() => {
     pl.levelUp()
   }
   function offerReward() {
-    if(st.puzzle) return false
-    if(!st.releasingXp && !st.bankedXp && !st.rewards.length && !st.grants && pl.xp<pl.need) return false
+    if(st.puzzle || st.falls.length) return false
+    if(!st.bankedXp && !st.rewards.length && !st.grants && pl.xp<pl.need) return false
     if(G.BossEncounter.locked(st)) return false
-    if(st.bankedXp>0) {
-      pl.xp+=st.bankedXp
-      st.bankedXp=0
-      st.releasingXp=true
+    // Resolve every chest in kill order. Closing a picker resumes here
+    // before the world advances, including grants from the chosen relic.
+    if(st.rewards.length) {
+      st.celebrating=true
+      st.bossChests++
+      const evolution=G.LevelUp.evolution(pl,st)
+      st.slain=st.rewards.shift()
+      G.UI.shop(true,null,evolution)
+      return true
     }
-    // Drain the bank before another hostile tick. The later boss burst
-    // still flies home during the fall and pays out after the relic.
-    const ordinary=!st.falls.length && !st.rewards.length
-    if(st.grants>0 || (pl.xp>=pl.need && (st.releasingXp || ordinary))) {
+    pl.xp+=st.bankedXp
+    st.bankedXp=0
+    if(st.grants>0 || pl.xp>=pl.need) {
       advance()
       G.UI.level()
       return true
     }
-    st.releasingXp=false
-    if(!st.rewards.length) return false
-    // Overlapping bosses can leave several chests queued at once.
-    st.bossChests++
-    const evolution=G.LevelUp.evolution(pl,st)
-    st.slain=st.rewards.shift()
-    G.UI.shop(true,null,evolution)
-    return true
+    return false
   }
   function tick(dt,axis) {
     if(!active || G.DevMode.paused) return
@@ -128,6 +128,7 @@ G.Game = (() => {
     const moving=axis[0] || axis[1]
     const escaping=st.puzzle && moving && G.Wilderness.cancel()
     if(!escaping && offerReward()) return
+    st.celebrating=false
     st.time+=dt
     aftermath(dt)
     pl.update(dt,axis)
@@ -157,7 +158,7 @@ G.Game = (() => {
     }
     G.Records.check(st)
     if(!locked && offerReward()) return
-    if(!st.puzzle) G.Chests.update(pl,st,moving)
+    if(!st.puzzle && !st.falls.length) G.Chests.update(pl,st,moving)
   }
   function dropTrail(d) {
     if(d.prevX!=null && !G.Settings.get('reduceMotion')) {
@@ -182,7 +183,6 @@ G.Game = (() => {
     c.globalAlpha=.36
     G.World.ambient(c,w,h,st.time)
     for(const d of st.drops) dropTrail(d)
-    for(const f of st.falls) G.BossEffects.shards(c,f)
     c.globalAlpha*=G.Settings.get('dangerOpacity')
     G.FX.drawHostile(c)
     c.globalAlpha=opacity*.45
@@ -242,11 +242,12 @@ G.Game = (() => {
     G.FX.drawImpacts(c)
     c.restore()
     for(const e of G.EnemyMgr.list) e.draw(c)
+    for(const f of st.falls) G.BossEffects.fall(c,f)
     pl.draw(c)
     G.Wilderness.halo(c,pl,st)
     if(pl.snag) G.HazardArt.bind(c,pl)
     G.UI.hud()
-    if(!st.puzzle) G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
+    if(!st.puzzle && !st.falls.length) G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
     G.BossEffects.banner(c,st,pl,w,h)
     // Critical boundaries and airborne threats get the last combat pass.
     c.save()

@@ -979,7 +979,7 @@ G.UI = (() => {
     if(row.hint) element('span',b,row.hint,'trade')
   }
   function level(choices,banning=false) {
-    if(G.BossEncounter.locked(game.st)) return
+    if(screen==='relics' || game.st.falls.length || game.st.rewards.length || G.BossEncounter.locked(game.st)) return
     choices??=G.LevelUp.offer(game.player)
     const pl=game.player,panel=page('levelup',null,null)
     const ready=()=>panel.isConnected && !G.BossEncounter.locked(game.st)
@@ -1001,6 +1001,7 @@ G.UI = (() => {
     })
   }
   function shop(free,chest,evolution) {
+    if(game.st?.falls.length || (!free && game.st?.rewards.length)) return
     const pl=game.player,st=game.st
     if(!game.active || G.BossEncounter.locked(st) || (!free && !G.Chests.canOpen(chest,pl,st))) return
     const tier=free?{name:'Boss Relic Chest',boost:st.highestEndlessWave?3:2,minTier:2,extraChoices:0}:chest.tier
@@ -1103,7 +1104,7 @@ function frame(now) {
   if(G.Game.active) {
     for(let left=dt;left>0;left-=1/60) G.Game.frameStep(Math.min(1/60,left),axis)
     G.Game.draw()
-  }
+  } else if(G.Game.st?.celebrating) G.Audio.update(G.Game.st.plane,G.Game.st,dt)
   G.UI.animate(dt)
   requestAnimationFrame(frame)
 }

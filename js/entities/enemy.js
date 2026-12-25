@@ -143,7 +143,7 @@ G.Enemy = class {
     }
   }
   update(dt,pl) {
-    this.anim.update(dt)
+    if(!this.falling) this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
     if(this.guard || this.solar || this.station || this.reflected || this.lift)
       G.Solar.tick(this,dt,G.Game.st,pl)
@@ -279,7 +279,7 @@ G.Enemy = class {
   }
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
-    if(this.submerged) return
+    if(this.submerged || this.falling) return
     if(this.grave && (!this.grave.sentry || this.dead)) return
     if(this.outrider && this.dead) return
     if(this.standard) {
