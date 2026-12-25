@@ -13,7 +13,8 @@ function scenarios() {
   const check=(ok,msg)=>{if(!ok) throw Error(msg)}
   const opened=()=>G.DB.save.stats.orbsOpened||0
   const count=()=>Object.values(p.items).reduce((a,b)=>a+b,0)
-  const balance=()=>JSON.stringify([p.gold,p.earned,p.items,p.xp,st.orbs,opened(),st.runScore,st.puzzleChestsSolved,st.wardStock])
+  const balance=()=>JSON.stringify([p.gold,p.earned,p.items,p.hp,p.maxHp,p.xp,st.grants,st.orbs,opened(),
+    st.runScore,st.puzzleChestsSolved,st.wardStock,st.wards])
   const tick=()=>game.tick(0,[0,0])
   const results=[],random=Math.random
   let seed=7,p,st
@@ -51,12 +52,46 @@ function scenarios() {
   }
   function spent(ch) {
     const before=balance()
-    check(ch.opened && !C.claim(ch,p,st),'claimed again immediately')
+    const same=c=>c && (ch.i==null ? c.x===ch.x && c.y===ch.y : c.i===ch.i && c.j===ch.j)
+    function absent(when) {
+      check(ch.opened && !C.reserved(ch.x,ch.y) &&
+        !same(C.nearest(p)) && !C.active.some(same),'spent site still present '+when)
+      UI.shop(false,ch)
+      check(game.active && !st.puzzle && !C.canOpen(ch,p,st) && !C.claim(ch,p,st) &&
+        balance()===before,'spent chest returned or paid again '+when)
+    }
+    absent('immediately')
+    st.time+=2
+    visit(ch.x,ch.y)
+    absent('after cooldown')
     roundTrip(ch)
-    UI.shop(false,ch)
-    check(game.active && !st.puzzle && !C.canOpen(ch,p,st) && !C.claim(ch,p,st) &&
-      !C.reserved(ch.x,ch.y) && !C.active.some(c=>c.x===ch.x && c.y===ch.y) &&
-      balance()===before,'spent chest returned or paid again')
+    absent('after 25 sectors and back')
+  }
+  function hasArrow(ch) {
+    // Look from just outside a phone viewport, closer than any other site.
+    const pl={x:ch.x-220,y:ch.y,bodyH:p.bodyH,gold:p.gold}
+    const c=document.createElement('canvas').getContext('2d'),labels=[]
+    c.fillText=text=>labels.push(text)
+    C.drawCompass(c,pl.x-195,pl.y-422,390,844,pl,C.price(),st.time)
+    return labels.includes(C.units(220))
+  }
+  function decline(ch) {
+    const b=leave(),card=cards()[0],before=balance()
+    check(b?.textContent==='Leave permanently','wrong label: '+b?.textContent)
+    if(ch) check(hasArrow(ch),'missing compass arrow before decline')
+    key('Escape')
+    check(b.isConnected && !game.active && !ch?.opened && balance()===before,'Escape changed the offer')
+    b.click()
+    const hud=$('#shop')
+    b.click()
+    card?.click()
+    check(game.active && !b.isConnected && hud.isConnected && balance()===before,'decline changed balance or resumed twice')
+    if(ch) {
+      check(ch.opened && !ch.choices && !ch.cipher,'declined chest or saved offer survived')
+      check(!hasArrow(ch),'compass still points to declined chest')
+      spent(ch)
+      check(!hasArrow(ch),'compass arrow returned')
+    }
   }
   function pick(byKey) {
     const [b]=cards()
@@ -82,42 +117,53 @@ function scenarios() {
           Math.abs(p.earned-rebate.carry)<1e-8,'debit, rebate or relic count')
         spent(ch)
       })
-      test(label+' Leave and return',()=>{
+      test(label+' Leave permanently',()=>{
         start()
-        const ch=find(sign),first=names(),before=balance(),old=cards()[0]
-        leave().click()
-        visit(ch.x,ch.y)
-        check(game.active && !ch.opened && balance()===before,'Leave paid out or skipped cooldown')
-        st.time+=2
-        visit(ch.x,ch.y)
-        const near=names()
-        leave().click()
-        roundTrip(ch)
-        const far=names(),live=C.nearest(p)
-        old.click()
-        check(!game.active && balance()===before,'stale card worked')
-        check(first.length && [near,far].every(ids=>ids.join()===first.join()),
-          'rerolled '+first+' -> '+near+' -> '+far)
-        pick(sign!==0)
-        check(count()===1 && st.orbs===1,'purchase after Leave')
-        spent(live)
+        p.hp=10
+        const ch=find(sign)
+        check(sign ? ch.i*sign>0 && ch.j*sign>0 && ch.tier.bonusGold : ch.i==null,'wrong site')
+        check(ch.choices?.length,'missing offer')
+        decline(ch)
       })
     }
+    test('burn uses the original sector even if the chest moves',()=>{
+      start()
+      const ch=find(-1),{x,y}=ch
+      ch.x+=size
+      p.x=ch.x
+      leave().click()
+      roundTrip({x,y})
+      check(ch.opened && game.active && !C.reserved(x,y) &&
+        !C.active.some(c=>c.i===ch.i && c.j===ch.j),'original placement returned')
+    })
+    test('detached Leave cannot burn a live offer or close its replacement',()=>{
+      start()
+      const ch=find(1),first=names(),old=leave(),card=cards()[0],before=balance()
+      UI.resume()
+      roundTrip(ch)
+      const current=leave()
+      old.onclick()
+      card.click()
+      check(current.isConnected && !game.active && !ch.opened && C.reserved(ch.x,ch.y) &&
+        balance()===before && names().join()===first.join(),'stale handler changed offer')
+      pick(true)
+      spent(ch)
+    })
     test('inventory changes only remove options',()=>{
       start()
       const ch=find(1),first=names()
-      leave().click()
+      UI.resume()
       const item=RunItems.pool(p).find(it=>it.name===first[0])
       while(RunItems.canAdd(p,item)) check(RunItems.add(p,item.id),'fill stack')
       p.S.choices++
       roundTrip(ch)
       check(names().join()===first.slice(1).join(),'invalid card kept or replaced')
-      leave().click()
+      UI.resume()
       for(const it of RunItems.pool(p)) p.items[it.id]=it.max
       const before=balance()
       roundTrip(ch)
       check(!cards().length && leave() && !ch.opened && balance()===before,'empty offer charged')
-      leave().click()
+      decline(ch)
     })
     test('same seed starts a fresh run',()=>{
       start()
@@ -149,11 +195,11 @@ function scenarios() {
       start()
       const ch=find(1,true),before=balance()
       UI.hud()
-      const q=st.puzzle
-      check(q?.ch===ch && !C.claim(ch,p,st),'seal bypassed')
+      const q=st.puzzle,cipher=ch.cipher
+      check(q?.ch===ch && cipher && !leave() && !C.claim(ch,p,st),'seal bypassed')
       if(q.code.length>1) G.Wilderness.answer(q.code[0])
       $('#cancel-puzzle').click()
-      check(!st.puzzle && !ch.opened && balance()===before,'cancel button paid a reward')
+      check(!st.puzzle && !ch.opened && ch.cipher===cipher && balance()===before,'cancel changed seal or balance')
       for(const cancel of [()=>key('Escape'),()=>game.tick(1/60,[1,0]),()=>{
         st.time=G.BossEncounter.dueAt(st,0)
         tick()
@@ -164,7 +210,7 @@ function scenarios() {
         visit(ch.x,ch.y)
         check(st.puzzle?.step===0,'failed to restart puzzle')
         cancel()
-        check(!st.puzzle && !ch.opened && balance()===before,'cancel paid a reward')
+        check(!st.puzzle && !ch.opened && ch.cipher===cipher && balance()===before,'abort changed seal or balance')
       }
       roundTrip(ch)
       UI.hud()
@@ -211,21 +257,28 @@ function scenarios() {
       check(UI.screen==='relics' && st.grants===1,'level interrupted shop')
       oldLeave.click()
       tick()
-      check(UI.screen==='levelup' && !ch.opened,'missed level')
+      check(UI.screen==='levelup' && ch.opened && !st.orbs,'missed level or failed to burn chest')
       key('1')
       tick()
-      const first=cards()[0]
-      leave().click()
+      const first=cards()[0],bossLeave=leave()
+      bossLeave.click()
       tick()
       first.click()
       check(st.bossChests===2 && !st.rewards.length && !count() && !game.active,'boss Leave or stale pick')
       oldLeave.click()
+      bossLeave.click()
       check(!game.active && cards().length,'stale Leave closed new reward')
+      // The next panel may appear under the pointer between clicks.
+      leave().dispatchEvent(new MouseEvent('click',{bubbles:true,detail:2}))
+      check(!game.active && cards().length,'double click forfeited the next reward')
       pick(false)
       check(count()===1 && !st.orbs,'second boss payout')
     })
-    for(const kind of ['relic','evolution','cache','Leave']) test('boss '+kind,()=>{
+    const offers=[['relic'],['evolution'],['cache'],['relic',true],['cache',true]]
+    for(const [kind,skip] of offers) test('boss '+(skip?'decline ':'')+kind,()=>{
       start(kind==='cache'?3:1001)
+      // Leave room for healing without triggering the low-HP reserve in a full inventory.
+      if(skip) p.hp-=10
       // Keep the next tick free of Scholar Coil's level-ups, tested separately above.
       if(kind==='relic') p.items['scholar-coil']=Items.BY['scholar-coil'].max
       if(kind==='cache') for(const it of Items.LIST) p.items[it.id]=it.max
@@ -235,12 +288,14 @@ function scenarios() {
         RunItems.add(p,p.creature.relics[0].id)
       }
       const n=count(),dmg=p.signature?.dmg,gold=p.gold
-      const payout=p.goldPayout(kind==='cache'?100*G.Spawner.scale(0).bossGoldMult:0)
+      const payout=p.goldPayout(!skip && kind==='cache'?100*G.Spawner.scale(0).bossGoldMult:0)
       st.rewards.push('Sentinel')
       tick()
-      if(kind==='Leave') leave().click()
+      if(kind==='cache') check(names().join()==='Soul Orb Cache','missing cache fallback')
+      if(kind==='evolution') check(!leave(),'unexpected evolution Leave button')
+      if(skip) decline()
       else pick(kind!=='cache')
-      check(!st.orbs && p.gold===gold+payout.coins && p.earned===payout.carry && count()===n+Number(kind==='relic') &&
+      check(!st.orbs && p.gold===gold+payout.coins && p.earned===payout.carry && count()===n+Number(!skip && kind==='relic') &&
         (kind!=='evolution' || p.signature.evolved && p.signature.dmg===dmg*1.2),'wrong boss reward')
       const before=balance()
       tick()

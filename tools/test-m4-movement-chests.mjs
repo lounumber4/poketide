@@ -230,15 +230,20 @@ function scenarios() {
     pl.gold++
     frames(1)
     check(!game.active && $('.relics h2').textContent===ch.tier.name,'chest proximity')
-    $('.relics section > button').click()
-    frames(106)
-    check(game.active && pl.gold===cost && !st.orbs && !ch.opened && !Object.keys(pl.items).length,'leave cooldown')
-    frames(4)
+    const leave=$('.relics section > button')
+    check(leave.textContent==='Leave permanently','chest decline label')
+    leave.click()
+    frames(110)
+    check(game.active && pl.gold===cost && !st.orbs && ch.opened && !chests.active.includes(ch) &&
+      !Object.keys(pl.items).length,'declined chest reopened or paid out')
+    const other=chests.nearest(pl)
+    pl.x=other.x;pl.y=other.y
+    frames(1)
     const pick=$('.relics .grid button')
-    check(!game.active && pick && pl.gold===cost,'reopen after cooldown')
+    check(!game.active && pick && pl.gold===cost,'missing next chest')
     pick.click()
     pick.click()
-    check(game.active && ch.opened && !chests.active.includes(ch) && !pl.gold && st.orbs===1 &&
+    check(game.active && other.opened && !chests.active.includes(other) && !pl.gold && st.orbs===1 &&
       stats.orbsOpened===opened+1 && Object.values(pl.items).join()==='1','single purchase')
     st.grants=0
     for(const n of [1,2,3,4,18,29,-41,0]) {
@@ -445,6 +450,12 @@ function layout() {
     UI.shop(false,outer)
   } finally {RunItems.roll=roll}
   check(document.querySelectorAll('.relics .grid button').length===6,'six options')
+  const leave=$('.relics section > button'),box=leave.getBoundingClientRect()
+  const text=document.createRange()
+  text.selectNodeContents(leave)
+  check(text.getClientRects().length===1,'wrapped Leave permanently')
+  text.selectNodeContents($('.relics h2'))
+  check([...text.getClientRects()].every(r=>r.bottom<=box.top || r.right<=box.left),'Leave overlaps title')
   check($('main').scrollHeight<=$('main').clientHeight,'relic picker height')
   fits('main,main *')
 }
@@ -480,7 +491,7 @@ await browser(async({evaluate,send})=>{
   const rates=await evaluate('('+density.toString()+')()')
   console.log('PASS density | starter pairs, rare distant ping and claim, observed sector rates',rates)
   await evaluate('document.fonts.ready.then(()=>true)')
-  for(const [width,height] of [[1280,800],[844,390],[390,844]]) {
+  for(const [width,height] of [[1280,800],[844,390],[640,360],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
     await evaluate('('+layout.toString()+')()')
   }

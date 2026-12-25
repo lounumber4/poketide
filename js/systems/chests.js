@@ -96,7 +96,7 @@ G.Chests = (() => {
     return {x,y,i,j,dist,tier:zoneForDistance(dist),sealed,kind,opened:false,cooldown:0,remind:0}
   }
   // Keep one byte per sector in sparse 16x16 pages. Zero is unseen, 1..24
-  // replay the original candidate, and 255 means blocked or already claimed.
+  // replay the original candidate, and 255 means blocked or already spent.
   // The player and temporary walls can move between visits.
   const unavailable=255
   function page(i,j) {
@@ -251,27 +251,38 @@ G.Chests = (() => {
     G.FX.ring(ch.x,ch.y,12,85,ch.tier.color,.55,4)
     G.UI.shop(false,ch)
   }
+  function consume(ch,pl) {
+    ch.opened=true
+    delete ch.choices
+    delete ch.cipher
+    // Frontier chests live for the whole run. Mark a sector's original
+    // placement spent before granting any rewards or rebuilding the scan.
+    if(ch.i!=null) {
+      const {i,j}=ch,id=i+','+j
+      page(i,j)[offset(i,j)]=unavailable
+      sectors.delete(id)
+      pending.delete(id)
+    }
+    populate(pl)
+  }
+  function burn(ch) {
+    if(!active.includes(ch) || ch.opened || ch.sealed) return false
+    consume(ch,G.Game.player)
+    return true
+  }
   function claim(ch,pl,st) {
     if(!canOpen(ch,pl,st) || (ch.sealed &&
        (st.puzzle?.ch!==ch || st.puzzle.step!==st.puzzle.code.length))) return false
     pl.gold-=price(pl,st)
     st.orbs++
     G.Eco.count('orbsOpened')
-    ch.opened=true
-    // Frontier chests live for the whole run. Mark a sector's original
-    // placement spent before granting any rewards or rebuilding the scan.
-    if(ch.i!=null) {
-      const {i,j}=ch
-      page(i,j)[offset(i,j)]=unavailable
-      sectors.delete(i+','+j)
-    }
+    consume(ch,pl)
     G.Wilderness.drop(ch,st)
     const {bonusHeal,bonusXpPct,bonusGold}=ch.tier
     if(bonusHeal) pl.heal(pl.maxHp*bonusHeal)
     pl.xp+=pl.need*bonusXpPct
     // Fixed rebates share the income rate and carry, but ignore gold bonuses.
     if(bonusGold) pl.earnGold(bonusGold*G.Spawner.scale(ch.dist).reward,1)
-    populate(pl)
     return true
   }
 
@@ -513,7 +524,7 @@ G.Chests = (() => {
     }
     c.restore()
   }
-  return {reset,reserved,update,price,canOpen,choices,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
+  return {reset,reserved,update,price,canOpen,choices,claim,burn,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
     levelSize,depthLevel,ringForLevel,densityForDistance,underlevelMult,scaleForDistance,growthPerLevel,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

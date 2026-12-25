@@ -1010,6 +1010,10 @@ G.UI = (() => {
     } else if(chest?.sealed || !G.Chests.canOpen(chest,pl,st)) return
     const tier=free?{name:'Boss Relic Chest',boost:st.highestEndlessWave?3:2,minTier:2,extraChoices:0}:chest.tier
     const panel=page('relics',tier.name,null)
+    // A queued chest can appear under the second click of a double-click.
+    panel.addEventListener('click',e=>{
+      if(!panel.isConnected || e.detail>1) e.stopPropagation()
+    },true)
     if(free) {
       main.classList.add('boss-loot')
       const art=element('canvas',panel,null,'prize')
@@ -1065,9 +1069,9 @@ G.UI = (() => {
       })
       card(b,G.LevelUp.relic(pl,it),true)
     }
-    button(panel,'Leave',()=>{
+    button(panel,'Leave permanently',()=>{
       if(!panel.isConnected) return
-      if(!free) chest.cooldown=st.time+1.8
+      if(!free && !G.Chests.burn(chest)) return
       resume()
     })
   }
