@@ -10,7 +10,7 @@ G.Combat = (() => {
   // its projectiles (including splits), mines or successive sweep frames.
   const activation=m=>m.drain?{...m,drainHits:{count:0}}:m
   const tint={crit:'#88ff53',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
-  function hit(pl,e,m,k=1) {
+  function hit(pl,e,m,k=1,shot=null) {
     if(e.dead) return
     const s=pl.S, crit=Math.random()<s.crit+.05
     const mult=G.Types.mult(m.type,e.types)
@@ -37,7 +37,9 @@ G.Combat = (() => {
       proc??='stun'
       e.stun=Math.max(e.stun,G.Items.BY['still-hammer'].stunDur)
     }
-    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,m,crit)
+    // The return leg of a blade can catch the back of a fixed guard.
+    const move=e.guard && shot && !shot.orb?{...m,from:Math.atan2(-shot.vy,-shot.vx)}:m
+    const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,move,crit)
     if(m.drain) {
       const scale=e.boss ? (G.Signatures.drainPair(pl)?.bossDrain ?? 1) : 1
       const falloff=m.drainHits && ++m.drainHits.count>2 ? .35 : 1
@@ -208,7 +210,7 @@ G.Combat = (() => {
         else p.hits.add(e)
         if(p.m.kind==='longbow') G.Signatures.arrowHit(pl,p,e)
         if(p.spectral && !p.back) p.harvest++
-        hit(pl,e,p.m)
+        hit(pl,e,p.m,1,p)
         if(!p.orb && p.pierce--<=0){ shots.splice(i,1); break }
       }
     }

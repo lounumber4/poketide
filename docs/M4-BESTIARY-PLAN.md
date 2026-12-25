@@ -2,7 +2,7 @@
 
 ## Release map
 
-Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. The five rows marked **Live** are the entire Wave 1 addition. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
+Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Wave 2 completes the Plains. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
 
 |Wave|Owner|Range|Deliverable|
 |---|---|---|---|
@@ -46,9 +46,11 @@ A foe carries `enemyOnly: true`, one home plane, a tint, and an ordered `mechani
 |Live|summon with adds, r and limit, slow with r and life|Clear the two or three raised guards before the next call. Leave the hand circle to recover movement.|
 |Live|shockwave with radius r and width, snare with length, r and root|Step inward or outward from the annulus. Dodge across the thorn line. The brief root shares existing snag immunity and landing escape.|
 |Working, unused|blast, push, chill and mire|Targeted burst, radial push, chilling sector and ticking slow pool. Test with explicit power, force, arc, life and interval as appropriate.|
-|Scaffold|guard, reflect, link, reanimate, bounce, flank, fuse, phase|Tested calculations for directional defense and area bypass, capped retaliation, break distance, overkill, ricochet, pack targets, bomb setup and timed phases. Plane waves still own triggers, projectile collisions, timers, visuals and release tuning.|
+|Live|guard, link, plant|Blue arcs block half of frontal hits. Flank the arc or hit the formation with an area attack. Separate a gold speed link or blue renewal link, kill the source, or break a planted banner. Watch for a reflected burst.|
+|Live|flare, sectors, dive, thrust, landing and patterned charges|Escape the locked warning. A flash shades only distant terrain outside an open arc. Green marks the safe sector. Destroy the tethered outrider to remove its lane.|
+|Scaffold|reflect, reanimate, bounce, flank, fuse, phase|Tested calculations for capped retaliation, overkill, ricochet, pack targets, bomb setup and timed phases. Later waves own triggers and release tuning.|
 
-Later families can build flare, armor loss, poison, corpse bursts, lobs, emerging attackers, bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
+Later families can build armor loss, poison, corpse bursts, lobs, emerging attackers, bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
 
 ## Sunlit Plains · 115–134
 
@@ -57,25 +59,25 @@ Bronze dusk lengthens the shadows in Mid. Outer dust squalls sweep across cavalr
 |Dex|Name|Ring|Class|Silhouette|Mechanic|
 |---|---|---|---|---|---|
 |115|Pride-King of the Golden Steppe|Mid preview 3|Mini **Live**|Sunray mane and gold shoulders|Pounce lane, then rally nearby allies|
-|116|Bronze Gate Guard|Frontier|Regular|Braided tower shield|Half damage from the front until flanked or struck by an area attack|
-|117|Sunbell Herald|Frontier|Regular|Tall bell on a pole|Link one ally for a speed boost|
-|118|Dawn Courser|Frontier|Regular|Low neck and streaming crest|One straight gallop with a long recovery|
-|119|Halo Hawk|Frontier|Regular|Crescent wings|Flare briefly dims distant terrain outside the safe arc|
-|120|Gilt Spearman|Mid|Regular|Long leaf spear|Brace behind a guard, thrust down its side|
-|121|Beacon Matron|Mid|Regular|Three mirror fans|Link two guards and renew their shields|
-|122|Amber Charioteer|Mid|Regular|Twin wheels and reins|Charge toward a beacon, leaving a safe inside turn|
-|123|Daystar Marshal|Mid 5|Mini|Horse with a split banner|Rally a shield wedge, then signal two parallel lanes|
-|124|Steppe Falconer|Mid|Regular|Raised leather glove|Mark a flare circle before a bird dives|
-|125|Ivory Phalanx|Outer|Regular|Overlapping kite shields|Share frontal reduction until a flank breaks the line|
-|126|Sun Lance Rider|Outer|Regular|Tall lance pennant|Charge past a guard and turn for a second lane|
-|127|Daybreak Oracle|Outer 7|Mini|Ring of brass mirrors|Flash three sectors, then charge through the lit pair|
-|128|Mirror Acolyte|Outer|Regular|Tilted bronze disc|Redirect a solar link into a flare when it breaks|
-|129|Lionheart Standard|Outer|Regular|Broad cloth and spear butt|Plant a stationary rally point that can be destroyed|
-|130|Highwind Hippogriff|Outer 9|Mini|Eagle forequarters and broad sails|Lift guards, rake a lane, land in a flash|
-|131|Eclipse Duelist|Deep|Regular|Paired curved swords|Lunge behind a flare and guard the return stroke|
-|132|Sunstone Mason|Deep|Regular|Hammer and cut stone|Build a shield line over charging cracks|
-|133|Aurora Cataphract|Deep|Regular|Enclosed barding|Tether two riders, then split their charge lanes|
-|134|Sovereign of Noon|Deep 10|Mini|Sun disc above a golden throne|Cycle shield wall, blinding fan and a cavalry break through the center|
+|116|Bronze Gate Guard|Frontier|Regular **Live**|Braided tower shield|Half damage from the front until flanked or struck by an area attack|
+|117|Sunbell Herald|Frontier|Regular **Live**|Tall bell on a pole|Link one ally for a speed boost|
+|118|Dawn Courser|Frontier|Regular **Live**|Low neck and streaming crest|One straight gallop with a long recovery|
+|119|Halo Hawk|Frontier|Regular **Live**|Crescent wings|Flare briefly dims distant terrain outside the safe arc|
+|120|Gilt Spearman|Mid|Regular **Live**|Long leaf spear|Brace behind a guard, thrust down its side|
+|121|Beacon Matron|Mid|Regular **Live**|Three mirror fans|Link two guards and renew their shields|
+|122|Amber Charioteer|Mid|Regular **Live**|Twin wheels and reins|Charge toward a beacon, leaving a safe inside turn|
+|123|Daystar Marshal|Mid 5|Mini **Live**|Horse with a split banner|Rally a shield wedge, then signal two parallel lanes|
+|124|Steppe Falconer|Mid|Regular **Live**|Raised leather glove|Mark a flare circle before a bird dives|
+|125|Ivory Phalanx|Outer|Regular **Live**|Overlapping kite shields|Share frontal reduction until a flank breaks the line|
+|126|Sun Lance Rider|Outer|Regular **Live**|Tall lance pennant|Charge past a guard and turn for a second lane|
+|127|Daybreak Oracle|Outer 7|Mini **Live**|Ring of brass mirrors|Flash three sectors, then charge through the lit pair|
+|128|Mirror Acolyte|Outer|Regular **Live**|Tilted bronze disc|Redirect a solar link into a flare when it breaks|
+|129|Lionheart Standard|Outer|Regular **Live**|Broad cloth and spear butt|Plant a stationary rally point that can be destroyed|
+|130|Highwind Hippogriff|Outer 9|Mini **Live**|Eagle forequarters and broad sails|Lift guards, rake a lane, land in a flash|
+|131|Eclipse Duelist|Deep|Regular **Live**|Paired curved swords|Lunge behind a flare and guard the return stroke|
+|132|Sunstone Mason|Deep|Regular **Live**|Hammer and cut stone|Build a shield line over charging cracks|
+|133|Aurora Cataphract|Deep|Regular **Live**|Enclosed barding|Tether two riders, then split their charge lanes|
+|134|Sovereign of Noon|Deep 10|Mini **Live**|Sun disc above a golden throne|Cycle shield wall, blinding fan and a cavalry break through the center|
 
 ## Sapphire Shoals · 135–154
 
@@ -186,5 +188,7 @@ Sun shafts turn amber, pollen winds drift across paths, and moonlit flowers mark
 |214|Ancient of the First Grove|Deep 10|Mini|Walking canopy and root arch|Divide the pack, bloom a corridor and alternate reflection with exposed slams|
 
 ## Review route
+
+Run `npm run test:wave2` and `npm run sim:wave2`. Set `MANATIDE_ARTIFACTS` to the screenshot directory for `node tools/capture-m4-wave2-plains.mjs`. The Plains trial samples five 20-second routes per champion at each of four depths. Each crack segment lights 1.12 seconds before it splits, with 135 ms between segments and at most one hit per path. Mid, Outer and Deep use four, six and eight segments every 13, 9 and 6.5 seconds respectively. A Mason can add a four-segment line. Landing clears both sources.
 
 Run `npm run build:data`, `node tools/test-m4-pilot.mjs`, `node tools/sim-m4-pilot.mjs` and the full suite. For review, set `MANATIDE_ARTIFACTS` to a screenshot directory and run `node tools/capture-m4-pilot.mjs`. The staged frames show the live renderer. The sim measures short encounters at specified levels with first-card upgrades, without invulnerability. Neither replaces Wave 7 endurance tests.

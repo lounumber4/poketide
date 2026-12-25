@@ -12,12 +12,14 @@ const plan=readFileSync('docs/M4-BESTIARY-PLAN.md','utf8')
 const rows=plan.split('\n').filter(line=>/^\|\d{3}\|/.test(line)).map(line=>line.split('|').slice(1,-1))
 assert.deepEqual(rows.map(r=>+r[0]),Array.from({length:100},(_,i)=>115+i))
 assert.equal(new Set(rows.map(r=>r[1])).size,100)
-assert.deepEqual(rows.filter(r=>r[3].includes('Live')).map(r=>+r[0]),pilots)
+assert.deepEqual(rows.filter(r=>r[3].includes('Live')).map(r=>+r[0]),
+  G.Creatures.filter(c=>c.enemyOnly).map(c=>c.dex))
 for(let i=0;i<5;i++) {
   const group=rows.slice(i*20,i*20+20)
-  assert.equal(group.filter(r=>r[3]==='Regular').length,15)
+  assert.equal(group.filter(r=>r[3].startsWith('Regular')).length,15)
   assert.equal(group.filter(r=>r[3].startsWith('Mini')).length,5)
   assert.equal(group[0][1],G.getCreature(pilots[i]).name)
+  assert.equal(group[0][3],'Mini **Live**')
   assert(group.every(r=>r.length===6 && r.every(Boolean)))
 }
 console.log('PASS 100 reserved IDs, 75 regulars, 25 hunters, five live pilots')

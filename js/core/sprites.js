@@ -264,6 +264,13 @@ G.Sprites = (() => {
     const m = meta(dex);
     const s = m ? m.s : 1;
     const rx = [5, 8, 12][G.U.clamp(s, 0, 2)] * PX * scale;
+    const dusk = G.Game?.st?.plains?.weights[1] || 0;
+    if (dusk > .01) {
+      ctx.beginPath();
+      ctx.ellipse(x - rx * dusk, y + rx * .38 * dusk, rx * (1 + dusk * 1.45), rx * .46, -.32, 0, 6.2832);
+      ctx.fillStyle = 'rgba(28,14,43,' + (.59 * dusk * G.Settings.get('effectOpacity')) + ')';
+      ctx.fill();
+    }
     ctx.fillStyle = 'rgba(0,0,0,.34)';
     ctx.beginPath();
     ctx.ellipse(x, y, rx, rx * 0.42, 0, 0, 6.2832);

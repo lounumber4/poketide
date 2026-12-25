@@ -42,13 +42,18 @@ G.Spawner = {
     // Moving outward costs more kills than circling near spawn.
     const payout=bonus*Math.min(1,dist/(4*G.Chests.levelSize))
     const e=new G.Enemy(c,x,y,wave)
+    const first=c.mechanics?.[0]
+    if(first?.kind==='guard' && !first.formation) {
+      const p=G.Game.player
+      G.Solar.shield(e,Math.atan2(p.y-y,p.x-x),first.life)
+    }
     const ring=G.Enemies.RINGS.findLast(r=>G.Chests.depthLevel(dist)>=r.from)
     // Preserve opening contact geometry. Later silhouettes outgrow their hitboxes.
     e.resize(ring.scale,Math.min(1.02,ring.scale-.05))
     e.elite=!hunter && scale.eliteChance>0 && Math.random()<scale.eliteChance
     if(e.elite) e.affix=G.U.pick(G.Tactics.affixes)
     e.hp=e.maxHp*=scale.hpMult*(e.elite?1.35:1)*(1+2.1*bonus)
-    e.hp=e.maxHp*=.7*G.DevMode.values.enemyHp
+    e.hp=e.maxHp*=.7*G.DevMode.values.enemyHp*(c.hpFactor??1)
     e.damage*=scale.dmgMult*(e.elite?1.2:1)
     e.speed=Math.min(365,e.speed*scale.spdMult)
     e.xp*=scale.xpMult*(e.elite?2:1)*(1+.65*payout)
@@ -154,7 +159,7 @@ G.Spawner = {
             const d=Math.hypot(dx,dy)||1,overlap=gap-d
             if(overlap<=0) continue
             const k=overlap*.45/d
-            if(!a.signature && !a.intent && !a.wind && !a.rush && !a.march) {
+            if(!a.signature && !a.standard && !a.outrider && !a.intent && !a.wind && !a.rush && !a.march) {
               a.x+=dx*k; a.y+=dy*k
               const next=cell(a,size)
               if(next!==c) {
@@ -163,7 +168,7 @@ G.Spawner = {
                 bits=neighbors(base,c)&-(bit*2)
               }
             }
-            if(!b.signature && !b.intent && !b.wind && !b.rush && !b.march) {
+            if(!b.signature && !b.standard && !b.outrider && !b.intent && !b.wind && !b.rush && !b.march) {
               const old=cell(b,size)
               b.x-=dx*k; b.y-=dy*k
               const next=cell(b,size)
@@ -220,8 +225,13 @@ G.Spawner = {
     for(const e of list) e.update(dt,pl)
     // Separate overlapping bodies after movement. Keep the bounded crowd around the player.
     this.separate(list)
-    G.EnemyMgr.list=list.filter(e=>e.dead ? (e.fade||0)<.65 :
-      e.boss || e.miniBoss || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2)
+    G.EnemyMgr.list=list.filter(e=>{
+      if(e.dead) return (e.fade||0)<.65
+      if(e.boss || e.miniBoss || G.U.dist2(pl.x,pl.y,e.x,e.y)<850**2) return true
+      e.retired=true
+      if(e.solar || e.c.enemyOnly) G.Solar.leave(e,st)
+      return false
+    })
     // Resolve against the final positions for this step. The new boss gets
     // its first movement, cast and contact checks on subsequent steps.
     const site=st.landing

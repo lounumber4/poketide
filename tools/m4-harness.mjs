@@ -4,7 +4,7 @@ import {compileFunction} from 'node:vm'
 
 export function harness() {
   const G={},math=Object.create(Math),read=f=>readFileSync(f,'utf8')
-  const doc={documentElement:{lang:'en'},querySelector:()=>({getContext:()=>({})})}
+  const doc={documentElement:{lang:'en'},querySelector:()=>({getContext:()=>({})}),querySelectorAll:()=>[]}
   let seed=1
   math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+)/g)) {

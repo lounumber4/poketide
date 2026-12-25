@@ -114,6 +114,9 @@ G.Tactics=(()=>{
   }
   // Small outlined silhouettes identify the weapon before its first windup.
   const icons={
+    link:'M-2 -4 L1 -7 Q7 -10 8 -4 L4 0 M-4 0 L-8 4 Q-7 10 -1 7 L2 4 M-4 4 L4 -4',
+    flare:'M-5 0 L0 -5 L5 0 L0 5 Z M0 -9 V-6 M0 6 V9 M-9 0 H-6 M6 0 H9',
+    plant:'M-5 8 V-8 L7 -5 L-5 0',
     ranged:'M-5 -7 Q6 0 -5 7 Z M-7 0 H8 L4 -3 M8 0 L4 3',
     charger:'M-7 -5 L-2 0 L-7 5 M0 -5 L5 0 L0 5',
     summoner:'M0 -8 L6 0 L0 8 L-6 0 Z M-8 0 H8',
@@ -122,7 +125,9 @@ G.Tactics=(()=>{
   }
   const paths={}
   function badge(c,e,rise) {
-    const role=e.role==='fan'?'ranged':e.role==='jumper'?'charger':e.role
+    const first=e.c.mechanics?.[0].kind
+    const role=first?({charge:'charger',guard:'shielder',thrust:'shielder',dive:'flare'}[first]||first):
+      e.role==='fan'?'ranged':e.role==='jumper'?'charger':e.role
     if(!icons[role] && !e.affix) return
     c.save()
     c.translate(Math.round(e.x),Math.round(e.y-rise-e.bodyH)-13-(e.hp<e.maxHp && !e.elite?14:0))

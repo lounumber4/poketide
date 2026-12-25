@@ -99,7 +99,7 @@ G.Signatures = (() => {
   }
   function burst(p,m,hit,origin,r,dmg,tint) {
     weapon().ring(origin.x,origin.y-16,10,r,tint,.4,6)
-    for(const e of near(origin,r)) hit(p,e,{...m,dmg,drain:0,knock:0})
+    for(const e of near(origin,r)) hit(p,e,{...m,dmg,drain:0,knock:0,area:true})
   }
   function harvest(p,m,dt,hit) {
     if(m.lvl===1) return

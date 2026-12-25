@@ -77,7 +77,10 @@ G.MiniBoss=(()=>{
     const phone=w<h,placed=[]
     if(!G.EnemyMgr.list.some(live)) return
     const hud=Math.min(h/2-38,G.UI.hudBottom()*h/innerHeight+23)
-    const vitals=document.querySelector('.vitals')?.getBoundingClientRect()
+    // Test the actual HUD rectangles in camera space. The empty strip between
+    // the build panel and the controls is usable, even during a ring attack.
+    const obstacles=Array.from(document.querySelectorAll('#hud > *'),el=>el.getBoundingClientRect())
+      .filter(b=>b.width && b.height && b.top<innerHeight/2)
     const bottom=Math.min(h/2-38,Math.max(86,h-G.UI.depthBounds().top*h/innerHeight+24))
     const locked=G.BossEncounter.locked(st)
     for(const e of G.EnemyMgr.list) {
@@ -111,13 +114,20 @@ G.MiniBoss=(()=>{
         c.font='bold '+size+'px Pixel'
         c.textAlign='center'
         const width=Math.ceil(c.measureText(title).width)+20
-        const u=G.U.clamp(e.x,x+width/2+8,x+w-width/2-8)
-        let v=e.y-e.bodyH-e.rise()-size-14
-        const overlaps=vitals && u-x-width/2<vitals.right*w/innerWidth+8 && v-y<vitals.bottom*h/innerHeight+18
-        if(e.intent?.shape==='annulus' || v<y+top && (phone || locked || overlaps || u-x-width/2<.16*w || v<y+85))
-          v=Math.min(y+h-bottom,e.y+e.r+26)
-        for(const box of placed)
-          if(Math.abs(u-box.u)<(box.width+width)/2 && Math.abs(v-box.v)<size+16) v=box.v+size+16
+        const clamp=u=>G.U.clamp(u,x+width/2+8,x+w-width/2-8)
+        const above=e.y-e.bodyH-e.rise()-size-14
+        const clear=(u,v)=>v-y>=size/2+8 && !obstacles.some(b=>
+          u-x+width/2+4>b.left*w/innerWidth && u-x-width/2-4<b.right*w/innerWidth &&
+          v-y-size/2-8<b.bottom*h/innerHeight && v-y+size/2+10>b.top*h/innerHeight)
+        let u=clamp(e.x),v=clear(u,above)?above:Math.min(y+h-bottom,e.y+e.r+26)
+        // Stack upwards or sidestep an adjacent plate before obscuring a head.
+        const free=(u,v)=>clear(u,v) && placed.every(b=>
+          Math.abs(u-b.u)>(b.width+width)/2+2 || Math.abs(v-b.v)>=size+16)
+        if(!free(u,v)) {
+          for(const [a,b] of [[u,v-size-16],[clamp(u-width),v],[clamp(u+width),v],[u,v-2*(size+16)]]) {
+            if(free(a,b)) {u=a;v=b;break}
+          }
+        }
         placed.push({u,v,width})
         c.translate(Math.round(u),Math.round(v))
         c.beginPath();c.roundRect(-width/2,-size/2-5,width,size+13,5)

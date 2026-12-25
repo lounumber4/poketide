@@ -7,7 +7,39 @@ G.EnemyMechanics=(()=>{
   const registry={
     charge:'lane',snare:'lane',rally:'circle',summon:'circle',pull:'target',
     slow:'target',shockwave:'annulus',cone:'sector',fissure:'lane',
-    blast:'target',push:'circle',chill:'sector',mire:'target'
+    blast:'target',push:'circle',chill:'sector',mire:'target',
+    guard:'circle',link:'circle',flare:'sector',thrust:'lane',dive:'target',
+    sectors:'sector',plant:'circle',landing:'circle'
+  }
+  const bearing=(from,to)=>Math.atan2(to.y-from.y,to.x-from.x)
+  function lane(start,a,length,r) {
+    return {x:start.x,y:start.y,a,length,r,to:offset(start,a,length)}
+  }
+  // Each track is a list of consecutive legs. A bend, a projected rider
+  // and the real mount all use the same swept capsules as their warnings.
+  function tracks(e,p,f) {
+    const {a,length,r,pattern}=f
+    const side=(o,d)=>offset(o,a+tau/4,d)
+    const straight=(o,b)=>[lane(o,b,length,r)]
+    if(pattern==='beacon') {
+      const light=G.Solar.allies(e,210).find(o=>o.c.mechanics?.[0].renew && dist(e,o)>65)
+      const turn=light||side(offset(e,a,Math.min(128,dist(e,p)*.58)),72)
+      f.beacon={x:turn.x,y:turn.y}
+      return [[lane(e,bearing(e,turn),dist(e,turn),r),
+        lane(turn,bearing(turn,p),Math.min(260,dist(turn,p)+55),r)]]
+    }
+    if(pattern==='parallel') return [straight(e,a),straight(side(e,106),a)]
+    if(pattern==='lit') return (e.lit||[a,a-.62]).map(b=>straight(e,b))
+    if(pattern==='split') {
+      // The open seam widens as the two mounted bodies accelerate apart.
+      return [straight(e,a-.24),straight(side(e,50),a+.24)]
+    }
+    if(pattern==='center') return [0,-46,46].map(d=>straight(side(e,d),a))
+    if(pattern==='pass') {
+      const guard=G.Solar.allies(e,170,true).find(o=>o.guard && dist(o,p)<dist(e,p))
+      if(guard) return [straight(e,bearing(e,side(guard,39)))]
+    }
+    return [straight(e,a)]
   }
   function plan(e,p,spec) {
     const shape=registry[spec.kind]
@@ -16,10 +48,28 @@ G.EnemyMechanics=(()=>{
     const a=Math.atan2(p.y-e.y,p.x-e.x)
     const f={...spec,shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint}
     if(shape==='lane') f.to=offset(e,a,spec.length)
+    if(f.kind==='charge' && f.pattern) {
+      f.tracks=tracks(e,p,f)
+      f.length=f.tracks[0].reduce((n,l)=>n+l.length,0)
+      f.to=f.tracks[0].at(-1).to
+      f.a=f.tracks[0][0].a
+    }
+    if(f.kind==='sectors') {
+      f.fans=[0,-1,1].map(i=>({...f,kind:'flare',a:a+i*f.arc,safe:i===1}))
+    }
+    if(f.brace) {
+      const ally=G.Solar.allies(e,95,true).find(o=>o.guard)
+      if(ally) {
+        const start=offset(ally,a+tau/4,32)
+        Object.assign(f,lane(start,bearing(start,p),spec.length,spec.r))
+      }
+    }
     if(spec.adds) f.sites=spec.adds.map((dex,i)=>({...offset(e,a+tau*i/spec.adds.length,spec.r),dex}))
     return f
   }
   function covers(f,p) {
+    if(f.tracks) return f.tracks.some(path=>path.some(l=>covers(l,p)))
+    if(f.fans) return f.fans.some(l=>!l.safe && covers(l,p))
     if(f.to) return G.Combat.segment(f,f.to,p,2*f.r)
     const d=dist(f,p)
     if(f.shape==='annulus') return Math.abs(d-f.r)<=f.width/2+p.r
@@ -31,8 +81,10 @@ G.EnemyMechanics=(()=>{
     return true
   }
   function rally(e,f) {
-    const allies=G.EnemyMgr.list.filter(o=>o!==e&&!o.dead&&!o.boss&&!o.miniBoss&&dist(e,o)<=f.r)
-    for(const o of allies.sort((a,b)=>dist(a,e)-dist(b,e)).slice(0,f.limit)) {
+    const allies=G.Solar.allies(e,f.r,!!f.formation).slice(0,f.limit)
+    if(f.formation) G.Solar.row(e,f,allies)
+    for(const o of allies) {
+      if(e.standard && o.rally && o.rally.owner!==e) continue
       if(o.rally) expire(o,Infinity)
       // Preserve the endless speed ceiling. Remove only the bonus applied.
       const speed=Math.min(365,o.speed*f.speed)
@@ -40,6 +92,12 @@ G.EnemyMechanics=(()=>{
       o.speed=speed
       o.damage*=f.damage
     }
+  }
+  function flash(st,p,f,damage) {
+    G.FX.impact.ring(f.x,f.y,7,f.r,f.tint,.33)
+    if(!covers(f,p) || G.Wilderness.guards(f)) return
+    if(damage) p.hurt(damage,null,f)
+    if(st.plains) st.plains.flare={a:f.a,left:f.life}
   }
   function expire(o,dt) {
     const b=o.rally
@@ -56,6 +114,15 @@ G.EnemyMechanics=(()=>{
     return z
   }
   function fields(st,p,dt) {
+    G.Plains.tick(st,p,dt)
+    if(st.reflections) {
+      if(st.landing || st.echo) st.reflections.length=0
+      st.reflections=st.reflections.filter(f=>{
+        if((f.age+=dt)<f.wind) return true
+        flash(st,p,f,f.damage)
+        return false
+      })
+    }
     const zones=st.foeZones
     if(!zones) return
     if(st.landing) zones.length=0
@@ -85,6 +152,28 @@ G.EnemyMechanics=(()=>{
         f.progress=0
         if(f.trail) f.crack=zone(st,{...f.trail,x:e.x,y:e.y,to:{x:e.x,y:e.y},
           types:e.types,tint:f.tint},e.damage)
+        return
+      case 'thrust':
+        G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,f.tint,2*f.r)
+        if(covers(f,p)) hit()
+        return
+      case 'guard': {
+        const allies=f.limit?G.Solar.allies(e,f.r).slice(0,f.limit):[]
+        G.Solar.row(e,f,allies)
+        break
+      }
+      case 'link': G.Solar.connect(e,f);break
+      case 'plant': G.Solar.plant(e,f);break
+      case 'sectors':
+        e.lit=f.fans.filter(l=>!l.safe).map(l=>l.a)
+        e.rest=f.recover
+        flash(st,p,f,e.damage*f.power)
+        return
+      case 'dive':
+        G.FX.impact.line(e.x,e.y-e.bodyH,f.x,f.y,f.tint,9)
+        // Fall through to the flash at the marked point.
+      case 'flare':case 'landing':
+        flash(st,p,f,f.power?e.damage*f.power:0)
         return
       case 'rally': rally(e,f);break
       case 'summon': {
@@ -122,6 +211,7 @@ G.EnemyMechanics=(()=>{
     G.FX.impact.ring(f.x,f.y,10,f.r,f.tint,.32,f.width||5)
   }
   function advance(e,p,f,dt) {
+    if(f.tracks) return ride(e,p,f,dt)
     const start={x:e.x,y:e.y}
     f.progress=Math.min(1,f.progress+dt*f.speed/f.length)
     Object.assign(e,offset(f,f.a,f.length*f.progress))
@@ -132,21 +222,62 @@ G.EnemyMechanics=(()=>{
     }
     return f.progress>=1
   }
+  function ride(e,p,f,dt) {
+    const before=f.progress*f.length,after=Math.min(f.length,before+f.speed*dt)
+    f.progress=after/f.length
+    for(const [i,track] of f.tracks.entries()) {
+      let total=0
+      for(const leg of track) {
+        const end=total+leg.length
+        if(before<end && after>=total) {
+          const start=offset(leg,leg.a,Math.max(0,before-total))
+          const next=offset(leg,leg.a,Math.min(leg.length,after-total))
+          if(!i) {
+            Object.assign(e,next)
+            e.anim.dir=G.Sprites.dirFromAngle(leg.a)
+          } else if(f.partner) Object.assign(f.partner,next)
+          else leg.rider=next
+          if(!f.hit && G.Combat.segment(start,next,p,2*leg.r)) {
+            f.hit=true
+            p.hurt(e.damage*f.power,null,e)
+          }
+        }
+        total=end
+      }
+    }
+    if(after<f.length) return false
+    if(f.partner) f.partner.dead=true
+    if(f.pattern==='counter') G.Solar.shield(e,f.a+Math.PI,1.85)
+    if(f.pattern==='lit') e.lit=null
+    return true
+  }
   function update(e,p,dt,d) {
     const st=G.Game.st
     if(st.landing || st.echo || G.BossEncounter.dueAt(st,st.boss)-st.time<2) {
+      if(e.intent?.partner) e.intent.partner.dead=true
       e.intent=null
+      e.lit=null
+      e.rest=0
       e.cool=Math.max(e.cool,1.5)
       return false
     }
     if(!e.intent) {
       const spec=e.c.mechanics[e.turn??0]
-      if((e.cool-=dt)>0 || e.stun || e.root || d>spec.reach) return false
+      e.cool-=dt
+      if(e.rest>0) {
+        e.rest-=dt
+        e.anim.loop('Idle')
+        return true
+      }
+      if(e.cool>0 || e.stun || e.root || d>spec.reach && !e.lit || e.march) return false
+      if(spec.kind==='plant' && e.banner && !e.banner.dead && !e.banner.retired) return false
       // Separate the starts of deep hunts. Waiting hunters keep pursuing.
       if(e.miniBoss && G.EnemyMgr.list.some(o=>!o.dead && o.miniBoss && o.intent?.age<.75)) return false
       e.intent=plan(e,p,spec)
+      if(spec.pattern==='split') G.Solar.pair(e,e.intent)
+      if(spec.brace) G.Solar.shield(e,e.intent.a,spec.wind+.15)
       e.vx=e.vy=0
-      G.Audio.warning()
+      if(e.miniBoss) G.Audio.warning()
     }
     const f=e.intent
     e.anim.dir=G.Sprites.dirFromAngle(f.a)
@@ -157,6 +288,7 @@ G.EnemyMechanics=(()=>{
     }
     if(f.progress!=null && !advance(e,p,f,dt)) return true
     e.intent=null
+    if(f.rest) e.rest=f.rest
     e.cool=f.recover
     e.turn=((e.turn??0)+1)%e.c.mechanics.length
     return true
@@ -185,6 +317,19 @@ G.EnemyMechanics=(()=>{
   }
   function warning(c,f) {
     const k=G.U.clamp(f.age/f.wind,0,1)
+    if(f.fans) {
+      for(const l of f.fans) warning(c,{...l,age:f.age})
+      return
+    }
+    if(f.tracks) {
+      for(const track of f.tracks) for(const l of track)
+        G.Hazards.lane(c,l.x,l.y,l.a,l.length,2*l.r,k)
+      if(f.beacon) {
+        arc(c,f.beacon,14);G.Danger.outline(c,'#ffe065',4)
+        arc(c,f.beacon,6);c.fillStyle='#fffada';c.fill()
+      }
+      return
+    }
     if(f.shape==='lane') {
       G.Hazards.lane(c,f.x,f.y,f.a,f.length,2*f.r,k)
       if(f.kind==='snare') {
@@ -201,9 +346,17 @@ G.EnemyMechanics=(()=>{
     if(f.shape==='sector') {
       c.beginPath();c.moveTo(f.x,f.y)
       c.arc(f.x,f.y,f.r,f.a-f.arc/2,f.a+f.arc/2);c.closePath()
+      if(f.safe) {
+        c.fillStyle='#41ffd123';c.fill();G.Danger.outline(c,'#70ffcf',2)
+        return
+      }
       c.fillStyle=G.Danger.crimson+'32';c.fill();G.Danger.outline(c,col)
       c.beginPath();c.arc(f.x,f.y,f.r*k,f.a-f.arc/2,f.a+f.arc/2)
       G.Danger.outline(c,G.Danger.light,2)
+      return
+    }
+    if(f.kind==='guard' || f.kind==='link' || f.kind==='rally' || f.kind==='plant') {
+      arc(c,f,f.r,k);G.Danger.outline(c,col,2)
       return
     }
     if(f.shape==='annulus') {
@@ -215,9 +368,17 @@ G.EnemyMechanics=(()=>{
     } else {
       arc(c,f,f.r)
       c.fillStyle=col+'25';c.fill();G.Danger.outline(c,col)
+      if(['dive','reflection','landing'].includes(f.kind)) {
+        arc(c,f,Math.max(3,f.r*(1-k)));G.Danger.outline(c,G.Danger.crimson,3)
+      }
       for(const site of f.sites||[]) {arc(c,site,22);G.Danger.outline(c,G.Danger.light)}
     }
     arc(c,f,f.r-5,k);G.Danger.outline(c,G.Danger.light,3)
+  }
+  function tether(c,a,b,col) {
+    c.beginPath();c.moveTo(a.x,a.y-12);c.lineTo(b.x,b.y-12)
+    G.Danger.outline(c,col,3)
+    c.strokeStyle='#ffffd9';c.lineWidth=1;c.stroke()
   }
   function ground(c,st) {
     const reduced=G.Settings.get('reduceMotion')
@@ -227,6 +388,31 @@ G.EnemyMechanics=(()=>{
     }
     for(const e of G.EnemyMgr.list) {
       if(e.dead) continue
+      if(e.solar) tether(c,e.solar.owner,e,e.solar.renew?'#83eaff':'#ffae2e')
+      if(e.standard) {
+        c.save();c.setLineDash([7,12]);arc(c,e,e.standard.r)
+        G.Danger.outline(c,'#ffd982',2);c.restore()
+      }
+      const cast=e.intent
+      if(cast?.kind==='dive' && cast.bird && !reduced) {
+        const k=G.U.clamp(2*cast.age/cast.wind-1,0,1)
+        const hawk=cast.anim??=new G.Sprites.Animator(119,.58)
+        hawk.dir=G.Sprites.dirFromAngle(cast.a)
+        hawk.draw(c,G.U.lerp(e.x,cast.x,k),G.U.lerp(e.y-e.bodyH,cast.y,k)-48*Math.sin(k*Math.PI))
+      }
+      if(cast?.partner && !cast.partner.dead) tether(c,e,cast.partner,'#ffcd60')
+      else if(cast?.tracks?.length>1) {
+        for(const [leg] of cast.tracks.slice(1)) {
+          const pos=leg.rider||leg
+          c.save()
+          c.globalAlpha*=leg.rider ? .85 : .55
+          const rider=leg.anim??=new G.Sprites.Animator(cast.pattern==='lit'?e.anim.dex:126,
+            cast.pattern==='lit'?e.scale:1.2)
+          rider.dir=G.Sprites.dirFromAngle(leg.a)
+          rider.draw(c,pos.x,pos.y)
+          c.restore()
+        }
+      }
       if(['slow','pull','mire'].includes(e.intent?.kind)) paint(e.intent)
       if(e.rally) {
         const from=e.rally.owner
@@ -252,10 +438,18 @@ G.EnemyMechanics=(()=>{
   }
   function draw(c,st) {
     c.save()
+    G.Plains.cracks(c,st.plains)
+    for(const f of st.reflections||[]) warning(c,f)
     for(const z of st.foeZones||[]) if(!z.to) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
     for(const e of G.EnemyMgr.list) {
       if(e.dead) continue
       if(e.intent) warning(c,e.intent)
+      if(e.guard) {
+        const {facing,arc}=e.guard
+        c.beginPath();c.arc(e.x,e.y-9,e.r+13,facing-arc/2,facing+arc/2)
+        G.Danger.outline(c,'#65dafa',6)
+        c.lineWidth=2;c.strokeStyle='#f7ffff';c.stroke()
+      }
       if(e.rally) {
         c.save();c.translate(e.x+21,e.barY())
         c.beginPath();c.moveTo(-8,4);c.lineTo(-10,-6);c.lineTo(-4,-2)
@@ -266,5 +460,5 @@ G.EnemyMechanics=(()=>{
     }
     c.restore()
   }
-  return {registry,plan,covers,update,expire,fields,ground,draw,hooks}
+  return {registry,plan,covers,update,rally,expire,fields,ground,draw,hooks}
 })()

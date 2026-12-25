@@ -681,9 +681,9 @@ def process(c, args, boss_box=None):
     options.update(previous.get("options", {}))
     options.pop("bodyHeight", None)
     details = options.pop("details", {})
-    for key, value in vars(args).items():
-        if value is not None and (key in options or key in ("motion", "exposure", "strideRange", "neckSplits", "bow", "legSplits", "flare")):
-            options[key] = value
+    for key, setting in vars(args).items():
+        if setting is not None and (key in options or key in ("motion", "exposure", "strideRange", "neckSplits", "bow", "legSplits", "flare")):
+            options[key] = setting
     frame = options["frame"]
     motion = options.get("motion")
     if motion == "standard":
@@ -719,6 +719,12 @@ def process(c, args, boss_box=None):
     head = (downsample(src, 90, exposure, highlight, boss=bool(boss_box)) if full
             else bust(src, options["portraitBox"], highlight))
     colors = palette_for([body, head], options["paletteSize"])
+    if options.get("coolShadows"):
+        # Keep gold highlights intact against the wheat. Split the deepest
+        # values into three distinct indigo bands above the shared outline.
+        ramp = [(14, 21, 42), (26, 42, 73), (41, 61, 94)]
+        colors = [ramp[sum(value(p) >= v for v in (32, 52))] if value(p) < 64 else p
+                  for p in colors]
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
     if details:
         options["details"] = details
@@ -736,7 +742,9 @@ def process(c, args, boss_box=None):
     sheets, meta = bake(actions, frame, boss_box)
     if boss_box:
         bounds = sheets["Idle"].crop((0, 0, 96, 96)).getbbox()
-        if bounds != tuple(2*v for v in boss_box):
+        # New hunters specify the body box before the three-pixel hover.
+        lift = 6 if c.get("miniBoss") and c["hovering"] else 0
+        if bounds != tuple(2*v-(lift if i%2 else 0) for i,v in enumerate(boss_box)):
             raise ValueError(f"{c['slug']} has incorrect idle bounds {bounds}")
     options["bodyHeight"] = base.height
     dest = Path("assets/creatures")/str(c["dex"])
@@ -799,6 +807,7 @@ def main():
     group = parser.add_mutually_exclusive_group(required=True)
     catalog = parser.add_mutually_exclusive_group()
     catalog.add_argument("--champions", action="store_true", help="use the starting champion catalog")
+    catalog.add_argument("--foes", action="store_true", help="render regular enemy-only creatures")
     catalog.add_argument("--bosses", action="store_true", help="render boss variants without modifying base art")
     group.add_argument("--dex", type=int)
     group.add_argument("--all-bespoke", action="store_true")
@@ -824,11 +833,12 @@ def main():
     args = parser.parse_args()
     if args.all_bespoke and args.input:
         parser.error("Batch mode reads one art-raw file per creature.")
-    path = Path("content/champions.json" if args.champions else "content/creatures.json")
+    path = Path("content")/("champions.json" if args.champions else "foes.json" if args.foes else "creatures.json")
     cast = json.loads(path.read_text(encoding="utf8"))
     if args.bosses:
         return bosses(cast, args)
-    selected = [c for c in cast if (c["art"]["source"] == "bespoke" if args.all_bespoke else c["dex"] == args.dex)]
+    selected = [c for c in cast if not c.get("miniBoss") and
+                (c["art"]["source"] == "bespoke" if args.all_bespoke else c["dex"] == args.dex)]
     if not selected and args.dex is not None:
         parser.error("Unknown dex")
     for creature in selected:

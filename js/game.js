@@ -211,6 +211,7 @@ G.Game = (() => {
     const y=Math.round(focus.y-h/2+(st.panY||0)+dy+tremor*Math.cos(st.time*36))
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
+    G.Plains.light(c,st,pl,x,y,w,h)
     G.BossEffects.ground(c,st,pl,x,y,w,h)
     effects(x,y,w,h)
     // Solid pickups and hazard artwork stay above even a full volley.

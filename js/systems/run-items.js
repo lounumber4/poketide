@@ -168,7 +168,7 @@ G.RunItems = (() => {
   }
 
   function itemHit(pl, e, dmg, id, col) {
-    e.hurt(dmg, col, e.x - pl.x, e.y - pl.y, 0);
+    e.hurt(dmg, col, e.x - pl.x, e.y - pl.y, 0, {area:id !== 'thorn-helm'});
   }
 
   function onKill(pl, e) {

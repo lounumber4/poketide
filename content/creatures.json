@@ -59,6 +59,7 @@
         "subjectSize": 38,
         "motion": "feathers",
         "exposure": 0.98,
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -250,6 +251,7 @@
         "subjectSize": 37,
         "motion": "feathers",
         "exposure": 0.97,
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -2218,6 +2220,7 @@
         ],
         "subjectSize": 36,
         "exposure": 1.03,
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -2398,6 +2401,7 @@
         ],
         "subjectSize": 37,
         "exposure": 1.02,
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -2582,6 +2586,7 @@
           10,
           27
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -2778,6 +2783,7 @@
         "subjectSize": 33,
         "motion": "flight",
         "exposure": 0.99,
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -2971,6 +2977,7 @@
         "subjectSize": 35,
         "motion": "flight",
         "exposure": 1,
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -3358,6 +3365,16 @@
         "subjectSize": 36,
         "motion": "flight",
         "exposure": 1.01,
+        "coolShadows": true,
+        "legSplits": [
+          13,
+          21,
+          28
+        ],
+        "strideRange": [
+          3,
+          38
+        ],
         "details": {
           "body": [
             [
@@ -3549,6 +3566,7 @@
           0,
           26
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -3743,6 +3761,12 @@
         ],
         "subjectSize": 36,
         "exposure": 0.98,
+        "coolShadows": true,
+        "legSplits": [
+          8,
+          14,
+          25
+        ],
         "details": {
           "body": [
             [
@@ -3949,6 +3973,7 @@
           0,
           28
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -4135,6 +4160,16 @@
         ],
         "subjectSize": 39,
         "exposure": 0.97,
+        "coolShadows": true,
+        "legSplits": [
+          16,
+          24,
+          30
+        ],
+        "strideRange": [
+          7,
+          36
+        ],
         "details": {
           "body": [
             [
@@ -4323,6 +4358,7 @@
           18,
           33
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -14617,6 +14653,7 @@
           8,
           19
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -14792,6 +14829,7 @@
           31,
           7
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -14967,6 +15005,7 @@
           31,
           11
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -15150,6 +15189,7 @@
           10,
           27
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -18056,6 +18096,7 @@
           33,
           7
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -18246,6 +18287,7 @@
           16
         ],
         "exposure": 1.07,
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -18442,6 +18484,7 @@
           8,
           21
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [
@@ -21033,6 +21076,7 @@
           6,
           31
         ],
+        "coolShadows": true,
         "details": {
           "body": [
             [

@@ -265,6 +265,7 @@ export function load(){
     check(slug(c.slug)&&!slugs.has(c.slug)&&c.art.source==='bespoke','bespoke slug')
     slugs.add(c.slug)
     check(roles.includes(c.role)&&hex(c.tint)&&typeof c.miniBoss==='boolean','role and tint')
+    check(c.hpFactor==null || range(c.hpFactor,.5,2),'foe health multiplier')
     check(list(c.mechanics,m=>slug(m.kind)&&range(m.wind,.9,1.2)&&positive(m.reach)&&positive(m.recover)),'mechanics')
     if(c.miniBoss) {
       check(int(c.minDepth,3,99)&&text(c.short)&&c.art.options.paletteSize===32,'hunter')

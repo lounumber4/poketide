@@ -2,6 +2,34 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## ManaTide 4.0 · Wave 2 Sunlit Plains
+
+24 December 2026. The built-in image_gen tool returned 19 individual magenta-keyed poses from 19 requests. Each face and weapon reads to the right, with intact outer tips. No retries or throttles. The unedited PNGs and prompts below use [these recipes](../content/foes.json). Run `python -B tools/process-sprite.py --foes --all-bespoke` for the regulars and `python -B tools/process-sprite.py --bosses --dex 123` for a hunter, substituting 127, 130 or 134 for the other three.
+
+|Dex|Source and request|Attempts|Review and processing|
+|---:|---|---:|---|
+|116|[Bronze Gate Guard](bronze-gate-guard.png) · [prompt](bronze-gate-guard.prompt.txt)|1|Braided tower shield with planted stride range.|
+|117|[Sunbell Herald](sunbell-herald.png) · [prompt](sunbell-herald.prompt.txt)|1|Cropped the helm and anchored the attack flash at the bell.|
+|118|[Dawn Courser](dawn-courser.png) · [prompt](dawn-courser.prompt.txt)|1|Split the four hooves under the streaming mane.|
+|119|[Halo Hawk](halo-hawk.png) · [prompt](halo-hawk.prompt.txt)|1|Swept wing beat and a rightward beak crop.|
+|120|[Gilt Spearman](gilt-spearman.png) · [prompt](gilt-spearman.prompt.txt)|1|Reduced to a 35 px subject to keep the spear tip in frame.|
+|121|[Beacon Matron](beacon-matron.png) · [prompt](beacon-matron.prompt.txt)|1|Tightened the portrait between the mirror blades. Palm flash.|
+|122|[Amber Charioteer](amber-charioteer.png) · [prompt](amber-charioteer.prompt.txt)|1|Kept the wheel outside the stride. Used a 35 px subject for clearance.|
+|123|[Daystar Marshal](elite-123-daystar-marshal.png) · [prompt](elite-123-daystar-marshal.prompt.txt)|1|Separate hooves, split flag and a swept cloak.|
+|124|[Steppe Falconer](steppe-falconer.png) · [prompt](steppe-falconer.prompt.txt)|1|Preserved the air gap between the hood and trained bird.|
+|125|[Ivory Phalanx](ivory-phalanx.png) · [prompt](ivory-phalanx.prompt.txt)|1|Broad stance with an ivory double shield.|
+|126|[Sun Lance Rider](sun-lance-rider.png) · [prompt](sun-lance-rider.prompt.txt)|1|Separated the galloping hooves below the pennant.|
+|127|[Daybreak Oracle](elite-127-daybreak-oracle.png) · [prompt](elite-127-daybreak-oracle.prompt.txt)|1|Hover offset with a palm flash inside the ring of mirrors.|
+|128|[Mirror Acolyte](mirror-acolyte.png) · [prompt](mirror-acolyte.prompt.txt)|1|Tilted disc, cool cowl and a mirror flash.|
+|129|[Lionheart Standard](lionheart-standard.png) · [prompt](lionheart-standard.prompt.txt)|1|Restricted the stride under the flag and kept the shaft planted.|
+|130|[Highwind Hippogriff](elite-130-highwind-hippogriff.png) · [prompt](elite-130-highwind-hippogriff.prompt.txt)|1|Raised flight with the eagle head clear of the wing.|
+|131|[Eclipse Duelist](eclipse-duelist.png) · [prompt](eclipse-duelist.prompt.txt)|1|Reduced to 35 px for both blades. Tightened the masked portrait.|
+|132|[Sunstone Mason](sunstone-mason.png) · [prompt](sunstone-mason.prompt.txt)|1|Stone flash and a bearded crop clear of the hammer.|
+|133|[Aurora Cataphract](aurora-cataphract.png) · [prompt](aurora-cataphract.prompt.txt)|1|Four separate hoof groups. A 35 px subject clears the lunge.|
+|134|[Sovereign of Noon](elite-134-sovereign-of-noon.png) · [prompt](elite-134-sovereign-of-noon.prompt.txt)|1|Hovering throne with the scepter flash inside the cell.|
+
+The 21 legacy Plains regulars retain their original sources, portrait boxes and frame sizes. The new `coolShadows` recipe separates dark blue bands from ink beneath gold armour and wheat highlights. Silverstride Pegasus, Ivory Plains Lion and Skydale Unicorn also use independent stride groups for the four feet.
+
 ## ManaTide 4.0 · Wave 1 hunters
 
 24 December 2026. Six transparent images returned from six built-in image_gen requests. Five accepted, one prompt retry, no throttles. The first hammer description in the Peaks request collided with a blocked title. A second request specified a two-handed forging hammer. Only the accepted PNGs and exact prompts are retained. All five right-facing poses have intact tips and transparent margins. [Recipes](../content/foes.json) specify logical bounds for creatures without a 48 px counterpart. Rebuild with `python -B tools/process-sprite.py --bosses --dex 115` and repeat for the other IDs.

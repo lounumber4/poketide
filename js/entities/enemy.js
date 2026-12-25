@@ -41,8 +41,11 @@ G.Enemy = class {
     this.r=G.Sprites.bodyRadius(key,collision)
     this.bodyH=G.Sprites.bodyHeight(key,scale)
   }
-  hurt(n,color,dx=0,dy=0,knock=0,{credit=true,ultHits=0}={},crit=false) {
+  hurt(n,color,dx=0,dy=0,knock=0,move={},crit=false) {
     if(this.dead) return 0
+    const {credit=true,ultHits=0}=move
+    if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
+    if(this.standard || this.outrider) knock=0
     const pl=G.Game.player
     const [u,v]=G.U.norm(dx,dy)
     if(this.boss) knock*=this.marching?0:.18
@@ -76,6 +79,8 @@ G.Enemy = class {
     this.dead=true
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
+    if(this.solar || this.standard || this.c.enemyOnly) G.Solar.leave(this,G.Game.st)
+    if(this.standard || this.outrider) return
     if(this.boss) G.Game.player.restoreHealth(.5)
     if(!credit) return
     const pl=G.Game.player
@@ -130,6 +135,8 @@ G.Enemy = class {
   update(dt,pl) {
     this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
+    if(this.guard || this.solar || this.station || this.reflected || this.lift)
+      G.Solar.tick(this,dt,G.Game.st,pl)
     if(this.rally) G.EnemyMechanics.expire(this,dt)
     for(const key of ['flash','stun','slow','shield','burn','poison','root','freeze']) this[key]=Math.max(0,this[key]-dt)
     // Hold during the hit flash, then drain a full bar in 0.4 seconds.
@@ -137,10 +144,22 @@ G.Enemy = class {
     if((this.dot-=dt)<=0) {
       this.dot=.5
       const dmg=(this.burn?this.scorch*3*pl.S.burnPower:0)+(this.poison?this.venom*2*pl.S.poisonPower:0)
-      if(dmg) this.hurt(dmg*Math.sqrt(pl.atk))
+      if(dmg) this.hurt(dmg*Math.sqrt(pl.atk),null,0,0,0,{dot:true})
       if(this.dead) return
     }
-    if(this.freeze) return
+    if(this.outrider) return
+    if(this.standard) {
+      if(G.Game.st.landing) this.die(null,false)
+      else if(!this.freeze && (this.cool-=dt)<=0) {
+        G.EnemyMechanics.rally(this,this.standard)
+        this.cool=.45
+      }
+      return
+    }
+    if(this.freeze) {
+      if(G.Game.st.landing && this.intent) G.EnemyMechanics.update(this,pl,dt,Infinity)
+      return
+    }
     if(this.affix) G.Tactics.affix(this,dt,pl)
     if(this.broken>0 && (this.broken-=dt)<=0) {this.broken=0;this.ward=null}
     if(this.signature) G.BossCombat.update(this,pl,dt)
@@ -149,8 +168,12 @@ G.Enemy = class {
     if(this.c.mechanics && G.EnemyMechanics.update(this,pl,dt,d)) return
     const far=['beamer','ranged','fan','zoner','summoner'].includes(this.role)
     let speed=this.speed*(this.slow?1-this.chill:1)*(this.sprint?1.65:1)
+    if(this.solar) speed=Math.min(365,speed*this.solar.speed)
     if(this.miniBoss && d>320) speed=Math.max(speed,Math.min(420,d*.78))
     if(far && !this.signature && d<(this.role==='summoner'?250:205)) speed=d<144?-speed*.55:0
+    const slot=G.Solar.steer(this,pl)
+    const heading=slot?Math.atan2(slot.y-this.y,slot.x-this.x):a
+    if(slot) speed=Math.min(Math.abs(speed)+50,4*Math.hypot(slot.x-this.x,slot.y-this.y))
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
     // Scale the final steering velocity, including ranged backsteps and boss
@@ -186,7 +209,7 @@ G.Enemy = class {
       const ox=this.x,oy=this.y
       let blocked=false
       if(!this.signature || (!this.dash && this.lock<=0))
-        blocked=G.World.move(this,(Math.cos(a)*speed+this.vx)*dt,(Math.sin(a)*speed+this.vy)*dt)
+        blocked=G.World.move(this,(Math.cos(heading)*speed+this.vx)*dt,(Math.sin(heading)*speed+this.vy)*dt)
       if(speed && ox===this.x && oy===this.y) this.hover=true
       // A glancing collision can slide indefinitely along the same tree line.
       // Hunters step through a blocked tile and ground again on the far side.
@@ -208,6 +231,7 @@ G.Enemy = class {
     }
   }
   rise() {
+    if(this.lift) return Math.min(16,this.lift*32)
     if(this.intent?.pounce && this.intent.progress) return 34*Math.sin(Math.PI*this.intent.progress)
     if(this.intent?.kind==='shockwave') return 14*this.intent.age/this.intent.wind
     return this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
@@ -235,6 +259,11 @@ G.Enemy = class {
   }
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
+    if(this.outrider && this.dead) return
+    if(this.standard) {
+      if(!this.dead) G.Solar.drawStandard(c,this)
+      return
+    }
     G.Sprites.drawShadow(c,this.miniBoss?this.anim.dex:this.dex,this.x,this.y,this.scale)
     if(this.miniBoss && !this.dead) G.MiniBoss.ring(c,this)
     if(this.elite && !this.dead) {
