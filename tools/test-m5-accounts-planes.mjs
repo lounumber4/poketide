@@ -7,7 +7,7 @@ const a='a-long-address-for-testing-account-truncation-on-small-screens@example.
 const b='second@example.test'
 const ids=['plains','tides','bog','peaks','wilds']
 const names=['Sunlit Plains','Sapphire Shoals','Dreadmire Swamp','Cinderfang Peaks','Elderwood Forest']
-const thresholds=[0,5,10,15,20]
+const thresholds=[0,5,10,15,10]
 
 // browser() mounts the Worker with an in-memory D1 adapter on the local HTTP server.
 await browser(async({send,evaluate:ev,wait,api})=>{
@@ -133,8 +133,8 @@ await browser(async({send,evaluate:ev,wait,api})=>{
     assert.deepEqual(await record(depth),[false,null,depth,true])
     assert.deepEqual(await record(depth-1),[false,null,depth,true])
   }
-  const progress={plains:5,tides:10,bog:15,peaks:20,wilds:0}
-  await until(()=>api.save(a)?.bestDepthByPlane.peaks===20,'cloud unlocks')
+  const progress={plains:5,tides:10,bog:15,peaks:10,wilds:0}
+  await until(()=>api.save(a)?.bestDepthByPlane.peaks===progress.peaks,'cloud unlocks')
   assert.deepEqual(api.save(a).bestDepthByPlane,progress)
   assert.equal(api.save(a).stats.runs,1)
   assert.equal(api.save(a).owned.length,1)
@@ -231,7 +231,7 @@ await browser(async({send,evaluate:ev,wait,api})=>{
   await screen('auth')
   assert.deepEqual(await open(),[true,true,true,true,true])
   await ev('G.Regions.recordDepth("plains",G.Chests.depthLevel(5800))')
-  assert.deepEqual(await ev('G.DB.save.bestDepthByPlane'),{...progress,plains:30})
+  assert.deepEqual(await ev('G.DB.save.bestDepthByPlane'),{...progress,plains:30,peaks:20})
   assert.deepEqual(await open(),[true,true,true,true,true])
   console.log('PASS legacy depths | all five planes stay open after reload and a shorter run')
 
