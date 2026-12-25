@@ -67,6 +67,8 @@ G.Fen=(()=>{
     unit.leader=b.leader
     unit.goldDrop=0
     list().push(unit)
+    const arena=G.Game.st.arena
+    if(arena?.target===b) arena.target=unit
     G.FX.impact.ring(z.x,z.y,6,38,'#cbff85',.38)
   }
   function grave(s,e,f,p) {

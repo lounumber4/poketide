@@ -4,6 +4,7 @@ G.BossEncounter = (() => {
   const slots=G.Enemies.BOSS_SLOTS, cadence=90
   const lastAt=st=>st.bossTimes?.at(-1)??slots.at(-1).at
   function dueAt(st,i) {
+    if(st.arena) return Infinity
     if(i<slots.length) return st.bossTimes?.[i]??slots[i].at
     const anchor=st.endlessClock
     return (anchor?.time??lastAt(st))+(i-(anchor?.index??slots.length-1))*cadence/(anchor?.rate??1)

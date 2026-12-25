@@ -174,6 +174,7 @@ G.Chests = (() => {
     pingUntil=0
     currentZone=zones[0]
     nextCallout=0
+    if(G.Game.st?.arena) {active=[];return}
     // Search opposite arcs of the starting ring for two walkable sites.
     const bearing=Math.floor(G.U.hash(0,0,seed)*4)*tau/4
     for(const offset of [0,Math.PI]) {

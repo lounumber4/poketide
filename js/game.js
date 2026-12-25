@@ -9,17 +9,23 @@ G.FXMarker = function(c,x,y,r,col) {
 G.Game = (() => {
   const canvas=document.querySelector('#field'), c=canvas.getContext('2d')
   let pl,st,active=false
-  function start(dex,plane) {
-    active=false
+  function clearCombat() {
     if(pl) G.BossItems.clear(pl)
     G.EnemyMgr.list=[]
     G.Projectiles.clear()
     G.Combat.clear()
     G.FX.clear()
+  }
+  function battle(plane) {
+    return {plane,remains:[],peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
+      enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,celebrating:false,orbs:0}
+  }
+  function start(dex,plane) {
+    active=false
+    clearCombat()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,remains:[],peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
-      enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,celebrating:false,orbs:0}
+    st=battle(plane)
     G.Audio.sync()
     G.Records.init(st,pl)
     if(G.DevMode.sandbox) G.DevMode.markRun(st)
@@ -28,7 +34,42 @@ G.Game = (() => {
     canvas.hidden=false
     G.UI.resume()
   }
+  function practice(plane,hero,monster) {
+    active=false
+    const arena=G.Bestiary.create(plane,hero,monster)
+    G.World.reset(plane,undefined,true)
+    restartDuel(false,arena)
+    G.Chests.reset(plane)
+    canvas.hidden=false
+    G.UI.resume()
+  }
+  function restartDuel(keepVitals=false,arena=st.arena) {
+    const previous=pl
+    clearCombat()
+    st={...battle(arena.plane),arena}
+    pl=G.Bestiary.player(arena)
+    if(keepVitals) {
+      pl.hp=previous.hp
+      pl.ultimate.charge=previous.ultimate.charge
+      pl.souls=previous.souls
+      pl.wisps=previous.wisps
+    }
+    G.Hazards.clear()
+    arena.bounds=G.ArenaFloor.bounds(viewport())
+    G.Bestiary.spawn(arena,pl)
+  }
+  function leavePractice() {
+    if(!st?.arena) return
+    active=false
+    G.Audio.sync()
+    G.Input.reset()
+    clearCombat()
+    G.Hazards.clear()
+    canvas.hidden=true
+    st=pl=null
+  }
   function trackDepth(depth,dt=0) {
+    if(st.arena) return
     G.Records.depth(st,depth,dt)
     st.peakDepth=Math.max(st.peakDepth,depth)
     if(depth<=(G.DB.save.bestDepthByPlane[st.plane.id]||0)) return
@@ -37,6 +78,7 @@ G.Game = (() => {
   }
   function finish() {
     if(!st || st.over || (!pl.dead && pl.hp>0)) return
+    if(st.arena) return G.Bestiary.loss(st.arena)
     pl.hp=0
     pl.dead=true
     G.BossItems.clear(pl)
@@ -128,6 +170,7 @@ G.Game = (() => {
   }
   function tick(dt,axis) {
     if(!active || G.DevMode.paused) return
+    if(st.arena) return G.Bestiary.tick(dt,axis,pl,st)
     if(pl.dead || pl.hp<=0) return finish()
     const moving=axis[0] || axis[1]
     const escaping=st.puzzle && moving && G.Wilderness.cancel()
@@ -205,6 +248,7 @@ G.Game = (() => {
     c.restore()
   }
   function viewport(width=globalThis.innerWidth||900,height=globalThis.innerHeight||570) {
+    if(st?.arena) return G.ArenaFloor.viewport(width,height)
     const scale=Math.max(.58,Math.min(width/900,height/570))
     return {w:Math.round(width/scale),h:Math.round(height/scale)}
   }
@@ -215,8 +259,10 @@ G.Game = (() => {
     c.imageSmoothingEnabled=false
     const [dx,dy]=G.FX.offset()
     const tremor=G.BossEffects.tremor(st)
-    const x=Math.round(pl.x-w/2+(st.panX||0)+dx+tremor*Math.sin(st.time*42))
-    const y=Math.round(pl.y-h/2+(st.panY||0)+dy+tremor*Math.cos(st.time*36))
+    const {arena}=st
+    if(arena) arena.bounds=G.ArenaFloor.bounds({w,h})
+    const x=Math.round((arena?0:pl.x)-w/2+(st.panX||0)+dx+tremor*Math.sin(st.time*42))
+    const y=Math.round((arena?-40:pl.y)-h/2+(st.panY||0)+dy+tremor*Math.cos(st.time*36))
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
     G.Plains.light(c,st,pl,x,y,w,h)
@@ -224,19 +270,20 @@ G.Game = (() => {
     if(st.fen) G.Bog.light(c,st,x,y,w,h)
     if(st.peaks) G.Caldera.light(c,st,x,y,w,h)
     if(st.forest) G.Grove.light(c,st,x,y,w,h)
+    if(arena) G.ArenaFloor.draw(c,arena,x,y,w,h)
     G.BossEffects.ground(c,st,pl,x,y,w,h)
     effects(x,y,w,h)
     if(pl.burst) G.BossItemArt.draw(c,pl)
     // Solid pickups and hazard artwork stay above even a full volley.
     for(const d of st.drops) G.VFX.draw(c,'shard',d.bonus?'w':'u',d.x,d.y,{scale:d.bonus?1.4:1,angle:Math.PI/2})
-    const cost=G.Chests.price(pl,st)
-    G.Chests.draw(c,pl,cost,st.time)
+    const cost=arena?0:G.Chests.price(pl,st)
+    if(!arena) G.Chests.draw(c,pl,cost,st.time)
     const danger=G.Settings.get('dangerOpacity')
     c.save()
     c.globalAlpha=danger
     if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
     G.Hazards.ground(c)
-    G.Scenery.ground(c)
+    if(!arena) G.Scenery.ground(c)
     c.restore()
     for(const heart of st.hearts) G.Hearts.draw(c,heart,st.time)
     c.save()
@@ -254,8 +301,8 @@ G.Game = (() => {
     G.Wilderness.halo(c,pl,st)
     if(pl.snag) G.HazardArt.bind(c,pl)
     G.UI.hud()
-    if(!st.puzzle && !st.falls.length) G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
-    G.BossEffects.banner(c,st,pl,w,h)
+    if(!arena && !st.puzzle && !st.falls.length) G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
+    if(!arena) G.BossEffects.banner(c,st,pl,w,h)
     // Critical boundaries and airborne threats get the last combat pass.
     c.save()
     c.globalAlpha=danger
@@ -264,7 +311,7 @@ G.Game = (() => {
     G.Combat.drawHostileShots(c)
     c.restore()
     G.FX.drawLabels(c)
-    G.MiniBoss.labels(c,x,y,w,h,st)
+    if(!arena) G.MiniBoss.labels(c,x,y,w,h,st)
   }
   function groundWarnings() {
     for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
@@ -272,7 +319,7 @@ G.Game = (() => {
     if(!st.fen && !st.peaks && !st.forest) G.EnemyMechanics.draw(c,st)
     G.Combat.drawDanger(c)
     G.Hazards.draw(c)
-    G.Scenery.danger(c)
+    if(!st.arena) G.Scenery.danger(c)
     G.BossCombat.draw(c)
     if(st.landing) G.BossCombat.warning(c,st.landing,st.time,pl)
   }
@@ -287,6 +334,6 @@ G.Game = (() => {
     }
     tick(dt,axis)
   }
-  return {start,finish,surrender,tick,frameStep,draw,viewport,trackDepth,get player(){return pl},get st(){return st},
+  return {start,practice,restartDuel,leavePractice,finish,surrender,tick,frameStep,draw,viewport,trackDepth,get player(){return pl},get st(){return st},
     get active(){return active && !G.DevMode.paused},set active(v){active=v;G.Audio.sync()},grantLevels(n){st.grants+=n}}
 })()

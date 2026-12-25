@@ -6,8 +6,9 @@ G.Routes = (()=>{
     plains:['ruin','pillar'], tides:['reef','coral'],
     bog:['roots','corrupt'], peaks:['fissure','obsidian'], wilds:['hedge','trunk']
   }
-  let seed,id,rank
-  function reset(plane,mapSeed) {
+  let seed,id,rank,empty
+  function reset(plane,mapSeed,openFloor=false) {
+    empty=openFloor
     seed=mapSeed
     id=plane.id
     rank=G.Regions.ALL.indexOf(plane)
@@ -107,6 +108,7 @@ G.Routes = (()=>{
   }
   const cleared=(x,y)=>arenas.some(a=>G.U.dist2(a.x,a.y,x,y)<a.r*a.r)
   function obstacle(i,j) {
+    if(empty) return null
     const cells=district((i+8)>>4,(j+8)>>4)
     const block=cells[((j+8)&15)*16+((i+8)&15)]
     return block && !cleared(block.x,block.y)?block:null
@@ -139,7 +141,7 @@ G.Routes = (()=>{
     return {distance,rock}
   }
   function water(x,y,level) {
-    if(cleared(x,y)) return 'sandbar'
+    if(empty || cleared(x,y)) return 'sandbar'
     const {distance,rock}=shelf(x,y)
     return distance+level<=0?(rock?'outcrop':'sandbar'):distance+level<=55?'shallow':'deep'
   }

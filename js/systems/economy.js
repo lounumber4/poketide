@@ -5,7 +5,9 @@ G.Eco = (() => {
     ['Rise anew','ascensions',1,120],['Break the siege','bossesTotal',1,200],
     ['Collector','orbsOpened',10,250],['Reckoning','wins',1,500]
   ]
-  function count(stat,n=1) { s.stats[stat]=(s.stats[stat]||0)+n }
+  function count(stat,n=1) {
+    if(!G.Game?.st?.arena) s.stats[stat]=(s.stats[stat]||0)+n
+  }
   function spend(price,apply) {
     if(s.shards<price) return false
     s.shards-=price
