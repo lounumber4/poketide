@@ -25,6 +25,12 @@ G.RunUI = ({element,button,hud}) => {
     update(st)
   }
   function coach(st) {
+    // Leave the defeat banner clear and keep new achievements queued.
+    if(st.falls.length) {
+      notice.hidden=true
+      lastNotice=null
+      return
+    }
     const cross=st.time<st.crossingUntil
     const tips=st.time<st.tipsUntil
     if(!cross && !tips && !st.puzzle && !hud.querySelector('.plane-unlock') &&
@@ -92,6 +98,7 @@ G.RunUI = ({element,button,hud}) => {
     }
   }
   function update(st) {
+    points.hidden=st.falls.length>0
     const label='Score '+st.runScore.toLocaleString('en-US')+
       (st.highestEndlessWave?' · Endless '+st.highestEndlessWave:'')
     if(points.textContent!==label) points.textContent=label

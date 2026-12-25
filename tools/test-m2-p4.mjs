@@ -330,14 +330,22 @@ function fixture() {
     check(st.rewards.length===1 && st.bankedXp>=p.need && game.active &&
       !LevelUp.evolution(p,st),'second boss holds the first chest')
     bosses[1].die(null,true)
-    game.tick(0,[0,0])
-    check(UI.screen==='levelup' && !m.evolved,'banked level before chest')
-    $('[data-category="MILESTONE"]').click()
-    game.tick(0,[0,0])
-    check(UI.screen==='relics' && !$('.evolution') && !m.evolved,'first chest stays ordinary')
-    $('.relics section > button:last-child').click()
+    st.drops=[]
     for(let j=0;j<130 && game.active;j++) game.tick(1/60,[0,0])
-    check(UI.screen==='relics' && !!$('.evolution') && !m.evolved,'queued milestone unlocks second chest')
+    for(const boss of bosses) {
+      check(UI.screen==='relics' && st.slain===boss.c.name && !$('.evolution') &&
+        !m.evolved && m.lvl===2 && st.bankedXp>=p.need,'loot precedes the queued milestone')
+      $('.relics section > button:last-child').click()
+      game.tick(0,[0,0])
+    }
+    check(UI.screen==='levelup' && !m.evolved,'banked level after chests')
+    $('[data-category="MILESTONE"]').click()
+    // The milestone now qualifies the next kill, never a chest already claimed.
+    const next=G.Spawner.boss(G.getCreature(17),350,0,2)
+    foes.list.push(next)
+    next.die(null,true)
+    for(let j=0;j<130 && game.active;j++) game.tick(1/60,[0,0])
+    check(UI.screen==='relics' && !!$('.evolution') && !m.evolved,'queued milestone unlocks next chest')
     $('[data-category="EVOLUTION"]').click()
     check(m.evolved,'banked upgrade evolves')
     fresh(0)

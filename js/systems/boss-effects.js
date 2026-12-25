@@ -205,26 +205,46 @@ G.BossEffects = (() => {
     }
     c.restore()
   }
-  function shards(c,f) {
+  function fall(c,f) {
     const e=f.boss,col=hue(e),final=e.slot===4
-    const t=f.age,k=clamp(t/(final?1.85:1.32))
+    const t=f.age,k=clamp(t/(final?1.8:1.55)),still=reduced()
     if(k>=1) return
     c.save()
-    c.translate(e.x,e.y-e.bodyH*.46)
-    c.globalAlpha*=clamp((1-k)*2.2)
+    c.translate(e.x,e.y)
+    const fade=clamp((1-k)/.35),opacity=G.Settings.get('effectOpacity')
+    c.globalAlpha=opacity*fade
     const radius=final?235:160
-    glow(c,0,0,radius,light+'c0')
-    if(!reduced()) {
+    const center=-e.bodyH*.46
+    glow(c,0,center,radius,light+(still?'55':'ac'))
+    if(!still) {
+      // The first pulse breaks the seal, the second lands with the body.
+      for(const start of [0,.48]) {
+        const wave=clamp((k-start)*2)
+        if(!wave || wave===1) continue
+        c.save()
+        c.globalAlpha*=1-wave
+        c.scale(1,.48)
+        const r=32+radius*1.5*wave*(2-wave)
+        arc(c,r,gold,7)
+        arc(c,r-9,light,3)
+        c.restore()
+      }
       const beams=final?11:5
       for(let i=0;i<beams;i++) {
         const x=(i-(beams-1)/2)*24,w=i%2?6:13
         const h=radius*(2+Math.cos(i*2.6))*(1-k)
-        rect(c,x-w,-h,2*w,h+45,col+'76')
-        rect(c,x-2,-h,4,h+45,light)
+        rect(c,x-w,center-h,2*w,h-center,col+'76')
+        rect(c,x-2,center-h,4,h-center,light)
       }
+    }
+    c.globalAlpha=fade
+    G.Sprites.drawShadow(c,e.dex,0,0,e.scale)
+    e.anim.draw(c,0,0,{gold:!still && k<.14 && opacity>0})
+    if(!still) {
+      c.globalAlpha=opacity*fade
       for(let i=0;i<(final?36:22);i++) {
         const a=i*2.4,r=radius*(.3+1.5*k)*(.45+i%9/12)
-        gem(c,Math.cos(a)*r,Math.sin(a)*r-90*k,4+i%8,i%3?gold:col)
+        gem(c,Math.cos(a)*r,center+Math.sin(a)*r-90*k,4+i%8,i%3?gold:col)
       }
     }
     c.restore()
@@ -323,5 +343,5 @@ G.BossEffects = (() => {
     label(line,31,fall||rage?'700 25px Pixel':'800 21px Text',accent)
     c.restore()
   }
-  return {ground,aura,banner,shards,focus,hue,chest,tremor,track,glyph}
+  return {ground,aura,banner,fall,focus,hue,chest,tremor,track,glyph}
 })()

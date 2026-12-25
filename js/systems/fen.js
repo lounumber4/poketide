@@ -69,7 +69,7 @@ G.Fen=(()=>{
   function grave(s,e,f,p) {
     if(list().length>=120 || list().filter(o=>o.grave && alive(o)).length>=caps.graves) return
     const node=new G.Enemy(G.getCreature(38),p.x,p.y,{
-      hp:e.maxHp*(e.miniBoss ? .058 : .44),spd:0,dmg:0,xp:0})
+      hp:e.miniBoss ? e.summonHp*.058 : e.maxHp*.44,spd:0,dmg:0,xp:0})
     node.grave=f
     node.goldDrop=0
     node.resize(.76)

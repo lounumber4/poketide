@@ -178,7 +178,17 @@ G.BossCombat = (() => {
     e.marks.length=0
     e.dash=null
     clearShots(e)
-    st.falls.push({boss:e,age:0,duration:e.slot===4?2.45:1.95})
+    // The fall owns the Faint sheet beyond the enemy list's .65s cleanup.
+    const duration=e.slot===4?2.45:1.95
+    e.falling=true
+    e.anim.speed=e.slot===4?.30:.34
+    st.falls.push({boss:e,age:0,duration})
+    if(st.puzzle) G.Wilderness.cancel()
+    if(!G.BossEncounter.locked(st)) {
+      const pl=G.Game.player
+      // An earlier Titan may still have the longer fall.
+      for(const f of st.falls) pl.invuln=Math.max(pl.invuln,f.duration-f.age+1/60)
+    }
     st.impact=.24
     for(let i=0;i<10;i++) {
       const p=step(e,i*TAU/10,42+i%2*22)

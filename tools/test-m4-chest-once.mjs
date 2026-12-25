@@ -227,7 +227,7 @@ function scenarios() {
       spent(site)
       check(puzzle.prompt===q.prompt && puzzle.code.join()===q.code.join(),'cancel changed puzzle')
     })
-    test('Scholar Coil levels precede the next chest',()=>{
+    test('Scholar Coil levels wait for the next boss chest',()=>{
       start()
       const roll=RunItems.roll
       let ch
@@ -237,15 +237,17 @@ function scenarios() {
       } finally {RunItems.roll=roll}
       pick(false)
       st.rewards.push('Sentinel')
+      tick()
+      check($('.boss-loot .prize') && st.bossChests===1,'missing boss reward')
+      leave().click()
       for(let n=Items.BY['scholar-coil'].levels;n>0;n--) {
         check(st.grants===n && ch.opened && st.orbs===1,'duplicate grant or claim')
         tick()
-        check(UI.screen==='levelup' && !st.bossChests,'interrupted level')
+        check(UI.screen==='levelup' && st.bossChests===1,'interrupted level')
         key('1')
       }
       tick()
-      check($('.boss-loot .prize') && st.bossChests===1 && !st.grants,'missing deferred boss reward')
-      leave().click()
+      check(game.active && st.bossChests===1 && !st.grants,'replayed boss reward')
       spent(ch)
     })
     test('level-up and queued boss rewards',()=>{
@@ -257,9 +259,7 @@ function scenarios() {
       check(UI.screen==='relics' && st.grants===1,'level interrupted shop')
       oldLeave.click()
       tick()
-      check(UI.screen==='levelup' && ch.opened && !st.orbs,'missed level or failed to burn chest')
-      key('1')
-      tick()
+      check($('.boss-loot .prize') && st.grants===1 && ch.opened && !st.orbs,'missed boss loot or failed to burn chest')
       const first=cards()[0],bossLeave=leave()
       bossLeave.click()
       tick()
@@ -273,6 +273,9 @@ function scenarios() {
       check(!game.active && cards().length,'double click forfeited the next reward')
       pick(false)
       check(count()===1 && !st.orbs,'second boss payout')
+      tick()
+      check(UI.screen==='levelup','missed deferred level')
+      key('1')
     })
     const offers=[['relic'],['evolution'],['cache'],['relic',true],['cache',true]]
     for(const [kind,skip] of offers) test('boss '+(skip?'decline ':'')+kind,()=>{
@@ -291,7 +294,7 @@ function scenarios() {
       const payout=p.goldPayout(!skip && kind==='cache'?100*G.Spawner.scale(0).bossGoldMult:0)
       st.rewards.push('Sentinel')
       tick()
-      if(kind==='cache') check(names().join()==='Soul Orb Cache','missing cache fallback')
+      if(kind==='cache') check(names().join()==='Soul Orb Cache,Vitality Surge,Leyline Tome,Wrath Nova','missing cache or boons')
       if(kind==='evolution') check(!leave(),'unexpected evolution Leave button')
       if(skip) decline()
       else pick(kind!=='cache')

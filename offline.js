@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="370a07d264dc2d77"
+self.contentVersion="f36d45bb5470bf6b"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1517,7 +1517,7 @@ self.gameFiles=[
   "css/game.css?v=m41",
   "favicon.ico",
   "index.html",
-  "js/core/audio.js?v=m2polish2",
+  "js/core/audio.js?v=m41",
   "js/core/auth.js?v=m3",
   "js/core/catalog.js?v=m2p4",
   "js/core/db.js?v=m3",
@@ -1558,10 +1558,10 @@ self.gameFiles=[
   "js/main.js?v=m41",
   "js/move-tree.js?v=m2polish3",
   "js/records-ui.js",
-  "js/run-ui.js",
+  "js/run-ui.js?v=m41",
   "js/systems/bog.js?v=m4",
-  "js/systems/boss-combat.js?v=m3",
-  "js/systems/boss-effects.js?v=m2polish2",
+  "js/systems/boss-combat.js?v=m41",
+  "js/systems/boss-effects.js?v=m41",
   "js/systems/boss-encounter.js?v=m3",
   "js/systems/brine.js?v=m4",
   "js/systems/caldera.js?v=m4",
@@ -1571,7 +1571,7 @@ self.gameFiles=[
   "js/systems/economy.js",
   "js/systems/enemy-mechanics.js?v=m4",
   "js/systems/environment.js?v=m3",
-  "js/systems/fen.js?v=m4",
+  "js/systems/fen.js?v=m41",
   "js/systems/forest.js?v=m4",
   "js/systems/formations.js?v=m2p6a",
   "js/systems/gacha.js",
@@ -1579,7 +1579,7 @@ self.gameFiles=[
   "js/systems/hazards.js?v=m3",
   "js/systems/keywords.js",
   "js/systems/levelup.js?v=m2polish3",
-  "js/systems/miniboss.js?v=m4",
+  "js/systems/miniboss.js?v=m41",
   "js/systems/peaks.js?v=m4",
   "js/systems/plains.js?v=m4",
   "js/systems/realm.js",

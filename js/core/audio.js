@@ -10,12 +10,13 @@ G.Audio = (() => {
   function sync() {
     if(!ctx) return
     const sound=get('sound')
-    const music=sound && G.Game?.active ? get('musicVolume') : 0
+    const rewards=G.Game?.st?.celebrating && (G.UI?.screen==='relics' || G.UI?.screen==='levelup')
+    const music=sound && (G.Game?.active || rewards) ? get('musicVolume') : 0
     sfxGain.gain.value=sound?get('sfxVolume'):0
     musicGain.gain.value=music
     if(!music) {
       silence(bed)
-      next=0
+      beat=next=0
     }
     if(!sfxGain.gain.value || !G.Game?.active) silence(effects)
   }
@@ -69,8 +70,8 @@ G.Audio = (() => {
   function tone(hz,length=.16,volume=.035,type='sine') {
     note(hz,length,volume,type)
   }
-  function phrase(notes,step=.09,length=.52,volume=.055,type='triangle') {
-    notes.forEach((hz,i)=>note(hz,length,volume,type,i*step))
+  function phrase(notes,step=.09,length=.52,volume=.055,type='triangle',bus=sfxGain) {
+    notes.forEach((hz,i)=>note(hz,length,volume,type,i*step,hz,.009,bus))
   }
   // [wave, start Hz, end Hz, seconds, noise band Hz, overtone ratio].
   // Short transients stay clear of the sustained notes on the music bus.
@@ -326,29 +327,54 @@ G.Audio = (() => {
     }
     return step
   }
-  function update(plane,st) {
+  function switchTheme(theme,st,rage=false) {
+    if(score===theme && (!st || st.score===theme)) return
+    // Release the old score without cutting a waveform at full amplitude.
+    for(const voice of bed) {
+      if(!voice.envelope.cancelAndHoldAtTime) {voice.stop();continue}
+      voice.envelope.cancelAndHoldAtTime(ctx.currentTime)
+      voice.envelope.linearRampToValueAtTime(0,ctx.currentTime+.085)
+      voice.stop(ctx.currentTime+.09)
+    }
+    bed.clear()
+    if(st) st.score=theme
+    score=theme
+    beat=next=0
+    filter.frequency.value=score.cut??(rage?1700:1100)
+  }
+  // Route the game's victory phrases through the score, independent of the
+  // combat voice cap. Simultaneous kills share a sting and one Titan layer.
+  const victory=[196,294,392,494,587,784]
+  function bossDefeat(final) {
+    if(!ctx || !musicGain.gain.value) return
+    const st=G.Game.st,hits=st.falls.filter(f=>f.age===0)
+    switchTheme('coda',st)
+    if(hits.length===1) {
+      phrase(victory,.105,1.25,.065,'triangle',filter)
+      next=st.time+.64
+    }
+    if(final && hits.filter(f=>f.boss.slot===4).length===1) {
+      phrase([392,494,587,784,988,1175,1568],.18,1.7,.055,'sine',filter)
+      next=st.time+1.16
+    }
+  }
+  function update(plane,st,pausedDt=0) {
     if(!ctx || !musicGain.gain.value || !plane?.music) return
     const live=st && G.EnemyMgr.list.filter(e=>e.boss&&!e.dead)
     const final=live?.some(e=>e.slot===4),rage=live?.some(e=>e.phase===2)
-    const theme=st?.landing?'omen':live?.length?(final?'titan':'march')+(rage?2:1):
-      st?.falls.length?'coda':themes[plane.music]
+    const theme=st?.falls.length?'coda':st?.landing?'omen':
+      live?.length?(final?'titan':'march')+(rage?2:1):st?.echo?'omen':themes[plane.music]
     if(!theme) return
-    if(score!==theme || (st && st.score!==theme)) {
-      // Release the old score without cutting a waveform at full amplitude.
-      for(const voice of bed) {
-        if(!voice.envelope.cancelAndHoldAtTime) {voice.stop();continue}
-        voice.envelope.cancelAndHoldAtTime(ctx.currentTime)
-        voice.envelope.linearRampToValueAtTime(0,ctx.currentTime+.085)
-        voice.stop(ctx.currentTime+.09)
-      }
-      bed.clear()
-      if(st) st.score=theme
-      score=theme
-      beat=next=0
-      filter.frequency.value=score.cut??(rage?1700:1100)
-    }
+    switchTheme(theme,st,rage)
     const now=st?.time??ctx.currentTime
-    if(now<next || theme==='coda') return
+    // Only the music clock advances under post-boss reward pickers.
+    next-=pausedDt
+    if(now<next) return
+    if(theme==='coda') {
+      phrase(victory,.32,1.25,.034,'sine',filter)
+      next=now+victory.length*.32
+      return
+    }
     if(theme==='omen') {
       note(110,.88,.09,'triangle',0,55,.02,filter)
       note(36.7,1.25,.1,'sine',0,41,.18,filter)
@@ -375,9 +401,6 @@ G.Audio = (() => {
       note(181,.24,.095,'triangle',0,68)
       phrase([294,440,587,740,880,1175,1480],.067,1.1,.058,'sine')
     },
-    bossDefeat:final=>{
-      phrase([196,294,392,494,587,784],.105,1.25,.065)
-      if(final) phrase([392,494,587,784,988,1175,1568],.18,1.7,.055,'sine')
-    },
+    bossDefeat,
     hurt:()=>note(123,.3,.12,'sine',0,39)}
 })()

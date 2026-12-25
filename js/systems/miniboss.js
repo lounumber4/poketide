@@ -13,7 +13,9 @@ G.MiniBoss=(()=>{
     e.depth=depth
     e.arrival=st.time
     e.resize([0,1.78,1.87,1.98][cap(depth)])
-    e.hp=e.maxHp*=7.5+.55*cap(depth)
+    // Destructible grave summons still inherit the old health budget.
+    e.summonHp=e.maxHp*(7.5+.55*cap(depth))
+    e.hp=e.maxHp=e.summonHp*1.4
     e.damage*=1.45+.09*cap(depth)
     e.speed=Math.min(285,e.speed*1.1)
     e.cool=.95
@@ -36,7 +38,7 @@ G.MiniBoss=(()=>{
       if(st.forest) G.Forest.dismiss(st.forest,e)
       list.splice(list.indexOf(e),1)
     }
-    if(!limit || active.length>=limit || st.time<(st.nextHunt??40) || blocked(st)) return
+    if(!limit || active.length>=limit || st.time+1e-9<(st.nextHunt??32) || blocked(st)) return
     const pool=G.Enemies.enemies[st.plane.id].hunters.map(G.getCreature).filter(c=>depth>=c.minDepth)
     if(!pool.length || list.length>=120) return
     const {w,h}=G.Game.viewport(),sign=Math.random()<.5?-1:1
@@ -44,7 +46,7 @@ G.MiniBoss=(()=>{
     const side=h>w || Math.random()<.6
     const x=p.x+(st.panX||0)+(side?sign*(w/2+96):G.U.rand(-w*.32,w*.32))
     const y=p.y+(st.panY||0)+(side?G.U.rand(-h*.23,h*.23):sign*(h/2+175))
-    st.nextHunt=st.time+[0,44,34,27][limit]
+    st.nextHunt=st.time+[0,35.2,27.2,21.6][limit]
     return spawn(G.U.pick(pool),x,y,tier,depth)
   }
   function reward(e,p,st) {
