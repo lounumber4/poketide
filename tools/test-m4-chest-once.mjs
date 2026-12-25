@@ -149,7 +149,7 @@ function scenarios() {
       pick(true)
       spent(ch)
     })
-    test('inventory changes only remove options',()=>{
+    test('inventory changes replace invalid relics only with boons',()=>{
       start()
       const ch=find(1),first=names()
       UI.resume()
@@ -157,12 +157,12 @@ function scenarios() {
       while(RunItems.canAdd(p,item)) check(RunItems.add(p,item.id),'fill stack')
       p.S.choices++
       roundTrip(ch)
-      check(names().join()===first.slice(1).join(),'invalid card kept or replaced')
+      check(names().join()===first.slice(1).concat('Vitality Surge','Leyline Tome').join(),'invalid relic or missing boons')
       UI.resume()
       for(const it of RunItems.pool(p)) p.items[it.id]=it.max
       const before=balance()
       roundTrip(ch)
-      check(!cards().length && leave() && !ch.opened && balance()===before,'empty offer charged')
+      check(names().join()==='Vitality Surge,Leyline Tome,Wrath Nova' && leave() && !ch.opened && balance()===before,'boons missing or charged')
       decline(ch)
     })
     test('same seed starts a fresh run',()=>{
