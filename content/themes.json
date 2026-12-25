@@ -1,5 +1,5 @@
 {
-  "limits": { "vampire": 3, "gargoyle": 1 },
+  "limits": { "vampire": 0, "gargoyle": 0 },
   "minimumSignatures": 3,
   "horror": ["vampir", "lich", "necroman", "ghoul", "wraith", "zombi", "skelet", "demon", "gargoyl", "revenant", "banshee", "crypt", "gallows", "drowned", "undead", "gothic", "cathedral", "inquisit", "sepulchr", "mortuary", "charnel", "ossuary", "funeral", "cemetery", "grave", "specter", "spectre", "werewolf", "horror", "corpse", "coffin", "rotwood", "blight", "plague", "carrion", "catacomb", "cremator", "rotted", "rotting", "blood", "tomb", "death knight", "nightmare", "imp", "shade", "wight"],
   "colors": {
@@ -12,7 +12,7 @@
       "forbidden": ["widow", "haunt", "spectral", "abyssal"]
     },
     "B": {
-      "allowed": ["lich", "skeleton", "knight", "shade", "vampire", "zombie", "wraith", "imp", "necromancer", "banshee", "demon", "ghoul", "nightmare", "harpy", "warlock"],
+      "allowed": ["lich", "skeleton", "knight", "shade", "zombie", "wraith", "imp", "necromancer", "banshee", "demon", "ghoul", "nightmare", "harpy", "warlock"],
       "forbidden": ["gargoyle"]
     },
     "R": {
@@ -24,7 +24,7 @@
       "forbidden": ["rot", "diseased", "pestilent", "festering", "withered", "fungal", "rotwood", "blight", "plague", "carrion", "catacomb"]
     },
     "C": {
-      "allowed": ["automaton", "construct", "statue", "titan", "gargoyle"],
+      "allowed": ["automaton", "construct", "statue", "titan"],
       "forbidden": ["eldritch", "abomination"]
     }
   }

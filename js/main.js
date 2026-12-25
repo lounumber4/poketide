@@ -837,7 +837,10 @@ G.UI = (() => {
     const orb=$('#shop'),cost=G.Chests.price(),ready=!locked && p.gold>=cost
     const text=locked?'Soul Orb '+p.gold+'/'+cost+'\nLocked':
       'Soul Orb · '+p.gold+' / '+cost+(ready?' · Seek Chest':'')
-    if(orb.textContent!==text) orb.textContent=text
+    if(orb.textContent!==text) {
+      orb.replaceChildren()
+      for(const part of text.split(/( · )/)) element('span',orb,part,part===' · '?'orb-divider':'orb-part')
+    }
     orb.classList.toggle('ready',ready)
     bossHud()
     runUI.update(game.st)

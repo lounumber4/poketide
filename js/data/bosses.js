@@ -94,18 +94,18 @@ G.Bosses = {
   },
   "43": {
     "dex": 43,
-    "name": G.L('text.023454ffb8'),
+    "name": G.L('text.b2d01564b4'),
     "color": "B",
     "threshold": 0.5,
     "phase1": [
-      "bloodLance",
-      "bats"
+      "soulLance",
+      "lanterns"
     ],
     "phase2": [
       "ambush",
       "siphon",
-      "bats",
-      "bloodLance"
+      "lanterns",
+      "soulLance"
     ]
   },
   "50": {

@@ -113,6 +113,7 @@ G.Spawner = {
   },
   summon(owner,dex,x,y){
     if(G.EnemyMgr.list.length>=120) return
+    if(owner.miniBoss && G.Game.st.plane.id==='bog' && !G.Fen.room()) return
     const t=G.Game.st.time
     const tier=this.wave(owner.boss?Math.min(2+owner.slot,5):G.Enemies.TIERS.findLastIndex(w=>w.from<=t),t)
     // Scripted reinforcements may request a species from a visiting boss's home.
@@ -159,7 +160,7 @@ G.Spawner = {
             const d=Math.hypot(dx,dy)||1,overlap=gap-d
             if(overlap<=0) continue
             const k=overlap*.45/d
-            if(!a.signature && !a.standard && !a.outrider && !a.intent && !a.wind && !a.rush && !a.march) {
+            if(!a.signature && !a.standard && !a.outrider && !a.grave && !a.intent && !a.wind && !a.rush && !a.march) {
               a.x+=dx*k; a.y+=dy*k
               const next=cell(a,size)
               if(next!==c) {
@@ -168,7 +169,7 @@ G.Spawner = {
                 bits=neighbors(base,c)&-(bit*2)
               }
             }
-            if(!b.signature && !b.standard && !b.outrider && !b.intent && !b.wind && !b.rush && !b.march) {
+            if(!b.signature && !b.standard && !b.outrider && !b.grave && !b.intent && !b.wind && !b.rush && !b.march) {
               const old=cell(b,size)
               b.x-=dx*k; b.y-=dy*k
               const next=cell(b,size)

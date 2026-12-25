@@ -93,18 +93,18 @@
   },
   {
     "dex": 43,
-    "name": "Mistress of the Red Masque",
+    "name": "Oracle of the Last Lantern",
     "color": "B",
     "threshold": 0.5,
     "phase1": [
-      "bloodLance",
-      "bats"
+      "soulLance",
+      "lanterns"
     ],
     "phase2": [
       "ambush",
       "siphon",
-      "bats",
-      "bloodLance"
+      "lanterns",
+      "soulLance"
     ]
   },
   {

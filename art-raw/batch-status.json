@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-24",
   "waves": [
     {
       "wave": 1,
@@ -120,9 +120,10 @@
         49
       ],
       "remaining": [],
-      "imagesGenerated": 14,
+      "imagesGenerated": 17,
       "retries": 0,
-      "quotaError": null
+      "quotaError": null,
+      "replacements": 3
     },
     {
       "wave": 4,
@@ -1091,14 +1092,14 @@
     },
     {
       "dex": 41,
-      "slug": "crimson-court-shade",
-      "name": "Crimson Court Shade",
+      "slug": "veilbound-shade",
+      "name": "Veilbound Shade",
       "colors": [
         "B"
       ],
       "art": "bespoke",
       "wave": 3,
-      "title": "Shadow of the Heir",
+      "title": "First Light in the Fen",
       "archetype": "shade",
       "ascension": [
         41,
@@ -1111,15 +1112,15 @@
     },
     {
       "dex": 42,
-      "slug": "crimson-court-vampire",
-      "name": "Crimson Court Vampire",
+      "slug": "veilbound-mender",
+      "name": "Veilbound Mender",
       "colors": [
         "B"
       ],
       "art": "bespoke",
       "wave": 3,
-      "title": "Physician of the Court",
-      "archetype": "vampire",
+      "title": "Keeper of the Reeds",
+      "archetype": "necromancer",
       "ascension": [
         41,
         42,
@@ -1131,15 +1132,15 @@
     },
     {
       "dex": 43,
-      "slug": "crimson-vampire-queen",
-      "name": "Crimson Vampire Queen",
+      "slug": "veilbound-oracle",
+      "name": "Veilbound Oracle",
       "colors": [
         "B"
       ],
       "art": "bespoke",
       "wave": 3,
-      "title": "The Red Succession",
-      "archetype": "vampire",
+      "title": "The Final Vigil",
+      "archetype": "wraith",
       "ascension": [
         41,
         42,

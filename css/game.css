@@ -491,10 +491,13 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
  .relics section>button{margin:0;padding:7px 20px}
  #hud{top:5px;gap:4px}
  #hud .vitals{font-size:clamp(.64rem,2.8vw,.8rem);padding:8px}
- #hud .vitals b{font-size:1rem}
+ #hud .vitals b{display:block;font-size:1rem}
  #hud .vitals small{font-size:.68rem}
  #hud button{font-size:.71rem;padding-inline:6px}
  #hud #shop{max-width:26%;text-wrap:balance}
+ #hud #shop .orb-divider{display:none}
+ #hud #shop .orb-part{display:block}
+ #hud #shop.ready .orb-part:nth-child(3){white-space:nowrap}
  #hud:has(.boss-hud) .vitals{padding:6px 8px}
  #hud:has(.boss-hud) .vitals b{font-size:.8rem}
  #hud:has(.boss-hud) .vitals i{margin:3px 0}

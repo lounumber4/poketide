@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {copyFileSync, mkdirSync, writeFileSync} from 'node:fs'
+import {join} from 'node:path'
 import {browser} from './browser.mjs'
 import {load} from './schema.mjs'
 import {sheetsFor} from './art-contract.mjs'
@@ -176,10 +177,11 @@ export async function roster({color, pairs, name, plane, title, wave, groups, wi
       assert.equal(png.readUInt32BE(16), width*scale)
       assert.equal(png.readUInt32BE(20), height*scale)
       const file = `m2-wave${wave}-${name.toLowerCase().replaceAll(' ','-')}`+(scale === 2 ? '' : '-review')+'.png'
-      writeFileSync('artifacts/'+file,png)
+      const output = join(process.env.MANATIDE_ARTIFACTS || 'artifacts',file)
+      writeFileSync(output,png)
       if (scale === 2) {
         mkdirSync('docs/art',{recursive:true})
-        copyFileSync('artifacts/'+file,'docs/art/'+file)
+        copyFileSync(output,'docs/art/'+file)
       }
       console.log(file, width*scale, '×', height*scale)
     }

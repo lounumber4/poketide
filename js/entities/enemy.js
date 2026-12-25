@@ -46,7 +46,7 @@ G.Enemy = class {
     if(this.dead || this.submerged) return 0
     const {credit=true,ultHits=0}=move
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
-    if(this.standard || this.outrider) knock=0
+    if(this.standard || this.outrider || this.grave) knock=0
     const pl=G.Game.player
     const [u,v]=G.U.norm(dx,dy)
     if(this.boss) knock*=this.marching?0:.18
@@ -54,7 +54,9 @@ G.Enemy = class {
     this.vx+=u*knock
     this.vy+=v*knock
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
-    const dealt=Math.min(this.hp,this.signature?G.BossCombat.mitigate(this,incoming,ultHits):G.Tactics.protect(this,incoming))
+    const net=this.signature?G.BossCombat.mitigate(this,incoming,ultHits):G.Tactics.protect(this,incoming)
+    const dealt=Math.min(this.hp,net)
+    if(this.c.mechanics?.[0].interrupt) G.Fen.interrupt(this,dealt)
     // Keep the leading edge across a volley, including same-frame pellets.
     if(!this.boss && dealt>0) this.trailHp=Math.max(this.trailHp,this.hp)
     this.hp-=dealt
@@ -71,17 +73,19 @@ G.Enemy = class {
       else this.anim.play('Hurt')
       return dealt
     }
-    this.die(color,credit)
+    this.die(color,credit,net-dealt)
     return dealt
   }
-  die(color,credit) {
+  die(color,credit,overkill=0) {
     if(this.dead) return
     this.hp=0
     this.dead=true
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
     if(this.solar || this.standard || this.c.enemyOnly) G.Solar.leave(this,G.Game.st)
-    if(this.standard || this.outrider) return
+    if(this.standard || this.outrider || this.grave) return
+    if(credit && !this.boss && G.Game.st.plane.id==='bog') G.Fen.death(this,overkill)
+    if(this.returned) return
     if(this.boss) G.Game.player.restoreHealth(.5)
     if(!credit) return
     const pl=G.Game.player
@@ -148,7 +152,7 @@ G.Enemy = class {
       if(dmg) this.hurt(dmg*Math.sqrt(pl.atk),null,0,0,0,{dot:true})
       if(this.dead) return
     }
-    if(this.outrider) return
+    if(this.outrider || this.grave) return
     if(this.standard) {
       if(G.Game.st.landing) this.die(null,false)
       else if(!this.freeze && (this.cool-=dt)<=0) {
@@ -270,6 +274,7 @@ G.Enemy = class {
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
     if(this.submerged) return
+    if(this.grave && (!this.grave.sentry || this.dead)) return
     if(this.outrider && this.dead) return
     if(this.standard) {
       if(!this.dead) G.Solar.drawStandard(c,this)

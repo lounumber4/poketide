@@ -65,7 +65,7 @@ Run `npm run check:originality` before publishing. Whole-word names and the wide
 
 ## Classic catalog checks
 
-[themes.json](../content/themes.json) supplies development rules to `node tools/catalog-report.mjs` in `npm run test`. The first creature type must be an allowed family for at least one constituent colour and must occur in the archetype. The report counts distinct primary types among the single-colour records. Each colour needs three or more. It checks slugs, names, titles, archetypes, types, keywords, flavour and silhouettes for forbidden vocabulary. Only Black and guilds that include Black can use horror imagery. Reserve vampires for Black alone (three maximum) and any gargoyle for a Colorless construct (one maximum).
+[themes.json](../content/themes.json) supplies development rules to `node tools/catalog-report.mjs` in `npm run test`. The first creature type must be an allowed family for at least one constituent colour and must occur in the archetype. The report counts distinct primary types among the single-colour records. Each colour needs three or more. It checks slugs, names, titles, archetypes, types, keywords, flavour and silhouettes for forbidden vocabulary. Only Black and guilds that include Black can use horror imagery. The two restricted families have a roster limit of zero across all colours.
 
 The 114 stable IDs cover 75 single-colour creatures, 34 members of ten guilds and five Colorless creatures. Fifteen starter lines and 13 bosses share the same summon and wave tables. All 45 spells keep their saved IDs and learning rules when their displayed names change. Older IDs may differ from their current labels.
 

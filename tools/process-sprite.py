@@ -739,6 +739,21 @@ def process(c, args, boss_box=None):
             return rgb
         colors = [shoal(p) for p in colors]
         rim = (109, 218, 235, 255)
+    if options.get("boneRim"):
+        # Lift the violet folds out of dark water. Keep warm guild accents
+        # and set apart ivory, green fire and the continuous outer ink.
+        def fen(rgb):
+            r, g, b = rgb
+            if g > max(r, b)*1.14:
+                return min(255, r+14), min(255, round(g*1.16)), b
+            if value(rgb) < 72:
+                return (max(r, 34)+10, max(g, 19)+6, max(b, 53)+17)
+            if min(rgb) > 125 and max(rgb)-min(rgb) < 88:
+                return min(255, r+18), min(255, g+16), min(255, b+8)
+            return rgb
+        colors = [fen(p) for p in colors]
+        rim = (208, 164, 255, 255)
+        energy = (200, 255, 108, 255)
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
     if details:
         options["details"] = details

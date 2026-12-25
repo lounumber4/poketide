@@ -309,8 +309,8 @@ G.BossCombat = (() => {
     raise(e){reinforcements(e,false)},
     mire(e,pl){cluster(e,pl,3,58,86,{duration:3.5,effect:'poison',power:.55,fall:false})},
     soulDrain(e){wave(e,270,{effect:'drain'})},
-    bloodLance(e,pl,a){beams(e,a,1,0,38,{effect:'drain'})},
-    bats(e,pl,a){
+    soulLance(e,pl,a){beams(e,a,1,0,38,{effect:'drain'})},
+    lanterns(e,pl,a){
       for(let i=0;i<3;i++) volley(e,a+i*.45,4,TAU,{delay:i*.21,turn:-.65,r:9})
     },
     ambush(e,pl){dive(e,pl)},

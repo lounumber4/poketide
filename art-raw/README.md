@@ -2,6 +2,38 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## ManaTide 4.0 · Wave 4 Dreadmire Swamp
+
+24 December 2026. The built-in image_gen tool produced 23 accepted images in 23 requests. The first 19 complete the Swamp encounters. The four Veilbound poses replace the previous 41–43 line and its scripted boss pose. The older tables below now link to the active sources. The original encounter IDs and stats are unchanged.
+
+I checked the isolated poses, portraits and five animations against Barrow Wight Lord. All 21 home regulars use the new bone rim palette. An isolated bake reproduced all 252 runtime PNGs for the 42 new or revised sets byte for byte. See [the pipeline](../docs/ART-PIPELINE.md) for the three processing modes.
+
+|Dex|Source and request|Attempts|Review and processing|
+|---:|---|---:|---|
+|156|[Bog Bladder](bog-bladder.png) · [prompt](bog-bladder.prompt.txt)|1|The light edge separates the swollen sac from the reeds.|
+|157|[Grave Wick](grave-wick.png) · [prompt](grave-wick.prompt.txt)|1|The flame clears the bent frame.|
+|158|[Marsh Adder](marsh-adder.png) · [prompt](marsh-adder.prompt.txt)|1|The pale jaw reads against the coils.|
+|159|[Ribcage Walker](ribcage-walker.png) · [prompt](ribcage-walker.prompt.txt)|1|Kept the gaps between the ribs dark.|
+|160|[Fen Hexer](fen-hexer.png) · [prompt](fen-hexer.prompt.txt)|1|The staff points clear of the moving hem.|
+|161|[Muck Leech](muck-leech.png) · [prompt](muck-leech.prompt.txt)|1|Kept the hooked mouth bright on the coiling body.|
+|162|[Cairn Keeper](cairn-keeper.png) · [prompt](cairn-keeper.prompt.txt)|1|Planted feet under the stacked stone pack.|
+|163|[Ossuary Abbot](elite-163-ossuary-abbot.png) · [prompt](elite-163-ossuary-abbot.prompt.txt)|1|The crozier curves clear of the heavy sleeve.|
+|164|[Gravebell Toad](gravebell-toad.png) · [prompt](gravebell-toad.prompt.txt)|1|The bell stays bright below the chin.|
+|165|[Pallbearer](pallbearer.png) · [prompt](pallbearer.prompt.txt)|1|The coffin frame stays level through the stride.|
+|166|[Fenlight Weaver](fenlight-weaver.png) · [prompt](fenlight-weaver.prompt.txt)|1|Thread and fingertips stand out against the cloak.|
+|167|[Rotwater Colossus](elite-167-rotwater-colossus.png) · [prompt](elite-167-rotwater-colossus.prompt.txt)|1|Ribs divide the large peat mass.|
+|168|[Mourning Widow](mourning-widow.png) · [prompt](mourning-widow.prompt.txt)|1|The long legs keep clear gaps under the abdomen.|
+|169|[Bone Trumpeter](bone-trumpeter.png) · [prompt](bone-trumpeter.prompt.txt)|1|The horn's lip stays clear of the skull.|
+|170|[Ferryman of Ash](elite-170-ferryman-of-ash.png) · [prompt](elite-170-ferryman-of-ash.prompt.txt)|1|The oar tip fits the attack cell beside the skiff.|
+|171|[Burial Knight](burial-knight.png) · [prompt](burial-knight.prompt.txt)|1|The broken lance separates from the shroud.|
+|172|[Mire Lantern Swarm](mire-lantern-swarm.png) · [prompt](mire-lantern-swarm.prompt.txt)|1|The three flames read together at play size.|
+|173|[Crypt Hound](crypt-hound.png) · [prompt](crypt-hound.prompt.txt)|1|The pale muzzle stays ahead of the front paws.|
+|174|[Monarch Under the Fen](elite-174-monarch-under-the-fen.png) · [prompt](elite-174-monarch-under-the-fen.prompt.txt)|1|The mask and four arms remain distinct against the mantle.|
+|41|[Veilbound Shade](veilbound-shade.png) · [prompt](veilbound-shade.prompt.txt)|1|The pale mask and lantern lead the trailing cloth.|
+|42|[Veilbound Mender](veilbound-mender.png) · [prompt](veilbound-mender.prompt.txt)|1|Separated the lantern and reed bundle from the boots.|
+|43|[Veilbound Oracle](veilbound-oracle.png) · [prompt](veilbound-oracle.prompt.txt)|1|Bright hands and lantern emerge from the draped sleeves.|
+|boss-43|[Oracle of the Last Lantern](boss-43-oracle-of-the-last-lantern.png) · [prompt](boss-43-oracle-of-the-last-lantern.prompt.txt)|1|The key crown and bronze lantern frame the ivory mask.|
+
 ## ManaTide 4.0 · Wave 3 Sapphire Shoals
 
 24 December 2026. Codex's built-in image_gen tool produced 19 accepted poses from 20 requests. The first Storm Conch prompt matched a title on the originality list. A revised request produced the accepted pose. Only the unedited accepted images and their exact prompts are included here. All face right on flat magenta, with space around the outer tips. I reviewed the keyed silhouettes, portraits and five animations alongside Riptide Tortoise.
@@ -84,7 +116,7 @@ On 23 December 2026 the built-in Codex image_gen tool returned 13 transparent po
 |24|[Oracle of the Glass Sea](boss-24-oracle-of-the-glass-sea.png)|[Prompt](boss-24-oracle-of-the-glass-sea.prompt.txt)|[Portrait and strips](../assets/creatures/boss-24/)|
 |30|[Voice of the Squall](boss-30-voice-of-the-squall.png)|[Prompt](boss-30-voice-of-the-squall.prompt.txt)|[Portrait and strips](../assets/creatures/boss-30/)|
 |37|[Warden of the Drowned Court](boss-37-warden-of-the-drowned-court.png)|[Prompt](boss-37-warden-of-the-drowned-court.prompt.txt)|[Portrait and strips](../assets/creatures/boss-37/)|
-|43|[Mistress of the Red Masque](boss-43-mistress-of-the-red-masque.png)|[Prompt](boss-43-mistress-of-the-red-masque.prompt.txt)|[Portrait and strips](../assets/creatures/boss-43/)|
+|43|[Oracle of the Last Lantern](boss-43-oracle-of-the-last-lantern.png)|[Prompt](boss-43-oracle-of-the-last-lantern.prompt.txt)|[Portrait and strips](../assets/creatures/boss-43/)|
 |50|[Furnace of the Deep](boss-50-furnace-of-the-deep.png)|[Prompt](boss-50-furnace-of-the-deep.prompt.txt)|[Portrait and strips](../assets/creatures/boss-50/)|
 |56|[Heart of the Solar Forge](boss-56-heart-of-the-solar-forge.png)|[Prompt](boss-56-heart-of-the-solar-forge.prompt.txt)|[Portrait and strips](../assets/creatures/boss-56/)|
 |63|[The Walking Earthquake](boss-63-the-walking-earthquake.png)|[Prompt](boss-63-the-walking-earthquake.prompt.txt)|[Portrait and strips](../assets/creatures/boss-63/)|
@@ -532,9 +564,9 @@ The [tracker](batch-status.json) lists 47 bespoke creatures and 67 placeholders.
 |38|[Barrow Skeleton](barrow-skeleton.png) · [The Restless Levy](barrow-skeleton.prompt.txt)|skeleton|38 → 39 → 40 · 1/3|small|chase|1|36 px|The round shield, streaming scarf and forward sword read in the chase. A few pale pixels recover the spearhead on the buckler. The rib gaps narrow.|
 |39|[Barrow Skeleton Archer](barrow-skeleton-archer.png) · [Bow of the Ossuary](barrow-skeleton-archer.prompt.txt)|skeleton|38 → 39 → 40 · 2/3|small|ranged|1|36 px|The taut bow and bright green arrowhead stand clear. An ink line separates the arrow from the arm. Much of the string disappears outside the portrait.|
 |40|[Barrow Death Knight](barrow-death-knight.png) · [Marshal of the Dead](barrow-death-knight.prompt.txt)|armoured death knight|38 → 39 → 40 · 3/3|large|tank|1|36 px|The horned helm and green-edged greatsword dominate the guard. The visor needs a bright glint. The rear boot passes in front of the cape.|
-|41|[Crimson Court Shade](crimson-court-shade.png) · [Shadow of the Heir](crimson-court-shade.prompt.txt)|shade|41 → 42 → 43 · 1/3|small|charger|1|36 px|A low diagonal charge with three curling trails. The claw tips and narrow eye light stay bright. The rear hand merges into the cloak at play size.|
-|42|[Crimson Court Vampire](crimson-court-vampire.png) · [Physician of the Court](crimson-court-vampire.prompt.txt)|vampire|41 → 42 → 43 · 2/3|small|healer|1|39 px|The raised chalice reads separately from the face. The silver streak and pointed collar carry into the portrait. The long skirt covers much of the step.|
-|43|[Crimson Vampire Queen](crimson-vampire-queen.png) · [The Red Succession](crimson-vampire-queen.prompt.txt)|vampire|41 → 42 → 43 · 3/3|large|beamer|1|37 px|The crown rises between two red wings. A pale line picks out the pointing hand against the right wing. The new membrane motion keeps the webbing continuous.|
+|41|[Veilbound Shade](veilbound-shade.png) · [First Light in the Fen](veilbound-shade.prompt.txt)|shade|41 → 42 → 43 · 1/3|small|charger|1|36 px|The pale mask and lantern lead the trailing cloth.|
+|42|[Veilbound Mender](veilbound-mender.png) · [Keeper of the Reeds](veilbound-mender.prompt.txt)|necromancer|41 → 42 → 43 · 2/3|small|healer|1|36 px|Separated the lantern and reed bundle from the boots.|
+|43|[Veilbound Oracle](veilbound-oracle.png) · [The Final Vigil](veilbound-oracle.prompt.txt)|wraith|41 → 42 → 43 · 3/3|large|beamer|1|36 px|Bright hands and lantern emerge from the draped sleeves.|
 |44|[Marshland Zombie](marshland-zombie.png) · [The Endless March](marshland-zombie.prompt.txt)|zombie|Solo · 1/1|small|chase|1|36 px|The high shoulder and reaching arm carry the shamble. The lowered hand nears the rear knee. Pale teeth and an eye glint bring the dark face forward.|
 |45|[Tallow Wraith](tallow-wraith.png) · [The Burning Shroud](tallow-wraith.prompt.txt)|wraith|Solo · 1/1|small|bomber|1|38 px|The green wick and curling shroud ends distinguish this tall hover. The hands blend into the light around the coal. Ink restores the mask.|
 |46|[Bogfire Imp](bogfire-imp.png) · [Thief of Lanterns](bogfire-imp.prompt.txt)|imp|Solo · 1/1|small|jumper|1|36 px|A tighter portrait crop removed a fleck of wing. The yellow lantern stays outside the stride. The curled tail tip touches the rear talons in the crouch.|
@@ -542,7 +574,7 @@ The [tracker](batch-status.json) lists 47 bespoke creatures and 67 placeholders.
 |48|[Fenmist Banshee](fenmist-banshee.png) · [The Widow in Smoke](fenmist-banshee.prompt.txt)|banshee|Solo · 1/1|large|zoner|1|36 px|The swept veil and open spiral of mist move together. Ink keeps the mouth open in the portrait. Pale fingers merge at 48 px.|
 |49|[Ossuary Demon](ossuary-demon.png) · [Collector of Teeth](ossuary-demon.prompt.txt)|demon|Solo · 1/1|large|fan|1|36 px|The curled horns and talons frame the snarl. Ink separates the raised claws and picks out the eye. The necklace reads as an ivory band in motion.|
 
-**Source review.** Each 1254 × 1254 image contains one complete right-facing creature without text, scenery, ground or cast shadow. The Sovereign had the closest margin at 28 px on the left. The magenta fields varied slightly from #FF00FF. I checked two bright violets against the Vampire's cape and the Demon's highlights. Clearing the colour under the transparent background after keying left all 14 reduced bodies and portraits byte-identical.
+**Source review.** Each 1254 × 1254 image contains one complete right-facing creature without text, scenery, ground or cast shadow. The Sovereign had the closest margin at 28 px on the left. The magenta fields varied slightly from #FF00FF. I checked two bright violets against the original cape and the Demon's highlights. Clearing the colour under the transparent background after keying left all 14 reduced bodies and portraits byte-identical.
 
 **Readability.** The Hierophant and Sovereign reached at least 4.81:1 on Sunlit Plains and 5.66:1 on Dreadmire Swamp in the early contrast check. On the Plains I raised the Queen from 3.22:1 to 4.25:1. The Shade set the minimum for the new art at 3.93:1 on the Plains and 4.63:1 in the Swamp. I reviewed every strip at native size and 4×. The wine-red scarves and pale metal tie the Barrow forms together. The high collar, gold trim and red jewel carry from the Shade into the two court portraits.
 
@@ -624,7 +656,7 @@ Three new images on 21 December 2026 Eastern time. I used the built-in image_gen
 |7|[Obsidian Dragon](obsidian-dragon.png) · [prompt](obsidian-dragon.prompt.txt)|0|36 px|32 / 32|Retained. The orange jaw and crimson wing contrast with basalt. Closely spaced legs move in pairs.|
 |9|[Emerald Hydra](emerald-hydra.png) · [prompt](emerald-hydra.prompt.txt)|1|36 px|32 / 32|All three necks have open air between them. A tighter portrait isolates the middle head. At play size, amber dots and pale fangs help separate the jaws.|
 
-See the [new showcase](../docs/art/m2-classic-showcase.png), [Sunlit Plains encounter](../docs/art/m2-classic-ingame.png) and [processing settings](../docs/ART-PIPELINE.md). The replaced originals and requests are preserved in [archive-gothic](archive-gothic/). The original generation history follows.
+See the [new showcase](../docs/art/m2-classic-showcase.png), [Sunlit Plains encounter](../docs/art/m2-classic-ingame.png) and [processing settings](../docs/ART-PIPELINE.md). The first and ninth originals remain in [archive-gothic](archive-gothic/). The retired third design and both historical pilot captures are available in Git at `e5d34ab7`. The original generation history follows.
 
 ## Gothic pilot
 
@@ -633,12 +665,12 @@ Six separate text requests through the built-in image_gen tool on 21 December 20
 |Dex|Accepted source and request|Attempts|Subject limit|Opaque colours used / limit|Review|
 |---:|---|---:|---:|---:|---|
 |1|[Cathedral Paladin](archive-gothic/cathedral-paladin.png) · [prompt](archive-gothic/cathedral-paladin.prompt.txt)|1|36 px|30 / 30|Plate, visor and halberd stand clear of the torn cloak. The raw framing is tight but intact. Keep a wider margin next time. The gauntlet meets the haft at native size.|
-|3|[Moonlit Gargoyle](archive-gothic/moonlit-gargoyle.png) · [prompt](archive-gothic/moonlit-gargoyle.prompt.txt)|1|34 px|32 / 32|Arched wings and a cold cyan claw give the flyer a clear profile. The tome survives as a bright rune cluster at play scale. Its pages are easiest to see in the raw.|
+|3|Retired pilot, see Git history above|1|34 px|32 / 32|Replaced by Azure Sphinx.|
 |5|[Crypt Lich](crypt-lich.png) · [prompt](crypt-lich.prompt.txt)|2|37 px|32 / 32|The first request left eight dark hem pixels against the bottom edge. The only retry pulled the figure back and reserved a border on every side. The approved scythe, skull and robes fit. The fine crown points reduce to a few spikes.|
 |7|[Obsidian Dragon](obsidian-dragon.png) · [prompt](obsidian-dragon.prompt.txt)|1|36 px|32 / 32|The broad red wing, long tail and hot jaw survive reduction. The low body uses a shallower fall. The paired legs move together during the stride.|
 |9|[Rotwood Treant](archive-gothic/rotwood-treant.png) · [prompt](archive-gothic/rotwood-treant.prompt.txt)|1|35 px|27 / 28|The forked crown and hooked fists separate from the trunk. Amber and lime marks restore the eye and breast rune. Fine twigs and finger gaps close at 48 px.|
 
-All five share a 48 px cell and (24, 45) foot anchor. Each has an individual bust crop and small native pixel adjustments in `art.options.details`. See the [processor recipe](../docs/ART-PIPELINE.md), [source and output hashes](../assets/provenance-bespoke.json), [showcase](../docs/art/m2-gothic-showcase.png) and [battle](../docs/art/m2-gothic-ingame.png).
+All five share a 48 px cell and (24, 45) foot anchor. Each has an individual bust crop and small native pixel adjustments in `art.options.details`. See the [processor recipe](../docs/ART-PIPELINE.md) and [current source and output hashes](../assets/provenance-bespoke.json).
 
 ## Archived first pilot
 

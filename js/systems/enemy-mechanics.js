@@ -11,7 +11,10 @@ G.EnemyMechanics=(()=>{
     guard:'circle',link:'circle',flare:'sector',thrust:'lane',dive:'target',
     sectors:'sector',plant:'circle',landing:'circle',
     brine:'circle',surface:'target',salt:'sector',breaker:'sector',eddies:'target',
-    surge:'lane',mirrors:'target',leap:'target',bell:'circle',trench:'lane',wall:'lane'
+    surge:'lane',mirrors:'target',leap:'target',bell:'circle',trench:'lane',wall:'lane',
+    fuse:'circle',reanimate:'circle',venom:'target',drain:'circle',hex:'target',
+    cairn:'circle',graves:'target',hop:'target',drag:'target',thread:'lane',
+    consume:'circle',web:'target',horn:'circle',shore:'target',lanterns:'target',route:'lane'
   }
   const bearing=(from,to)=>Math.atan2(to.y-from.y,to.x-from.x)
   function lane(start,a,length,r) {
@@ -49,7 +52,8 @@ G.EnemyMechanics=(()=>{
     const origin=shape==='target'?p:e
     const a=Math.atan2(p.y-e.y,p.x-e.x)
     const f={...spec,shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint}
-    if(shape==='lane') f.to=offset(e,a,spec.length)
+    if(shape==='lane' && spec.length) f.to=offset(e,a,spec.length)
+    if(G.Fen.handles(e)) G.Fen.plan(e,p,f)
     if(spec.tidal) G.Brine.plan(e,p,f)
     if(f.kind==='push' && f.arc) f.shape='sector'
     if(f.kind==='charge' && f.pattern) {
@@ -121,6 +125,7 @@ G.EnemyMechanics=(()=>{
   }
   function fields(st,p,dt) {
     G.Plains.tick(st,p,dt)
+    if(st.plane.id==='bog') G.Fen.tick(st,p,dt)
     if(st.plane.id==='tides' && (st.landing || st.echo)) {
       G.Shoals.clear(st)
       G.Brine.clear(p)
@@ -158,6 +163,7 @@ G.EnemyMechanics=(()=>{
     const hit=()=>p.hurt(e.damage*f.power,null,e)
     e.anim.play('Attack')
     if(f.tidal) return G.Brine.release(e,p,f,st,zone)
+    if(f.fen && G.Fen.release(e,p,f,st)) return
     switch(f.kind) {
       case 'charge':
         f.progress=0
@@ -228,6 +234,7 @@ G.EnemyMechanics=(()=>{
     f.progress=Math.min(1,f.progress+dt*f.speed/f.length)
     Object.assign(e,offset(f,f.a,f.length*f.progress))
     if(f.crack) f.crack.to={x:e.x,y:e.y}
+    if(f.venom && f.trailPool) f.trailPool.to={x:e.x,y:e.y}
     if(!f.hit && G.Combat.segment(start,e,p,2*f.r)) {
       f.hit=true
       p.hurt(e.damage*f.power,null,e)
@@ -270,7 +277,7 @@ G.EnemyMechanics=(()=>{
       e.intent=null
       e.submerged=false
       e.combo=null
-      if(e.c.mechanics.some(m=>m.tidal)) e.turn=0
+      if(e.c.mechanics.some(m=>m.tidal) || G.Fen.handles(e)) e.turn=0
       e.lit=null
       e.rest=0
       e.cool=Math.max(e.cool,1.5)
@@ -278,6 +285,7 @@ G.EnemyMechanics=(()=>{
     }
     if(!e.intent) {
       const spec=e.c.mechanics[e.turn??0]
+      if(spec.kind==='fuse' || spec.kind==='reanimate') return false
       e.cool-=dt
       if(e.rest>0) {
         e.rest-=dt
@@ -286,6 +294,7 @@ G.EnemyMechanics=(()=>{
       }
       if(e.cool>0 || e.stun || e.root || d>spec.reach && !e.lit && !e.combo || e.march) return false
       if(spec.kind==='plant' && e.banner && !e.banner.dead && !e.banner.retired) return false
+      if(G.Fen.handles(e) && !G.Fen.ready(e,spec,st)) return false
       // Separate the starts of deep hunts. Waiting hunters keep pursuing.
       if(e.miniBoss && G.EnemyMgr.list.some(o=>!o.dead && o.miniBoss && o.intent?.age<.75)) return false
       e.intent=plan(e,p,spec)
@@ -301,13 +310,14 @@ G.EnemyMechanics=(()=>{
     if(f.progress==null) {
       f.age+=dt
       if(f.kind==='leap') G.Brine.leap(e,f)
+      if(f.fen) G.Fen.windup(e,f)
       if(f.age+1e-9<f.wind) return true
       release(e,p,f,st)
     }
     if(f.progress!=null && !advance(e,p,f,dt)) return true
     e.intent=null
     if(f.rest) e.rest=f.rest
-    if(f.tidal && f.follow) e.rest=f.recover
+    if(f.tidal && f.follow || f.fen && (e.turn??0)+1<e.c.mechanics.length) e.rest=f.recover
     e.cool=f.recover
     e.turn=((e.turn??0)+1)%e.c.mechanics.length
     return true
@@ -321,7 +331,8 @@ G.EnemyMechanics=(()=>{
     },
     reflect({fraction,cap},damage,active) {return active?Math.min(cap,damage*fraction):0},
     link({range,rate},distance,dt) {return distance<=range?rate*dt:0},
-    reanimate({burst,limit},overkill,revives) {return revives<limit && overkill<burst},
+    // Subtracting the remaining HP from a scaled hit can lose a few ulps.
+    reanimate({burst,limit},overkill,revives) {return revives<limit && overkill+1e-12<burst},
     bounce({vx,vy},nx,ny) {
       const dot=vx*nx+vy*ny
       return {vx:vx-2*dot*nx,vy:vy-2*dot*ny}
@@ -336,6 +347,7 @@ G.EnemyMechanics=(()=>{
   }
   function warning(c,f) {
     const k=G.U.clamp(f.age/f.wind,0,1)
+    if(f.fen && G.Bog.warning(c,f,k)) return
     if(f.tidal && G.Brine.warning(c,f,k,warning)) return
     if(f.fans) {
       for(const l of f.fans) warning(c,{...l,age:f.age})
@@ -434,7 +446,7 @@ G.EnemyMechanics=(()=>{
           c.restore()
         }
       }
-      if(['slow','pull','mire'].includes(e.intent?.kind)) paint(e.intent)
+      if(!cast?.fen && ['slow','pull','mire'].includes(cast?.kind)) paint(cast)
       if(e.rally) {
         const from=e.rally.owner
         c.beginPath();c.moveTo(from.x,from.y-12);c.lineTo(e.x,e.y-8)
@@ -463,11 +475,12 @@ G.EnemyMechanics=(()=>{
         c.restore()
       } else {
         paint(z)
-        if(st.shoals) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
+        if(st.shoals || st.fen) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
       }
     }
     // Keep aiming lines above active pools, below heads and markers.
-    if(st.shoals) for(const e of G.EnemyMgr.list) {
+    if(st.fen) G.Bog.ground(c,st)
+    if(st.shoals || st.fen) for(const e of G.EnemyMgr.list) {
       if(!e.dead && e.intent) warning(c,e.intent)
     }
   }
@@ -476,10 +489,10 @@ G.EnemyMechanics=(()=>{
     G.Plains.cracks(c,st.plains)
     G.Brine.draw(c,st)
     for(const f of st.reflections||[]) warning(c,f)
-    for(const z of st.foeZones||[]) if(!z.to && !st.shoals) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
+    for(const z of st.foeZones||[]) if(!z.to && !st.shoals && !st.fen) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
     for(const e of G.EnemyMgr.list) {
       if(e.dead) continue
-      if(e.intent && !st.shoals) warning(c,e.intent)
+      if(e.intent && !st.shoals && !st.fen) warning(c,e.intent)
       if(e.guard) {
         const {facing,arc}=e.guard
         c.beginPath();c.arc(e.x,e.y-9,e.r+13,facing-arc/2,facing+arc/2)

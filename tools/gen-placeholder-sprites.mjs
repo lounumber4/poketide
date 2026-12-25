@@ -83,12 +83,12 @@ function frame(c,size,action,i) {
     case 'knight': case 'mage': case 'skull': case 'archer': case 'imp':
     case 'soldier': case 'lancer': case 'cleric': case 'sentinel': case 'marshal':
     case 'goblin': case 'orc': case 'dwarf': case 'elf': case 'wizard': case 'siren':
-    case 'vampire': case 'zombie': case 'druid': case 'dryad': case 'centaur':
+    case 'zombie': case 'druid': case 'dryad': case 'centaur':
     case 'lich': case 'angel': case 'mer': case 'wraith': {
       const hood=['mage','wraith','lich'].includes(kind)
       const undead=['lich','skull'].includes(kind)
-      const winged=['angel','vampire','siren'].includes(kind)
-      if(winged) wings(12,kind==='vampire')
+      const winged=['angel','siren'].includes(kind)
+      if(winged) wings(12,false)
       const shield=['soldier','knight','sentinel','lancer','marshal'].includes(kind)
       const wild=['dryad','druid','centaur'].includes(kind)
       const short=['goblin','dwarf'].includes(kind)

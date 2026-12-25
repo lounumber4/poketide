@@ -75,7 +75,7 @@ G.BossEncounter = (() => {
       orb(-95,85,46,'grasp')
       if(rage) orb(95,-85,46,'grasp')
     }],
-    43:['Crimson Waltz',({ray,orb,rage})=>{
+    43:['Lantern Vigil',({ray,orb,rage})=>{
       orb(120,0,40,'ambush')
       ray(0,-92,120,16,'drain')
       if(rage) ray(1.13,-174,174,16,'drain')

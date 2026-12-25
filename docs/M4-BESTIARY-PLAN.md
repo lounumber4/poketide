@@ -2,7 +2,7 @@
 
 ## Release map
 
-Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Wave 2 completes the Plains and Wave 3 completes the Shoals. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
+Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Waves 2, 3 and 4 complete the Plains, Shoals and Swamp. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
 
 |Wave|Owner|Range|Deliverable|
 |---|---|---|---|
@@ -48,12 +48,14 @@ A foe carries `enemyOnly: true`, one home plane, a tint, and an ordered `mechani
 |Live|push, chill, salt, trench and leap|Step outside the sector or landing ring. Armor loss leaves 35% of current armor for 3.3–3.7 seconds. Repeated hits refresh the timer.|
 |Live|brine, bounce, mirrors and bell|Diamonds mark banks. Cross the dashed path before the orb arrives. The glass orb strips armor only on its return.|
 |Live|surface, breaker, eddies, surge and wall|Move off the breach mark. Submerged foes cannot be hit. Cross a surge sideways or escape around the ends of a moving wall.|
-|Working, unused|blast and mire|Targeted burst and ticking slow pool.|
+|Live|fuse, blast, mire, venom, hop, hex, web and lanterns|Dodge the death ring, leave the poison or step off the marked circle before the delayed attack. Lantern pips indicate burst order.|
+|Live|drain, thread, graves, shore and route|Break range, cut the moving link by killing a partner or destroy the grave or sentry before detonation. Leave the slow lane and cross the skiff wake.|
+|Live|reanimate, cairn, horn, drag and consume|Finish a walker or knight with at least 25% of maximum HP in excess damage. Break a mound, interrupt the horn with a single 22% hit, escape the dragged fuse or kill the marked walker before it heals its owner.|
 |Live|guard, link, plant|Blue arcs block half of frontal hits. Flank the arc or hit the formation with an area attack. Separate a gold speed link or blue renewal link, kill the source, or break a planted banner. Watch for a reflected burst.|
 |Live|flare, sectors, dive, thrust, landing and patterned charges|Escape the locked warning. A flash shades only distant terrain outside an open arc. Green marks the safe sector. Destroy the tethered outrider to remove its lane.|
-|Scaffold|reflect, reanimate, flank, fuse, phase|Tested calculations for capped retaliation, overkill, pack targets, bomb setup and timed phases. Later waves own triggers and release tuning.|
+|Scaffold|reflect, flank, phase|Tested calculations for capped retaliation, pack targets and timed phases. Later waves own triggers and release tuning.|
 
-Later families can build poison, corpse bursts, bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
+Later families can build bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
 
 ## Sunlit Plains · 115–134
 
@@ -122,28 +124,32 @@ A volley marks the player's last position for 1.35 seconds, with 220 ms between 
 
 Mist thickens into will-o'-wisp fog, the fen floods with venom, and ghost lights trace a procession under a violet moon. Warn before grave vents open. Preserve the green eye and pale bone against mud. Separate the silhouettes of cloth, ribs and weapons. Mix corpse bursts, severable drains, poison, reanimation and slowing hexes.
 
+Frontier has low mist and no vents. At Mid, Outer and Deep, mark one, two and three sites every 13, 9 and 6.5 seconds respectively. The first warning lasts 1.4 seconds. Neighbours open 260 ms apart. Mid vents close after 0.75 seconds. Outer poison lasts 2.3 seconds. Deep hexes slow for as long as the player stays in the 2.9-second eruption. Protection from Black prevents exposure. Landing clears fields, vents, remains and queued revivals.
+
+Keep at most six returned bodies and ten returns plus hunter summons in play. Graves and sentries share eight slots. Store at most twelve corpse positions for seven seconds and keep at most 32 active fields. Returns pay no additional rewards.
+
 |Dex|Name|Ring|Class|Silhouette|Mechanic|
 |---|---|---|---|---|---|
 |155|Barrow Wight Lord|Mid preview 3|Mini **Live**|Crown, mantle and green blade|Raise skeletons and pin routes with grasping hands|
-|156|Bog Bladder|Frontier|Regular|Swollen reed sac|Pop after a short death fuse|
-|157|Grave Wick|Frontier|Regular|Bent candle frame|Drain until the player breaks range|
-|158|Marsh Adder|Frontier|Regular|Flat triangular head|Leave a small poison puddle|
-|159|Ribcage Walker|Frontier|Regular|Exposed rib hoops|Reassemble once unless finished with excess damage|
-|160|Fen Hexer|Mid|Regular|Knot staff|Slow a marked circle before a bite|
-|161|Muck Leech|Mid|Regular|Long hooked mouth|Drain faster while standing in poison|
-|162|Cairn Keeper|Mid|Regular|Stone pack|Rebuild a fallen guard unless its mound is broken|
-|163|Ossuary Abbot|Mid 5|Mini|Bone crozier and heavy robe|Drain through two breakable graves and detonate the surviving link|
-|164|Gravebell Toad|Mid|Regular|Bell throat|Hop into a slow zone and burst on death|
-|165|Pallbearer|Outer|Regular|Long coffin frame|Drag a corpse into a hex then ignite its fuse|
-|166|Fenlight Weaver|Outer|Regular|Skeletal hands and thread|Link to a minion and poison the ground beneath the link|
-|167|Rotwater Colossus|Outer 7|Mini|Mound of peat and ribs|Drop mire pools, raise walkers and consume one to heal|
-|168|Mourning Widow|Outer|Regular|Long spider legs|Weave a slowing web with a drain at its center|
-|169|Bone Trumpeter|Outer|Regular|Curved brass horn|Hasten nearby reassembly until interrupted by burst damage|
-|170|Ferryman of Ash|Outer 9|Mini|Skiff and long oar|Sweep the marsh, tether at shore and pop drifting corpses|
-|171|Burial Knight|Deep|Regular|Broken lance and shroud|Return from a hex unless burst down, leaving poison on final death|
-|172|Mire Lantern Swarm|Deep|Regular|Three linked flames|Spread slowing circles, then detonate them in order|
-|173|Crypt Hound|Deep|Regular|Bony muzzle|Pounce on a drain target and trail venom|
-|174|Monarch Under the Fen|Deep 10|Mini|Antique funeral mask and four arms|Hex a route, drain through bone sentries, then burst unbroken remains|
+|156|Bog Bladder|Frontier|Regular **Live**|Swollen reed sac|Pop after a short death fuse|
+|157|Grave Wick|Frontier|Regular **Live**|Bent candle frame|Drain until the player breaks range|
+|158|Marsh Adder|Frontier|Regular **Live**|Flat triangular head|Leave a small poison puddle|
+|159|Ribcage Walker|Frontier|Regular **Live**|Exposed rib hoops|Reassemble once unless finished with excess damage|
+|160|Fen Hexer|Mid|Regular **Live**|Knot staff|Slow a marked circle before a bite|
+|161|Muck Leech|Mid|Regular **Live**|Long hooked mouth|Drain faster while standing in poison|
+|162|Cairn Keeper|Mid|Regular **Live**|Stone pack|Rebuild a fallen guard unless its mound is broken|
+|163|Ossuary Abbot|Mid 5|Mini **Live**|Bone crozier and heavy robe|Drain through two breakable graves and detonate the surviving link|
+|164|Gravebell Toad|Mid|Regular **Live**|Bell throat|Hop into a slow zone and burst on death|
+|165|Pallbearer|Outer|Regular **Live**|Long coffin frame|Drag a corpse into a hex then ignite its fuse|
+|166|Fenlight Weaver|Outer|Regular **Live**|Skeletal hands and thread|Link to a minion and poison the ground beneath the link|
+|167|Rotwater Colossus|Outer 7|Mini **Live**|Mound of peat and ribs|Drop mire pools, raise walkers and consume one to heal|
+|168|Mourning Widow|Outer|Regular **Live**|Long spider legs|Weave a slowing web with a drain at its center|
+|169|Bone Trumpeter|Outer|Regular **Live**|Curved brass horn|Hasten nearby reassembly until interrupted by burst damage|
+|170|Ferryman of Ash|Outer 9|Mini **Live**|Skiff and long oar|Sweep the marsh, tether at shore and pop drifting corpses|
+|171|Burial Knight|Deep|Regular **Live**|Broken lance and shroud|Return from a hex unless burst down, leaving poison on final death|
+|172|Mire Lantern Swarm|Deep|Regular **Live**|Three linked flames|Spread slowing circles, then detonate them in order|
+|173|Crypt Hound|Deep|Regular **Live**|Bony muzzle|Pounce on a drain target and trail venom|
+|174|Monarch Under the Fen|Deep 10|Mini **Live**|Antique funeral mask and four arms|Hex a route, drain through bone sentries, then burst unbroken remains|
 
 ## Cinderfang Peaks · 175–194
 
@@ -200,6 +206,8 @@ Sun shafts turn amber, pollen winds drift across paths, and moonlit flowers mark
 |214|Ancient of the First Grove|Deep 10|Mini|Walking canopy and root arch|Divide the pack, bloom a corridor and alternate reflection with exposed slams|
 
 ## Review route
+
+Run `npm run test:wave4` and `npm run sim:wave4` to verify encounters and measure five 20-second routes per champion at levels 2, 5, 8 and 12. The trial counts completed casts, returns, summons, opened vents and first exposures. Set `MANATIDE_ARTIFACTS` to the screenshot directory and run `npm run capture:wave4` for the two lineups, four staged gameplay views, phone and mechanic showcase.
 
 Run `npm run test:wave3` and `npm run sim:wave3`. The Shoals trial samples five 20-second routes per champion at each of four depths. It reports frame-weighted water exposure and attack rate, completed casts, currents and first contacts. Set `MANATIDE_ARTIFACTS` to the screenshot directory and run `npm run capture:wave3` for the lineups, water comparison, four staged gameplay views and phone frame.
 

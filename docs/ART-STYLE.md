@@ -18,7 +18,7 @@ No chibi, cute or collectible monster designs, mascots, pets, huge heads, large 
 
 Add the identity sentence and specific anatomy, pose, material and spell source to the prefix. Finish with the negative style paragraph and the applicable bans. Keep attack effects for animation.
 
-**Boundaries.** Reserve gothic horror and the undead for Black, with a single restrained dark motif in a guild that includes Black. No vampires, gargoyles, cathedral spires, inquisitors or horror motifs in White, Blue, Red or Green. No rotted or blighted woodland in Green. Exclude cute, round collectible-species silhouettes even at the first stage. Use original anatomy and heraldry throughout.
+**Boundaries.** Reserve gothic horror and the undead for Black, with a single restrained dark motif in a guild that includes Black. Exclude vampires and gargoyles from every colour. No cathedral spires, inquisitors or horror motifs in White, Blue, Red or Green. No rotted or blighted woodland in Green. Exclude cute, round collectible-species silhouettes even at the first stage. Use original anatomy and heraldry throughout.
 
 ## Identity sentences and palette ramps
 

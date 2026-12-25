@@ -217,6 +217,7 @@ G.Game = (() => {
     G.World.draw(c,x,y,w,h)
     G.Plains.light(c,st,pl,x,y,w,h)
     if(st.shoals) G.Shoals.light(c,st,x,y,w,h)
+    if(st.fen) G.Bog.light(c,st,x,y,w,h)
     G.BossEffects.ground(c,st,pl,x,y,w,h)
     effects(x,y,w,h)
     // Solid pickups and hazard artwork stay above even a full volley.
@@ -234,6 +235,7 @@ G.Game = (() => {
     c.save()
     c.globalAlpha=danger
     G.Tactics.ground(c,st)
+    if(st.fen) groundWarnings()
     G.EnemyMechanics.ground(c,st)
     G.FX.drawImpacts(c)
     c.restore()
@@ -247,18 +249,22 @@ G.Game = (() => {
     // Critical boundaries and airborne threats get the last combat pass.
     c.save()
     c.globalAlpha=danger
+    if(!st.fen) groundWarnings()
+    else G.EnemyMechanics.draw(c,st)
+    G.Combat.drawHostileShots(c)
+    c.restore()
+    G.FX.drawLabels(c)
+    G.MiniBoss.labels(c,x,y,w,h,st)
+  }
+  function groundWarnings() {
     for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
     G.Formations.draw(c,st.formation)
-    G.EnemyMechanics.draw(c,st)
+    if(!st.fen) G.EnemyMechanics.draw(c,st)
     G.Combat.drawDanger(c)
     G.Hazards.draw(c)
     G.Scenery.danger(c)
     G.BossCombat.draw(c)
     if(st.landing) G.BossCombat.warning(c,st.landing,st.time,pl)
-    G.Combat.drawHostileShots(c)
-    c.restore()
-    G.FX.drawLabels(c)
-    G.MiniBoss.labels(c,x,y,w,h,st)
   }
   // Only the display clock dilates. Every system still receives the same
   // simulation delta, including movement, cooldowns and the landing timer.

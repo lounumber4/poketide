@@ -814,13 +814,15 @@
           0.355
         ],
         "subjectSize": 37,
+        "boneRim": true,
+        "motion": "fin-left",
         "details": {
           "body": [
             [
               13,
               4,
               [
-                ".***",
+                ".+**",
                 "#++#",
                 ".#**",
                 "..#*"
@@ -850,7 +852,7 @@
               14,
               [
                 "##..",
-                "#+*.",
+                "#++.",
                 "###."
               ]
             ]
@@ -997,13 +999,15 @@
         ],
         "subjectSize": 38,
         "exposure": 1.12,
+        "boneRim": true,
+        "motion": "fin-left",
         "details": {
           "body": [
             [
               18,
               5,
               [
-                ".**#",
+                ".+*#",
                 "#+##",
                 ".#*#",
                 "..#*"
@@ -1035,7 +1039,7 @@
               18,
               [
                 "####",
-                "#+*#",
+                "#++#",
                 ".##..#",
                 ".....#"
               ]
@@ -7245,8 +7249,13 @@
           0.345
         ],
         "subjectSize": 36,
-        "motion": "feathers",
+        "motion": "standard",
         "exposure": 1.05,
+        "boneRim": true,
+        "strideRange": [
+          9,
+          29
+        ],
         "details": {
           "body": [
             [
@@ -7254,7 +7263,7 @@
               4,
               [
                 "###.",
-                "#*#.",
+                "#+#.",
                 "**.#",
                 ".#*"
               ]
@@ -7285,7 +7294,7 @@
               11,
               [
                 "##..",
-                "##*#.",
+                "##+#.",
                 ".##..#",
                 ".....#"
               ]
@@ -7445,13 +7454,14 @@
           4,
           31
         ],
+        "boneRim": true,
         "details": {
           "body": [
             [
               19,
               8,
               [
-                "**",
+                "+*",
                 "#*",
                 "**"
               ]
@@ -7480,7 +7490,7 @@
               15,
               [
                 "###..#",
-                "##*#.#",
+                "##+#.#",
                 ".##..#",
                 "....#"
               ]
@@ -7641,6 +7651,8 @@
           8,
           31
         ],
+        "boneRim": true,
+        "motion": "heavy",
         "details": {
           "body": [
             [
@@ -7648,7 +7660,7 @@
               7,
               [
                 "###.",
-                "#.*#",
+                "#.+#",
                 ".##.",
                 "..**"
               ]
@@ -7669,7 +7681,7 @@
               18,
               [
                 "###...",
-                "#..*##",
+                "#..+##",
                 ".#####",
                 "..*.*.",
                 "..###."
@@ -7759,9 +7771,9 @@
   },
   {
     "dex": 41,
-    "name": "Crimson Court Shade",
-    "slug": "crimson-court-shade",
-    "title": "Shadow of the Heir",
+    "name": "Veilbound Shade",
+    "slug": "veilbound-shade",
+    "title": "First Light in the Fen",
     "archetype": "shade",
     "colors": [
       "B"
@@ -7797,7 +7809,7 @@
     ],
     "hovering": true,
     "shadow": 1,
-    "flavor": "It crosses the hall before the first candle gutters.",
+    "flavor": "Its lantern never breaks the water, even at full stride.",
     "art": {
       "source": "bespoke",
       "palette": "B",
@@ -7811,60 +7823,36 @@
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.378,
-          0.025,
-          0.726,
-          0.509
+          0.5,
+          0.04,
+          0.9,
+          0.53
         ],
         "subjectSize": 36,
+        "exposure": 1.18,
         "motion": "fin-left",
-        "exposure": 1.29,
+        "boneRim": true,
         "details": {
           "body": [
             [
-              21,
-              5,
-              [
-                ".###",
-                ".**#",
-                "###.",
-                ".#"
-              ]
-            ],
-            [
-              20,
+              28,
               10,
               [
-                "*"
-              ]
-            ],
-            [
-              33,
-              10,
-              [
-                ".*",
-                "..*"
+                "+"
               ]
             ]
           ],
           "portrait": [
             [
               23,
-              16,
+              22,
               [
-                "**"
-              ]
-            ],
-            [
-              18,
-              29,
-              [
-                "*"
+                "++"
               ]
             ]
           ]
         },
-        "bodyHeight": 28
+        "bodyHeight": 31
       },
       "sheets": {
         "Idle": {
@@ -7946,15 +7934,15 @@
   },
   {
     "dex": 42,
-    "name": "Crimson Court Vampire",
-    "slug": "crimson-court-vampire",
-    "title": "Physician of the Court",
-    "archetype": "vampire",
+    "name": "Veilbound Mender",
+    "slug": "veilbound-mender",
+    "title": "Keeper of the Reeds",
+    "archetype": "necromancer",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Vampire",
+      "Necromancer",
       "Healer"
     ],
     "keywords": [
@@ -7984,7 +7972,7 @@
     ],
     "hovering": false,
     "shadow": 1,
-    "flavor": "She takes a year from each visitor to buy the queen another night.",
+    "flavor": "The reeds in her satchel still grow in the dark.",
     "art": {
       "source": "bespoke",
       "palette": "B",
@@ -7998,78 +7986,40 @@
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.355,
+          0.35,
           0,
-          0.757,
-          0.32
+          0.8,
+          0.44
         ],
-        "subjectSize": 39,
-        "exposure": 1.19,
+        "subjectSize": 36,
+        "exposure": 1.18,
+        "motion": "standard",
+        "boneRim": true,
         "strideRange": [
-          6,
-          27
+          4,
+          28
         ],
         "details": {
           "body": [
             [
-              19,
-              5,
+              23,
+              8,
               [
-                ".##",
-                ".*"
-              ]
-            ],
-            [
-              27,
-              7,
-              [
-                "***.."
-              ]
-            ],
-            [
-              29,
-              10,
-              [
-                "*"
-              ]
-            ],
-            [
-              18,
-              11,
-              [
-                "*"
+                "+"
               ]
             ]
           ],
           "portrait": [
             [
-              24,
-              13,
+              23,
+              17,
               [
-                "##...",
-                "..##.",
-                "####.",
-                ".#*#"
-              ]
-            ],
-            [
-              26,
-              20,
-              [
-                "###",
-                ".*"
-              ]
-            ],
-            [
-              21,
-              29,
-              [
-                "*"
+                "++"
               ]
             ]
           ]
         },
-        "bodyHeight": 41
+        "bodyHeight": 37
       },
       "sheets": {
         "Idle": {
@@ -8151,16 +8101,16 @@
   },
   {
     "dex": 43,
-    "name": "Crimson Vampire Queen",
-    "slug": "crimson-vampire-queen",
-    "title": "The Red Succession",
-    "archetype": "vampire",
+    "name": "Veilbound Oracle",
+    "slug": "veilbound-oracle",
+    "title": "The Final Vigil",
+    "archetype": "wraith",
     "colors": [
       "B"
     ],
     "creatureTypes": [
-      "Vampire",
-      "Noble"
+      "Wraith",
+      "Oracle"
     ],
     "keywords": [
       "Flying",
@@ -8189,11 +8139,11 @@
     ],
     "hovering": true,
     "shadow": 2,
-    "flavor": "A dynasty looks out through her eyes. Each heir still hungers.",
+    "flavor": "One by one the lost lights find their way to her.",
     "art": {
       "source": "bespoke",
       "palette": "B",
-      "silhouette": "vampire",
+      "silhouette": "wraith",
       "size": "large",
       "options": {
         "frame": 48,
@@ -8203,77 +8153,36 @@
         "flip": false,
         "outline": true,
         "portraitBox": [
-          0.374,
+          0.32,
           0,
-          0.665,
-          0.294
+          0.7,
+          0.4
         ],
-        "subjectSize": 37,
-        "motion": "membrane",
-        "exposure": 1.36,
+        "subjectSize": 36,
+        "exposure": 1.18,
+        "motion": "fin-left",
+        "boneRim": true,
         "details": {
           "body": [
             [
-              19,
-              7,
+              20,
+              8,
               [
-                ".##",
-                ".**"
-              ]
-            ],
-            [
-              28,
-              9,
-              [
-                "..***",
-                "**..",
-                ".###"
-              ]
-            ],
-            [
-              10,
-              18,
-              [
-                "**"
-              ]
-            ],
-            [
-              19,
-              2,
-              [
-                "*"
+                "+"
               ]
             ]
           ],
           "portrait": [
             [
-              20,
-              24,
+              23,
+              19,
               [
-                ".#",
-                "..##",
-                ".####",
-                "..#*#"
-              ]
-            ],
-            [
-              24,
-              29,
-              [
-                "###",
-                "*#"
-              ]
-            ],
-            [
-              22,
-              17,
-              [
-                "*"
+                "++"
               ]
             ]
           ]
         },
-        "bodyHeight": 38
+        "bodyHeight": 37
       },
       "sheets": {
         "Idle": {
@@ -8412,13 +8321,18 @@
         ],
         "subjectSize": 36,
         "exposure": 1.21,
+        "boneRim": true,
+        "strideRange": [
+          8,
+          32
+        ],
         "details": {
           "body": [
             [
               24,
               5,
               [
-                "#*#",
+                "#+#",
                 "..*",
                 ".##",
                 ".#*"
@@ -8445,7 +8359,7 @@
               12,
               [
                 "###..",
-                "#*#..",
+                "#+#..",
                 "###.."
               ]
             ],
@@ -8607,6 +8521,7 @@
         "subjectSize": 38,
         "motion": "fin-left",
         "exposure": 1,
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -8790,12 +8705,13 @@
           0.414
         ],
         "subjectSize": 36,
-        "motion": "feathers",
+        "motion": "bound",
         "exposure": 1.2,
         "strideRange": [
           5,
           30
         ],
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -8991,6 +8907,7 @@
           15,
           29
         ],
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -8998,7 +8915,7 @@
               9,
               [
                 "##",
-                "#*",
+                "#+",
                 ".#",
                 "*.",
                 "*."
@@ -9035,7 +8952,7 @@
               10,
               [
                 "####",
-                "#*#.",
+                "#+#.",
                 "##"
               ]
             ],
@@ -9189,6 +9106,7 @@
         "subjectSize": 36,
         "motion": "fin-left",
         "exposure": 1.09,
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -9196,7 +9114,7 @@
               3,
               [
                 "##",
-                ".*#",
+                ".+#",
                 "..#",
                 "..*"
               ]
@@ -9222,7 +9140,7 @@
               10,
               [
                 ".###",
-                "##**#"
+                "##+*#"
               ]
             ],
             [
@@ -9376,6 +9294,11 @@
         "subjectSize": 36,
         "motion": "membrane",
         "exposure": 1.24,
+        "boneRim": true,
+        "strideRange": [
+          9,
+          29
+        ],
         "details": {
           "body": [
             [
@@ -16112,6 +16035,7 @@
           32,
           7
         ],
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -16327,6 +16251,7 @@
         "subjectSize": 35,
         "motion": "membrane",
         "exposure": 1.27,
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -16492,7 +16417,7 @@
         "outline": true,
         "portraitBox": [
           0.329,
-          0.0,
+          0,
           0.648,
           0.424
         ],
@@ -16502,6 +16427,11 @@
         "flare": [
           33,
           10
+        ],
+        "boneRim": true,
+        "strideRange": [
+          5,
+          31
         ],
         "details": {
           "body": [
@@ -16683,6 +16613,7 @@
           27
         ],
         "exposure": 1.17,
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -19251,6 +19182,7 @@
           24
         ],
         "exposure": 1.21,
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -19461,6 +19393,7 @@
           29,
           25
         ],
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -19655,6 +19588,7 @@
           9,
           23
         ],
+        "boneRim": true,
         "details": {
           "body": [
             [
@@ -21450,13 +21384,18 @@
         "outline": true,
         "portraitBox": [
           0.38,
-          0.0,
+          0,
           0.74,
           0.334
         ],
         "subjectSize": 39,
         "motion": "heavy",
         "exposure": 1.04,
+        "boneRim": true,
+        "strideRange": [
+          8,
+          33
+        ],
         "details": {
           "body": [
             [
