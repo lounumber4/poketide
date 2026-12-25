@@ -92,7 +92,7 @@ console.log('PASS Veilbound, enemy-only roster, Depth 10/11 boundary, five wards
 
 for(let hero=0;hero<5;hero++) {
   const {p}=start(0,.5,hero,0)
-  const initial=p.maxHp,limit=p.creature.slug==='vhalrik'?11:8
+  const initial=p.maxHp,limit=({rhogar:9,vhalrik:11})[p.creature.slug]??8
   while(p.level<14) {
     p.levelUp()
     assert.equal(p.maxHp,initial+16*Math.min(limit,p.level-1))

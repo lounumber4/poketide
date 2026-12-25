@@ -139,7 +139,8 @@ G.BossCombat = (() => {
       const budget=e.maxHp*.08/ultHits
       return -budget*Math.expm1(-n/budget)*(e.exposed?1.5:1)
     }
-    const capacity=e.maxHp*allowance[e.slot]
+    // Braskenne needs time to assemble the battery even against burst builds.
+    const capacity=e.maxHp*allowance[e.slot]*(e.dex===230 ? .86 : 1)
     const dealt=(capacity-e.pressure)*-Math.expm1(-n/capacity)
     e.pressure+=dealt
     return dealt*(e.exposed?1.5:1)
@@ -421,14 +422,16 @@ G.BossCombat = (() => {
     // that offscreen gap without accelerating a single in-range attack.
     if(d>390) return Math.max(v*1.55,Math.min(345,d-90))
     if(e.marching) return e.speed*1.42
-    return v*(e.phase===2?1.22:1)
+    return v*(e.phase===2?1.22:1)*(e.signature.pursuitMult??1)
   }
   function recover(e) {
     e.attacking=false
     e.exposed=true
     e.shield=e.regen=e.vx=e.vy=0
     e.lock=e.recovery=1.5
-    e.cool=Math.max(e.cool,1.5+(e.phase===2?.16:.82))
+    // Vorskai needs time to close after stalking. Keep the faster second cycle.
+    const pursuit=e.dex===229 ? (e.phase===2 ? 1 : 1.2) : (e.phase===2 ? .16 : .82)
+    e.cool=Math.max(e.cool,e.recovery+pursuit)
     clearShots(e)
     if(e.figure) G.Audio.detonate()
     G.FX.hostile.sparks(e.x,e.y-e.bodyH*.5,'#fff2a3',16,300)
@@ -454,7 +457,7 @@ G.BossCombat = (() => {
     e.lock-=dt
     if(e.regen>0){
       e.regen-=dt
-      e.hp=Math.min(e.maxHp,e.hp+dt*e.maxHp*(e.phase===2?.018:.009))
+      e.hp=Math.min(e.maxHp,e.hp+dt*e.maxHp*(e.phase===2?.012:.006))
     }
     if(e.dash){
       const d=e.dash,k=Math.min(1,(d.t+=dt)/.28)

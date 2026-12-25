@@ -33,7 +33,8 @@ function play(c,slot,depth,hero) {
   p.x=site.x+224
   p.y=site.y
   const b=S.boss(c,site.x,site.y,slot)
-  const expected=G.Enemies.BOSS_SLOTS[slot].hp*S.scale(Math.hypot(b.x,b.y),st,p,slot+1).bossHpMult
+  const scale=S.scale(Math.hypot(b.x,b.y),st,p,slot+1)
+  const expected=G.Enemies.BOSS_SLOTS[slot].hp*(scale.bossHpMult*(G.Bosses[c.dex].hpMult??1))
   assert.equal(b.hp,expected,id)
   assert(b.maxHp>0 && b.maxHp<=G.Enemies.BOSS_SLOTS[slot].hp*2,id)
   let peak=0

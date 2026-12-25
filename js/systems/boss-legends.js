@@ -81,7 +81,7 @@ G.BossLegends=(()=>{
     // Stalk once before each intercept, then commit even without a scent.
     if(!e.stalking) return
     const d=dist(p,e),left=Math.max(0,e.closeAt-e.age)
-    const q=at(p,angle(p,e)+.48*dt,Math.min(456,242+left*330))
+    const q=at(p,angle(p,e)+.48*dt,Math.min(456,150+left*330))
     move(e,q,330,dt)
     if(left<1e-9 || G.Game.st.scent?.marked && d<=310) {
       if(dist(p,e)>300) Object.assign(e,at(p,angle(p,e),300))
@@ -257,7 +257,7 @@ G.BossLegends=(()=>{
       const q=gun||e,a=angle(q,p)
       for(const s of gun?.walking?[-.23,.23]:[0]) {
         const to=step(q,a+s,454)
-        const f=warn(e,'rail',q,gun?.loaded?22:14,1.3,{to,gun})
+        const f=warn(e,'rail',q,gun?.loaded?30:22,1.3,{to,gun})
         if(f && !escape(p,z=>e.marks.some(m=>G.Combat.segment(m,m.to,z,m.r*2)))) e.marks.pop()
       }
     }

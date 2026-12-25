@@ -11,7 +11,7 @@
     "flavor": "Last sentinel of a forest that the Mana Tide drowned in green fire. She walks the planes with a bow strung from living heartwood, loosing arrows that root where they land. Where she stands, the wild grows back.",
     "identity": "Fastest · +25% range · −40% contact damage",
     "stats": {
-      "hp": 144,
+      "hp": 140,
       "spd": 114,
       "atk": 1.12
     },
@@ -206,9 +206,10 @@
     "flavor": "Born of a dragon line that traded wings for hands and a forge-hot heart. Rhogar breathes the embers of his ancestors and treats every battle as a test of who burns longer. He is slow to anger and slower to cool.",
     "identity": "−60% contact damage · +15% damage",
     "stats": {
-      "hp": 146,
+      "hp": 132,
       "spd": 100,
-      "atk": 1.22
+      "atk": 1.22,
+      "hpGrowthLevels": 9
     },
     "bonuses": {
       "contactLess": 0.6,
@@ -397,7 +398,7 @@
     "flavor": "Once a king who refused to die, Vhalrik bound his soul to a crown of bone and now rules a court of whispers. His scythe gathers the souls of the fallen into orbit around him. He does not fear the horde; he harvests it.",
     "identity": "Life drain · Soul harvest",
     "stats": {
-      "hp": 82,
+      "hp": 77,
       "spd": 110,
       "atk": 1.14,
       "hpGrowthLevels": 11
@@ -585,9 +586,9 @@
     "flavor": "Kaelis guards the pilgrims who cross the Sunlit Plains. At dawn she lifts her radiant sunblade to catch the first light. Long after sunset, each sweep of her sword still lights the road home.",
     "identity": "Blocks 1 hit every 6s (21s with Dawnbreaker + Volley) · −12% contact damage",
     "stats": {
-      "hp": 116,
+      "hp": 114,
       "spd": 110,
-      "atk": 0.85
+      "atk": 0.84
     },
     "bonuses": {
       "contactLess": 0.12
@@ -789,7 +790,7 @@
     "flavor": "A wizard who learned to read the Mana Tide in the reflections of frozen lakes. Ilyrien bends starlight into a beam that grows colder and sharper the longer it holds. She wins by patience, then ends fights in a single frozen moment.",
     "identity": "Chill · Blink every 5s",
     "stats": {
-      "hp": 136,
+      "hp": 127,
       "spd": 102,
       "atk": 1.17
     },

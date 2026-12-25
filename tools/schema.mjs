@@ -200,6 +200,8 @@ export function load(){
     const c=creatures.find(c=>c.dex===b.dex)
     check(c?.boss&&b.color===c.colors[0],'boss and color')
     if(b.weight!==undefined) check(positive(b.weight),'encounter weight')
+    for(const key of ['hpMult','damageMult','pursuitMult'])
+      if(b[key]!==undefined) check(range(b[key],.5,2),key)
     check(b.threshold===.5,'threshold')
     for(const k of ['phase1','phase2']) check(list(b[k],text)&&new Set(b[k]).size>=2,k)
     check(b.phase2.some(id=>!b.phase1.includes(id)),'phase change')

@@ -87,8 +87,8 @@ G.Spawner = {
     e.wave=index+1
     e.ascended=index>slot
     const scale=this.scale(Math.hypot(x,y),G.Game.st,G.Game.player,e.wave)
-    e.hp=e.maxHp*=scale.bossHpMult
-    e.damage*=scale.bossDmgMult
+    e.hp=e.maxHp*=scale.bossHpMult*(e.signature?.hpMult??1)
+    e.damage*=scale.bossDmgMult*(e.signature?.damageMult??1)
     e.speed=Math.min(160,e.speed*scale.bossSpdMult)
     e.xp*=scale.bossXpMult
     e.goldDrop*=scale.bossGoldMult
@@ -125,7 +125,9 @@ G.Spawner = {
     // Scripted reinforcements may request a species from a visiting boss's home.
     const requested=G.getCreature(dex)
     const local=requested.planes[0]===G.Game.st.plane.id?requested:this.species(x,y)
-    const e=this.foe(local,x,y,{...tier,hp:tier.hp*.8,xp:tier.xp*.5,spd:tier.spd*1.35})
+    const pack=owner.boss && (owner.dex===37 || owner.dex===69)
+    const e=this.foe(local,x,y,{...tier,hp:tier.hp*(pack ? .6 : .8),xp:tier.xp*.5,spd:tier.spd*1.35})
+    if(pack) e.damage*=.68
     e.role='chase'
     e.leader=owner
     G.EnemyMgr.list.push(e)

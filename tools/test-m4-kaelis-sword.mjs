@@ -11,7 +11,7 @@ assert.doesNotMatch(JSON.stringify(hero),stale)
 for(const f of ['js/move-tree.js','js/systems/levelup.js','js/systems/signatures.js','js/main.js'])
   assert.doesNotMatch(readFileSync(f,'utf8'),stale)
 assert.deepEqual([hero.slug,hero.signature.id,hero.signature.kind,hero.hp,hero.spd,hero.atk],
-  ['kaelis','kaelis-sword','sword',116,110,0.85])
+  ['kaelis','kaelis-sword','sword',114,110,0.84])
 
 const dt=1/60
 const close=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' ≠ '+b)

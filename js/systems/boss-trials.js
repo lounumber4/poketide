@@ -92,8 +92,8 @@ G.BossTrials=(()=>{
       z.x+=z.dx*dt;z.y+=z.dy*dt
       if((z.next-=dt)>0 || dist(z,p)>z.r+p.r || G.Game.st.landing) continue
       if(casters(224).some(b=>b.springs?.some(s=>dist(p,s)<=s.r))) continue
-      z.next=.85
-      hit(e,p,.44,'poison')
+      z.next=1.55
+      hit(e,p,.26,'poison')
       if(e.dead) return
     }
   }
@@ -247,7 +247,7 @@ G.BossTrials=(()=>{
       e.pours=(e.pours||0)+1
       const dir=a+(e.pours%2?1:-1)*1.13
       const clear=[pi,pi/2,-pi/2].some(turn=>path(p,step(p,dir+turn,100)))
-      rite(e,'vat',clear?p:step(p,dir,112),73,1.2,{dx:Math.cos(dir)*27,dy:Math.sin(dir)*27})
+      rite(e,'vat',clear?p:step(p,dir,112),57,1.2,{dx:Math.cos(dir)*27,dy:Math.sin(dir)*27})
     }
     return {
       tiltedVat,
@@ -320,7 +320,7 @@ G.BossTrials=(()=>{
     switch(f.rite) {
       case 'vat': {
         const pools=e.pools??=[]
-        pools.push({...pos(f),dx:f.dx,dy:f.dy,r:f.r,left:12,next:0})
+        pools.push({...pos(f),dx:f.dx,dy:f.dy,r:f.r,left:8,next:0})
         sound(e,'pop')
         break
       }

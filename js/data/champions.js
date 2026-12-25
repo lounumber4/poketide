@@ -12,7 +12,7 @@ G.Champions = [
     "flavor": G.L('text.0e31bce8f0'),
     "identity": G.L('text.ce4abcd180'),
     "stats": {
-      "hp": 144,
+      "hp": 140,
       "spd": 114,
       "atk": 1.12
     },
@@ -207,9 +207,10 @@ G.Champions = [
     "flavor": G.L('text.107e547acc'),
     "identity": G.L('text.de8b8291ac'),
     "stats": {
-      "hp": 146,
+      "hp": 132,
       "spd": 100,
-      "atk": 1.22
+      "atk": 1.22,
+      "hpGrowthLevels": 9
     },
     "bonuses": {
       "contactLess": 0.6,
@@ -398,7 +399,7 @@ G.Champions = [
     "flavor": G.L('text.b7d31204d1'),
     "identity": G.L('text.9cc3cc2ab1'),
     "stats": {
-      "hp": 82,
+      "hp": 77,
       "spd": 110,
       "atk": 1.14,
       "hpGrowthLevels": 11
@@ -586,9 +587,9 @@ G.Champions = [
     "flavor": G.L('text.02b650c55c'),
     "identity": G.L('text.f6e51e8d25'),
     "stats": {
-      "hp": 116,
+      "hp": 114,
       "spd": 110,
-      "atk": 0.85
+      "atk": 0.84
     },
     "bonuses": {
       "contactLess": 0.12
@@ -790,7 +791,7 @@ G.Champions = [
     "flavor": G.L('text.09e8ace26e'),
     "identity": G.L('text.1601ef6cff'),
     "stats": {
-      "hp": 136,
+      "hp": 127,
       "spd": 102,
       "atk": 1.17
     },

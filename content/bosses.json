@@ -19,6 +19,7 @@
     "name": "The Unbroken Halo",
     "color": "W",
     "threshold": 0.5,
+    "pursuitMult": 1.3,
     "phase1": [
       "cross",
       "bastion"
@@ -80,6 +81,7 @@
     "name": "Warden of the Drowned Court",
     "color": "B",
     "threshold": 0.5,
+    "damageMult": 0.86,
     "phase1": [
       "raise",
       "mire"
@@ -144,6 +146,7 @@
     "name": "The Walking Earthquake",
     "color": "G",
     "threshold": 0.5,
+    "damageMult": 0.72,
     "phase1": [
       "slam",
       "venom"
@@ -159,6 +162,7 @@
     "name": "Fang of the First Hunt",
     "color": "G",
     "threshold": 0.5,
+    "damageMult": 0.95,
     "phase1": [
       "pack",
       "fangs",
@@ -209,6 +213,7 @@
     "name": "Sovereign of the Ash Bell",
     "color": "B",
     "threshold": 0.5,
+    "pursuitMult": 1.65,
     "phase1": [
       "ashBell",
       "boneRake"
@@ -239,6 +244,8 @@
     "name": "Empress of the Toll",
     "color": "R",
     "threshold": 0.5,
+    "damageMult": 0.88,
+    "hpMult": 1.1,
     "phase1": [
       "tollGold",
       "kilnArc"
@@ -254,6 +261,7 @@
     "name": "Mother of the Orchard",
     "color": "G",
     "threshold": 0.5,
+    "pursuitMult": 1.55,
     "phase1": [
       "hatchComb",
       "pollenFork"
@@ -269,6 +277,7 @@
     "name": "Blade of the Second Shore",
     "color": "U",
     "threshold": 0.5,
+    "pursuitMult": 1.5,
     "phase1": [
       "splitStep",
       "pearlThrust"
@@ -284,6 +293,7 @@
     "name": "Pilgrim of the Nine Locks",
     "color": "W",
     "threshold": 0.5,
+    "hpMult": 0.9,
     "phase1": [
       "lockwheel",
       "procession"
@@ -300,6 +310,7 @@
     "color": "U",
     "weight": 0.5,
     "threshold": 0.5,
+    "pursuitMult": 1.55,
     "phase1": [
       "quietThunder",
       "copperFork"
@@ -315,6 +326,7 @@
     "name": "The Cairn That Walks",
     "color": "G",
     "threshold": 0.5,
+    "pursuitMult": 1.6,
     "phase1": [
       "ridgeRise",
       "rootStone"
@@ -330,6 +342,7 @@
     "name": "Marshal of the Goldwind",
     "color": "W",
     "threshold": 0.5,
+    "pursuitMult": 1.7,
     "phase1": [
       "raiseColors",
       "processionalLance"
@@ -345,6 +358,7 @@
     "name": "Brewer of the Ninth Mire",
     "color": "B",
     "threshold": 0.5,
+    "damageMult": 0.87,
     "phase1": [
       "tiltedVat",
       "bitterDistillate"
@@ -360,6 +374,7 @@
     "name": "Reaper of Unpaid Names",
     "color": "B",
     "threshold": 0.5,
+    "damageMult": 0.78,
     "phase1": [
       "rollCall",
       "finalAccount"
@@ -389,6 +404,8 @@
     "name": "Magistrate of Four Winds",
     "color": "W",
     "threshold": 0.5,
+    "pursuitMult": 1.5,
+    "hpMult": 0.94,
     "phase1": [
       "firstWrit",
       "narrowAppeal"
@@ -419,6 +436,7 @@
     "name": "Hunter Beyond the Embers",
     "color": "R",
     "threshold": 0.5,
+    "pursuitMult": 1.65,
     "phase1": [
       "scentCut",
       "lowPounce"
@@ -434,6 +452,7 @@
     "name": "Smith of Unfinished Wars",
     "color": "R",
     "threshold": 0.5,
+    "pursuitMult": 1.6,
     "phase1": [
       "hammerCall",
       "rivetBattery"

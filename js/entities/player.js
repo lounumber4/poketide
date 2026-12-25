@@ -164,6 +164,9 @@ G.Player = class {
       this.vx+=CONTACT_PUSH*dx
       this.vy+=CONTACT_PUSH*(dx||dy?dy:1)
     }
+    // Catch exceptional scripted strikes after mitigation. Body hits already
+    // have a tighter limit, and endless waves retain their damage scaling.
+    if(origin?.boss && !origin.ascended) loss=Math.min(loss,this.maxHp*.62)
     this.hp-=loss
     G.FX.damage(this,loss)
     this.invuln=.55*(source?G.DevMode.values.contactGrace:1)+this.S.ward

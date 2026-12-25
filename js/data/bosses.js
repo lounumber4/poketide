@@ -20,6 +20,7 @@ G.Bosses = {
     "name": G.L('text.9e618b386e'),
     "color": "W",
     "threshold": 0.5,
+    "pursuitMult": 1.3,
     "phase1": [
       "cross",
       "bastion"
@@ -81,6 +82,7 @@ G.Bosses = {
     "name": G.L('text.e8703dd30a'),
     "color": "B",
     "threshold": 0.5,
+    "damageMult": 0.86,
     "phase1": [
       "raise",
       "mire"
@@ -145,6 +147,7 @@ G.Bosses = {
     "name": G.L('text.17b8d366ce'),
     "color": "G",
     "threshold": 0.5,
+    "damageMult": 0.72,
     "phase1": [
       "slam",
       "venom"
@@ -160,6 +163,7 @@ G.Bosses = {
     "name": G.L('text.562ea49bc0'),
     "color": "G",
     "threshold": 0.5,
+    "damageMult": 0.95,
     "phase1": [
       "pack",
       "fangs",
@@ -210,6 +214,7 @@ G.Bosses = {
     "name": G.L('text.bd924f98c8'),
     "color": "B",
     "threshold": 0.5,
+    "pursuitMult": 1.65,
     "phase1": [
       "ashBell",
       "boneRake"
@@ -240,6 +245,8 @@ G.Bosses = {
     "name": G.L('text.5f4df31f25'),
     "color": "R",
     "threshold": 0.5,
+    "damageMult": 0.88,
+    "hpMult": 1.1,
     "phase1": [
       "tollGold",
       "kilnArc"
@@ -255,6 +262,7 @@ G.Bosses = {
     "name": G.L('text.8163f8c17b'),
     "color": "G",
     "threshold": 0.5,
+    "pursuitMult": 1.55,
     "phase1": [
       "hatchComb",
       "pollenFork"
@@ -270,6 +278,7 @@ G.Bosses = {
     "name": G.L('text.4155295085'),
     "color": "U",
     "threshold": 0.5,
+    "pursuitMult": 1.5,
     "phase1": [
       "splitStep",
       "pearlThrust"
@@ -285,6 +294,7 @@ G.Bosses = {
     "name": G.L('text.56a9e9cb06'),
     "color": "W",
     "threshold": 0.5,
+    "hpMult": 0.9,
     "phase1": [
       "lockwheel",
       "procession"
@@ -301,6 +311,7 @@ G.Bosses = {
     "color": "U",
     "weight": 0.5,
     "threshold": 0.5,
+    "pursuitMult": 1.55,
     "phase1": [
       "quietThunder",
       "copperFork"
@@ -316,6 +327,7 @@ G.Bosses = {
     "name": G.L('text.704e272906'),
     "color": "G",
     "threshold": 0.5,
+    "pursuitMult": 1.6,
     "phase1": [
       "ridgeRise",
       "rootStone"
@@ -331,6 +343,7 @@ G.Bosses = {
     "name": G.L('text.08e21d1125'),
     "color": "W",
     "threshold": 0.5,
+    "pursuitMult": 1.7,
     "phase1": [
       "raiseColors",
       "processionalLance"
@@ -346,6 +359,7 @@ G.Bosses = {
     "name": G.L('text.39a7d8d48e'),
     "color": "B",
     "threshold": 0.5,
+    "damageMult": 0.87,
     "phase1": [
       "tiltedVat",
       "bitterDistillate"
@@ -361,6 +375,7 @@ G.Bosses = {
     "name": G.L('text.f85a758834'),
     "color": "B",
     "threshold": 0.5,
+    "damageMult": 0.78,
     "phase1": [
       "rollCall",
       "finalAccount"
@@ -390,6 +405,8 @@ G.Bosses = {
     "name": G.L('text.68a54b05de'),
     "color": "W",
     "threshold": 0.5,
+    "pursuitMult": 1.5,
+    "hpMult": 0.94,
     "phase1": [
       "firstWrit",
       "narrowAppeal"
@@ -420,6 +437,7 @@ G.Bosses = {
     "name": G.L('text.7937ac5c48'),
     "color": "R",
     "threshold": 0.5,
+    "pursuitMult": 1.65,
     "phase1": [
       "scentCut",
       "lowPounce"
@@ -435,6 +453,7 @@ G.Bosses = {
     "name": G.L('text.9f32fded5e'),
     "color": "R",
     "threshold": 0.5,
+    "pursuitMult": 1.6,
     "phase1": [
       "hammerCall",
       "rivetBattery"
