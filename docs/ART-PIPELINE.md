@@ -20,6 +20,8 @@ npm run test
 
 For Dreadmire regulars use `python -B tools/process-sprite.py --foes --dex 156`. For hunters use `python -B tools/process-sprite.py --bosses --dex 163`. Substitute the intended dex number. Base creatures use plain `--dex` and scripted bosses use `--bosses`. The `boneRim` option lifts dark violet folds and separates pale bone from green light within the shared palette. Inspect feet, ribs and weapon tips in motion against water before running `npm run build:data` to refresh provenance and the offline cache.
 
+For Cinderfang Peaks, use `python -B tools/process-sprite.py --foes --dex 176` for a new regular, `--bosses --dex 183` for a hunting mini-boss or `--dex 57` for a home regular. The `basaltRim` option cools shadows, preserves orange seams and uses a pale blue Hurt flash. Check weapon gaps and alternating feet at game scale over lava. Rebuild with `npm run build:data` after processing.
+
 The optional positional input overrides the usual raw path for trials. Copy an approved input to its canonical location before committing. Settings persist in `art.options`. Use `--no-flip` or `--no-outline` to undo those switches. A fractional portrait box measures left, top, right and bottom inside the cropped, oriented silhouette. Delete the override or set it to null to restore the top 55% rule.
 
 The processor estimates the key from four corner patches or accepts `--key "#FF00FF"`. Transparent corners allow alpha input. A green-weighted colour distance, edge pigment replacement and eight-connected components remove background noise. The default component floor is 64 source pixels, adjustable with `--min-pixels`. Up to eight large pieces survive. Inspect narrow bridges and holes near colours similar to the key.

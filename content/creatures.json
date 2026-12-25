@@ -1193,6 +1193,8 @@
           0.8
         ],
         "subjectSize": 36,
+        "basaltRim": true,
+        "motion": "swept",
         "details": {
           "body": [
             [
@@ -1366,9 +1368,10 @@
         "motion": "swept",
         "exposure": 1.32,
         "strideRange": [
-          0,
-          39
+          6,
+          34
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -9676,9 +9679,10 @@
         "motion": "swept",
         "exposure": 1.21,
         "strideRange": [
-          0,
-          27
+          1,
+          29
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -9879,6 +9883,7 @@
           5,
           29
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -10104,6 +10109,7 @@
           10,
           31
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -10312,6 +10318,7 @@
         "subjectSize": 33,
         "motion": "swept",
         "exposure": 1.12,
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -10506,6 +10513,7 @@
         "subjectSize": 35,
         "motion": "swept",
         "exposure": 1.05,
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -10897,9 +10905,10 @@
         "motion": "swept",
         "exposure": 1.12,
         "strideRange": [
-          0,
-          31
+          3,
+          26
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -10933,6 +10942,23 @@
               10,
               [
                 ".+"
+              ]
+            ],
+            [
+              27,
+              11,
+              [
+                "..#",
+                ".##",
+                "-#"
+              ]
+            ],
+            [
+              31,
+              7,
+              [
+                "-",
+                "-"
               ]
             ]
           ],
@@ -11107,6 +11133,8 @@
           0,
           31
         ],
+        "basaltRim": true,
+        "motion": "heavy",
         "details": {
           "body": [
             [
@@ -11290,9 +11318,11 @@
         "subjectSize": 36,
         "exposure": 1.25,
         "strideRange": [
-          5,
-          18
+          4,
+          27
         ],
+        "basaltRim": true,
+        "motion": "heavy",
         "details": {
           "body": [
             [
@@ -11331,6 +11361,16 @@
               4,
               [
                 "..*"
+              ]
+            ],
+            [
+              32,
+              7,
+              [
+                "###",
+                ".-",
+                ".-",
+                ".-"
               ]
             ]
           ],
@@ -11504,9 +11544,10 @@
         "subjectSize": 36,
         "exposure": 1.11,
         "strideRange": [
-          0,
-          23
+          3,
+          24
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -11715,6 +11756,7 @@
           18,
           29
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -11897,6 +11939,7 @@
         "subjectSize": 35,
         "motion": "swept",
         "exposure": 1.12,
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -16784,6 +16827,7 @@
           26
         ],
         "exposure": 1.12,
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -16974,6 +17018,7 @@
           0,
           33
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -17139,6 +17184,7 @@
         "subjectSize": 37,
         "motion": "heavy",
         "exposure": 1.09,
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -17310,6 +17356,7 @@
         "subjectSize": 37,
         "motion": "coil",
         "exposure": 1.15,
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -19813,9 +19860,10 @@
         "motion": "bound",
         "exposure": 1.07,
         "strideRange": [
-          4,
-          31
+          5,
+          30
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -19997,6 +20045,7 @@
         "subjectSize": 35,
         "motion": "swept",
         "exposure": 1.01,
+        "basaltRim": true,
         "details": {
           "body": [
             [
@@ -20202,6 +20251,7 @@
           31,
           23
         ],
+        "basaltRim": true,
         "details": {
           "body": [
             [

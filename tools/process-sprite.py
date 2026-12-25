@@ -521,7 +521,7 @@ def closing_hands(base, phase, energy):
 
 
 def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=None, bow=None,
-            leg_splits=None, flare=None, density=1):
+            leg_splits=None, flare=None, density=1, hurt=None):
     if stride_range and not 0 <= stride_range[0] < stride_range[1] <= base.width:
         raise ValueError("--stride-range needs start and stop columns within the outlined pose")
     if leg_splits is not None:
@@ -577,7 +577,7 @@ def animate(base, hovering, energy, motion=None, stride_range=None, neck_splits=
                         energy=energy, motion=motion, beat=beat, neck_splits=neck_splits,
                         flare=flare if 2 <= i <= 4 else None, phase=i-2, density=density)
                    for i, (dx, dy, dh, lean, lit, beat) in enumerate(attack)],
-        "Hurt": [pose(base, lift=air+1, shift=-2, lean=-2, flash=2, energy=energy),
+        "Hurt": [pose(base, lift=air+1, shift=-2, lean=-2, flash=2, energy=hurt or energy),
                  pose(base, lift=air, shift=-2, lean=-2, stretch=-2), pose(base, lift=air, lean=-1)],
         "Faint": [pose(base, lift=dy, tilt=round(tilt*fall), height=scale, erode=fade, energy=energy)
                   for dy, tilt, scale, fade in [(air, 0, .93, 0), (air//2, 12, .72, 0), (0, 41, .61, 0),
@@ -754,6 +754,20 @@ def process(c, args, boss_box=None):
         colors = [fen(p) for p in colors]
         rim = (208, 164, 255, 255)
         energy = (200, 255, 108, 255)
+    if options.get("basaltRim"):
+        # Cool iron and shadow against lava. Preserve the secondary guild
+        # colours and keep the hot channel distinct from the icy Hurt beat.
+        def basalt(rgb):
+            r, g, b = rgb
+            v = value(rgb)
+            if v < 58 or (v < 104 and max(rgb)-min(rgb) < 35):
+                return (max(19, round(v*.8)), max(25, v), max(47, v+36))
+            if r > 175 and g < r*.72 and b < g:
+                return (min(255, r+11), min(166, g+5), b)
+            return rgb
+        colors = [basalt(p) for p in colors]
+        rim = (132, 182, 232, 255)
+        energy = (255, 113, 36, 255)
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
     if details:
         options["details"] = details
@@ -767,7 +781,7 @@ def process(c, args, boss_box=None):
         ImageDraw.Draw(portrait).rectangle((0, 0, 39, 39), outline=INK)
     actions = animate(base, c["hovering"], energy, motion, options.get("strideRange"),
                       options.get("neckSplits"), options.get("bow"), options.get("legSplits"), options.get("flare"),
-                      density=2 if boss_box else 1)
+                      density=2 if boss_box else 1, hurt=rim if options.get("basaltRim") else None)
     sheets, meta = bake(actions, frame, boss_box)
     if boss_box:
         bounds = sheets["Idle"].crop((0, 0, 96, 96)).getbbox()

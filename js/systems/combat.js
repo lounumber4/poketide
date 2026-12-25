@@ -213,6 +213,8 @@ G.Combat = (() => {
           p.hitLog.set(e,pl.attackClock+p.rehit)
         } else if(p.hits.has(e)) continue
         else p.hits.add(e)
+        // Resolve the incoming velocity before procs, piercing and lifesteal.
+        if(e.shell && !p.orb && G.Peaks.reflect(e,p,pl)) break
         if(p.m.kind==='longbow') G.Signatures.arrowHit(pl,p,e)
         if(p.spectral && !p.back) p.harvest++
         hit(pl,e,p.m,1,p)

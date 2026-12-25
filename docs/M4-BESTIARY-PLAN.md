@@ -2,7 +2,7 @@
 
 ## Release map
 
-Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Waves 2, 3 and 4 complete the Plains, Shoals and Swamp. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
+Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Waves 2–5 complete the Plains, Shoals, Swamp and Peaks. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
 
 |Wave|Owner|Range|Deliverable|
 |---|---|---|---|
@@ -53,7 +53,10 @@ A foe carries `enemyOnly: true`, one home plane, a tint, and an ordered `mechani
 |Live|reanimate, cairn, horn, drag and consume|Finish a walker or knight with at least 25% of maximum HP in excess damage. Break a mound, interrupt the horn with a single 22% hit, escape the dragged fuse or kill the marked walker before it heals its owner.|
 |Live|guard, link, plant|Blue arcs block half of frontal hits. Flank the arc or hit the formation with an area attack. Separate a gold speed link or blue renewal link, kill the source, or break a planted banner. Watch for a reflected burst.|
 |Live|flare, sectors, dive, thrust, landing and patterned charges|Escape the locked warning. A flash shades only distant terrain outside an open arc. Green marks the safe sector. Destroy the tethered outrider to remove its lane.|
-|Scaffold|reflect, flank, phase|Tested calculations for capped retaliation, pack targets and timed phases. Later waves own triggers and release tuning.|
+|Live|prints, ignite, powder, plates, fracture, shatter, glass and parry|Leave footprints and delayed cracks, kill a runner before the fuse runs out, chip armor with impacts, and aim around the blue reflecting arc.|
+|Live|pumice, blocks, slab, mortar, fanfall, plunge, kiln and shed|Dodge fixed landing circles. Leave the split between blocks, the dive path and burning craters. Break the carriers before they erupt.|
+|Live|roll, fork and cross|Step off the curved line before detonation, skirt the retreat forks or leave the intersection before the vent opens.|
+|Scaffold|flank, phase|Tested calculations for pack targets and timed phases. Later waves own triggers and release tuning.|
 
 Later families can build bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
 
@@ -155,28 +158,32 @@ Keep at most six returned bodies and ten returns plus hunter summons in play. Gr
 
 Heat haze gives way to ashfall and a red caldera sky. Vents connect into fissures in Outer and erupt in alternating lanes in Deep. Retain cool silhouettes against lava, separate hammer heads from hands, and distinguish ember seams from hit flashes. Combine magma trails, fuse minions, fissures, chipped or reflecting armor and arcing boulders.
 
+Frontier retains the regular meteor rain. At Mid, Outer and Deep start the first additional warning after four seconds and repeat every 13, 9 and 6.5 seconds respectively. Leave the vent before 1.4 seconds. At Outer two vents open 240 ms apart and their link erupts half a second after the first vent. Deep marks three parallel 44-unit lanes with 72-unit gaps. The center burns for 850 ms and cools for 210 ms before the flanks ignite. The hazard waits if there is no walkable exit. Protection from Red blocks damage. A landing clears both terrain and monster hazards.
+
+At most six spawned carriers, eight returned shots and 36 Peaks fields (including up to eight prints) can coexist with the three terrain marks and 12 shared zones. An unaccompanied Powder Chief calls one runner. Carriers award no loot. Attack the Mountain's plates during windup to reduce the number of bombs.
+
 |Dex|Name|Ring|Class|Silhouette|Mechanic|
 |---|---|---|---|---|---|
 |175|Basalt Minotaur Champion|Mid preview 3|Mini **Live**|Bull horns and forged hammer|Rush a locked line and burn along the actual traveled path|
-|176|Coalfoot Hound|Frontier|Regular|Ember paws|Leave short-lived heat prints|
-|177|Fuse Runner|Frontier|Regular|Barrel pack|Light a fuse on approach, disarm by killing early|
-|178|Pumice Hurler|Frontier|Regular|Rock held overhead|Arc a stone to a fixed landing circle|
-|179|Iron Crag Beetle|Frontier|Regular|Ridged metal back|Chip one plate per impact|
-|180|Ember Golem|Mid|Regular|Block fists and furnace core|Open a delayed crack when its last plate breaks|
-|181|Crater Ram|Mid|Regular|Spiral horns|Charge with a short magma trail|
-|182|Powder Chief|Mid|Regular|Cask and torch|Light a nearby fuse runner and rally its speed|
-|183|Anvil Ogre|Mid 5|Mini|Anvil maul|Lob hot blocks and split the ground between them|
-|184|Glassback Drake|Mid|Regular|Black glass spines|Flash before reflecting frontal shots until chipped|
-|185|Cinder Wheel|Outer|Regular|Spiked rolling hoop|Draw a curving trail and detonate at its end|
-|186|Firepit Mason|Outer|Regular|Square stone shield|Lob armor plates that form delayed fissures|
-|187|Kiln Mother|Outer 7|Mini|Towering walking kiln|Release fuse carriers behind a reflecting shell and vent along their tracks|
-|188|Lava Skink|Outer|Regular|Blade tail|Split its retreat trail into two delayed forks|
-|189|Cragbreaker Troll|Outer|Regular|Long stone arms|Shatter an armor plate into two arcing fragments|
-|190|Scoria Roc|Outer 9|Mini|Hooked beak and ember wings|Drop a boulder fan, dive and ignite the impact sites|
-|191|Slagbound Knight|Deep|Regular|Layered pauldrons|Reflect on a timed brace and step through a lava seam|
-|192|Volcanic Salamander|Deep|Regular|Twin flame tails|Cross two trails and erupt their intersection|
-|193|Blasting Foreman|Deep|Regular|Mortar on shoulder|Lob timed charges into existing fissures|
-|194|Heart of the Mountain|Deep 10|Mini|Giant of stacked basalt plates|Shed armor as bomb minions, then connect their craters with cracks|
+|176|Coalfoot Hound|Frontier|Regular **Live**|Ember paws|Leave short-lived heat prints|
+|177|Fuse Runner|Frontier|Regular **Live**|Barrel pack|Light a fuse on approach, disarm by killing early|
+|178|Pumice Hurler|Frontier|Regular **Live**|Rock held overhead|Arc a stone to a fixed landing circle|
+|179|Iron Crag Beetle|Frontier|Regular **Live**|Ridged metal back|Chip one plate per impact|
+|180|Ember Golem|Mid|Regular **Live**|Block fists and furnace core|Open a delayed crack when its last plate breaks|
+|181|Crater Ram|Mid|Regular **Live**|Spiral horns|Charge with a short magma trail|
+|182|Powder Chief|Mid|Regular **Live**|Cask and torch|Light a nearby fuse runner and rally its speed|
+|183|Anvil Ogre|Mid 5|Mini **Live**|Anvil maul|Lob hot blocks and split the ground between them|
+|184|Glassback Drake|Mid|Regular **Live**|Black glass spines|Flash before reflecting frontal shots until chipped|
+|185|Cinder Wheel|Outer|Regular **Live**|Spiked rolling hoop|Draw a curving trail and detonate at its end|
+|186|Firepit Mason|Outer|Regular **Live**|Square stone shield|Lob armor plates that form delayed fissures|
+|187|Kiln Mother|Outer 7|Mini **Live**|Towering walking kiln|Release fuse carriers behind a reflecting shell and vent along their tracks|
+|188|Lava Skink|Outer|Regular **Live**|Blade tail|Split its retreat trail into two delayed forks|
+|189|Cragbreaker Troll|Outer|Regular **Live**|Long stone arms|Shatter an armor plate into two arcing fragments|
+|190|Scoria Roc|Outer 9|Mini **Live**|Hooked beak and ember wings|Drop a boulder fan, dive and ignite the impact sites|
+|191|Slagbound Knight|Deep|Regular **Live**|Layered pauldrons|Reflect on a timed brace and step through a lava seam|
+|192|Volcanic Salamander|Deep|Regular **Live**|Twin flame tails|Cross two trails and erupt their intersection|
+|193|Blasting Foreman|Deep|Regular **Live**|Mortar on shoulder|Lob timed charges into existing fissures|
+|194|Heart of the Mountain|Deep 10|Mini **Live**|Giant of stacked basalt plates|Shed armor as bomb minions, then connect their craters with cracks|
 
 ## Elderwood Forest · 195–214
 
@@ -206,6 +213,8 @@ Sun shafts turn amber, pollen winds drift across paths, and moonlit flowers mark
 |214|Ancient of the First Grove|Deep 10|Mini|Walking canopy and root arch|Divide the pack, bloom a corridor and alternate reflection with exposed slams|
 
 ## Review route
+
+Run `npm run test:wave5` and `npm run sim:wave5` for the Peaks mechanics and five seeded 20-second routes per champion at each depth. Set `MANATIDE_ARTIFACTS` to the screenshot directory and run `npm run capture:wave5` for lineups, four depths, phone and overlapping mechanics.
 
 Run `npm run test:wave4` and `npm run sim:wave4` to verify encounters and measure five 20-second routes per champion at levels 2, 5, 8 and 12. The trial counts completed casts, returns, summons, opened vents and first exposures. Set `MANATIDE_ARTIFACTS` to the screenshot directory and run `npm run capture:wave4` for the two lineups, four staged gameplay views, phone and mechanic showcase.
 

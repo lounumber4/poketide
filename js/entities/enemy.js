@@ -25,6 +25,7 @@ G.Enemy = class {
     this.elite=false
     this.hover=c.hovering
     this.miniBoss=!!c.miniBoss
+    if(c.mechanics?.[0].plates) this.plates=c.mechanics[0].plates
     this.submersion=0
     const key=this.miniBoss?'elite-'+c.dex:c.dex
     this.anim=new G.Sprites.Animator(boss?G.Sprites.bossKey(c.dex):key)
@@ -46,6 +47,7 @@ G.Enemy = class {
     if(this.dead || this.submerged) return 0
     const {credit=true,ultHits=0}=move
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
+    if(this.plates && n>0 && !move.dot) n=G.Peaks.chip(this,n)
     if(this.standard || this.outrider || this.grave) knock=0
     const pl=G.Game.player
     const [u,v]=G.U.norm(dx,dy)
@@ -83,6 +85,7 @@ G.Enemy = class {
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
     if(this.solar || this.standard || this.c.enemyOnly) G.Solar.leave(this,G.Game.st)
+    if(this.carrier) return
     if(this.standard || this.outrider || this.grave) return
     if(credit && !this.boss && G.Game.st.plane.id==='bog') G.Fen.death(this,overkill)
     if(this.returned) return
@@ -107,7 +110,7 @@ G.Enemy = class {
       G.Eco.count('bossesTotal')
       G.BossCombat.reward(this)
     }
-    G.Environment.death(this)
+    if(this.c.mechanics?.[0].kind!=='ignite') G.Environment.death(this)
     G.RunItems.onKill(pl,this)
   }
   shoot(a,n) {
@@ -169,7 +172,7 @@ G.Enemy = class {
     if(this.broken>0 && (this.broken-=dt)<=0) {this.broken=0;this.ward=null}
     if(this.signature) G.BossCombat.update(this,pl,dt)
     const dx=pl.x-this.x,dy=pl.y-this.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
-    this.anim.dir=G.Sprites.dirFromAngle(a)
+    this.anim.dir=G.Sprites.dirFromAngle(this.shell?.a??a)
     if(this.c.mechanics && G.EnemyMechanics.update(this,pl,dt,d)) return
     const far=['beamer','ranged','fan','zoner','summoner'].includes(this.role)
     let speed=this.speed*(this.slow?1-this.chill:1)*(this.sprint?1.65:1)

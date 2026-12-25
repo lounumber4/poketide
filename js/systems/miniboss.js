@@ -32,6 +32,7 @@ G.MiniBoss=(()=>{
     for(const e of active.slice(Math.max(1,limit))) {
       e.retired=true
       if(st.fen) G.Fen.dismiss(st.fen,e)
+      if(st.peaks) G.Peaks.dismiss(st.peaks,e)
       list.splice(list.indexOf(e),1)
     }
     if(!limit || active.length>=limit || st.time<(st.nextHunt??40) || blocked(st)) return

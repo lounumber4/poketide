@@ -14,7 +14,11 @@ G.EnemyMechanics=(()=>{
     surge:'lane',mirrors:'target',leap:'target',bell:'circle',trench:'lane',wall:'lane',
     fuse:'circle',reanimate:'circle',venom:'target',drain:'circle',hex:'target',
     cairn:'circle',graves:'target',hop:'target',drag:'target',thread:'lane',
-    consume:'circle',web:'target',horn:'circle',shore:'target',lanterns:'target',route:'lane'
+    consume:'circle',web:'target',horn:'circle',shore:'target',lanterns:'target',route:'lane',
+    prints:'circle',ignite:'circle',pumice:'target',plates:'circle',fracture:'lane',
+    powder:'circle',blocks:'target',glass:'circle',roll:'lane',slab:'target',kiln:'circle',
+    fork:'lane',shatter:'target',fanfall:'target',plunge:'lane',parry:'circle',cross:'lane',
+    mortar:'target',shed:'circle'
   }
   const bearing=(from,to)=>Math.atan2(to.y-from.y,to.x-from.x)
   function lane(start,a,length,r) {
@@ -54,6 +58,7 @@ G.EnemyMechanics=(()=>{
     const f={...spec,shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint}
     if(shape==='lane' && spec.length) f.to=offset(e,a,spec.length)
     if(G.Fen.handles(e)) G.Fen.plan(e,p,f)
+    if(G.Peaks.handles(e)) G.Peaks.plan(e,p,f)
     if(spec.tidal) G.Brine.plan(e,p,f)
     if(f.kind==='push' && f.arc) f.shape='sector'
     if(f.kind==='charge' && f.pattern) {
@@ -126,6 +131,7 @@ G.EnemyMechanics=(()=>{
   function fields(st,p,dt) {
     G.Plains.tick(st,p,dt)
     if(st.plane.id==='bog') G.Fen.tick(st,p,dt)
+    if(st.plane.id==='peaks') G.Peaks.tick(st,p,dt)
     if(st.plane.id==='tides' && (st.landing || st.echo)) {
       G.Shoals.clear(st)
       G.Brine.clear(p)
@@ -164,6 +170,7 @@ G.EnemyMechanics=(()=>{
     e.anim.play('Attack')
     if(f.tidal) return G.Brine.release(e,p,f,st,zone)
     if(f.fen && G.Fen.release(e,p,f,st)) return
+    if(f.volcanic && f.kind!=='charge') return G.Peaks.release(e,f)
     switch(f.kind) {
       case 'charge':
         f.progress=0
@@ -254,6 +261,7 @@ G.EnemyMechanics=(()=>{
           if(!i) {
             Object.assign(e,next)
             e.anim.dir=G.Sprites.dirFromAngle(leg.a)
+            if(f.volcanic) G.Peaks.trail(e,f,leg,next)
           } else if(f.partner) Object.assign(f.partner,next)
           else leg.rider=next
           if(!f.hit && G.Combat.segment(start,next,p,2*leg.r)) {
@@ -265,6 +273,7 @@ G.EnemyMechanics=(()=>{
       }
     }
     if(after<f.length) return false
+    if(f.volcanic) G.Peaks.finish(e,f)
     if(f.partner) f.partner.dead=true
     if(f.pattern==='counter') G.Solar.shield(e,f.a+Math.PI,1.85)
     if(f.pattern==='lit') e.lit=null
@@ -277,7 +286,7 @@ G.EnemyMechanics=(()=>{
       e.intent=null
       e.submerged=false
       e.combo=null
-      if(e.c.mechanics.some(m=>m.tidal) || G.Fen.handles(e)) e.turn=0
+      if(e.c.mechanics.some(m=>m.tidal) || G.Fen.handles(e) || G.Peaks.handles(e)) e.turn=0
       e.lit=null
       e.rest=0
       e.cool=Math.max(e.cool,1.5)
@@ -286,6 +295,10 @@ G.EnemyMechanics=(()=>{
     if(!e.intent) {
       const spec=e.c.mechanics[e.turn??0]
       if(spec.kind==='fuse' || spec.kind==='reanimate') return false
+      if(G.Peaks.handles(e)) {
+        const hold=G.Peaks.passive(e,p,spec,dt,d)
+        if(hold!=null) return hold
+      }
       e.cool-=dt
       if(e.rest>0) {
         e.rest-=dt
@@ -309,6 +322,8 @@ G.EnemyMechanics=(()=>{
     e.anim.loop('Idle')
     if(f.progress==null) {
       f.age+=dt
+      if(f.volcanic && f.origin) G.Peaks.flight(f)
+      if(f.kind==='glass') f.glint=f.wind-f.age<=.22
       if(f.kind==='leap') G.Brine.leap(e,f)
       if(f.fen) G.Fen.windup(e,f)
       if(f.age+1e-9<f.wind) return true
@@ -317,7 +332,7 @@ G.EnemyMechanics=(()=>{
     if(f.progress!=null && !advance(e,p,f,dt)) return true
     e.intent=null
     if(f.rest) e.rest=f.rest
-    if(f.tidal && f.follow || f.fen && (e.turn??0)+1<e.c.mechanics.length) e.rest=f.recover
+    if(f.tidal && f.follow || (f.fen || f.volcanic) && (e.turn??0)+1<e.c.mechanics.length) e.rest=f.recover
     e.cool=f.recover
     e.turn=((e.turn??0)+1)%e.c.mechanics.length
     return true
@@ -348,6 +363,7 @@ G.EnemyMechanics=(()=>{
   function warning(c,f) {
     const k=G.U.clamp(f.age/f.wind,0,1)
     if(f.fen && G.Bog.warning(c,f,k)) return
+    if(f.volcanic && G.Caldera.warning(c,f,k)) return
     if(f.tidal && G.Brine.warning(c,f,k,warning)) return
     if(f.fans) {
       for(const l of f.fans) warning(c,{...l,age:f.age})
@@ -480,6 +496,10 @@ G.EnemyMechanics=(()=>{
     }
     // Keep aiming lines above active pools, below heads and markers.
     if(st.fen) G.Bog.ground(c,st)
+    if(st.peaks) {
+      G.Caldera.ground(c,st)
+      draw(c,st)
+    }
     if(st.shoals || st.fen) for(const e of G.EnemyMgr.list) {
       if(!e.dead && e.intent) warning(c,e.intent)
     }

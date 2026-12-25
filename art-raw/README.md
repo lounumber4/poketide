@@ -2,6 +2,34 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## ManaTide 4.0 · Wave 5 Cinderfang Peaks
+
+24 December 2026. The built-in image_gen tool produced 19 accepted sources in 19 requests. The 15 regulars use a magenta key and the four hunting mini-bosses use transparency. I checked their portraits, facing and five actions alongside Basalt Minotaur Champion.
+
+All 20 existing Peaks regulars keep their source poses. The [processor](../docs/ART-PIPELINE.md) gives them cool shadows and a separate hit color. An isolated bake reproduced all 234 new and refined runtime PNGs byte for byte.
+
+|Dex|Source and request|Attempts|Review and processing|
+|---:|---|---:|---|
+|176|[Coalfoot Hound](coalfoot-hound.png) · [prompt](coalfoot-hound.prompt.txt)|1|The ember paws read separately from the dark running legs.|
+|177|[Fuse Runner](fuse-runner.png) · [prompt](fuse-runner.prompt.txt)|1|The lit wick clears the hood and outlines the cask.|
+|178|[Pumice Hurler](pumice-hurler.png) · [prompt](pumice-hurler.prompt.txt)|1|The pale stone stays above both fists.|
+|179|[Iron Crag Beetle](iron-crag-beetle.png) · [prompt](iron-crag-beetle.prompt.txt)|1|Cool ridges pick out the plates behind the horn.|
+|180|[Ember Golem](ember-golem.png) · [prompt](ember-golem.prompt.txt)|1|A bright furnace core sits between the heavy fists.|
+|181|[Crater Ram](crater-ram.png) · [prompt](crater-ram.prompt.txt)|1|The horn curls frame the face above the stride.|
+|182|[Powder Chief](powder-chief.png) · [prompt](powder-chief.prompt.txt)|1|The torch clears the cask and plume.|
+|183|[Anvil Ogre](elite-183-anvil-ogre.png) · [prompt](elite-183-anvil-ogre.prompt.txt)|1|The maul head stands clear of the grip throughout the swing.|
+|184|[Glassback Drake](glassback-drake.png) · [prompt](glassback-drake.prompt.txt)|1|Blue edges separate the glass spines from the ember jaw.|
+|185|[Cinder Wheel](cinder-wheel.png) · [prompt](cinder-wheel.prompt.txt)|1|The open center keeps the rim and spikes legible.|
+|186|[Firepit Mason](firepit-mason.png) · [prompt](firepit-mason.prompt.txt)|1|The raised plate clears the square shield.|
+|187|[Kiln Mother](elite-187-kiln-mother.png) · [prompt](elite-187-kiln-mother.prompt.txt)|1|The tall chimney and cool bands separate the furnace from the arms.|
+|188|[Lava Skink](lava-skink.png) · [prompt](lava-skink.prompt.txt)|1|The blade at the end of the tail clears the feet.|
+|189|[Cragbreaker Troll](cragbreaker-troll.png) · [prompt](cragbreaker-troll.prompt.txt)|1|Long pale forearms read against the hunched back.|
+|190|[Scoria Roc](elite-190-scoria-roc.png) · [prompt](elite-190-scoria-roc.prompt.txt)|1|A pale hooked beak breaks the silhouette between the wings.|
+|191|[Slagbound Knight](slagbound-knight.png) · [prompt](slagbound-knight.prompt.txt)|1|The sword tip clears the layered shoulder armor.|
+|192|[Volcanic Salamander](volcanic-salamander.png) · [prompt](volcanic-salamander.prompt.txt)|1|Two hot tail tips frame the darker body.|
+|193|[Blasting Foreman](blasting-foreman.png) · [prompt](blasting-foreman.prompt.txt)|1|The long mortar barrel rises above the shoulder.|
+|194|[Heart of the Mountain](elite-194-heart-of-the-mountain.png) · [prompt](elite-194-heart-of-the-mountain.prompt.txt)|1|Cool stone shelves break up the glowing chest and fists.|
+
 ## ManaTide 4.0 · Wave 4 Dreadmire Swamp
 
 24 December 2026. The built-in image_gen tool produced 23 accepted images in 23 requests. The first 19 complete the Swamp encounters. The four Veilbound poses replace the previous 41–43 line and its scripted boss pose. The older tables below now link to the active sources. The original encounter IDs and stats are unchanged.
