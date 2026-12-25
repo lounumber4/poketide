@@ -73,7 +73,7 @@ G.Chests = (() => {
   const lootLabel=scale=>(Math.round(scale.goldMult*10)/10).toFixed(1)+'×'
   const distance=(ch,pl)=>Math.hypot(ch.x-pl.x,ch.y-pl.y)
   const units=d=>d>=1000?(d/1000).toFixed(1)+'km':Math.round(d)+'m'
-  const sectors=new Map(), placements=new Map(), frontier=[]
+  const sectors=new Map(), placements=new Map(), pending=new Map(), frontier=[]
   let active=[],seed,center,pingUntil,notice,currentZone,nextCallout
   function price(pl=G.Game.player,st=G.Game.st) {
     const n=st.orbs
@@ -89,14 +89,14 @@ G.Chests = (() => {
     const close=ch=>ch && !ch.opened && G.U.dist2(ch.x,ch.y,x,y)<64**2
     return close(ch) || frontier.some(close)
   }
-  function chest(x,y) {
+  function chest(x,y,i,j) {
     const dist=Math.hypot(x,y)
     const sealed=G.Realm.isWilderness(depthLevel(dist)) && G.U.hash(x,y,seed+71)<.4
     const kind=Math.floor(G.U.hash(x,y,seed+72)*3)
-    return {x,y,dist,tier:zoneForDistance(dist),sealed,kind,opened:false,cooldown:0,remind:0}
+    return {x,y,i,j,dist,tier:zoneForDistance(dist),sealed,kind,opened:false,cooldown:0,remind:0}
   }
   // Keep one byte per sector in sparse 16x16 pages. Zero is unseen, 1..24
-  // replay the original candidate, and 255 means blocked or already claimed.
+  // replay the original candidate, and 255 means blocked or already spent.
   // The player and temporary walls can move between visits.
   const unavailable=255
   function page(i,j) {
@@ -116,7 +116,8 @@ G.Chests = (() => {
       const x=i*size+Math.round((G.U.hash(i,j,seed+2*k)-.5)*700)
       const y=j*size+Math.round((G.U.hash(i,j,seed+2*k+1)-.5)*700)
       if(!roll && (Math.hypot(x,y)<size || G.U.dist2(pl.x,pl.y,x,y)<320**2 || !room(x,y))) continue
-      const found=chest(x,y)
+      const found=pending.get(id)??chest(x,y,i,j)
+      pending.delete(id)
       cells[index]=k+1
       sectors.set(id,found)
       return found
@@ -127,11 +128,13 @@ G.Chests = (() => {
   function populate(pl) {
     center={x:pl.x,y:pl.y}
     const cx=Math.round(pl.x/size),cy=Math.round(pl.y/size)
-    // Retain live objects (including cooldowns) only in the local scan.
-    // Placement jitter is smaller than half a sector on either axis.
+    // Only a viewed, unclaimed offer needs more than its placement byte
+    // outside the local scan. Restore the same choices and cooldown on return.
     for(const [id,ch] of sectors) {
-      if(Math.abs(Math.round(ch.x/size)-cx)>5 || Math.abs(Math.round(ch.y/size)-cy)>5)
+      if(Math.abs(ch.i-cx)>5 || Math.abs(ch.j-cy)>5) {
+        if(ch.choices || ch.cipher) pending.set(id,ch)
         sectors.delete(id)
+      }
     }
     const sites=frontier.filter(ch=>!ch.opened)
     function scan(radius,inner=0) {
@@ -166,6 +169,7 @@ G.Chests = (() => {
     seed=G.World.seed+plane.color.charCodeAt(0)*137
     sectors.clear()
     placements.clear()
+    pending.clear()
     frontier.length=0
     pingUntil=0
     currentZone=zones[0]
@@ -204,6 +208,12 @@ G.Chests = (() => {
       (!ch.sealed || G.Realm.isWilderness(depthLevel(Math.hypot(pl.x,pl.y)))) &&
       distance(ch,pl)<=reach && pl.gold>=price(pl,st)
   }
+  function choices(ch,pl) {
+    const {tier}=ch
+    ch.choices??=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
+    // Inventory can change between visits. Never refill a lost slot.
+    return ch.choices.filter(id=>G.RunItems.canAdd(pl,G.Items.BY[id]))
+  }
   function update(pl,st,moving=false) {
     const dist=Math.hypot(pl.x,pl.y),zone=zoneForDistance(dist)
     if(zone.from>currentZone.from && st.time>=nextCallout) {
@@ -241,25 +251,38 @@ G.Chests = (() => {
     G.FX.ring(ch.x,ch.y,12,85,ch.tier.color,.55,4)
     G.UI.shop(false,ch)
   }
+  function consume(ch,pl) {
+    ch.opened=true
+    delete ch.choices
+    delete ch.cipher
+    // Frontier chests live for the whole run. Mark a sector's original
+    // placement spent before granting any rewards or rebuilding the scan.
+    if(ch.i!=null) {
+      const {i,j}=ch,id=i+','+j
+      page(i,j)[offset(i,j)]=unavailable
+      sectors.delete(id)
+      pending.delete(id)
+    }
+    populate(pl)
+  }
+  function burn(ch) {
+    if(!active.includes(ch) || ch.opened || ch.sealed) return false
+    consume(ch,G.Game.player)
+    return true
+  }
   function claim(ch,pl,st) {
     if(!canOpen(ch,pl,st) || (ch.sealed &&
        (st.puzzle?.ch!==ch || st.puzzle.step!==st.puzzle.code.length))) return false
     pl.gold-=price(pl,st)
     st.orbs++
     G.Eco.count('orbsOpened')
-    ch.opened=true
+    consume(ch,pl)
     G.Wilderness.drop(ch,st)
-    if(!frontier.includes(ch)) {
-      const i=Math.round(ch.x/size),j=Math.round(ch.y/size)
-      page(i,j)[offset(i,j)]=unavailable
-      sectors.delete(i+','+j)
-    }
     const {bonusHeal,bonusXpPct,bonusGold}=ch.tier
     if(bonusHeal) pl.heal(pl.maxHp*bonusHeal)
     pl.xp+=pl.need*bonusXpPct
     // Fixed rebates share the income rate and carry, but ignore gold bonuses.
     if(bonusGold) pl.earnGold(bonusGold*G.Spawner.scale(ch.dist).reward,1)
-    populate(pl)
     return true
   }
 
@@ -501,7 +524,7 @@ G.Chests = (() => {
     }
     c.restore()
   }
-  return {reset,reserved,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
+  return {reset,reserved,update,price,canOpen,choices,claim,burn,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
     levelSize,depthLevel,ringForLevel,densityForDistance,underlevelMult,scaleForDistance,growthPerLevel,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

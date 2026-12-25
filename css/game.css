@@ -532,13 +532,15 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
  .boss-track{height:9px}
  .levelup section,.relics section{padding:12px}
  .levelup h2,.relics h2{margin-bottom:5px}
- .relics .grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:10px auto}
+ .relics .grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));margin:10px auto}
  .relics .grid button{min-height:165px;padding:30px 9px 10px;gap:6px}
  .relics .grid strong{font-size:1.2rem}
  .relics .grid small,.levelup small{font-size:.75rem}
  main.relics{padding:8px 2vw}
  .relics section{padding:7px 9px 9px}
  .relics h2{font-size:1.65rem;padding-inline:80px}
+ /* Reserve the right edge for Leave permanently. Keep the title centered when it fits. */
+ .relics section:has(>button) h2{min-height:40px;padding-inline:min(12rem,100% - 32rem) 12rem}
  .relics p{font-size:.83rem;margin:4px auto;line-height:1.2}
  .chest-perks{margin-top:2px}
  .relics .grid{gap:8px;margin:8px auto 0}

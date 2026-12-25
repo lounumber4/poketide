@@ -1002,9 +1002,18 @@ G.UI = (() => {
   }
   function shop(free,chest,evolution) {
     const pl=game.player,st=game.st
-    if(!game.active || G.BossEncounter.locked(st) || (!free && !G.Chests.canOpen(chest,pl,st))) return
+    if(!game.active || st.puzzle || G.BossEncounter.locked(st)) return
+    if(free) {
+      // The queue consumes one reward per offer, including a declined one.
+      if(!st.bossChests || st.lastBossOffer===st.bossChests) return
+      st.lastBossOffer=st.bossChests
+    } else if(chest?.sealed || !G.Chests.canOpen(chest,pl,st)) return
     const tier=free?{name:'Boss Relic Chest',boost:st.highestEndlessWave?3:2,minTier:2,extraChoices:0}:chest.tier
     const panel=page('relics',tier.name,null)
+    // A queued chest can appear under the second click of a double-click.
+    panel.addEventListener('click',e=>{
+      if(!panel.isConnected || e.detail>1) e.stopPropagation()
+    },true)
     if(free) {
       main.classList.add('boss-loot')
       const art=element('canvas',panel,null,'prize')
@@ -1025,7 +1034,7 @@ G.UI = (() => {
       }),evolution)
       return
     }
-    const choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
+    const choices=free?G.RunItems.roll(pl,3+pl.S.choices,tier):G.Chests.choices(chest,pl)
     if(free) element('p',panel,st.slain+' defeated · Choose one free relic')
     else {
       panel.querySelector('h2').style.color=tier.color
@@ -1060,8 +1069,9 @@ G.UI = (() => {
       })
       card(b,G.LevelUp.relic(pl,it),true)
     }
-    button(panel,'Leave',()=>{
-      if(!free) chest.cooldown=st.time+1.8
+    button(panel,'Leave permanently',()=>{
+      if(!panel.isConnected) return
+      if(!free && !G.Chests.burn(chest)) return
       resume()
     })
   }
