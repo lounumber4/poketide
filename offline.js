@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="1a6694e5e1b07eed"
+self.contentVersion="b6c07552fa8d062e"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1514,7 +1514,7 @@ self.gameFiles=[
   "assets/vfx/strong.png",
   "assets/vfx/zap-light.png",
   "assets/vfx/zap.png",
-  "css/game.css?v=m3",
+  "css/game.css?v=m4chestboons",
   "favicon.ico",
   "index.html",
   "js/core/audio.js?v=m2polish2",
@@ -1555,7 +1555,7 @@ self.gameFiles=[
   "js/entities/vfx.js",
   "js/game.js?v=m3",
   "js/hazards/art.js?v=m2polish2",
-  "js/main.js?v=m3",
+  "js/main.js?v=m4chestboons",
   "js/move-tree.js?v=m2polish3",
   "js/records-ui.js",
   "js/run-ui.js",
@@ -1565,6 +1565,7 @@ self.gameFiles=[
   "js/systems/boss-encounter.js?v=m3",
   "js/systems/brine.js?v=m4",
   "js/systems/caldera.js?v=m4",
+  "js/systems/chest-boons.js?v=m4chestboons",
   "js/systems/chests.js?v=m3",
   "js/systems/combat.js?v=m3",
   "js/systems/economy.js",
@@ -1591,7 +1592,7 @@ self.gameFiles=[
   "js/systems/spawner.js?v=m3",
   "js/systems/stats.js",
   "js/systems/tactics.js?v=m3",
-  "js/systems/wilderness.js",
+  "js/systems/wilderness.js?v=m4chestboons",
   "js/world/routes.js?v=m3",
   "js/world/scenery.js?v=m2polish3",
   "js/world/terrain.js",

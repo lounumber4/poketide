@@ -126,10 +126,10 @@ G.Wilderness = (() => {
     p.xp+=p.need*.3*scale.reward
     const [relic]=G.RunItems.roll(p,1,{boost:3,minTier:3})
     if(relic) G.RunItems.add(p,relic)
-    else p.restoreHealth(.6)
+    else G.ChestBoons.vitality(p,q.ch.tier.boost)
     G.FX.ascend(p.x,p.y,'UNSEALED!')
     G.Audio.relic()
-    G.Records.notify(st,'+'+points+' score · '+(relic?G.Items.BY[relic].name:'Healing'))
+    G.Records.notify(st,'+'+points+' score · '+(relic?G.Items.BY[relic].name:'Vitality Surge'))
     G.Records.check(st,true)
   }
   return {colors,colorsOf,guards,protected:protectedHit,use,drop,grantWard,halo,open,hold,cancel,answer}

@@ -969,7 +969,7 @@ G.UI = (() => {
       heroImage.alt=hero.name
     } else {
       const mark=element('div',b,null,'sigil')
-      icon(mark,item?'relic':'summon')
+      icon(mark,item?'relic':row.icon||'summon')
     }
     element('strong',b,row.title)
     const change=element('span',b,null,'change')
@@ -1025,14 +1025,17 @@ G.UI = (() => {
       }),evolution)
       return
     }
-    const choices=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
-    if(free) element('p',panel,st.slain+' defeated · Choose one free relic')
+    const slots=3+pl.S.choices+tier.extraChoices
+    const choices=G.RunItems.roll(pl,slots,tier)
+    const boons=G.ChestBoons.offer(pl,tier,free,slots,choices.length)
+    if(free) element('p',panel,st.slain+' defeated · '+(!choices.length?'No relic fits · Choose one free boon':
+      boons.length?'Choose one free relic or boon':'Choose one free relic'))
     else {
       panel.querySelector('h2').style.color=tier.color
       const fallback=tier.maxTier!=null && choices.some(id=>G.Items.RARITIES.indexOf(G.Items.BY[id].rarity)>tier.maxTier)
-      const loot=fallback?'Starter relics exhausted · Reserve relics':tier.loot
+      const loot=!choices.length?'No relic fits · Choose a boon':fallback?'Starter relics exhausted · Reserve relics':tier.loot
       const details=element('p',panel,Math.floor(chest.dist).toLocaleString('en-US')+'m from origin · '+loot)
-      element('span',details,'Costs '+G.Chests.price()+' Soul Orbs','chest-cost')
+      element('span',details,(boons.length?'Any pick costs ':'Costs ')+G.Chests.price()+' Soul Orbs','chest-cost')
       if(tier.bonusHeal) {
         const perks='Restore '+Math.round(tier.bonusHeal*100)+'% max HP · +'+Math.round(tier.bonusXpPct*100)+'% level XP'
         const line=element('span',details,perks,'chest-perks')
@@ -1041,25 +1044,24 @@ G.UI = (() => {
     }
     buildStrip(panel,pl)
     const grid=element('div',panel,null,'grid')
-    if(!free && !choices.length) element('p',panel,'No relics available at this tier. Your Soul Orbs are safe.')
-    if(free && !choices.length) {
-      const reward=100*G.Spawner.scale(Math.hypot(pl.x,pl.y)).bossGoldMult
-      card(button(grid,null,()=>{
-        if(!panel.isConnected || G.BossEncounter.locked(st)) return
-        pl.earnGold(reward);resume()
-      }),{category:'RELIC',title:'Soul Orb Cache',before:'No relics available',after:'Take '+pl.goldPayout(reward).coins+' Soul Orbs'})
-    }
+    const claim=()=>panel.isConnected && !G.BossEncounter.locked(st) && (free || G.Chests.claim(chest,pl,st))
     for(const id of choices){
       const it=G.Items.BY[id]
       const b=button(grid,null,()=>{
-        if(!panel.isConnected || G.BossEncounter.locked(st) || !G.RunItems.canAdd(pl,it) ||
-          (!free && !G.Chests.claim(chest,pl,st))) return
+        if(!G.RunItems.canAdd(pl,it) || !claim()) return
         G.RunItems.add(pl,id)
         G.Audio.relic()
         resume()
       })
       card(b,G.LevelUp.relic(pl,it),true)
     }
+    for(const boon of boons) card(button(grid,null,()=>{
+      if(!claim()) return
+      resume()
+      boon.apply()
+      G.Audio.relic()
+      updateHud()
+    }),boon)
     button(panel,'Leave',()=>{
       if(!free) chest.cooldown=st.time+1.8
       resume()
