@@ -581,8 +581,8 @@ G.Champions = [
     "name": G.L('text.261d43a75a'),
     "title": G.L('text.94288ff706'),
     "archetype": G.L('text.9c3465964b'),
-    "flavor": G.L('text.0ca172222f'),
-    "identity": G.L('text.b3a4c442ad'),
+    "flavor": G.L('text.02b650c55c'),
+    "identity": G.L('text.f6e51e8d25'),
     "stats": {
       "hp": 128,
       "spd": 110,
@@ -592,53 +592,64 @@ G.Champions = [
       "contactLess": 0.12
     },
     "signature": {
-      "id": "kaelis-lunge",
-      "name": G.L('text.7e463d3be1'),
-      "desc": G.L('text.c1ea1b798f'),
-      "kind": "lunge",
+      "id": "kaelis-sword",
+      "name": G.L('text.70206799a0'),
+      "desc": G.L('text.bb28af5518'),
+      "kind": "sword",
       "params": {
-        "dmg": 34,
-        "cd": 0.96,
-        "range": 172,
-        "width": 44,
-        "knock": 35
+        "dmg": 32,
+        "cd": 0.88,
+        "range": 140,
+        "arc": 2.6179938779914944,
+        "knock": 42,
+        "backhand": 0.55,
+        "spinKnock": 1.6
       },
       "tiers": [
         {
-          "desc": G.L('text.fc146d79fe')
+          "desc": G.L('text.8b9eb1882f')
         },
         {
-          "desc": G.L('text.e4eaf88cb4')
+          "desc": G.L('text.38ab18f234')
         },
         {
-          "desc": G.L('text.bbc0943616')
+          "desc": G.L('text.77c054315a')
         }
       ],
       "evolution": {
-        "name": G.L('text.19e29f0c6c'),
-        "desc": G.L('text.a62eb751e5'),
+        "name": G.L('text.4dae1d494b'),
+        "desc": G.L('text.99197bcfa6'),
+        "waveRange": 360,
+        "waveWidth": 52,
+        "waveSpeed": 600,
+        "waveDamage": 0.36,
+        "wardDuration": 0.32,
+        "wardCooldown": 3,
         "drainSupport": "helio-thread",
-        "hitProtection": 0.03,
-        "returnShield": 0.18,
+        "volleyWard": 0.18,
         "blockCooldown": 21
       },
       "branches": [
         {
-          "name": G.L('text.c383d788f3'),
-          "desc": G.L('text.9dcb851601'),
-          "t": G.L('text.40e52f6e58'),
+          "name": G.L('text.f5ab35ec47'),
+          "desc": G.L('text.b6b67608b1'),
+          "t": G.L('text.08c60fcf8f'),
+          "thrustWidth": 30,
           "mods": {
-            "cd": 0.75,
-            "width": 0.7
+            "cd": 0.76,
+            "range": 1.4,
+            "arc": 0.8
           }
         },
         {
-          "name": G.L('text.0ce604d51f'),
-          "desc": G.L('text.d847f35b41'),
-          "t": G.L('text.b2cbde1ca8'),
+          "name": G.L('text.2e6aefdcf0'),
+          "desc": G.L('text.5f2562368d'),
+          "t": G.L('text.48962f63e8'),
           "mods": {
-            "width": 1.7,
-            "cd": 1.12
+            "arc": 1.45,
+            "dmg": 1.25,
+            "knock": 1.75,
+            "cd": 1.14
           }
         }
       ]
@@ -746,7 +757,7 @@ G.Champions = [
       {
         "id": "dawn-clasp",
         "name": G.L('text.3cc475db76'),
-        "desc": G.L('text.8648ae4d67'),
+        "desc": G.L('text.d38d9d2dfc'),
         "stats": {
           "area": 0.2
         }

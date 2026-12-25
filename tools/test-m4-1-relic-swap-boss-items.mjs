@@ -382,7 +382,18 @@ function fixture() {
           check(!collision(bounds(el),bounds(b)),'overlap '+el.textContent+' / '+b.textContent)
       }
     } else {
-      const chip=$('#boss-item'),rect=bounds(chip)
+      const moves=$('#moves'),chip=$('#boss-item')
+      within(moves)
+      for(const el of all('.vitals,.boss-hud,.boss-cue')) {
+        const r=bounds(el)
+        if(!r.width) continue
+        for(const b of all('#moves,#boss-item')) {
+          const a=bounds(b)
+          if(r.right>a.left && r.left<a.right) check(a.top-r.bottom>=8,'action gap '+(a.top-r.bottom))
+        }
+      }
+      if(!chip) return true
+      const rect=bounds(chip)
       within(chip)
       for(const el of all('#moves,#shop,#pause,#mute,.vitals,.boss-hud,.boss-cue,.run-points,.run-dock,.ward-stock,#depth-badge,#dev-dock,.run-notice')) {
         if(bounds(el).width) check(!collision(rect,bounds(el)),'chip overlaps '+el.className+' '+el.id)
@@ -446,7 +457,7 @@ await browser(async({evaluate:ev,send})=>{
       for(const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
       assert(await ev('G.Game.player.burst.item.key==="axis"'))
     }
-    await ev('test41.showcase()')
+    await ev('test41.showcase();G.Game.player.heldBossItem=null;G.Game.draw();test41.layout();test41.showcase()')
     await shot('held')
     if(device==='desktop') {
       await send('Input.dispatchKeyEvent',{type:'keyDown',code:'KeyE',key:'e'})

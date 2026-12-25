@@ -76,7 +76,7 @@ G.Signatures = (() => {
           if(!f.path.some((q,j)=>j && G.Combat.segment(f.path[j-1],q,e,f.width))) continue
         } else if(!inside(f,e,f.a,f.m)) continue
         if(f.kind==='vine') control(e,'root',.42)
-        else hit(p,e,f.m,f.kind==='light'?.19:.48)
+        else hit(p,e,f.m,.48)
       }
     }
   }
@@ -144,7 +144,7 @@ G.Signatures = (() => {
     u.flare={x,y,radius,life:.7}
     G.Audio.cast(m,'ult')
     weapon().ring(x,y-14,8,radius,tint,.6,5)
-    if(m.kind==='lunge') p.invuln=Math.max(p.invuln,2)
+    if(m.kind==='sword') p.invuln=Math.max(p.invuln,2)
     if(m.kind==='breath') {
       for(let i=0;i<hits;i++) {
         const q=within(center,i*Math.PI*2/hits,53)
@@ -224,6 +224,7 @@ G.Signatures = (() => {
     p.steering=dx||dy?Math.atan2(dy,dx):null
     p.guardTime=Math.max(0,p.guardTime-dt)
     p.sunShield=Math.max(0,p.sunShield-dt)
+    p.wardCooldown=Math.max(0,p.wardCooldown-dt)
     if(p.creature.signature.kind!=='channel' || p.guardTime || p.steering==null ||
        p.snag || p.rush || !nearest(p,72)) return
     const distance=reach(p,p.steering,96)
@@ -244,8 +245,17 @@ G.Signatures = (() => {
     const evo=m.def.evolution
     if(evo.drainSupport && p.moves.some(s=>s.ascended && s.id===evo.drainSupport)) return evo
   }
+  // All strokes and piercing hits share one timer. A consumed ward cannot
+  // refresh on a second victim or the returning cut of the same combo.
+  function ward(p) {
+    if(p.wardCooldown>0) return
+    const evo=p.signature.def.evolution
+    p.wardCooldown=evo.wardCooldown
+    p.sunShield=drainPair(p)?.volleyWard ?? evo.wardDuration
+    weapon().ring(p.x,p.y-24,16,48,'#ffe697',p.sunShield,4)
+  }
   function block(p) {
-    if(p.creature.signature?.kind!=='lunge') return false
+    if(p.creature.signature?.kind!=='sword') return false
     if(p.sunShield) {
       p.sunShield=0
       p.invuln=.12
@@ -259,20 +269,20 @@ G.Signatures = (() => {
     G.Audio.cue('block')
     return true
   }
+  function swordAim(p,m) {
+    // Count a large foe whose near edge is already inside the blade's reach.
+    const target=G.Projectiles.nearest(near(p,m.waveRange??m.range),p.x,p.y,Infinity)
+    return target?angle(p,target):p.steering??(Math.PI/2-p.anim.dir*Math.PI/4)
+  }
   function start(p,m) {
+    // Animate the weapon independently so both feet keep their walk/idle cycle.
+    if(m.kind==='sword') return {m,time:0,ticks:0}
     const target=m.kind==='breath'?near(p,m.range)[0]:nearest(p,m.range)
     if(!target) return
     const a=m.kind==='breath'?breathAim(p,m):angle(p,target)
     if(m.kind==='longbow' && m.evolved) m={...m,drain:1}
-    const cast={m:G.Combat.activation(m),a,aim:a,target,x:p.x,y:p.y,time:0,ticks:0,hit:new Set()}
-    if(m.kind==='lunge') {
-      if(p.snag) return
-      cast.length=reach(p,a,Math.min(m.range,dist(p,target)+52))
-      if(cast.length<8) return
-      p.rush=null
-      cast.path=[{x:p.x,y:p.y},within(p,a,cast.length)]
-    }
-    if(m.lvl===3 && (m.kind==='longbow' || m.kind==='lunge')) cast.number=++p.strikes
+    const cast={m:G.Combat.activation(m),a,aim:a,target,time:0,ticks:0,hit:new Set()}
+    if(m.lvl===3 && m.kind==='longbow') cast.number=++p.strikes
     if(!p.anim.busy()) p.anim.play('Attack')
     G.Audio.cast(m)
     return cast
@@ -292,53 +302,35 @@ G.Signatures = (() => {
       hit(p,e,m)
     }
   }
-  function lunge(p,s,hit) {
-    if(s.time<.1) return false
-    const {path,m}=s
-    const hitsBefore=s.hit.size
-    // Retrace each leg to the original guard point, including around obstacles.
-    const progress=(s.time-.1)/.18
-    if(!s.returning) {
-      const i=path.length-2,from=path[i],tip=path[i+1]
-      s.leg=from
-      const u=Math.min(1,progress-i)
-      const q={x:G.U.lerp(from.x,tip.x,u),y:G.U.lerp(from.y,tip.y,u)}
-      for(const e of G.EnemyMgr.list) {
-        if(e.dead || e.submerged || s.hit.has(e) || !G.Combat.segment(p,q,e,m.width)) continue
-        s.hit.add(e)
-        hit(p,e,m)
+  function swordWave(p,m,a) {
+    const speed=m.def.evolution.waveSpeed
+    G.Projectiles.spawn({m:{...m,dmg:m.waveDamage,knock:0},x:p.x,y:p.y,
+      vx:speed*Math.cos(a),vy:speed*Math.sin(a),r:m.waveWidth/2,life:m.waveRange/speed,
+      hits:new Set(),pierce:Number.MAX_SAFE_INTEGER})
+    G.Audio.cast(m,'radiantWave')
+  }
+  function sword(p,s,hit) {
+    const {m}=s,count=m.lvl>=2?2:1
+    // Sample the current player position and nearest target at each impact.
+    // The cast owns only the blade's clock and bearing, never the player's feet.
+    const beat=.22
+    while(s.ticks<count && s.time>=beat*s.ticks) {
+      const reverse=s.ticks===1,spin=m.lvl===3 && ++p.strikes%3===0
+      const a=s.a=swordAim(p,m)
+      if(p.steering==null) p.anim.dir=G.Sprites.dirFromAngle(a)
+      s.swing={reverse,spin,at:beat*s.ticks}
+      s.ticks++
+      G.Audio.cast(m,spin?'sunwheel':reverse?'backhand':'cast')
+      const cut={...m,range:m.sweepRange,knock:m.knock*(spin?m.spinKnock:1)}
+      const tip=!spin && m.thrustWidth && within(p,a,m.range)
+      for(const e of near(p,tip?m.range:cut.range)) {
+        if(spin || inside(p,e,a,cut) || (tip && G.Combat.segment(p,tip,e,m.thrustWidth)))
+          hit(p,e,cut,reverse && !spin?m.backhand:1)
       }
-      p.x=q.x;p.y=q.y
-      if(u===1) {
-        if(m.lvl>=2) trail(p,'light',.95,{path:[from,tip],m:{...m,knock:0},width:m.width})
-        const next=m.evolved && !i && G.Projectiles.nearest(G.EnemyMgr.list,p.x,p.y,m.range,s.hit)
-        if(next && reach(p,angle(p,next),dist(p,next))>=dist(p,next)) {
-          s.a=angle(p,next)
-          path.push({x:next.x,y:next.y})
-        } else {
-          s.returning=true
-          if(s.number%3===0) burst(p,m,hit,p,102,m.dmg*.85,'#fff2a4')
-        }
-      }
-    } else {
-      const pos=Math.max(0,2*(path.length-1)-progress)
-      const i=Math.floor(pos),from=path[i],to=path[i+1]
-      s.leg=from
-      s.a=angle(from,to)
-      p.x=G.U.lerp(from.x,to.x,pos-i)
-      p.y=G.U.lerp(from.y,to.y,pos-i)
-      if(pos===0) {
-        if(m.evolved && path.length>2) {
-          p.sunShield=drainPair(p)?.returnShield ?? .2
-          weapon().ring(p.x,p.y-24,16,48,'#ffe697',p.sunShield,4)
-        }
-        return true
-      }
+      if(m.evolved) swordWave(p,m,a)
     }
-    // Evolved lunges refresh protection only on frames that hit a new foe.
-    if(!m.evolved || s.hit.size>hitsBefore)
-      p.invuln=Math.max(p.invuln,drainPair(p)?.hitProtection ?? .06)
-    return false
+    s.swing.progress=(s.time-s.swing.at)/beat
+    return s.time>=beat*count
   }
   function channel(p,s,hit) {
     const {m,target}=s
@@ -365,7 +357,6 @@ G.Signatures = (() => {
     ultimate(p,m,dt,hit)
     if(m.kind==='scythe') harvest(p,m,dt,hit)
     spell.t-=attackDt
-    if(m.kind==='lunge' && G.Game.st.puzzle) return
     if(!p.cast) {
       if(spell.t>0) return
       p.cast=start(p,m)
@@ -377,7 +368,7 @@ G.Signatures = (() => {
     m=s.m
     s.time+=attackDt*m.def.params.cd/m.cd
     if(m.kind==='channel') s.a=angle(p,s.target)
-    p.anim.dir=G.Sprites.dirFromAngle(s.a)
+    if(m.kind!=='sword') p.anim.dir=G.Sprites.dirFromAngle(s.a)
     switch(m.kind) {
       case 'longbow': {
         if(s.time<.12) return
@@ -397,8 +388,8 @@ G.Signatures = (() => {
         }
         if(s.time<.62) return
         break
-      case 'lunge':
-        if(!lunge(p,s,hit)) return
+      case 'sword':
+        if(!sword(p,s,hit)) return
         break
       case 'channel':
         if(channel(p,s,hit)) return
@@ -409,5 +400,5 @@ G.Signatures = (() => {
     }
     p.cast=null
   }
-  return {tick,step,block,drainPair,onKill,arrowHit,breathAim,charge,ultCost,ultStats}
+  return {tick,step,block,ward,drainPair,onKill,arrowHit,breathAim,charge,ultCost,ultStats}
 })()

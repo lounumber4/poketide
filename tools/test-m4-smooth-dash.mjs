@@ -216,10 +216,11 @@ console.log('PASS Shoals speed, attack drag, wading, solid walls and crowd separ
   assert(p.rush)
   p.signature.t=0
   frames(1)
-  assert(!p.rush && p.cast.m.kind==='lunge')
-  m.t=p.rushReady=0
+  assert(p.rush && p.cast.m.kind==='sword')
+  const charge=p.rush
   frames(3)
-  assert(!p.rush && m.t===0)
+  assert.equal(p.rush,charge)
+  assert(m.t>0)
 }
 {
   const {p}=run()
@@ -238,4 +239,4 @@ console.log('PASS Shoals speed, attack drag, wading, solid walls and crowd separ
   frames(2)
   assert(!game.player.rush && !game.player.rushReady && game.player.x===0)
 }
-console.log('PASS independent cooldowns, protection gaps, puzzles, lunge, death, restart and plane change')
+console.log('PASS independent cooldowns, protection gaps, puzzles, sword during dash, death, restart and plane change')

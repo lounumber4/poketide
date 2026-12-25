@@ -234,7 +234,8 @@ export function load(){
     check(icons.includes(u.icon),'icon')
     check(text(u.unit)&&positive(u.base)&&u.grow>=1&&int(u.max,1,100),'unit / price / max')
   })
-  const shapes={longbow:['size','speed'],breath:['arc','burn'],scythe:['arc','drain'],lunge:['width'],channel:['slow']}
+  const shapes={longbow:['size','speed'],breath:['arc','burn'],scythe:['arc','drain'],
+    sword:['arc','knock','backhand','spinKnock'],channel:['slow']}
   rows('champions',champions,(c,check)=>{
     check(int(c.dex,1000,2147483647)&&!creatures.some(x=>x.dex===c.dex),'reserved champion ID')
     check(slug(c.slug)&&[c.title,c.flavor,c.archetype,c.identity].every(text),'profile')
@@ -246,6 +247,11 @@ export function load(){
     check(['cd','dmg','range',...shapes[m.kind]].every(k=>positive(m.params[k])),'signature parameters')
     check(m.tiers?.length===3 && m.tiers.every(t=>text(t.desc)),'milestones')
     check([m.evolution,c.ultimate].every(a=>text(a?.name)&&text(a.desc)),'evolution and ultimate')
+    if(m.kind==='sword') {
+      check(positive(m.branches[0].thrustWidth),'thrust width')
+      check(['waveRange','waveWidth','waveSpeed','waveDamage','wardDuration','wardCooldown','volleyWard','blockCooldown']
+        .every(k=>positive(m.evolution[k])) && spells.some(s=>s.id===m.evolution.drainSupport),'sword evolution')
+    }
     check(m.branches?.length===2 && m.branches.every(b=>text(b.name)&&text(b.desc)&&text(b.t)&&
       Object.entries(b.mods).every(([k,v])=>positive(m.params[k])&&positive(v)) &&
       Object.keys(b.mods).length>=2),'branch modifiers')

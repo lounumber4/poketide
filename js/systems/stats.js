@@ -61,6 +61,19 @@ G.Stats = (() => {
     if (m.width) e.width *= S.area;
     if (m.size) e.size *= Math.sqrt(S.area);
     if (m.range) e.range *= S.range;
+    if (m.kind === 'sword') {
+      e.arc = Math.min(2 * Math.PI, m.arc * S.area);
+      e.range *= S.area;
+      // Keen Edge extends only the central blade. Keep the fan and spin at base reach.
+      e.sweepRange = e.range / (m.branch?.mods.range ?? 1);
+      if (m.branch?.thrustWidth) e.thrustWidth = m.branch.thrustWidth * S.area;
+      if (m.evolved) {
+        const evo = m.def.evolution;
+        e.waveRange = evo.waveRange * S.range;
+        e.waveWidth = evo.waveWidth * S.area;
+        e.waveDamage = e.dmg * evo.waveDamage;
+      }
+    }
     if (m.life) e.life *= S.range;
     if (m.knock) e.knock *= S.knock;
     if (m.rate) e.rate /= S.atkSpd;

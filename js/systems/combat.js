@@ -42,6 +42,7 @@ G.Combat = (() => {
     const move=(e.guard || e.bark) && shot && !shot.orb?{...m,from:Math.atan2(-shot.vy,-shot.vx)}:m
     const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,move,crit)
     if(pl.burst) G.BossItems.onHit(pl,e,dealt,shot)
+    if(m.kind==='sword' && m.evolved && !m.ultHits && dealt>0) G.Signatures.ward(pl)
     if(m.drain) {
       const scale=e.boss ? (G.Signatures.drainPair(pl)?.bossDrain ?? 1) : 1
       const falloff=m.drainHits && ++m.drainHits.count>2 ? .35 : 1
@@ -211,7 +212,7 @@ G.Combat = (() => {
         G.Signatures.tick(pl,spell,m,dt,hit,attackDt)
         continue
       }
-      if(m.kind==='dash' && (G.Game.st.puzzle || pl.cast?.m.kind==='lunge')) continue
+      if(m.kind==='dash' && G.Game.st.puzzle) continue
       if(m.kind==='orbit') {
         if(spell.version!==m){
           G.Projectiles.clearOrbs(pl,m.id)
@@ -235,7 +236,7 @@ G.Combat = (() => {
         if(!dash || spell.t<dash.spell.t) dash={spell,m,target}
       } else cast(pl,spell,m,target)
     }
-    if(dash && !dash.target.dead && pl.cast?.m.kind!=='lunge') cast(pl,dash.spell,dash.m,dash.target)
+    if(dash && !dash.target.dead) cast(pl,dash.spell,dash.m,dash.target)
     tickFields(pl,dt,attackDt)
     G.Projectiles.update(dt,pl,G.EnemyMgr.list,attackDt)
     const shots=G.Projectiles.all()
@@ -311,6 +312,7 @@ G.Combat = (() => {
     for(const p of G.Projectiles.all()) {
       if(!p.friendly || main(p.m)!==primary) continue
       if(p.m.kind==='longbow') { G.SignatureArt.arrow(c,p); continue }
+      if(p.m.kind==='sword') { G.SignatureArt.wave(c,p); continue }
       if(p.spectral) { G.SignatureArt.spectral(c,p); continue }
       const key=p.m.type
       G.VFX.draw(c,({w:'star',u:'drop',b:'shadow',r:'fire',g:'leaf',c:'shard'})[key],key,p.x,p.y-14,

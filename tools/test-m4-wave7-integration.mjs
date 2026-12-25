@@ -44,7 +44,7 @@ for(const {path,sha256} of records) {
 }
 for(const [pattern,n] of [[/^art-raw\/.*\.png$/,232],[/\.prompt\.txt$/,232],[/\/portrait\.png$/,232],
   [/\/(Idle|Walk|Attack|Hurt|Faint)\.png$/,1160]]) assert.equal(records.filter(r=>pattern.test(r.path)).length,n)
-const base='f77c746c07ff463ef9633fef03e20c9a03f3a39e'
+const base='8dd52b8b33b80da6073ac7540a38510d62fe43d6'
 const protectedPaths=['README.md','LICENSE','NOTICE','CREDITS.md','THIRD_PARTY','assets/fonts']
 const git=(...args)=>execFileSync('git',['--no-optional-locks',...args,'--',...protectedPaths],{encoding:'utf8',windowsHide:true})
 const protectedFiles=git('ls-tree','-r','--name-only',base).trim().split('\n')
@@ -63,7 +63,7 @@ assert.equal(G.Realm.threshold,10)
 assert.equal(G.Realm.label,'Lv. 11+')
 assert(!G.Realm.isWilderness(10) && G.Realm.isWilderness(11) && G.MiniBoss.cap(10)===3)
 for(let i=0;i<5;i++) {
-  const {p,st}=start(i,1,0,0) // avoid the lunge champion’s independent block
+  const {p,st}=start(i,1,0,0) // avoid Kaelis's independent block
   const id=st.plane.color,key=id.toLowerCase()
   st.wardStock[id]=1
   assert(G.Wilderness.use(id))
@@ -212,6 +212,12 @@ function fixture() {
       }
       show()
       check(all('.choice[data-category=BRANCH]').length===2 && !m.branch,'fork preview')
+      if(m.kind==='sword') {
+        const [keen,great]=all('.choice[data-category=BRANCH] .change')
+        check(m.id==='kaelis-sword' && keen.textContent.includes('Thrust reach') &&
+          great.textContent.includes('Knockback') && [keen,great].every(c=>c.textContent.includes('Arc')),
+          'sword trade-offs')
+      }
       $('.choice[aria-keyshortcuts="2"]').click()
       check(m.branch===choices[1].branch,'wrong specialization')
       rank(6)

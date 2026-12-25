@@ -166,6 +166,8 @@ The built-in Codex image generator produced one transparent pose per champion. E
 |1004|[Kaelis Dawnmane](kaelis.png)|[Catfolk Paladin](kaelis.prompt.txt)|[Portrait and strips](../assets/creatures/1004/)|
 |1005|[Ilyrien Starweaver](ilyrien.png)|[Wizard](ilyrien.prompt.txt)|[Portrait and strips](../assets/creatures/1005/)|
 
+Kaelis's Dawnblade update used one image edit of her original pose. The broad blade and winged guard stay distinct beside the shield at game size. The first result kept the existing 56 px cells, foot anchor and flare point. Rebuild her portrait and strips with `python -B tools/process-sprite.py --champions --dex 1004`.
+
 ## Wave 8 · Colorless complete
 
 On 22 December 2026 I finished the five standalone Colorless creatures. The [roster](../docs/art/m2-wave8-colorless.png) shows the final group. The [tracker](batch-status.json) now covers 114 bespoke creatures and zero placeholders. The [manifest](manifest.json) records ten requests to the built-in image_gen tool. Five returned an image, one per creature. I accepted all five without a quality retry. Each name links to the original PNG and each title to its exact prompt.

@@ -214,10 +214,8 @@ G.Game = (() => {
     c.imageSmoothingEnabled=false
     const [dx,dy]=G.FX.offset()
     const tremor=G.BossEffects.tremor(st)
-    // Keep the camera at the guard point during a returning spear strike.
-    const focus=pl.cast?.m.kind==='lunge'?pl.cast:pl
-    const x=Math.round(focus.x-w/2+(st.panX||0)+dx+tremor*Math.sin(st.time*42))
-    const y=Math.round(focus.y-h/2+(st.panY||0)+dy+tremor*Math.cos(st.time*36))
+    const x=Math.round(pl.x-w/2+(st.panX||0)+dx+tremor*Math.sin(st.time*42))
+    const y=Math.round(pl.y-h/2+(st.panY||0)+dy+tremor*Math.cos(st.time*36))
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
     G.Plains.light(c,st,pl,x,y,w,h)

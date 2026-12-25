@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="b806a31e84841291"
+self.contentVersion="40eaae64700b3183"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1528,14 +1528,14 @@ self.gameFiles=[
   "js/core/sprites.js?v=m2p6a",
   "js/core/util.js",
   "js/data/bosses.js",
-  "js/data/champions.js?v=m2polish3",
+  "js/data/champions.js?v=m41",
   "js/data/changelog.js",
   "js/data/creatures.js",
   "js/data/enemies.js?v=m2p6a",
   "js/data/evolutions.js",
   "js/data/guilds.js",
   "js/data/items.js",
-  "js/data/lang-en-content.js?v=m2polish3",
+  "js/data/lang-en-content.js?v=m41",
   "js/data/lang-en.js",
   "js/data/moves.js?v=m2polish3",
   "js/data/region-dex.js",
@@ -1556,7 +1556,7 @@ self.gameFiles=[
   "js/game.js?v=m41",
   "js/hazards/art.js?v=m2polish2",
   "js/main.js?v=m41",
-  "js/move-tree.js?v=m2polish3",
+  "js/move-tree.js?v=m41",
   "js/records-ui.js",
   "js/run-ui.js?v=m41",
   "js/systems/bog.js?v=m4",
@@ -1588,7 +1588,7 @@ self.gameFiles=[
   "js/systems/run-items.js?v=m41",
   "js/systems/sanctum.js",
   "js/systems/shoals.js?v=m41",
-  "js/systems/signature-art.js?v=m2p4",
+  "js/systems/signature-art.js?v=m41",
   "js/systems/signatures.js?v=m41",
   "js/systems/solar.js?v=m4",
   "js/systems/spawner.js?v=m41",

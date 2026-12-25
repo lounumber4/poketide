@@ -786,10 +786,11 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 }
 
 /* Leave the lower corners available for drag steering. Only buttons capture taps. */
-.run-actions{
- position:absolute;top:calc(100% + 10px);left:max(1vw,8px,env(safe-area-inset-left));display:flex;
- gap:9px;max-width:calc(100% - 22px);align-items:stretch
-}
+/* A full row follows the tallest card, including its bank and build lines.
+   Keep the inner bounds tight so the compass can still use the other edge. */
+#hud{flex-wrap:wrap;row-gap:16px}
+#hud .action-row{order:2;flex-basis:100%;padding-left:max(0px,8px - 1vw,env(safe-area-inset-left) - 1vw)}
+.run-actions{display:flex;gap:9px;width:fit-content;max-width:100%;align-items:stretch}
 #hud #moves{display:flex;align-items:center;gap:8px;padding:9px 13px;font:700 1.1rem Pixel;color:var(--light);margin:0}
 #hud #boss-item{
  position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:2px 8px;text-align:left;
@@ -812,7 +813,7 @@ body:has(#dev-panel:not([hidden])) #boss-item{display:none}
  #boss-item span,#boss-item kbd{font-size:.68rem}
 }
 @media(max-width:580px){
- #hud:has(#boss-item) .run-points{top:calc(100% + 68px);font-size:.68rem}
+ #hud:has(#boss-item) .run-points{top:calc(100% + 8px);bottom:auto;font-size:.68rem}
  #hud:has(#boss-item) #moves{padding-inline:8px}
 }
 #moves kbd{color:var(--gold);font:700 .8rem Text;border:1px solid #816445;border-radius:3px;padding:0 4px}
@@ -834,10 +835,12 @@ body:has(#dev-panel:not([hidden])) #boss-item{display:none}
 .ult-meter i::after{width:var(--charge);background:linear-gradient(#ffe5a1,#f7a441)}
 .effect-toast{bottom:175px}
 @media(max-width:1130px) and (min-height:521px){
- #hud:has(.boss-hud) .run-actions{top:calc(100% + 102px)}
+ #hud .boss-hud{position:relative;inset:auto;transform:none;order:1;margin-inline:auto}
+ #hud:has(.boss-cue:not(:empty)) .action-row{margin-top:26px}
 }
 @media(max-width:580px){
- #hud:has(.boss-hud) .run-actions{top:calc(100% + 60px)}
+ #hud{row-gap:11px}
+ #hud:has(.boss-cue:not(:empty)) .action-row{margin-top:0}
 }
 @media(max-width:1199px),(max-height:520px){
  .run-dock{font-size:.83rem;width:min(370px,73vw);padding:7px 12px 9px}
@@ -855,7 +858,7 @@ body:has(#dev-panel:not([hidden])) #boss-item{display:none}
  .controls output{width:34px}
 }
 @media(max-height:520px){
- #hud:has(#boss-item) .run-actions{align-items:flex-start;flex-direction:column;gap:6px}
+ #hud:has(#boss-item) .run-actions{align-items:flex-start;flex-direction:column;gap:9px;max-width:27vw}
  #hud:has(#boss-item) #moves{font-size:.95rem;min-height:36px;padding:5px 9px}
  .run-dock{width:32vw;font-size:.72rem;bottom:8px}
  .run-dock>div{grid-template-columns:7em 1fr}
@@ -1089,7 +1092,7 @@ main.levelup{padding:14px 3vw;grid-template-rows:minmax(0,1fr);background:#08061
  font:700 1rem Pixel;padding:4px 12px;border-radius:18px;background:#100d19e8}
 @media(max-width:1199px){.run-points{bottom:80px}}
 @media(max-width:740px),(max-height:520px){
- .run-points{position:absolute;top:calc(100% + 14px);bottom:auto;right:6px;left:auto;transform:none;font-size:.79rem}
+ .run-points{position:absolute;top:auto;bottom:16px;right:6px;left:auto;transform:none;font-size:.79rem}
  #hud:has(.boss-hud) .run-points{display:none}
 }
 .ward-stock{display:flex;position:fixed;bottom:max(20px,env(safe-area-inset-bottom));left:14px;gap:4px}

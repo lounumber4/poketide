@@ -246,7 +246,7 @@ G.Chests = (() => {
     }
     pingUntil=0
     if(ch.sealed) {
-      if(!moving && pl.cast?.m.kind!=='lunge') G.Wilderness.open(ch,pl,st)
+      if(!moving) G.Wilderness.open(ch,pl,st)
       return
     }
     G.FX.sparks(ch.x,ch.y-18,ch.tier.color,22,260)

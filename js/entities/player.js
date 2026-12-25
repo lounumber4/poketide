@@ -16,7 +16,7 @@ G.Player = class {
     this.rushReady=0
     this.drainWindow=[]
     this.bumpTime=0
-    this.guardTime=this.sunShield=this.souls=0
+    this.guardTime=this.sunShield=this.wardCooldown=this.souls=0
     this.chain=G.EVOLUTIONS[dex]??[dex]
     this.form(dex)
     this.moves=[G.Moves.instance(this.creature.starterSpell)]
@@ -224,7 +224,7 @@ G.Player = class {
     const x=this.x,y=this.y
     if(this.creature.signature) G.Signatures.step(this,dt,dx,dy)
     this.bumpTime=Math.max(0,this.bumpTime-dt)
-    if(G.Game.st.puzzle || this.cast?.m.kind==='lunge') this.rush=null
+    if(G.Game.st.puzzle) this.rush=null
     else if(this.rush) G.Combat.stepRush(this,dt,slow,vx,vy)
     else {
       const speed=Math.min(slow,G.Environment.speed(this))
