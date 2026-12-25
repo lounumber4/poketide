@@ -103,8 +103,17 @@ await browser(async({send,evaluate:ev,wait,api})=>{
     })()`)
     assert.deepEqual(await record(depth-1),[true,null,depth-1,false])
     if(i===1) {
-      // Move across the first boundary in one actual simulation step.
+      // Flush the preceding depth edit so writes during the demo are attributable.
+      assert(await ev('G.Auth.syncNow()'))
+      const before=puts()
       await click('#plains')
+      await screen('demo')
+      await wait(850)
+      assert.equal(puts(),before)
+      assert.equal((await load()).owned.length,0)
+      await click('#demo-skip')
+      await screen('run')
+      // Move across the first boundary in one actual simulation step.
       assert(await ev(`(()=>{
         const {player,st}=G.Game
         st.spawn=60

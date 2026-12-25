@@ -5,7 +5,11 @@ G.Eco = (() => {
     ['Rise anew','ascensions',1,120],['Break the siege','bossesTotal',1,200],
     ['Collector','orbsOpened',10,250],['Reckoning','wins',1,500]
   ]
-  function count(stat,n=1) { s.stats[stat]=(s.stats[stat]||0)+n }
+  function count(stat,n=1) {
+    // Status procs (burn, slow) count on impact, even against a dummy.
+    if(G.Game?.st?.demo) return
+    s.stats[stat]=(s.stats[stat]||0)+n
+  }
   function spend(price,apply) {
     if(s.shards<price) return false
     s.shards-=price

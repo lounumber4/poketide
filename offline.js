@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="75a177910d345efd"
+self.contentVersion="53efc48b5cadba7e"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1718,7 +1718,7 @@ self.gameFiles=[
   "assets/vfx/strong.png",
   "assets/vfx/zap-light.png",
   "assets/vfx/zap.png",
-  "css/game.css?v=m42",
+  "css/game.css?v=m43",
   "favicon.ico",
   "index.html",
   "js/core/audio.js?v=m42",
@@ -1749,6 +1749,7 @@ self.gameFiles=[
   "js/data/types.js",
   "js/data/upgrades.js",
   "js/data/vfx-sheets.js",
+  "js/demo-ui.js?v=m43",
   "js/dev-panel.js?v=m42",
   "js/entities/enemy.js?v=m42",
   "js/entities/fx-sheets.js",
@@ -1757,10 +1758,11 @@ self.gameFiles=[
   "js/entities/player.js?v=m42",
   "js/entities/projectile.js?v=m41",
   "js/entities/vfx.js",
-  "js/game.js?v=m42",
+  "js/game.js?v=m43",
   "js/hazards/art.js?v=m2polish2",
-  "js/main.js?v=m42",
+  "js/main.js?v=m43",
   "js/move-tree.js?v=m41",
+  "js/plane-demo.js?v=m43",
   "js/records-ui.js",
   "js/run-ui.js?v=m41",
   "js/systems/bog.js?v=m4",
@@ -1781,7 +1783,7 @@ self.gameFiles=[
   "js/systems/chests.js?v=m41",
   "js/systems/combat.js?v=m41",
   "js/systems/duel-art.js?v=m42",
-  "js/systems/economy.js",
+  "js/systems/economy.js?v=m43",
   "js/systems/enemy-mechanics.js?v=m4",
   "js/systems/environment.js?v=m41",
   "js/systems/fen.js?v=m42",

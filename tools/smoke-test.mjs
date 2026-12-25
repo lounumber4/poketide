@@ -260,9 +260,11 @@ async function test({send,evaluate:ev,wait,origin}) {
       await fit()
       assert(await ev(`['plains','island','swamp','mountain','forest'].every(id=>document.getElementById(id)?.tagName==='BUTTON')`))
     }
-    // Reuse the combat replay seed for each first-partner run.
-    await ev('let seed=317;Math.random=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296')
     await click('#plains')
+    await screen('demo')
+    // Seed the actual run after the disposable rehearsal.
+    await ev('let seed=317;Math.random=()=>(seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296')
+    await click('#demo-skip')
     await screen('run')
     assert.deepEqual(await ev('mixerLevels()'),[75,45])
     const [name,actual]=await ev('[G.Game.player.creature.name,G.Game.player.creature.colors[0]]')
