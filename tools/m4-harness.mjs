@@ -2,9 +2,12 @@
 import {readFileSync} from 'node:fs'
 import {compileFunction} from 'node:vm'
 
-export function harness() {
-  const G={},math=Object.create(Math),read=f=>readFileSync(f,'utf8')
-  const doc={documentElement:{lang:'en'},querySelector:()=>({getContext:()=>({})}),querySelectorAll:()=>[]}
+export function harness(read=f=>readFileSync(f,'utf8')) {
+  const G={},math=Object.create(Math)
+  // No open dialogs or dev panel in a headless run. A truthy placeholder
+  // for those selectors would block actual boss-item activations.
+  const field={getContext:()=>({})}
+  const doc={documentElement:{lang:'en'},querySelector:s=>s==='#field'?field:null,querySelectorAll:()=>[]}
   let seed=1
   math.random=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+)/g)) {
@@ -13,6 +16,7 @@ export function harness() {
   }
   const game=G.Game
   G.UI={
+    screen:'run',
     resume(){game.active=true},
     level(){G.LevelUp.offer(game.player)[0].apply()},
     shop(free,ch){

@@ -241,6 +241,7 @@ export function load(){
     check(slug(c.slug)&&[c.title,c.flavor,c.archetype,c.identity].every(text),'profile')
     check(c.colors.length===1&&ids.slice(0,5).includes(c.colors[0]),'mono color')
     check(['hp','spd','atk'].every(k=>positive(c.stats[k])),'stats')
+    if(c.stats.hpGrowthLevels!=null) check(Number.isSafeInteger(c.stats.hpGrowthLevels) && c.stats.hpGrowthLevels>0,'HP growth levels')
     check(Object.entries(c.bonuses).every(([k,v])=>['range','contactLess','dmg'].includes(k)&&positive(v)),'bonuses')
     const m=c.signature
     check(slug(m.id)&&text(m.name)&&text(m.desc)&&Object.hasOwn(shapes,m.kind),'signature')

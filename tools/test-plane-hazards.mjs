@@ -96,7 +96,7 @@ function scenarios() {
 
     let p=start()
     const speed=p.creature.spd*p.S.spd*1.68
-    close(speed,154.56)
+    close(speed,168) // Rhogar remains the slowest starter at 100 base speed.
     for(const [key,length,factor] of [['g',39,.28],['b',27,.65]]) {
       p=start()
       p.chill=2

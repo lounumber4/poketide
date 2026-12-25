@@ -11,7 +11,7 @@ assert.doesNotMatch(JSON.stringify(hero),stale)
 for(const f of ['js/move-tree.js','js/systems/levelup.js','js/systems/signatures.js','js/main.js'])
   assert.doesNotMatch(readFileSync(f,'utf8'),stale)
 assert.deepEqual([hero.slug,hero.signature.id,hero.signature.kind,hero.hp,hero.spd,hero.atk],
-  ['kaelis','kaelis-sword','sword',128,110,1.12])
+  ['kaelis','kaelis-sword','sword',116,110,0.85])
 
 const dt=1/60
 const close=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' ≠ '+b)
@@ -157,7 +157,7 @@ console.log('PASS Dawn Clasp | wider fan, longer reach, larger spin and wider pi
   p.ultimate.charge=1
   frames(p,1)
   assert.equal(p.ultimate.name,'Daybreak Aegis')
-  assert(damage(target)>0 && p.ultimate.flare && p.invuln===2 && !p.hurt(10))
+  assert(damage(target)>0 && p.ultimate.flare && p.invuln===0.6 && !p.hurt(10))
 }
 for(const volley of [false,true]) {
   const p=build(3,null,true)

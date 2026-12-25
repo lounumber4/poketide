@@ -61,6 +61,7 @@ G.Stats = (() => {
     if (m.width) e.width *= S.area;
     if (m.size) e.size *= Math.sqrt(S.area);
     if (m.range) e.range *= S.range;
+    if (m.kind === 'longbow' && m.evolved) e.drain = 0.25;
     if (m.kind === 'sword') {
       e.arc = Math.min(2 * Math.PI, m.arc * S.area);
       e.range *= S.area;

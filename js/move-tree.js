@@ -52,7 +52,7 @@ G.MoveTree=(()=>{
       add('Wisps',p.wisps.length+' / 6')
       if(m.lvl===3) add('Soul nova',n(damage*.8)+' · R182')
     }
-    const drain=m.kind==='longbow' && m.evolved?1:m.drain
+    const {drain}=m
     if(drain) {
       const amount=drain*Math.sqrt(p.atk)*p.healFactor()
       add('Drain',n(amount)+' HP · 35% after hit 2')

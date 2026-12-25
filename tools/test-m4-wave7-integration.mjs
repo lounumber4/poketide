@@ -90,6 +90,27 @@ for(let i=0;i<5;i++) {
 }
 console.log('PASS Veilbound, enemy-only roster, Depth 10/11 boundary, five wards, sink and cast rates')
 
+for(let hero=0;hero<5;hero++) {
+  const {p}=start(0,.5,hero,0)
+  const initial=p.maxHp,limit=p.creature.slug==='vhalrik'?11:8
+  while(p.level<14) {
+    p.levelUp()
+    assert.equal(p.maxHp,initial+16*Math.min(limit,p.level-1))
+  }
+}
+{
+  const {p,st}=start(0,.5,0,0)
+  const m=p.signature
+  while(m.lvl<3) assert(G.Moves.levelUp(m))
+  assert(G.RunItems.add(p,p.creature.relics[0].id))
+  assert(!G.Stats.moveFor(p,m).drain)
+  st.bossChests=2
+  st.rewards.push('boss')
+  assert(G.LevelUp.evolution(p,st).apply())
+  assert.equal(G.Stats.moveFor(p,m).drain,.25)
+}
+console.log('PASS five champion HP growth caps and evolved bow drain')
+
 function fixture() {
   const {Game:g,UI,LevelUp:L,Moves:M,Regions,Chests,EnemyMgr,Sprites}=G
   const $=q=>document.querySelector(q)

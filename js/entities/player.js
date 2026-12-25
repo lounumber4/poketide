@@ -75,7 +75,8 @@ G.Player = class {
     this.luck=s.luck
     // The original forms gain HP on ascension. The five signatures instead
     // grow steadily through the first two boss cycles.
-    const growth=this.creature.signature?Math.min(8,this.level-1)*16:0
+    const growthLevels=this.creature.hpGrowthLevels??8
+    const growth=this.creature.signature?Math.min(growthLevels,this.level-1)*16:0
     const max=Math.round((this.creature.hp+s.hp+growth)*s.hpPct)
     if(!this.maxHp || this.hp>0) this.hp=G.U.clamp(this.hp+max-this.maxHp,1,max)
     this.maxHp=max

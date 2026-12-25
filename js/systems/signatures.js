@@ -144,7 +144,8 @@ G.Signatures = (() => {
     u.flare={x,y,radius,life:.7}
     G.Audio.cast(m,'ult')
     weapon().ring(x,y-14,8,radius,tint,.6,5)
-    if(m.kind==='sword') p.invuln=Math.max(p.invuln,2)
+    // Leave a gap between shields even when every flare fully recharges the next.
+    if(m.kind==='sword') p.invuln=Math.max(p.invuln,0.6)
     if(m.kind==='breath') {
       for(let i=0;i<hits;i++) {
         const q=within(center,i*Math.PI*2/hits,53)
@@ -280,7 +281,6 @@ G.Signatures = (() => {
     const target=m.kind==='breath'?near(p,m.range)[0]:nearest(p,m.range)
     if(!target) return
     const a=m.kind==='breath'?breathAim(p,m):angle(p,target)
-    if(m.kind==='longbow' && m.evolved) m={...m,drain:1}
     const cast={m:G.Combat.activation(m),a,aim:a,target,time:0,ticks:0,hit:new Set()}
     if(m.lvl===3 && m.kind==='longbow') cast.number=++p.strikes
     if(!p.anim.busy()) p.anim.play('Attack')

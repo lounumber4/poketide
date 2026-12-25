@@ -101,7 +101,7 @@ function fixture() {
     frames(1)
     const earned=Math.min(1,(e.maxHp-e.hp)/G.Signatures.ultCost(p))
     check(hit(e) && u.flare && Math.abs(u.charge-earned)<1e-8,'ultimate fired and earned fresh charge')
-    check([e.root>0,e.burn>0,p.hp>hp,p.invuln>=2,e.freeze>0][i],'ultimate effect')
+    check([e.root>0,e.burn>0,p.hp>hp,p.invuln===0.6,e.freeze>0][i],'ultimate effect')
     const opacity=G.Settings.get('effectOpacity')
     const paint=G.SignatureArt.draw
     let alpha
@@ -119,7 +119,9 @@ function fixture() {
     for(const tier of [1,2,3]) {
       fresh(i,tier)
       if(i===0) {
-        const a=enemy(100,0),b=enemy(200,32)
+        // A reusable split target now charges the rooting ultimate before
+        // volley five. Keep a single side hit to isolate the bow's own root.
+        const a=enemy(100,0),b=enemy(200,32,12,1)
         frames(19)
         check(hit(a) && Projectiles.all().length===(tier===1?1:2),'pierce or two-way split')
         frames(11)
@@ -127,6 +129,7 @@ function fixture() {
         frames(98)
         check(!a.root,'no early volley')
         frames(22)
+        check(!p.ultimate.flare,'no ultimate during volley test')
         check(!!a.root===(tier===3),'fifth shot roots')
         if(tier===3) {
           a.speed=100

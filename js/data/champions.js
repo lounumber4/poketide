@@ -10,14 +10,15 @@ G.Champions = [
     "title": G.L('text.44cc0f6fbf'),
     "archetype": G.L('text.b470400c29'),
     "flavor": G.L('text.0e31bce8f0'),
-    "identity": G.L('text.76f9f3411c'),
+    "identity": G.L('text.ce4abcd180'),
     "stats": {
-      "hp": 96,
-      "spd": 134,
+      "hp": 144,
+      "spd": 114,
       "atk": 1.12
     },
     "bonuses": {
-      "range": 0.25
+      "range": 0.25,
+      "contactLess": 0.4
     },
     "signature": {
       "id": "sylvara-longbow",
@@ -25,7 +26,7 @@ G.Champions = [
       "desc": G.L('text.7f3a07fc10'),
       "kind": "longbow",
       "params": {
-        "dmg": 30,
+        "dmg": 34,
         "cd": 0.52,
         "range": 420,
         "size": 9,
@@ -207,8 +208,8 @@ G.Champions = [
     "identity": G.L('text.de8b8291ac'),
     "stats": {
       "hp": 146,
-      "spd": 92,
-      "atk": 1.16
+      "spd": 100,
+      "atk": 1.22
     },
     "bonuses": {
       "contactLess": 0.6,
@@ -397,9 +398,10 @@ G.Champions = [
     "flavor": G.L('text.b7d31204d1'),
     "identity": G.L('text.9cc3cc2ab1'),
     "stats": {
-      "hp": 108,
-      "spd": 106,
-      "atk": 1.14
+      "hp": 82,
+      "spd": 110,
+      "atk": 1.14,
+      "hpGrowthLevels": 11
     },
     "bonuses": {},
     "signature": {
@@ -408,11 +410,11 @@ G.Champions = [
       "desc": G.L('text.91f51149fd'),
       "kind": "scythe",
       "params": {
-        "dmg": 42,
+        "dmg": 38,
         "cd": 1.04,
         "range": 146,
         "arc": 2.85,
-        "drain": 1.6,
+        "drain": 0.55,
         "knock": 65
       },
       "tiers": [
@@ -584,9 +586,9 @@ G.Champions = [
     "flavor": G.L('text.02b650c55c'),
     "identity": G.L('text.f6e51e8d25'),
     "stats": {
-      "hp": 128,
+      "hp": 116,
       "spd": 110,
-      "atk": 1.12
+      "atk": 0.85
     },
     "bonuses": {
       "contactLess": 0.12
@@ -597,7 +599,7 @@ G.Champions = [
       "desc": G.L('text.bb28af5518'),
       "kind": "sword",
       "params": {
-        "dmg": 32,
+        "dmg": 22,
         "cd": 0.88,
         "range": 140,
         "arc": 2.6179938779914944,
@@ -773,7 +775,7 @@ G.Champions = [
     ],
     "ultimate": {
       "name": G.L('text.3226b0d2a0'),
-      "desc": G.L('text.9bfb5e67cd')
+      "desc": G.L('text.2d12ad55f3')
     }
   },
   {
@@ -788,7 +790,7 @@ G.Champions = [
     "flavor": G.L('text.09e8ace26e'),
     "identity": G.L('text.1601ef6cff'),
     "stats": {
-      "hp": 96,
+      "hp": 136,
       "spd": 102,
       "atk": 1.17
     },

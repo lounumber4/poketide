@@ -9,14 +9,15 @@
     "title": "Warden of the Verdant Bough",
     "archetype": "Elf Warden",
     "flavor": "Last sentinel of a forest that the Mana Tide drowned in green fire. She walks the planes with a bow strung from living heartwood, loosing arrows that root where they land. Where she stands, the wild grows back.",
-    "identity": "Fastest · +25% range",
+    "identity": "Fastest · +25% range · −40% contact damage",
     "stats": {
-      "hp": 96,
-      "spd": 134,
+      "hp": 144,
+      "spd": 114,
       "atk": 1.12
     },
     "bonuses": {
-      "range": 0.25
+      "range": 0.25,
+      "contactLess": 0.4
     },
     "signature": {
       "id": "sylvara-longbow",
@@ -24,7 +25,7 @@
       "desc": "Shoots through the nearest foe and every enemy in line behind it.",
       "kind": "longbow",
       "params": {
-        "dmg": 30,
+        "dmg": 34,
         "cd": 0.52,
         "range": 420,
         "size": 9,
@@ -206,8 +207,8 @@
     "identity": "−60% contact damage · +15% damage",
     "stats": {
       "hp": 146,
-      "spd": 92,
-      "atk": 1.16
+      "spd": 100,
+      "atk": 1.22
     },
     "bonuses": {
       "contactLess": 0.6,
@@ -396,9 +397,10 @@
     "flavor": "Once a king who refused to die, Vhalrik bound his soul to a crown of bone and now rules a court of whispers. His scythe gathers the souls of the fallen into orbit around him. He does not fear the horde; he harvests it.",
     "identity": "Life drain · Soul harvest",
     "stats": {
-      "hp": 108,
-      "spd": 106,
-      "atk": 1.14
+      "hp": 82,
+      "spd": 110,
+      "atk": 1.14,
+      "hpGrowthLevels": 11
     },
     "bonuses": {},
     "signature": {
@@ -407,11 +409,11 @@
       "desc": "Sweeps a wide arc ahead, draining life from each foe. Harvest souls with every kill.",
       "kind": "scythe",
       "params": {
-        "dmg": 42,
+        "dmg": 38,
         "cd": 1.04,
         "range": 146,
         "arc": 2.85,
-        "drain": 1.6,
+        "drain": 0.55,
         "knock": 65
       },
       "tiers": [
@@ -583,9 +585,9 @@
     "flavor": "Kaelis guards the pilgrims who cross the Sunlit Plains. At dawn she lifts her radiant sunblade to catch the first light. Long after sunset, each sweep of her sword still lights the road home.",
     "identity": "Blocks 1 hit every 6s (21s with Dawnbreaker + Volley) · −12% contact damage",
     "stats": {
-      "hp": 128,
+      "hp": 116,
       "spd": 110,
-      "atk": 1.12
+      "atk": 0.85
     },
     "bonuses": {
       "contactLess": 0.12
@@ -596,7 +598,7 @@
       "desc": "Sweeps a radiant sword toward the nearest foe, pushing enemies back in a wide arc.",
       "kind": "sword",
       "params": {
-        "dmg": 32,
+        "dmg": 22,
         "cd": 0.88,
         "range": 140,
         "arc": 2.6179938779914944,
@@ -772,7 +774,7 @@
     ],
     "ultimate": {
       "name": "Daybreak Aegis",
-      "desc": "A blast of sunlight strikes foes and shields you for 2s."
+      "desc": "A blast of sunlight strikes foes and shields you for 0.6s."
     }
   },
   {
@@ -787,7 +789,7 @@
     "flavor": "A wizard who learned to read the Mana Tide in the reflections of frozen lakes. Ilyrien bends starlight into a beam that grows colder and sharper the longer it holds. She wins by patience, then ends fights in a single frozen moment.",
     "identity": "Chill · Blink every 5s",
     "stats": {
-      "hp": 96,
+      "hp": 136,
       "spd": 102,
       "atk": 1.17
     },
