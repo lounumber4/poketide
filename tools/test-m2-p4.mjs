@@ -352,12 +352,13 @@ function fit() {
   const main=document.querySelector('main')
   if(main.scrollWidth>innerWidth || main.scrollHeight>innerHeight)
     throw Error(main.className+' overflow '+main.scrollWidth+'×'+main.scrollHeight)
-  for(const b of main.querySelectorAll('.grid button')) {
+  for(const b of main.querySelectorAll('.grid button,.tree-node.choice')) {
     if(!b.dataset.category || !b.querySelector('.before')?.textContent ||
       !b.querySelector('.after')?.textContent || !b.innerText.includes('→')) throw Error(b.innerText)
     for(const e of [b,...b.querySelectorAll('*')]) {
       const r=e.getBoundingClientRect()
-      if(r.top<0 || r.left<0 || r.right>innerWidth || r.bottom>innerHeight ||
+      const scrolling=!!b.closest('.levelup')
+      if((!scrolling && (r.top<0 || r.bottom>innerHeight)) || r.left<0 || r.right>innerWidth ||
         e.scrollWidth>e.clientWidth+1 || e.scrollHeight>e.clientHeight+1)
         throw Error('Clipped '+e.outerHTML.slice(0,180))
     }
@@ -389,7 +390,7 @@ await browser(async({evaluate:ev,send,wait})=>{
       await ev('phase4.choices('+i+','+stage+');('+fit+')()')
       if(stage===2 && i===0) await capture((w===1280?'desktop':'phone')+'-upgrade-cards',w,h)
     }
-    console.log('PASS 15 upgrade grids | '+w+'×'+h)
+    console.log('PASS 15 upgrade trees | '+w+'×'+h)
   }
   await size(1280,800)
   for(let i=0;i<5;i++){

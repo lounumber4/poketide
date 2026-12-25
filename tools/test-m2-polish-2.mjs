@@ -307,8 +307,8 @@ function fixture() {
   }
   function checkTree(choices) {
     const tree=$('.upgrade-tree')
-    check(tree.querySelectorAll('.signature-path .tree-node').length===6 &&
-      tree.querySelectorAll('.rank-steps .tree-node').length===18,'missing paths')
+    check(tree.querySelector('.tree-root') && tree.querySelectorAll('.tree-track').length>=6 &&
+      tree.querySelectorAll('.active .tree-node.choice').length===choices.length,'missing paths')
     const mystery=[...tree.querySelectorAll('.mystery')]
     check(tree.querySelector('.taken.tree-node') && mystery.length>0,'missing owned or locked nodes')
     check(mystery.every(el=>el.innerHTML==='?' && el.attributes.length===1 && el.className==='tree-node mystery'),'leak in mystery')

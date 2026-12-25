@@ -181,13 +181,13 @@ function scenarios() {
     }
     pl=start()
     pl.x=-distances[1]-1;frames(1)
-    check(FX.callouts.includes('DEEP ZONE · 1.5× LOOT'),'outward callout')
+    check(FX.callouts.includes('DEEP RELIQUARY · 1.5× LOOT'),'outward callout')
     pl.x=-distances[1]+1;frames(45)
     pl.x=-distances[1]-1;frames(1)
-    check(!FX.callouts.some(label=>label.includes('ZONE')),'boundary jitter')
+    check(!FX.callouts.some(label=>label.includes('RELIQUARY')),'boundary jitter')
     pl.x=0;frames(145)
     pl.y=distances[2];frames(1)
-    check(FX.callouts.includes('DISTANT ZONE · 2.4× LOOT'),'next outward callout')
+    check(FX.callouts.includes('DISTANT RELIQUARY · 2.4× LOOT'),'next outward callout')
 
     pl=start()
     const names=['Frontier','Deep','Distant','Outer Reach']
@@ -387,10 +387,10 @@ function layout() {
   check(badge.querySelector('svg') && !$('.vitals .danger-zone'),'single depth badge')
   const cases=[
     [.42,-.56,1,'Frontier · 0.8×','#c8a06a'],
-    [-3.6,4.8,7,'Deep · 1.7×','#f2b94b'],
-    [6.9,9.2,12,'Distant · 2.7×','#ff6659'],
-    [-10.8,-14.4,19,'Outer Reach · 3.9×','#df9bff'],
-    [-30,40,51,'Outer Reach · 10.3×','#df9bff']
+    [-3.6,4.8,7,'Outer · 1.7×','#ff6659'],
+    [6.9,9.2,12,'Deep · 2.7×','#df9bff'],
+    [-10.8,-14.4,19,'Deep · 3.9×','#df9bff'],
+    [-30,40,51,'Deep · 10.3×','#df9bff']
   ]
   for(const withBoss of [false,true]) {
     if(withBoss) G.EnemyMgr.list.push(G.Spawner.boss(G.getCreature(56),180,0,1))

@@ -24,6 +24,9 @@ G.Chests = (() => {
   const zoneForDistance=d=>zones.findLast(zone=>d>=zone.from)
   const depthSteps=d=>Math.max(0,d)/levelSize
   const depthLevel=d=>Math.floor(depthSteps(d))+1
+  // Encounter bands follow whole levels. Reliquary loot interpolates separately.
+  const bands=['Frontier','Mid','Outer','Deep'].map((name,i)=>({name,roman:['I','II','III','IV'][i]}))
+  const ringForLevel=level=>bands[G.Enemies.RINGS.findLastIndex(r=>level>=r.from)]
   // Chance per sector at its center. Half at spawn, a quarter at Depth 30,
   // approaching one eighth so even the deepest regions have nearby sites.
   const densityForDistance=d=>.125+.375/(1+2*depthSteps(d)/29)
@@ -205,7 +208,7 @@ G.Chests = (() => {
     const dist=Math.hypot(pl.x,pl.y),zone=zoneForDistance(dist)
     if(zone.from>currentZone.from && st.time>=nextCallout) {
       const loot=lootLabel(scaleForDistance(dist))
-      G.FX.callout(pl.x,pl.y-pl.bodyH-12,(zone.zoneName+' Zone · '+loot+' Loot').toUpperCase(),zone.color)
+      G.FX.callout(pl.x,pl.y-pl.bodyH-12,(zone.name+' · '+loot+' Loot').toUpperCase(),zone.color)
       nextCallout=st.time+3
     }
     currentZone=zone
@@ -499,6 +502,6 @@ G.Chests = (() => {
     c.restore()
   }
   return {reset,reserved,update,price,canOpen,claim,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
-    levelSize,depthLevel,densityForDistance,underlevelMult,scaleForDistance,growthPerLevel,lootLabel,draw,drawCompass,
+    levelSize,depthLevel,ringForLevel,densityForDistance,underlevelMult,scaleForDistance,growthPerLevel,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

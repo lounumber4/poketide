@@ -90,7 +90,7 @@ G.LevelUp = (() => {
     if(choices.length<budget) choices.push(...G.U.pickN(ready.length?ready:learned,1))
     choices.push(...G.U.pickN(rows.filter(row=>!choices.includes(row)),budget-choices.length))
     for(const [title,after,mods] of G.U.pickN(stats,pl.choices-choices.length)){
-      choices.push({title,category:'SKILL',before:'Current stats',after,label:'Training',
+      choices.push({title,category:'SKILL',before:'Current stats',after,label:'Training',mods,
         apply(){G.Stats.add(pl.mods.cards,mods); pl.refreshStats()}})
     }
     return choices

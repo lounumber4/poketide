@@ -65,7 +65,7 @@ await browser(async({send,evaluate,wait})=>{
   assert.equal(scene.zones.length,2)
   assert(scene.outer && Math.abs(scene.dx)<380 && Math.abs(scene.dy)<200)
   assert.equal(scene.hud,'Soul Orb · 218 / 163 · Seek Chest')
-  assert.equal(scene.badge,'Lv. 15\nDistant · 3.3×')
+  assert.equal(scene.badge,'Lv. 15\nDeep · 3.3×')
   assert(scene.elites>0)
   await wait(120)
   const {data}=await send('Page.captureScreenshot',{format:'png'})

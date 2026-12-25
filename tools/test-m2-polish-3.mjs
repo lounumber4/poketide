@@ -338,7 +338,7 @@ function fixture() {
       const b=G.Spawner.boss(G.getCreature(+dex),0,130,4)
       Object.assign(b,{phase:2,age:9,hp:b.maxHp*.45,figure:{name}})
       EnemyMgr.list=[b]
-      for(const cue of [name.toUpperCase(),'EXPOSED +50%','FRENZY']) {
+      for(const cue of [name.toUpperCase(),'EXPOSED +50% DAMAGE','FRENZY']) {
         b.exposed=cue.startsWith('EXPOSED')
         if(cue==='FRENZY') b.rageAt=b.age
         UI.hud()

@@ -421,7 +421,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
     const states=await ev('document.fonts.ready.then('+depthRun.toString()+')')
     assert.deepEqual(states,[['Lv. 1','Frontier · 0.7×'],['Lv. 2','Frontier · 0.8×'],['Lv. 1','Frontier · 0.8×'],
-      ['Lv. 51','Outer Reach · 10.3×'],['Lv. 50','Outer Reach · 10.3×']],width+'x'+height+' depth')
+      ['Lv. 51','Deep · 10.3×'],['Lv. 50','Deep · 10.3×']],width+'x'+height+' depth')
   }
   await ev('G.Game.surrender()')
   assert(await ev('!document.querySelector("#depth-badge").getClientRects().length'))

@@ -11,7 +11,7 @@ G.Realm = {
       [depth,level,target].every(n=>Number.isSafeInteger(n) && n>0) &&
       this.isWilderness(depth) && Math.abs(level-target)<=this.bracketForDepth(depth)
   },
-  get label(){return 'Lv. '+this.threshold+'+'},
+  get label(){return 'Lv. '+(this.threshold+1)+'+'},
   get reignLabel(){return 'Reign ('+this.label+')'}
 }
 

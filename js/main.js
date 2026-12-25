@@ -7,6 +7,7 @@ G.UI = (() => {
   const capitalize=s=>s[0].toUpperCase()+s.slice(1)
   const rarity=['#d7cebb','#92da96','#80d4ff','#db9fff','#ffc15e']
   const paths={
+    up:'M4 12L12 4L20 12M4 20L12 12L20 20',
     longbow:'M3 3Q21 3 21 21ZM6 18L20 4M14 4H20V10M6 15V18H9',
     breath:'M12 2C12 9 4 9 4 15A8 8 0 0 0 20 15Q20 10 16 7L15 12Q16 6 12 2ZM12 13Q6 21 12 22Q18 21 12 13Z',
     scythe:'M4 21L16 3M6 6Q18 1 22 15Q15 8 6 10Z',
@@ -594,7 +595,8 @@ G.UI = (() => {
     if(plane.id==='tides') {
       const air=element('div',vitals,null,'breath')
       air.setAttribute('role','meter')
-      air.setAttribute('aria-label','Drowning')
+      air.setAttribute('aria-label','Breath')
+      air.setAttribute('aria-valuemax','100')
       const reading=element('div',air,null,'water-reading')
       element('span',reading)
       element('span',reading,null,'water-drag')
@@ -647,7 +649,7 @@ G.UI = (() => {
     muteIcon(mute)
     button(hud,'Ⅱ Pause',pause,'pause')
     const moves=button(hud,'Moves',moveTree,'moves')
-    moves.title='Move tree (T)'
+    moves.title='Live move tree (T)'
     moves.setAttribute('aria-keyshortcuts','T')
     moves.setAttribute('aria-haspopup','dialog')
     moves.setAttribute('aria-expanded','false')
@@ -677,7 +679,7 @@ G.UI = (() => {
     // Keep the same toggle within reach and in the modal focus order on phones.
     if(innerWidth<700) head.append(toggle)
     toggle.setAttribute('aria-expanded','true')
-    element('h2',head,'Move tree').id='move-title'
+    element('h2',head,'Live move tree').id='move-title'
     element('span',head,'Paused')
     button(head,'Close ×',()=>dialog.close(),'close-moves').autofocus=true
     G.MoveTree.live(panel,game.player,{element,icon,color})
@@ -705,7 +707,7 @@ G.UI = (() => {
       G.Audio.ui('summon')
       setTimeout(()=>banner.remove(),4000)
     }
-    const scale=G.Chests.scaleForDistance(dist),{zone}=scale
+    const scale=G.Chests.scaleForDistance(dist),zone=G.Chests.ringForLevel(level)
     const {box,title,info,danger,gap}=depthBadge
     danger.hidden=p.level>=level
     const warning='LVL '+p.level+' vs DEPTH '+level
@@ -719,7 +721,7 @@ G.UI = (() => {
       depthBadge.level=level
     }
     if(box.dataset.zone!==zone.roman) box.dataset.zone=zone.roman
-    const text=zone.zoneName+' · '+G.Chests.lootLabel(scale)
+    const text=zone.name+' · '+G.Chests.lootLabel(scale)
     if(info.textContent!==text) info.textContent=text
   }
   function bossHud() {
@@ -756,12 +758,12 @@ G.UI = (() => {
     box.classList.toggle('countdown',!!site)
     box.classList.toggle('enraged',focus.phase===2)
     box.classList.toggle('exposed',!!focus.exposed)
-    const attack=(phone || focus.rageAbove) && focus.age-focus.rageAt<1.5?(phone?'FRENZY':'✦  FRENZY  ✦'):
-      focus.exposed?(phone?'EXPOSED +50%':'EXPOSED  +50% DAMAGE'):focus.figure?.name.toUpperCase()||''
+    const attack=focus.age-focus.rageAt<1.5?'FRENZY':
+      focus.exposed?'EXPOSED +50% DAMAGE':focus.figure?.name.toUpperCase()||''
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
       focus.ascended?'ASCENDED · '+(focus.wave-G.Enemies.BOSS_SLOTS.length):
-      focus.phase===2?(phone?'PHASE II':'PHASE II · FRENZY'):'PHASE I'
+      focus.phase===2?'PHASE II':'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
     const numbers=phone && !site?Math.ceil(focus.hp)+' / '+Math.ceil(focus.maxHp):''
     if(health.textContent!==numbers) health.textContent=numbers
@@ -794,12 +796,12 @@ G.UI = (() => {
       const terrain={sandbar:'Sandbar',outcrop:'Rock',shallow:'Shallow',deep:'Deep'}[p.water]
       const rate=p.attackRate
       const drag=rate<1?'ATK SPD '+Math.round(rate*100)+'%':''
-      const label=used===100?'Drowning!':((innerWidth<=580?'Air ':'Breath ')+(100-used)+'% · '+terrain)
+      const label=used===100?'Drowning!':'Breath '+(100-used)+'% · '+terrain
       const [gauge,badge]=air.firstChild.children
       if(gauge.textContent!==label || badge.textContent!==drag) {
         gauge.textContent=label
         badge.textContent=drag
-        air.setAttribute('aria-valuenow',used)
+        air.setAttribute('aria-valuenow',100-used)
         air.setAttribute('aria-valuetext',label+(drag?' · Attack speed '+Math.round(rate*100)+'%':''))
         air.classList.toggle('low',used>=70)
         air.style.setProperty('--used',used+'%')
@@ -943,7 +945,8 @@ G.UI = (() => {
     }
     if(!['levelup','relics'].includes(screen) || !/^[1-9]$/.test(e.key) || e.repeat ||
        e.ctrlKey || e.altKey || e.metaKey || credits.open) return
-    main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
+    if(screen==='levelup') main.querySelector('.choice[aria-keyshortcuts="'+e.key+'"]')?.click()
+    else main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
   })
   function card(b,row,chest=false) {
     shortcut(b)
@@ -951,7 +954,7 @@ G.UI = (() => {
     b.dataset.category=category
     const hero=game.player.creature
     const ink=item?rarity[G.Items.RARITIES.indexOf(item.rarity)]:
-      category==='BRANCH'?'#cca4ff':category==='EVOLUTION'?'#ffdb83':row.color?color(row.color).palette.primary:'#eac485'
+      category==='EVOLUTION'?'#ffdb83':row.color?color(row.color).palette.primary:'#eac485'
     b.style.setProperty('--ink',ink)
     const tag=(chest && item?item.rarity+' · ':'')+category+(row.label?' · '+row.label:'')
     element('small',b,tag)
@@ -966,38 +969,36 @@ G.UI = (() => {
       heroImage.alt=hero.name
     } else {
       const mark=element('div',b,null,'sigil')
-      icon(mark,category==='MILESTONE'?hero.signature.kind:category==='BRANCH'?'branch':item?'relic':'summon')
+      icon(mark,item?'relic':'summon')
     }
     element('strong',b,row.title)
     const change=element('span',b,null,'change')
     element('b',change,row.before,'before')
     element('i',change,' → ')
     element('b',change,row.after,'after')
-    if(category==='BRANCH') {
-      const trade=element('span',b,null,'trade')
-      const [benefit,cost]=row.hint.split(' · ')
-      element('b',trade,benefit)
-      element('b',trade,'Cost '+cost)
-    } else if(row.hint) element('span',b,row.hint,'trade')
+    if(row.hint) element('span',b,row.hint,'trade')
   }
   function level(choices,banning=false) {
     if(G.BossEncounter.locked(game.st)) return
     choices??=G.LevelUp.offer(game.player)
-    const pl=game.player, panel=page('levelup',banning?'Ban a spell':G.L('level',pl.level),null)
-    G.MoveTree.progress(panel,pl,choices,{element,icon,color})
-    const grid=element('div',panel,null,'grid')
-    for(const row of choices) {
-      const b=button(grid,null,()=>{
-        if(!panel.isConnected || G.BossEncounter.locked(game.st)) return
-        if(banning) {pl.banned.add(row.id); pl.bans--; level()}
-        else {row.apply(); resume()}
-      },null,'choice')
-      b.disabled=banning&&!row.id
-      card(b,row)
+    const pl=game.player,panel=page('levelup',null,null)
+    const ready=()=>panel.isConnected && !G.BossEncounter.locked(game.st)
+    function select(row) {
+      if(!ready()) return
+      if(banning) {pl.banned.add(row.id); pl.bans--; level()}
+      else {row.apply(); resume()}
     }
-    if(pl.rerolls) button(panel,'Reroll · '+pl.rerolls,()=>{pl.rerolls--; level(G.LevelUp.offer(pl,true))})
-    if(pl.skips) button(panel,'Skip · '+pl.skips,()=>{pl.skips--; resume()})
-    if(pl.bans && choices.some(c=>c.id)) button(panel,banning?'Cancel':'Ban · '+pl.bans,()=>level(choices,!banning))
+    G.MoveTree.progress(panel,pl,choices,{element,icon,button,select,banning})
+    const actions=element('div',panel,null,'tree-actions')
+    if(pl.rerolls) button(actions,'Reroll · '+pl.rerolls,()=>{
+      if(ready()) {pl.rerolls--;level(G.LevelUp.offer(pl,true))}
+    })
+    if(pl.skips) button(actions,'Skip · '+pl.skips,()=>{
+      if(ready()) {pl.skips--;resume()}
+    })
+    if(pl.bans && choices.some(c=>c.id)) button(actions,banning?'Cancel':'Ban · '+pl.bans,()=>{
+      if(ready()) level(choices,!banning)
+    })
   }
   function shop(free,chest,evolution) {
     const pl=game.player,st=game.st

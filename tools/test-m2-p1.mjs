@@ -226,7 +226,7 @@ function defeat() {
 function finishQueue() {
   const {Game:game,UI,Chests}=G
   const p=game.player,st=game.st,ch=Chests.nearest(p),time=st.time
-  const choose=()=>document.querySelector('main .grid button').click()
+  const choose=()=>document.querySelector('.levelup .choice,.relics .grid button').click()
   choose()
   game.tick(1/60,[0,0])
   if(UI.screen!=='levelup' || p.level!==7 || st.time!==time ||
