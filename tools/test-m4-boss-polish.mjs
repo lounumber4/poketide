@@ -231,7 +231,7 @@ function fixture() {
     for(let level=6;level<=20;level++) {
       if(level>8) xp-=G.Player.xpNeeded(level-1)
       check(UI.screen==='levelup' && p.level===level && p.xp===xp && st.time===atChest,'choice '+level)
-      $('.levelup .choice').click()
+      $('.levelup .selected .offer-pick').click()
       frames(1)
       if(level>=8 && xp<G.Player.xpNeeded(level)) break
     }
