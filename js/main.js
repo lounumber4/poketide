@@ -175,6 +175,7 @@ G.UI = (() => {
   }
   const records=G.RecordsUI({element,button,page,color,portrait,menu})
   const runUI=G.RunUI({element,button,hud})
+  const demoUI=G.DemoUI({element,button,icon,main})
   function menu() {
     if(game.st) game.st.hearts.length=0
     if(G.DevMode.sandbox && !G.DevMode.enabled) return location.reload()
@@ -306,13 +307,33 @@ G.UI = (() => {
   function planes(id) {
     const p=page('planes',G.L('plane'),()=>pick(G.STARTERS.find(c=>c.dex===id)))
     element('p',p,G.getCreature(id).name+' · Endless waves until you fall.')
+    let replay=false
+    if(G.getCreature(id).signature) {
+      const bar=element('div',p,null,'demo-option')
+      const toggle=button(bar,'Plane & Kit Demo',()=>{
+        replay=!replay
+        toggle.setAttribute('aria-pressed',replay)
+        hint.textContent=replay?'Replay when you choose a plane':'Automatic for new champions or planes'
+      },'plane-demo')
+      toggle.setAttribute('aria-pressed','false')
+      icon(toggle,'best')
+      const hint=element('span',bar,'Automatic for new champions or planes')
+    }
     const grid=element('div',p,null,'grid')
     G.Regions.ALL.forEach((plane,i)=>{
       const b=button(grid,null,()=>{
         if(!G.Regions.open(i)) return
-        if(!save.owned.includes(id)) save.owned.push(id)
-        G.DB.commit()
-        game.start(id,plane)
+        const launch=()=>{
+          if(!save.owned.includes(id)) save.owned.push(id)
+          G.DB.commit()
+          game.start(id,plane)
+        }
+        if(!G.getCreature(id).signature || (!replay && !G.PlaneDemo.needed(id,plane))) return launch()
+        screen='demo'
+        previews=[]
+        G.Input.reset()
+        demoUI.mount(new G.PlaneDemo(id,plane,launch))
+        G.DevPanel.refresh()
       },({tides:'island',bog:'swamp',peaks:'mountain',wilds:'forest'})[plane.id]||plane.id)
       const card=element('img',b)
       card.alt=''
@@ -923,6 +944,7 @@ G.UI = (() => {
     if(n<=9) element('kbd',b,n)
   }
   window.addEventListener('keydown',e=>{
+    if(screen==='demo') return demoUI.keydown(e)
     if(e.code==='KeyE' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
        !e.target.matches?.('input,textarea,[contenteditable]')) {
       if(G.BossItems.activate()) updateHud()
@@ -1139,6 +1161,7 @@ G.UI = (() => {
     })
   }
   function escape() {
+    if(screen==='demo') return demoUI.skip()
     if(screen==='relics') return $('#cancel-sacrifice')?.click()
     if(game.active && G.Wilderness.cancel()) return
     if(game.active) pause()
@@ -1146,7 +1169,7 @@ G.UI = (() => {
     else $('#back')?.click()
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
-  return {auth,menu,pause,resume,escape,level,shop,end:records.end,animate,hud:updateHud,hudBottom,
+  return {auth,menu,pause,resume,escape,level,shop,end:records.end,animate,demoFrame:demoUI.frame,hud:updateHud,hudBottom,
     actionBounds:()=>$('.run-actions')?.getBoundingClientRect(),
     dockBounds:()=>$('.run-dock').getBoundingClientRect(),
     depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
@@ -1175,7 +1198,8 @@ function frame(now) {
   const dt=G.U.clamp((now-lastTime)/1000,0,.065)
   lastTime=now
   const axis=G.Input.axis(G.Input.pad())
-  if(G.Game.active) {
+  if(G.UI.screen==='demo') G.UI.demoFrame(dt,axis)
+  else if(G.Game.active) {
     for(let left=dt;left>0;left-=1/60) G.Game.frameStep(Math.min(1/60,left),axis)
     G.Game.draw()
   } else if(G.Game.st?.celebrating) G.Audio.update(G.Game.st.plane,G.Game.st,dt)
