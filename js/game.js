@@ -38,6 +38,7 @@ G.Game = (() => {
     if(!st || st.over || (!pl.dead && pl.hp>0)) return
     pl.hp=0
     pl.dead=true
+    pl.rush=null
     st.over=true
     st.hearts.length=0
     st.landing=st.echo=st.puzzle=null
@@ -242,6 +243,7 @@ G.Game = (() => {
     G.FX.drawImpacts(c)
     c.restore()
     for(const e of G.EnemyMgr.list) e.draw(c)
+    if(pl.rush) G.Combat.drawRush(c,pl)
     pl.draw(c)
     G.Wilderness.halo(c,pl,st)
     if(pl.snag) G.HazardArt.bind(c,pl)

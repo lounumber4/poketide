@@ -100,6 +100,7 @@ G.Wilderness = (() => {
     G.Audio.chest()
   }
   function hold(p,q) {
+    p.rush=null
     p.x=q.x;p.y=q.y
     p.vx=p.vy=0
   }

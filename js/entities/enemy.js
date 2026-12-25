@@ -51,9 +51,14 @@ G.Enemy = class {
     if(this.plates && n>0 && !move.dot) n=G.Peaks.chip(this,n)
     if(this.standard || this.outrider || this.grave) knock=0
     const pl=G.Game.player
-    const [u,v]=G.U.norm(dx,dy)
+    const [u,v]=move.push?G.U.norm(move.push.x,move.push.y):G.U.norm(dx,dy)
     if(this.boss) knock*=this.marching?0:.18
     if(this.miniBoss) knock*=.32
+    // A charge cannot use the hunters' stuck recovery to push through a wall.
+    if(move.push && knock && G.World.floor(this.x,this.y)) {
+      this.chargePush=knock
+      this.hover=false
+    }
     this.vx+=u*knock
     this.vy+=v*knock
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
@@ -221,15 +226,22 @@ G.Enemy = class {
       let blocked=false
       if(!this.signature || (!this.dash && this.lock<=0))
         blocked=G.World.move(this,(Math.cos(heading)*speed+this.vx)*dt,(Math.sin(heading)*speed+this.vy)*dt)
-      if(speed && ox===this.x && oy===this.y) this.hover=true
-      // A glancing collision can slide indefinitely along the same tree line.
-      // Hunters step through a blocked tile and ground again on the far side.
-      if(this.miniBoss && speed && blocked) this.hover=true
-      else if(G.World.floor(this.x,this.y)) this.hover=this.c.hovering
+      if(!this.chargePush) {
+        if(speed && ox===this.x && oy===this.y) this.hover=true
+        // A glancing collision can slide indefinitely along the same tree line.
+        // Hunters step through a blocked tile and ground again on the far side.
+        if(this.miniBoss && speed && blocked) this.hover=true
+        else if(G.World.floor(this.x,this.y)) this.hover=this.c.hovering
+      }
     }
     const drag=Math.exp(-6*dt)
     this.vx*=drag
     this.vy*=drag
+    // Other spells can keep adding velocity. Only track the charge's share.
+    if(this.chargePush && (this.chargePush*=drag)<1) {
+      this.chargePush=0
+      this.hover=this.c.hovering
+    }
     if(!this.dead && !this.dash && !(this.miniBoss && G.Game.st.landing) &&
        (!this.signature || (this.lock<=0 && !this.exposed && this.age>=this.contactAt)) &&
        G.U.dist2(this.x,this.y,pl.x,pl.y)<(pl.r+this.r)**2 &&
