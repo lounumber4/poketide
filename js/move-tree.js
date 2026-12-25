@@ -201,8 +201,65 @@ G.MoveTree=(()=>{
     return [rank,values]
   }
 
-  // Route orthogonal edges through the gaps, using actual rendered positions
-  // so font loading, wrapping, open details and rotation all reflow together.
+  // The catalog defines the coordinates. An offer can light an existing
+  // socket, but never inserts, removes or moves one. Keep draw order for keys.
+  const supportLanes=[...G.Moves.slots].sort()
+  function layout(p,choices) {
+    const m=p.signature,tracks=[]
+    function track(name,mark,subtitle,note) {
+      const cells=[]
+      tracks.push({name,mark,subtitle,note,cells})
+      return (label,owned,row)=>cells.push({label,owned,row})
+    }
+    const owned=(name,effect,count)=>({name,effect,count})
+    if(m) {
+      const sig=track('Signature',m.kind,m.name,m.evolved?G.LevelUp.evolutionText(p,true):
+        m.def.tiers[m.lvl-1].desc+(m.branch?' · '+m.branch.name:''))
+      const tier=i=>sig('T'+i,i<=m.lvl && owned(m.def.name,m.def.tiers[i-1].desc),
+        i===m.lvl+1 && choices.find(r=>r.category==='MILESTONE'))
+      tier(1)
+      tier(2)
+      for(const [i,b] of m.def.branches.entries())
+        sig(i?'B':'A',m.branch===b && owned(b.name,b.t),choices.find(r=>r.branch===b))
+      tier(3)
+      sig('Evo',m.evolved && owned(m.name,G.LevelUp.evolutionText(p,true)))
+
+      const items=Object.entries(p.items).map(([id,n])=>G.Items.BY[id].name+(n>1?' ×'+n:''))
+      const relic=track('Relics','relic',items.length+' / 4 held',items.join(' · ')||'No relics equipped')
+      for(const {id} of p.creature.relics) {
+        const it=G.Items.BY[id]
+        relic(it.paired?'Pair':'II',p.stacks(id) && owned(it.name,it.desc),choices.find(r=>r.item?.id===id))
+      }
+      const u=p.ultimate,ult=track('Ultimate','mastery',u.name,u.desc+(u.quick?' · +50% charge':''))
+      ult('1',owned(u.name,u.desc))
+      ult('2',u.quick && owned(u.name,'+50% charge per damage dealt'),choices.find(r=>r.category==='ULTIMATE'))
+    }
+
+    // Multiple new skills can roll for one lane. Each has its own rank-one
+    // socket, followed by the shared ranks of the single skill learned there.
+    const pool=G.Moves.poolFor(p.creature).filter(d=>!d.tiers)
+    for(const lane of m?supportLanes:[1,2,3,4]) {
+      const a=m?p.moves.find(x=>G.Moves.slot(x)===lane):p.moves[lane-1]
+      const mark=({Strike:'sword',Cast:'summon',Power:'mastery'})[lane]||'summon'
+      const skill=track(m?lane:'Spell '+lane,mark,a?.name,a?.def.desc||'No spell learned')
+      const defs=m?pool.filter(d=>G.Moves.slot(d)===lane):pool
+      for(const [i,def] of defs.entries()) {
+        const row=!a && (m || lane===p.moves.length+1) && choices.find(r=>r.id===def.id)
+        skill('1'+String.fromCharCode(65+i),a?.id===def.id && owned(def.name,def.desc),row)
+      }
+      const next=a && choices.find(r=>r.id===a.id)
+      for(let i=2;i<=5;i++) skill(String(i),a?.lvl>=i && owned(a.def.name,a.def.ladder[i-2].t),
+        a?.lvl===i-1 && next)
+      skill('Asc',a?.ascended && owned(a.name,G.LevelUp.ascension(a.def)),a?.lvl===5 && next)
+    }
+    const training=track('Training','up',null,'Stat upgrades can be taken more than once.')
+    for(const {name,effect,count} of G.LevelUp.training(p,true)) {
+      const row=choices.find(r=>r.mods && r.title===name)
+      training(name,count && owned(name,effect+' per rank',count),row)
+    }
+    return tracks
+  }
+
   function connect(tree,root,tracks) {
     const ns='http://www.w3.org/2000/svg'
     const svg=document.createElementNS(ns,'svg')
@@ -212,60 +269,27 @@ G.MoveTree=(()=>{
     function draw() {
       const rect=tree.getBoundingClientRect()
       if(!rect.width) return
-      const box=node=>{
-        const b=node.getBoundingClientRect()
-        const x=b.left-rect.left,y=b.top-rect.top
-        return {x:x+b.width/2,y:y+b.height/2,left:x,top:y,bottom:y+b.height}
-      }
       svg.replaceChildren()
-      function line(path,active=false) {
+      const r=root.getBoundingClientRect(),start=r.top-rect.top+r.height/2
+      function line(node,active) {
+        const b=node.getBoundingClientRect()
         const edge=document.createElementNS(ns,'path')
-        edge.setAttribute('d',path)
+        const x=b.left-rect.left,y=b.top-rect.top+b.height/2
+        edge.setAttribute('d','M'+(r.left-rect.left)+' '+start+' H6 V'+y+' H'+x)
         if(active) edge.classList.add('active')
         svg.append(edge)
       }
-      const r=box(root),phone=getComputedStyle(tree).getPropertyValue('--stack').trim()==='1'
-      const active=tracks.filter(t=>t.offers.length)
-      const last=tracks.at(-1)
-      const rail=8
-      if(last && (phone || !last.offers.length))
-        line('M'+r.left+' '+r.y+' H'+rail+' V'+box(last.head).y)
-      if(phone && active.length)
-        line('M'+r.left+' '+r.y+' H'+rail+' V'+box(active.at(-1).head).y,true)
-      if(!phone && active.length) {
-        const y=r.bottom+16
-        const first=box(active[0].head),end=box(active.at(-1).head)
-        line('M'+r.x+' '+r.bottom+' V'+y+' M'+first.x+' '+y+' H'+end.x,true)
-      }
-      for(const {head,offers,tail} of tracks) {
-        const h=box(head)
-        if(phone || !offers.length) line('M'+rail+' '+h.y+' H'+h.left,!!offers.length)
-        else line('M'+h.x+' '+(r.bottom+16)+' V'+h.top,true)
-        if(!offers.length) continue
-        const cards=offers.map(box)
-        if(!phone && tail && cards.length>1) {
-          const y=box(tail).top-7
-          for(const b of cards) line('M'+b.x+' '+b.bottom+' V'+y)
-          line('M'+cards[0].x+' '+y+' H'+cards.at(-1).x)
-        }
-        if(phone && cards.length>1) {
-          const x=h.left+6
-          line('M'+x+' '+h.bottom+' V'+cards.at(-1).y,true)
-          for(const b of cards) line('M'+x+' '+b.y+' H'+b.left,true)
-        } else {
-          const y=h.bottom+10
-          line('M'+h.x+' '+h.bottom+' V'+y+' M'+cards[0].x+' '+y+' H'+cards.at(-1).x,true)
-          for(const b of cards) line('M'+b.x+' '+y+' V'+b.top,true)
-        }
+      for(const {head,offers} of tracks) {
+        line(head,offers.length)
+        for(const b of offers) line(b,true)
       }
     }
     const observer=new ResizeObserver(draw)
-    for(const node of [tree,root,...tracks.flatMap(t=>[t.head,...t.offers])]) observer.observe(node)
+    observer.observe(tree)
     draw()
   }
 
   function progress(panel,p,choices,{element,icon,button,select,banning}) {
-    const m=p.signature
     const tree=element('div',panel,null,'upgrade-tree')
     const root=element('div',tree,null,'tree-root')
     const img=element('img',root)
@@ -274,130 +298,86 @@ G.MoveTree=(()=>{
     const title=element('div',root)
     element('h2',title,banning?'Ban a spell':'Level up · Lv '+p.level)
     element('strong',title,p.creature.name)
-    const intro=element('div',tree,null,'tree-key')
+    const intro=element('div',root,null,'tree-key')
     element('b',intro,banning?'Choose a spell to ban':'Choose one upgrade')
-    element('span',intro,'Owned','taken')
+    element('span',intro,'✓ Owned','taken')
     element('span',intro,'Available','offered')
-    element('span',intro,'?  Locked')
-    const paths=[]
-    function path(name,mark,match,locked=0) {
-      const rows=choices.filter(match)
-      const track={name,mark,rows,locked,owned:[],offers:[]}
-      paths.push(track)
-      return track
-    }
-    function own(t,name,rank,effect,mark=t.mark) {
-      t.owned.push({name,rank,effect,mark})
-    }
-    function moveInfo(a) {
-      return facts(p,G.Stats.moveFor(p,a)).slice(0,3).map(([k,v])=>k+' '+v).join(' · ')
-    }
-    if(m) {
-      const sig=path('Signature',m.kind,r=>r.category==='MILESTONE'||r.branch)
-      own(sig,m.name,m.evolved?'Evolved':m.lvl+'/3',moveInfo(m))
-      if(m.branch) own(sig,m.branch.name,'1/1',m.branch.t,'branch')
-      // The fork unlocks at tier two but is optional for tier three.
-      sig.tier=m.lvl+Number(sig.rows.some(r=>r.category==='MILESTONE'))
-      sig.fork=m.branch?0:2-sig.rows.filter(r=>r.branch).length
-      sig.locked=3-sig.tier+Number(!m.evolved)
-    }
-    for(const lane of m?G.Moves.slots:[1,2,3,4]) {
-      const a=m?p.moves.find(a=>G.Moves.slot(a)===lane):p.moves[lane-1]
-      const t=path(m?lane:'Spell '+lane,({Strike:'sword',Cast:'summon',Power:'mastery'})[lane]||'summon',
-        r=>r.id && (a?r.id===a.id:m?G.Moves.slot(G.Moves.BY_ID[r.id])===lane:lane===p.moves.length+1))
-      if(a) own(t,a.name,a.ascended?'Ascended':a.lvl+'/5',moveInfo(a))
-      t.locked=a?.ascended?0:6-(a?.lvl||0)-Number(!!t.rows.length)
-    }
-    if(m) {
-      const u=p.ultimate,t=path('Ultimate','mastery',r=>r.category==='ULTIMATE')
-      own(t,u.name,u.quick?'2/2':'1/2',u.desc+' · '+(u.quick?'1.5×':'1×')+' charge')
-      t.locked=Number(!u.quick&&!t.rows.length)
-    }
-    const items=Object.entries(p.items)
-    if(m || items.length || choices.some(r=>r.item)) {
-      const t=path('Relics','relic',r=>r.item)
-      for(const [id,count] of items) {
-        const it=G.Items.BY[id]
-        own(t,it.name,count+'/'+it.max,it.desc)
-      }
-      t.locked=Math.max(0,4-items.length-Number(t.rows.some(r=>!p.stacks(r.item.id))))
-    }
-    const training=G.LevelUp.training(p)
-    if(training.length || choices.some(r=>r.label==='Training')) {
-      const t=path('Training','up',r=>r.label==='Training')
-      for(const a of training) own(t,a.name,'×'+a.count,a.effect+' per rank')
-    }
+    element('span',intro,'? Unavailable')
 
-    const active=element('div',tree,null,'tree-crown')
-    active.style.setProperty('--count',choices.length)
-    const rest=element('div',tree,null,'tree-rest')
-    // Display active tracks first, preserving the original hotkeys even if
-    // two options for the same slot are separated in the random draw.
-    const order=t=>t.rows.length?choices.indexOf(t.rows[0]):choices.length
-    paths.sort((a,b)=>order(a)-order(b))
+    const paths=layout(p,choices)
+    const board=element('div',tree,null,'tree-board')
     for(const t of paths) {
-      const open=!!t.rows.length
-      const lane=element('div',open?active:rest,null,'tree-track'+(open?' active':''))
-      if(open) lane.style.gridColumn='span '+t.rows.length
+      const lane=element('div',board,null,'tree-track')
       lane.setAttribute('role','group')
       lane.setAttribute('aria-label',t.name)
       const head=t.head=element('div',lane,null,'track-head')
       const tag=element('div',head,t.name,'track-tag')
-      if(!t.owned.length) icon(tag,t.mark)
-      for(const a of t.owned) {
-        const node=element('details',head,null,'tree-node taken')
-        const summary=element('summary',node)
-        summary.title=a.effect
-        summary.setAttribute('aria-description',a.effect)
-        icon(summary,a.mark)
-        element('b',summary,a.name)
-        element('span',summary,a.rank)
-        element('div',node,a.effect,'owned-facts')
-      }
-      if(open) {
-        const fork=element('div',lane,null,'tree-fork')
-        fork.style.setProperty('--width',t.rows.length)
-        for(const row of t.rows) {
+      icon(tag,t.mark)
+      if(t.subtitle) element('span',head,t.subtitle)
+      const fork=element('div',lane,null,'tree-fork')
+      const count=t.cells.filter(c=>c.row).length
+      lane.dataset.offers=count
+      if(!count) element('div',lane,t.note,'track-note')
+      t.offers=[]
+      let position=0
+      for(const [index,{label,owned,row}] of t.cells.entries()) {
+        const cell=element(row || owned?'div':'button',fork,null,'tree-slot')
+        cell.dataset.slot=index+1
+        if(row) {
           const i=choices.indexOf(row)+1
-          const b=button(fork,null,()=>select(row),null,'tree-node offered choice')
-          t.offers.push(b)
+          const b=button(cell,null,()=>select(row),null,'tree-node offered choice')
           b.dataset.category=row.category
           b.setAttribute('aria-keyshortcuts',i)
           b.disabled=banning&&!row.id
+          if(!b.disabled) t.offers.push(b)
+          const badge=element('span',b,null,'node-badge')
+          element('kbd',badge,i)
+          element('span',badge,owned?'✓ ×'+owned.count:label)
+          const info=element('span',b,null,'offer-detail')
+          info.style.setProperty('--col',position%2)
+          info.style.setProperty('--row',Math.floor(position/2))
+          position++
           const [rank,values]=preview(p,row)
-          const label=element('span',b,null,'offer-label')
-          element('kbd',label,i)
-          element('small',label,row.branch?'Signature · Branch':t.name)
-          element('b',label,rank,'offer-rank')
-          const name=element('strong',b,row.title)
-          icon(name,row.branch?'branch':t.mark)
-          element('span',b,row.id?G.Moves.BY_ID[row.id].desc:row.category==='ULTIMATE'?row.hint:row.after,'offer-effect')
-          const change=element('span',b,null,'change')
+          const heading=element('span',info,null,'offer-label')
+          element('small',heading,i)
+          icon(heading,row.branch?'branch':t.mark)
+          element('strong',heading,row.title)
+          element('b',heading,row.branch?'Branch '+label:rank,'offer-rank')
+          const effect=row.category==='ULTIMATE'?row.hint:row.label==='Ascend'?G.Moves.BY_ID[row.id].desc:row.after
+          const text=element('span',info,effect,'offer-effect')
+          if(row.branch) element('span',text,' · Cost '+row.hint.split(' · ')[1],'trade')
+          const change=element('span',info,null,'change')
           for(const [stat,from,to] of values) {
-            const value=element('span',change)
-            element('span',value,stat)
+            const value=element('span',change,stat+' ')
             element('b',value,from,'before')
             element('i',value,' → ')
             element('b',value,to,'after')
           }
-          if(row.branch) element('span',b,row.hint.replace(' · ',' · Cost '),'trade')
-          else if(row.item && row.hint) element('span',b,row.hint,'trade')
+          if(row.item && row.hint) element('span',info,row.hint,'trade')
+        } else if(owned) {
+          const node=element('details',cell,null,'tree-node taken')
+          node.name='owned-upgrade'
+          const summary=element('summary',node)
+          summary.title=owned.name+' · '+owned.effect
+          element('span',summary,owned.count?'×'+owned.count:'✓')
+          element('span',summary,label)
+          element('span',summary,owned.name,'node-name')
+          const detail=element('div',node,null,'owned-facts')
+          element('b',detail,owned.name)
+          element('span',detail,owned.effect)
+        } else {
+          // Keep mystery markup free of names, icons and future definitions.
+          const slot=t.name==='Training'?index+1:label
+          cell.disabled=true
+          cell.setAttribute('aria-disabled','true')
+          cell.setAttribute('aria-label',t.name+' '+slot+' unavailable')
+          element('span',cell,'?','tree-node mystery')
+          element('span',cell,slot,'slot-label')
         }
       }
-      // No definition, attribute, preview or icon is ever bound to a future slot.
-      if(t.locked || t.fork) {
-        const tail=t.tail=element('div',lane,null,'tree-tail')
-        const blank=parent=>element('span',parent,'?','tree-node mystery')
-        for(let i=0;i<=t.locked;i++) {
-          if(t.fork && i===Math.max(0,2-t.tier)) {
-            const split=element('div',tail,null,'locked-fork')
-            for(let j=0;j<t.fork;j++) blank(split)
-          }
-          if(i<t.locked) blank(tail)
-        }
-      }
+      lane.classList.toggle('active',!!t.offers.length)
     }
     connect(tree,root,paths)
   }
-  return {live,progress}
+  return {live,progress,layout}
 })()
