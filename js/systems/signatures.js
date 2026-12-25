@@ -71,7 +71,7 @@ G.Signatures = (() => {
       if((f.next-=dt)>0) continue
       f.next+=f.kind==='vine'?.12:.36
       for(const e of G.EnemyMgr.list) {
-        if(e.dead) continue
+        if(e.dead || e.submerged) continue
         if(f.path) {
           if(!f.path.some((q,j)=>j && G.Combat.segment(f.path[j-1],q,e,f.width))) continue
         } else if(!inside(f,e,f.a,f.m)) continue
@@ -303,7 +303,7 @@ G.Signatures = (() => {
       const u=Math.min(1,progress-i)
       const q={x:G.U.lerp(from.x,tip.x,u),y:G.U.lerp(from.y,tip.y,u)}
       for(const e of G.EnemyMgr.list) {
-        if(e.dead || s.hit.has(e) || !G.Combat.segment(p,q,e,m.width)) continue
+        if(e.dead || e.submerged || s.hit.has(e) || !G.Combat.segment(p,q,e,m.width)) continue
         s.hit.add(e)
         hit(p,e,m)
       }
@@ -341,7 +341,7 @@ G.Signatures = (() => {
   }
   function channel(p,s,hit) {
     const {m,target}=s
-    if(target.dead || dist(p,target)>m.range) return false
+    if(target.dead || target.submerged || dist(p,target)>m.range) return false
     const targets=[target]
     if(m.lvl>1) {
       const extra=near(p,m.range).filter(e=>e!==target)
@@ -359,11 +359,11 @@ G.Signatures = (() => {
     }
     return !target.dead && s.time<1.24
   }
-  function tick(p,spell,m,dt,hit) {
+  function tick(p,spell,m,dt,hit,attackDt=dt) {
     tickTrails(p,dt,hit)
     ultimate(p,m,dt,hit)
     if(m.kind==='scythe') harvest(p,m,dt,hit)
-    spell.t-=dt
+    spell.t-=attackDt
     if(m.kind==='lunge' && G.Game.st.puzzle) return
     if(!p.cast) {
       if(spell.t>0) return
@@ -374,7 +374,7 @@ G.Signatures = (() => {
     const s=p.cast
     // Keep the windup and release in proportion when cast speed changes.
     m=s.m
-    s.time+=dt*m.def.params.cd/m.cd
+    s.time+=attackDt*m.def.params.cd/m.cd
     if(m.kind==='channel') s.a=angle(p,s.target)
     p.anim.dir=G.Sprites.dirFromAngle(s.a)
     switch(m.kind) {

@@ -447,6 +447,7 @@
         "subjectSize": 35,
         "motion": "flight",
         "exposure": 1.04,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -630,6 +631,7 @@
         "subjectSize": 36,
         "motion": "flight",
         "exposure": 1.08,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -4748,7 +4750,8 @@
         ],
         "subjectSize": 36,
         "motion": "fin-left",
-        "exposure": 1.1,
+        "exposure": 1.06,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -4941,6 +4944,7 @@
         "subjectSize": 37,
         "exposure": 1.03,
         "motion": "fin-left",
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -5124,6 +5128,7 @@
         "subjectSize": 36,
         "exposure": 1.03,
         "motion": "fin-right",
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -5336,6 +5341,7 @@
         "subjectSize": 36,
         "motion": "feathers",
         "exposure": 1.07,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -5534,6 +5540,7 @@
         "subjectSize": 36,
         "motion": "feathers",
         "exposure": 1.01,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -5916,7 +5923,8 @@
         ],
         "subjectSize": 36,
         "motion": "fin-left",
-        "exposure": 1.01,
+        "exposure": 1.08,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -6081,12 +6089,13 @@
           0.714
         ],
         "subjectSize": 36,
-        "motion": "spread",
+        "motion": "fin-right",
         "exposure": 1.09,
         "strideRange": [
           1,
           16
         ],
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -6279,6 +6288,7 @@
         "subjectSize": 36,
         "motion": "spread",
         "exposure": 1.08,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -6467,6 +6477,7 @@
         "subjectSize": 36,
         "motion": "feathers",
         "exposure": 1.04,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -6666,6 +6677,7 @@
         "subjectSize": 36,
         "motion": "feathers",
         "exposure": 0.98,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -6839,6 +6851,7 @@
         "subjectSize": 36,
         "motion": "fin-left",
         "exposure": 1.07,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -15383,7 +15396,8 @@
         ],
         "subjectSize": 36,
         "motion": "fin-left",
-        "exposure": 1.28,
+        "exposure": 1.15,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -15567,6 +15581,7 @@
           34,
           4
         ],
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -15736,6 +15751,7 @@
           32,
           10
         ],
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -15912,6 +15928,7 @@
           32,
           11
         ],
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -18660,6 +18677,7 @@
           4
         ],
         "exposure": 1.12,
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -18842,6 +18860,7 @@
           32,
           15
         ],
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -19036,9 +19055,10 @@
         ],
         "exposure": 1.09,
         "strideRange": [
-          5,
+          9,
           26
         ],
+        "pearlRim": true,
         "details": {
           "body": [
             [
@@ -21266,6 +21286,7 @@
           16
         ],
         "exposure": 1.03,
+        "pearlRim": true,
         "details": {
           "body": [
             [

@@ -130,7 +130,7 @@ G.Tactics=(()=>{
       e.role==='fan'?'ranged':e.role==='jumper'?'charger':e.role
     if(!icons[role] && !e.affix) return
     c.save()
-    c.translate(Math.round(e.x),Math.round(e.y-rise-e.bodyH)-13-(e.hp<e.maxHp && !e.elite?14:0))
+    c.translate(Math.round(e.x),Math.round(e.headY(rise))-13-(e.hp<e.maxHp && !e.elite?14:0))
     const w=e.affix?(icons[role]?82:66):22
     c.beginPath();c.roundRect(-w/2,-11,w,22,6)
     c.fillStyle='#170d20';c.fill()

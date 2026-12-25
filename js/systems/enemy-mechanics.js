@@ -9,7 +9,9 @@ G.EnemyMechanics=(()=>{
     slow:'target',shockwave:'annulus',cone:'sector',fissure:'lane',
     blast:'target',push:'circle',chill:'sector',mire:'target',
     guard:'circle',link:'circle',flare:'sector',thrust:'lane',dive:'target',
-    sectors:'sector',plant:'circle',landing:'circle'
+    sectors:'sector',plant:'circle',landing:'circle',
+    brine:'circle',surface:'target',salt:'sector',breaker:'sector',eddies:'target',
+    surge:'lane',mirrors:'target',leap:'target',bell:'circle',trench:'lane',wall:'lane'
   }
   const bearing=(from,to)=>Math.atan2(to.y-from.y,to.x-from.x)
   function lane(start,a,length,r) {
@@ -48,6 +50,8 @@ G.EnemyMechanics=(()=>{
     const a=Math.atan2(p.y-e.y,p.x-e.x)
     const f={...spec,shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint}
     if(shape==='lane') f.to=offset(e,a,spec.length)
+    if(spec.tidal) G.Brine.plan(e,p,f)
+    if(f.kind==='push' && f.arc) f.shape='sector'
     if(f.kind==='charge' && f.pattern) {
       f.tracks=tracks(e,p,f)
       f.length=f.tracks[0].reduce((n,l)=>n+l.length,0)
@@ -68,6 +72,8 @@ G.EnemyMechanics=(()=>{
     return f
   }
   function covers(f,p) {
+    if(f.kind==='wall') return G.Brine.coversWall(f,p)
+    if(f.pools) return f.pools.some(pool=>covers(pool,p))
     if(f.tracks) return f.tracks.some(path=>path.some(l=>covers(l,p)))
     if(f.fans) return f.fans.some(l=>!l.safe && covers(l,p))
     if(f.to) return G.Combat.segment(f,f.to,p,2*f.r)
@@ -115,6 +121,10 @@ G.EnemyMechanics=(()=>{
   }
   function fields(st,p,dt) {
     G.Plains.tick(st,p,dt)
+    if(st.plane.id==='tides' && (st.landing || st.echo)) {
+      G.Shoals.clear(st)
+      G.Brine.clear(p)
+    }
     if(st.reflections) {
       if(st.landing || st.echo) st.reflections.length=0
       st.reflections=st.reflections.filter(f=>{
@@ -125,7 +135,7 @@ G.EnemyMechanics=(()=>{
     }
     const zones=st.foeZones
     if(!zones) return
-    if(st.landing) zones.length=0
+    if(st.landing || st.echo) zones.length=0
     let pulled=false
     for(let i=zones.length-1;i>=0;i--) {
       const f=zones[i]
@@ -147,6 +157,7 @@ G.EnemyMechanics=(()=>{
   function release(e,p,f,st) {
     const hit=()=>p.hurt(e.damage*f.power,null,e)
     e.anim.play('Attack')
+    if(f.tidal) return G.Brine.release(e,p,f,st,zone)
     switch(f.kind) {
       case 'charge':
         f.progress=0
@@ -211,6 +222,7 @@ G.EnemyMechanics=(()=>{
     G.FX.impact.ring(f.x,f.y,10,f.r,f.tint,.32,f.width||5)
   }
   function advance(e,p,f,dt) {
+    if(f.kind==='wall') return G.Brine.sweep(e,p,f,dt)
     if(f.tracks) return ride(e,p,f,dt)
     const start={x:e.x,y:e.y}
     f.progress=Math.min(1,f.progress+dt*f.speed/f.length)
@@ -256,6 +268,9 @@ G.EnemyMechanics=(()=>{
     if(st.landing || st.echo || G.BossEncounter.dueAt(st,st.boss)-st.time<2) {
       if(e.intent?.partner) e.intent.partner.dead=true
       e.intent=null
+      e.submerged=false
+      e.combo=null
+      if(e.c.mechanics.some(m=>m.tidal)) e.turn=0
       e.lit=null
       e.rest=0
       e.cool=Math.max(e.cool,1.5)
@@ -269,11 +284,12 @@ G.EnemyMechanics=(()=>{
         e.anim.loop('Idle')
         return true
       }
-      if(e.cool>0 || e.stun || e.root || d>spec.reach && !e.lit || e.march) return false
+      if(e.cool>0 || e.stun || e.root || d>spec.reach && !e.lit && !e.combo || e.march) return false
       if(spec.kind==='plant' && e.banner && !e.banner.dead && !e.banner.retired) return false
       // Separate the starts of deep hunts. Waiting hunters keep pursuing.
       if(e.miniBoss && G.EnemyMgr.list.some(o=>!o.dead && o.miniBoss && o.intent?.age<.75)) return false
       e.intent=plan(e,p,spec)
+      if(spec.tidal) G.Brine.begin(e,e.intent)
       if(spec.pattern==='split') G.Solar.pair(e,e.intent)
       if(spec.brace) G.Solar.shield(e,e.intent.a,spec.wind+.15)
       e.vx=e.vy=0
@@ -283,12 +299,15 @@ G.EnemyMechanics=(()=>{
     e.anim.dir=G.Sprites.dirFromAngle(f.a)
     e.anim.loop('Idle')
     if(f.progress==null) {
-      if((f.age+=dt)+1e-9<f.wind) return true
+      f.age+=dt
+      if(f.kind==='leap') G.Brine.leap(e,f)
+      if(f.age+1e-9<f.wind) return true
       release(e,p,f,st)
     }
     if(f.progress!=null && !advance(e,p,f,dt)) return true
     e.intent=null
     if(f.rest) e.rest=f.rest
+    if(f.tidal && f.follow) e.rest=f.recover
     e.cool=f.recover
     e.turn=((e.turn??0)+1)%e.c.mechanics.length
     return true
@@ -317,6 +336,7 @@ G.EnemyMechanics=(()=>{
   }
   function warning(c,f) {
     const k=G.U.clamp(f.age/f.wind,0,1)
+    if(f.tidal && G.Brine.warning(c,f,k,warning)) return
     if(f.fans) {
       for(const l of f.fans) warning(c,{...l,age:f.age})
       return
@@ -382,6 +402,7 @@ G.EnemyMechanics=(()=>{
   }
   function ground(c,st) {
     const reduced=G.Settings.get('reduceMotion')
+    G.Shoals.channels(c,st.shoals)
     function paint(f) {
       const key=f.kind==='pull'?'u':'b'
       G.HazardArt.paint(c,{...f,key,theme:{life:f.life}},reduced)
@@ -421,7 +442,14 @@ G.EnemyMechanics=(()=>{
       }
     }
     for(const z of st.foeZones||[]) {
-      if(z.kind==='fissure') {
+      if(z.kind==='trench') {
+        c.save();c.lineCap='round'
+        c.beginPath();c.moveTo(z.x,z.y);c.lineTo(z.to.x,z.to.y)
+        for(const [width,col] of [[2*z.r+4,'#82ffff'],[2*z.r,'#151a51'],[5,'#5674f4']]) {
+          c.strokeStyle=col;c.lineWidth=width;c.stroke()
+        }
+        c.restore()
+      } else if(z.kind==='fissure') {
         c.save()
         c.translate(z.x,z.y);c.rotate(Math.atan2(z.to.y-z.y,z.to.x-z.x))
         const d=dist(z,z.to)
@@ -433,17 +461,25 @@ G.EnemyMechanics=(()=>{
         c.lineTo(d,0);G.Danger.outline(c,'#ff5424',8)
         c.lineWidth=3;c.strokeStyle='#ffdd62';c.stroke()
         c.restore()
-      } else paint(z)
+      } else {
+        paint(z)
+        if(st.shoals) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
+      }
+    }
+    // Keep aiming lines above active pools, below heads and markers.
+    if(st.shoals) for(const e of G.EnemyMgr.list) {
+      if(!e.dead && e.intent) warning(c,e.intent)
     }
   }
   function draw(c,st) {
     c.save()
     G.Plains.cracks(c,st.plains)
+    G.Brine.draw(c,st)
     for(const f of st.reflections||[]) warning(c,f)
-    for(const z of st.foeZones||[]) if(!z.to) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
+    for(const z of st.foeZones||[]) if(!z.to && !st.shoals) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
     for(const e of G.EnemyMgr.list) {
       if(e.dead) continue
-      if(e.intent) warning(c,e.intent)
+      if(e.intent && !st.shoals) warning(c,e.intent)
       if(e.guard) {
         const {facing,arc}=e.guard
         c.beginPath();c.arc(e.x,e.y-9,e.r+13,facing-arc/2,facing+arc/2)

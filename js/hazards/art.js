@@ -8,17 +8,18 @@ G.HazardArt = (() => {
   function begin() {
     if(!layer) {
       layer=document.createElement('canvas')
-      layer.width=144; layer.height=192
+      // Leave room below the origin for the largest Shoals whirlpool.
+      layer.width=144; layer.height=224
       pen=layer.getContext('2d')
       pen.translate(72,150)
     }
-    pen.clearRect(-72,-150,144,192)
+    pen.clearRect(-72,-150,layer.width,layer.height)
   }
   function blit(c,x,y,alpha) {
     c.save()
     c.imageSmoothingEnabled=false
     c.globalAlpha*=alpha
-    c.drawImage(layer,round(x)-144,round(y)-300,288,384)
+    c.drawImage(layer,round(x)-144,round(y)-300,2*layer.width,2*layer.height)
     c.restore()
   }
   function box(col,x,y,w=1,h=w) {
@@ -310,12 +311,14 @@ G.HazardArt = (() => {
   function paint(c,z,reduced) {
     const hit=z.elapsed!=null
     // Hold one pose per phase in reduced motion. Keep the clock running.
-    const k=reduced ? .84 : z.age/z.wind
+    const k=hit ? 1 : reduced ? .84 : z.age/z.wind
     const pose=z.elapsed<.24 ? .16 : .65
     const t=hit?(reduced?pose:z.elapsed):-1
     const fade=hit && z.key!=='w'?unit((z.theme.life-z.elapsed)/.32):1
     begin()
-    painters[z.key](Math.floor(z.r/2)-2,k,t)
+    const radius=Math.floor(z.r/2)-2
+    if(z.kind==='pull') whirlpool(radius,hit?4+t*5:k*4,k)
+    else painters[z.key](radius,k,t)
     blit(c,z.x,z.y,fade)
   }
   function bind(c,pl) {

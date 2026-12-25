@@ -31,7 +31,7 @@ G.Projectiles = (() => {
     list = list.filter(p => !p.orb || (owner && p.owner !== owner) || (id && p.m.id !== id));
   }
 
-  function update(dt, player, enemies) {
+  function update(dt, player, enemies, attackDt=dt) {
     for (let i = list.length - 1; i >= 0; i--) {
       const p = list[i];
       p.t += dt;
@@ -40,13 +40,17 @@ G.Projectiles = (() => {
       if (p.orb) {
         // Orbit around the owning player.
         const o = p.owner || player;
-        p.oa += p.ospeed * dt;
+        p.oa += p.ospeed * attackDt;
         p.x = o.x + Math.cos(p.oa) * p.orad;
         p.y = o.y + Math.sin(p.oa) * p.orad * 0.7;
         continue;
       }
 
       if (p.t >= p.life) { list.splice(i, 1); continue; }
+      if (p.brine) {
+        G.Brine.advance(p,dt);
+        continue;
+      }
       if (p.gravity) {
         const angle=p.oa+p.t*1.85, radius=Math.min(180,p.boss.r+p.t*58);
         p.x=p.boss.x+Math.cos(angle)*radius;
@@ -100,7 +104,7 @@ G.Projectiles = (() => {
   function nearest(enemies, x, y, maxDist, exclude) {
     let best = null, bd = maxDist * maxDist;
     for (const e of enemies) {
-      if (e.dead || exclude?.has(e)) continue;
+      if (e.dead || e.submerged || exclude?.has(e)) continue;
       const d = G.U.dist2(x, y, e.x, e.y);
       if (d < bd) { bd = d; best = e; }
     }

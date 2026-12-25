@@ -127,7 +127,7 @@ G.Routes = (()=>{
 
   // Distance to the nearest island in a jittered lattice, in world units.
   // The still core is always exposed. Two shelves move with the tide.
-  const tide=t=>Math.round(16*Math.sin(t*Math.PI/12)/4)*4
+  const tide=t=>Math.round(16*Math.sin(t*Math.PI/12)/4)*4+(G.Game.st?.shoals?.rise||0)
   function shelf(x,y) {
     const i=Math.round(x/352),j=Math.round(y/288),d=H(i,j,seed+998)
     const dx=x-i*352-(i||j?(H(i,j,seed+996)-.5)*92:0)

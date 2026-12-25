@@ -725,6 +725,20 @@ def process(c, args, boss_box=None):
         ramp = [(14, 21, 42), (26, 42, 73), (41, 61, 94)]
         colors = [ramp[sum(value(p) >= v for v in (32, 52))] if value(p) < 64 else p
                   for p in colors]
+    if options.get("pearlRim"):
+        # Separate indigo occlusion, blue half-light and pearl edges. Leave
+        # warm metal, skin and secondary guild colours out of the highlight ramp.
+        ramp = [(16, 23, 52), (23, 45, 87), (33, 71, 112)]
+        def shoal(rgb):
+            v = value(rgb)
+            if v < 65:
+                return ramp[int(v >= 32) + int(v >= 52)]
+            r, g, b = rgb
+            if v >= 140 and b >= r and g > r:
+                return min(255, r+13), min(255, g+14), min(255, b+18)
+            return rgb
+        colors = [shoal(p) for p in colors]
+        rim = (109, 218, 235, 255)
     base, face = [paint(img, colors, options["outline"], rim) for img in [body, head]]
     if details:
         options["details"] = details

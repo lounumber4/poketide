@@ -2429,6 +2429,2337 @@
     }
   },
   {
+    "dex": 136,
+    "slug": "pearl-skipper",
+    "name": "Pearl Skipper",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "brine",
+        "reach": 280,
+        "r": 9,
+        "wind": 1,
+        "recover": 3.4,
+        "tidal": true,
+        "speed": 215,
+        "power": 0.68,
+        "lob": true
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.59,
+          0.27,
+          1,
+          0.68
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "flare": [
+          34,
+          18
+        ],
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 137,
+    "slug": "undertow-eel",
+    "name": "Undertow Eel",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "pull",
+        "reach": 218,
+        "r": 66,
+        "wind": 1,
+        "recover": 3.4,
+        "tidal": true,
+        "lead": 32,
+        "force": 385,
+        "life": 1.55
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.53,
+          0.05,
+          1,
+          0.49
+        ],
+        "subjectSize": 36,
+        "motion": "coil",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 138,
+    "slug": "sandbar-crab",
+    "name": "Sandbar Crab",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "push",
+        "reach": 119,
+        "r": 136,
+        "wind": 1,
+        "recover": 3.2,
+        "arc": 1.58,
+        "force": 275,
+        "power": 0.62
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.31,
+          0.09,
+          0.995,
+          0.96
+        ],
+        "subjectSize": 36,
+        "motion": "scuttle",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "legSplits": [
+          4,
+          9,
+          15
+        ],
+        "strideRange": [
+          0,
+          21
+        ],
+        "bodyHeight": 27
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 139,
+    "slug": "foamfin-hunter",
+    "name": "Foamfin Hunter",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 0,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "surface",
+        "reach": 216,
+        "r": 46,
+        "wind": 1.1,
+        "recover": 4.2,
+        "tidal": true,
+        "dive": true,
+        "power": 0.74
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.535,
+          0.33,
+          1,
+          0.88
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "bodyHeight": 31
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 140,
+    "slug": "storm-conch",
+    "name": "Storm Conch",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "chill",
+        "reach": 236,
+        "r": 252,
+        "wind": 1,
+        "recover": 3.4,
+        "arc": 0.83,
+        "life": 1.45,
+        "power": 0.56
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.48,
+          0.24,
+          1,
+          0.88
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "flare": [
+          21,
+          9
+        ],
+        "bodyHeight": 29
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 141,
+    "slug": "reef-pike",
+    "name": "Reef Pike",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "surface",
+        "reach": 255,
+        "r": 49,
+        "wind": 1.16,
+        "recover": 4,
+        "tidal": true,
+        "dive": true,
+        "wake": true,
+        "orbPower": 0.46,
+        "power": 0.72
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.45,
+          0.24,
+          0.87,
+          0.82
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "bodyHeight": 24
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 142,
+    "slug": "salt-witch",
+    "name": "Salt Witch",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#fff3c5",
+    "mechanics": [
+      {
+        "kind": "salt",
+        "reach": 232,
+        "r": 248,
+        "wind": 1,
+        "recover": 3.4,
+        "tidal": true,
+        "arc": 1.04,
+        "life": 3.3,
+        "power": 0.52
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.39,
+          0.0,
+          0.747,
+          0.307
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "strideRange": [
+          8,
+          25
+        ],
+        "flare": [
+          28,
+          6
+        ],
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 143,
+    "slug": "elite-143-breaker-walrus",
+    "name": "Breaker Walrus",
+    "short": "Breaker Walrus",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 5,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#68fbef",
+    "mechanics": [
+      {
+        "kind": "breaker",
+        "reach": 211,
+        "r": 234,
+        "wind": 1.1,
+        "recover": 0.38,
+        "tidal": true,
+        "arc": 1.56,
+        "force": 360,
+        "power": 0.72,
+        "follow": true
+      },
+      {
+        "kind": "surface",
+        "reach": 290,
+        "r": 78,
+        "wind": 1.05,
+        "recover": 2.7,
+        "tidal": true,
+        "dive": true,
+        "power": 1.07
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        4,
+        12,
+        44,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "heavy",
+        "exposure": 1.06,
+        "pearlRim": true
+      }
+    }
+  },
+  {
+    "dex": 144,
+    "slug": "azure-nautilus",
+    "name": "Azure Nautilus",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 1,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "brine",
+        "reach": 272,
+        "r": 9,
+        "wind": 1,
+        "recover": 4,
+        "tidal": true,
+        "speed": 244,
+        "fragments": true,
+        "power": 0.61
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.32,
+          0.21,
+          0.86,
+          0.76
+        ],
+        "subjectSize": 36,
+        "motion": "fin-right",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 145,
+    "slug": "maelstrom-ray",
+    "name": "Maelstrom Ray",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "eddies",
+        "reach": 262,
+        "r": 63,
+        "wind": 1,
+        "recover": 0.32,
+        "tidal": true,
+        "space": 97,
+        "life": 2.15,
+        "force": 465,
+        "follow": true
+      },
+      {
+        "kind": "surge",
+        "reach": 300,
+        "r": 25,
+        "wind": 1,
+        "recover": 3.4,
+        "tidal": true,
+        "length": 332,
+        "force": 318,
+        "power": 0.8
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.5,
+          0.34,
+          1,
+          0.89
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "flare": [
+          19,
+          16
+        ],
+        "bodyHeight": 32
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 146,
+    "slug": "frostwake-diver",
+    "name": "Frostwake Diver",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "chill",
+        "reach": 222,
+        "r": 237,
+        "wind": 1,
+        "recover": 0.18,
+        "arc": 0.89,
+        "life": 1.8,
+        "power": 0.48,
+        "rest": 0.18
+      },
+      {
+        "kind": "surface",
+        "reach": 264,
+        "r": 36,
+        "wind": 0.92,
+        "recover": 0.16,
+        "tidal": true,
+        "dive": true,
+        "offset": -58,
+        "power": 0.48,
+        "follow": true
+      },
+      {
+        "kind": "thrust",
+        "reach": 184,
+        "r": 20,
+        "wind": 0.9,
+        "recover": 3,
+        "length": 210,
+        "power": 0.83
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.29,
+          0,
+          0.68,
+          0.38
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "strideRange": [
+          5,
+          28
+        ],
+        "bodyHeight": 33
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 147,
+    "slug": "elite-147-queen-of-the-coral-hall",
+    "name": "Queen of the Coral Hall",
+    "short": "Coral Queen",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 7,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#68fbef",
+    "mechanics": [
+      {
+        "kind": "mirrors",
+        "reach": 276,
+        "r": 116,
+        "wind": 1.17,
+        "recover": 0.44,
+        "tidal": true,
+        "force": 485,
+        "life": 2.4,
+        "follow": true
+      },
+      {
+        "kind": "brine",
+        "reach": 340,
+        "r": 9,
+        "wind": 1,
+        "recover": 2.65,
+        "tidal": true,
+        "power": 0.79,
+        "speed": 282
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        5,
+        6,
+        43,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true
+      }
+    }
+  },
+  {
+    "dex": 148,
+    "slug": "driftglass-nymph",
+    "name": "Driftglass Nymph",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#fff3c5",
+    "mechanics": [
+      {
+        "kind": "brine",
+        "reach": 270,
+        "r": 9,
+        "wind": 1,
+        "recover": 3.4,
+        "tidal": true,
+        "power": 0.72,
+        "speed": 238,
+        "strip": 3.4
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.39,
+          0,
+          0.77,
+          0.34
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "strideRange": [
+          12,
+          29
+        ],
+        "flare": [
+          31,
+          8
+        ],
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 149,
+    "slug": "deepwater-selkie",
+    "name": "Deepwater Selkie",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 2,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "leap",
+        "reach": 215,
+        "r": 64,
+        "wind": 1.1,
+        "recover": 3.75,
+        "tidal": true,
+        "power": 0.71,
+        "force": 385
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.47,
+          0,
+          0.92,
+          0.41
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "strideRange": [
+          5,
+          35
+        ],
+        "bodyHeight": 36
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 150,
+    "slug": "elite-150-thunderjaw-whale",
+    "name": "Thunderjaw Whale",
+    "short": "Thunderjaw",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 9,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#68fbef",
+    "mechanics": [
+      {
+        "kind": "surge",
+        "reach": 274,
+        "r": 41,
+        "wind": 1.18,
+        "recover": 0.46,
+        "tidal": true,
+        "force": 328,
+        "length": 335,
+        "dive": true,
+        "power": 0.85,
+        "follow": true
+      },
+      {
+        "kind": "cone",
+        "reach": 189,
+        "r": 206,
+        "wind": 1,
+        "recover": 2.85,
+        "arc": 1.85,
+        "power": 1.17
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        4,
+        16,
+        44,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true
+      }
+    }
+  },
+  {
+    "dex": 151,
+    "slug": "lantern-angler",
+    "name": "Lantern Angler",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 3,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "pull",
+        "reach": 246,
+        "r": 90,
+        "wind": 1,
+        "recover": 0.46,
+        "tidal": true,
+        "lead": 26,
+        "force": 569,
+        "life": 2.3,
+        "lure": true,
+        "follow": true
+      },
+      {
+        "kind": "surface",
+        "reach": 318,
+        "r": 65,
+        "wind": 1,
+        "recover": 3.2,
+        "tidal": true,
+        "dive": true,
+        "power": 0.91
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.45,
+          0.1,
+          1,
+          0.83
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "flare": [
+          33,
+          9
+        ],
+        "bodyHeight": 29
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 152,
+    "slug": "abyssal-bell",
+    "name": "Abyssal Bell",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 3,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#82e9ff",
+    "mechanics": [
+      {
+        "kind": "bell",
+        "reach": 168,
+        "r": 172,
+        "wind": 1.13,
+        "recover": 4.15,
+        "tidal": true,
+        "life": 1.35,
+        "power": 0.48,
+        "orbPower": 0.57,
+        "speed": 213
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.3,
+          0.05,
+          0.96,
+          0.66
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "flare": [
+          22,
+          16
+        ],
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 153,
+    "slug": "sapphire-harpooner",
+    "name": "Sapphire Harpooner",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": false,
+    "ring": 3,
+    "role": "ranged",
+    "hovering": false,
+    "shadow": 1,
+    "tint": "#fff3c5",
+    "mechanics": [
+      {
+        "kind": "salt",
+        "reach": 234,
+        "r": 250,
+        "wind": 1,
+        "recover": 0.36,
+        "tidal": true,
+        "arc": 0.75,
+        "power": 0.46,
+        "life": 3.7,
+        "follow": true
+      },
+      {
+        "kind": "trench",
+        "reach": 282,
+        "r": 23,
+        "wind": 1,
+        "recover": 3.6,
+        "tidal": true,
+        "length": 310,
+        "power": 0.79,
+        "force": 455
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "palette": "U",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.12,
+          0.02,
+          0.57,
+          0.45
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 1.06,
+        "pearlRim": true,
+        "strideRange": [
+          1,
+          24
+        ],
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 154,
+    "slug": "elite-154-lord-of-the-drowned-strait",
+    "name": "Lord of the Drowned Strait",
+    "short": "Strait Lord",
+    "planes": [
+      "tides"
+    ],
+    "colors": [
+      "U"
+    ],
+    "enemyOnly": true,
+    "miniBoss": true,
+    "minDepth": 10,
+    "role": "chase",
+    "hovering": false,
+    "shadow": 2,
+    "tint": "#68fbef",
+    "mechanics": [
+      {
+        "kind": "surface",
+        "reach": 298,
+        "r": 79,
+        "wind": 1.2,
+        "recover": 0.48,
+        "tidal": true,
+        "dive": true,
+        "offset": -53,
+        "power": 0.96,
+        "follow": true
+      },
+      {
+        "kind": "eddies",
+        "reach": 308,
+        "r": 79,
+        "wind": 1,
+        "recover": 0.5,
+        "tidal": true,
+        "space": 108,
+        "life": 2.94,
+        "force": 556,
+        "follow": true
+      },
+      {
+        "kind": "wall",
+        "reach": 335,
+        "r": 19,
+        "wind": 1.19,
+        "recover": 3.3,
+        "tidal": true,
+        "width": 110,
+        "length": 312,
+        "speed": 325,
+        "force": 435,
+        "power": 1.05
+      }
+    ],
+    "art": {
+      "source": "bespoke",
+      "size": "large",
+      "box": [
+        6,
+        7,
+        42,
+        45
+      ],
+      "options": {
+        "frame": 96,
+        "paletteSize": 32,
+        "motion": "coil",
+        "exposure": 1.06,
+        "pearlRim": true
+      }
+    }
+  },
+  {
     "dex": 155,
     "slug": "elite-155-barrow-wight-lord",
     "name": "Barrow Wight Lord",

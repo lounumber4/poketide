@@ -11,7 +11,7 @@ G.Combat = (() => {
   const activation=m=>m.drain?{...m,drainHits:{count:0}}:m
   const tint={crit:'#88ff53',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
   function hit(pl,e,m,k=1,shot=null) {
-    if(e.dead) return
+    if(e.dead || e.submerged) return
     const s=pl.S, crit=Math.random()<s.crit+.05
     const mult=G.Types.mult(m.type,e.types)
     const base=m.dmg*pl.atk*k*mult*G.RunItems.superK(pl,mult)
@@ -137,7 +137,7 @@ G.Combat = (() => {
     }
   }
   function danger(x,y,r,dmg,origin) {fields.push({x,y,r,dmg,origin,wind:.85,life:.85,age:0})}
-  function tickFields(pl,dt) {
+  function tickFields(pl,dt,attackDt) {
     for(let i=fields.length-1;i>=0;i--){
       const f=fields[i],m=f.m
       f.age+=dt
@@ -150,7 +150,7 @@ G.Combat = (() => {
         }
       } else if(m.kind==='turret') {
         const target=nearest(f,m.range)
-        if(target && f.age>=f.next) {shoot(f,m,angle(f,target)); f.next=f.age+m.rate}
+        if((f.next-=attackDt)<=0 && target) {shoot(f,m,angle(f,target)); f.next=m.rate}
       } else if(m.kind==='trail') {
         if(f.age>=f.next){ for(const e of near(f,m.radius)) hit(pl,e,m); f.next+=.45 }
       } else if((m.kind==='meteor' && f.life<=0) || (m.kind==='mine' && f.age>.3 && near(f,18).length)) {
@@ -161,11 +161,15 @@ G.Combat = (() => {
       if(f.life<=0) fields.splice(i,1)
     }
   }
-  function tick(dt,pl,now) {
+  function tick(dt,pl) {
+    // Advance work remaining, never bake water drag into a move or cooldown.
+    // Time already spent winding up is preserved on every shoreline crossing.
+    const attackDt=dt*(pl.attackRate??1)
+    pl.attackClock=(pl.attackClock??0)+attackDt
     for(const spell of pl.moves) {
       const m=G.Stats.moveFor(pl,spell)
       if(pl.creature.signature?.id===m.id) {
-        G.Signatures.tick(pl,spell,m,dt,hit)
+        G.Signatures.tick(pl,spell,m,dt,hit,attackDt)
         continue
       }
       if(m.kind==='dash' && (G.Game.st.puzzle || pl.cast?.m.kind==='lunge')) continue
@@ -180,7 +184,7 @@ G.Combat = (() => {
         }
         continue
       }
-      if((spell.t-=dt)>0) continue
+      if((spell.t-=attackDt)>0) continue
       const reach=m.kind==='meteor'?360*pl.S.range:m.life?m.life*m.speed:m.kind==='boomerang'?m.radius:430*pl.S.range
       const target=nearest(pl,reach)
       if(!['buff','aura','mine','turret','trail','nova'].includes(m.kind) && !target) continue
@@ -189,14 +193,15 @@ G.Combat = (() => {
       spell.t=m.cd
       if(!pl.anim.busy()) pl.anim.play('Attack')
     }
-    tickFields(pl,dt)
-    G.Projectiles.update(dt,pl,G.EnemyMgr.list)
+    tickFields(pl,dt,attackDt)
+    G.Projectiles.update(dt,pl,G.EnemyMgr.list,attackDt)
     const shots=G.Projectiles.all()
     for(let i=shots.length-1;i>=0;i--){
       const p=shots[i]
       if(!p.friendly) {
-        if(p.life>0 && distance(p,pl)<p.r+pl.r) {
+        if(p.life>0 && !(p.strip && !p.bounced) && distance(p,pl)<p.r+pl.r) {
           if(p.boss) G.BossCombat.strike(p.boss,pl,p.dmg,p.effect)
+          else if(p.brine) G.Brine.hit(p,pl)
           else pl.hurt(p.dmg,null,p)
           shots.splice(i,1)
         }
@@ -204,8 +209,8 @@ G.Combat = (() => {
       }
       for(const e of near(p,p.r)){
         if(p.orb){
-          if((p.hitLog.get(e)??-1)>now) continue
-          p.hitLog.set(e,now+p.rehit)
+          if((p.hitLog.get(e)??-1)>pl.attackClock) continue
+          p.hitLog.set(e,pl.attackClock+p.rehit)
         } else if(p.hits.has(e)) continue
         else p.hits.add(e)
         if(p.m.kind==='longbow') G.Signatures.arrowHit(pl,p,e)
@@ -252,14 +257,15 @@ G.Combat = (() => {
     for(const p of G.Projectiles.all()) if(!p.friendly && p.life>0) {
       c.save()
       c.translate(Math.round(p.x),Math.round(p.y))
-      if(!p.gravity) {
+      if(p.brine) G.Brine.shot(c,p)
+      else if(!p.gravity) {
         c.rotate(Math.atan2(p.vy,p.vx))
         c.beginPath(); c.moveTo(0,-p.r); c.lineTo(-p.r*2.6,0); c.lineTo(0,p.r)
         c.strokeStyle=ink; c.lineWidth=4; c.stroke()
         c.fillStyle=crimson; c.fill()
       }
       c.beginPath(); c.arc(0,0,p.r,0,TAU)
-      c.fillStyle=crimson; c.fill()
+      c.fillStyle=p.brine?(p.bounced?'#6555d8':'#167cb0'):crimson; c.fill()
       G.Danger.outline(c,G.Danger.amber,2)
       c.fillStyle=light; c.fillRect(-2,-2,4,4)
       c.restore()

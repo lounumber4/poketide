@@ -109,13 +109,13 @@ G.MiniBoss=(()=>{
         }
         c.restore()
       }
-      if(!edge) {
+      if(!edge && !e.submerged) {
         const title=e.c.short,size=phone?21:14
         c.font='bold '+size+'px Pixel'
         c.textAlign='center'
         const width=Math.ceil(c.measureText(title).width)+20
         const clamp=u=>G.U.clamp(u,x+width/2+8,x+w-width/2-8)
-        const above=e.y-e.bodyH-e.rise()-size-14
+        const above=e.headY()-size-14
         const clear=(u,v)=>v-y>=size/2+8 && !obstacles.some(b=>
           u-x+width/2+4>b.left*w/innerWidth && u-x-width/2-4<b.right*w/innerWidth &&
           v-y-size/2-8<b.bottom*h/innerHeight && v-y+size/2+10>b.top*h/innerHeight)

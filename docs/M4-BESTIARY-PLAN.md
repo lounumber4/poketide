@@ -2,7 +2,7 @@
 
 ## Release map
 
-Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Wave 2 completes the Plains. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
+Reserve 115–214 for 100 enemy-only encounters. Each plane owns 15 regulars and five hunting mini-bosses. Wave 1 introduced five pilots. Wave 2 completes the Plains and Wave 3 completes the Shoals. Rows marked **Live** are in play. Other rows are reservations, with no artwork or live spawn weight yet. Never compact the gaps. Numeric IDs 1–114, their secondary affinities, and saved collections stay intact.
 
 |Wave|Owner|Range|Deliverable|
 |---|---|---|---|
@@ -45,12 +45,15 @@ A foe carries `enemyOnly: true`, one home plane, a tint, and an ordered `mechani
 |Live|pull with r, force and life, then cone with r and arc in radians|Steer out of the whirlpool, then turn behind the turtle. Pull forces do not stack.|
 |Live|summon with adds, r and limit, slow with r and life|Clear the two or three raised guards before the next call. Leave the hand circle to recover movement.|
 |Live|shockwave with radius r and width, snare with length, r and root|Step inward or outward from the annulus. Dodge across the thorn line. The brief root shares existing snag immunity and landing escape.|
-|Working, unused|blast, push, chill and mire|Targeted burst, radial push, chilling sector and ticking slow pool. Test with explicit power, force, arc, life and interval as appropriate.|
+|Live|push, chill, salt, trench and leap|Step outside the sector or landing ring. Armor loss leaves 35% of current armor for 3.3–3.7 seconds. Repeated hits refresh the timer.|
+|Live|brine, bounce, mirrors and bell|Diamonds mark banks. Cross the dashed path before the orb arrives. The glass orb strips armor only on its return.|
+|Live|surface, breaker, eddies, surge and wall|Move off the breach mark. Submerged foes cannot be hit. Cross a surge sideways or escape around the ends of a moving wall.|
+|Working, unused|blast and mire|Targeted burst and ticking slow pool.|
 |Live|guard, link, plant|Blue arcs block half of frontal hits. Flank the arc or hit the formation with an area attack. Separate a gold speed link or blue renewal link, kill the source, or break a planted banner. Watch for a reflected burst.|
 |Live|flare, sectors, dive, thrust, landing and patterned charges|Escape the locked warning. A flash shades only distant terrain outside an open arc. Green marks the safe sector. Destroy the tethered outrider to remove its lane.|
-|Scaffold|reflect, reanimate, bounce, flank, fuse, phase|Tested calculations for capped retaliation, overkill, ricochet, pack targets, bomb setup and timed phases. Later waves own triggers and release tuning.|
+|Scaffold|reflect, reanimate, flank, fuse, phase|Tested calculations for capped retaliation, overkill, pack targets, bomb setup and timed phases. Later waves own triggers and release tuning.|
 
-Later families can build armor loss, poison, corpse bursts, lobs, emerging attackers, bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
+Later families can build poison, corpse bursts, bark stance, seeds and spores from these pieces. These effects are planned. Do not ship a family until its cast changes gameplay, its cue communicates the affected space, and a test demonstrates escape or interruption.
 
 ## Sunlit Plains · 115–134
 
@@ -81,30 +84,39 @@ Bronze dusk lengthens the shadows in Mid. Outer dust squalls sweep across cavalr
 
 ## Sapphire Shoals · 135–154
 
-Rising tides cover sandbars, storm rain reveals current direction, then luminous deep channels signal the abyss. Alternate surge and undertow with a still-water seam. Polish fin gaps, pearl rims and blue-on-blue contrast. Pair suction with brine rebounds, pushing waves, chill, armor stripping and submergence.
+The champion and wading foes sink 25% in shallows and 50% in deep water or armed undertow. Swimmers settle 12% and 24% below the surface. Flying foes cast a shadow and stay aloft. The waterline moves through a quarter of the body in 125 ms. The attack clock samples the feet immediately, running at 82% in shallows, 64% in deep water and 100% on dry ground. Dry ground, Protection from Blue and boss landings restore full cadence even during a windup. Ultimate timers run at normal speed.
+
+|Level|Light and water|Extra currents|
+|---|---|---|
+|1–3|Sunlit sandbars and the normal tide|None|
+|4–6|Sea mist and 8 units of tide rise|One every 13 s|
+|7–9|Squalls, lightning and 12 units of rise|Two every 9 s|
+|10+|Indigo edges, luminous spray and 16 units of rise|Three every 6.5 s|
+
+A volley marks the player's last position for 1.35 seconds, with 220 ms between adjacent lanes. Leave the marked strip or stand in the 54-unit gap. A cyan surge pushes for 1.45 seconds and hits once for 5.5% of maximum health, with a minimum of 6 before mitigation. Violet undertow pulls for 2.1 seconds and counts as deep water. Protection from Blue prevents both effects. Boss landings clear currents, brine, hostile pools and armor loss. Reduced motion keeps the outlines and suppresses lightning.
 
 |Dex|Name|Ring|Class|Silhouette|Mechanic|
 |---|---|---|---|---|---|
 |135|Riptide Tortoise|Mid preview 3|Mini **Live**|Reef plates and a cresting wave|Whirlpool pulls toward the eye before a wide snap|
-|136|Pearl Skipper|Frontier|Regular|Splayed fins|Lob one brine orb that rebounds once|
-|137|Undertow Eel|Frontier|Regular|Hooked tail|Draw the player toward a small eddy|
-|138|Sandbar Crab|Frontier|Regular|One broad claw|Sweep a short push cone|
-|139|Foamfin Hunter|Frontier|Regular|Triangular dorsal fin|Submerge, then surface at a marked point|
-|140|Storm Conch|Mid|Regular|Spiral horn|Send a chilling wave across a current|
-|141|Reef Pike|Mid|Regular|Needle jaw|Dive beneath an orb and erupt in its wake|
-|142|Salt Witch|Mid|Regular|Salt crystal wand|Strip armor briefly with a pale wave|
-|143|Breaker Walrus|Mid 5|Mini|Paired ivory tusks|Push toward a whirlpool, then breach its rim|
-|144|Azure Nautilus|Mid|Regular|Tall ridged shell|Bank brine shots off marked shell fragments|
-|145|Maelstrom Ray|Outer|Regular|Diamond wings|Cast opposing eddies before a central surge|
-|146|Frostwake Diver|Outer|Regular|Trident and veil|Surface behind a slowing wave and thrust|
-|147|Queen of the Coral Hall|Outer 7|Mini|Branching coral fan|Shed orb mirrors, pull inward, fire banked shots|
-|148|Driftglass Nymph|Outer|Regular|Long glass ribbons|Strip armor along the return path of a bouncing orb|
-|149|Deepwater Selkie|Outer|Regular|Seal mantle|Leap from a pool and push across its edge|
-|150|Thunderjaw Whale|Outer 9|Mini|Split fluke and huge jaw|Dive, split the sea with a surge, then close a snapping cone|
-|151|Lantern Angler|Deep|Regular|Glowing lure|Draw into the light and emerge on its far side|
-|152|Abyssal Bell|Deep|Regular|Trailing jellyfish veil|Pulse chill and release rebounding brine inside the pulse|
-|153|Sapphire Harpooner|Deep|Regular|Forked harpoon|Strip armor, then push the target toward a lit trench|
-|154|Lord of the Drowned Strait|Deep 10|Mini|Coiled sea serpent and pearl crown|Chain submergence, paired whirlpools and a sweeping tidal wall|
+|136|Pearl Skipper|Frontier|Regular **Live**|Splayed fins|Lob one brine orb that rebounds once|
+|137|Undertow Eel|Frontier|Regular **Live**|Hooked tail|Draw the player toward a small eddy|
+|138|Sandbar Crab|Frontier|Regular **Live**|One broad claw|Sweep a short push cone|
+|139|Foamfin Hunter|Frontier|Regular **Live**|Triangular dorsal fin|Submerge, then surface at a marked point|
+|140|Storm Conch|Mid|Regular **Live**|Spiral horn|Send a chilling wave across a current|
+|141|Reef Pike|Mid|Regular **Live**|Needle jaw|Dive beneath an orb and erupt in its wake|
+|142|Salt Witch|Mid|Regular **Live**|Salt crystal wand|Strip armor briefly with a pale wave|
+|143|Breaker Walrus|Mid 5|Mini **Live**|Paired ivory tusks|Push toward a whirlpool, then breach its rim|
+|144|Azure Nautilus|Mid|Regular **Live**|Tall ridged shell|Bank brine shots off marked shell fragments|
+|145|Maelstrom Ray|Outer|Regular **Live**|Diamond wings|Cast opposing eddies before a central surge|
+|146|Frostwake Diver|Outer|Regular **Live**|Trident and veil|Surface behind a slowing wave and thrust|
+|147|Queen of the Coral Hall|Outer 7|Mini **Live**|Branching coral fan|Shed orb mirrors, pull inward, fire banked shots|
+|148|Driftglass Nymph|Outer|Regular **Live**|Long glass ribbons|Strip armor along the return path of a bouncing orb|
+|149|Deepwater Selkie|Outer|Regular **Live**|Seal mantle|Leap from a pool and push across its edge|
+|150|Thunderjaw Whale|Outer 9|Mini **Live**|Split fluke and huge jaw|Dive, split the sea with a surge, then close a snapping cone|
+|151|Lantern Angler|Deep|Regular **Live**|Glowing lure|Draw into the light and emerge on its far side|
+|152|Abyssal Bell|Deep|Regular **Live**|Trailing jellyfish veil|Pulse chill and release rebounding brine inside the pulse|
+|153|Sapphire Harpooner|Deep|Regular **Live**|Forked harpoon|Strip armor, then push the target toward a lit trench|
+|154|Lord of the Drowned Strait|Deep 10|Mini **Live**|Coiled sea serpent and pearl crown|Chain submergence, paired whirlpools and a sweeping tidal wall|
 
 ## Dreadmire Swamp · 155–174
 
@@ -188,6 +200,8 @@ Sun shafts turn amber, pollen winds drift across paths, and moonlit flowers mark
 |214|Ancient of the First Grove|Deep 10|Mini|Walking canopy and root arch|Divide the pack, bloom a corridor and alternate reflection with exposed slams|
 
 ## Review route
+
+Run `npm run test:wave3` and `npm run sim:wave3`. The Shoals trial samples five 20-second routes per champion at each of four depths. It reports frame-weighted water exposure and attack rate, completed casts, currents and first contacts. Set `MANATIDE_ARTIFACTS` to the screenshot directory and run `npm run capture:wave3` for the lineups, water comparison, four staged gameplay views and phone frame.
 
 Run `npm run test:wave2` and `npm run sim:wave2`. Set `MANATIDE_ARTIFACTS` to the screenshot directory for `node tools/capture-m4-wave2-plains.mjs`. The Plains trial samples five 20-second routes per champion at each of four depths. Each crack segment lights 1.12 seconds before it splits, with 135 ms between segments and at most one hit per path. Mid, Outer and Deep use four, six and eight segments every 13, 9 and 6.5 seconds respectively. A Mason can add a four-segment line. Landing clears both sources.
 

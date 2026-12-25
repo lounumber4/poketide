@@ -25,8 +25,11 @@ function depthRun() {
   pl.x=0
   step(0)
   for(const boundary of [G.Chests.levelSize,50*G.Chests.levelSize]) {
+    // Cross from the same distance on each side. A shore can straddle
+    // the boundary, so the return step may be shorter than the first.
     pl.x=boundary-.1
     step(1)
+    pl.x=boundary+.1
     step(-1)
   }
   return states

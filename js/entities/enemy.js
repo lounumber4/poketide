@@ -5,7 +5,7 @@ const ENEMY_XP_MULT = .25
 G.EnemyMgr = {
   list:[],
   all(){return this.list},
-  queryCircle(x,y,r){return this.list.filter(e=>!e.dead && G.U.dist2(x,y,e.x,e.y)<=(r+e.r)**2)}
+  queryCircle(x,y,r){return this.list.filter(e=>!e.dead && !e.submerged && G.U.dist2(x,y,e.x,e.y)<=(r+e.r)**2)}
 }
 
 G.Enemy = class {
@@ -25,6 +25,7 @@ G.Enemy = class {
     this.elite=false
     this.hover=c.hovering
     this.miniBoss=!!c.miniBoss
+    this.submersion=0
     const key=this.miniBoss?'elite-'+c.dex:c.dex
     this.anim=new G.Sprites.Animator(boss?G.Sprites.bossKey(c.dex):key)
     this.resize(boss?3:.85)
@@ -42,7 +43,7 @@ G.Enemy = class {
     this.bodyH=G.Sprites.bodyHeight(key,scale)
   }
   hurt(n,color,dx=0,dy=0,knock=0,move={},crit=false) {
-    if(this.dead) return 0
+    if(this.dead || this.submerged) return 0
     const {credit=true,ultHits=0}=move
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
     if(this.standard || this.outrider) knock=0
@@ -231,14 +232,23 @@ G.Enemy = class {
     }
   }
   rise() {
+    if(this.intent?.lift) return this.intent.lift
     if(this.lift) return Math.min(16,this.lift*32)
     if(this.intent?.pounce && this.intent.progress) return 34*Math.sin(Math.PI*this.intent.progress)
     if(this.intent?.kind==='shockwave') return 14*this.intent.age/this.intent.wind
     return this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
       this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
   }
+  // Airborne sprites clear the waterline. Badges and health bars follow
+  // the visible head even when the takeoff tile is still deep.
+  sink(rise) {
+    return rise?0:this.bodyH*this.submersion
+  }
+  headY(rise=this.rise()) {
+    return this.y-rise-this.bodyH+this.sink(rise)
+  }
   barY(rise=this.rise()) {
-    return Math.round(this.y-rise-this.bodyH)-(this.elite?36:12)
+    return Math.round(this.headY(rise))-(this.elite?36:12)
   }
   drawHealth(c,rise) {
     const w=46,h=8,x=Math.round(this.x)-w/2,y=this.barY(rise)
@@ -259,6 +269,7 @@ G.Enemy = class {
   }
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
+    if(this.submerged) return
     if(this.outrider && this.dead) return
     if(this.standard) {
       if(!this.dead) G.Solar.drawStandard(c,this)
@@ -272,7 +283,9 @@ G.Enemy = class {
     }
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
     const rise=this.rise()
-    this.anim.draw(c,this.x,this.y-rise,{gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
+    const sink=this.sink(rise)
+    this.anim.draw(c,this.x,this.y-rise,{sink,gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
+    if(sink) G.Shoals.collar(c,this)
     if(this.dead) return
     c.save()
     c.globalAlpha*=G.Settings.get('dangerOpacity')

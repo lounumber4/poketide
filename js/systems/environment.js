@@ -24,11 +24,12 @@ G.Environment=(()=>{
   }
   const wet=zone=>zone==='shallow' || zone==='deep'
   function water(p) {
-    if(traps.some(t=>t.type==='undertow' && t.armed && distance(t,p)<=t.r)) return 'deep'
+    if(traps.some(t=>t.type==='undertow' && t.armed && distance(t,p)<=t.r) ||
+       G.Shoals.undertow(G.Game.st.shoals,p)) return 'deep'
     return G.Routes.water(p.x,p.y,G.Routes.tide(G.Game.st.time))
   }
   function speed(p) {
-    if(G.Game.st.landing || G.Wilderness.guards({planeHazard:true})) return 1
+    if(G.Game.st.landing || G.Wilderness.guards({planeHazard:true}) || (plane.id==='tides' && G.Game.st.echo)) return 1
     const zone=plane.id==='tides'?water(p):null
     let factor=zone==='deep'?.56:zone==='shallow'?.8:1
     for(const t of traps) if(t.armed && t.slow && inside(t,p)) factor=Math.min(factor,t.slow)
@@ -38,8 +39,8 @@ G.Environment=(()=>{
     const zone=water(p),was=p.water
     p.water=zone
     if(wet(zone) && was!==zone) G.Audio.environment('wade')
-    // The shallow shelf gives time to cross, but only dry ground refills air.
-    const rate=st.landing?-.8:zone==='deep'?1/5:zone==='shallow'?1/16:-.8
+    // Protection and landing grace refill air at the dry-ground rate.
+    const rate=G.Shoals.safe(st)?-.8:zone==='deep'?1/5:zone==='shallow'?1/16:-.8
     p.drowning=G.U.clamp(p.drowning+dt*rate,0,1)
     if(p.drowning>=.7 && (pulse-=dt)<=0) {
       G.Audio.environment('heartbeat')
@@ -257,7 +258,10 @@ G.Environment=(()=>{
     }
   }
   function update(dt,p,st,axis) {
-    if(plane.id==='tides') breathe(dt,p,st)
+    if(plane.id==='tides') {
+      G.Shoals.tick(st,p,dt)
+      breathe(dt,p,st)
+    }
     if(G.BossEncounter.locked(st)) return
     updateTraps(dt,p)
     if((ambience-=dt)<=0) {
@@ -271,6 +275,6 @@ G.Environment=(()=>{
       case 'wilds': grove(dt,p,depth);chop(p,dt,axis);break
     }
   }
-  return {reset,clearThreats,blocked,death,update,speed,walls,traps,embers,lashes,effects,
+  return {reset,clearThreats,blocked,death,update,speed,water,walls,traps,embers,lashes,effects,
     get remaining(){return fade}}
 })()

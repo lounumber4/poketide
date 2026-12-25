@@ -143,7 +143,7 @@ G.Spawner = {
       const size=2*radius*.83
       for(let i=0;i<list.length;i++) {
         const a=list[i]
-        if(a.dead) continue
+        if(a.dead || a.submerged) continue
         let c=cell(a,size)
         // Insert only after resolving earlier bodies. Visit low bits first
         // so each push sees exactly the positions left by the previous pair.

@@ -139,7 +139,11 @@ G.Game = (() => {
     G.Spawner.update(dt,pl,st)
     if(st.puzzle && G.BossEncounter.locked(st)) G.Wilderness.cancel()
     if(pl.dead) return finish()
-    G.Combat.tick(dt,pl,st.time)
+    G.Combat.tick(dt,pl)
+    if(st.shoals) {
+      G.Shoals.wade(pl,dt)
+      for(const e of G.EnemyMgr.list) G.Shoals.wade(e,dt)
+    }
     if(pl.dead) return finish()
     G.FX.tick(dt)
     G.BossEffects.track(st,pl,dt)
@@ -212,6 +216,7 @@ G.Game = (() => {
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
     G.Plains.light(c,st,pl,x,y,w,h)
+    if(st.shoals) G.Shoals.light(c,st,x,y,w,h)
     G.BossEffects.ground(c,st,pl,x,y,w,h)
     effects(x,y,w,h)
     // Solid pickups and hazard artwork stay above even a full volley.

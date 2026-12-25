@@ -10,7 +10,7 @@ G.Player = class {
       gold:0,earned:0,kills:0,dmgDealt:0,statsVer:0,armorK:1,items:{},buffs:[],bank:0,
       bans:perks.bans,skips:perks.skips,rerolls:perks.rerolls,choices:3+perks.choices,
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
-      drowning:0,water:plane?.id==='tides'?'sandbar':null,chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
+      drowning:0,submersion:0,armorBreak:0,water:plane?.id==='tides'?'sandbar':null,chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
     this.drainWindow=[]
     this.bumpTime=0
     this.guardTime=this.sunShield=this.souls=0
@@ -51,9 +51,23 @@ G.Player = class {
     const first=this.moves[0]
     return first?.def.tiers?first:null
   }
+  get attackRate() {
+    if(!this.water || G.Shoals.safe(G.Game.st)) return 1
+    const zone=G.Environment.water(this)
+    return zone==='deep'?.64:zone==='shallow'?.82:1
+  }
+  stripArmor(seconds) {
+    if(!!this.armorBreak===!!seconds) {
+      this.armorBreak=Math.max(this.armorBreak,seconds)
+      return
+    }
+    this.armorBreak=seconds
+    this.refreshStats()
+    if(seconds) G.FX.callout(this.x,this.y-this.bodyH,'ARMOR BREAK','#fff1a9')
+  }
   refreshStats() {
     const s=this.S=G.Stats.total(this.mods)
-    s.armor*=this.armorK
+    s.armor*=this.armorK*(this.armorBreak?.35:1)
     this.statsVer++
     this.luck=s.luck
     // The original forms gain HP on ascension. The five signatures instead
@@ -183,6 +197,10 @@ G.Player = class {
     this.refreshStats()
   }
   update(dt,axis) {
+    if(this.armorBreak) {
+      if(this.armorBreak<=dt || G.Shoals.safe(G.Game.st)) this.stripArmor(0)
+      else this.armorBreak-=dt
+    }
     const [dx,dy]=axis, terrain=G.Hazards.movement(this,dt)
     const speed=Math.min(this.chill>0?.68:1,terrain?.speed??1,G.Environment.speed(this))
     const step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed
@@ -234,11 +252,13 @@ G.Player = class {
       c.restore()
     }
     if(this.invuln>0 && this.S.ward) G.FXMarker(c,this.x,this.y,28,'#9deaff')
-    const tip=this.y-this.bodyH-12
+    const sink=this.bodyH*this.submersion
+    const tip=this.y-this.bodyH+sink-12
     c.fillStyle='#fff493'
     c.beginPath()
     c.moveTo(this.x-7,tip-6); c.lineTo(this.x+7,tip-6); c.lineTo(this.x,tip+3)
     c.closePath(); c.fill(); c.strokeStyle='#100c13'; c.stroke()
-    this.anim.draw(c,this.x,this.y,{color:G.U.TYPE_COLOR[this.creature.types[0]],flash:this.hitFlash>0,softFlash:true})
+    this.anim.draw(c,this.x,this.y,{sink,color:G.U.TYPE_COLOR[this.creature.types[0]],flash:this.hitFlash>0,softFlash:true})
+    if(sink) G.Shoals.collar(c,this)
   }
 }

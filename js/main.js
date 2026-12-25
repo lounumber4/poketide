@@ -595,7 +595,9 @@ G.UI = (() => {
       const air=element('div',vitals,null,'breath')
       air.setAttribute('role','meter')
       air.setAttribute('aria-label','Drowning')
-      element('span',air)
+      const reading=element('div',air,null,'water-reading')
+      element('span',reading)
+      element('span',reading,null,'water-drag')
       element('i',air)
     }
     const blessing=element('small',vitals,color(plane.color).glyph+' '+plane.blessing.name,'blessing')
@@ -790,11 +792,15 @@ G.UI = (() => {
     if(air) {
       const used=Math.floor(p.drowning*100)
       const terrain={sandbar:'Sandbar',outcrop:'Rock',shallow:'Shallow',deep:'Deep'}[p.water]
-      const label=used===100?'Drowning!':('Breath '+(100-used)+'% · '+terrain)
-      if(air.firstChild.textContent!==label) {
-        air.firstChild.textContent=label
+      const rate=p.attackRate
+      const drag=rate<1?'ATK SPD '+Math.round(rate*100)+'%':''
+      const label=used===100?'Drowning!':((innerWidth<=580?'Air ':'Breath ')+(100-used)+'% · '+terrain)
+      const [gauge,badge]=air.firstChild.children
+      if(gauge.textContent!==label || badge.textContent!==drag) {
+        gauge.textContent=label
+        badge.textContent=drag
         air.setAttribute('aria-valuenow',used)
-        air.setAttribute('aria-valuetext',label)
+        air.setAttribute('aria-valuetext',label+(drag?' · Attack speed '+Math.round(rate*100)+'%':''))
         air.classList.toggle('low',used>=70)
         air.style.setProperty('--used',used+'%')
       }

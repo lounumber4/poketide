@@ -15,7 +15,7 @@ G.Sprites = (() => {
   function hovers(dex) { const m = meta(dex); return !!(m && m.hv); }
 
   /* Cache a white source-in version of each sheet for damage flashes. Reusing it is much cheaper than applying ctx.filter during every enemy draw. */
-  const whites = new WeakMap(), golds = new WeakMap();
+  const whites = new WeakMap(), golds = new WeakMap(), brine = new WeakMap();
   function white(img, cache=whites) {
     let c = cache.get(img);
     if (c) return c;
@@ -24,7 +24,7 @@ G.Sprites = (() => {
     const x = c.getContext('2d');
     x.drawImage(img, 0, 0);
     x.globalCompositeOperation = 'source-in';
-    x.fillStyle = cache===golds?'#ffda52':'#ffffff';
+    x.fillStyle = cache===golds?'#ffda52':cache===brine?'#31d8e6':'#ffffff';
     x.fillRect(0, 0, c.width, c.height);
     cache.set(img, c);
     return c;
@@ -409,6 +409,20 @@ G.Sprites = (() => {
       const k = PX * this.drawScale;
       const dx = -m.ax * k, dy = -m.ay * k;
       const prev = ctx.globalAlpha;
+      if (opts.sink > 0) {
+        // The feet stay at the collision point. Lower every sprite layer
+        // through that plane, retaining a narrow wash below the surface.
+        const sink = Math.round(opts.sink), wash = Math.min(sink, Math.ceil(k*5));
+        ctx.translate(0,sink);
+        ctx.save();
+        ctx.beginPath(); ctx.rect(dx,-sink,m.w*k,wash); ctx.clip();
+        ctx.globalAlpha = prev*alpha*.32;
+        ctx.drawImage(s.img,sx,sy,m.w,m.h,dx,dy,m.w*k,m.h*k);
+        ctx.globalAlpha = prev*alpha*.42;
+        ctx.drawImage(white(s.img,brine),sx,sy,m.w,m.h,dx,dy,m.w*k,m.h*k);
+        ctx.restore();
+        ctx.beginPath(); ctx.rect(dx-3,dy-3,m.w*k+6,-dy-sink+3); ctx.clip();
+      }
       if (alpha < 1) ctx.globalAlpha = prev * alpha;
       if (opts.gold) {
         const gold = white(s.img, golds);

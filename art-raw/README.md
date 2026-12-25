@@ -2,6 +2,36 @@
 
 Each accepted image comes from Codex's built-in image_gen tool. A matching .prompt.txt stores the exact prompt. The raw image is the source for the deterministic local Pillow processor described in [the pipeline](../docs/ART-PIPELINE.md). These files are development sources. Only the reduced sheets and portraits ship in the offline game.
 
+## ManaTide 4.0 · Wave 3 Sapphire Shoals
+
+24 December 2026. Codex's built-in image_gen tool produced 19 accepted poses from 20 requests. The first Storm Conch prompt matched a title on the originality list. A revised request produced the accepted pose. Only the unedited accepted images and their exact prompts are included here. All face right on flat magenta, with space around the outer tips. I reviewed the keyed silhouettes, portraits and five animations alongside Riptide Tortoise.
+
+The [recipes](../content/foes.json) use the Wave 2 regular processor for 15 foes and the density-two hunter processor for four. Run `python -B tools/process-sprite.py --foes --dex 136` with a regular's ID or `python -B tools/process-sprite.py --bosses --dex 143` with a hunter's ID. Follow with `npm run build:data`.
+
+|Dex|Source and request|Attempts|Review and processing|
+|---:|---|---:|---|
+|136|[Pearl Skipper](pearl-skipper.png) · [prompt](pearl-skipper.prompt.txt)|1|Kept the fins apart and centered the attack flash on the pearl.|
+|137|[Undertow Eel](undertow-eel.png) · [prompt](undertow-eel.prompt.txt)|1|Coiling motion preserves the hooked tail.|
+|138|[Sandbar Crab](sandbar-crab.png) · [prompt](sandbar-crab.prompt.txt)|1|Separated the feet into four groups and widened the crop for the claw.|
+|139|[Foamfin Hunter](foamfin-hunter.png) · [prompt](foamfin-hunter.prompt.txt)|1|A flexing tail leaves the dorsal fin and jaw clear.|
+|140|[Storm Conch](storm-conch.png) · [prompt](storm-conch.prompt.txt)|2|Revised the pose and wording after a title match. Planted shell, flash at the horn.|
+|141|[Reef Pike](reef-pike.png) · [prompt](reef-pike.prompt.txt)|1|Cropped the long jaw and kept the tip inside the attack cell.|
+|142|[Salt Witch](salt-witch.png) · [prompt](salt-witch.prompt.txt)|1|Isolated the wand from the stride and placed the flash at its tip.|
+|143|[Breaker Walrus](elite-143-breaker-walrus.png) · [prompt](elite-143-breaker-walrus.prompt.txt)|1|Heavy forequarters with the tusk tips clear of the beard.|
+|144|[Azure Nautilus](azure-nautilus.png) · [prompt](azure-nautilus.prompt.txt)|1|Animated the lower fins beneath the upright spiral.|
+|145|[Maelstrom Ray](maelstrom-ray.png) · [prompt](maelstrom-ray.prompt.txt)|1|Kept the diamond outline around the central flash.|
+|146|[Frostwake Diver](frostwake-diver.png) · [prompt](frostwake-diver.prompt.txt)|1|Limited the stride below the veil and clear of the trident.|
+|147|[Queen of the Coral Hall](elite-147-queen-of-the-coral-hall.png) · [prompt](elite-147-queen-of-the-coral-hall.prompt.txt)|1|Fin motion leaves the coral crown and sweeping fan readable.|
+|148|[Driftglass Nymph](driftglass-nymph.png) · [prompt](driftglass-nymph.prompt.txt)|1|Separated the stride from the trailing glass and marked the palm.|
+|149|[Deepwater Selkie](deepwater-selkie.png) · [prompt](deepwater-selkie.prompt.txt)|1|Bounding stride below the seal mantle.|
+|150|[Thunderjaw Whale](elite-150-thunderjaw-whale.png) · [prompt](elite-150-thunderjaw-whale.prompt.txt)|1|Wide tail beat with room around the open jaw.|
+|151|[Lantern Angler](lantern-angler.png) · [prompt](lantern-angler.prompt.txt)|1|Cropped the head below the lure and marked its light.|
+|152|[Abyssal Bell](abyssal-bell.png) · [prompt](abyssal-bell.prompt.txt)|1|Flexing tentacles and a flash at the core.|
+|153|[Sapphire Harpooner](sapphire-harpooner.png) · [prompt](sapphire-harpooner.prompt.txt)|1|Kept the harpoon clear of the stepping legs.|
+|154|[Lord of the Drowned Strait](elite-154-lord-of-the-drowned-strait.png) · [prompt](elite-154-lord-of-the-drowned-strait.prompt.txt)|1|Coiled stride under a pearl crown with room for the raised crest.|
+
+All 21 returning home regulars reuse their original sources. The `pearlRim` option separates indigo shadow bands and brightens cool edges. Tide Merfolk, Reefcrest Elemental and Blackwake Merfolk have individual exposure adjustments. Brassback Kraken uses a fin motion and Arcflash Wizard has a narrower stride. Riptide Tortoise retains its original assets and recipe.
+
 ## ManaTide 4.0 · Wave 2 Sunlit Plains
 
 24 December 2026. The built-in image_gen tool returned 19 individual magenta-keyed poses from 19 requests. Each face and weapon reads to the right, with intact outer tips. No retries or throttles. The unedited PNGs and prompts below use [these recipes](../content/foes.json). Run `python -B tools/process-sprite.py --foes --all-bespoke` for the regulars and `python -B tools/process-sprite.py --bosses --dex 123` for a hunter, substituting 127, 130 or 134 for the other three.
