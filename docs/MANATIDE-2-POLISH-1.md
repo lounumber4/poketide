@@ -40,7 +40,7 @@ These are base damage values per target before attack, matchup, critical hits an
 | Rhogar · Craterfall, per impact | Worldfire Maw | 36 / 36 / 36 / 36 | 80 / 100 / 125 / 160 |
 | Rhogar · three impacts | Worldfire Maw | 108 / 108 / 108 / 108 | 240 / 300 / 375 / 480 |
 | Vhalrik · Tithe of Kings | Reaper’s Covenant | 72 / 72 / 72 / 72 | 160 / 200 / 250 / 320 |
-| Kaelis · Daybreak Aegis | Oath of the Rising Sun | 72 / 72 / 72 / 72 | 160 / 200 / 250 / 320 |
+| Kaelis · Daybreak Aegis | Dawnbreaker | 72 / 72 / 72 / 72 | 160 / 200 / 250 / 320 |
 | Ilyrien · Winter Solstice | Prism of the Still Tide | 72 / 72 / 72 / 72 | 160 / 200 / 250 / 320 |
 
 The release shared one boss burst allowance with ordinary attacks. A volley could consume most of it just before an Ult. Each Ult now has a separate soft cap of 8% boss max HP, split evenly across Craterfall’s three impacts. For budget `B` per impact the boss takes `B × (1 − exp(−incoming / B))`, with the existing 1.5× exposed bonus. This neither consumes nor resets ordinary pressure. The remaining-HP clamp still applies.

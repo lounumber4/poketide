@@ -161,16 +161,15 @@ function fixture() {
         check(hit(rear)===(tier===3) && p.wisps.length===(tier===2?6:0),'six-soul nova')
       }
       if(i===3) {
-        const a=enemy(94,0),side=enemy(146,84)
-        frames(19)
-        check(hit(a) && p.x>100,'lunge')
-        const late=enemy(70,0)
-        frames(16)
-        check(!p.x && hit(late)===(tier>=2),'guard and light trail')
-        frames(74)
-        check(!hit(side),'no early slash')
-        frames(30)
-        check(hit(side)===(tier===3),'third circular slash')
+        const a=enemy(94,0),rear=enemy(-110,0)
+        frames(8)
+        check(hit(a) && !p.x && !p.y && a.vx>0,'sword impact')
+        const late=enemy(100,0),hp=a.hp
+        frames(14)
+        check((a.hp<hp)===(tier>=2) && hit(late)===(tier>=2),'reverse cut')
+        check(!hit(rear),'no early spin')
+        frames(36)
+        check(hit(rear)===(tier===3) && !p.x && !p.y,'third swing spin')
       }
       if(i===4) {
         const a=enemy(104,0),b=enemy(182,25),c=enemy(-205,0)
@@ -269,13 +268,14 @@ function fixture() {
       check(!Projectiles.all().includes(blade) && hit(rear),'return explosion')
     }
     if(i===3) {
-      const a=enemy(85,0),b=enemy(142,-114)
+      const a=enemy(85,0),b=enemy(244,0)
       frames(28)
-      check(hit(a) && hit(b) && p.y< -90,'chained lunge')
-      frames(26)
+      const waves=Projectiles.all().filter(shot=>shot.m?.id===m.id)
+      check(waves.length===2 && waves[0].hits.has(a) && waves[0].hits.has(b) &&
+        hit(a) && hit(b) && !p.x && !p.y,'two radiant waves and a two-body pierce')
       p.guardTime=5
       p.update(.1,[0,0])
-      check(p.x===0 && p.y===0 && p.sunShield>0 && !p.hurt(3) && !p.sunShield,'return shield')
+      check(p.x===0 && p.y===0 && p.sunShield>0 && !p.hurt(3) && !p.sunShield,'one-hit sword ward')
       p.update(.15,[0,0])
       check(p.hurt(3),'shield spent')
     }

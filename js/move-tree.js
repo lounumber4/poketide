@@ -11,7 +11,7 @@ G.MoveTree=(()=>{
     function add(label,value){rows.push([label,value])}
     if(m.dmg) add('Damage',m.kind==='channel'?n(damage)+'–'+n(damage*3.1):n(damage))
     add(m.kind==='orbit'?'Rehit':'Cooldown',n(m.cd)+'s')
-    if(m.range) add('Range',n(m.range))
+    if(m.range) add('Range',n(m.sweepRange??m.range))
     if(m.radius) add(['beam','dash','boomerang'].includes(m.kind)?'Range':m.kind==='chain'?'Jump':'Radius',n(m.radius))
     if(m.life && m.speed) add('Range',n(m.life*m.speed))
     if(m.width) add('Width',n(m.width))
@@ -35,14 +35,17 @@ G.MoveTree=(()=>{
       add('Beams',(m.evolved?3:m.lvl>1?2:1)+' × 7 hits')
       if(m.lvl>1) add('Fork damage',m.evolved?'72%':'53%')
     }
-    if(m.kind==='lunge') {
-      add('Thrusts',m.evolved?'Up to 2':1)
+    if(m.kind==='sword') {
+      add('Knockback',n(m.knock))
       add('Block',(pair?.blockCooldown??6)+'s')
-      if(m.lvl>=2) add('Trail',n(damage*.19)+' / tick')
-      if(m.lvl===3) add('3rd slash',n(damage*.85))
+      if(m.thrustWidth) add('Thrust',n(m.range)+' × '+n(m.thrustWidth))
+      if(m.lvl>=2) add('Backhand',n(damage*m.backhand))
+      if(m.lvl===3) add('Every 3rd swing','360° · '+n(m.knock*m.spinKnock)+' knockback')
       if(m.evolved) {
-        add('Protection',(pair?.hitProtection??.06)+'s')
-        add('Return shield',(pair?.returnShield??.2)+'s')
+        const evo=m.def.evolution
+        add('Wave damage',n(m.waveDamage*p.atk))
+        add('Wave range × width',n(m.waveRange)+' × '+n(m.waveWidth))
+        add('Ward',n(pair?.volleyWard??evo.wardDuration)+'s every '+n(evo.wardCooldown)+'s')
       }
     }
     if(m.kind==='scythe' && m.lvl>=2) {
@@ -176,7 +179,12 @@ G.MoveTree=(()=>{
     if(a) {
       diff('count',copy.kind==='chain'?'Targets':'Count')
       diff('pierce','Pierce')
-      diff('range','Range')
+      diff('range',after.thrustWidth?'Thrust reach':'Range')
+      if(copy.kind==='sword') {
+        diff('knock','Knockback')
+        if(a.lvl===1 && copy.lvl===2) values.push(['Swings','1','2'])
+        if(a.lvl===2 && copy.lvl===3) values.push(['3rd swing',n(before.arc*180/Math.PI)+'°','360°'])
+      }
       diff('radius',['beam','dash','boomerang'].includes(copy.kind)?'Reach':'Radius')
       diff('size','Diameter',v=>n(v*2))
       diff('width','Width')
@@ -295,7 +303,7 @@ G.MoveTree=(()=>{
     }
     for(const lane of m?G.Moves.slots:[1,2,3,4]) {
       const a=m?p.moves.find(a=>G.Moves.slot(a)===lane):p.moves[lane-1]
-      const t=path(m?lane:'Spell '+lane,({Strike:'lunge',Cast:'summon',Power:'mastery'})[lane]||'summon',
+      const t=path(m?lane:'Spell '+lane,({Strike:'sword',Cast:'summon',Power:'mastery'})[lane]||'summon',
         r=>r.id && (a?r.id===a.id:m?G.Moves.slot(G.Moves.BY_ID[r.id])===lane:lane===p.moves.length+1))
       if(a) own(t,a.name,a.ascended?'Ascended':a.lvl+'/5',moveInfo(a))
       t.locked=a?.ascended?0:6-(a?.lvl||0)-Number(!!t.rows.length)

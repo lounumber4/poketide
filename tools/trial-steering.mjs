@@ -6,7 +6,7 @@ export function evade(G,p,st,axis) {
   const crowd=G.EnemyMgr.queryCircle(p.x,p.y,90).filter(e=>!e.boss)
   if(!boss && !st.landing && !crowd.length) return axis
   const speed=p.creature.spd*p.S.spd*1.68
-  const range={scythe:108,breath:154,lunge:151,channel:boss?.exposed?125:215,longbow:245}[p.signature.kind]
+  const range={scythe:108,breath:154,sword:120,channel:boss?.exposed?125:215,longbow:245}[p.signature.kind]
   const hostiles=G.Projectiles.all().filter(o=>!o.friendly)
   const marks=boss?.marks||[]
   let best=Infinity,chosen=axis

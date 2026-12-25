@@ -13,7 +13,7 @@ assert.match(launcher,/spawn\(exe,\['--headless=new','--mute-audio'/)
 // Pin the exact five blueprint biographies, including punctuation.
 const bios=roster.map(c=>[c.name,c.title,c.flavor])
 assert.equal(createHash('sha256').update(JSON.stringify(bios)).digest('hex'),
-  'ec2e107f9e209a96cef0ac567183ed78e5185acb75d08691b2bd74542fa02c1a')
+  'c8344ba680ed0eecb08d236d44e54fab35b5f9d48599424600b9b9b1025f257c')
 assert.deepEqual(roster.map(c=>c.colors.join('')),['G','R','B','W','U'])
 const names=['green','red','black','white','blue']
 
@@ -92,12 +92,12 @@ function encounter(index) {
     }
     case 3: {
       const a=spawn(94,0),b=spawn(108,30,68),side=spawn(76,-84,13)
-      frames(17)
-      check(p.x>125&&p.y===0&&hit(a)&&hit(b)&&!hit(side),'piercing straight lunge')
+      frames(8)
+      check(p.x===startX&&p.y===0&&hit(a)&&hit(b)&&hit(side)&&!hit(rear),'stationary sword arc')
       verify=()=>{
         const hp=a.hp
         frames(22)
-        check(Math.abs(p.x-startX)<.001 && !p.cast && hp===a.hp,'return to guard without double hits')
+        check(p.x===startX && !p.y && !p.cast && hp===a.hp,'one hit per cut')
         const before=p.hp
         check(!p.hurt(5,null,rear)&&p.hp===before&&p.guardTime===6,'shield blocks')
         frames(24)

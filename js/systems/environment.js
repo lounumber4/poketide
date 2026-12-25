@@ -1,5 +1,5 @@
 // Plane clocks advance with simulation time only. Geometry lives in Routes,
-// temporary barriers use the same feet test as walking, blinking and lunging.
+// temporary barriers use the same feet test as walking and blinking.
 G.Environment=(()=>{
   const walls=new Map(), traps=[], embers=[], lashes=[]
   const key=(x,y)=>Math.floor(x/32)+','+Math.floor(y/32)
@@ -138,7 +138,7 @@ G.Environment=(()=>{
   }
   function grove(dt,p,depth) {
     if(walls.size && (fade-=dt)<=0) walls.clear()
-    if((shift-=dt)>0 || p.cast?.m.kind==='lunge') return
+    if((shift-=dt)>0) return
     // A full reopening between growths also releases any existing dead end.
     // Rotate the two gates and offset the returns on every new ring.
     cycle++
@@ -162,7 +162,7 @@ G.Environment=(()=>{
   }
   function chop(p,dt,axis) {
     cut=Math.max(0,cut-dt)
-    if(!walls.size || cut || p.cast?.m.kind==='lunge' || !axis.some(Boolean)) return
+    if(!walls.size || cut || !axis.some(Boolean)) return
     for(const wall of walls.values()) {
       if(!wall.hp || distance(wall,p)>48) continue
       const aim=(wall.x-p.x)*axis[0]+(wall.y-p.y)*axis[1]
@@ -236,7 +236,7 @@ G.Environment=(()=>{
           G.FX.impact.ring(t.x,t.y,6,t.r,G.Danger.violet,.28,4)
         }
         if(t.barrier) {
-          t.solid=p.cast?.m.kind!=='lunge' && canGrow(t.x,t.y,p) && !separates(t.x,t.y)
+          t.solid=canGrow(t.x,t.y,p) && !separates(t.x,t.y)
           if(!t.solid) t.slow=.55
         }
       }

@@ -13,7 +13,7 @@ G.Player = class {
       drowning:0,submersion:0,armorBreak:0,water:plane?.id==='tides'?'sandbar':null,chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
     this.drainWindow=[]
     this.bumpTime=0
-    this.guardTime=this.sunShield=this.souls=0
+    this.guardTime=this.sunShield=this.wardCooldown=this.souls=0
     this.chain=G.EVOLUTIONS[dex]??[dex]
     this.form(dex)
     this.moves=[G.Moves.instance(this.creature.starterSpell)]
@@ -219,7 +219,7 @@ G.Player = class {
     const x=this.x,y=this.y
     if(this.creature.signature) G.Signatures.step(this,dt,dx,dy)
     this.bumpTime=Math.max(0,this.bumpTime-dt)
-    if(!G.Game.st.puzzle && this.cast?.m.kind!=='lunge') {
+    if(!G.Game.st.puzzle) {
       const blocked=G.World.move(this,(step*dx+this.vx+(terrain?.x??0))*dt,
         (step*dy+this.vy+(terrain?.y??0))*dt,dx||dy)
       if(blocked && !this.bumpTime && (dx||dy) && (this.x-x)*dx+(this.y-y)*dy<step*dt*.15) {

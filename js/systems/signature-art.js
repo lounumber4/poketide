@@ -91,25 +91,93 @@ G.SignatureArt = (() => {
     shape(c,'#f8eaff',[[r,-27],[r+3,9],[r-16,29],[r-51,44],[r-26,18],[r-20,0]])
     star(c,r-16,0,19,'#ffffff')
   }
-  function lance(c,s,p) {
-    const origin=s.leg||s
-    const d=Math.hypot(p.x-origin.x,p.y-origin.y)
-    if(s.time<.1) {
-      for(const y of [-1,1]) line(c,'#ffeb91b0',2,18,y*s.m.width/2,s.length,y*s.m.width/2)
-      return
+  // A tapered ribbon, thickest just behind the cutting tip. Mirroring the
+  // local Y axis gives the backhand the opposite leading edge.
+  function crescent(c,r,start,end,width,color) {
+    const steps=Math.ceil((end-start)*12)
+    if(!steps) return
+    c.fillStyle=color
+    c.beginPath()
+    c.arc(0,0,r,start,end)
+    for(let i=steps;i>=0;i--) {
+      const t=i/steps,a=start+t*(end-start)
+      const inner=r-width*Math.sin(Math.PI*t)*(.32+1.6*t)
+      c.lineTo(inner*Math.cos(a),inner*Math.sin(a))
     }
-    const tip=d+52
-    taper(c,0,d,23,'#ffbf3266')
-    for(const y of [-1,1]) {
-      line(c,'#ffffb8',3,0,16*y,tip-30,5*y)
-      star(c,d*.28,y*16,9,'#ffd665')
-      star(c,d*.67,y*12,6,'#fffde5')
+    c.closePath()
+    c.fill()
+  }
+  function sword(c,s) {
+    const {m,swing:{reverse,spin,progress}}=s,r=m.sweepRange
+    const reduced=G.Settings.get('reduceMotion')
+    const travel=reduced?1:1-(1-Math.min(1,progress*1.55))**3
+    const start=spin?-Math.PI:-m.arc/2,end=start+(spin?tau:m.arc)*travel
+    c.globalAlpha*=Math.min(1,(1-progress)*3)
+    if(reverse) c.scale(1,-1)
+    if(spin) {
+      arc(c,'#f58a264d',26,r-10,0,tau)
+      arc(c,'#ffb326',8,r-3,0,tau)
+      arc(c,'#fffbd2',3,r,0,tau)
+      for(let i=0;i<12;i++) {
+        const a=i*tau/12
+        star(c,r*Math.cos(a),r*Math.sin(a),i%3?6:12,'#ffffe4')
+        arc(c,'#ffdc73',2,r-23,a,a+.32)
+      }
     }
-    line(c,'#ffd25d',8,0,0,tip,0)
-    line(c,'#ffffec',4,0,0,tip,0)
-    shape(c,'#ed921c',[[tip+29,0],[tip-17,16],[tip-9,0],[tip-17,-16]])
-    shape(c,'#fffbe0',[[tip+25,0],[tip-9,10],[tip-4,0],[tip-9,-10]])
-    star(c,tip-17,0,19,'#fffbaa')
+    crescent(c,r+4,start,end,50,'#ffad293a')
+    crescent(c,r+2,start,end,24,'#d76b17')
+    crescent(c,r,start,end,20,'#ffca38')
+    crescent(c,r-4,start,end,12,'#fffddf')
+    crescent(c,r-7,start,end,5,'#ffffff')
+    crescent(c,r-31,start,end,4,'#fff1a0')
+    if(!reduced) for(let i=1;i<9;i++) {
+      const a=end-(end-start)*i/10,d=r+4+((i*17)%23)*progress
+      star(c,d*Math.cos(a),d*Math.sin(a),i%3?4:9,i%2?'#ffca44':'#ffffff')
+    }
+    if(m.thrustWidth && !spin) {
+      const w=m.thrustWidth/2
+      shape(c,'#ffb720b0',[[24,0],[r,-w],[m.range,0],[r,w]])
+      shape(c,'#fffecb',[[35,0],[r,-5],[m.range,0],[r,5]])
+      star(c,m.range,0,10,'#ffffff')
+    }
+    // A faceted blade and a sun-shaped crossguard anchor the sweep.
+    c.rotate(end)
+    const w=m.branch===m.def.branches[1]?13:8
+    line(c,'#743e21',9,14,0,44,0)
+    line(c,'#ffcc54',4,14,0,44,0)
+    shape(c,'#ffab2638',[[28,-w-9],[r-22,-w-5],[r+12,0],[r-22,w+5],[28,w+9]])
+    shape(c,'#ffc140',[[39,-w-2],[r-22,-w],[r+4,0],[r-22,w],[39,w+2]])
+    shape(c,'#fffde9',[[42,-w],[r-22,2-w],[r,0],[r-22,w-2],[42,w]])
+    shape(c,'#b8daf0',[[42,0],[r,0],[r-22,w-2],[42,w]])
+    shape(c,'#f19c26',[[43,-3],[r-14,0],[43,3]])
+    line(c,'#fff8a5',2,43,0,r-25,0)
+    for(const side of [1,-1]) {
+      shape(c,'#ffb32c',[[35,0],[42,side*20],[50,side*23],[45,0]])
+      line(c,'#fff2a1',2,40,0,45,side*19)
+    }
+    star(c,41,0,13,'#ffffff')
+    star(c,41,0,6,'#45c4ff')
+    star(c,r-4,0,15,'#ffffbb')
+  }
+  function wave(c,p) {
+    c.save()
+    c.translate(p.x,p.y-29)
+    c.rotate(Math.atan2(p.vy,p.vx))
+    const r=p.r
+    if(!G.Settings.get('reduceMotion')) {
+      const length=Math.min(85,p.t*p.m.def.evolution.waveSpeed)
+      taper(c,-length,4,r*.9,'#ffb42055')
+      for(const side of [-1,1]) {
+        line(c,'#ffe577',2,-length*.8,side*r*.42,4,side*r*.42)
+        star(c,-length*.6,side*r*.42,6,'#fffbd5')
+      }
+    }
+    c.translate(-r*.45,0)
+    crescent(c,r*1.25,-1.35,1.35,r,'#ffae2480')
+    crescent(c,r*1.12,-1.35,1.35,r*.62,'#ffba19')
+    crescent(c,r,-1.35,1.35,r*.33,'#ffffe1')
+    star(c,r,0,10,'#ffffff')
+    c.restore()
   }
   function beam(c,s,p,target) {
     const width=(4+s.ticks*1.6)*(target===s.target?1:.66)
@@ -166,11 +234,11 @@ G.SignatureArt = (() => {
         star(c,d*Math.cos(t),d*Math.sin(t),5+3*Math.sin(f.life*10+i),'#ffc459')
       }
     } else {
-      const vine=f.kind==='vine',sun=f.kind==='light'
-      const color=vine?'#b8ff68':sun?'#ffe475':'#ff8924'
+      const vine=f.kind==='vine'
+      const color=vine?'#b8ff68':'#ff8924'
       for(let i=1;i<f.path.length;i++) {
         const {x,y}=f.path[i-1],q=f.path[i]
-        line(c,vine?'#135535':sun?'#ffc83466':'#b03910a6',vine?6:f.width,x,y,q.x,q.y)
+        line(c,vine?'#135535':'#b03910a6',vine?6:f.width,x,y,q.x,q.y)
         line(c,color,vine?2:6,x,y,q.x,q.y)
         if(vine) {
           const d=i%2===0?1:-1
@@ -178,7 +246,7 @@ G.SignatureArt = (() => {
         } else {
           for(let j=1;j<=8;j++) {
             const dx=G.U.lerp(x,q.x,j/9),dy=G.U.lerp(y,q.y,j/9)
-            star(c,dx,dy+Math.sin(j*4+f.life*5)*9,sun?7:11,sun?'#fffdeb':'#ffdf5f')
+            star(c,dx,dy+Math.sin(j*4+f.life*5)*9,11,'#ffdf5f')
           }
         }
       }
@@ -197,7 +265,7 @@ G.SignatureArt = (() => {
         line(c,'#abf3ff',3,r-36,0,r,0)
         for(const j of [-1,1]) line(c,tint,3,r-26,0,r-8,j*12)
       }
-      if(kind==='lunge') taper(c,r-58,r,7,'#ffdb68')
+      if(kind==='sword') taper(c,r-58,r,7,'#ffdb68')
       if(kind==='scythe') arc(c,'#d692ff',5,r,0,.37)
       star(c,r,0,kind==='breath'?17:8,'#ffffd5')
     }
@@ -220,7 +288,7 @@ G.SignatureArt = (() => {
         star(c,x+d*5,y-29,7,'#e9ffff')
       }
     }
-    if(kind==='lunge' && (!p.guardTime || p.sunShield)) {
+    if(kind==='sword' && (!p.guardTime || p.sunShield)) {
       G.FXMarker(c,p.x,p.y,34,'#fff2ab')
       for(let i=-1;i<=1;i++) star(c,p.x+i*21,p.y+21-i*i*5,7,'#ffdf68')
       if(p.sunShield) {
@@ -237,8 +305,7 @@ G.SignatureArt = (() => {
     }
     const s=p.cast
     if(s) {
-      const origin=kind==='lunge'?(s.leg||s):p
-      c.translate(origin.x,origin.y-(kind==='breath'?41:29))
+      c.translate(p.x,p.y-(kind==='breath'?41:29))
       if(kind!=='channel') c.rotate(s.a)
       switch(kind) {
         case 'longbow':
@@ -247,7 +314,7 @@ G.SignatureArt = (() => {
           break
         case 'breath': flame(c,s); break
         case 'scythe': blade(c,s); break
-        case 'lunge': lance(c,s,p); break
+        case 'sword': sword(c,s); break
         case 'channel':
           for(const target of s.targets) {
             c.save()
@@ -259,5 +326,5 @@ G.SignatureArt = (() => {
     }
     c.restore()
   }
-  return {draw,arrow,spectral}
+  return {draw,arrow,spectral,wave}
 })()

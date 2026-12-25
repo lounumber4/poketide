@@ -78,7 +78,10 @@ G.Audio = (() => {
     longbow:['triangle',970,248,.11,4100,1.5],
     breath:['sawtooth',182,57,.38,850,.5],
     scythe:['triangle',330,71,.25,2100,1.414],
-    lunge:['square',470,160,.12,3200,2.73],
+    sword:['triangle',538,124,.16,3250,2.73],
+    backhand:['triangle',724,282,.13,4380,2.08],
+    sunwheel:['triangle',244,66,.32,1560,3.18],
+    radiantWave:['sine',586,1172,.26,0,1.51],
     channel:['sine',392,784,.44,0,2.01],
     projectile:['triangle',620,255,.095,0,2],
     boomerang:['sine',330,656,.22,1380,1.5],
@@ -118,7 +121,7 @@ G.Audio = (() => {
     return {key:[event,m.kind,m.type,harmony,branch,evolved?'evolved':''].filter(Boolean).join('.'),
       kind,wave,hz:start*pitch,end:end*pitch,length:life/rate,band:band*pitch,
       partial:harmony?partial*1.5*tuning[harmony]:partial,accent,ult,
-      gap:ult?.48:kind==='hit'?.065:kind==='crit'?.09:event==='cast'?.095:.18}
+      gap:ult?.48:kind==='hit'?.065:kind==='crit'?.09:(event==='cast'||m.kind==='sword')?.095:.18}
   }
   function play(move,event) {
     if(!ctx || !sfxGain.gain.value) return
@@ -130,10 +133,14 @@ G.Audio = (() => {
     const {wave,hz,end,length,band,partial}=v
     const gain=wave==='square'?.021:wave==='sawtooth'?.032:.054
     note(hz,length,gain,wave,0,end,.003)
-    const ring=v.kind==='block' || v.kind==='crit'
+    const ring=v.kind==='block' || v.kind==='crit' || v.kind==='sword' || v.kind==='backhand'
     const delay=v.kind==='chain'?.045:ring?.008:length*.14
     note(hz*partial,ring?.245:length*.65,ring?.034:.019,'sine',delay,ring?hz*partial:end*partial,.004)
-    if(band) wash(band,length*(ring?.25:.87),v.kind==='breath'?.15:.083,.004)
+    if(band) {
+      const sweep=move.kind==='sword'
+      const duration=ring && !sweep ? .25 : .87
+      wash(band,length*duration,v.kind==='breath'?.15:sweep?.12:.083,sweep?.018:.004)
+    }
     if(v.accent) note(hz*1.5,length+.09,.027,'triangle',.052,end*2,.012)
     if(v.ult) note(126,.42,.087,'sine',0,39,.004)
     latest=v
