@@ -459,7 +459,7 @@ console.log('PASS four rare drops, activation, gameplay pulses, block refill, co
 const roster=new Set()
 for(const plane of G.Regions.ALL) {
   for(const [i,pool] of G.Enemies.enemies[plane.id].bosses.entries()) {
-    const size=pool.length*2-Number(pool.includes(221))
+    const size=pool.reduce((n,id)=>n+2*(G.Bosses[id].weight??1),0)
     const draws=Array.from({length:size},(_,j)=>S.drawBoss(pool,(j+.5)/size))
     for(const d of draws) roster.add(d)
     for(const [j,d] of ids.entries()) {
@@ -469,7 +469,7 @@ for(const plane of G.Regions.ALL) {
     }
   }
 }
-assert.equal(roster.size,26)
+assert.equal(roster.size,30)
 assert.deepEqual([...roster].sort((a,b)=>a-b),Object.keys(G.Bosses).map(Number))
 const records=JSON.parse(readFileSync('assets/provenance-bespoke.json'))
 for(const id of ids) {
@@ -478,5 +478,5 @@ for(const id of ids) {
   for(const {path,sha256} of files) assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),sha256)
 }
 execFileSync(process.execPath,['tools/check-originality.mjs','--strings'])
-console.log('PASS 26 weighted encounters, 64 verified SHA-256 entries and zero blocked strings')
+console.log('PASS 30 weighted encounters, 64 verified SHA-256 entries and zero blocked strings')
 await challenge(ids)

@@ -398,5 +398,66 @@
       "narrowAppeal",
       "firstWrit"
     ]
+  },
+  {
+    "dex": 228,
+    "name": "Host of the Crooked Feast",
+    "color": "G",
+    "weight": 0.5,
+    "threshold": 0.5,
+    "phase1": [
+      "courtesyBow",
+      "briarBanquet"
+    ],
+    "phase2": [
+      "lastInvitation",
+      "briarBanquet"
+    ]
+  },
+  {
+    "dex": 229,
+    "name": "Hunter Beyond the Embers",
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "scentCut",
+      "lowPounce"
+    ],
+    "phase2": [
+      "ringQuarry",
+      "lowPounce",
+      "scentCut"
+    ]
+  },
+  {
+    "dex": 230,
+    "name": "Smith of Unfinished Wars",
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "hammerCall",
+      "rivetBattery"
+    ],
+    "phase2": [
+      "walkingFoundry",
+      "hammerCall",
+      "rivetBattery"
+    ]
+  },
+  {
+    "dex": 231,
+    "name": "Hunger Between Suns",
+    "color": "C",
+    "weight": 0.5,
+    "threshold": 0.5,
+    "phase1": [
+      "hollowOrbit",
+      "fallingNorth"
+    ],
+    "phase2": [
+      "eclipseTurn",
+      "fallingNorth",
+      "hollowOrbit"
+    ]
   }
 ]

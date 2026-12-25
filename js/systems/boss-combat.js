@@ -79,6 +79,7 @@ G.BossCombat = (() => {
     e.contactAt=.9
     e.crater=point(site)
     e.nextFigure=0
+    G.BossLegends.stalk(e)
     G.Game.st.impact=.07
     enter(e)
     G.FX.impact.ring(e.x,e.y,e.r,site.r,light,.32,9)
@@ -151,6 +152,7 @@ G.BossCombat = (() => {
   function shift(e,pl) {
     if(e.phase!==1 || e.hp>e.maxHp*e.signature.threshold) return
     e.phase=2
+    e.stalking=false
     e.pendingFan=null
     e.rageAt=e.age
     e.rageAbove=e.y>pl.y+55
@@ -283,6 +285,7 @@ G.BossCombat = (() => {
   }
   // The first entry of the second cycle is also the immediate half-health response.
   const patterns={
+    ...G.BossLegends.patterns({mark,step}),
     ...G.BossTrials.patterns({mark,step}),
     ...G.BossDuels.patterns({mark,line,beams}),
     ...G.BossRites.patterns({mark,line,step,beams}),
@@ -413,7 +416,7 @@ G.BossCombat = (() => {
     for(const f of e.marks) if(f.planted) e.lock=Math.max(e.lock,f.duration-f.t)
   }
   function speed(e,v,d) {
-    if(e.dash || e.exposed || e.lock>0) return 0
+    if(e.dash || e.exposed || e.lock>0 || e.stalking) return 0
     // A runner can cover over 600 units during the warning alone. Close
     // that offscreen gap without accelerating a single in-range attack.
     if(d>390) return Math.max(v*1.55,Math.min(345,d-90))
@@ -438,9 +441,11 @@ G.BossCombat = (() => {
         e.exposed=false
         e.figure=null
         if(e.frenzyPending) {e.frenzyPending=false;e.cool=0}
+        else if(e.dex===229 && e.pattern==='lowPounce') G.BossLegends.stalk(e)
       }
     }
-    if(e.dex>=224) G.BossTrials.tick(e,pl,dt)
+    if(e.dex>=228) G.BossLegends.tick(e,pl,dt)
+    else if(e.dex>=224) G.BossTrials.tick(e,pl,dt)
     else if(e.dex>=219) G.BossDuels.tick(e,pl,dt)
     if(e.dead) return
     if(e.shotTime>0) e.shotTime-=dt
@@ -467,7 +472,8 @@ G.BossCombat = (() => {
       const f=e.marks[i]
       f.t+=dt
       if(f.rite) {
-        if(e.dex>=224) G.BossTrials.update(e,pl,f,dt)
+        if(e.dex>=228) G.BossLegends.update(e,pl,f,dt)
+        else if(e.dex>=224) G.BossTrials.update(e,pl,f,dt)
         else if(e.dex>=219) G.BossDuels.update(e,pl,f)
         else G.BossRites.update(e,pl,f,dt)
         if(e.dead) return // reflected damage can clear the entire attack

@@ -232,7 +232,7 @@ function fixture() {
         }
       }
     }
-    check(names.size===26 && attacks.size===Object.keys(boss.patterns).length,'all boss patterns')
+    check(names.size===30 && attacks.size===Object.keys(boss.patterns).length,'all boss patterns')
     // Crossing half health must preserve the rest of a committed recovery.
     const mid=make(24)
     mid.nextFigure=0

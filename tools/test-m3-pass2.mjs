@@ -17,7 +17,7 @@ function load() {
 }
 const G=load()
 const {DEX,Upgrades,Audio,Settings,FX,Summon,DB:{save}}=G
-assert.equal(DEX.length,127)
+assert.equal(DEX.length,131)
 for(const [i,c] of DEX.entries()){
   assert.equal(c.dex,i+1+(i>=114?100:0))
   assert(roles.includes(c.role))
@@ -72,7 +72,7 @@ assert(!Summon.pull(G.Regions.ALL[0]).foil)
 roll=.0399
 const foil=Summon.pull(G.Regions.ALL[0])
 assert(foil.foil && save.foil.includes(foil.creature.dex))
-console.log('PASS collection | 127 complete cards, 18 upgrade ladders and caps, all 5 guarantees, refunds and foil threshold')
+console.log('PASS collection | 131 complete cards, 18 upgrade ladders and caps, all 5 guarantees, refunds and foil threshold')
 
 assert.equal(Settings.get('sfxVolume'),.75)
 assert.equal(Settings.get('musicVolume'),.45)

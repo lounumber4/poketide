@@ -182,7 +182,8 @@ G.BossEffects = (() => {
   }
   const glyphs={10:'leaf',11:'star',17:'claw',24:'shard',30:'bolt',37:'shadow',43:'crescent',
     50:'fire',56:'wind',63:'rock',69:'jaws',113:'streak',114:'star',215:'shadow',216:'shard',217:'fire',218:'leaf',
-    219:'shard',220:'star',221:'bolt',222:'rock',223:'wind',224:'drop',225:'crescent',226:'wind',227:'star'}
+    219:'shard',220:'star',221:'bolt',222:'rock',223:'wind',224:'drop',225:'crescent',226:'wind',227:'star',
+    228:'leaf',229:'jaws',230:'fire',231:'rock'}
   function glyph(c,e,x,y,k,angle) {
     G.VFX.draw(c,glyphs[e.dex],'hostile',x,y,
       {scale:1+k*.48,angle,frame:reduced()?0:Math.floor(k*6)})

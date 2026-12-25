@@ -69,7 +69,7 @@ for(const [i,plane] of planes.entries()){
 assert.equal(names.size,5);assert.equal(types.size,16)
 console.log('PASS planes | 16 landmarks, 10 ambient effects, 5 active blessings, seeded placement & contrast')
 
-assert.equal(G.DEX.length,127)
+assert.equal(G.DEX.length,131)
 assert.equal(G.LEGACY_STARTERS.length,15)
 assert.equal(new Set(G.LEGACY_STARTERS.map(c=>[c.hp,c.spd,c.atk].join('/'))).size,15)
 assert.equal(new Set(G.LEGACY_STARTERS.map(c=>[...c.keywords,c.starterSpell,c.role].join('/'))).size,15)
@@ -271,7 +271,7 @@ console.log('PASS playtest | Plume odds and run cap, fractional Soul Orbs, enemy
   close(foe.hurt(10),11)
 }
 fixed=.99
-console.log('PASS traits | 25 keywords, 127 creatures, 15 distinct starters & replaced traits after ascension')
+console.log('PASS traits | 25 keywords, 131 creatures, 15 distinct starters & replaced traits after ascension')
 
 // Exercise each intermediate ladder as well as the final spell, with real targets.
 assert.equal(G.Spells.length,45)
@@ -369,11 +369,11 @@ assert.equal(hooks.size,13)
 console.log('PASS relics | 70 artifacts, all 13 hooks triggered, cooldowns, damage credit & revival')
 
 const bosses=G.DEX.filter(c=>c.boss)
-assert.equal(bosses.length,26)
-assert.equal(Object.keys(G.Bosses).length,26)
+assert.equal(bosses.length,30)
+assert.equal(Object.keys(G.Bosses).length,30)
 assert.equal(slots.length,5)
-assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].name)).size,26)
-assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].phase1.join('/'))).size,26)
+assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].name)).size,30)
+assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].phase1.join('/'))).size,30)
 const attacks=new Set()
 for(const c of bosses){
   const b=G.Bosses[c.dex]
@@ -418,7 +418,7 @@ for(const c of bosses){
   e.hurt(1);assert.equal(e.phase,2)
 }
 assert.deepEqual(attacks,new Set(Object.keys(G.BossCombat.patterns)))
-console.log('PASS bosses | 26 signatures, '+attacks.size+' distinct attacks resolved, one-way half-health transitions')
+console.log('PASS bosses | 30 signatures, '+attacks.size+' distinct attacks resolved, one-way half-health transitions')
 
 // Fixed-step run from starter through natural XP, ascension, first boss and loot.
 fixed=undefined

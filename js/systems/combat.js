@@ -261,7 +261,7 @@ G.Combat = (() => {
       }
       for(const e of near(p,p.r)){
         if(e.recruit==='tablets' && e.darkUntil>e.leader.age) continue
-        if(!p.orb && G.BossDuels.deflect(e)) {shots.splice(i,1);break}
+        if(!p.orb && (G.BossDuels.deflect(e) || G.BossLegends.transmute(e,p))) {shots.splice(i,1);break}
         if(p.orb){
           if((p.hitLog.get(e)??-1)>pl.attackClock) continue
           p.hitLog.set(e,pl.attackClock+p.rehit)

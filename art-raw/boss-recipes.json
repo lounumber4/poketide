@@ -24,5 +24,9 @@
   "224": {"motion":"heavy"},
   "225": {"motion":"standard","boneRim":true,"exposure":1.24},
   "226": {"motion":"coil"},
-  "227": {"motion":"spread"}
+  "227": {"motion":"spread"},
+  "228": {"motion":"standard"},
+  "229": {"motion":"bound"},
+  "230": {"motion":"heavy"},
+  "231": {"motion":"converge"}
 }

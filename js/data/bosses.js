@@ -399,5 +399,66 @@ G.Bosses = {
       "narrowAppeal",
       "firstWrit"
     ]
+  },
+  "228": {
+    "dex": 228,
+    "name": G.L('text.9e7c239c63'),
+    "color": "G",
+    "weight": 0.5,
+    "threshold": 0.5,
+    "phase1": [
+      "courtesyBow",
+      "briarBanquet"
+    ],
+    "phase2": [
+      "lastInvitation",
+      "briarBanquet"
+    ]
+  },
+  "229": {
+    "dex": 229,
+    "name": G.L('text.7937ac5c48'),
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "scentCut",
+      "lowPounce"
+    ],
+    "phase2": [
+      "ringQuarry",
+      "lowPounce",
+      "scentCut"
+    ]
+  },
+  "230": {
+    "dex": 230,
+    "name": G.L('text.9f32fded5e'),
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "hammerCall",
+      "rivetBattery"
+    ],
+    "phase2": [
+      "walkingFoundry",
+      "hammerCall",
+      "rivetBattery"
+    ]
+  },
+  "231": {
+    "dex": 231,
+    "name": G.L('text.cc35f505ac'),
+    "color": "C",
+    "weight": 0.5,
+    "threshold": 0.5,
+    "phase1": [
+      "hollowOrbit",
+      "fallingNorth"
+    ],
+    "phase2": [
+      "eclipseTurn",
+      "fallingNorth",
+      "hollowOrbit"
+    ]
   }
 };

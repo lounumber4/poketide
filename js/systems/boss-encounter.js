@@ -50,6 +50,25 @@ G.BossEncounter = (() => {
   // Each figure is one simultaneous strike, even where its strokes intersect.
   // Two strokes define each home terrain. Frenzy closes a third approach.
   const figures={
+    228:['Thorn Waltz',({lane,orb,rage})=>{
+      lane(-149,-73,147,33,17,'briar')
+      orb(-40,84,39,'ice')
+      if(rage) orb(116,-85,38,'briar')
+    }],
+    229:['Ember Spoor',({lane,orb,rage})=>{
+      for(const s of [-1,1]) lane(-141,s*100,109,s*26,16,'push')
+      if(rage) orb(-73,0,38,'magma')
+    }],
+    230:['Anvil Stroke',({lane,orb,rage})=>{
+      lane(-112,0,150,0,20,'fissure')
+      lane(106,-96,106,96,25,'magma')
+      if(rage) orb(-91,92,45,'push')
+    }],
+    231:['Starless Meridian',({ray,orb,rage,turn})=>{
+      ray(turn,-166,166,19,'pull')
+      orb(78,-89,48,'pull')
+      if(rage) orb(-78,89,48,'pull')
+    }],
     224:['Copper Spill',({orb,lane,rage})=>{
       orb(0,0,47,'poison')
       lane(-134,95,142,65,17,'poison')

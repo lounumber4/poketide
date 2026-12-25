@@ -64,6 +64,7 @@ G.Enemy = class {
     }
     this.vx+=u*knock
     this.vy+=v*knock
+    if(this.signature && this.dex===231 && credit && n>0) n*=G.BossLegends.weakness(move)
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
     const net=this.signature?G.BossCombat.mitigate(this,incoming,ultHits):G.Tactics.protect(this,incoming)
     const dealt=Math.min(this.hp,net)
@@ -74,6 +75,7 @@ G.Enemy = class {
     if(this.signature && credit && dealt>0 && this.hp>0) {
       G.BossRites.hit(this,dealt)
       G.BossDuels.hit(this,dealt)
+      if(this.dex===230) G.BossLegends.shed(this,dealt)
     }
     if(this.bark && dealt>0 && credit && !move.dot) G.Forest.reflect(this,dealt,dx,dy,move)
     // Account here before on-kill chains. Each hit has passed armor, boss
@@ -90,7 +92,7 @@ G.Enemy = class {
       return dealt
     }
     this.die(color,credit,net-dealt)
-    if(this.fixture && credit) G.BossDuels.broken(this,move)
+    if(this.fixture && credit && !this.crafted) G.BossDuels.broken(this,move)
     return dealt
   }
   die(color,credit,overkill=0) {
@@ -165,7 +167,11 @@ G.Enemy = class {
   update(dt,pl) {
     if(!this.falling) this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
-    if(this.fixture) {this.stun=Math.max(0,this.stun-dt);return}
+    if(this.fixture) {
+      this.stun=Math.max(0,this.stun-dt)
+      this.flash=Math.max(0,this.flash-dt)
+      return
+    }
     if(this.stoneLife && (this.stoneLife-=dt)<=0) return this.die(null,false)
     if(this.guard || this.solar || this.station || this.reflected || this.lift)
       G.Solar.tick(this,dt,G.Game.st,pl)
@@ -321,6 +327,7 @@ G.Enemy = class {
   draw(c) {
     if(this.submerged || this.falling) return
     if(this.recruit==='oozes') {if(!this.dead) G.TrialArt.ooze(c,this);return}
+    if(this.crafted) {if(!this.dead) G.LegendArt.prop(c,this);return}
     if(this.fixture) {if(!this.dead) G.DuelArt.prop(c,this);return}
     if(this.grave && (!this.grave.sentry || this.dead)) return
     if(this.outrider && this.dead) return
@@ -348,6 +355,7 @@ G.Enemy = class {
     c.globalAlpha*=G.Settings.get('dangerOpacity')
     G.FXMarker(c,this.x,this.y,this.r,G.Danger.crimson)
     c.restore()
+    if(this.signature && this.dex>=228) G.LegendArt.badge(c,this)
     if(this.signature && this.age>=.48) G.BossCombat.health(c,this)
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
     if(!this.boss && !this.miniBoss) {

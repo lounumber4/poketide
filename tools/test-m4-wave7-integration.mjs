@@ -30,8 +30,8 @@ for(const dir of ['creatures','regions','icons','items','vfx']) {
 assert.deepEqual(files,new Set(expected))
 const records=JSON.parse(read('assets/provenance-bespoke.json'))
 const paths=new Set(records.map(r=>r.path))
-assert.equal(paths.size,2064)
-assert.equal(records.length,2064)
+assert.equal(paths.size,2128)
+assert.equal(records.length,2128)
 for(const f of readdirSync('art-raw')) if(/\.(png|prompt\.txt)$/.test(f)) assert(paths.has('art-raw/'+f),f)
 for(const path of files) if(path.startsWith('assets/creatures/')) assert(paths.has(path),path)
 for(const {path,sha256} of records) {
@@ -42,8 +42,8 @@ for(const {path,sha256} of records) {
     if(path.endsWith('.png')) assert(paths.has(path.replace(/\.png$/,'.prompt.txt')))
   }
 }
-for(const [pattern,n] of [[/^art-raw\/.*\.png$/,258],[/\.prompt\.txt$/,258],[/\/portrait\.png$/,258],
-  [/\/(Idle|Walk|Attack|Hurt|Faint)\.png$/,1290]]) assert.equal(records.filter(r=>pattern.test(r.path)).length,n)
+for(const [pattern,n] of [[/^art-raw\/.*\.png$/,266],[/\.prompt\.txt$/,266],[/\/portrait\.png$/,266],
+  [/\/(Idle|Walk|Attack|Hurt|Faint)\.png$/,1330]]) assert.equal(records.filter(r=>pattern.test(r.path)).length,n)
 const base='d0e995c65514cde2e66b451c614f4568d27e5c21'
 const protectedPaths=['README.md','LICENSE','NOTICE','CREDITS.md','THIRD_PARTY','assets/fonts']
 const git=(...args)=>execFileSync('git',['--no-optional-locks',...args,'--',...protectedPaths],{encoding:'utf8',windowsHide:true})
@@ -54,7 +54,7 @@ for(const path of protectedFiles) {
   assert(original.equals(readFileSync(path)),path+' changed on disk')
 }
 assert.equal(git('diff','--name-only',base),'')
-console.log('PASS',files.size,'offline URLs,',bytes,'bytes,',contentVersion,'| 2,064 hashes | 43 protected files')
+console.log('PASS',files.size,'offline URLs,',bytes,'bytes,',contentVersion,'| 2,128 hashes | 43 protected files')
 
 const {G,start}=harness()
 assert.deepEqual([41,42,43].map(d=>G.getCreature(d).name),['Veilbound Shade','Veilbound Mender','Veilbound Oracle'])

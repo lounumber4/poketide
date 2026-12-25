@@ -230,7 +230,7 @@ G.Player = class {
     else if(this.rush) G.Combat.stepRush(this,dt,slow,vx,vy)
     else {
       const speed=Math.min(slow,G.Environment.speed(this))*G.BossRites.clockRate(this)
-      const step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed
+      const step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed*(this.burst?.boost>0?1.4:1)
       const blocked=G.World.move(this,(step*dx+vx)*dt,(step*dy+vy)*dt,dx||dy)
       if(blocked && !this.bumpTime && (dx||dy) && (this.x-x)*dx+(this.y-y)*dy<step*dt*.15) {
         this.bumpTime=.42

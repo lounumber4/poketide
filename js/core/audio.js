@@ -2,7 +2,8 @@
 G.Audio = (() => {
   let ctx,sfxGain,musicGain,filter,score,beat=0,next=0,pick=0
   const get=key=>G.Settings.get(key)
-  const last=new Map(),bed=new Set(),effects=new Set()
+  const last=new Map(),bed=new Set(),effects=new Set(),paws=new Map()
+  let pressure
   function silence(voices) {
     for(const voice of voices) voice.stop()
     voices.clear()
@@ -51,7 +52,7 @@ G.Audio = (() => {
     return true
   }
   function note(hz,length,volume,type='sine',delay=0,end=hz,attack=.009,bus=sfxGain) {
-    if(!ctx || (bus===sfxGain && (!sfxGain.gain.value || effects.size>=limit)) || !(volume>0 && hz>0 && length>0)) return
+    if(!ctx || (bus!==filter && (!sfxGain.gain.value || effects.size>=limit)) || !(volume>0 && hz>0 && length>0)) return
     const osc=ctx.createOscillator(),env=ctx.createGain(),t=ctx.currentTime+delay
     osc.type=type
     osc.frequency.setValueAtTime(hz,t)
@@ -186,13 +187,47 @@ G.Audio = (() => {
     note(55,1.9,.1,'sine',0,38,.34)
   }
   // Paired effects share the voice ceiling and coalesce simultaneous summons.
-  function rite(dex,beat) {
+  function rite(dex,beat,pan=0) {
     const tones={step:124,glass:1210,key1:293,key2:370,key3:440,wrong:122,
       ice:1100,thunder:96,bolt:740,ember:182,stone:77,sun:392,wind:523,cloth:312,
       chain1:311,chain2:392,chain3:466,chain4:587,scrape:243,snap:861,return:745,
       bubble:183,pop:638,surf:132,breach:112,quarter0:392,quarter1:494,quarter2:587,quarter3:784,gavel:221}
-    const hz=tones[beat]||({215:148,216:858,217:93,218:323,219:886,220:208,221:491,222:82,223:349,224:212,225:174,226:137,227:660})[dex]
+    const hz=tones[beat]||({215:148,216:858,217:93,218:323,219:886,220:208,221:491,222:82,223:349,224:212,225:174,226:137,227:660,228:812,229:106,230:293,231:71})[dex]
     if(!hz || !ready('rite'+dex+beat,.16)) return
+    if(dex===228 && beat!=='fall') {
+      if(beat!=='wood') note(hz,.26,.038,'sine',0,1170)
+      note(346,.12,.043,'triangle',beat==='wood'?0:.21,148)
+      return
+    }
+    if(dex===229 && beat!=='fall') {
+      if(beat==='howl') return note(138,.83,.05,'triangle',0,286,.17)
+      if(pan && ctx.createStereoPanner && !paws.has(pan)) {
+        const node=ctx.createStereoPanner()
+        node.pan.value=pan;node.connect(sfxGain)
+        paws.set(pan,node)
+      }
+      const bus=paws.get(pan)||sfxGain
+      note(beat==='bark'?267:115,.18,.052,'triangle',0,48,.009,bus)
+      note(79,.09,.044,'sine',.12,42,.009,bus)
+      return
+    }
+    if(dex===230 && beat!=='fall') {
+      note(beat==='hiss'?1620:730,.16,.028,'triangle',0,211)
+      note(beat==='forge'?124:407,.25,.042,'sine',.02,92)
+      return
+    }
+    if(dex===231) {
+      if(beat.startsWith('moon')) return note([392,587,784][+beat.at(-1)],.29,.044)
+      if(beat==='tick' || beat==='shift') return note(beat==='tick'?617:1032,.14,.034)
+      if(!pressure) {
+        pressure=ctx.createBiquadFilter()
+        pressure.type='lowpass';pressure.frequency.value=132
+        pressure.connect(sfxGain)
+      }
+      note(91,.84,.061,'sine',0,36,.18,pressure)
+      note(69,.65,.032,'triangle',0,31,.14,pressure)
+      return
+    }
     if(beat==='break') return note(720,.23,.043,'triangle',0,138)
     if(beat==='loot') return note(1120,.18,.026,'sine',0,1410)
     if(beat==='bubble' || beat==='pop') return note(hz,.14,.046,'sine',0,hz*2.4)

@@ -1,7 +1,7 @@
 // Long casts use the same three telegraph slots, pause clock, phase cancellation
 // and exposure window as strikes. Only the run owns remains, never the save.
 G.BossRites=(()=>{
-  const caps={graves:24,zombies:6,brood:6,mirrors:2,tablets:3,banners:2,sentinels:2,oozes:4,life:18}
+  const caps={graves:24,zombies:6,brood:6,mirrors:2,tablets:3,banners:2,sentinels:2,oozes:4,hosts:1,hounds:3,workers:1,machines:2,life:18}
   const tau=2*Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
   const live=e=>!e.dead && !e.retired
   const reach=260
@@ -27,7 +27,8 @@ G.BossRites=(()=>{
       st.remains=[]
     for(const ally of e.retinue||[]) if(live(ally)) ally.die(null,false)
     if(e.retinue) e.retinue.length=0
-    if(e.dex>=224) G.BossTrials.dismiss(e,st)
+    if(e.dex>=228) G.BossLegends.dismiss(e,st)
+    else if(e.dex>=224) G.BossTrials.dismiss(e,st)
     else G.BossDuels.dismiss(e,st)
     e.marks.length=0
   }
@@ -116,6 +117,7 @@ G.BossRites=(()=>{
     sweep:'FLAME SWEEP',hatch:'BREAK THE HIVE'}
   function cue(e) {
     const f=e.marks?.find(m=>m.rite)
+    if(e.dex>=228) return G.BossLegends.cue(e)
     if(e.dex>=224) return G.BossTrials.cue(e)
     if(e.dex>=219) return G.BossDuels.cue(e)
     if(!f) return ''

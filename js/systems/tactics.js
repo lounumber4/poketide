@@ -50,7 +50,7 @@ G.Tactics=(()=>{
     return n-saved
   }
   function channel(e,a) {
-    e.aim=a
+    e.aim=archers.includes(e.role)?G.BossItems.lure(e,a):a
     e.wind=e.windTime=e.role==='summoner'?1.05:archers.includes(e.role)?.74:.82
     if(['charger','jumper'].includes(e.role)) e.charge=[Math.cos(a)*480,Math.sin(a)*480]
   }

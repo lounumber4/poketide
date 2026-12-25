@@ -3,6 +3,10 @@
 G.BossItemArt=(()=>{
   const tau=2*Math.PI
   const outlines={
+    mask:'M0 9 L-8 4 -10 -5 -5 -3 -6 -9 0 -4 6 -9 5 -3 10 -5 8 4 Z M0 -4 V8 M-7 -1 L-3 2 M7 -1 L3 2',
+    spur:'M-2 9 L-8 6 -10 -6 -5 -1 0 -11 4 -1 10 -6 7 5 3 9 Z M-4 4 L0 1 4 4',
+    rivet:'M-9 -5 L4 -10 6 -6 -7 -1 Z M-4 -2 L6 10 2 -5 M-10 2 L-6 3 M7 -2 L10 -1',
+    kernel:'M0 -8 A8 8 0 1 0 .01 -8 M0 -2 A2 2 0 1 0 .01 -2 M-11 0 H-8 M11 0 H8 M0 -11 V-8 M0 11 V8',
     cork:'M-9 -8 L4 -10 5 -5 -8 -3 Z M-7 -3 L-4 4 3 3 4 -5 M6 0 Q13 9 6 10 Q-1 9 6 0 Z',
     notch:'M-9 10 L-3 4 M-6 0 L0 6 M-4 3 Q-2 -9 10 -9 L8 0 5 -4 1 -1 2 1 -1 1 0 3 -2 5 Z',
     keel:'M-10 1 Q0 5 10 -2 L6 6 -3 9 Z M-6 1 Q-5 -7 4 -10 Q2 -5 6 0 M-7 -1 L-9 -4',
@@ -55,7 +59,13 @@ G.BossItemArt=(()=>{
     c.globalAlpha*=Math.min(1,(1-k)*1.6)
     c.strokeStyle=col;c.lineWidth=still?2:4
     if(f.r) arc(c,f.u,f.v,Math.max(1,f.r*(.12+.88*t)))
-    if(['cork','notch','keel','seal'].includes(f.kind)) {
+    if(f.kind==='mask') {
+      for(let i=0;i<7;i++) {
+        const a=i*tau/7
+        c.beginPath();c.ellipse(f.x+Math.cos(a)*t*58,f.y+Math.sin(a)*t*58,10,4,a,0,tau)
+        c.fillStyle=col;c.fill()
+      }
+    } else if(['cork','notch','keel','seal'].includes(f.kind)) {
       c.translate(f.x,f.y)
       c.rotate(Math.atan2(f.v-f.y,f.u-f.x))
       if(f.kind==='cork') {
@@ -128,6 +138,23 @@ G.BossItemArt=(()=>{
       const y=e.y-e.bodyH-12
       sigil(c,item,e.x,y,.65)
     }
+    const {decoy,bolt,prints}=p.burst
+    if(decoy) {
+      p.anim.draw(c,decoy.x,decoy.y,{alpha:.54,flash:true,color:col})
+      sigil(c,item,decoy.x,decoy.y-p.bodyH,1.4)
+    }
+    for(const q of prints||[]) {
+      c.save();c.globalAlpha*=Math.min(1,q.left*3)
+      c.translate(q.x,q.y);c.rotate(q.a+tau/4)
+      c.fillStyle='#e6442a66';c.beginPath();c.arc(0,0,41,0,tau);c.fill()
+      sigil(c,item,0,0,2)
+      c.restore()
+    }
+    if(bolt) {
+      c.beginPath();c.moveTo(bolt.x-80*bolt.dx,bolt.y-80*bolt.dy);c.lineTo(bolt.x,bolt.y)
+      c.strokeStyle=col;c.lineWidth=10;c.stroke()
+      c.strokeStyle='#fff9d8';c.lineWidth=4;c.stroke()
+    }
     for(const s of p.burst.slabs||[]) {
       c.save()
       c.translate(s.x,s.y)
@@ -190,7 +217,7 @@ G.BossItemArt=(()=>{
       const q=G.BossItems.tooth(p,i)
       sigil(c,item,q.x-p.x,q.y-p.y,1.36)
     }
-    const count=key==='seal'?blocks:key==='notch'?p.burst.notches:key==='keywheel'?0:key==='halo'?blocks:key==='prism'?4:key==='foil'?1:3
+    const count=p.burst.teeth?0:key==='rivet'?p.burst.plates:key==='seal'?blocks:key==='notch'?p.burst.notches:key==='halo'?blocks:key==='prism'?4:key==='foil'?1:3
     for(let i=0;i<count;i++) {
       const a=i*tau/count-t*.86
       sigil(c,item,Math.cos(a)*r,Math.sin(a)*r,1.12)

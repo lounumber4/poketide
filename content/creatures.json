@@ -23820,5 +23820,584 @@
         }
       }
     }
+  },
+  {
+    "dex": 228,
+    "name": "Pellithorn",
+    "slug": "pellithorn",
+    "title": "Host of the Crooked Feast",
+    "archetype": "illusionist",
+    "colors": [
+      "G",
+      "U"
+    ],
+    "guild": "GU",
+    "creatureTypes": [
+      "Illusionist"
+    ],
+    "keywords": [
+      "Regeneration",
+      "Frost"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 145,
+      "spd": 117,
+      "atk": 1.51
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "tanglefin",
+    "role": "fan",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      2,
+      3,
+      4
+    ],
+    "ascension": [
+      228
+    ],
+    "planes": [
+      "plains",
+      "tides",
+      "bog",
+      "peaks",
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Guests who bow to the wrong host find a petal tucked behind each ear.",
+    "art": {
+      "source": "bespoke",
+      "palette": "G",
+      "silhouette": "illusionist",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.298,
+          0,
+          0.657,
+          0.356
+        ],
+        "subjectSize": 36,
+        "motion": "standard",
+        "exposure": 1.06,
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 229,
+    "name": "Vorskai",
+    "slug": "vorskai",
+    "title": "Hunter Beyond the Embers",
+    "archetype": "hellhound",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Hellhound"
+    ],
+    "keywords": [
+      "Haste",
+      "Burn"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 140,
+      "spd": 125,
+      "atk": 1.51
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "charger",
+    "tier": 4,
+    "boss": true,
+    "bossSlots": [
+      1,
+      2,
+      3
+    ],
+    "ascension": [
+      229
+    ],
+    "planes": [
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "Six hot prints cross the snow. The seventh belongs to the quarry.",
+    "art": {
+      "source": "bespoke",
+      "palette": "R",
+      "silhouette": "hellhound",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.583,
+          0.256,
+          1,
+          0.762
+        ],
+        "subjectSize": 36,
+        "motion": "bound",
+        "exposure": 1.06,
+        "bodyHeight": 32
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 230,
+    "name": "Braskenne",
+    "slug": "braskenne",
+    "title": "Smith of Unfinished Wars",
+    "archetype": "dwarf",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Dwarf"
+    ],
+    "keywords": [
+      "Burn",
+      "Haste"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "summoner",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      3,
+      4
+    ],
+    "ascension": [
+      230
+    ],
+    "planes": [
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "She carries the last furnace of her clan. Each dent in its door remembers a siege.",
+    "art": {
+      "source": "bespoke",
+      "palette": "R",
+      "silhouette": "dwarf",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.279,
+          0.028,
+          0.682,
+          0.456
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 231,
+    "name": "Othruun",
+    "slug": "othruun",
+    "title": "Hunger Between Suns",
+    "archetype": "titan",
+    "colors": [
+      "C"
+    ],
+    "creatureTypes": [
+      "Titan"
+    ],
+    "keywords": [
+      "Pierce",
+      "Control"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 612,
+    "starter": false,
+    "starterSpell": "vaultfall",
+    "role": "zoner",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      5
+    ],
+    "ascension": [
+      231
+    ],
+    "planes": [
+      "plains",
+      "tides",
+      "bog",
+      "peaks",
+      "wilds"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "In the heart of the arch a white sun rises five times a minute and never sets.",
+    "art": {
+      "source": "bespoke",
+      "palette": "C",
+      "silhouette": "titan",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.166,
+          0,
+          0.755,
+          0.68
+        ],
+        "subjectSize": 36,
+        "motion": "converge",
+        "exposure": 1.06,
+        "bodyHeight": 32
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
   }
 ]
