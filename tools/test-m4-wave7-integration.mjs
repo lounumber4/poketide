@@ -161,7 +161,10 @@ function fixture() {
     const panel=$('.levelup section'),tree=$('.upgrade-tree')
     check(panel.scrollWidth<=panel.clientWidth+1 && $('main').scrollWidth<=innerWidth,'horizontal overflow')
     check(!$('.levelup .grid') && all('.choice').length===choices.length,'detached choices')
-    check(tree.querySelector('.tree-root img') && tree.innerText.includes(p.creature.name),'champion root')
+    check(tree.querySelector('.tree-root img') && tree.textContent.includes(p.creature.name),'champion root')
+    const phone=innerWidth===390
+    check(panel.scrollHeight<=panel.clientHeight && tree.scrollHeight<=tree.clientHeight,'vertical overflow')
+    check(all('.offer-detail').filter(e=>e.offsetWidth).length===(phone?1:choices.length),'visible cards')
     const locked=all('.tree-node.mystery')
     check(locked.length && locked.every(e=>e.innerHTML==='?' && e.attributes.length===1 && e.className==='tree-node mystery'),'leaked mystery')
     const hidden=[]
@@ -189,24 +192,27 @@ function fixture() {
     }),'root disconnected')
     for(const [i,c] of choices.entries()) {
       const b=tree.querySelector('.tree-track.active .tree-fork button[aria-keyshortcuts="'+(i+1)+'"]')
-      check(b && b.textContent.includes(c.title) && b.querySelector('kbd').textContent===String(i+1),'wrong offer')
-      for(const q of ['small','.offer-rank','.offer-effect','.before','.after']) check(b.querySelector(q)?.innerText,q+' '+b.innerText)
-      check(b.querySelector('svg') && b.querySelector('.change').textContent.includes('→'),'delta')
+      const card=all('.offer-detail')[i]
+      check(b && b.getAttribute('aria-label').includes(c.title) && b.querySelector('kbd').textContent===String(i+1),'wrong offer')
+      check(card.querySelector('strong').textContent===c.title && card.querySelector('.offer-number').textContent===String(i+1),'wrong detail')
+      for(const q of ['small','.offer-rank','.offer-effect','.before','.after']) check(card.querySelector(q)?.textContent,q+' '+card.innerText)
+      check(b.querySelector('svg') && card.querySelector('.change').textContent.includes('→'),'delta')
       if(c.category==='MILESTONE') {
         const value=a=>String(+(G.Stats.moveFor(p,a).dmg*p.atk).toFixed(2))
         const copy={...m}
         M.levelUp(copy)
-        check(b.querySelector('.before').textContent===value(m) &&
-          b.querySelector('.after').textContent===value(copy),'wrong damage preview')
+        check(card.querySelector('.before').textContent===value(m) &&
+          card.querySelector('.after').textContent===value(copy),'wrong damage preview')
       }
       const r=b.getBoundingClientRect()
-      check(b.scrollWidth<=b.clientWidth+1 && r.left>=0 && r.right<=innerWidth && r.height>=100,'clipped card '+c.title)
+      check(r.left>=0 && r.right<=innerWidth && r.width>=34 && r.height>=34,'clipped tile '+c.title)
+      if(card.offsetWidth) check(card.scrollWidth<=card.clientWidth+1 && card.scrollHeight<=card.clientHeight+1 &&
+        card.offsetHeight>=100 && card.getBoundingClientRect().bottom<=innerHeight,'clipped card '+c.title)
       check(!boxes.some(a=>a.right>r.left&&a.left<r.right&&a.top<r.bottom&&a.bottom>r.top),'overlap')
       boxes.push(r)
       check(lines.some(l=>{
         const a=l.getPointAtLength(l.getTotalLength())
-        return Math.abs(a.y+rect.top-r.top)<2 && Math.abs(a.x+rect.left-r.left-r.width/2)<2 ||
-          Math.abs(a.x+rect.left-r.left)<2 && Math.abs(a.y+rect.top-r.top-r.height/2)<2
+        return Math.abs(a.y+rect.top-r.top-r.height/2)<2 && Math.abs(a.x+rect.left-r.left-r.width/2)<2
       }),'gold path missing '+c.title)
     }
   }
@@ -221,6 +227,14 @@ function fixture() {
     check(all('.taken summary').some(e=>e.innerText.includes(c.title)),'missing owned state')
   }
   function variants() {
+    function pick(selector) {
+      const tile=$(selector)
+      tile.click()
+      if(innerWidth===390) {
+        check(tile.getAttribute('aria-pressed')==='true' && UI.screen==='levelup','tap should preview')
+        $('.selected .offer-pick').click()
+      }
+    }
     for(let hero=0;hero<5;hero++) {
       fresh(0,hero)
       rank(4)
@@ -234,21 +248,21 @@ function fixture() {
       show()
       check(all('.choice[data-category=BRANCH]').length===2 && !m.branch,'fork preview')
       if(m.kind==='sword') {
-        const [keen,great]=all('.choice[data-category=BRANCH] .change')
+        const [keen,great]=all('.offer-detail[data-category=BRANCH] .change')
         check(m.id==='kaelis-sword' && keen.textContent.includes('Thrust reach') &&
           great.textContent.includes('Knockback') && [keen,great].every(c=>c.textContent.includes('Arc')),
           'sword trade-offs')
       }
-      $('.choice[aria-keyshortcuts="2"]').click()
+      pick('.choice[aria-keyshortcuts="2"]')
       check(m.branch===choices[1].branch,'wrong specialization')
       rank(6)
       M.levelUp(m)
       show()
       const paired=p.creature.relics[0].id
-      $('.choice[data-category=RELIC]').click()
+      pick('.choice[data-category=RELIC]')
       check(p.stacks(paired)===1,'paired relic')
       show()
-      $('.choice[data-category=ULTIMATE]').click()
+      pick('.choice[data-category=ULTIMATE]')
       check(p.ultimate.quick,'quick charge')
       rank(7)
       for(const def of M.poolFor(p.creature)) if(M.canLearn(p,def)) M.learn(p,def)
@@ -256,12 +270,12 @@ function fixture() {
       for(const a of skills) while(a.lvl<5) M.levelUp(a)
       show()
       const first=skills.find(a=>a.id===choices[0].id)
-      $('.choice[aria-keyshortcuts="1"]').click()
+      pick('.choice[aria-keyshortcuts="1"]')
       check(first.ascended,'ascension')
       for(const a of skills) if(!a.ascended) M.levelUp(a)
       show()
       check(choices.every(c=>c.mods),'training')
-      $('.choice[aria-keyshortcuts="3"]').click()
+      pick('.choice[aria-keyshortcuts="3"]')
       check(L.training(p)[0].name===choices[2].title,'wrong training')
     }
   }
@@ -384,6 +398,14 @@ await browser(async({evaluate:ev,send,wait})=>{
     })()`)
     if(touch) {
       await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]})
+      await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+      await wait(80)
+      const confirm=await ev(`(()=>{
+        const e=document.querySelector('.selected .offer-pick[aria-keyshortcuts="${i}"]')
+        const r=e.getBoundingClientRect()
+        return {x:r.left+r.width/2,y:r.top+r.height/2}
+      })()`)
+      await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[confirm]})
       await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
       await wait(80)
     } else for(const type of ['mousePressed','mouseReleased'])

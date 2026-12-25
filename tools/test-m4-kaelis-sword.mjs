@@ -316,7 +316,7 @@ for(const [width,height,device] of [[1280,800,'desktop'],[390,844,'phone']]) {
         if(el.scrollWidth>el.clientWidth+1 || r.left<0 || r.right>innerWidth+1) throw Error('overflow '+el.className)
       }
       if(all('.tree-node.mystery').some(e=>e.innerHTML!=='?' || e.attributes.length!==1)) throw Error('locked slot leak')
-      if(all('[data-category=BRANCH]').length!==2 || all('.tree-lines path.active').length<4) throw Error('broken fork')
+      if(all('.choice[data-category=BRANCH]').length!==2 || all('.tree-lines path.active').length<4) throw Error('broken fork')
       return panel.outerHTML
     })
     for(const key of ['Dawnblade','Keen Edge','Solar Greatsword','Thrust reach','Knockback','Arc','Cooldown']) assert(html.includes(key),key)
@@ -324,7 +324,10 @@ for(const [width,height,device] of [[1280,800,'desktop'],[390,844,'phone']]) {
     assert.doesNotMatch(html,/Dawnbreaker|Sunwheel Cleave|Radiant Sword Wave|NaN|undefined/)
     await capture(send,'tree-'+device,width,height)
     const branch=device==='phone'?1:0
-    await run(i=>document.querySelectorAll('[data-category=BRANCH]')[i].click(),branch)
+    await run(i=>{
+      document.querySelectorAll('.choice[data-category=BRANCH]')[i].click()
+      if(i===1) document.querySelector('.selected .offer-pick').click()
+    },branch)
     assert.equal(await run(()=>G.Game.player.signature.branch.name),hero.signature.branches[branch].name)
   })
 }

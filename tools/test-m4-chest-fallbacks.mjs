@@ -146,7 +146,7 @@ function scenarios() {
   for(const level of [13,14]) {
     tick()
     check(UI.screen==='levelup' && p.level===level,'queued level '+level)
-    document.querySelector('.levelup .choice').click()
+    document.querySelector('.levelup .selected .offer-pick').click()
   }
 
   for(const [i,tier] of tiers.entries()) {

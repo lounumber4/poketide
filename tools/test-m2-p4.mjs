@@ -315,7 +315,7 @@ function fixture() {
     UI.level()
     const categories=[...document.querySelectorAll('.choice')].map(b=>b.dataset.category)
     check(categories.includes(['','SKILL','BRANCH','ULTIMATE'][stage]),'card selection')
-    if(stage!==2) check($('.choice[data-category="RELIC"] .trade')?.textContent==='Pairs with Signature for Evolution','synergy')
+    if(stage!==2) check($('.offer-detail[data-category="RELIC"] .trade')?.textContent==='Pairs with Signature for Evolution','synergy')
     if(stage===2) check(!categories.includes('MILESTONE') && categories.filter(c=>c==='SKILL').length===2 &&
       [...document.querySelectorAll('[data-category="BRANCH"] .trade')].every(b=>b.textContent.includes('Cost ')),'branch trade-offs')
   }
@@ -363,13 +363,14 @@ function fit() {
   const main=document.querySelector('main')
   if(main.scrollWidth>innerWidth || main.scrollHeight>innerHeight)
     throw Error(main.className+' overflow '+main.scrollWidth+'×'+main.scrollHeight)
-  for(const b of main.querySelectorAll('.grid button,.tree-node.choice')) {
+  for(const b of main.querySelectorAll('.grid button,.offer-detail')) {
+    if(b.matches('.offer-detail') && innerWidth===390)
+      main.querySelector('.choice[aria-keyshortcuts="'+b.querySelector('.offer-number').textContent+'"]').click()
     if(!b.dataset.category || !b.querySelector('.before')?.textContent ||
-      !b.querySelector('.after')?.textContent || !b.innerText.includes('→')) throw Error(b.innerText)
+      !b.querySelector('.after')?.textContent || !b.textContent.includes('→') || !b.offsetWidth) throw Error(b.innerText)
     for(const e of [b,...b.querySelectorAll('*')]) {
       const r=e.getBoundingClientRect()
-      const scrolling=!!b.closest('.levelup')
-      if((!scrolling && (r.top<0 || r.bottom>innerHeight)) || r.left<0 || r.right>innerWidth ||
+      if(r.top<0 || r.bottom>innerHeight || r.left<0 || r.right>innerWidth ||
         e.scrollWidth>e.clientWidth+1 || e.scrollHeight>e.clientHeight+1)
         throw Error('Clipped '+e.outerHTML.slice(0,180))
     }

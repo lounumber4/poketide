@@ -14,6 +14,22 @@ G.UI = (() => {
     sword:'M8 13L16 4L22 2L20 8L11 16ZM5 11L13 19M9 15L4 20M2 19L5 22M16 12H21M12 3V7',
     channel:'M12 2V22M3 7L21 17M3 17L21 7M9 4L12 7L15 4M9 20L12 17L15 20M7 9V5M7 9H3M17 15H21M17 15V19',
     branch:'M12 22V14L4 6M4 11V4H11M12 14L20 6M13 4H20V11',
+    projectile:'M3 21L18 6M10 6L22 2L18 14M5 14L2 17M10 19L7 22',
+    melee:'M3 19Q16 18 21 3Q22 19 3 19ZM3 6L11 14M3 11L8 6',
+    cone:'M4 20L7 3Q17 6 21 17ZM5 19L14 10',
+    dash:'M5 4L13 12L5 20M13 4L21 12L13 20M2 12H6',
+    boomerang:'M3 20L7 4L21 2L11 9Z',
+    beam:'M2 16L18 6M6 18L22 8M4 7H10M7 4V10M15 18H21M18 15V21',
+    chain:'M14 2L4 14H11L10 22L20 10H13Z',
+    meteor:'M3 14L12 4M20 12L12 21M8 16L21 3M3 14Q1 23 12 21',
+    mine:'M12 2L15 9L22 6L18 13L22 18H2L6 13L2 6L9 9ZM7 21H17',
+    turret:'M4 21H20M7 20L8 12L5 9V4H9V7H15V4H19V9L16 12L17 20M8 12H16',
+    orbit:'M3 17C-1 11 17 1 21 7S7 23 3 17ZM10 12A2 2 0 1 0 14 12A2 2 0 1 0 10 12M5 5H7M17 19H19',
+    nova:'M12 1V6M12 18V23M1 12H6M18 12H23M5 5L8 8M16 16L19 19M5 19L8 16M16 8L19 5M9 12L12 9L15 12L12 15Z',
+    aura:'M3 6Q-1 12 3 18M21 6Q25 12 21 18M7 8Q4 12 7 16M17 8Q20 12 17 16M10 12H14',
+    buff:'M12 2L21 6V11Q20 18 12 22Q4 18 3 11V6ZM8 12H16M12 8V16',
+    heart:'M12 21L4 13C-3 5 7 0 12 7C17 0 27 5 20 13Z',
+    trail:'M2 17C2 11 10 14 10 10S1 6 6 3M7 21C21 15 10 6 22 3',
     relic:'M3 8L7 3H17L21 8L12 21ZM3 8H21M12 3L8 8L12 21L16 8Z',
     best:'M12 6Q7 3 2 5V20Q7 18 12 21Q17 18 22 20V5Q17 3 12 6V21',
     summon:'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9Z',
@@ -994,7 +1010,7 @@ G.UI = (() => {
     }
     if(!['levelup','relics'].includes(screen) || !/^[1-9]$/.test(e.key) || e.repeat ||
        e.ctrlKey || e.altKey || e.metaKey || credits.open) return
-    if(screen==='levelup') main.querySelector('.choice[aria-keyshortcuts="'+e.key+'"]')?.click()
+    if(screen==='levelup') main.querySelector('.offer-pick[aria-keyshortcuts="'+e.key+'"]')?.click()
     else main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
   })
   function relicIcon(b,item) {

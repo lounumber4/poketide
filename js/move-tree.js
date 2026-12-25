@@ -213,8 +213,7 @@ G.MoveTree=(()=>{
     }
     const owned=(name,effect,count)=>({name,effect,count})
     if(m) {
-      const sig=track('Signature',m.kind,m.name,m.evolved?G.LevelUp.evolutionText(p,true):
-        m.def.tiers[m.lvl-1].desc+(m.branch?' · '+m.branch.name:''))
+      const sig=track('Signature',m.kind,m.name)
       const tier=i=>sig('T'+i,i<=m.lvl && owned(m.def.name,m.def.tiers[i-1].desc),
         i===m.lvl+1 && choices.find(r=>r.category==='MILESTONE'))
       tier(1)
@@ -240,8 +239,8 @@ G.MoveTree=(()=>{
     const pool=G.Moves.poolFor(p.creature).filter(d=>!d.tiers)
     for(const lane of m?supportLanes:[1,2,3,4]) {
       const a=m?p.moves.find(x=>G.Moves.slot(x)===lane):p.moves[lane-1]
-      const mark=({Strike:'sword',Cast:'summon',Power:'mastery'})[lane]||'summon'
-      const skill=track(m?lane:'Spell '+lane,mark,a?.name,a?.def.desc||'No spell learned')
+      const mark=({Strike:'melee',Cast:'summon',Power:'nova'})[lane]||'summon'
+      const skill=track(m?lane:'Spell '+lane,mark,a?.name)
       const defs=m?pool.filter(d=>G.Moves.slot(d)===lane):pool
       for(const [i,def] of defs.entries()) {
         const row=!a && (m || lane===p.moves.length+1) && choices.find(r=>r.id===def.id)
@@ -252,7 +251,7 @@ G.MoveTree=(()=>{
         a?.lvl===i-1 && next)
       skill('Asc',a?.ascended && owned(a.name,G.LevelUp.ascension(a.def)),a?.lvl===5 && next)
     }
-    const training=track('Training','up',null,'Stat upgrades can be taken more than once.')
+    const training=track('Training','up')
     for(const {name,effect,count} of G.LevelUp.training(p,true)) {
       const row=choices.find(r=>r.mods && r.title===name)
       training(name,count && owned(name,effect+' per rank',count),row)
@@ -260,7 +259,35 @@ G.MoveTree=(()=>{
     return tracks
   }
 
-  function connect(tree,root,tracks) {
+  // Coordinate each fork from its permanent slots, never from the roll.
+  // Alternative starting spells share a junction before the five rank steps.
+  function arrange(track) {
+    const cells=track.cells
+    const starts=cells.filter(c=>/^1[A-Z]$/.test(c.label)).length
+    const split=track.name==='Signature'
+    const cols=starts?Math.ceil(starts/2)+5:split?5:cells.length
+    track.fork.style.setProperty('--cols',cols)
+    track.lane.classList.toggle('split',!!starts || split)
+    cells.forEach(({slot},i)=>{
+      let col=i,line=0
+      if(starts) {
+        if(i<starts) {
+          const first=Math.ceil(starts/2)
+          col=i<first?i:i-first+(starts%2)/2
+          line=i<first?1:2
+        } else col=cols-5+i-starts
+      } else if(split) {
+        if(i===2 || i===3) line=i-1
+        if(i>=3) col--
+      }
+      // Half columns keep an odd number of starters centered in two rows.
+      slot.style.gridColumn=(2*col+1)+' / span 2'
+      slot.style.gridRow=line || '1 / 3'
+    })
+    track.starts=starts
+  }
+
+  function connect(tree,root,board,tracks,updateSelection) {
     const ns='http://www.w3.org/2000/svg'
     const svg=document.createElementNS(ns,'svg')
     svg.classList.add('tree-lines')
@@ -269,101 +296,176 @@ G.MoveTree=(()=>{
     function draw() {
       const rect=tree.getBoundingClientRect()
       if(!rect.width) return
+      updateSelection()
       svg.replaceChildren()
-      const r=root.getBoundingClientRect(),start=r.top-rect.top+r.height/2
-      function line(node,active) {
+      function point(node) {
         const b=node.getBoundingClientRect()
-        const edge=document.createElementNS(ns,'path')
-        const x=b.left-rect.left,y=b.top-rect.top+b.height/2
-        edge.setAttribute('d','M'+(r.left-rect.left)+' '+start+' H6 V'+y+' H'+x)
-        if(active) edge.classList.add('active')
-        svg.append(edge)
+        return {x:b.left-rect.left+b.width/2,y:b.top-rect.top+b.height/2,left:b.left-rect.left}
       }
-      for(const {head,offers} of tracks) {
-        line(head,offers.length)
-        for(const b of offers) line(b,true)
+      function line(d,state) {
+        const path=document.createElementNS(ns,'path')
+        path.setAttribute('d',d)
+        if(state) path.classList.add(state)
+        svg.append(path)
+      }
+      const top=root.getBoundingClientRect().bottom-rect.top
+      for(const {head,cells,starts,lane,name} of tracks) {
+        const {left,x,y}=point(head)
+        const active=lane.classList.contains('active')?'active':''
+        const points=cells.map(c=>point(c.slot))
+        const state=i=>cells[i].available?'active':cells[i].owned?'owned':''
+        const lead=point(lane).left
+        const spine=lead/2
+        line('M'+spine+' '+top+' V'+y+' H'+left,active)
+        line('M'+spine+' '+(y-3)+' l3 3 -3 3 -3 -3 Z',active)
+        const start=x*2-left
+        function link(x,i) {
+          const end=points[i]
+          line('M'+x+' '+y+' L'+end.x+' '+end.y,state(i))
+        }
+        let prev=start
+        for(let i=0;i<points.length;i++) {
+          const a=points[i]
+          if(i<starts) {
+            line('M'+a.x+' '+y+' V'+a.y,state(i))
+            if(i===starts-1) {
+              prev=(points[starts].x+points[Math.ceil(starts/2)-1].x)/2
+              line('M'+start+' '+y+' H'+prev,active)
+            }
+          } else if(name==='Signature' && i===2) {
+            const join=(a.x+points[4].x)/2
+            const fork=(prev+a.x)/2
+            line('M'+prev+' '+y+' H'+fork)
+            for(const j of [2,3]) {
+              link(fork,j)
+              line('M'+a.x+' '+points[j].y+' L'+join+' '+y,cells[j].owned?'owned':'')
+            }
+            prev=join
+            i++
+          } else {
+            link(prev,i)
+            prev=a.x
+          }
+        }
       }
     }
     const observer=new ResizeObserver(draw)
-    observer.observe(tree)
+    observer.observe(board)
+    observer.observe(tracks[0].fork)
     draw()
+  }
+
+  const trainingIcons={hp:'heart',dmg:'sword',spd:'dash',atkSpd:'chain',armor:'buff',regen:'aura'}
+  function offerIcon(row,mark) {
+    if(row.branch) return 'branch'
+    if(row.id) return G.Moves.BY_ID[row.id].kind
+    if(row.mods) return trainingIcons[Object.keys(row.mods)[0]]||mark
+    return mark
   }
 
   function progress(panel,p,choices,{element,icon,button,select,banning}) {
     const tree=element('div',panel,null,'upgrade-tree')
+    tree.style.setProperty('--mana',G.U.TYPE_COLOR[p.creature.types[0]])
     const root=element('div',tree,null,'tree-root')
     const img=element('img',root)
     img.alt=''
     img.src=G.Sprites.portraitSrc(p.dex)
     const title=element('div',root)
-    element('h2',title,banning?'Ban a spell':'Level up · Lv '+p.level)
+    element('h2',title,banning?'Ban a spell':'Level '+p.level)
     element('strong',title,p.creature.name)
     const intro=element('div',root,null,'tree-key')
-    element('b',intro,banning?'Choose a spell to ban':'Choose one upgrade')
     element('span',intro,'✓ Owned','taken')
-    element('span',intro,'Available','offered')
+    element('span',intro,'✦ Available','offered')
     element('span',intro,'? Unavailable')
+    element('span',root,banning?'Tap a spell to ban':'Tap a gold tile to preview','tree-hint')
 
+    const compact=matchMedia('(max-width: 900px)')
     const paths=layout(p,choices)
     const board=element('div',tree,null,'tree-board')
+    const sheet=element('div',tree,null,'tree-sheet')
+    sheet.setAttribute('aria-live','polite')
+    element('h3',sheet,banning?'Ban a spell':'Choose an upgrade')
+    const cards=choices.map(()=>element('div',sheet,null,'offer-detail'))
+    sheet.dataset.count=cards.length
+    const tiles=[]
+    let selected
+    function updateSelection() {
+      tiles.forEach((tile,j)=>{
+        if(compact.matches) tile.setAttribute('aria-pressed',selected===j)
+        else tile.removeAttribute('aria-pressed')
+        cards[j].classList.toggle('selected',selected===j)
+      })
+    }
     for(const t of paths) {
-      const lane=element('div',board,null,'tree-track')
+      const lane=t.lane=element('div',board,null,'tree-track')
       lane.setAttribute('role','group')
       lane.setAttribute('aria-label',t.name)
       const head=t.head=element('div',lane,null,'track-head')
       const tag=element('div',head,t.name,'track-tag')
       icon(tag,t.mark)
       if(t.subtitle) element('span',head,t.subtitle)
-      const fork=element('div',lane,null,'tree-fork')
-      const count=t.cells.filter(c=>c.row).length
-      lane.dataset.offers=count
-      if(!count) element('div',lane,t.note,'track-note')
-      t.offers=[]
-      let position=0
-      for(const [index,{label,owned,row}] of t.cells.entries()) {
-        const cell=element(row || owned?'div':'button',fork,null,'tree-slot')
+      const fork=t.fork=element('div',lane,null,'tree-fork')
+      if(t.note) element('span',lane,t.note,'track-note')
+      for(const [index,c] of t.cells.entries()) {
+        const {label,owned,row}=c
+        const cell=c.slot=element(row || owned?'div':'button',fork,null,'tree-slot')
         cell.dataset.slot=index+1
         if(row) {
-          const i=choices.indexOf(row)+1
-          const b=button(cell,null,()=>select(row),null,'tree-node offered choice')
-          b.dataset.category=row.category
-          b.setAttribute('aria-keyshortcuts',i)
+          const i=choices.indexOf(row),info=cards[i]
+          const mark=offerIcon(row,t.mark)
+          const b=tiles[i]=button(cell,null,()=>{
+            if(!compact.matches) return select(row)
+            tree.querySelector('details[open]')?.removeAttribute('open')
+            selected=i
+            updateSelection()
+          },null,'tree-node offered choice')
+          b.dataset.category=info.dataset.category=row.category
+          b.setAttribute('aria-keyshortcuts',i+1)
+          b.setAttribute('aria-label',(i+1)+' · '+row.title)
           b.disabled=banning&&!row.id
-          if(!b.disabled) t.offers.push(b)
+          c.available=!b.disabled
+          if(c.available) lane.classList.add('active')
           const badge=element('span',b,null,'node-badge')
-          element('kbd',badge,i)
-          element('span',badge,owned?'✓ ×'+owned.count:label)
-          const info=element('span',b,null,'offer-detail')
-          info.style.setProperty('--col',position%2)
-          info.style.setProperty('--row',Math.floor(position/2))
-          position++
+          icon(badge,mark)
+          element('kbd',badge,i+1)
+          if(owned) element('span',badge,'✓','owned-mark')
+
           const [rank,values]=preview(p,row)
-          const heading=element('span',info,null,'offer-label')
-          element('small',heading,i)
-          icon(heading,row.branch?'branch':t.mark)
-          element('strong',heading,row.title)
-          element('b',heading,row.branch?'Branch '+label:rank,'offer-rank')
-          const effect=row.category==='ULTIMATE'?row.hint:row.label==='Ascend'?G.Moves.BY_ID[row.id].desc:row.after
-          const text=element('span',info,effect,'offer-effect')
+          const heading=element('div',info,null,'offer-label')
+          icon(heading,mark)
+          const title=element('div',heading)
+          element('small',title,t.name+' · '+(row.branch?'Branch '+label:rank),'offer-rank')
+          element('strong',title,row.title,row.title.length>20?'long-title':'')
+          element('span',heading,i+1,'offer-number')
+          const effect=row.category==='ULTIMATE'?row.hint:row.after
+          const text=element('div',info,effect,'offer-effect')
           if(row.branch) element('span',text,' · Cost '+row.hint.split(' · ')[1],'trade')
-          const change=element('span',info,null,'change')
+          const change=element('div',info,null,'change')
           for(const [stat,from,to] of values) {
             const value=element('span',change,stat+' ')
+            if(from==='None') value.className='initial'
             element('b',value,from,'before')
             element('i',value,' → ')
             element('b',value,to,'after')
           }
           if(row.item && row.hint) element('span',info,row.hint,'trade')
+          const pick=button(info,banning?'Ban Spell':'Choose Upgrade',()=>select(row),null,'offer-pick')
+          pick.setAttribute('aria-label',pick.textContent+' · '+row.title)
+          pick.setAttribute('aria-keyshortcuts',i+1)
+          pick.disabled=b.disabled
+          // On desktop the corresponding tile and card highlight together.
+          for(const [a,other] of [[b,info],[info,b]]) {
+            a.onpointerenter=()=>other.classList.add('linked')
+            a.onpointerleave=()=>other.classList.remove('linked')
+          }
         } else if(owned) {
           const node=element('details',cell,null,'tree-node taken')
           node.name='owned-upgrade'
           const summary=element('summary',node)
-          summary.title=owned.name+' · '+owned.effect
-          element('span',summary,owned.count?'×'+owned.count:'✓')
-          element('span',summary,label)
-          element('span',summary,owned.name,'node-name')
+          element('span',summary,'✓')
+          element('span',summary,owned.name+' · '+(owned.count?'×'+owned.count:label),'node-name')
           const detail=element('div',node,null,'owned-facts')
-          element('b',detail,owned.name)
+          element('b',detail,summary.lastChild.textContent)
           element('span',detail,owned.effect)
         } else {
           // Keep mystery markup free of names, icons and future definitions.
@@ -372,12 +474,12 @@ G.MoveTree=(()=>{
           cell.setAttribute('aria-disabled','true')
           cell.setAttribute('aria-label',t.name+' '+slot+' unavailable')
           element('span',cell,'?','tree-node mystery')
-          element('span',cell,slot,'slot-label')
         }
       }
-      lane.classList.toggle('active',!!t.offers.length)
+      arrange(t)
     }
-    connect(tree,root,paths)
+    selected=tiles.findIndex(b=>!b.disabled)
+    connect(tree,root,board,paths,updateSelection)
   }
   return {live,progress,layout}
 })()

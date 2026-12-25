@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {harness} from './m4-harness.mjs'
+import {browser} from './browser.mjs'
 
 const {G,start}=harness()
 const {Moves,LevelUp,MoveTree}=G
@@ -86,3 +87,82 @@ for(const [hero,champion] of G.STARTERS.entries()) {
   assert.equal(check(LevelUp.offer(p)).at(-1).cells[slot].owned.count,1)
   console.log('PASS fixed tree |',champion.name,'|',empty.length,'tracks,',cells(empty).length,'nodes')
 }
+
+// Use the production modal and catalog. Keep the same support skill through
+// three real draws so a mystery becomes an offer, then a check, in place.
+async function checkBoard() {
+  const {Game:game,UI,LevelUp}=G
+  const all=q=>[...document.querySelectorAll(q)]
+  const one=q=>document.querySelector(q)
+  const phone=innerWidth<=768
+  G.DB.replace({onboardingSeen:true,settings:{sound:false,sfxVolume:0,musicVolume:0}})
+  await document.fonts.ready
+  for(const hero of G.STARTERS) {
+    game.start(hero.dex,G.Regions.ALL[0])
+    const p=game.player
+    let first,skill
+    function check(ok,what) {
+      if(!ok) throw Error(hero.name+' '+innerWidth+'×'+innerHeight+' level '+p.level+' '+what)
+    }
+    function geometry() {
+      for(const e of all('main,.levelup section,.upgrade-tree,.tree-board,.tree-sheet,.offer-detail')) {
+        check(e.scrollHeight<=e.clientHeight && e.scrollWidth<=e.clientWidth,'overflow '+e.className)
+      }
+      const panel=one('.levelup section').getBoundingClientRect()
+      const boxes=all('.tree-track,.tree-slot,.tree-node').map(e=>{
+        const r=e.getBoundingClientRect()
+        check(r.left>=Math.max(0,panel.left) && r.right<=Math.min(innerWidth,panel.right) &&
+          r.top>=Math.max(0,panel.top) && r.bottom<=Math.min(innerHeight,panel.bottom),'clipped '+e.className)
+        return [r.x,r.y,r.width,r.height]
+      })
+      check(all('.tree-track').length===7 && all('.tree-slot').length===42 && all('.tree-node').length===42,'missing slots')
+      for(const tile of all('.choice')) {
+        const r=tile.getBoundingClientRect()
+        check(r.width>=34 && r.height>=34,'small tap target')
+      }
+      first??=JSON.stringify(boxes)
+      check(JSON.stringify(boxes)===first,'tree moved')
+    }
+    for(let rank=1;rank<=3;rank++) {
+      game.active=false
+      p.levelUp()
+      const rows=LevelUp.offer(p)
+      skill??=rows.find(r=>r.id).id
+      UI.level(rows)
+      geometry()
+      const tiles=rows.map((_,i)=>one('.choice[aria-keyshortcuts="'+(i+1)+'"]'))
+      const next=tiles[rows.findIndex(r=>r.id===skill)]
+      const locked=one('button.tree-slot')
+      check(locked.disabled,'unavailable tile enabled')
+      locked.click()
+      one('.taken summary').click()
+      check(one('.taken[open]') && UI.screen==='levelup','inspection')
+      geometry()
+      one('.taken[open] summary').click()
+      if(phone) {
+        const title=()=>one('.selected strong').textContent
+        check(title()===rows[0].title,'initial preview')
+        for(const [i,tile] of tiles.entries()) {
+          tile.click()
+          tile.click()
+          check(UI.screen==='levelup' && title()===rows[i].title,'tap applied or preview incorrect')
+          check(all('.offer-pick').filter(b=>b.offsetHeight>=44).length===1,'confirm target')
+          geometry()
+        }
+      }
+      next.click()
+      if(phone) one('.selected .offer-pick').click()
+      check(UI.screen==='run' && p.moves.length===2 && p.moves[1].id===skill && p.moves[1].lvl===rank,'wrong pick')
+    }
+    game.active=false
+  }
+}
+
+await browser(async({send,evaluate,api})=>{
+  for(const [width,height] of [[1280,800],[390,844],[360,740],[375,667]]) {
+    await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<768})
+    await evaluate('('+checkBoard+')()')
+    console.log('PASS',width+'×'+height,'| 5 champions × 3 levels | full fit, 0 px movement, correct picks')
+  }
+  assert(!api.calls.some(c=>c.method!=='GET'))
+},{signedOut:true})
