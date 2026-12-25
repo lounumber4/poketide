@@ -648,20 +648,21 @@ G.UI = (() => {
     },'mute')
     muteIcon(mute)
     button(hud,'Ⅱ Pause',pause,'pause')
-    const moves=button(hud,'Moves',moveTree,'moves')
+    const actions=element('div',hud,null,'run-actions')
+    const moves=button(actions,'Moves',moveTree,'moves')
     moves.title='Live move tree (T)'
     moves.setAttribute('aria-keyshortcuts','T')
     moves.setAttribute('aria-haspopup','dialog')
     moves.setAttribute('aria-expanded','false')
     icon(moves,'branch')
     element('kbd',moves,'T')
-    runUI.mount()
+    runUI.mount(actions)
     game.active=true
     updateHud()
   }
   function hudBottom() {
     return Math.max(hud.getBoundingClientRect().bottom,bossPanel?.box.getBoundingClientRect().bottom||0,
-      $('#moves')?.getBoundingClientRect().bottom||0)
+      $('.run-actions')?.getBoundingClientRect().bottom||0)
   }
   function moveTree() {
     if(game.st?.puzzle) return
@@ -687,7 +688,7 @@ G.UI = (() => {
     dialog.onclose=()=>{
       dialog.remove()
       if(screen!=='moves') return
-      if(toggle.parentNode!==hud) hud.append(toggle)
+      if(!hud.contains(toggle)) $('.run-actions').prepend(toggle)
       toggle.setAttribute('aria-expanded','false')
       toggle.focus({preventScroll:true})
       G.Input.reset()
@@ -853,8 +854,8 @@ G.UI = (() => {
   }
   function pairState(p) {
     const m=p.moves[0],pair=p.creature.relics[0]
-    if(m.evolved) return pair.name+' · Bound'
     if(!p.stacks(pair.id)) return 'Paired relic · Unbound'
+    if(m.evolved) return pair.name+' · Bound'
     return pair.name+(m.lvl===3?(game.st.bossChests?' · Seek boss chest':' · Seek 2nd boss chest'):' · Paired')
   }
   function slotCount(p) {
@@ -920,6 +921,11 @@ G.UI = (() => {
     if(n<=9) element('kbd',b,n)
   }
   window.addEventListener('keydown',e=>{
+    if(e.code==='KeyE' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
+       !e.target.matches?.('input,textarea,[contenteditable]')) {
+      if(G.BossItems.activate()) updateHud()
+      return
+    }
     if(game.active && screen==='run' && /^[1-5]$/.test(e.key) && !e.repeat &&
        !e.ctrlKey && !e.altKey && !e.metaKey && !document.querySelector('dialog[open]') &&
        !e.target.matches?.('input,textarea,[contenteditable]')) {
@@ -948,6 +954,14 @@ G.UI = (() => {
     if(screen==='levelup') main.querySelector('.choice[aria-keyshortcuts="'+e.key+'"]')?.click()
     else main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
   })
+  function relicIcon(b,item) {
+    if(item.owner) icon(element('div',b,null,'sigil'),'relic')
+    else {
+      const glyph=element('img',b)
+      glyph.alt=''
+      glyph.src='assets/items/'+item.id+'.png'
+    }
+  }
   function card(b,row,chest=false) {
     shortcut(b)
     const {category,item}=row
@@ -959,17 +973,14 @@ G.UI = (() => {
     const tag=(chest && item?item.rarity+' · ':'')+category+(row.label?' · '+row.label:'')
     element('small',b,tag)
     if(item) b.title=item.desc
-    if(item && !item.owner) {
-      const glyph=element('img',b)
-      glyph.alt=''
-      glyph.src='assets/items/'+item.id+'.png'
-    } else if(category==='EVOLUTION') {
+    if(item) relicIcon(b,item)
+    else if(category==='EVOLUTION') {
       const heroImage=element('img',b,null,'laureate')
       heroImage.src=G.Sprites.portraitSrc(hero.dex)
       heroImage.alt=hero.name
     } else {
       const mark=element('div',b,null,'sigil')
-      icon(mark,item?'relic':row.icon||'summon')
+      icon(mark,row.icon||'summon')
     }
     element('strong',b,row.title)
     const change=element('span',b,null,'change')
@@ -1010,11 +1021,51 @@ G.UI = (() => {
       st.lastBossOffer=st.bossChests
     } else if(chest?.sealed || !G.Chests.canOpen(chest,pl,st)) return
     const tier=free?{name:'Boss Relic Chest',boost:st.highestEndlessWave?3:2,minTier:2,extraChoices:0}:chest.tier
-    const panel=page('relics',tier.name,null)
+    showChest({pl,st,free,tier,chest:free?{}:chest,evolution},true)
+  }
+  function chestPanel(title) {
+    const panel=page('relics',title,null)
     // A queued chest can appear under the second click of a double-click.
     panel.addEventListener('click',e=>{
       if(!panel.isConnected || e.detail>1) e.stopPropagation()
     },true)
+    return panel
+  }
+  function pickSacrifice(session) {
+    const {pl,st,chest,free}=session
+    const panel=chestPanel('Remove a relic')
+    main.classList.add('sacrifice')
+    element('p',panel,'Choose one relic to permanently remove all its stacks. Leaving afterward won’t return it.','sacrifice-warning')
+    element('p',panel,'One free re-roll · '+(free?'Boss loot stays free':'Your next pick still costs '+G.Chests.costOf(chest,pl,st)+' Soul Orbs'))
+    const list=element('div',panel,null,'sacrifice-list')
+    const cancel=button(panel,'Cancel',()=>{if(panel.isConnected) showChest(session)},'cancel-sacrifice')
+    cancel.focus({preventScroll:true})
+    for(const [id,count] of Object.entries(pl.items)) {
+      const it=G.Items.BY[id]
+      const b=button(list,null,()=>{
+        if(!panel.isConnected || game.st!==st || st.over || chest.rerolled || pl.items[id]!==count ||
+           G.BossEncounter.locked(st) || (!free && !G.Chests.canOpen(chest,pl,st))) return
+        const price=G.Chests.price(pl,st)
+        if(!G.RunItems.sacrifice(pl,id)) return
+        chest.rerolled=true
+        if(!free) chest.quote=price
+        delete chest.choices
+        showChest(session)
+      })
+      b.dataset.relic=id
+      b.style.setProperty('--ink',rarity[G.Items.RARITIES.indexOf(it.rarity)])
+      relicIcon(b,it)
+      const label=element('div',b)
+      element('small',label,it.rarity+' · ×'+count)
+      element('strong',label,it.name)
+      const perStack=count>1 && !it.hook && !/stack/i.test(G.LevelUp.summary(it))
+      element('span',b,(perStack?'Per stack · ':'')+G.LevelUp.summary(it))
+      if(it.paired) element('b',b,'Paired · Lose synergy. '+(pl.signature?.evolved?'Evolution stays.':'Required to evolve.'))
+    }
+  }
+  function showChest(session,opening=false) {
+    const {pl,st,free,tier,chest,evolution}=session
+    const panel=chestPanel(tier.name)
     if(free) {
       main.classList.add('boss-loot')
       const art=element('canvas',panel,null,'prize')
@@ -1024,8 +1075,8 @@ G.UI = (() => {
       ctx.translate(32,22)
       G.BossEffects.chest(ctx,1)
       panel.prepend(art)
-      G.Audio.bossChest()
-    } else G.Audio.chest()
+      if(opening) G.Audio.bossChest()
+    } else if(opening) G.Audio.chest()
     if(free && evolution) {
       main.classList.add('evolution')
       element('p',panel,st.slain+' defeated · Signature Evolution')
@@ -1036,7 +1087,7 @@ G.UI = (() => {
       return
     }
     const slots=3+pl.S.choices+tier.extraChoices
-    const choices=free?G.RunItems.roll(pl,slots,tier):G.Chests.choices(chest,pl)
+    const choices=free?(chest.choices??=G.RunItems.roll(pl,slots,tier)):G.Chests.choices(chest,pl)
     const boons=G.ChestBoons.offer(pl,tier,free,slots,choices.length)
     if(free) element('p',panel,st.slain+' defeated · '+(!choices.length?'No relic fits · Choose one free boon':
       boons.length?'Choose one free relic or boon':'Choose one free relic'))
@@ -1045,7 +1096,7 @@ G.UI = (() => {
       const fallback=tier.maxTier!=null && choices.some(id=>G.Items.RARITIES.indexOf(G.Items.BY[id].rarity)>tier.maxTier)
       const loot=!choices.length?'No relic fits · Choose a boon':fallback?'Starter relics exhausted · Reserve relics':tier.loot
       const details=element('p',panel,Math.floor(chest.dist).toLocaleString('en-US')+'m from origin · '+loot)
-      element('span',details,(boons.length?'Any pick costs ':'Costs ')+G.Chests.price()+' Soul Orbs','chest-cost')
+      element('span',details,(boons.length?'Any pick costs ':'Costs ')+G.Chests.costOf(chest,pl,st)+' Soul Orbs','chest-cost')
       if(tier.bonusHeal) {
         const perks='Restore '+Math.round(tier.bonusHeal*100)+'% max HP · +'+Math.round(tier.bonusXpPct*100)+'% level XP'
         const line=element('span',details,perks,'chest-perks')
@@ -1072,6 +1123,13 @@ G.UI = (() => {
       G.Audio.relic()
       updateHud()
     }),boon)
+    if(!chest.rerolled && Object.keys(pl.items).length===4) {
+      const swap=element('div',panel,null,'swap-action')
+      button(swap,'Remove a relic & re-roll',()=>{
+        if(panel.isConnected && !chest.rerolled && !G.BossEncounter.locked(st) &&
+           Object.keys(pl.items).length===4) pickSacrifice(session)
+      },'swap-relic')
+    }
     button(panel,'Leave permanently',()=>{
       if(!panel.isConnected) return
       if(!free && !G.Chests.burn(chest)) return
@@ -1079,6 +1137,7 @@ G.UI = (() => {
     })
   }
   function escape() {
+    if(screen==='relics') return $('#cancel-sacrifice')?.click()
     if(game.active && G.Wilderness.cancel()) return
     if(game.active) pause()
     else if(screen==='paused') resume()
@@ -1086,6 +1145,7 @@ G.UI = (() => {
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
   return {auth,menu,pause,resume,escape,level,shop,end:records.end,animate,hud:updateHud,hudBottom,
+    actionBounds:()=>$('.run-actions')?.getBoundingClientRect(),
     dockBounds:()=>$('.run-dock').getBoundingClientRect(),
     depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
 })()

@@ -192,6 +192,13 @@ G.Audio = (() => {
     note(196,.33,.11,'triangle',0,46,.004)
     note(740,.15,.046,'sine',0,130,.003)
   }
+  function unleash(hz) {
+    if(!ready('unleash',.2)) return
+    // A low impact, rising sweep and two detuned glass partials.
+    note(hz*.7,.28,.07,'triangle',0,55)
+    note(hz*.52,.34,.046,'sine',.025,hz*2)
+    for(const ratio of [2,2.036]) note(hz*ratio,.72,.024,'sine',.17,hz*ratio*1.07,.035)
+  }
   function compass() {
     if(ready('compass',.35)) phrase([880,1320,1760],.075,.42,.032,'sine')
   }
@@ -390,7 +397,7 @@ G.Audio = (() => {
     next=now+score.step
   }
   return {unlock,sync,tone,update,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,
-    warning,detonate,compass,locked,cue,inspect,profile,
+    warning,detonate,compass,locked,cue,inspect,profile,unleash,
     heal:boss=>{
       if(ready('heal',.09)) phrase(boss?[659,988,1319]:[659,988],.075,.38,.033,'sine')
     },

@@ -188,8 +188,9 @@ G.Spawner = {
   })(),
   update(dt,pl,st) {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
-    G.Formations.update(dt,pl,st,tier)
-    G.Tactics.fields(dt,pl,st)
+    const enemyDt=dt*G.BossItems.enemyRate(pl)
+    G.Formations.update(enemyDt,pl,st,tier)
+    G.Tactics.fields(enemyDt,pl,st)
     if((st.spawn-=G.BossEncounter.spawnStep(st,dt))<=0) {
       const rate=t<180?1.8+t/180:t<540?2.8+2*(t-180)/360:4.8+2*Math.min(1,(t-540)/360)
       const scale=G.Chests.scaleForDistance(Math.hypot(pl.x,pl.y))
@@ -223,9 +224,9 @@ G.Spawner = {
       }
     }
     G.MiniBoss.update(st,pl,tier)
-    G.EnemyMechanics.fields(st,pl,dt)
+    G.EnemyMechanics.fields(st,pl,enemyDt)
     const list=G.EnemyMgr.list
-    for(const e of list) e.update(dt,pl)
+    for(const e of list) e.update(enemyDt,pl)
     // Separate overlapping bodies after movement. Keep the bounded crowd around the player.
     this.separate(list)
     G.EnemyMgr.list=list.filter(e=>{

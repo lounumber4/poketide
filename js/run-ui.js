@@ -3,8 +3,11 @@
 G.RunUI = ({element,button,hud}) => {
   const {colors,use,cancel,answer}=G.Wilderness
   let stock,slots,notice,cipher,current,lastNotice,feedback,points
-  function mount() {
+  let actions,chip
+  function mount(row) {
     const st=G.Game.st
+    actions=row
+    chip=null
     stock=element('div',hud,null,'ward-stock')
     slots=colors.map(({name,id,palette,glyph},i)=>{
       const b=button(stock,null,()=>use(id),'ward-'+id)
@@ -24,6 +27,36 @@ G.RunUI = ({element,button,hud}) => {
     points=element('span',hud,null,'run-points')
     update(st)
   }
+  function bossItem(p) {
+    const burst=p.burst,item=burst?.item||p.heldBossItem
+    if(!item) {
+      chip?.remove()
+      chip=null
+      return
+    }
+    if(chip?.item!==item) {
+      chip?.remove()
+      const b=chip=button(actions,null,()=>{
+        if(b.isConnected && p===G.Game.player && G.BossItems.activate()) bossItem(p)
+      },'boss-item')
+      b.item=item
+      b.setAttribute('aria-keyshortcuts','E')
+      b.style.setProperty('--gem',item.color)
+      const image=element('canvas',b)
+      image.width=image.height=48
+      G.BossItemArt.icon(image.getContext('2d'),item)
+      element('strong',b,item.name)
+      element('span',b,item.label+' · '+item.seconds+'s')
+      element('kbd',b,'E')
+      b.title='Rare · '+item.name+' · Press E or tap to unleash'
+    }
+    const disabled=!!burst || !!G.Game.st.puzzle
+    if(chip.disabled!==disabled) chip.disabled=disabled
+    chip.classList.toggle('active',!!burst)
+    const timer=burst?(Math.ceil(burst.left*10)/10).toFixed(1)+'s':'E'
+    if(chip.lastChild.textContent!==timer) chip.lastChild.textContent=timer
+    if(burst) chip.style.setProperty('--left',100*burst.left/item.seconds+'%')
+  }
   function coach(st) {
     // Leave the defeat banner clear and keep new achievements queued.
     if(st.falls.length) {
@@ -33,6 +66,12 @@ G.RunUI = ({element,button,hud}) => {
     }
     const cross=st.time<st.crossingUntil
     const tips=st.time<st.tipsUntil
+    const p=G.Game.player
+    if(p.bossItemNotice && !p.burst && !cross && !tips && !st.puzzle) {
+      p.bossItemNotice=false
+      st.toast=st.heldNotice='Held · '+p.heldBossItem.name+' · Press E or tap to unleash!'
+      st.toastUntil=st.time+3.2
+    }
     if(!cross && !tips && !st.puzzle && !hud.querySelector('.plane-unlock') &&
        !(st.time<st.toastUntil) && st.alerts.length) {
       st.toast=st.alerts.shift()
@@ -98,6 +137,7 @@ G.RunUI = ({element,button,hud}) => {
     }
   }
   function update(st) {
+    bossItem(G.Game.player)
     points.hidden=st.falls.length>0
     const label='Score '+st.runScore.toLocaleString('en-US')+
       (st.highestEndlessWave?' · Endless '+st.highestEndlessWave:'')

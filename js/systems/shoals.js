@@ -10,7 +10,7 @@ G.Shoals=(()=>{
     if(!hero && unit.c.hovering) return
     const zone=G.Environment.water(unit)
     unit.water=zone
-    const depth=zone==='deep'?2:zone==='shallow'?1:0
+    const depth=hero && G.BossItems.is(unit,'tide')?0:zone==='deep'?2:zone==='shallow'?1:0
     const target=depth*(!hero && swimmers.has(unit.dex)?.12:.25)
     const delta=target-unit.submersion
     unit.submersion+=G.U.clamp(delta,-2*dt,2*dt)

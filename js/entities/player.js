@@ -12,6 +12,7 @@ G.Player = class {
       banned:new Set(),sanctumRevive:perks.revive,mods:{sanctum:perks.sanctum,cards:{},plane:plane?.blessing.stats},
       drowning:0,submersion:0,armorBreak:0,water:plane?.id==='tides'?'sandbar':null,chill:0,venom:0,snag:null,snagImmune:0,sandTime:0,vx:0,vy:0})
     this.rush=null
+    this.heldBossItem=this.burst=null
     this.rushReady=0
     this.drainWindow=[]
     this.bumpTime=0
@@ -54,7 +55,7 @@ G.Player = class {
     return first?.def.tiers?first:null
   }
   get attackRate() {
-    if(!this.water || G.Shoals.safe(G.Game.st)) return 1
+    if(!this.water || G.Shoals.safe(G.Game.st) || G.BossItems.is(this,'tide')) return 1
     const zone=G.Environment.water(this)
     return zone==='deep'?.64:zone==='shallow'?.82:1
   }
@@ -143,6 +144,7 @@ G.Player = class {
   hurt(n,source,origin=source) {
     if(G.Wilderness.protected(this,origin)) return false
     if(this.invuln>0 || this.dead) return false
+    if(G.BossItems.absorb(this)) return false
     if(G.Signatures.block(this)) return false
     if(Math.random()<this.S.dodge) {
       if(G.FX.callout(this.x,this.y-this.bodyH,'DODGE','#beffc1')) G.Audio.keyword('dodge')

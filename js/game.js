@@ -11,6 +11,7 @@ G.Game = (() => {
   let pl,st,active=false
   function start(dex,plane) {
     active=false
+    if(pl) G.BossItems.clear(pl)
     G.EnemyMgr.list=[]
     G.Projectiles.clear()
     G.Combat.clear()
@@ -38,6 +39,7 @@ G.Game = (() => {
     if(!st || st.over || (!pl.dead && pl.hp>0)) return
     pl.hp=0
     pl.dead=true
+    G.BossItems.clear(pl)
     pl.rush=null
     st.over=true
     st.celebrating=false
@@ -76,7 +78,7 @@ G.Game = (() => {
         G.FX.sheet(pl.x,pl.y,'popxp')
         st.drops.splice(i,1)
       } else if(d.bonus || dist<215*pl.S.pickup || st.drops.length>140) {
-        const k=Math.min(1,dt*(d.bonus?700:480)/dist)
+        const k=Math.min(1,dt*(G.BossItems.is(pl,'gale')?990:d.bonus?700:480)/dist)
         d.prevX=G.U.damp(d.prevX??d.x,d.x,13,dt)
         d.prevY=G.U.damp(d.prevY??d.y,d.y,13,dt)
         d.x+=(pl.x-d.x)*k; d.y+=(pl.y-d.y)*k
@@ -138,6 +140,7 @@ G.Game = (() => {
     if(st.puzzle) G.Wilderness.hold(pl,st.puzzle)
     if(!pl.dead) G.Hazards.update(dt,pl,st)
     if(pl.dead) return finish()
+    G.BossItems.tick(pl,dt)
     G.Spawner.update(dt,pl,st)
     if(st.puzzle && G.BossEncounter.locked(st)) G.Wilderness.cancel()
     if(pl.dead) return finish()
@@ -152,6 +155,7 @@ G.Game = (() => {
     G.Audio.update(st.plane,st)
     const locked=G.BossEncounter.locked(st)
     collect(dt,locked)
+    G.BossItems.advance(pl,dt)
     if(st.titanSlain && !st.firstClear && !G.EnemyMgr.list.some(e=>e.boss&&!e.ascended&&!e.dead)) {
       st.firstClear=true
       st.alerts.unshift('First Clear Achieved · Endless Continues!')
@@ -223,6 +227,7 @@ G.Game = (() => {
     if(st.forest) G.Grove.light(c,st,x,y,w,h)
     G.BossEffects.ground(c,st,pl,x,y,w,h)
     effects(x,y,w,h)
+    if(pl.burst) G.BossItemArt.draw(c,pl)
     // Solid pickups and hazard artwork stay above even a full volley.
     for(const d of st.drops) G.VFX.draw(c,'shard',d.bonus?'w':'u',d.x,d.y,{scale:d.bonus?1.4:1,angle:Math.PI/2})
     const cost=G.Chests.price(pl,st)

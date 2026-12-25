@@ -175,6 +175,7 @@ G.BossCombat = (() => {
   }
   function reward(e) {
     const st=G.Game.st
+    G.BossItems.give(G.Game.player,e)
     e.marks.length=0
     e.dash=null
     clearShots(e)

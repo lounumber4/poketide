@@ -21,7 +21,7 @@ G.Hearts = (() => {
         p.restoreHealth(fractions[h.size],h.size)
         hearts.splice(i,1)
       } else if(d<215*p.S.pickup) {
-        const k=Math.min(1,dt*480/d)
+        const k=Math.min(1,dt*(G.BossItems.is(p,'gale')?990:480)/d)
         h.x+=dx*k
         h.y+=dy*k
       }

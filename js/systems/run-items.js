@@ -23,7 +23,7 @@ G.RunItems = (() => {
     const n=pl.items[it.id]||0
     if(n || !pl.creature?.signature) return n<it.max
     // Keep a socket for the matching relic so an early purchase can't block evolution.
-    const reserved=!it.paired && !pl.items[pl.creature.relics[0].id]
+    const reserved=!it.paired && !pl.items[pl.creature.relics[0].id] && !pl.itemState?.releasedPair
     return Object.keys(pl.items).length<(reserved?3:4)
   }
 
@@ -91,6 +91,23 @@ G.RunItems = (() => {
     if (it.hook === 'levels' && pl === G.Game.player) G.Game.grantLevels(it.levels);
     rebuild(pl);
     return true;
+  }
+
+  function sacrifice(pl,id) {
+    const it=G.Items.BY[id],state=pl.itemState
+    if(!it || !pl.items[id] || Object.keys(pl.items).length!==4) return false
+    delete pl.items[id]
+    // Voluntarily giving up the pair releases its reserved slot. An earned
+    // evolution lives on the move and survives the loss of the relic stats.
+    if(it.paired) state.releasedPair=true
+    if(it.hook==='calm') state.metro=state.calm=0
+    if(it.hook==='reaper') delete state.reaper
+    if(it.hook==='restore') delete state.mintT
+    if(it.hook==='reserve') delete state.reserveT
+    if(it.hook==='barb') delete state.barbT
+    // Keep spent one-shot claims and the lethal-hit lockout for this run.
+    rebuild(pl)
+    return true
   }
 
   function onHurt(pl, dmg) {
@@ -185,5 +202,5 @@ G.RunItems = (() => {
 
   function superK(pl, k) { const n = pl.stacks(hooks.superDmg.id); return k > 1 && n ? 1 + hooks.superDmg.superDmg * n : 1; }
 
-  return { BASE, weights, rollRarity, pool, roll, canAdd, add, rebuild, onHurt, onLethal, tick, onKill, superK, itemHit, unlocked, archived };
+  return { BASE, weights, rollRarity, pool, roll, canAdd, add, sacrifice, rebuild, onHurt, onLethal, tick, onKill, superK, itemHit, unlocked, archived };
 })();

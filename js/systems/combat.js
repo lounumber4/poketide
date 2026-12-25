@@ -41,6 +41,7 @@ G.Combat = (() => {
     // The return leg of a blade can catch the back of a fixed guard.
     const move=(e.guard || e.bark) && shot && !shot.orb?{...m,from:Math.atan2(-shot.vy,-shot.vx)}:m
     const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,move,crit)
+    if(pl.burst) G.BossItems.onHit(pl,e,dealt,shot)
     if(m.drain) {
       const scale=e.boss ? (G.Signatures.drainPair(pl)?.bossDrain ?? 1) : 1
       const falloff=m.drainHits && ++m.drainHits.count>2 ? .35 : 1
@@ -176,8 +177,9 @@ G.Combat = (() => {
   function tickFields(pl,dt,attackDt) {
     for(let i=fields.length-1;i>=0;i--){
       const f=fields[i],m=f.m
-      f.age+=dt
-      f.life-=dt
+      const step=m?dt:dt*G.BossItems.enemyRate(pl)
+      f.age+=step
+      f.life-=step
       if(!m) {
         if(f.life<=0){
           if(f.origin?segment(f.origin,f,pl,f.r):distance(pl,f)<f.r+pl.r) pl.hurt(f.dmg,null,f.origin||f)
@@ -200,7 +202,7 @@ G.Combat = (() => {
   function tick(dt,pl) {
     // Advance work remaining, never bake water drag into a move or cooldown.
     // Time already spent winding up is preserved on every shoreline crossing.
-    const attackDt=dt*(pl.attackRate??1)
+    const attackDt=dt*(pl.attackRate??1)*(pl.burst?.item.haste??1)
     pl.attackClock=(pl.attackClock??0)+attackDt
     let dash
     for(const spell of pl.moves) {

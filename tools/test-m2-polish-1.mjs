@@ -11,7 +11,7 @@ assert.deepEqual(preset,{enemyXp:1.3,enemyHp:.7,enemyDamage:1,enemySpeed:1,bossR
   bossDamage:.9,playerSpeed:1,depthStats:.95,depthXp:1.3,spawnGrowth:.4,gapDamage:.8,contactDamage:.85,contactGrace:1})
 assert.match(readFileSync('tools/browser.mjs','utf8'),/spawn\(exe,\['--headless=new','--mute-audio'/)
 const inventory=readFileSync('offline.js','utf8')
-assert(inventory.includes('"js/entities/hearts.js"') && !inventory.includes('814a0de9fa68a883'))
+assert(inventory.includes('"js/entities/hearts.js?v=m41"') && !inventory.includes('814a0de9fa68a883'))
 
 // Independent snapshots of the release and the current game. With a baseline
 // checkout supplied we compare unrounded values, including order of operations.

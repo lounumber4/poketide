@@ -100,6 +100,7 @@ G.Enemy = class {
     if(!credit) return
     const pl=G.Game.player
     pl.kills++
+    if(G.BossItems.is(pl,'wick')) pl.drain(pl.maxHp*.018)
     const st=G.Game.st
     G.Records.score(st,pl,this.points??(this.boss?1000:1))
     if(this.boss) {
@@ -195,6 +196,8 @@ G.Enemy = class {
     // Scale the final steering velocity, including ranged backsteps and boss
     // pursuit. Impulses and timed attacks keep their original paths and clocks.
     speed=G.U.clamp(speed,-480,480)*G.DevMode.values.enemySpeed
+    const aura=pl.burst?.item
+    if(aura?.snare && d<=aura.radius+this.r) speed*=1-aura.snare
     if(this.root || this.stun || this.wind>0) speed=0
     const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
     if(!this.c.mechanics && !this.wind && !this.rush && !this.march && (this.cool-=castDt)<=0 && !this.attacking && !this.exposed && d<(this.signature?390:320)){

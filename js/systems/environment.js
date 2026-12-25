@@ -30,7 +30,7 @@ G.Environment=(()=>{
   }
   function speed(p) {
     if(G.Game.st.landing || G.Wilderness.guards({planeHazard:true}) || (plane.id==='tides' && G.Game.st.echo)) return 1
-    const zone=plane.id==='tides'?water(p):null
+    const zone=plane.id==='tides' && !G.BossItems.is(p,'tide')?water(p):null
     let factor=zone==='deep'?.56:zone==='shallow'?.8:1
     for(const t of traps) if(t.armed && t.slow && inside(t,p)) factor=Math.min(factor,t.slow)
     return factor
@@ -40,7 +40,7 @@ G.Environment=(()=>{
     p.water=zone
     if(wet(zone) && was!==zone) G.Audio.environment('wade')
     // Protection and landing grace refill air at the dry-ground rate.
-    const rate=G.Shoals.safe(st)?-.8:zone==='deep'?1/5:zone==='shallow'?1/16:-.8
+    const rate=G.Shoals.safe(st) || G.BossItems.is(p,'tide')?-.8:zone==='deep'?1/5:zone==='shallow'?1/16:-.8
     p.drowning=G.U.clamp(p.drowning+dt*rate,0,1)
     if(p.drowning>=.7 && (pulse-=dt)<=0) {
       G.Audio.environment('heartbeat')

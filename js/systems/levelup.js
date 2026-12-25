@@ -18,10 +18,11 @@ G.LevelUp = (() => {
     'hail-relay':'Slowed foes explode on death for 20 + 6 damage per level.',
     'burr-cape':'Deal 5 damage per second per stack to nearby foes.'
   }
+  const summary=it=>summaries[it.id]||it.desc
   function relic(pl,it) {
     const n=pl.stacks(it.id)
     return {category:'RELIC',title:it.name,item:it,before:n?'×'+n:'Empty slot',
-      after:(n?'×'+(n+1)+' · ':'')+(summaries[it.id]||it.desc),
+      after:(n?'×'+(n+1)+' · ':'')+summary(it),
       hint:it.paired?'Pairs with Signature for Evolution':it.owner?'Champion exclusive':null,
       apply:()=>G.RunItems.add(pl,it.id)}
   }
@@ -129,5 +130,5 @@ G.LevelUp = (() => {
         return true
       }}
   }
-  return {offer,relic,evolution,ascension,evolutionText,training}
+  return {offer,relic,summary,evolution,ascension,evolutionText,training}
 })()

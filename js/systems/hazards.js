@@ -60,6 +60,7 @@ G.Hazards = (() => {
   }
   // Only one patch can pull or tick, even where camp volleys overlap.
   function sandAt(pl) {
+    if(G.BossItems.is(pl,'tide')) return
     for(const z of aftermath)
       if(z.key==='w' && G.U.dist2(z.x,z.y,pl.x,pl.y)<=z.r*z.r) return z
   }

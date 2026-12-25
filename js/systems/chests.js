@@ -206,8 +206,10 @@ G.Chests = (() => {
   function canOpen(ch,pl,st) {
     return !G.BossEncounter.locked(st) && active.includes(ch) && !ch.opened && st.time>=ch.cooldown &&
       (!ch.sealed || G.Realm.isWilderness(depthLevel(Math.hypot(pl.x,pl.y)))) &&
-      distance(ch,pl)<=reach && pl.gold>=price(pl,st)
+      distance(ch,pl)<=reach && pl.gold>=costOf(ch,pl,st)
   }
+  // Honor the displayed price if the relic removed was a discount.
+  const costOf=(ch,pl,st)=>ch.quote??price(pl,st)
   function choices(ch,pl) {
     const {tier}=ch
     ch.choices??=G.RunItems.roll(pl,3+pl.S.choices+tier.extraChoices,tier)
@@ -233,7 +235,7 @@ G.Chests = (() => {
       return
     }
     if(st.time<ch.cooldown) return
-    const cost=price(pl,st)
+    const cost=costOf(ch,pl,st)
     if(pl.gold<cost) {
       if(st.time>=ch.remind) {
         G.FX.callout(ch.x,ch.y-65,'Need '+cost+' Soul Orbs','#ffdf9e')
@@ -273,7 +275,7 @@ G.Chests = (() => {
   function claim(ch,pl,st) {
     if(!canOpen(ch,pl,st) || (ch.sealed &&
        (st.puzzle?.ch!==ch || st.puzzle.step!==st.puzzle.code.length))) return false
-    pl.gold-=price(pl,st)
+    pl.gold-=costOf(ch,pl,st)
     st.orbs++
     G.Eco.count('orbsOpened')
     consume(ch,pl)
@@ -452,7 +454,10 @@ G.Chests = (() => {
     // Slide along that edge to leave the world health bar and title clear.
     const bosses=G.EnemyMgr.list.filter(e=>e.signature && !e.dead)
     const hunters=G.EnemyMgr.list.filter(e=>e.miniBoss && !e.dead)
-    const crowded=(x,y)=>hunters.some(e=>
+    // On short screens the HUD can reach below the camera's center.
+    // Keep the full arrow clear of Moves and the held item even there.
+    const actions=G.UI.actionBounds?.()
+    const crowded=(x,y)=>actions && x<actions.right*w/innerWidth+mx && y<actions.bottom*h/innerHeight+my || hunters.some(e=>
       e.intent && G.EnemyMechanics.covers(e.intent,{x:x+camX,y:y+camY,r:50*scale}) ||
       Math.abs(x+camX-e.x)<e.r*2+57*scale &&
       Math.abs(y+camY-e.y+e.bodyH/2)<e.bodyH/2+72*scale) ||
@@ -477,8 +482,11 @@ G.Chests = (() => {
       let x=G.U.clamp(px+dx*k,mx,w-mx)
       let y=G.U.clamp(py+dy*k,top,h-my)
       // A short landscape viewport can leave very little space above the player.
-      if(py-y<pl.bodyH+38*scale && y<py && Math.abs(x-px)<75*scale)
-        x=px+(dx<0?-75:75)*scale
+      if(py-y<pl.bodyH+38*scale && y<=py+30*scale && Math.abs(x-px)<80*scale) {
+        const side=dx<0?-1:1
+        x=px+side*80*scale
+        if(crowded(x,y)) x=px-side*80*scale
+      }
       if(x>beside && y>above) {
         if(beside>=mx && (above<top || x-beside<y-above)) x=beside
         else y=above
@@ -524,7 +532,7 @@ G.Chests = (() => {
     }
     c.restore()
   }
-  return {reset,reserved,update,price,canOpen,choices,claim,burn,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
+  return {reset,reserved,update,price,costOf,canOpen,choices,claim,burn,ping,nearest,units,zoneForDistance,tierForDistance:zoneForDistance,
     levelSize,depthLevel,ringForLevel,densityForDistance,underlevelMult,scaleForDistance,growthPerLevel,lootLabel,draw,drawCompass,
     get active(){return active},get pingUntil(){return pingUntil}}
 })()

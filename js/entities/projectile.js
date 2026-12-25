@@ -31,9 +31,11 @@ G.Projectiles = (() => {
     list = list.filter(p => !p.orb || (owner && p.owner !== owner) || (id && p.m.id !== id));
   }
 
-  function update(dt, player, enemies, attackDt=dt) {
+  function update(elapsed, player, enemies, attackDt=elapsed) {
+    const hostileDt=elapsed*G.BossItems.enemyRate(player)
     for (let i = list.length - 1; i >= 0; i--) {
       const p = list[i];
+      const dt=p.friendly?elapsed:hostileDt
       p.t += dt;
       if (p.boss?.dead) { list.splice(i, 1); continue; }
 

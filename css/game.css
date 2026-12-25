@@ -383,7 +383,7 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 .build-strip>div:last-child{margin-left:auto;text-align:right}
 .build-strip>div:last-child b{color:#f1ddbc}
 .build-strip img{width:52px;height:52px;border:1px solid var(--ink);background:#181427}
-.grid .sigil{
+.grid .sigil,.sacrifice-list .sigil{
  display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;border:1px solid var(--ink);
  background:radial-gradient(color-mix(in srgb,var(--ink) 20%,#0d0a15),#100f19);
  box-shadow:0 0 0 3px #100e18,0 0 0 4px color-mix(in srgb,var(--ink) 30%,transparent),0 0 22px #0a091475
@@ -786,9 +786,34 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 }
 
 /* Leave the lower corners available for drag steering. Only buttons capture taps. */
-#hud #moves{
+.run-actions{
  position:absolute;top:calc(100% + 10px);left:max(1vw,8px,env(safe-area-inset-left));display:flex;
- align-items:center;gap:8px;padding:9px 13px;font:700 1.1rem Pixel;color:var(--light)
+ gap:9px;max-width:calc(100% - 22px);align-items:stretch
+}
+#hud #moves{display:flex;align-items:center;gap:8px;padding:9px 13px;font:700 1.1rem Pixel;color:var(--light);margin:0}
+#hud #boss-item{
+ position:relative;display:grid;grid-template-columns:32px minmax(0,1fr) auto;gap:2px 8px;text-align:left;
+ align-items:center;border-color:var(--gem);margin:0;padding:6px 10px 7px;min-height:46px;
+ background:linear-gradient(112deg,color-mix(in srgb,var(--gem) 18%,#151020),#120f21 72%);
+ box-shadow:var(--edge),0 0 14px color-mix(in srgb,var(--gem) 20%,transparent)
+}
+#boss-item canvas{width:32px;grid-row:1/3}
+#boss-item strong{color:var(--gem);font:700 1.04rem/1 Pixel}
+#boss-item span{font:700 .74rem/1.1 Text;color:var(--light)}
+#boss-item kbd{grid-column:3;grid-row:1/3;font:800 .82rem Text;color:var(--gem);border:1px solid;border-radius:4px;padding:1px 6px}
+#boss-item.active kbd{border:none;min-width:3em;padding:0;font-variant-numeric:tabular-nums;text-align:right}
+#hud #boss-item.active{filter:none}
+#boss-item.active::after{content:"";position:absolute;bottom:0;left:0;height:3px;background:var(--gem);width:var(--left)}
+body:has(#dev-panel:not([hidden])) #boss-item{display:none}
+@media(max-width:740px),(max-height:520px){
+ #hud #boss-item{grid-template-columns:26px minmax(0,1fr) auto;gap:2px 6px;padding:5px 7px 6px}
+ #boss-item canvas{width:26px}
+ #boss-item strong{font-size:.89rem}
+ #boss-item span,#boss-item kbd{font-size:.68rem}
+}
+@media(max-width:580px){
+ #hud:has(#boss-item) .run-points{top:calc(100% + 68px);font-size:.68rem}
+ #hud:has(#boss-item) #moves{padding-inline:8px}
 }
 #moves kbd{color:var(--gold);font:700 .8rem Text;border:1px solid #816445;border-radius:3px;padding:0 4px}
 .run-dock{
@@ -809,10 +834,10 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
 .ult-meter i::after{width:var(--charge);background:linear-gradient(#ffe5a1,#f7a441)}
 .effect-toast{bottom:175px}
 @media(max-width:1130px) and (min-height:521px){
- #hud:has(.boss-hud) #moves{top:calc(100% + 102px)}
+ #hud:has(.boss-hud) .run-actions{top:calc(100% + 102px)}
 }
 @media(max-width:580px){
- #hud:has(.boss-hud) #moves{top:calc(100% + 60px)}
+ #hud:has(.boss-hud) .run-actions{top:calc(100% + 60px)}
 }
 @media(max-width:1199px),(max-height:520px){
  .run-dock{font-size:.83rem;width:min(370px,73vw);padding:7px 12px 9px}
@@ -830,6 +855,8 @@ body:has(#dev-dock) .account-bar{padding:7px 12px}
  .controls output{width:34px}
 }
 @media(max-height:520px){
+ #hud:has(#boss-item) .run-actions{align-items:flex-start;flex-direction:column;gap:6px}
+ #hud:has(#boss-item) #moves{font-size:.95rem;min-height:36px;padding:5px 9px}
  .run-dock{width:32vw;font-size:.72rem;bottom:8px}
  .run-dock>div{grid-template-columns:7em 1fr}
  #depth-badge{bottom:8px}
@@ -1130,6 +1157,41 @@ main.levelup{padding:14px 3vw;grid-template-rows:minmax(0,1fr);background:#08061
  .cipher strong{font-size:.96rem}
  .ward-stock{bottom:8px;gap:1px;left:5px}
  #hud .ward-stock button{min-width:36px}
+}
+
+.swap-action{display:inline-block}
+#swap-relic{color:#f9dfad;border-color:#e9b772;background:linear-gradient(#583b36,#291b27)}
+.sacrifice-warning{color:#ffba99;font-weight:800}
+.sacrifice-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:20px auto}
+.sacrifice-list button{
+ display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;align-content:center;gap:10px 14px;
+ border-color:var(--ink);text-align:left;margin:0;padding:18px;background:linear-gradient(115deg,color-mix(in srgb,var(--ink) 9%,#16111e),#100d19)
+}
+.sacrifice-list small{font-size:.9rem}
+.sacrifice-list span,.sacrifice-list b{grid-column:1/-1}
+.sacrifice-list span{font-weight:500;color:#e4dfe9}
+.sacrifice-list b{color:#ffbe86;border-top:1px solid #956a4f;padding-top:6px}
+@media(max-width:580px),(max-height:520px){
+ .sacrifice-list{gap:8px;margin:10px auto}
+ .sacrifice-list button{grid-template-columns:34px minmax(0,1fr);gap:4px 10px;padding:9px 12px;font-size:.81rem}
+ .sacrifice-list img,.sacrifice-list .sigil{width:34px;height:34px}
+ .sacrifice-list strong{font-size:1.14rem}
+ .sacrifice-list small{font-size:.72rem}
+}
+@media(max-width:580px){
+ .sacrifice-list{grid-template-columns:minmax(0,1fr)}
+ .swap-action{display:block;margin-bottom:7px}
+ #swap-relic,.relics .swap-action+button{margin:0;padding:7px;width:100%}
+ .relics section:has(.grid button:nth-child(5)) .swap-action{display:inline-block;width:52%;margin:0 2% 0 0}
+ .relics section:has(.grid button:nth-child(5)) :is(#swap-relic,.swap-action+button){font-size:.77rem;padding:4px;vertical-align:middle}
+ .relics section:has(.grid button:nth-child(5)) .swap-action+button{width:46%}
+ .relics:has(#swap-relic) .prize{width:74px}
+}
+@media(max-height:520px) and (min-width:700px){
+ .swap-action{position:absolute;left:10px;top:6px}
+ #swap-relic{font-size:.8rem;min-height:36px;padding:4px 8px;margin:0}
+ .relics section:has(>button) h2{margin-inline:12rem;padding-inline:0}
+ .relics section:has(#swap-relic) h2::before,.relics section:has(#swap-relic) h2::after{display:none}
 }
 
 /* Run records */

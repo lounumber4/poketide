@@ -7,7 +7,7 @@ G.Stats = (() => {
   // Flat stats: plain sums across all groups.
   const ADD = ['crit', 'luck', 'dodge', 'armor', 'regen', 'hp', 'proj', 'thorns', 'lifesteal',
                'burn', 'poison', 'slow', 'stun', 'choices', 'ward', 'flight', 'execute'];
-  const GROUPS = ['sanctum', 'items', 'cards', 'buffs', 'plane', 'keywords'];
+  const GROUPS = ['sanctum', 'items', 'cards', 'buffs', 'plane', 'keywords', 'bossItem'];
   const DODGE_MAX = 0.6, REDUCE_MAX = 0.8, ORB_COST_MAX = 0.4, ARMOR_K = 45;
 
   /* Add stat values b into group a (mutates a). typeDmg is a nested map by type. */
