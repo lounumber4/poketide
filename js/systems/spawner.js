@@ -188,6 +188,7 @@ G.Spawner = {
   })(),
   update(dt,pl,st) {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
+    G.BossRites.expire(st)
     const enemyDt=dt*G.BossItems.enemyRate(pl)
     G.Formations.update(enemyDt,pl,st,tier)
     G.Tactics.fields(enemyDt,pl,st)
@@ -248,6 +249,7 @@ G.Spawner = {
         const oldest=live.find(o=>o.ascended)
         if(oldest) {
           oldest.dead=true
+          G.BossRites.dismiss(oldest,st)
           G.EnemyMgr.list.splice(G.EnemyMgr.list.indexOf(oldest),1)
         }
       }

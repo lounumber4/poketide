@@ -18,7 +18,7 @@ G.Game = (() => {
     G.FX.clear()
     G.World.reset(plane)
     pl=new G.Player(dex,plane)
-    st={plane,peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
+    st={plane,remains:[],peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
       enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,celebrating:false,orbs:0}
     G.Audio.sync()
     G.Records.init(st,pl)
@@ -43,6 +43,7 @@ G.Game = (() => {
     pl.rush=null
     st.over=true
     st.celebrating=false
+    st.remains.length=0
     st.hearts.length=0
     st.landing=st.echo=st.puzzle=null
     st.grants=st.bankedXp=0
@@ -243,6 +244,7 @@ G.Game = (() => {
     G.Tactics.ground(c,st)
     if(st.fen || st.peaks || st.forest) groundWarnings()
     G.EnemyMechanics.ground(c,st)
+    G.BossRiteArt.ground(c,st)
     G.FX.drawImpacts(c)
     c.restore()
     for(const e of G.EnemyMgr.list) e.draw(c)

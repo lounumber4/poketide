@@ -46,6 +46,7 @@ G.Enemy = class {
   hurt(n,color,dx=0,dy=0,knock=0,move={},crit=false) {
     if(this.dead || this.submerged) return 0
     const {credit=true,ultHits=0}=move
+    if(this.recruit && (G.BossRites.shared(this)&2)) n*=.68
     if(this.openBark) n*=1.35
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
     if(this.plates && n>0 && !move.dot) n=G.Peaks.chip(this,n)
@@ -68,6 +69,7 @@ G.Enemy = class {
     // Keep the leading edge across a volley, including same-frame pellets.
     if(!this.boss && dealt>0) this.trailHp=Math.max(this.trailHp,this.hp)
     this.hp-=dealt
+    if(this.signature && credit && dealt>0) G.BossRites.hit(this,dealt)
     if(this.bark && dealt>0 && credit && !move.dot) G.Forest.reflect(this,dealt,dx,dy,move)
     // Account here before on-kill chains. Each hit has passed armor, boss
     // pressure and the remaining-HP cap. Uncredited damage grants nothing.
@@ -92,14 +94,19 @@ G.Enemy = class {
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
     if(this.solar || this.standard || this.c.enemyOnly) G.Solar.leave(this,G.Game.st)
-    if(this.carrier) return
+    if(this.signature) G.BossRites.dismiss(this,G.Game.st)
+    if(this.carrier || this.recruit) return
     if(this.standard || this.outrider || this.grave) return
-    if(credit && !this.boss && G.Game.st.plane.id==='bog') G.Fen.death(this,overkill)
+    if(credit && !this.boss) {
+      const claimed=G.BossRites.record(this,G.Game.st)
+      if(G.Game.st.plane.id==='bog') G.Fen.death(this,overkill,claimed)
+    }
     if(this.returned) return
     if(this.boss) G.Game.player.restoreHealth(.5)
     if(!credit) return
     const pl=G.Game.player
     pl.kills++
+    G.BossItems.onKill(pl,this)
     if(G.BossItems.is(pl,'wick')) pl.drain(pl.maxHp*.018)
     const st=G.Game.st
     G.Records.score(st,pl,this.points??(this.boss?1000:1))
@@ -163,6 +170,7 @@ G.Enemy = class {
       if(dmg) this.hurt(dmg*Math.sqrt(pl.atk),null,0,0,0,{dot:true})
       if(this.dead) return
     }
+    if(this.rising>0 && (this.rising-=dt)>0) return
     if(this.outrider || this.grave) return
     if(this.standard) {
       if(G.Game.st.landing) this.die(null,false)
@@ -184,6 +192,11 @@ G.Enemy = class {
     if(this.c.mechanics && G.EnemyMechanics.update(this,pl,dt,d)) return
     const far=['beamer','ranged','fan','zoner','summoner'].includes(this.role)
     let speed=this.speed*(this.slow?1-this.chill:1)*(this.sprint?1.65:1)
+    if(this.recruit==='brood') {
+      const gifts=G.BossRites.shared(this)
+      if(gifts&1) speed*=1.35
+      if(gifts&4) this.hp=Math.min(this.maxHp,this.hp+this.maxHp*.055*dt)
+    }
     if(this.solar) speed=Math.min(365,speed*this.solar.speed)
     if(this.miniBoss && d>320) speed=Math.max(speed,Math.min(420,d*.78))
     if(far && !this.signature && d<(this.role==='summoner'?250:205)) speed=d<144?-speed*.55:0
@@ -310,8 +323,11 @@ G.Enemy = class {
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
     const rise=this.rise()
     const sink=this.sink(rise)
-    this.anim.draw(c,this.x,this.y-rise,{sink,gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
+    const emerge=this.recruit==='zombies' && this.rising>0 && !this.dead && !G.Settings.get('reduceMotion')
+      ?this.rising*1.8*this.bodyH:0
+    this.anim.draw(c,this.x,this.y-rise,{sink:sink+emerge,gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(sink) G.Shoals.collar(c,this)
+    if(this.recruit && !this.dead) G.BossRiteArt.badge(c,this)
     if(this.dead) return
     c.save()
     c.globalAlpha*=G.Settings.get('dangerOpacity')

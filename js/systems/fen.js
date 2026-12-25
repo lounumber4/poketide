@@ -28,7 +28,7 @@ G.Fen=(()=>{
     for(const z of s.fields) if(z.owner===e && z.node) z.node.dead=true
     s.fields=s.fields.filter(z=>z.owner!==e)
   }
-  function death(e,excess) {
+  function death(e,excess,claimed=false) {
     const st=G.Game.st
     if(guarded(st)) return
     const s=state(st)
@@ -39,6 +39,9 @@ G.Fen=(()=>{
       field(s,e,{...M().hooks.fuse(fuse,e),life:fuse.wind})
       return
     }
+    // A nearby sovereign has first claim on a body. Keep on-death
+    // explosions, but never enqueue a second return or guard at this site.
+    if(claimed) return
     if(kind==='reanimate') {
       const count=s.returns.length+list().filter(o=>alive(o) && o.returned).length
       if(!e.caller && count<caps.returns &&

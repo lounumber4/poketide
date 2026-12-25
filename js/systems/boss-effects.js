@@ -181,7 +181,7 @@ G.BossEffects = (() => {
     c.restore()
   }
   const glyphs={10:'leaf',11:'star',17:'claw',24:'shard',30:'bolt',37:'shadow',43:'crescent',
-    50:'fire',56:'wind',63:'rock',69:'jaws',113:'streak',114:'star'}
+    50:'fire',56:'wind',63:'rock',69:'jaws',113:'streak',114:'star',215:'shadow',216:'shard',217:'fire',218:'leaf'}
   function glyph(c,e,x,y,k,angle) {
     G.VFX.draw(c,glyphs[e.dex],'hostile',x,y,
       {scale:1+k*.48,angle,frame:reduced()?0:Math.floor(k*6)})
@@ -242,6 +242,7 @@ G.BossEffects = (() => {
     e.anim.draw(c,0,0,{gold:!still && k<.14 && opacity>0})
     if(!still) {
       c.globalAlpha=opacity*fade
+      G.BossRiteArt.collapse(c,e,k,center)
       for(let i=0;i<(final?36:22);i++) {
         const a=i*2.4,r=radius*(.3+1.5*k)*(.45+i%9/12)
         gem(c,Math.cos(a)*r,center+Math.sin(a)*r-90*k,4+i%8,i%3?gold:col)

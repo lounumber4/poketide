@@ -21984,6 +21984,558 @@ G.Creatures = [
     }
   },
   {
+    "dex": 215,
+    "name": G.L('text.83929fab57'),
+    "slug": "orsaveth",
+    "title": G.L('text.bd924f98c8'),
+    "archetype": G.L('text.73a3107d6a'),
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      G.L('text.86a6cd1d65')
+    ],
+    "keywords": [
+      G.L('text.21e5265443'),
+      G.L('text.d5f383ef18')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "summoner",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      215
+    ],
+    "planes": [
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.7689f3fd4f'),
+    "art": {
+      "source": "bespoke",
+      "palette": "B",
+      "silhouette": "necromancer",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.46,
+          0,
+          0.817,
+          0.367
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 216,
+    "name": G.L('text.38fd8b2837'),
+    "slug": "senvorel",
+    "title": G.L('text.58d7bba7d1'),
+    "archetype": G.L('text.af2c41eb4e'),
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      G.L('text.127a661b8e')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.ea1d3df298')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "skyshells",
+    "role": "zoner",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      216
+    ],
+    "planes": [
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": G.L('text.547d04372e'),
+    "art": {
+      "source": "bespoke",
+      "palette": "U",
+      "silhouette": "wizard",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.3,
+          0.04,
+          0.765,
+          0.51
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 217,
+    "name": G.L('text.cb8b2d9256'),
+    "slug": "kharvessa",
+    "title": G.L('text.5f4df31f25'),
+    "archetype": G.L('text.af8978b179'),
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      G.L('text.eb22c5e28a')
+    ],
+    "keywords": [
+      G.L('text.03f0feecec'),
+      G.L('text.b96d6af117')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 145,
+      "spd": 117,
+      "atk": 1.51
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "fan",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      217
+    ],
+    "planes": [
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.60051c7510'),
+    "art": {
+      "source": "bespoke",
+      "palette": "R",
+      "silhouette": "dragon",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.47,
+          0,
+          0.925,
+          0.49
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "bodyHeight": 34
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 218,
+    "name": G.L('text.1235c02c46'),
+    "slug": "thesmara",
+    "title": G.L('text.8163f8c17b'),
+    "archetype": G.L('text.1173cbc93f'),
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      G.L('text.10c4f2dbd6')
+    ],
+    "keywords": [
+      G.L('text.665c6db821'),
+      G.L('text.8901895fb1')
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "summoner",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      218
+    ],
+    "planes": [
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": G.L('text.d646556a28'),
+    "art": {
+      "source": "bespoke",
+      "palette": "G",
+      "silhouette": "beast",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.39,
+          0.075,
+          0.84,
+          0.6
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "bodyHeight": 33
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
     "dex": 115,
     "slug": "elite-115-pride-king",
     "name": G.L('text.6d139473af'),

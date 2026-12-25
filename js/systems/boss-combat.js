@@ -278,6 +278,7 @@ G.BossCombat = (() => {
   }
   // The first entry of the second cycle is also the immediate half-health response.
   const patterns={
+    ...G.BossRites.patterns({mark,line,step,beams}),
     thornSweep(e,pl,a){
       for(let i=-1;i<=1;i++) volley(e,a+i*.38,5,1.1,{delay:(i+1)*.24})
     },
@@ -401,7 +402,8 @@ G.BossCombat = (() => {
     e.anim.play('Attack')
     patterns[e.pattern](e,pl,angle(e,pl))
     const wind=Math.max(0,...e.marks.map(f=>-f.t))
-    e.lock=e.cool=Math.max(0,wind)
+    e.lock=e.cool=wind
+    for(const f of e.marks) if(f.planted) e.lock=Math.max(e.lock,f.duration-f.t)
   }
   function speed(e,v,d) {
     if(e.dash || e.exposed || e.lock>0) return 0
@@ -454,6 +456,13 @@ G.BossCombat = (() => {
     for(let i=e.marks.length-1;i>=0;i--){
       const f=e.marks[i]
       f.t+=dt
+      if(f.rite) {
+        G.BossRites.update(e,pl,f,dt)
+        if(e.dead) return // reflected damage can clear the entire attack
+        if(f.t>=0) f.fired=true
+        if(f.t>=f.duration) e.marks.splice(i,1)
+        continue
+      }
       if(f.t<0) continue
       if(!f.fired){
         f.fired=true
@@ -508,7 +517,7 @@ G.BossCombat = (() => {
       if(!e.signature || e.dead) continue
       G.BossEncounter.terrainArt(c,e)
       for(const f of e.marks){
-        if(f.t < -f.wind) continue
+        if(f.t < -f.wind || f.rite) continue
         const k=1+Math.min(f.t,0)/f.wind
         c.save()
         c.translate(f.x,f.y)

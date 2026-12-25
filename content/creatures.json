@@ -21981,5 +21981,557 @@
         }
       }
     }
+  },
+  {
+    "dex": 215,
+    "name": "Orsaveth",
+    "slug": "orsaveth",
+    "title": "Sovereign of the Ash Bell",
+    "archetype": "necromancer",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Necromancer"
+    ],
+    "keywords": [
+      "Deathtouch",
+      "Lifelink"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "summoner",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      215
+    ],
+    "planes": [
+      "bog"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "At the third toll even the ashes remember their feet.",
+    "art": {
+      "source": "bespoke",
+      "palette": "B",
+      "silhouette": "necromancer",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.46,
+          0.0,
+          0.817,
+          0.367
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 216,
+    "name": "Senvorel",
+    "slug": "senvorel",
+    "title": "Keeper of Borrowed Hours",
+    "archetype": "wizard",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Wizard"
+    ],
+    "keywords": [
+      "Flying",
+      "Control"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "skyshells",
+    "role": "zoner",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      216
+    ],
+    "planes": [
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "He keeps the last minute of every ship that failed to reach the shore.",
+    "art": {
+      "source": "bespoke",
+      "palette": "U",
+      "silhouette": "wizard",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.3,
+          0.04,
+          0.765,
+          0.51
+        ],
+        "subjectSize": 36,
+        "motion": "fin-left",
+        "exposure": 1.06,
+        "bodyHeight": 37
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 217,
+    "name": "Kharvessa",
+    "slug": "kharvessa",
+    "title": "Empress of the Toll",
+    "archetype": "dragon",
+    "colors": [
+      "R"
+    ],
+    "creatureTypes": [
+      "Dragon"
+    ],
+    "keywords": [
+      "Flying",
+      "Burn"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 145,
+      "spd": 117,
+      "atk": 1.51
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "caldera-skirt",
+    "role": "fan",
+    "tier": 5,
+    "boss": true,
+    "ascension": [
+      217
+    ],
+    "planes": [
+      "peaks"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "She taxes the mountain road in gold and the sky above it in smoke.",
+    "art": {
+      "source": "bespoke",
+      "palette": "R",
+      "silhouette": "dragon",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.47,
+          0.0,
+          0.925,
+          0.49
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "bodyHeight": 34
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 218,
+    "name": "Thesmara",
+    "slug": "thesmara",
+    "title": "Mother of the Orchard",
+    "archetype": "beast",
+    "colors": [
+      "G"
+    ],
+    "creatureTypes": [
+      "Beast"
+    ],
+    "keywords": [
+      "Trample",
+      "Command"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "briar-loop",
+    "role": "summoner",
+    "tier": 4,
+    "boss": true,
+    "ascension": [
+      218
+    ],
+    "planes": [
+      "wilds"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A single bite of her fruit wakes a thousand wings.",
+    "art": {
+      "source": "bespoke",
+      "palette": "G",
+      "silhouette": "beast",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.39,
+          0.075,
+          0.84,
+          0.6
+        ],
+        "subjectSize": 36,
+        "motion": "swept",
+        "exposure": 1.06,
+        "bodyHeight": 33
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
   }
 ]

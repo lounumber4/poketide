@@ -203,5 +203,65 @@
       "cosmic",
       "pillars"
     ]
+  },
+  {
+    "dex": 215,
+    "name": "Sovereign of the Ash Bell",
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "ashBell",
+      "boneRake"
+    ],
+    "phase2": [
+      "musterDust",
+      "boneRake",
+      "ashBell"
+    ]
+  },
+  {
+    "dex": 216,
+    "name": "Keeper of Borrowed Hours",
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "borrowHour",
+      "minuteHand"
+    ],
+    "phase2": [
+      "splitHour",
+      "minuteHand",
+      "borrowHour"
+    ]
+  },
+  {
+    "dex": 217,
+    "name": "Empress of the Toll",
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "tollGold",
+      "kilnArc"
+    ],
+    "phase2": [
+      "doubleToll",
+      "kilnArc",
+      "tollGold"
+    ]
+  },
+  {
+    "dex": 218,
+    "name": "Mother of the Orchard",
+    "color": "G",
+    "threshold": 0.5,
+    "phase1": [
+      "hatchComb",
+      "pollenFork"
+    ],
+    "phase2": [
+      "royalComb",
+      "pollenFork",
+      "hatchComb"
+    ]
   }
 ]

@@ -6,7 +6,7 @@ export function pools({creatures,foes,world:{waves,planes}}){
   const byPlane=fn=>Object.fromEntries(planes.map((p,i)=>[p.id,fn(p,i)]))
   const regions=byPlane(p=>ids(cast.filter(c=>!c.enemyOnly&&c.planes.includes(p.id))))
   const enemies=byPlane((p,i)=>{
-    // The 13 scripted bosses keep their legacy eligibility and slot fallback.
+    // Scripted bosses keep their legacy eligibility and slot fallback.
     function bossSlot(list){
       const home=list.filter(c=>c.planes.includes(p.id)||c.colors.includes(p.color))
       if(home.length) return ids(home)

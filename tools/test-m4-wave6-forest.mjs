@@ -14,7 +14,7 @@ const legacy=[9,64,65,66,67,68,70,71,72,73,74,75,92,93,94,107,108,109]
 const files=JSON.parse(readFileSync('assets/provenance-bespoke.json'))
 const offline=readFileSync('offline.js','utf8')
 const ids=Array.from({length:100},(_,i)=>115+i)
-for(const rows of [JSON.parse(readFileSync('content/foes.json')),G.Creatures.filter(c=>c.dex>=115)]) {
+for(const rows of [JSON.parse(readFileSync('content/foes.json')),G.Creatures.filter(c=>c.dex>=115 && c.dex<=214)]) {
   assert.deepEqual(rows.map(c=>c.dex),ids)
   for(const c of rows) {
     assert.equal(c.enemyOnly,true)
@@ -67,7 +67,7 @@ for(const [d,l] of hunts) for(const depth of [l-1,l]) {
 }
 
 // Freeze the complete non-art catalog and Elder Briar Bear from the Wave 5 worktree.
-const baseline=JSON.parse(readFileSync('content/creatures.json')).map(({art,...c})=>c)
+const baseline=JSON.parse(readFileSync('content/creatures.json')).filter(c=>c.dex<=114).map(({art,...c})=>c)
 baseline.push(JSON.parse(readFileSync('content/foes.json')).find(c=>c.dex===195))
 assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),
   'c1edb06ac547be06032f207c652e2f243acdfb8abf63aa5f12ce2e10971a32b4')

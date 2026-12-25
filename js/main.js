@@ -760,8 +760,9 @@ G.UI = (() => {
     box.classList.toggle('countdown',!!site)
     box.classList.toggle('enraged',focus.phase===2)
     box.classList.toggle('exposed',!!focus.exposed)
-    const attack=focus.age-focus.rageAt<1.5?'FRENZY':
-      focus.exposed?'EXPOSED +50% DAMAGE':focus.figure?.name.toUpperCase()||''
+    const rite=G.BossRites.cue(focus)
+    const attack=focus.age-focus.rageAt<(rite?.55:1.5)?'FRENZY':
+      focus.exposed?'EXPOSED +50% DAMAGE':focus.figure?.name.toUpperCase()||rite
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
       focus.ascended?'ASCENDED · '+(focus.wave-G.Enemies.BOSS_SLOTS.length):

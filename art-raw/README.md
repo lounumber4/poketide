@@ -715,3 +715,14 @@ Generated separately with the built-in image_gen tool on December 21, 2026 Easte
 |9|[Mossprig](archive-cute/mossprig.png) · [prompt](archive-cute/mossprig.prompt.txt)|1|Leaves and acorn survived. Splitting the legs at a low-coverage column keeps a hoof together. The leg pairs still move as groups.|
 
 Processed with Python 3.12.10 and Pillow 13.0.0. All five request 40 px, use 24 opaque colours and pad to 48 px with anchor (24, 45). The game retains small-body collision sizing. Inspect the [showcase](../docs/art/m2-pilot-showcase.png) and [live encounter](../docs/art/m2-pilot-ingame.png).
+
+## 4.2 · Four sovereigns
+
+Each accepted transparent source and exact built-in image request also has a boss-keyed copy for the high-resolution processor. Base bodies use a 36 px subject inside 48 px cells. A 38 px trial needed wider cells during motion. The full-body 96 px portraits and five dense strips are baked directly from the source.
+
+| Dex | Base source and prompt | Dense source and prompt | Attempts and choice |
+|---|---|---|---|
+| 215 | [Orsaveth](orsaveth.png) · [request](orsaveth.prompt.txt) | [Ash Bell](boss-215-sovereign-of-the-ash-bell.png) · [request](boss-215-sovereign-of-the-ash-bell.prompt.txt) | 2. The first hair description tripped the name filter. The second keeps the jade clapper clear of the robes. |
+| 216 | [Senvorel](senvorel.png) · [request](senvorel.prompt.txt) | [Borrowed Hours](boss-216-keeper-of-borrowed-hours.png) · [request](boss-216-keeper-of-borrowed-hours.prompt.txt) | 1. The hourglass clears the beak. The exact prompt retains the early working name, changed to distinguish the heron from the existing blue champion. |
+| 217 | [Kharvessa](kharvessa.png) · [request](kharvessa.prompt.txt) | [Toll](boss-217-empress-of-the-toll.png) · [request](boss-217-empress-of-the-toll.prompt.txt) | 1. The gold breast and raised coin stay distinct from the red wing. |
+| 218 | [Thesmara](thesmara.png) · [request](thesmara.prompt.txt) | [Orchard](boss-218-mother-of-the-orchard.png) · [request](boss-218-mother-of-the-orchard.prompt.txt) | 1. Clear hooked limbs and leaf veins. Restrict the stride to the lower legs. |

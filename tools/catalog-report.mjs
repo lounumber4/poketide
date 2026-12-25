@@ -60,20 +60,20 @@ function distance(a,b) {
   }
   return row.at(-1)
 }
-assert.deepEqual(cast.map(c=>c.dex),Array.from({length:114},(_,i)=>i+1))
+assert.deepEqual(cast.map(c=>c.dex),[...Array.from({length:114},(_,i)=>i+1),215,216,217,218])
 assert.deepEqual(cast.filter(c=>c.starter).map(c=>c.ascension),[
   [1,2,11],[3,4,24],[5,6,37],[7,8,50],[9,10,63],[12,13,14],[15,16,17],[25,26,27],
   [28,29,30],[38,39,40],[41,42,43],[51,52,53],[54,55,56],[64,65,66],[67,68,69]
 ])
 assert.equal(spells.length,45)
-assert.equal(cast.filter(c=>c.boss).length,13)
-// All eight art waves through Firmament Titan.
+assert.equal(cast.filter(c=>c.boss).length,17)
+// Every collectible has both art and a unique numeric ID.
 assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),
-  Array.from({length:114},(_,i)=>i+1))
+  [...Array.from({length:114},(_,i)=>i+1),215,216,217,218])
 for(const [keys,field,totals] of [
-  [[1,2,3,4,5],'rarity',[18,22,27,34,13]],
-  [[0,1,2,3,4,5],'tier',[17,22,16,12,26,21]],
-  [roles,'role',[14,11,10,11,8,8,7,9,9,10,8,9]]
+  [[1,2,3,4,5],'rarity',[18,22,27,34,17]],
+  [[0,1,2,3,4,5],'tier',[17,22,16,12,28,23]],
+  [roles,'role',[14,11,10,11,8,8,7,11,9,11,9,9]]
 ]) assert.deepEqual(keys.map(k=>cast.filter(c=>c[field]===k).length),totals,field)
 const canonical=name=>name.toLowerCase().replace(/[^a-z]/g,'').replace(/ies$/,'y')
   .replace(/(s|x|ch|sh)es$/,'$1').replace(/s$/,'')
@@ -86,8 +86,8 @@ assert.equal(group(cast,'C').length,5,'colorless')
 assert.equal(cast.filter(c=>c.guild).length,34,'guild total')
 for(const id of mono){
   const members=group(cast,id)
-  assert.equal(members.length,15,id)
-  range(members.filter(c=>c.boss).length,2,3,id+' bosses')
+  assert.equal(members.length,id==='W'?15:16,id)
+  range(members.filter(c=>c.boss).length,2,4,id+' bosses')
   for(const r of [1,2,3,4,5]) assert(members.some(c=>c.rarity===r),id+' missing rarity '+r)
   assert(members.some(c=>c.rarity===1&&c.role==='chase'),id+' needs swarmers')
   assert(group(spells,id).length>=6,id+' spells')

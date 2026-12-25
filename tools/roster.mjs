@@ -7,7 +7,8 @@ import {sheetsFor} from './art-contract.mjs'
 
 // A partial wave must explicitly account for every remaining placeholder.
 export async function roster({color, pairs, name, plane, title, wave, groups, width = 2112, remaining = []}) {
-  const cast = load().creatures.filter(c => pairs ? pairs.includes(c.guild) : c.colors.join('') === color)
+  // These are the original eight art waves. Expansion bosses have their own review sheet.
+  const cast = load().creatures.filter(c => c.dex<=114).filter(c => pairs ? pairs.includes(c.guild) : c.colors.join('') === color)
   const colorless = color === 'C'
   if (!pairs) assert.equal(cast.length, colorless ? 5 : 15)
   assert.deepEqual(cast.filter(c => c.art.source !== 'bespoke').map(c => c.dex), remaining)

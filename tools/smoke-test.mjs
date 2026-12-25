@@ -170,7 +170,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert.equal(await ev('document.querySelectorAll(".locked").length'),total)
   await shot('bestiary')
   await fit()
-  assert(await ev('document.images.length===114 && [...document.images].every(i=>i.naturalWidth===40)'))
+  assert(await ev('document.images.length===118 && [...document.images].every(i=>i.naturalWidth===40)'))
   assert(await ev(`[...document.querySelector('select').options].every(({value})=>{
     const select=document.querySelector('select')
     select.value=value
@@ -230,10 +230,10 @@ async function test({send,evaluate:ev,wait,origin}) {
     const guild=G.DEX.find(c=>c.guild && c.dex!==owned.dex)
     const expected=G.DEX.filter(c=>c.guild===guild.guild && c.role===guild.role && c.dex!==owned.dex)
     if(filter(guild.guild,guild.role,'locked').join()!==expected.map(c=>c.dex).join()) return false
-    if(filter('','','locked').length!==113) return false
-    return filter('','','all').length===114
+    if(filter('','','locked').length!==117) return false
+    return filter('','','all').length===118
   })()`))
-  await until('document.images.length===114 && [...document.images].every(i=>i.naturalWidth===40)')
+  await until('document.images.length===118 && [...document.images].every(i=>i.naturalWidth===40)')
   await click('#back')
   console.log('PASS menu | credit bytes + links, Esc + click, '+total+' portraits, filters, unlock, Sanctum, 70 icons, settings, missions, summon')
   console.log('Colour | Starter           | Move/flip | Spawn/hit | XP/Faint | Choice | Pause | Timer/menu')

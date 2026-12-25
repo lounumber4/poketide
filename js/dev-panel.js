@@ -38,6 +38,9 @@ G.DevPanel = (() => {
       panel.style.setProperty('--hud-clearance',top+'px')
     }
     const st=G.Game.st,pl=G.Game.player,running=st && !st.over
+    const select=rows.bossRate.select
+    select.hidden=!running || !st.devSandbox || G.UI?.screen!=='run'
+    select.disabled=!!(st?.landing || st?.echo || st?.falls?.length || (running && G.BossEncounter.locked(st)))
     const slot=running?st.boss:0
     const due=running?G.BossEncounter.dueAt(st,slot):G.Enemies.BOSS_SLOTS[0].at/dev.values.bossRate
     const interval=(slot>=G.Enemies.BOSS_SLOTS.length?G.BossEncounter.cadence:G.Enemies.BOSS_SLOTS[0].at)/dev.values.bossRate
@@ -211,6 +214,20 @@ G.DevPanel = (() => {
     copy.setAttribute('aria-live','polite')
     const leave=add('div',panel,null,'dev-leave')
     add('span',leave,'Exiting removes the DEV button.')
+    const menu=rows.bossRate.select=add('select',leave)
+    menu.id='dev-challenge'
+    menu.setAttribute('aria-label','Test a boss')
+    add('option',menu,'Test a boss…').value=''
+    for(const b of Object.values(G.Bosses)) add('option',menu,b.dex+' · '+G.getCreature(b.dex).name).value=b.dex
+    menu.onchange=()=>{
+      const {st,player}=G.Game,dex=Number(menu.value)
+      menu.value=''
+      if(!dev.enabled || !st?.devSandbox || st.over || G.UI.screen!=='run' || !G.Bosses[dex] ||
+        st.falls.length || G.BossEncounter.locked(st)) return
+      st.landing=G.BossCombat.warn(G.getCreature(dex),Math.min(st.boss,4),player,st.time)
+      G.World.openArena(st.landing)
+      toggle()
+    }
     exitButton=button(leave,'Exit Dev Mode','dev-exit',exit)
     exitButton.setAttribute('aria-live','polite')
     window.addEventListener('keydown',keydown,true)

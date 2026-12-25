@@ -2,6 +2,10 @@
 // never the persistent save, relic pool, or boss chest queue.
 G.BossItems=(()=>{
   const items={
+    215:{key:'clapper',name:'Ashbell Clapper',label:'Echo slain foes',seconds:7,color:'#8dffce',period:.35,radius:110,hz:174},
+    216:{key:'minute',name:'Minute Feather',label:'Return shots',seconds:6,color:'#70eeff',period:.23,radius:174,hz:812,haste:1.35},
+    217:{key:'toll',name:'Tollfire Ruby',label:'Gold at the rim',seconds:8,color:'#ffac4a',period:.6,radius:152,hz:126},
+    218:{key:'orchard',name:'Orchard Diadem',label:'Speed, ward & mend',seconds:9,color:'#cafa7e',period:1,hz:366,stats:{spd:.28,reduce:.24}},
     10:{key:'briar',name:'Briarheart Ward',label:'Snare & repel',seconds:7,color:'#8af7a0',period:.5,radius:155,snare:.52,hz:181},
     11:{key:'halo',name:'Shattered Halo',label:'3 blocks & rays',seconds:6,color:'#ffda74',period:.6,hz:515},
     17:{key:'gale',name:'Galewing Plume',label:'Speed & vacuum',seconds:8,color:'#a4ffe9',period:.22,radius:66,hz:387,stats:{spd:.55,pickup:2.5}},
@@ -138,10 +142,45 @@ G.BossItems=(()=>{
       }
     }
   }
+  function onKill(p,e) {
+    if(!is(p,'clapper')) return
+    const queue=p.burst.echoes??=[]
+    if(queue.length<4) queue.push({x:e.x,y:e.y})
+  }
+  function recall(p,b) {
+    const shots=G.Projectiles.all()
+    for(let i=shots.length-1;i>=0;i--) {
+      const s=shots[i]
+      if(s.friendly || s.life<=0 || distance(p,s)>b.item.radius) continue
+      shots.splice(i,1)
+      const target=G.Projectiles.nearest(G.EnemyMgr.list,s.x,s.y,480,new Set())
+      trace(b,'minute',s,target||p,28)
+      if(target) strike(p,target,2.8)
+      break
+    }
+  }
   function pulse(p,b) {
     const {key,radius}=b.item
     b.pulse++
-    if(key==='briar' || key==='tide') {
+    if(key==='clapper') {
+      const source=b.echoes?.shift()
+      if(!source) return
+      trace(b,'wave',source,source,radius)
+      for(const e of near(source,radius)) strike(p,e,2.65,140)
+    } else if(key==='minute') {
+      recall(p,b)
+    } else if(key==='toll') {
+      let paid=false
+      trace(b,'wave',p,p,radius)
+      for(const e of near(p,radius)) {
+        const edge=distance(e,p)>=radius-42
+        strike(p,e,edge?2.8:.7)
+        if(edge && !paid) {p.earnGold(3);paid=true}
+      }
+    } else if(key==='orchard') {
+      trace(b,'wave',p,p,64)
+      p.drain(p.maxHp*.025)
+    } else if(key==='briar' || key==='tide') {
       const deep=key==='tide'
       trace(b,'wave',p,p,radius)
       for(const e of near(p,radius)) {
@@ -192,5 +231,5 @@ G.BossItems=(()=>{
     p.burst.next-=dt
     if((p.burst.left-=dt)<1e-8) clear(p,false)
   }
-  return {items,give,activate,clear,is,enemyRate,visible,absorb,onHit,tick,advance}
+  return {items,give,activate,clear,is,enemyRate,visible,absorb,onHit,onKill,tick,advance}
 })()

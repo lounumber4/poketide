@@ -77,7 +77,7 @@ function scenarios() {
   frames(181,east)
   start()
 
-  // All 13 patterns in both phases, at different bearings and backed up
+  // All 17 patterns in both phases, at different bearings and backed up
   // against solid tiles. Actually move the slowest chilled starter along
   // the advertised path, with a 400 ms reaction time.
   const floor=G.World.floor
@@ -117,7 +117,7 @@ function scenarios() {
       G.World.floor=floor
     }
   } finally {G.World.floor=floor}
-  check(names.size===13,'distinct signatures')
+  check(names.size===17,'distinct signatures')
 
   // Multiple deaths in one tick must not lose or duplicate either reward.
   p=start(4)

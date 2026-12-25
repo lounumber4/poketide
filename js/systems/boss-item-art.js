@@ -3,6 +3,11 @@
 G.BossItemArt=(()=>{
   const tau=2*Math.PI
   const outlines={
+    clapper:'M-2 -7 L0 -11 2 -7 1 0 6 5 3 9 -3 9 -6 5 -1 0 Z M-8 -5 Q-12 0 -8 5 M8 -5 Q12 0 8 5 M-2 5 H2',
+    minute:'M-8 10 L5 -7 M-5 6 Q-10 -4 9 -10 L7 -4 3 -3 6 -2 3 2 Z M-8 -8 A4 4 0 1 0 0 -8 A4 4 0 1 0 -8 -8 M-4 -10 V-8 H-2',
+    toll:'M-6 -7 H6 L10 -1 0 10 -10 -1 Z M-10 -1 H10 M0 10 L-4 -1 0 -7 4 -1 Z M0 -11 V-8',
+    orchard:'M-10 -5 L-8 6 0 9 8 6 10 -5 5 0 0 -7 -5 0 Z M-3 2 L0 -1 3 2 0 5 Z M0 -7 Q-9 -5 -7 -10 Q0 -10 0 -7',
+
     briar:'M0 9 Q-15 -1 -8 -6 Q-4 -9 0 -4 Q4 -9 8 -6 Q15 -1 0 9Z M-7 6 L-10 4 -8 9 M7 6 L10 4 8 9 M0 -4 V-10',
     halo:'M-8 1 A9 9 0 0 1 5 -8 L3 -4 A5 5 0 0 0 -4 0 Z M9 -4 A10 10 0 0 1 -7 7 L-4 4 A6 6 0 0 0 5 -2 Z M-1 -2 L1 0 -1 2 -3 0 Z',
     gale:'M-8 9 L6 -6 M-5 5 Q-9 -8 9 -10 L8 -4 3 -2 7 -2 3 3 -4 5 Z',
@@ -99,6 +104,11 @@ G.BossItemArt=(()=>{
         c.quadraticCurveTo(-22,d*(60+i*4),-118-offset,d*(6+i*6));c.stroke()
       }
       c.restore()
+    }
+    if(key==='toll') {
+      c.fillStyle='#ff9e3022'
+      c.beginPath();c.arc(0,0,r,0,tau);c.arc(0,0,r-42,0,tau,true);c.fill()
+      arc(c,0,0,r-42)
     }
     const n=key==='briar'?32:key==='quake'?16:key==='axis'?12:8
     for(let i=0;i<n;i++) {

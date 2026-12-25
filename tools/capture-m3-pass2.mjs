@@ -9,7 +9,7 @@ async function grimoire(){
   document.querySelector('#best').click()
   await document.fonts.ready
   await Promise.all([...document.images].map(img=>img.decode()))
-  return document.images.length===114 && [...document.images].every(i=>i.naturalWidth===40)
+  return document.images.length===G.DEX.length && [...document.images].every(i=>i.naturalWidth===40)
 }
 async function encounter(){
   const game=G.Game,plane=G.Regions.BY.peaks

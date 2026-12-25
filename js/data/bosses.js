@@ -204,5 +204,65 @@ G.Bosses = {
       "cosmic",
       "pillars"
     ]
+  },
+  "215": {
+    "dex": 215,
+    "name": G.L('text.bd924f98c8'),
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "ashBell",
+      "boneRake"
+    ],
+    "phase2": [
+      "musterDust",
+      "boneRake",
+      "ashBell"
+    ]
+  },
+  "216": {
+    "dex": 216,
+    "name": G.L('text.58d7bba7d1'),
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "borrowHour",
+      "minuteHand"
+    ],
+    "phase2": [
+      "splitHour",
+      "minuteHand",
+      "borrowHour"
+    ]
+  },
+  "217": {
+    "dex": 217,
+    "name": G.L('text.5f4df31f25'),
+    "color": "R",
+    "threshold": 0.5,
+    "phase1": [
+      "tollGold",
+      "kilnArc"
+    ],
+    "phase2": [
+      "doubleToll",
+      "kilnArc",
+      "tollGold"
+    ]
+  },
+  "218": {
+    "dex": 218,
+    "name": G.L('text.8163f8c17b'),
+    "color": "G",
+    "threshold": 0.5,
+    "phase1": [
+      "hatchComb",
+      "pollenFork"
+    ],
+    "phase2": [
+      "royalComb",
+      "pollenFork",
+      "hatchComb"
+    ]
   }
 };

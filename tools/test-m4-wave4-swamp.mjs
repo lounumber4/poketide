@@ -63,7 +63,7 @@ for(const [d,l] of hunts) for(const depth of [l-1,l]) {
 }
 // Freeze combat and progression data from the Wave 3 worktree, including
 // the complete Wight Lord recipe. Display names and art may change.
-const baseline=JSON.parse(readFileSync('content/creatures.json')).map(c=>[
+const baseline=JSON.parse(readFileSync('content/creatures.json')).filter(c=>c.dex<=114).map(c=>[
   c.dex,c.role,c.stats,c.planes,c.rarity,c.tier,c.ascension,c.starter,c.starterSpell,c.colors,c.shadow,c.hovering])
 baseline.push(JSON.parse(readFileSync('content/foes.json')).find(c=>c.dex===155))
 assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),

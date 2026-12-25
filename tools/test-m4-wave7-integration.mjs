@@ -30,8 +30,8 @@ for(const dir of ['creatures','regions','icons','items','vfx']) {
 assert.deepEqual(files,new Set(expected))
 const records=JSON.parse(read('assets/provenance-bespoke.json'))
 const paths=new Set(records.map(r=>r.path))
-assert.equal(paths.size,1856)
-assert.equal(records.length,1856)
+assert.equal(paths.size,1920)
+assert.equal(records.length,1920)
 for(const f of readdirSync('art-raw')) if(/\.(png|prompt\.txt)$/.test(f)) assert(paths.has('art-raw/'+f),f)
 for(const path of files) if(path.startsWith('assets/creatures/')) assert(paths.has(path),path)
 for(const {path,sha256} of records) {
@@ -42,9 +42,9 @@ for(const {path,sha256} of records) {
     if(path.endsWith('.png')) assert(paths.has(path.replace(/\.png$/,'.prompt.txt')))
   }
 }
-for(const [pattern,n] of [[/^art-raw\/.*\.png$/,232],[/\.prompt\.txt$/,232],[/\/portrait\.png$/,232],
-  [/\/(Idle|Walk|Attack|Hurt|Faint)\.png$/,1160]]) assert.equal(records.filter(r=>pattern.test(r.path)).length,n)
-const base='8dd52b8b33b80da6073ac7540a38510d62fe43d6'
+for(const [pattern,n] of [[/^art-raw\/.*\.png$/,240],[/\.prompt\.txt$/,240],[/\/portrait\.png$/,240],
+  [/\/(Idle|Walk|Attack|Hurt|Faint)\.png$/,1200]]) assert.equal(records.filter(r=>pattern.test(r.path)).length,n)
+const base='d0e995c65514cde2e66b451c614f4568d27e5c21'
 const protectedPaths=['README.md','LICENSE','NOTICE','CREDITS.md','THIRD_PARTY','assets/fonts']
 const git=(...args)=>execFileSync('git',['--no-optional-locks',...args,'--',...protectedPaths],{encoding:'utf8',windowsHide:true})
 const protectedFiles=git('ls-tree','-r','--name-only',base).trim().split('\n')
@@ -54,7 +54,7 @@ for(const path of protectedFiles) {
   assert(original.equals(readFileSync(path)),path+' changed on disk')
 }
 assert.equal(git('diff','--name-only',base),'')
-console.log('PASS',files.size,'offline URLs,',bytes,'bytes,',contentVersion,'| 1,856 hashes | 43 protected files')
+console.log('PASS',files.size,'offline URLs,',bytes,'bytes,',contentVersion,'| 1,920 hashes | 43 protected files')
 
 const {G,start}=harness()
 assert.deepEqual([41,42,43].map(d=>G.getCreature(d).name),['Veilbound Shade','Veilbound Mender','Veilbound Oracle'])

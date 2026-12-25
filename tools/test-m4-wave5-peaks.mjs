@@ -63,7 +63,7 @@ for(const [d,l] of hunts) for(const depth of [l-1,l]) {
 }
 
 // Freeze the complete non-art catalog and Champion from the Wave 4 worktree.
-const baseline=JSON.parse(readFileSync('content/creatures.json')).map(({art,...c})=>c)
+const baseline=JSON.parse(readFileSync('content/creatures.json')).filter(c=>c.dex<=114).map(({art,...c})=>c)
 baseline.push(JSON.parse(readFileSync('content/foes.json')).find(c=>c.dex===175))
 assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),
   'a42165c2e734216ca650b4ece4cad01b52a637718e7bbedc05127e381de0a20f')

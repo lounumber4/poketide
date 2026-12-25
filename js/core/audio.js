@@ -185,6 +185,16 @@ G.Audio = (() => {
     for(const hz of [73.4,110,147]) note(hz,1.65,.086,'triangle',0,hz*.98,.18)
     note(55,1.9,.1,'sine',0,38,.34)
   }
+  // Paired effects share the voice ceiling and coalesce simultaneous summons.
+  function rite(dex,beat) {
+    const hz=({215:148,216:858,217:93,218:323})[dex]
+    if(!hz || !ready('rite'+dex+beat,.16)) return
+    if(beat==='break') return note(720,.23,.043,'triangle',0,138)
+    if(beat==='loot') return note(1120,.18,.026,'sine',0,1410)
+    const end=beat==='fall'?hz*.32:beat==='pulse'?hz*1.7:hz*.84
+    note(hz,dex===216?.13:.52,.041,dex===217?'sawtooth':'triangle',0,end)
+    note(hz*(dex===215?2.7:1.04),.39,.023,'sine',dex===216?.17:.05,end*1.5)
+  }
   function bossPhase() {
     roar(126)
     phrase([123,130],0,.55,.09)
@@ -403,7 +413,7 @@ G.Audio = (() => {
     phraseStep(plane.music,beat++)
     next=now+score.step
   }
-  return {unlock,sync,tone,update,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,
+  return {unlock,sync,tone,update,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,rite,
     warning,detonate,compass,locked,cue,inspect,profile,unleash,
     heal:boss=>{
       if(ready('heal',.09)) phrase(boss?[659,988,1319]:[659,988],.075,.38,.033,'sine')
