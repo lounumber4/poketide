@@ -239,8 +239,9 @@ function fixture() {
       frames(10)
       a.y=55
       frames(7)
-      const shot=Projectiles.all()[0]
-      check(shot.vy>0 && shot.vine.path.length>=2,'homing turn')
+      // A post-chest support skill can already have orbiting shots in play.
+      const shot=Projectiles.all().find(s=>s.vine)
+      check(shot?.vy>0 && shot.vine.path.length>=2,'homing turn')
       const walker=enemy(34,0)
       frames(10)
       check(walker.root>0 && !hit(walker),'rooting vine')

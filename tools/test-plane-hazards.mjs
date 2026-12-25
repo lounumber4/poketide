@@ -238,7 +238,8 @@ function scenarios() {
     h.zone(p,200,0,60,10,'r')
     frames(4)
     const state=()=>JSON.stringify([game.st.time,p.x,p.hp,p.snag,p.snagImmune,p.sandTime,h.zones,h.aftermath])
-    for(const open of [UI.pause,UI.level,()=>UI.shop(true),UI.menu]) {
+    const bossChest=()=>{game.st.rewards.push('Sentinel');game.tick(0,[0,0])}
+    for(const open of [UI.pause,UI.level,bossChest,UI.menu]) {
       const before=state()
       open()
       check(!game.active,'active in menu')

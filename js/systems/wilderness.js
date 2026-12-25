@@ -95,7 +95,8 @@ G.Wilderness = (() => {
   }
   function open(ch,pl,st) {
     if(st.puzzle || !ch.sealed || !G.Chests.canOpen(ch,pl,st)) return
-    st.puzzle={ch,x:pl.x,y:pl.y,step:0,...cipher(ch.kind)}
+    ch.cipher??=cipher(ch.kind)
+    st.puzzle={ch,x:pl.x,y:pl.y,step:0,...ch.cipher}
     hold(pl,st.puzzle)
     G.Audio.chest()
   }

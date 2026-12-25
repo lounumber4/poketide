@@ -283,8 +283,8 @@ function scenarios() {
     }
     pl=start()
     pl.gold=4
-    game.st.slain='Sentinel'
-    UI.shop(true)
+    game.st.rewards.push('Sentinel')
+    frames(1)
     check($('.relics h2').textContent==='Boss Relic Chest','boss title')
     $('.relics .grid button').click()
     check(game.active && pl.gold===4 && !game.st.orbs && Object.keys(pl.items).length===1 &&
@@ -293,7 +293,8 @@ function scenarios() {
     for(const item of Items.LIST) pl.items[item.id]=item.max
     pl.earnGold(1)
     pl.S.gold=1.25
-    UI.shop(true)
+    game.st.rewards.push('Sentinel')
+    frames(1)
     const fallback=$('.relics .grid button')
     check(fallback.textContent.includes('Take 84 Soul Orbs'),'boss fallback preview')
     fallback.click()
@@ -380,6 +381,8 @@ function layout() {
     }
   }
   game.start(3,G.Regions.BY.peaks)
+  G.World.reset(game.st.plane,722)
+  Chests.reset(game.st.plane)
   const pl=game.player
   pl.gold=218
   game.st.orbs=8
@@ -431,7 +434,7 @@ function layout() {
   // Exercise the maximum grid with the two longest Epic descriptions in separate rows.
   pl.x=20*Chests.levelSize;pl.y=0
   Chests.update(pl,game.st)
-  const outer=Chests.active.find(ch=>ch.tier.roman==='IV')
+  const outer=Chests.active.find(ch=>ch.tier.roman==='IV' && !ch.sealed)
   pl.x=outer.x;pl.y=outer.y
   UI.shop(false,outer)
   check(UI.screen==='run' && !outer.opened,'boss locks the grid')
