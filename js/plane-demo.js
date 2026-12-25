@@ -70,18 +70,30 @@ G.PlaneDemo=(()=>{
   const tags=(dex,plane)=>['champion:'+dex,'plane:'+plane.id]
 
   class Dummy extends G.Enemy {
+    constructor(dex,x,y,hp=650) {
+      super(G.getCreature(dex),x,y,{hp,dmg:0,xp:0})
+      this.home={x,y}
+      this.opacity=1
+      this.speed=0
+      this.cool=Infinity
+      this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(G.Game.player.y-y,G.Game.player.x-x))
+    }
     die(color) {
       if(this.dead) return
       // Keep the hit, faint and soul effects. Never run the reward path.
       super.die(color,false)
       G.Signatures.onKill(G.Game.player,this)
     }
+    draw(c) {
+      if(this.opacity===1 || G.Settings.get('reduceMotion')) return super.draw(c)
+      c.save()
+      c.globalAlpha*=this.opacity
+      super.draw(c)
+      c.restore()
+    }
   }
-  function target(dex,x,y,hp=650) {
-    const e=new Dummy(G.getCreature(dex),x,y,{hp,dmg:0,xp:0})
-    e.speed=0
-    e.cool=Infinity
-    e.anim.dir=G.Sprites.dirFromAngle(Math.atan2(G.Game.player.y-y,G.Game.player.x-x))
+  function target(dex,x,y,hp) {
+    const e=new Dummy(dex,x,y,hp)
     G.EnemyMgr.list.push(e)
     return e
   }
@@ -99,17 +111,42 @@ G.PlaneDemo=(()=>{
         G.LevelUp.evolution(p,{bossChests:2,rewards:['preview']}).apply()
       }
     }
-    const group=[[70,0],[106,-38],[116,37]]
+    let group=[[70,0],[106,-38],[116,37]]
     if(m.kind==='longbow') {
-      pack(p,plane,beat==='attack'?[[56,0],[105,0],[154,0]]:[[60,0],[138,-23],[138,23]])
+      group=beat==='attack'?[[56,0],[105,0],[154,0]]:[[60,0],[138,-23],[138,23]]
     } else if(m.kind==='scythe') {
       p.hp=p.maxHp*.65
-      if(beat!=='attack') pack(p,plane,[[49,-55],[50,56],[90,-16],[96,18],[18,-82],[20,85]],4)
-      pack(p,plane,beat==='attack'?group:[[72,0]])
+      if(beat!=='attack') {
+        pack(p,plane,[[49,-55],[50,56],[90,-16],[96,18],[18,-82],[20,85]],4)
+        group=[[72,0]]
+      }
     } else {
-      pack(p,plane,group)
-      if(m.kind==='breath') pack(p,plane,[[-53,16]])
-      if(m.kind==='sword' && beat==='upgrade') pack(p,plane,[[-76,12]])
+      if(m.kind==='breath') group.push([-53,16])
+      if(m.kind==='sword' && beat==='upgrade') group.push([-76,12])
+    }
+    // Stagger deaths so volleys and chains usually have a live target.
+    const dex=G.Enemies.enemies[plane.id].rings[0][0]
+    group.forEach(([x,y],i)=>target(dex,p.x+x,p.y+y,108+i*48))
+  }
+  function replenish(dt) {
+    // Keep the formation in reach after knockback. Replace each fainted
+    // target in its own slot without interrupting casts or clearing shots.
+    const list=G.EnemyMgr.list
+    for(const [i,e] of list.entries()) {
+      const {x,y}=e.home
+      if(e.dead) {
+        e.opacity=G.U.clamp((.5-(e.fade||0))/.15,0,1)
+        // The first soul harvest has one-hit targets. Give later waves
+        // enough health to survive the previous nova's follow-up hits.
+        if(e.fade>=.5) {
+          list[i]=new Dummy(e.dex,x,y,Math.max(80,e.maxHp))
+          list[i].opacity=.2
+        }
+      } else {
+        if(e.opacity<1) e.opacity=Math.min(1,e.opacity+dt/.15)
+        e.x=G.U.damp(e.x,x,3,dt)
+        e.y=G.U.damp(e.y,y,3,dt)
+      }
     }
   }
   function terrain(p,st) {
@@ -120,7 +157,7 @@ G.PlaneDemo=(()=>{
       pack(p,st.plane,[[79,96]])
     } else if(id==='wilds') {
       p.x=p.y=16
-      // Bring the first growth / lava volley just inside the short scene.
+      // Lead into the first growth / lava volley on each replay.
       G.Environment.update(3.8,p,st,still)
     } else if(id==='peaks') {
       p.x=95
@@ -185,28 +222,28 @@ G.PlaneDemo=(()=>{
         {title:'Dodge',text:'Step out of the circle. Standing still draws more hazards.',action:'Move',key:'D'}
       const depth=G.Enemies.RINGS[2].from
       this.beats=[
-        {id:'attack',seconds:2.85,label:'Auto attack',title:m.name,text:kit.attack,hint:kit.trait},
-        {id:'upgrade',seconds:3.1,label:'Tier 3',title:kit.upgrade,text:kit.effect,hint:m.name+'  ·  Tier 3'},
-        {id:'evolve',seconds:2.7,label:'Evolution',title:m.evolution.name,text:kit.evolution,
+        {id:'attack',step:'Attack',label:'Auto attack',title:m.name,text:kit.attack,hint:kit.trait},
+        {id:'upgrade',label:'Tier 3',title:kit.upgrade,text:kit.effect,hint:m.name+'  ·  Tier 3'},
+        {id:'evolve',label:'Evolution',title:m.evolution.name,text:kit.evolution,
           hint:'Tier 3 + '+c.relics[0].name+' · Boss chest 2+'},
-        {id:'move',seconds:1.1,label:'Movement',...move},
-        {id:'ult',seconds:1.45,label:'Ultimate',title:c.ultimate.name,text:c.ultimate.desc,action:'Ultimate',key:'F'},
-        {id:'terrain',seconds:3.85,label:'Terrain',title:route.terrain,text:route.tip,hint:plane.blessing.name+' · '+plane.blessing.desc},
-        {id:'outer',seconds:3.5,label:'Depth Lv. '+depth,title:G.getCreature(route.foe).name,text:route.warning,
+        {id:'move',resetAfter:1.1,step:move.action,label:'Movement',...move},
+        {id:'ult',resetAfter:1.45,label:'Ultimate',title:c.ultimate.name,text:c.ultimate.desc,action:'Ultimate',key:'F'},
+        {id:'terrain',resetAfter:3.85,label:'Terrain',title:route.terrain,text:route.tip,hint:plane.blessing.name+' · '+plane.blessing.desc},
+        {id:'outer',resetAfter:3.5,step:'Outer',label:'Depth Lv. '+depth,title:G.getCreature(route.foe).name,text:route.warning,
           hint:'Move outward for tougher foes and richer rewards.'},
-        {id:'wild',seconds:3.8,label:'Depth & rewards',title:'Wilderness · '+G.Realm.label,
+        {id:'wild',resetAfter:3.8,step:'Depth',label:'Depth & rewards',title:'Wilderness · '+G.Realm.label,
           text:'Spend Soul Orbs at chests. Stop to solve sealed ones. Bosses drop free chests.'}
       ]
-      this.index=-1
-      this.next()
+      this.select(0)
     }
     get beat(){return this.beats[this.index]}
-    get waiting(){return !!this.beat.action && !this.fired}
     viewport() {
-      const scale=Math.min(innerWidth/380,innerHeight/410,Math.max(innerWidth/690,innerHeight/680))
+      // Center the actors in the space left by the two control panels.
+      const {top,bottom}=this.stage||{top:0,bottom:innerHeight}
+      const scale=Math.min(innerWidth/380,innerHeight/410,Math.max(innerWidth/690,innerHeight/680),
+        Math.max(.55,(bottom-top)/210))
       const w=Math.round(innerWidth/scale),h=Math.round(innerHeight/scale)
-      // Leave more room below the action for the stacked phone controls.
-      return {w,h,panY:innerWidth<=680 && innerHeight>500?h*.065:0}
+      return {w,h,panY:(innerHeight-top-bottom)/(2*scale)-22}
     }
     finish() {
       if(this.done || G.Game.st.demo!==this) return
@@ -218,10 +255,17 @@ G.PlaneDemo=(()=>{
       this.launch()
     }
     next() {
-      if(this.done) return
       if(this.index===this.beats.length-1) return this.finish()
-      this.index++
+      this.select(this.index+1)
+    }
+    select(index) {
+      if(this.done || !this.beats[index] || this.index===index) return
+      this.index=index
       this.fired=false
+      this.restart()
+    }
+    restart() {
+      this.waiting=!!this.beat.action
       G.Game.preview(this)
       const {player:p,st}=G.Game,{id}=this.beat
       p.hurt=()=>false
@@ -246,12 +290,13 @@ G.PlaneDemo=(()=>{
     }
     fire(axis=right) {
       if(this.done || !this.waiting) return
+      this.waiting=false
       this.fired=true
       this.direction=axis
     }
     tick(dt) {
       if(this.done) return
-      const {player:p,st}=G.Game,{id,seconds}=this.beat
+      const {player:p,st}=G.Game,{id,resetAfter}=this.beat
       if(this.waiting) {
         // Keep the actors alive without spending the charge or warning clock.
         if(!G.Settings.get('reduceMotion')) {
@@ -286,20 +331,21 @@ G.PlaneDemo=(()=>{
         if(id==='upgrade' && p.signature.kind==='sword' && before<.6 && t>=.6) G.Signatures.block(p)
         G.Combat.tick(dt,p)
       }
-      G.EnemyMgr.list=G.EnemyMgr.list.filter(e=>!e.dead || (e.fade||0)<.65)
+      if(!resetAfter) replenish(dt)
+      else G.EnemyMgr.list=G.EnemyMgr.list.filter(e=>!e.dead || (e.fade||0)<.65)
       if(st.shoals) {
         G.Shoals.wade(p,dt)
         for(const e of G.EnemyMgr.list) G.Shoals.wade(e,dt)
       }
       G.FX.tick(dt)
-      if(t>=seconds) this.next()
+      // Re-arm the prompt or replay the same route. Only input changes steps.
+      if(resetAfter && t>=resetAfter) this.restart()
     }
     reading() {
       const p=G.Game.player,{id,hint}=this.beat
       if(id==='move') {
         if(this.waiting) return this.dash?'Try it here · Charges fire automatically in runs':'Steer with WASD, arrows or drag'
-        const left=this.dash?p.moves[1].t-G.Game.st.time:p.guardTime
-        return left>0?'Cooldown · '+left.toFixed(1)+'s':'Clear!'
+        return this.beat.action+' · Try again when ready'
       }
       if(id==='ult') return this.waiting?'Damage charges Ult · Fires automatically in range during runs':this.beat.title+' released'
       if(id==='terrain' && p.water) {
