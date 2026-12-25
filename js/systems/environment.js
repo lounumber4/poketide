@@ -245,7 +245,7 @@ G.Environment=(()=>{
         if(t.age<t.life-.85) wake(t,p,102)
         continue
       }
-      if((t.type==='whirlpool'||t.type==='eddy') && inside(t,p)) {
+      if((t.type==='whirlpool'||t.type==='eddy') && !G.BossItems.is(p,'keel') && inside(t,p)) {
         const [u,v]=G.U.norm(t.x-p.x,t.y-p.y)
         G.World.move(p,u*dt*24,v*dt*24)
       }

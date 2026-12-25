@@ -134,6 +134,7 @@ G.BossRiteArt=(()=>{
     const t=reduced()?0:st.time
     for(const g of st.remains) skull(c,g,false)
     for(const e of G.EnemyMgr.list) if(e.signature && !e.dead) {
+      if(e.dex>=224) {G.TrialArt.ground(c,e,t);continue}
       if(e.dex===218 && e.retinue?.length) {
         const r=G.BossRites.hiveRadius
         circle(c,e.x,e.y,r,'#aaff7385',2,'#92ec5412')
@@ -182,6 +183,7 @@ G.BossRiteArt=(()=>{
     c.restore()
   }
   function collapse(c,e,k,y) {
+    if(e.dex>=224) return G.TrialArt.collapse(c,e,k,y)
     if(e.dex>=219) return G.DuelArt.collapse(c,e,k,y)
     if(e.dex===215) {
       for(let i=0;i<6;i++) skull(c,{x:Math.cos(i*tau/6)*172*(1-k),y:y*k+Math.sin(i*tau/6)*76*(1-k)},true)

@@ -39,7 +39,7 @@ G.BossCombat = (() => {
   // A landing has priority if Dev Mode advances the schedule mid-cast.
   function reserved(b) {
     const ground=b.exposed && b.figure?b.figure.marks.length:0
-    return ground+b.marks.length+Number(!!b.dash)
+    return ground+(b.pools?.length||0)+b.marks.length+Number(!!b.dash)
   }
   function zones(owner) {
     let n=G.Game.st.landing?1:0
@@ -58,8 +58,12 @@ G.BossCombat = (() => {
         const ground=G.EnemyMgr.list.find(b=>!b.dead && b.exposed && b.figure?.marks.length)
         if(ground) ground.figure.marks.pop()
         else {
-          const diver=G.EnemyMgr.list.find(b=>!b.dead && b.dash)
-          if(diver) diver.dash=null
+          const pool=G.EnemyMgr.list.find(b=>!b.dead && b.pools?.length)
+          if(pool) pool.pools.pop()
+          else {
+            const diver=G.EnemyMgr.list.find(b=>!b.dead && b.dash)
+            if(diver) diver.dash=null
+          }
         }
       }
     }
@@ -279,6 +283,7 @@ G.BossCombat = (() => {
   }
   // The first entry of the second cycle is also the immediate half-health response.
   const patterns={
+    ...G.BossTrials.patterns({mark,step}),
     ...G.BossDuels.patterns({mark,line,beams}),
     ...G.BossRites.patterns({mark,line,step,beams}),
     thornSweep(e,pl,a){
@@ -435,7 +440,8 @@ G.BossCombat = (() => {
         if(e.frenzyPending) {e.frenzyPending=false;e.cool=0}
       }
     }
-    if(e.dex>=219) G.BossDuels.tick(e,pl,dt)
+    if(e.dex>=224) G.BossTrials.tick(e,pl,dt)
+    else if(e.dex>=219) G.BossDuels.tick(e,pl,dt)
     if(e.dead) return
     if(e.shotTime>0) e.shotTime-=dt
     e.pressure*=Math.exp(-1.15*dt)
@@ -461,7 +467,8 @@ G.BossCombat = (() => {
       const f=e.marks[i]
       f.t+=dt
       if(f.rite) {
-        if(e.dex>=219) G.BossDuels.update(e,pl,f)
+        if(e.dex>=224) G.BossTrials.update(e,pl,f,dt)
+        else if(e.dex>=219) G.BossDuels.update(e,pl,f)
         else G.BossRites.update(e,pl,f,dt)
         if(e.dead) return // reflected damage can clear the entire attack
         if(f.t>=0) f.fired=true

@@ -20,5 +20,9 @@
   "220": {"motion":"heavy"},
   "221": {"motion":"fin-left","flare":[65,6]},
   "222": {"motion":"swept","groveRim":true},
-  "223": {"motion":"bound"}
+  "223": {"motion":"bound"},
+  "224": {"motion":"heavy"},
+  "225": {"motion":"standard","boneRim":true,"exposure":1.24},
+  "226": {"motion":"coil"},
+  "227": {"motion":"spread"}
 }

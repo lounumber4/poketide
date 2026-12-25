@@ -175,7 +175,7 @@ function scenarios() {
     close(largest.r,17.952)
     const tallest=Math.max(...regular.map(o=>o.bodyH))
     const bosses=G.DEX.filter(c=>c.boss)
-    check(bosses.length===22,'roster size')
+    check(bosses.length===26,'roster size')
     for(const c of bosses) {
       const e=Spawner.boss(c,0,0,0)
       check(e.scale===3 && e.anim.scale===e.scale && e.bodyH>G.Sprites.bodyHeight(c.dex,1.65) &&
@@ -242,7 +242,7 @@ function escapeAtSize() {
 await browser(async({evaluate,send})=>{
   await evaluate('('+scenarios.toString()+')()')
   console.log('PASS landing | timing, targeting, impact, defences, kill credit, menus, five planes, overlap and timeout')
-  console.log('PASS size | 22 bosses, hit and contact radii, beam, dive and volley geometry')
+  console.log('PASS size | 26 bosses, hit and contact radii, beam, dive and volley geometry')
   for(const [width,height] of [[1280,720],[390,844],[844,390]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
     const r=await evaluate('('+escapeAtSize.toString()+')()')

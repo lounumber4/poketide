@@ -23251,5 +23251,574 @@
         }
       }
     }
+  },
+  {
+    "dex": 224,
+    "name": "Ulbriss",
+    "slug": "ulbriss",
+    "title": "Brewer of the Ninth Mire",
+    "archetype": "warlock",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Warlock"
+    ],
+    "keywords": [
+      "Decay",
+      "Summon"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 146,
+      "spd": 115,
+      "atk": 1.5
+    },
+    "bst": 545,
+    "starter": false,
+    "starterSpell": "ribwheel",
+    "role": "summoner",
+    "tier": 4,
+    "boss": true,
+    "bossSlots": [
+      2,
+      3
+    ],
+    "ascension": [
+      224
+    ],
+    "planes": [
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "He corks each green brew in two bottles and sleeps with a river between them.",
+    "art": {
+      "source": "bespoke",
+      "palette": "B",
+      "silhouette": "warlock",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.39,
+          0.32,
+          0.755,
+          0.68
+        ],
+        "subjectSize": 36,
+        "motion": "heavy",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 225,
+    "name": "Kezrath",
+    "slug": "kezrath",
+    "title": "Reaper of Unpaid Names",
+    "archetype": "demon",
+    "colors": [
+      "B"
+    ],
+    "creatureTypes": [
+      "Demon"
+    ],
+    "keywords": [
+      "Pursuit",
+      "Decay"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 152,
+      "spd": 116,
+      "atk": 1.49
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "widowglass",
+    "role": "chase",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      3,
+      4
+    ],
+    "ascension": [
+      225
+    ],
+    "planes": [
+      "bog"
+    ],
+    "hovering": false,
+    "shadow": 2,
+    "flavor": "A strand of silk marks every fare still owed at the sunken ferry.",
+    "art": {
+      "source": "bespoke",
+      "palette": "B",
+      "silhouette": "demon",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.46,
+          0.074,
+          0.85,
+          0.455
+        ],
+        "subjectSize": 36,
+        "motion": "standard",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 226,
+    "name": "Rillovar",
+    "slug": "rillovar",
+    "title": "King Below the Whitecaps",
+    "archetype": "serpent",
+    "colors": [
+      "U"
+    ],
+    "creatureTypes": [
+      "Serpent"
+    ],
+    "keywords": [
+      "Control",
+      "Frost"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 151,
+      "spd": 113,
+      "atk": 1.5
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "rimewake",
+    "role": "zoner",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      3,
+      4
+    ],
+    "ascension": [
+      226
+    ],
+    "planes": [
+      "tides"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "Old sailors count the turns of his tail to tell the hour of high tide.",
+    "art": {
+      "source": "bespoke",
+      "palette": "U",
+      "silhouette": "serpent",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.34,
+          0,
+          0.902,
+          0.52
+        ],
+        "subjectSize": 36,
+        "motion": "coil",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
+  },
+  {
+    "dex": 227,
+    "name": "Yseldra",
+    "slug": "yseldra",
+    "title": "Magistrate of Four Winds",
+    "archetype": "seraph",
+    "colors": [
+      "W"
+    ],
+    "creatureTypes": [
+      "Seraph"
+    ],
+    "keywords": [
+      "Flying",
+      "Radiance"
+    ],
+    "rarity": 5,
+    "stats": {
+      "hp": 144,
+      "spd": 114,
+      "atk": 1.53
+    },
+    "bst": 582,
+    "starter": false,
+    "starterSpell": "noon-stitch",
+    "role": "beamer",
+    "tier": 5,
+    "boss": true,
+    "bossSlots": [
+      2,
+      3,
+      4
+    ],
+    "ascension": [
+      227
+    ],
+    "planes": [
+      "plains"
+    ],
+    "hovering": true,
+    "shadow": 2,
+    "flavor": "A traveler may plead a case in her court by changing course.",
+    "art": {
+      "source": "bespoke",
+      "palette": "W",
+      "silhouette": "seraph",
+      "size": "large",
+      "options": {
+        "frame": 48,
+        "paletteSize": 32,
+        "minPixels": 64,
+        "key": null,
+        "flip": false,
+        "outline": true,
+        "portraitBox": [
+          0.37,
+          0.047,
+          0.744,
+          0.42
+        ],
+        "subjectSize": 36,
+        "motion": "spread",
+        "exposure": 1.06,
+        "bodyHeight": 38
+      },
+      "sheets": {
+        "Idle": {
+          "w": 48,
+          "h": 48,
+          "n": 4,
+          "r": 1,
+          "d": [
+            13,
+            8,
+            12,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Walk": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            5,
+            5,
+            6
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Attack": {
+          "w": 48,
+          "h": 48,
+          "n": 6,
+          "r": 1,
+          "d": [
+            5,
+            4,
+            3,
+            3,
+            4,
+            5
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Hurt": {
+          "w": 48,
+          "h": 48,
+          "n": 3,
+          "r": 1,
+          "d": [
+            4,
+            4,
+            4
+          ],
+          "ax": 24,
+          "ay": 45
+        },
+        "Faint": {
+          "w": 48,
+          "h": 48,
+          "n": 5,
+          "r": 1,
+          "d": [
+            5,
+            5,
+            6,
+            6,
+            9
+          ],
+          "ax": 24,
+          "ay": 45
+        }
+      }
+    }
   }
 ]

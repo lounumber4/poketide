@@ -159,7 +159,7 @@ G.EnemyMechanics=(()=>{
       const f=zones[i]
       if((f.elapsed+=dt)>=f.life) {zones.splice(i,1);continue}
       if(!covers(f,p) || G.Wilderness.guards(f)) continue
-      if(f.kind==='pull' && !pulled) {
+      if(f.kind==='pull' && !pulled && !G.BossItems.is(p,'keel')) {
         const k=f.force*dt/Math.max(20,dist(f,p))
         p.vx+=(f.x-p.x)*k
         p.vy+=(f.y-p.y)*k

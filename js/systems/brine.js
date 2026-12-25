@@ -109,7 +109,7 @@ G.Brine=(()=>{
       case 'breaker':
         zone(st,f.pool,0)
         e.combo={site:point(f.pool,f.a,-f.pool.r)}
-        if(covers(f,p) && damage()) push(p,aim(p,f.pool),f.force)
+        if(covers(f,p) && damage() && !G.BossItems.is(p,'keel')) push(p,aim(p,f.pool),f.force)
         break
       case 'salt':
         if(covers(f,p) && damage()) p.stripArmor(f.life)
@@ -123,7 +123,7 @@ G.Brine=(()=>{
       case 'surge':
         G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,f.tint,2*f.r)
         if(f.trench) zone(st,{...f.trench,kind:'trench',types:e.types,tint:f.tint,life:1.55,power:.38,interval:2},e.damage)
-        if(covers(f,p) && damage()) push(p,f.a,f.force)
+        if(covers(f,p) && damage() && !G.BossItems.is(p,'keel')) push(p,f.a,f.force)
         if(f.dive) Object.assign(e,point(f,f.a,f.length*.42))
         return
       case 'wall':
@@ -140,7 +140,7 @@ G.Brine=(()=>{
     f.progress=Math.min(1,f.progress+dt*f.speed/f.length)
     if(!f.hit && covers(front(f),p) && !G.Shoals.safe(G.Game.st)) {
       f.hit=true
-      if(p.hurt(e.damage*f.power,null,e)) push(p,f.a,f.force)
+      if(p.hurt(e.damage*f.power,null,e) && !G.BossItems.is(p,'keel')) push(p,f.a,f.force)
     }
     return f.progress===1
   }

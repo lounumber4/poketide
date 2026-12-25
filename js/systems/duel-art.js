@@ -190,7 +190,7 @@ G.DuelArt=(()=>{
       for(const w of st.cairns.walls) contour(c,w,false)
       if(st.cairns.roller) rock(c,st.cairns.roller,true)
     }
-    for(const e of G.EnemyMgr.list) if(e.signature && e.dex>=219 && !e.dead) {
+    for(const e of G.EnemyMgr.list) if(e.signature && e.dex>=219 && e.dex<=223 && !e.dead) {
       if(e.dex===219) for(let i=0;i<3;i++) {
         c.beginPath();c.ellipse(e.x,e.y,70+i*18+t%1*15,18+i*6+t%1*6,0,0,tau)
         c.lineWidth=3;c.strokeStyle=i===2?'#99eaff80':aqua;c.stroke()

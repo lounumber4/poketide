@@ -448,7 +448,7 @@ for(const plane of G.Regions.ALL) {
     if(slot===4) assert.deepEqual(pool,[113,114])
   }
 }
-assert.equal(roster.size,22)
+assert.equal(roster.size,26)
 assert.deepEqual([...roster].sort((a,b)=>a-b),Object.keys(G.Bosses).map(Number))
 assert.deepEqual(G.getCreature(221).colors,['U','R'])
 const inventory=JSON.parse(readFileSync('assets/provenance-bespoke.json'))
@@ -460,6 +460,6 @@ for(const dex of ids) {
   assert.equal(G.SPRITE_META['boss-'+dex].a.Idle.w,96)
 }
 execFileSync(process.execPath,['tools/check-originality.mjs','--strings'])
-console.log('PASS 22 bosses, all five planes and weighted slots, 80 SHA-256 records and zero blocked strings')
+console.log('PASS 26 bosses, all five planes and weighted slots, 80 SHA-256 records and zero blocked strings')
 
 await challenge(ids)

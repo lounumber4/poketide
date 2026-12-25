@@ -50,6 +50,26 @@ G.BossEncounter = (() => {
   // Each figure is one simultaneous strike, even where its strokes intersect.
   // Two strokes define each home terrain. Frenzy closes a third approach.
   const figures={
+    224:['Copper Spill',({orb,lane,rage})=>{
+      orb(0,0,47,'poison')
+      lane(-134,95,142,65,17,'poison')
+      if(rage) orb(74,-95,42,'poison')
+    }],
+    225:['Debt of Dust',({lane,orb,rage})=>{
+      lane(-135,-103,118,42,18,'grasp')
+      lane(-135,103,118,-42,18,'grasp')
+      if(rage) orb(151,0,41,'grasp')
+    }],
+    226:['Crown of Brine',({lane,orb,rage})=>{
+      lane(-126,-82,142,-34,19,'flood')
+      orb(28,48,44,'flood')
+      if(rage) orb(-90,108,36,'flood')
+    }],
+    227:['Brass Verdict',({ray,orb,rage})=>{
+      ray(tau/8,-166,166,17)
+      ray(-tau/8,-166,166,17)
+      if(rage) orb(125,0,38)
+    }],
     219:['Silver Salute',({lane,orb,rage})=>{
       lane(-165,0,145,0,18,'ice')
       orb(44,112,35,'frost')

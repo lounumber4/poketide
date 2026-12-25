@@ -120,7 +120,7 @@ function fixture() {
   }
   function healing() {
     const roster=G.DEX.filter(c=>c.boss)
-    check(roster.length===22,'boss roster')
+    check(roster.length===26,'boss roster')
     for(const [i,c] of roster.entries()) {
       start()
       p.maxHp=201;p.hp=20;p.S.heal=3

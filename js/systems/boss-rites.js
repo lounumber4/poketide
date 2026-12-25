@@ -1,14 +1,15 @@
 // Long casts use the same three telegraph slots, pause clock, phase cancellation
 // and exposure window as strikes. Only the run owns remains, never the save.
 G.BossRites=(()=>{
-  const caps={graves:24,zombies:6,brood:6,mirrors:2,tablets:3,banners:2,sentinels:2,life:18}
+  const caps={graves:24,zombies:6,brood:6,mirrors:2,tablets:3,banners:2,sentinels:2,oozes:4,life:18}
   const tau=2*Math.PI,dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
   const live=e=>!e.dead && !e.retired
   const reach=260
   function record(e,st) {
     if(e.boss || e.miniBoss || e.recruit || e.returned || e.caller || e.leader) return
     const nearby=b=>b.dex===215 && live(b) && dist(e,b)<=420
-    if(!(st.landing && nearby(st.landing)) && !G.EnemyMgr.list.some(b=>b.signature && nearby(b))) return
+    if(!(st.landing && nearby(st.landing)) && !G.EnemyMgr.list.some(b=>b.signature && nearby(b)))
+      return G.BossTrials.claim(e)
     const ring=(st.remains??=[])
     if(ring.length>=caps.graves) ring.shift()
     // Snapshot small values before the dead body is retired from the crowd.
@@ -26,7 +27,8 @@ G.BossRites=(()=>{
       st.remains=[]
     for(const ally of e.retinue||[]) if(live(ally)) ally.die(null,false)
     if(e.retinue) e.retinue.length=0
-    G.BossDuels.dismiss(e,st)
+    if(e.dex>=224) G.BossTrials.dismiss(e,st)
+    else G.BossDuels.dismiss(e,st)
     e.marks.length=0
   }
   // A bound recruit has one chase AI. The source art must never activate a
@@ -114,6 +116,7 @@ G.BossRites=(()=>{
     sweep:'FLAME SWEEP',hatch:'BREAK THE HIVE'}
   function cue(e) {
     const f=e.marks?.find(m=>m.rite)
+    if(e.dex>=224) return G.BossTrials.cue(e)
     if(e.dex>=219) return G.BossDuels.cue(e)
     if(!f) return ''
     if(f.broken) return 'BROKEN'

@@ -16,7 +16,7 @@ export async function challenge(batch) {
         g.st.spawn=999
         $('#dev-toggle').click()
         const menu=$('#dev-challenge')
-        if(menu.hidden || menu.disabled || menu.options.length!==23) throw Error('disabled challenge')
+        if(menu.hidden || menu.disabled || menu.options.length!==27) throw Error('disabled challenge')
         menu.value=dex
         menu.dispatchEvent(new Event('change'))
         if(g.st.landing?.dex!==dex || !g.active) throw Error('challenge '+dex)

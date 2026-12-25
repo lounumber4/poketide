@@ -1,26 +1,26 @@
 # ManaTide 4.2 · Seventeen new sovereigns
 
-The playable roster grew from 13 to 17 in Batch 1 and to 22 in Batch 2. The remaining eight entries reserve designs and IDs for a final roster of 30. The common thread is a decision the runner can make with movement, timing, or target selection. All measurements below use world units and simulation seconds.
+The playable roster grew from 13 to 17 in Batch 1, to 22 in Batch 2 and to 26 in Batch 3. The remaining four entries reserve designs and IDs for a final roster of 30. The common thread is a decision the runner can make with movement, timing, or target selection. All measurements below use world units and simulation seconds.
 
 ## Batch plan
 
 - [x] Batch 1 (4 bosses) · 215–218 · Ash Bell, borrowed time, dragon toll, living hive
 - [x] Batch 2 (5 bosses) · 219–223 · decoys, relic wheels, spell chains, terrain, banners
-- [ ] Batch 3 (4 bosses) · 224–227 · fusion, soul chains, currents, judgment
+- [x] Batch 3 (4 bosses) · 224–227 · fusion, soul chains, currents, judgment
 - [ ] Batch 4 (4 bosses) · 228–231 · misdirection, hunt, assembly, gravity
 
 ## Roster and encounter audit
 
 The primary home determines the count. Secondary affinities still allow visitors. Each color gets five residents. The two original roaming titans and three new wanderers bring the total to 30. A creature's numeric identity persists across art, Bestiary and combat. IDs 115–214 already belong to 75 regulars and 25 hunters. Keep them out of the summon and Bestiary pools.
 
-| Home | Original | Batch 1 | Batch 2 | Later | Total |
-|---|---|---|---|---|---|
-| Sunlit Plains · White | 11, 17 | — | 220, 223 | 227 | 5 |
-| Sapphire Shoals · Blue | 24, 30 | 216 | 219 | 226 | 5 |
-| Dreadmire Swamp · Black | 37, 43 | 215 | — | 224, 225 | 5 |
-| Cinderfang Peaks · Red | 50, 56 | 217 | — | 229, 230 | 5 |
-| Elderwood Forest · Green | 10, 63, 69 | 218 | 222 | — | 5 |
-| Wanderers · mixed or colorless | 113, 114 | — | 221 | 228, 231 | 5 |
+| Home | Original | Batch 1 | Batch 2 | Batch 3 | Later | Total |
+|---|---|---|---|---|---|---|
+| Sunlit Plains · White | 11, 17 | — | 220, 223 | 227 | — | 5 |
+| Sapphire Shoals · Blue | 24, 30 | 216 | 219 | 226 | — | 5 |
+| Dreadmire Swamp · Black | 37, 43 | 215 | — | 224, 225 | — | 5 |
+| Cinderfang Peaks · Red | 50, 56 | 217 | — | — | 229, 230 | 5 |
+| Elderwood Forest · Green | 10, 63, 69 | 218 | 222 | — | — | 5 |
+| Wanderers · mixed or colorless | 113, 114 | — | 221 | — | 228, 231 | 5 |
 
 | Original dex and encounter title | Color | Existing attack vocabulary and half-health change | Rare chip |
 |---|---|---|---|
@@ -40,9 +40,9 @@ The primary home determines the count. Secondary affinities still allow visitors
 
 ### How the systems fit
 
-- **Data and rotation.** The authoritative rows live in `content/creatures.json` and `content/bosses.json`. The schema checks budget, affinity, matching spell and phase coverage. `tools/pools.mjs` filters each slot by power band, home or color, then adjacent planes if empty. `tools/build-data.mjs` compiles the regional lists, attacks, translations, atlas metadata, hashes and offline inventory. All nine additions are standalone rarity-five entries with singleton ascensions. No starter line changes.
+- **Data and rotation.** The authoritative rows live in `content/creatures.json` and `content/bosses.json`. The schema checks budget, affinity, matching spell and phase coverage. `tools/pools.mjs` filters each slot by power band, home or color, then adjacent planes if empty. `tools/build-data.mjs` compiles the regional lists, attacks, translations, atlas metadata, hashes and offline inventory. All thirteen additions are standalone rarity-five entries with singleton ascensions. No starter line changes.
 - **Time and Depth.** The chosen plane stays fixed. Depth is one plus the whole number of 2,500-unit bands from the origin. Regular pools change at 1, 4, 7 and 10 with a half-level blend. Depth scales boss stats at landing. Warnings are due at 97.3, 194.6, 291.9, 389.2 and 486.5 seconds before Dev Mode tuning. Endless cycles the five pools every 90 seconds. Every third extra wave includes an echo from two slots ahead. The landing lasts 3 seconds. Dev Mode's **Test a boss** menu uses the same warning at the current difficulty without consuming a scheduled slot.
-- **Reading the spec.** Slots count from 1. Batch 2 uses explicit `bossSlots` in place of the default power band. Each eligible boss has weight 1 except Neruvain, whose weight of 0.5 applies to slots 3 and 4 on all five planes. Scheduled draws and endless echoes use the same weights. The fractions below give the chance per draw in each listed slot. Live bosses can arrive at any Depth. Their listed Depth is a tuning target. Slot 5 retains both existing titans.
+- **Reading the spec.** Slots count from 1. Batches 2 and 3 use explicit `bossSlots` in place of the default power band. Each eligible boss has weight 1 except Neruvain, whose weight of 0.5 applies to slots 3 and 4 on all five planes. Scheduled draws and endless echoes use the same weights. The fractions below give the chance per draw in each listed slot. Live bosses can arrive at any Depth. Their listed Depth is a tuning target. Slot 5 retains both existing titans.
 - **Combat.** A signature figure in `boss-encounter.js` checks a reachable exit before allocating strokes. `boss-combat.js` owns locked marks, incoming burst limits, one-way frenzy at 50%, and 1.5 seconds of exposure at +50% incoming damage. The new rites use those same marks. Changing phase cancels pending casts, or waits out committed exposure. The common ceiling is three simultaneous boss marks including arrivals. Fields and summons use simulation time. Regular bodies and new summons respect the existing 120-body spawn guard. At most six live bosses persist in endless play.
 - **Defeat and rewards.** The owned Faint strip continues past ordinary enemy retirement. The fall lasts 1.95 seconds or 2.45 for a final slot. `boss-effects.js` layers the new collapse motifs over the shared two pulses. Reduced motion keeps the body and suppresses flying debris. The last active boss releases the reward queue. A credited kill equips one rare in the existing held slot. A new drop replaces a waiting chip. E or tap spends it once. The active effect can finish while another chip waits. Pausing freezes it. Death and restart clear both. All item icons below double as orbiting sigils and use the existing activation sound with a distinct pitch.
 - **Limits.** Each batch entry below specifies additional caps. Batch 1 uses one bounded corpse queue and global live caps per summon family across echoes. Adds cannot drop loot, chain kill rewards or feed the queue. Boss death retires owned adds. Native attacks and cosmetic effects remain in the existing bounded systems. New cast sounds use at most two oscillator voices per event with a 160 ms same-event gate. The shared item trace list stops at 36. Future entries must use the same three-mark pool, reserve a safe path, and drop optional spawns on saturation. Future item durations use the same E or tap rules.
@@ -51,7 +51,7 @@ The primary home determines the count. Secondary affinities still allow visitors
 
 ### 215 · Orsaveth — Sovereign of the Ash Bell
 
-`orsaveth` · Dreadmire Swamp · Black · tier 5 · Deep, Depth 10+ target · weight 1, slots 3 and 4 each 2/11.
+`orsaveth` · Dreadmire Swamp · Black · tier 5 · Deep, Depth 10+ target · weight 1, slots 3 and 4 at 2/15 and 2/13.
 
 **Inspiration and passive.** A grave sovereign turns the player's victories into her army. During arrival and combat, ordinary credited kills within 420 of her leave pale skulls. The oldest falls out at 24. Remains expire after 18 seconds. Each keeps position, time, species, native role, tier or ring, elite flag, maximum HP and speed. Environmental kills, props, summons, native returnees, hunters and bosses cannot seed the ring. The bell takes priority over swamp guards and innate returns at a claimed site. Death explosions still fire. Killing the last sovereign clears the queue.
 
@@ -65,7 +65,7 @@ The primary home determines the count. Secondary affinities still allow visitors
 
 ### 216 · Senvorel — Keeper of Borrowed Hours
 
-`senvorel` · Sapphire Shoals · Blue · tier 4 · Mid, Depth 4+ target · weight 1, slots 1–2 each 1/4 and slot 3 at 2/13.
+`senvorel` · Sapphire Shoals · Blue · tier 4 · Mid, Depth 4+ target · weight 1, slots 1–2 each 1/4 and slot 3 at 2/15.
 
 **Inspiration and passive.** A time-sculptor banks one position and HP shard when the hourglass appears. Cutting the dashed tether forfeits both.
 
@@ -105,7 +105,7 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 ### 219 · Velisca — Blade of the Second Shore
 
-`velisca` · Sapphire Shoals · Blue · tier 4 · Mid, Depth 4+ target · weight 1, slots 1–2 each 1/4 and slot 3 at 2/13.
+`velisca` · Sapphire Shoals · Blue · tier 4 · Mid, Depth 4+ target · weight 1, slots 1–2 each 1/4 and slot 3 at 2/15.
 
 **Inspiration and passive.** A phasing mirror duelist trades places with her reflections. Only the living twin leaves ripples and a persistent shadow. The first hit on a false body opens a shard fan. Piercing shots cannot trigger a second fan during that volley.
 
@@ -117,7 +117,7 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 ### 220 · Bronnekar — Pilgrim of the Nine Locks
 
-`bronnekar` · Sunlit Plains · White · tier 5 · Outer, Depth 7+ target · weight 1, slots 2–4 at 1/4, 2/11 and 2/11.
+`bronnekar` · Sunlit Plains · White · tier 5 · Outer, Depth 7+ target · weight 1, slots 2–4 at 1/5, 2/13 and 2/13.
 
 **Inspiration and passive.** A walking treasury carries its own repair procession. Three numbered shield tablets orbit an exposed bronze heart. Each correct break moves the lit notch to the next tablet. Hitting out of order deflects one shot and briefly darkens that plate.
 
@@ -133,9 +133,9 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 | Plane | Slot 3 | Slot 4 |
 |---|---|---|
-| Sunlit Plains | 1/11 | 1/11 |
-| Sapphire Shoals | 1/13 | 1/9 |
-| Dreadmire Swamp | 1/11 | 1/11 |
+| Sunlit Plains | 1/13 | 1/13 |
+| Sapphire Shoals | 1/15 | 1/11 |
+| Dreadmire Swamp | 1/15 | 1/13 |
 | Cinderfang Peaks | 1/13 | 1/13 |
 | Elderwood Forest | 1/15 | 1/13 |
 
@@ -163,7 +163,7 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 ### 223 · Maerelle — Marshal of the Goldwind
 
-`maerelle` · Sunlit Plains · White · tier 4 · Frontier, Depth 1+ target · weight 1, slots 1–2 at 1/3 and 1/4.
+`maerelle` · Sunlit Plains · White · tier 4 · Frontier, Depth 1+ target · weight 1, slots 1–2 at 1/3 and 1/5.
 
 **Inspiration and passive.** A mounted aura champion turns a pair of standards into a moving front. Within 132 of the sun standard an ordinary foe wards one hit. The pennant grants 25% haste. A spent ward refreshes on re-entry after a three-second cooldown. Each standard has 2.2% of maximum boss HP.
 
@@ -173,15 +173,19 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 **Art and sound.** A tall cavalry captain on a wheat-colored courser, square shield and a long streaming pennant. Horse and rider bow as both standards wrap the lance. Two distinct horn calls identify the gifts. Cap two flags, one connecting band and eight buff recipients.
 
-## Batch 3 · Proposed
+## Batch 3 · Live
+
+Echoes share each limit below. Active pools keep their warning slots. A new arrival can cancel a pending attack, and a saturated cast skips optional bodies or marks. Defeat and endless retirement clear the owner's hazards and troops.
 
 ### 224 · Ulbriss — Brewer of the Ninth Mire
 
-`ulbriss` · Dreadmire Swamp · Black · Mid, Depth 4+ · slots 2–3 · weight 1.
+`ulbriss` · Dreadmire Swamp · Black · tier 4 · Mid, Depth 4+ target · weight 1, slots 2–3 at 1/3 and 2/15.
 
 **Inspiration and passive.** A plague brewer cultures pairs of living brews. A large ooze splits once. Both halves trail a dotted path toward their sibling and fuse after touching for 0.75 seconds, recovering a quarter of the original mass.
 
 **Fight.** Tilted Vat outlines a pool and drift arrow for 1.2 seconds. Bitter Distillate marks the split points for one second. Phase II adds Backwash, reversing the pools after a 1.4-second bubbling warning and drawing both halves inward. Pull one half outside the current and finish it. An unmatched half dries into a safe patch, opening a route through the next pour.
+
+**Brewing.** Copper Spill opens with a toxic splash and a crossing lane. Each vat drifts at 27 units per second for 12 seconds. Step within 80 of a half to draw it away. Each starts with 37.5% of the parent's remaining health. Losing contact resets fusion progress. A survivor leaves a 54-radius refuge for 12 seconds, with at most two refuges. Each culture lasts at most 14 seconds.
 
 **Rare · Cork of Last Spring · 7 s.** A stopper with an emerald drop. Each second purge poison and convert one nearby hostile toxin into a harmless healing puff worth 2% maximum HP. Green bubbles break to a cork pop even when only the purge fires.
 
@@ -189,23 +193,27 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 ### 225 · Kezrath — Reaper of Unpaid Names
 
-`kezrath` · Dreadmire Swamp · Black · Deep, Depth 10+ · slots 3–4 · weight 1.
+`kezrath` · Dreadmire Swamp · Black · tier 5 · Deep, Depth 10+ target · weight 1, slots 3–4 at 2/15 and 2/13.
 
 **Inspiration and passive.** A soul collector feeds a weapon instead of rebuilding bodies. A credited death leaves a soul bead moving toward the scythe for two seconds. Passing through a chain severs it and denies one charge.
 
 **Fight.** Roll Call traces the chains for 1.2 seconds before collection. Final Account outlines a cleave for 1.6 seconds, gaining 18 degrees per delivered bead up to 180 degrees. In Phase II, Counterweight announces a returning narrow cut with a second flash 0.95 seconds ahead. Intercept the shortest chains, dodge through the back gap and punish the empty weapon. Charges clear after each cleave.
 
-**Rare · Ferryman’s Notch · 6 s.** A hooked tally blade. Up to four kills store notches. Every 0.8 seconds spend one to cut an arc toward the nearest foe and heal 1% maximum HP on a hit. Lilac links break with a chain scrape.
+**Claims.** Debt of Dust crosses two pulling lanes. On an ordinary credited death, Orsaveth has first claim within 420. Otherwise the nearest live Kezrath can take one bead if space remains. Only unclaimed bodies can enter native return or guard queues. Death explosions still fire. Props, summons, hunters, returnees and raised troops cannot feed the chains. A cleave locks its angle at the start of the warning, from 108° empty to 180° full. The return covers 45°.
+
+**Rare · Ferryman's Notch · 6 s.** A hooked tally blade. Up to four kills store notches. Every 0.8 seconds spend one to cut an arc toward the nearest foe and heal 1% maximum HP on a hit. Lilac links break with a chain scrape.
 
 **Art and sound.** A horned bronze-masked demon with a long black sickle and pale tally cords. The blade falls point first and four severed cords rise. The pitch of the chain rattle climbs with the count. Cap four in-flight beads or stored charges combined and one sweep plus one return.
 
 ### 226 · Rillovar — King Below the Whitecaps
 
-`rillovar` · Sapphire Shoals · Blue · Deep, Depth 10+ · slots 3–4 · weight 1.
+`rillovar` · Sapphire Shoals · Blue · tier 5 · Deep, Depth 10+ target · weight 1, slots 3–4 at 2/15 and 2/11.
 
 **Inspiration and passive.** A tide serpent bends motion toward a shifting eye. A runner steering tangentially accumulates enough drift to cross a wave gap. The eye itself stays calm.
 
 **Fight.** Sounding draws spirals for 1.4 seconds before a three-second pull. Breaker Gate shows a 72-unit opening in a curling wall 1.5 seconds before passage. In Phase II, Below the Keel leaves a traveling foam seam for 1.3 seconds and the serpent breaches beyond the old eye, reversing the current. Follow the curl, enter the eye while the wall passes and leave through the bubble gap before the breach.
+
+**Current.** Crown of Brine stamps a flooded lane and impact. The eye has radius 48 and travels up to 32 along the wave's path. Current displacement stays below 92 units per second, ends at radius 248 and leaves no residual velocity. If terrain blocks the direct route to a gap, it opens on the runner.
 
 **Rare · Whitecap Keel · 8 s.** A carved fin on an ivory prow. Move without current displacement and leave a wake that pushes nearby ordinary enemies aside every 0.4 seconds. A white V spreads behind the runner with a rolling surf wash.
 
@@ -213,11 +221,13 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 ### 227 · Yseldra — Magistrate of Four Winds
 
-`yseldra` · Sunlit Plains · White · Outer, Depth 7+ · slots 2–4 · weight 1.
+`yseldra` · Sunlit Plains · White · tier 5 · Outer, Depth 7+ target · weight 1, slots 2–4 at 1/5, 2/13 and 2/13.
 
 **Inspiration and passive.** A winged arbiter remembers the last two steering quadrants. Repeating a heading twice or standing still for 1.2 seconds fills the corresponding rune. An honest turn of at least a quarter circle clears one pip.
 
 **Fight.** First Writ outlines the repeated quadrant for 1.4 seconds before striking only that wedge. Narrow Appeal contracts the safe central disk over 1.8 seconds while the old heading stays marked. Phase II adds Second Witness, a second wedge with its own one-second warning. Turn through an unlit quadrant, cross center and change heading before returning. Ignore involuntary knockback when counting directions.
+
+**Steering.** Brass Verdict draws two crossing lanes. The judge samples movement every 0.6 seconds. Turn before the warning to clear a pip and earn a harmless writ. After the warning starts the direction is fixed. Narrow Appeal contracts from radius 114 to 30. Echoes share one steering history.
 
 **Rare · Seal of Reprieve · 7 s.** A four-point compass stamp. A deliberate right-angle turn stores a block, with one stored at a time and a 1.6-second refill delay. Each block cracks a gold quadrant to a clear gavel tap.
 
@@ -275,9 +285,9 @@ Copies, plates, banners, buff recipients, sky knots, stones and sentinels share 
 
 ## Reproduction and review
 
-The nine accepted poses were made with the built-in image generator on transparent backgrounds. Each base slug and `boss-<dex>-<lowercase-hyphenated-title>` pair stores the same original PNG and exact request so both established processor modes can run independently. The small portraits use individual face crops. The 96 px portraits sample the complete source. Large variants double the first base Idle bounds and keep a 48,90 foot anchor. The normal 3× and dense 1.5× animators agree on the same collision geometry.
+The thirteen accepted poses were made with the built-in image generator on transparent backgrounds. Each base slug and `boss-<dex>-<lowercase-hyphenated-title>` pair stores the same original PNG and exact request so both established processor modes can run independently. The small portraits use individual face crops. The 96 px portraits sample the complete source. Large variants double the first base Idle bounds and keep a 48,90 foot anchor. The normal 3× and dense 1.5× animators agree on the same collision geometry.
 
-1. Run `python -B tools/process-sprite.py --dex 215` followed by `python -B tools/process-sprite.py --bosses --dex 215 --preview`. Repeat for 216–223. The recipes are in `content/creatures.json` and `art-raw/boss-recipes.json`.
-2. Run `npm run build:data` to refresh generated modules, the SHA-256 inventory and offline files. Run `npm test` for the complete suite or use `npm run test:boss-batch1` and `npm run test:boss-batch2` for focused coverage.
-3. Run `node tools/capture-m4-2-boss-batch1.mjs <output-directory>` or `node tools/capture-m4-2-boss-batch2.mjs <output-directory>` for the fixed-step encounters, chip and portrait sheet. The shared launcher always passes `--headless=new --mute-audio`. The captures use staged positions, production casts and seeded terrain.
+1. Run `python -B tools/process-sprite.py --dex 215` followed by `python -B tools/process-sprite.py --bosses --dex 215 --preview`. Repeat for 216–227. The recipes are in `content/creatures.json` and `art-raw/boss-recipes.json`.
+2. Run `npm run build:data` to refresh generated modules, the SHA-256 inventory and offline files. Run `npm test` for the complete suite or use `npm run test:boss-batch1`, `npm run test:boss-batch2` and `npm run test:boss-batch3` for focused coverage.
+3. Run `node tools/capture-m4-2-boss-batch1.mjs <output-directory>`, `node tools/capture-m4-2-boss-batch2.mjs <output-directory>` or `node tools/capture-m4-2-boss-batch3.mjs <output-directory>` for the fixed-step encounters, chip and portrait sheet. The shared launcher always passes `--headless=new --mute-audio`. The captures use staged positions, production casts and seeded terrain.
 4. For hands-on testing, start a sandbox run and choose **Test a boss** in the Dev Mode panel. Return to the normal run screen to use E or the item chip after taking the chest. The picker stays unavailable during another arrival, live encounter or collapse.

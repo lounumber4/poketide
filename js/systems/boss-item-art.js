@@ -3,6 +3,10 @@
 G.BossItemArt=(()=>{
   const tau=2*Math.PI
   const outlines={
+    cork:'M-9 -8 L4 -10 5 -5 -8 -3 Z M-7 -3 L-4 4 3 3 4 -5 M6 0 Q13 9 6 10 Q-1 9 6 0 Z',
+    notch:'M-9 10 L-3 4 M-6 0 L0 6 M-4 3 Q-2 -9 10 -9 L8 0 5 -4 1 -1 2 1 -1 1 0 3 -2 5 Z',
+    keel:'M-10 1 Q0 5 10 -2 L6 6 -3 9 Z M-6 1 Q-5 -7 4 -10 Q2 -5 6 0 M-7 -1 L-9 -4',
+    seal:'M0 -11 L3 -3 11 0 3 3 0 11 -3 3 -11 0 -3 -3 Z M-2 0 L0 -2 2 0 0 2 Z M-8 -4 L-4 -8 M8 4 L4 8',
     foil:'M-9 10 L-4 4 M-9 0 L1 9 M-5 3 L4 -9 3 -3 10 -7 -2 6 Z M-8 3 Q-10 9 -4 8',
     keywheel:'M-9 -5 L-6 -9 -3 -8 0 -10 4 -6 2 -3 4 0 0 3 -4 1 -7 3 -10 -1 -8 -3 Z M-6 -4 A3 3 0 1 0 0 -4 A3 3 0 1 0 -6 -4 M0 0 L9 9 M5 5 L8 2 M8 8 L10 6',
     cuff:'M-10 -6 Q0 -10 10 -6 L8 6 Q0 10 -8 6 Z M-9 -2 L-5 2 0 -3 5 2 9 -2 M-9 1 L-5 -3 0 3 5 -3 9 1 M-3 0 L0 -3 3 0 0 3 Z',
@@ -51,7 +55,27 @@ G.BossItemArt=(()=>{
     c.globalAlpha*=Math.min(1,(1-k)*1.6)
     c.strokeStyle=col;c.lineWidth=still?2:4
     if(f.r) arc(c,f.u,f.v,Math.max(1,f.r*(.12+.88*t)))
-    if(f.kind!=='wave') {
+    if(['cork','notch','keel','seal'].includes(f.kind)) {
+      c.translate(f.x,f.y)
+      c.rotate(Math.atan2(f.v-f.y,f.u-f.x))
+      if(f.kind==='cork') {
+        for(let i=-2;i<=2;i++) arc(c,i*14,-12-(26+i*i*7)*t,4+(i+2)%3*3)
+      } else if(f.kind==='seal') {
+        for(let i=0;i<4;i++) {
+          c.rotate(tau/4)
+          arc(c,0,0,45+t*32,.08,1.45)
+          c.beginPath();c.moveTo(26,23);c.lineTo(37,29);c.lineTo(34,37);c.lineTo(55,47);c.stroke()
+        }
+      } else if(f.kind==='notch') {
+        for(const r of [164,177]) arc(c,0,0,r,-1.04,-1.04+2.08*t)
+        c.setLineDash([8,6]);c.lineWidth=3;arc(c,0,0,195,-1.04,1.04)
+      } else {
+        c.strokeStyle='#f6ffff'
+        for(const side of [-1,1]) {
+          c.beginPath();c.moveTo(8,0);c.quadraticCurveTo(-22,side*49,-44-t*62,side*(38+t*57));c.stroke()
+        }
+      }
+    } else if(f.kind!=='wave') {
       const x=f.x,y=f.y-24,dx=f.u-x,dy=f.v-20-y
       c.beginPath()
       c.moveTo(x,y)
@@ -166,7 +190,7 @@ G.BossItemArt=(()=>{
       const q=G.BossItems.tooth(p,i)
       sigil(c,item,q.x-p.x,q.y-p.y,1.36)
     }
-    const count=key==='keywheel'?0:key==='halo'?blocks:key==='prism'?4:key==='foil'?1:3
+    const count=key==='seal'?blocks:key==='notch'?p.burst.notches:key==='keywheel'?0:key==='halo'?blocks:key==='prism'?4:key==='foil'?1:3
     for(let i=0;i<count;i++) {
       const a=i*tau/count-t*.86
       sigil(c,item,Math.cos(a)*r,Math.sin(a)*r,1.12)

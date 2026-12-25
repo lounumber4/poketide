@@ -210,9 +210,10 @@ G.Enemy = class {
     if(this.solar) speed=Math.min(365,speed*this.solar.speed)
     if(this.miniBoss && d>320) speed=Math.max(speed,Math.min(420,d*.78))
     if(far && !this.signature && d<(this.role==='summoner'?250:205)) speed=d<144?-speed*.55:0
-    const slot=this.flank?.target || G.Solar.steer(this,pl)
+    const slot=this.brewTarget || this.flank?.target || G.Solar.steer(this,pl)
     const heading=slot?Math.atan2(slot.y-this.y,slot.x-this.x):a
-    if(slot) speed=Math.min(Math.abs(speed)+50,4*Math.hypot(slot.x-this.x,slot.y-this.y))
+    if(this.brewTarget) speed=Math.min(this.brewSpeed,4*Math.hypot(slot.x-this.x,slot.y-this.y))
+    else if(slot) speed=Math.min(Math.abs(speed)+50,4*Math.hypot(slot.x-this.x,slot.y-this.y))
     if(this.flank) speed=Math.min(365,speed*1.28)
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
     else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
@@ -319,6 +320,7 @@ G.Enemy = class {
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
     if(this.submerged || this.falling) return
+    if(this.recruit==='oozes') {if(!this.dead) G.TrialArt.ooze(c,this);return}
     if(this.fixture) {if(!this.dead) G.DuelArt.prop(c,this);return}
     if(this.grave && (!this.grave.sentry || this.dead)) return
     if(this.outrider && this.dead) return

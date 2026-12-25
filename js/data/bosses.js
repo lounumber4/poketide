@@ -340,5 +340,64 @@ G.Bosses = {
       "processionalLance",
       "raiseColors"
     ]
+  },
+  "224": {
+    "dex": 224,
+    "name": G.L('text.39a7d8d48e'),
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "tiltedVat",
+      "bitterDistillate"
+    ],
+    "phase2": [
+      "backwash",
+      "tiltedVat",
+      "bitterDistillate"
+    ]
+  },
+  "225": {
+    "dex": 225,
+    "name": G.L('text.f85a758834'),
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "rollCall",
+      "finalAccount"
+    ],
+    "phase2": [
+      "counterweight",
+      "rollCall"
+    ]
+  },
+  "226": {
+    "dex": 226,
+    "name": G.L('text.99694ee380'),
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "sounding",
+      "breakerGate"
+    ],
+    "phase2": [
+      "belowKeel",
+      "sounding",
+      "breakerGate"
+    ]
+  },
+  "227": {
+    "dex": 227,
+    "name": G.L('text.68a54b05de'),
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "firstWrit",
+      "narrowAppeal"
+    ],
+    "phase2": [
+      "secondWitness",
+      "narrowAppeal",
+      "firstWrit"
+    ]
   }
 };

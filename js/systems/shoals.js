@@ -91,6 +91,7 @@ G.Shoals=(()=>{
         f.hit=true
         if(!f.pull) p.hurt(Math.max(6,p.maxHp*.055),null,f)
       }
+      if(G.BossItems.is(p,'keel')) continue
       const force=(f.pull?-280:410)*dt
       p.vx+=force*f.dx;p.vy+=force*f.dy
     }

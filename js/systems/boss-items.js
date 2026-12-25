@@ -2,6 +2,10 @@
 // never the persistent save, relic pool, or boss chest queue.
 G.BossItems=(()=>{
   const items={
+    224:{key:'cork',name:'Cork of Last Spring',label:'Purge & mend',seconds:7,period:1,color:'#95ff9b',hz:614},
+    225:{key:'notch',name:"Ferryman's Notch",label:'Reap & heal',seconds:6,period:.8,color:'#dfafff',hz:203},
+    226:{key:'keel',name:'Whitecap Keel',label:'Resist & repel',seconds:8,period:.4,color:'#99faff',hz:153},
+    227:{key:'seal',name:'Seal of Reprieve',label:'Turn to block',seconds:7,color:'#ffdf88',hz:484},
     219:{key:'foil',name:'Shoreglass Foil',label:'Echo a strike',seconds:7,color:'#80f5ff',hz:924},
     220:{key:'keywheel',name:'Ninth Keywheel',label:'3 shield teeth',seconds:8,color:'#ffce65',hz:282},
     221:{key:'cuff',name:'Squallweft Cuff',label:'Every third hit',seconds:6,color:'#92caff',hz:639},
@@ -42,6 +46,8 @@ G.BossItems=(()=>{
     if(st.toast===st.heldNotice) st.toastUntil=0
     p.burst={item,left:item.seconds,next:0,pulse:0,blocks:3,art:[],burns:new Set(),echoAt:0}
     const b=p.burst
+    if(item.key==='notch') {b.notches=0;b.next=.8}
+    if(item.key==='seal') {b.blocks=0;b.refill=0;b.angle=p.steering}
     if(item.key==='foil') b.next=1
     if(item.key==='keywheel') b.teeth=[0,1,2]
     if(item.key==='cuff') b.hits=0
@@ -91,6 +97,14 @@ G.BossItems=(()=>{
     b.art.push({kind,x:from.x,y:from.y,u:to.x,v:to.y,r,age:0})
   }
   function absorb(p) {
+    if(is(p,'seal') && p.burst.blocks) {
+      const b=p.burst
+      b.blocks=0
+      b.refill=1.6
+      trace(b,'seal',p,p)
+      G.Audio.rite(227,'gavel')
+      return true
+    }
     if(is(p,'vane') && p.burst.blocks && distance(p,p.burst.flag)<=110) {
       p.burst.blocks=0
       trace(p.burst,'wave',p,p,72)
@@ -196,6 +210,8 @@ G.BossItems=(()=>{
     }
   }
   function onKill(p,e) {
+    if(is(p,'notch') && !e.caller && !e.leader && !p.burst.cutting)
+      p.burst.notches=Math.min(4,p.burst.notches+1)
     if(!is(p,'clapper')) return
     const queue=p.burst.echoes??=[]
     if(queue.length<4) queue.push({x:e.x,y:e.y})
@@ -212,9 +228,73 @@ G.BossItems=(()=>{
       break
     }
   }
+  function purge(p,b) {
+    p.venom=p.venomRate=0
+    p.bossVenom=false
+    p.venomTypes=null
+    const st=G.Game.st
+    let list,index,range=166
+    function check(fields,test) {
+      for(let i=0;i<(fields?.length||0);i++) {
+        const z=fields[i]
+        if(test(z) && distance(z,p)<=range) {
+          list=fields;index=i;range=distance(z,p)
+        }
+      }
+    }
+    for(const e of G.EnemyMgr.list) if(e.signature && !e.dead) {
+      if(e.pools) check(e.pools,()=>true)
+      check(e.marks,f=>f.effect==='poison' && f.t>=0 && !f.figure)
+    }
+    check(st.fen?.fields,z=>z.poison)
+    check(st.foeZones,z=>z.kind==='mire')
+    check(G.Projectiles.all(),s=>!s.friendly && s.life>0 && s.effect==='poison')
+    check(G.Environment.traps,z=>z.type==='mire'||z.type==='spores')
+    check(G.Hazards.zones,z=>z.key==='b')
+    check(G.Hazards.aftermath,z=>z.key==='b')
+    if(list) {
+      const z=list.splice(index,1)[0]
+      if(p.snag?.zone===z) p.snag=null
+      trace(b,'cork',z,z)
+      p.restoreHealth(.02)
+    } else trace(b,'cork',p,p)
+    G.Audio.rite(224,'pop')
+  }
+  function reap(p,b) {
+    if(!b.notches) return
+    const target=G.Projectiles.nearest(G.EnemyMgr.list,p.x,p.y,212)
+    if(!target) return
+    b.notches--
+    b.cutting=true
+    trace(b,'notch',p,target)
+    let hit=false
+    const a=Math.atan2(target.y-p.y,target.x-p.x)
+    for(const e of near(p,212)) {
+      if(Math.cos(Math.atan2(e.y-p.y,e.x-p.x)-a)<.5) continue
+      const before=e.hp
+      strike(p,e,2.1)
+      if(e.hp<before) hit=true
+    }
+    b.cutting=false
+    if(hit) p.restoreHealth(.01)
+    G.Audio.rite(225,'scrape')
+  }
+  function wake(p,b) {
+    const a=p.steering??0
+    trace(b,'keel',p,{x:p.x+Math.cos(a),y:p.y+Math.sin(a)})
+    for(const e of near(p,111)) {
+      if(e.boss || e.miniBoss || e.elite || e.recruit || e.standard || e.outrider || e.grave || e.carrier) continue
+      const [x,y]=G.U.norm(e.x-p.x,e.y-p.y)
+      e.vx+=(x||(!y?1:0))*290;e.vy+=y*290
+    }
+    G.Audio.rite(226,'surf')
+  }
   function pulse(p,b) {
     const {key,radius}=b.item
     b.pulse++
+    if(key==='cork') return purge(p,b)
+    if(key==='notch') return reap(p,b)
+    if(key==='keel') return wake(p,b)
     if(key==='clapper') {
       const source=b.echoes?.shift()
       if(!source) return
@@ -324,6 +404,21 @@ G.BossItems=(()=>{
   function tick(p,dt) {
     const b=p.burst
     if(!b) return
+    if(b.item.key==='seal') {
+      b.refill=Math.max(0,b.refill-dt)
+      const a=p.steering
+      if(a!=null) {
+        if(b.angle==null) b.angle=a
+        else if(G.BossTrials.turn(b.angle,a)) {
+          b.angle=a
+          if(!b.blocks && b.refill<1e-8) {
+            b.blocks=1
+            trace(b,'wave',p,p,60)
+            G.Audio.rite(227,'quarter0')
+          }
+        }
+      }
+    }
     if(b.last) travel(p,b,dt)
     b.art=b.art.filter(f=>(f.age+=dt)<.4)
     if(!b.item.period || b.next>1e-8) return

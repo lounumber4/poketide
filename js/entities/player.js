@@ -224,6 +224,7 @@ G.Player = class {
     else if(dx||dy) this.anim.dir=G.Sprites.dirFromAngle(Math.atan2(dy,dx))
     const x=this.x,y=this.y
     if(this.creature.signature) G.Signatures.step(this,dt,dx,dy)
+    else this.steering=dx||dy?Math.atan2(dy,dx):null
     this.bumpTime=Math.max(0,this.bumpTime-dt)
     if(G.Game.st.puzzle) this.rush=null
     else if(this.rush) G.Combat.stepRush(this,dt,slow,vx,vy)

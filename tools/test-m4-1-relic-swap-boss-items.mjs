@@ -11,7 +11,8 @@ const drops=[
   [63,'Tremor Idol',7],[69,'Alpha Fang',8],[113,'Compass of Shifting Ley',8],[114,'Astral Crown',8],
   [215,'Ashbell Clapper',7],[216,'Minute Feather',6],[217,'Tollfire Ruby',8],[218,'Orchard Diadem',9],
   [219,'Shoreglass Foil',7],[220,'Ninth Keywheel',8],[221,'Squallweft Cuff',6],
-  [222,'Cairnrunner Heel',8],[223,'Vane of the Dawnroad',9]
+  [222,'Cairnrunner Heel',8],[223,'Vane of the Dawnroad',9],
+  [224,'Cork of Last Spring',7],[225,"Ferryman's Notch",6],[226,'Whitecap Keel',8],[227,'Seal of Reprieve',7]
 ]
 assert.deepEqual(catalog.map(b=>b.dex),drops.map(d=>d[0]))
 const dir=resolve(process.env.MANATIDE_ARTIFACTS||'artifacts','screenshots')
@@ -440,7 +441,7 @@ await browser(async({evaluate:ev,send})=>{
   console.log('PASS frontier, I–IV and boss swaps, stale/double guards, cancel, burn, stats, pair and evolution')
   await ev('test41.effects('+JSON.stringify(drops)+')')
   await ev('test41.guards()')
-  console.log('PASS 22 boss drops, effects, clocks, cleanup, echo, input guards, reduced motion, restart and death')
+  console.log('PASS 26 boss drops, effects, clocks, cleanup, echo, input guards, reduced motion, restart and death')
   for(const screen of screens) {
     const [device]=screen
     await resize(send,screen)

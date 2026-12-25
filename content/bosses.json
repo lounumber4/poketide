@@ -339,5 +339,64 @@
       "processionalLance",
       "raiseColors"
     ]
+  },
+  {
+    "dex": 224,
+    "name": "Brewer of the Ninth Mire",
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "tiltedVat",
+      "bitterDistillate"
+    ],
+    "phase2": [
+      "backwash",
+      "tiltedVat",
+      "bitterDistillate"
+    ]
+  },
+  {
+    "dex": 225,
+    "name": "Reaper of Unpaid Names",
+    "color": "B",
+    "threshold": 0.5,
+    "phase1": [
+      "rollCall",
+      "finalAccount"
+    ],
+    "phase2": [
+      "counterweight",
+      "rollCall"
+    ]
+  },
+  {
+    "dex": 226,
+    "name": "King Below the Whitecaps",
+    "color": "U",
+    "threshold": 0.5,
+    "phase1": [
+      "sounding",
+      "breakerGate"
+    ],
+    "phase2": [
+      "belowKeel",
+      "sounding",
+      "breakerGate"
+    ]
+  },
+  {
+    "dex": 227,
+    "name": "Magistrate of Four Winds",
+    "color": "W",
+    "threshold": 0.5,
+    "phase1": [
+      "firstWrit",
+      "narrowAppeal"
+    ],
+    "phase2": [
+      "secondWitness",
+      "narrowAppeal",
+      "firstWrit"
+    ]
   }
 ]
