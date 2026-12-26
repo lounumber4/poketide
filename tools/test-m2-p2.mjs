@@ -33,7 +33,11 @@ async function layers() {
     Hazards.aftermath.push({x:0,y:180,r:60,planeHazard:true,key:'w',elapsed:.25,theme:Hazards.themes.w})
     Combat.danger(-230,-80,42,10)
     Combat.danger(200,-100,22,10,{x:-100,y:-100})
-    st.landing=BossCombat.warn(G.getCreature(10),3,{x:-300,y:0,hover:true},st.time-1)
+    // The original crater coexists with the hostile shots and ground
+    // hazards whose draw order this fixture checks.
+    G.Encounters.disabled.add(10)
+    try {st.landing=BossCombat.warn(G.getCreature(10),3,{x:-300,y:0,hover:true},st.time-1)}
+    finally {G.Encounters.disabled.delete(10)}
     st.bankedXp=40
     p.moves.push(G.Moves.instance('skyshells'),G.Moves.instance('inkfoot'))
     Combat.tick(0,p,st.time)

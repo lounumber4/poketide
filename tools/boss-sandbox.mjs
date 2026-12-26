@@ -32,7 +32,8 @@ export async function challenge(batch) {
           // Encounter plans use the canvas instead of a HUD caption.
           // Running east through the landing can force a formation reset.
           const first=({223:'ranks',216:'record',219:'lunge',226:'breaker',215:'pall',224:'foam',
-            225:'names',217:'choice',229:'read',230:'race'})[dex]
+            225:'names',217:'choice',229:'read',230:'race',69:'flush',218:'pollen',
+            10:'graft',63:'trample',222:'rake'})[dex]
           if(first) for(let j=0;j<240 && d.stage.name!==first;j++) g.frameStep(1/60,[0,0])
           const c=$('#field').getContext('2d'),text=c.fillText,rect=c.roundRect
           const labels=[],lanes=[],radii=[],arc=c.arc
@@ -64,6 +65,11 @@ export async function challenge(batch) {
             dex===217 ? d.stage.name==='choice' && radii.includes(20)&&d.order.length===2 :
             dex===229 ? d.stage.name==='read' && radii.includes(36)&&d.prints.length===3 :
             dex===230 ? d.stage.name==='race' && radii.includes(31)&&d.plates.length===3 :
+            dex===69 ? d.stage.name==='flush'&&radii.includes(210)&&d.bodies.length===3 :
+            dex===218 ? d.stage.name==='pollen'&&radii.includes(30)&&d.combs.length===2 :
+            dex===10 ? d.stage.name==='graft'&&radii.includes(32)&&d.bodies.length===3 :
+            dex===63 ? d.stage.name==='trample'&&radii.includes(22)&&d.course.length===3 :
+            dex===222 ? d.stage.name==='rake'&&radii.includes(228)&&radii.includes(19) :
             dex===227 && labels.includes('GO')
           if($('.boss-cue').textContent || !valid) throw Error('canvas cue '+dex+' '+d.stage.name+' '+labels+' '+lanes)
         } else {

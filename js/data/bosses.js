@@ -13,7 +13,8 @@ G.Bosses = {
       "splitBurst",
       "scales",
       "thornSweep"
-    ]
+    ],
+    "encounter": "briar-pass"
   },
   "11": {
     "dex": 11,
@@ -198,7 +199,8 @@ G.Bosses = {
       "twinQuake",
       "venom",
       "slam"
-    ]
+    ],
+    "encounter": "earthquake"
   },
   "69": {
     "dex": 69,
@@ -217,7 +219,8 @@ G.Bosses = {
       "fangs",
       "pack",
       "leapChain"
-    ]
+    ],
+    "encounter": "first-hunt"
   },
   "113": {
     "dex": 113,
@@ -316,7 +319,8 @@ G.Bosses = {
       "royalComb",
       "pollenFork",
       "hatchComb"
-    ]
+    ],
+    "encounter": "orchard"
   },
   "219": {
     "dex": 219,
@@ -383,7 +387,8 @@ G.Bosses = {
       "screeRun",
       "ridgeRise",
       "rootStone"
-    ]
+    ],
+    "encounter": "walking-cairn"
   },
   "223": {
     "dex": 223,

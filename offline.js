@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="1983f5d006498278"
+self.contentVersion="555d0388f3f17e68"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1774,6 +1774,7 @@ self.gameFiles=[
   "js/systems/boss-duels.js?v=m42",
   "js/systems/boss-effects.js?v=m42",
   "js/systems/boss-encounter.js?v=m43",
+  "js/systems/boss-forest.js?v=m50",
   "js/systems/boss-item-art.js?v=m42",
   "js/systems/boss-items.js?v=m42",
   "js/systems/boss-legends.js?v=m42",
@@ -1796,6 +1797,7 @@ self.gameFiles=[
   "js/systems/enemy-mechanics.js?v=m4",
   "js/systems/environment.js?v=m41",
   "js/systems/fen.js?v=m43",
+  "js/systems/forest-art.js?v=m50",
   "js/systems/forest.js?v=m4",
   "js/systems/formations.js?v=m2p6a",
   "js/systems/gacha.js",

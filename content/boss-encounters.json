@@ -1380,5 +1380,463 @@
         "recipe": "sin 126>42/270 + @120 tri 510>170/142"
       }
     }
+  },
+  {
+    "dex": 69,
+    "plan": "first-hunt",
+    "tags": [
+      "multi-body",
+      "friendly-fire",
+      "spawn-lock"
+    ],
+    "bodyCount": 3,
+    "warning": 1.5,
+    "gaps": [
+      0.3,
+      0.52
+    ],
+    "exposed": 1.65,
+    "musicProfile": {
+      "bpm": 144,
+      "keyMode": "E Dorian",
+      "rootMidi": 64,
+      "scale": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        5,
+        4,
+        2
+      ],
+      "motifSequence": [
+        0,
+        null,
+        3,
+        null,
+        5,
+        null,
+        4,
+        2
+      ],
+      "arp": [
+        0,
+        2,
+        5
+      ],
+      "drumPattern": "K.T.KhTT",
+      "synth": {
+        "lead": "triangle",
+        "bass": "sawtooth",
+        "lowpassHz": 1970,
+        "detuneCents": 9
+      },
+      "sting": [
+        0,
+        5,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 8,
+        "transpose": 2,
+        "layer": "third",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": "Call of Three",
+        "label": "pack",
+        "recipe": "tri 134>286/440 + @110 saw 180>265/310"
+      },
+      "a": {
+        "action": "Flush",
+        "label": "flush",
+        "recipe": "N1250/305 + sin 236>92/250"
+      },
+      "b": {
+        "action": "Claim",
+        "label": "claim",
+        "recipe": "saw 310>64/225 + N620/172"
+      },
+      "phase2": {
+        "action": "Alpha Challenge",
+        "label": "alpha",
+        "recipe": "tri 181>543/340 + N2340/100"
+      }
+    }
+  },
+  {
+    "dex": 218,
+    "plan": "orchard",
+    "tags": [
+      "hover",
+      "spawn-lock"
+    ],
+    "bodyCount": 1,
+    "warning": 1.6,
+    "gaps": [
+      0.32,
+      0.5
+    ],
+    "exposed": 1.6,
+    "musicProfile": {
+      "bpm": 136,
+      "keyMode": "B Mixolydian",
+      "rootMidi": 71,
+      "scale": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        3,
+        2,
+        6
+      ],
+      "motifSequence": [
+        4,
+        5,
+        4,
+        null,
+        5,
+        6,
+        null,
+        2
+      ],
+      "arp": [
+        0,
+        2,
+        4
+      ],
+      "drumPattern": "KhhTh.hT",
+      "synth": {
+        "lead": "sawtooth",
+        "bass": "triangle",
+        "lowpassHz": 2480,
+        "detuneCents": 17
+      },
+      "sting": [
+        0,
+        4,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 13,
+        "transpose": 1,
+        "layer": "octave",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": "An Orchard Takes Wing",
+        "label": "swarm",
+        "recipe": "saw 312>468/380 + sin 323>477/365"
+      },
+      "a": {
+        "action": "Pollination",
+        "label": "pollen",
+        "recipe": "sin 750>1125/175 + N3740/95"
+      },
+      "b": {
+        "action": "Sickle Harvest",
+        "label": "sickle",
+        "recipe": "tri 980>134/165 + N3050/180"
+      },
+      "phase2": {
+        "action": "Queen Cell",
+        "label": "hatch",
+        "recipe": "sqr 198>594/310 + N2160/105"
+      }
+    }
+  },
+  {
+    "dex": 10,
+    "plan": "briar-pass",
+    "tags": [
+      "multi-body",
+      "spawn-lock",
+      "arena-cage"
+    ],
+    "bodyCount": 3,
+    "warning": 1.8,
+    "gaps": [
+      0.28,
+      0.5
+    ],
+    "exposed": 2,
+    "musicProfile": {
+      "bpm": 106,
+      "keyMode": "G Phrygian",
+      "rootMidi": 67,
+      "scale": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        1,
+        6,
+        3
+      ],
+      "motifSequence": [
+        0,
+        1,
+        0,
+        null,
+        3,
+        5,
+        null,
+        6
+      ],
+      "arp": [
+        0,
+        1,
+        3
+      ],
+      "drumPattern": "T.KT..Sh",
+      "synth": {
+        "lead": "square",
+        "bass": "triangle",
+        "lowpassHz": 1600,
+        "detuneCents": 6
+      },
+      "sting": [
+        0,
+        3,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 16,
+        "transpose": -1,
+        "layer": "fifth",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": "The Briar Graft",
+        "label": "root split",
+        "recipe": "N680/360 + tri 103>412/315"
+      },
+      "a": {
+        "action": "Graft Line",
+        "label": "graft",
+        "recipe": "saw 240>360/240 + N1440/120"
+      },
+      "b": {
+        "action": "Spit Seed",
+        "label": "seed",
+        "recipe": "sin 590>118/170 + N2760/83"
+      },
+      "phase2": {
+        "action": "Two New Mouths",
+        "label": "new mouths",
+        "recipe": "sqr 123>369/220 + @155 tri 185>555/255"
+      }
+    }
+  },
+  {
+    "dex": 63,
+    "plan": "earthquake",
+    "tags": [
+      "friendly-fire",
+      "spawn-lock"
+    ],
+    "bodyCount": 1,
+    "warning": 1.65,
+    "gaps": [
+      0.3,
+      0.55
+    ],
+    "exposed": 1.7,
+    "musicProfile": {
+      "bpm": 120,
+      "keyMode": "D Aeolian",
+      "rootMidi": 62,
+      "scale": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        6,
+        4,
+        3
+      ],
+      "motifSequence": [
+        0,
+        null,
+        null,
+        6,
+        5,
+        4,
+        null,
+        2
+      ],
+      "arp": [
+        0,
+        4,
+        3
+      ],
+      "drumPattern": "K.TTK.T.",
+      "synth": {
+        "lead": "triangle",
+        "bass": "sawtooth",
+        "lowpassHz": 1250,
+        "detuneCents": 12
+      },
+      "sting": [
+        0,
+        3,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 14,
+        "transpose": 2,
+        "layer": "octave",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": "The Forest Runs",
+        "label": "trample",
+        "recipe": "sin 137>39/440 + N395/475"
+      },
+      "a": {
+        "action": "Trample Line",
+        "label": "charge",
+        "recipe": "saw 115>230/335 + N860/235"
+      },
+      "b": {
+        "action": "Afterstep",
+        "label": "prints",
+        "recipe": "tri 151>51/180 + N540/140"
+      },
+      "phase2": {
+        "action": "Stampede Against the Grain",
+        "label": "fork",
+        "recipe": "sin 90>270/245 + @120 saw 175>58/290"
+      }
+    }
+  },
+  {
+    "dex": 222,
+    "plan": "walking-cairn",
+    "tags": [
+      "arena-cage",
+      "stationary",
+      "spawn-lock"
+    ],
+    "bodyCount": 1,
+    "warning": 1.8,
+    "gaps": [
+      0.34,
+      0.52
+    ],
+    "exposed": 2.25,
+    "musicProfile": {
+      "bpm": 82,
+      "keyMode": "F Ionian",
+      "rootMidi": 65,
+      "scale": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        3,
+        4,
+        5
+      ],
+      "motifSequence": [
+        0,
+        0,
+        null,
+        3,
+        null,
+        5,
+        2,
+        4
+      ],
+      "arp": [
+        0,
+        2,
+        3
+      ],
+      "drumPattern": "K..T.T.K",
+      "synth": {
+        "lead": "triangle",
+        "bass": "sine",
+        "lowpassHz": 1460,
+        "detuneCents": 3
+      },
+      "sting": [
+        0,
+        3,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 15,
+        "transpose": -2,
+        "layer": "third",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": "A Hill Stands Up",
+        "label": "ridge",
+        "recipe": "N375/535 + tri 78>156/430"
+      },
+      "a": {
+        "action": "Stone Shepherd",
+        "label": "rake",
+        "recipe": "saw 322>79/315 + N1320/270"
+      },
+      "b": {
+        "action": "Wake the Ridge",
+        "label": "awaken",
+        "recipe": "sin 74>222/420 + N605/215"
+      },
+      "phase2": {
+        "action": "The Hills Change Sides",
+        "label": "ram",
+        "recipe": "tri 187>46/290 + N440/210"
+      }
+    }
   }
 ]

@@ -132,7 +132,7 @@ for(const [i,plane] of planes.entries()) {
 }
 console.log('PASS Bestiary | bounded dry floor, no ambient hazards, depth, waves, landings or chests past 11 minutes')
 
-for(const [index,dex] of [[3,51],[3,175],[3,56],[1,231],[4,231]]) {
+for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,222],[1,231],[4,231]]) {
   const c=G.getCreature(dex),plane=planes[index]
   g.practice(plane,heroes[1],c)
   const a=g.st.arena,base=a.target
@@ -208,6 +208,8 @@ assert.deepEqual([...storage.keys()],[B.key])
 const loaded=harness().G.Bestiary
 assert.equal(loaded.total(231),6)
 assert.equal(loaded.total(175),3)
+for(const id of [69,218,10,63,222]) assert.equal(loaded.total(id),3)
+assert.equal(loaded.planeTotal(planes[4]),18)
 assert.equal(loaded.planeTotal(planes[3]),9)
 assert.equal(loaded.planeTotal(planes[0]),0)
 console.log('PASS Bestiary | 1.2s rematches, +10% additive HP and damage, death, cleanup, isolated persistent tallies')

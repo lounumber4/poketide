@@ -12,7 +12,8 @@
       "splitBurst",
       "scales",
       "thornSweep"
-    ]
+    ],
+    "encounter": "briar-pass"
   },
   {
     "dex": 11,
@@ -179,7 +180,8 @@
       "twinQuake",
       "venom",
       "slam"
-    ]
+    ],
+    "encounter": "earthquake"
   },
   {
     "dex": 69,
@@ -198,7 +200,8 @@
       "fangs",
       "pack",
       "leapChain"
-    ]
+    ],
+    "encounter": "first-hunt"
   },
   {
     "dex": 113,
@@ -297,7 +300,8 @@
       "royalComb",
       "pollenFork",
       "hatchComb"
-    ]
+    ],
+    "encounter": "orchard"
   },
   {
     "dex": 219,
@@ -364,7 +368,8 @@
       "screeRun",
       "ridgeRise",
       "rootStone"
-    ]
+    ],
+    "encounter": "walking-cairn"
   },
   {
     "dex": 223,

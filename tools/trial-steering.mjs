@@ -7,6 +7,45 @@ export function evade(G,p,st,axis) {
     const {at,angle,dist,mix,closest}=G.Encounters
     const s=duel.stage.name
     const toward=(q,r=9)=>dist(p,q)<=r?[0,0]:G.U.norm(q.x-p.x,q.y-p.y)
+    if(duel.dex===69) {
+      const lead=duel.bodies[duel.leader]
+      if(lead&&['ready','split','recover','flush','claim','pursuit','gap','alpha','plunge'].includes(s)) {
+        const q=duel.points[duel.leader]
+        return toward(at(q,angle(duel.anchor,q)+Math.PI/2,62))
+      }
+    }
+    if(duel.dex===218) {
+      if(s==='pollen'&&duel.pollen||s==='ready') return toward(mix(...duel.combs,.5))
+      if(s==='sickle'||s==='harvest'||s==='pollen'||s==='gap') return toward(duel.hub)
+    }
+    if(duel.dex===10) {
+      if(s==='graft') {
+        const l=duel.links.at(-1)
+        if(!l.cut&&dist(p,l.q)<10) return [1,0]
+        return toward(l.q)
+      }
+      if(s==='gap'&&duel.cue==='a') return [0,0]
+      if(s==='seed'||s==='bite') return toward(duel.bodies[duel.links.length-1],24)
+    }
+    if(duel.dex===63) {
+      if(s==='columns'||s==='ready') return toward(duel.anchor)
+      if(s==='trample'||s==='rush'||s==='fork') {
+        return toward(duel.pad)
+      }
+      if(s==='afterstep'||s==='gap'&&duel.cue==='a') return toward(duel.pad)
+    }
+    if(duel.dex===222) {
+      if(s==='rake') {
+        const l=duel.rake,a=angle(l.from,l.to)
+        const side=Math.sin(angle(l.from,duel.rock)-a)<0?1:-1
+        return toward(at(mix(l.from,l.to,.33),a+side*Math.PI/2,80))
+      }
+      if(s==='kneel'||s==='sentinel'||s==='gap'&&duel.cue==='a') {
+        if(duel.roll) return toward(duel.owner,48)
+        const q=duel.rock,a=angle(q,duel.seam)
+        return toward(Math.cos(angle(p,q)-a)>.62?q:at(q,a,-46),2)
+      }
+    }
     if(duel.dex===56) {
       const o=duel.anchor
       if(['split','ready','recover'].includes(s)) return toward(at(o,0,-68))

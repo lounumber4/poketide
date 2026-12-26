@@ -108,7 +108,10 @@ function simulation(tuned) {
   hit(damage*factor*1.45*.85,'contact',()=>enemy.update(0,p))
   hit(10,'plane hazard excluded',()=>p.hurt(10,null,{planeHazard:true,x:0,y:0}))
   const k=tuned?.45:.9,D=60.5*1.15
-  hit(1024*.6*k,'landing',()=>boss.land(boss.warn(hydra,0,p,0),e,p))
+  // This multiplier check exercises the original 60% crater landing.
+  G.Encounters.disabled.add(hydra.dex)
+  try {hit(1024*.6*k,'landing',()=>boss.land(boss.warn(hydra,0,p,0),e,p))}
+  finally {G.Encounters.disabled.delete(hydra.dex)}
   hit(D*.86*k,'signature',()=>{boss.cast(e,p);boss.update(e,p,1.8)})
   hit(D*k*.85,'boss contact',()=>p.hurt(e.damage,e))
   G.Projectiles.spawn({friendly:false,boss:e,dmg:e.damage*.63})
