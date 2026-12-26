@@ -18,7 +18,7 @@ G.Game = (() => {
   }
   function battle(plane) {
     return {plane,remains:[],peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
-      enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,celebrating:false,orbs:0}
+      enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,orbs:0}
   }
   // A rehearsal uses the same renderer and transient pools, but never arms
   // the run loop, creates a record or opens the run HUD.
@@ -93,7 +93,6 @@ G.Game = (() => {
     G.BossItems.clear(pl)
     pl.rush=null
     st.over=true
-    st.celebrating=false
     st.remains.length=0
     st.hearts.length=0
     st.landing=st.echo=st.puzzle=null
@@ -161,7 +160,6 @@ G.Game = (() => {
     // Resolve every chest in kill order. Closing a picker resumes here
     // before the world advances, including grants from the chosen relic.
     if(st.rewards.length) {
-      st.celebrating=true
       st.bossChests++
       const evolution=G.LevelUp.evolution(pl,st)
       st.slain=st.rewards.shift()
@@ -184,12 +182,11 @@ G.Game = (() => {
     const moving=axis[0] || axis[1]
     const escaping=st.puzzle && moving && G.Wilderness.cancel()
     if(!escaping && offerReward()) return
-    st.celebrating=false
     st.time+=dt
     aftermath(dt)
     pl.update(dt,axis)
     trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)),dt)
-    G.Environment.update(dt,pl,st,axis)
+    G.Environment.update(dt,pl,st)
     if(st.puzzle) G.Wilderness.hold(pl,st.puzzle)
     if(!pl.dead) G.Hazards.update(dt,pl,st)
     if(pl.dead) return finish()

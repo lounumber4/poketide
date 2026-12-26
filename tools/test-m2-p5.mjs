@@ -186,6 +186,22 @@ function fixture() {
     st.time=G.Enemies.BOSS_SLOTS[0].at-dt
     frames(1)
     check(!env.walls.size && st.landing,'grove releases arena')
+    for(const [hero,c] of G.STARTERS.entries()) {
+      start('wilds',722,hero)
+      environment(245)
+      const door=[...env.walls.values()].find(w=>w.hp && w.x>0)
+      Object.assign(p,{x:door.x-88,y:door.y})
+      frames(1)
+      check(door.hp===2 && !p.ultimate.charge && !p.dmgDealt,c.name+' idle cut')
+      const foe=new G.Enemy(G.getCreature(12),p.x-80,p.y,{...G.Enemies.TIERS[0],hp:5000})
+      foe.stun=10
+      EnemyMgr.list.push(foe)
+      frames(45)
+      check(foe.hp<foe.maxHp && door.hp===2,c.name+' enemy takes priority')
+      EnemyMgr.list=[]
+      frames(150)
+      check(!door.hp && World.floor(door.x,door.y),c.name+' idle gate escape')
+    }
     for(const plane of Regions.ALL) {
       start(plane.id)
       for(let k=0;k<4;k++) {

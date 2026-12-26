@@ -1008,7 +1008,7 @@ G.UI = (() => {
       toast.timer=setTimeout(()=>toast.remove(),1100)
       return
     }
-    if(!['levelup','relics'].includes(screen) || !/^[1-9]$/.test(e.key) || e.repeat ||
+    if(!G.UI.choosingReward || !/^[1-9]$/.test(e.key) || e.repeat ||
        e.ctrlKey || e.altKey || e.metaKey || credits.open) return
     if(screen==='levelup') main.querySelector('.offer-pick[aria-keyshortcuts="'+e.key+'"]')?.click()
     else main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
@@ -1205,6 +1205,7 @@ G.UI = (() => {
   }
   credits.onclick=e=>{if(e.target===credits) credits.close()}
   return {auth,menu,pause,resume,escape,level,shop,end:records.end,animate,demoFrame:demoUI.frame,hud:updateHud,hudBottom,
+    get choosingReward(){return screen==='levelup' || screen==='relics'},
     actionBounds:()=>$('.run-actions')?.getBoundingClientRect(),
     dockBounds:()=>$('.run-dock').getBoundingClientRect(),
     depthBounds:()=>G.DevPanel.reserve(depthBadge.box.getBoundingClientRect()),get screen(){return screen}}
@@ -1237,7 +1238,7 @@ function frame(now) {
   else if(G.Game.active) {
     for(let left=dt;left>0;left-=1/60) G.Game.frameStep(Math.min(1/60,left),axis)
     G.Game.draw()
-  } else if(G.Game.st?.celebrating) G.Audio.update(G.Game.st.plane,G.Game.st,dt)
+  } else if(G.UI.choosingReward) G.Audio.update(G.Game.st.plane,G.Game.st,dt)
   G.UI.animate(dt)
   requestAnimationFrame(frame)
 }

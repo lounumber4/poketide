@@ -270,15 +270,17 @@ G.Signatures = (() => {
     G.Audio.cue('block')
     return true
   }
-  function swordAim(p,m) {
+  function findTarget(p,m) {
+    if(m.kind==='breath') return near(p,m.range)[0]
+    if(m.kind!=='sword') return nearest(p,m.range)
     // Count a large foe whose near edge is already inside the blade's reach.
-    const target=G.Projectiles.nearest(near(p,m.waveRange??m.range),p.x,p.y,Infinity)
-    return target?angle(p,target):p.steering??(Math.PI/2-p.anim.dir*Math.PI/4)
+    return G.Projectiles.nearest(near(p,m.waveRange??m.range),p.x,p.y,Infinity)
   }
   function start(p,m) {
+    const target=findTarget(p,m)
+    if(!target && G.Environment.chop(p,m.waveRange??m.range)) return
     // Animate the weapon independently so both feet keep their walk/idle cycle.
-    if(m.kind==='sword') return {m,time:0,ticks:0}
-    const target=m.kind==='breath'?near(p,m.range)[0]:nearest(p,m.range)
+    if(m.kind==='sword') return {m,time:0,ticks:0,target}
     if(!target) return
     const a=m.kind==='breath'?breathAim(p,m):angle(p,target)
     const cast={m:G.Combat.activation(m),a,aim:a,target,time:0,ticks:0,hit:new Set()}
@@ -316,7 +318,8 @@ G.Signatures = (() => {
     const beat=.22
     while(s.ticks<count && s.time>=beat*s.ticks) {
       const reverse=s.ticks===1,spin=m.lvl===3 && ++p.strikes%3===0
-      const a=s.a=swordAim(p,m)
+      const target=reverse?findTarget(p,m):s.target
+      const a=s.a=target?angle(p,target):p.steering??(Math.PI/2-p.anim.dir*Math.PI/4)
       if(p.steering==null) p.anim.dir=G.Sprites.dirFromAngle(a)
       s.swing={reverse,spin,at:beat*s.ticks}
       s.ticks++

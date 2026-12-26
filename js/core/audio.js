@@ -11,8 +11,7 @@ G.Audio = (() => {
   function sync() {
     if(!ctx) return
     const sound=get('sound')
-    const rewards=G.Game?.st?.celebrating && (G.UI?.screen==='relics' || G.UI?.screen==='levelup')
-    const music=sound && (G.Game?.active || rewards) ? get('musicVolume') : 0
+    const music=sound && (G.Game?.active || G.UI?.choosingReward) ? get('musicVolume') : 0
     sfxGain.gain.value=sound?get('sfxVolume'):0
     musicGain.gain.value=music
     if(!music) {
@@ -448,7 +447,7 @@ G.Audio = (() => {
     if(!theme) return
     switchTheme(theme,st,rage)
     const now=st?.time??ctx.currentTime
-    // Only the music clock advances under post-boss reward pickers.
+    // Only the music clock advances while choosing a reward.
     next-=pausedDt
     if(now<next) return
     if(theme==='coda') {

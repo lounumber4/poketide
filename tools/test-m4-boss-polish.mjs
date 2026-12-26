@@ -236,8 +236,32 @@ function fixture() {
       if(level>=8 && xp<G.Player.xpNeeded(level)) break
     }
     check(game.active && p.level>=10 && !st.grants && !st.rewards.length && p.xp===xp &&
-      st.time>atChest && !st.celebrating && Audio.inspect().music>0,'no dropped or repeated choices')
+      st.time>atChest && !UI.choosingReward && Audio.inspect().music>0,'no dropped or repeated choices')
     return p.level-5
+  }
+  async function ordinaryRewards() {
+    game.start(G.STARTERS[0].dex,G.Regions.BY.plains)
+    const {player,st}=game
+    st.spawn=999
+    frames(1)
+    const score=st.score,gain=Audio.inspect().music
+    check(score && gain>0,'run music')
+    async function playing(screen) {
+      const time=st.time,before=music()
+      check(UI.screen===screen && !game.active && Audio.inspect().music===gain,screen+' gain')
+      for(let i=0;i<120 && music()===before;i++) await new Promise(requestAnimationFrame)
+      check(st.time===time && st.score===score && music()>before,screen+' music clock')
+    }
+    player.xp=player.need
+    frames(1)
+    await playing('levelup')
+    $('.levelup .selected .offer-pick').click()
+    const ch=G.Chests.nearest(player)
+    Object.assign(player,{x:ch.x,y:ch.y,gold:500})
+    G.Chests.update(player,st)
+    await playing('relics')
+    $('.relics section > button').click()
+    check(game.active && st.score===score && Audio.inspect().music===gain,'resume run music')
   }
   function edges() {
     Settings.set('reduceMotion',true)
@@ -308,7 +332,7 @@ function fixture() {
     game.surrender()
     AudioContext.prototype.createOscillator=osc
   }
-  return {scene,pose,chest,take,drain,edges,music}
+  return {scene,pose,chest,take,drain,ordinaryRewards,edges,music}
 }
 
 const dir=resolve(process.env.MANATIDE_ARTIFACTS||'artifacts','screenshots')
@@ -341,6 +365,8 @@ await browser(async({send,evaluate:ev,wait})=>{
     }
     console.log('PASS',name,'collapse frames',poses,'chest, Scholar Coil,',await ev('polish.drain()'),'levels and plane music')
   }
+  await ev('polish.ordinaryRewards()')
+  console.log('PASS level-up and exploration chest keep the score playing while the world is paused')
   await ev('polish.edges()')
   console.log('PASS reduced motion, Titans on five planes, echo, overlap, puzzle, death, pause, quit and restart')
 })

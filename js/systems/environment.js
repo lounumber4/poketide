@@ -160,23 +160,31 @@ G.Environment=(()=>{
     }
     G.Audio.environment('rustle')
   }
-  function chop(p,dt,axis) {
-    cut=Math.max(0,cut-dt)
-    if(!walls.size || cut || !axis.some(Boolean)) return
+  function chop(p,range) {
+    if(!walls.size || plane.id!=='wilds') return false
+    let gate,nearest=Infinity
     for(const wall of walls.values()) {
-      if(!wall.hp || distance(wall,p)>48) continue
-      const aim=(wall.x-p.x)*axis[0]+(wall.y-p.y)*axis[1]
-      if(aim<distance(wall,p)*.5) continue
-      // Steering into a gate performs a short auto-attack, even without a
-      // target in range. No enemy drops, proc rolls or ultimate charge.
-      wall.hp--
-      cut=.48/Math.max(.6,p.S.atkSpd)
-      if(!p.anim.busy()) p.anim.play('Attack')
-      G.FX.weapon(true).line(p.x,p.y-18,wall.x,wall.y-18,'#ffeba6',5)
-      G.Audio.environment('brambleSnap')
-      if(!wall.hp) walls.delete(key(wall.x,wall.y))
-      break
+      if(!wall.hp) continue
+      const d=distance(wall,p)
+      if(d>range) continue
+      // Prefer the exit the player is walking into over a closer one behind them.
+      if(d<=48 && p.steering!=null && Math.cos(Math.atan2(wall.y-p.y,wall.x-p.x)-p.steering)>=.5) {
+        gate=wall
+        break
+      }
+      if(d<nearest) {gate=wall;nearest=d}
     }
+    if(!gate) return false
+    // Cuts have their own recovery so a new enemy can be attacked immediately.
+    if(cut) return true
+    gate.hp--
+    cut=.48/Math.max(.6,p.S.atkSpd)
+    if(p.steering==null) p.anim.dir=G.Sprites.dirFromAngle(Math.atan2(gate.y-p.y,gate.x-p.x))
+    if(!p.anim.busy()) p.anim.play('Attack')
+    G.FX.weapon(true).line(p.x,p.y-18,gate.x,gate.y-18,'#ffeba6',5)
+    G.Audio.environment('brambleSnap')
+    if(!gate.hp) walls.delete(key(gate.x,gate.y))
+    return true
   }
 
   const inside=(t,p)=>t.to?G.Combat.segment(t,t.to,{x:p.x,y:p.y,r:0},t.r*2):distance(t,p)<=t.r
@@ -259,7 +267,7 @@ G.Environment=(()=>{
       }
     }
   }
-  function update(dt,p,st,axis) {
+  function update(dt,p,st) {
     if(plane.id==='tides') {
       G.Shoals.tick(st,p,dt)
       breathe(dt,p,st)
@@ -274,9 +282,9 @@ G.Environment=(()=>{
     switch(plane.id) {
       case 'bog': trees(dt,p,st);break
       case 'peaks': barrage(dt,p,st,depth);break
-      case 'wilds': grove(dt,p,depth);chop(p,dt,axis);break
+      case 'wilds': grove(dt,p,depth);cut=Math.max(0,cut-dt);break
     }
   }
-  return {reset,clearThreats,blocked,death,update,speed,water,walls,traps,embers,lashes,effects,
+  return {reset,clearThreats,blocked,death,update,chop,speed,water,walls,traps,embers,lashes,effects,
     get remaining(){return fade}}
 })()
