@@ -4,6 +4,9 @@ G.Tactics=(()=>{
   const tau=2*Math.PI
   const affixes=['Swift','Molten','Rooted','Warded']
   const archers=['ranged','fan']
+  // Only enemy telegraphs use this clock. Recovery, active effects, terrain
+  // and boss encounters keep their own durations.
+  const windup=seconds=>seconds/6
   function affix(e,dt,p) {
     e.pulse=(e.pulse??.65)-dt
     e.sprint=Math.max(0,(e.sprint||0)-dt)
@@ -18,8 +21,9 @@ G.Tactics=(()=>{
         e.pulse=snare?4.6:.48
         if(fields.length>=7 || G.Game.st.landing) break
         const at=snare?p:e
-        fields.push({x:at.x,y:at.y,types:e.types,snare,r:snare?58:22,age:0,wind:snare?.94:.48,
-          life:snare?1.12:1.75,dmg:e.damage*.55})
+        const wind=windup(snare?.94:.48)
+        fields.push({x:at.x,y:at.y,types:e.types,snare,r:snare?58:22,age:0,wind,
+          life:wind+(snare?.18:1.27),dmg:e.damage*.55})
         break
       }
     }
@@ -51,7 +55,7 @@ G.Tactics=(()=>{
   }
   function channel(e,a) {
     e.aim=archers.includes(e.role)?G.BossItems.lure(e,a):a
-    e.wind=e.windTime=e.role==='summoner'?1.05:archers.includes(e.role)?.74:.82
+    e.wind=e.windTime=windup(e.role==='summoner'?1.05:archers.includes(e.role)?.74:.82)
     if(['charger','jumper'].includes(e.role)) e.charge=[Math.cos(a)*480,Math.sin(a)*480]
   }
   function release(e) {
@@ -147,5 +151,5 @@ G.Tactics=(()=>{
     }
     c.restore()
   }
-  return {affixes,affix,fields,protect,channel,release,warning,ground,badge}
+  return {windup,affixes,affix,fields,protect,channel,release,warning,ground,badge}
 })()

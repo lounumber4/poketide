@@ -277,7 +277,8 @@ export function load(){
     slugs.add(c.slug)
     check(roles.includes(c.role)&&hex(c.tint)&&typeof c.miniBoss==='boolean','role and tint')
     check(c.hpFactor==null || range(c.hpFactor,.5,2),'foe health multiplier')
-    check(list(c.mechanics,m=>slug(m.kind)&&range(m.wind,.9,1.2)&&positive(m.reach)&&positive(m.recover)),'mechanics')
+    check(list(c.mechanics,m=>slug(m.kind)&&positive(m.reach)&&positive(m.recover)&&
+      (c.slug==='deepwater-selkie' && m.kind==='leap'?m.wind===0:range(m.wind,.9,1.2))),'mechanics')
     if(c.miniBoss) {
       check(int(c.minDepth,3,99)&&text(c.short)&&c.art.options.paletteSize===32,'hunter')
       check(c.art.box.length===4&&c.art.box.every(x=>int(x,0,48))&&c.art.box[3]===45,'foot bounds')

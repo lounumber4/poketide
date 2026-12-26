@@ -13,7 +13,8 @@ export function evade(G,p,st,axis) {
   for(let i=-1;i<16;i++) {
     const a=i*Math.PI/8,u=i<0?0:Math.cos(a),v=i<0?0:Math.sin(a)
     let score=1-u*axis[0]-v*axis[1]
-    for(const t of [.18,.48]) {
+    // Sample before the shorter ranged and charge warnings can expire.
+    for(const t of [.1,.18,.48]) {
       const q={x:p.x+u*speed*t,y:p.y+v*speed*t,r:p.r+7}
       if(!p.hover && !G.World.floor(q.x,q.y)) score+=18
       const dist=o=>Math.hypot(q.x-o.x,q.y-o.y)

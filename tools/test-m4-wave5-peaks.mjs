@@ -135,6 +135,7 @@ for(const kill of [true,false]) {
   e.x=p.x-40
   e.update(dt,p)
   assert(e.fuse)
+  close(e.fuse.wind,1.1/6)
   if(kill) e.hurt(e.hp)
   for(let i=0;i<75;i++) e.update(dt,p)
   step(.04)
@@ -173,9 +174,10 @@ for(const dodge of [false,true]) {
   assert(!s.fields.length)
   e.hurt(1)
   assert.equal(s.fields[0].kind,'fissure')
-  step(1)
+  close(s.fields[0].wind,1.1/6)
+  step(1/6)
   assert.equal(p.hp,p.maxHp)
-  step(.17)
+  step(.17/6)
   assert(p.hp<p.maxHp)
 }
 {
@@ -205,7 +207,7 @@ for(const companion of [true,false]) {
   const {e,p}=fight(184,175)
   e.update(dt,p)
   assert.equal(e.intent.glint,false)
-  for(let i=0;i<50;i++) e.update(dt,p)
+  for(let i=0;i<8;i++) e.update(dt,p)
   assert(e.intent.glint && !e.shell)
   shoot(p,e)
   assert(!e.intent && !e.plates && !e.shell)
@@ -245,7 +247,7 @@ for(const d of [184,191,187]) {
       step(dt)
     }
     const vents=st.peaks.fields.filter(z=>z.kind==='vent')
-    assert(vents.length && vents.every(z=>z.wind>z.age))
+    assert(vents.length && vents.every(z=>z.wind===.96/6))
     const z=vents[0]
     p.x=z.x;p.y=z.y;p.invuln=0
     step(1)
@@ -261,9 +263,10 @@ for(const d of [184,191,187]) {
   const blast=s.fields.at(-1)
   assert(near(blast,e) && blast.kind==='eruption')
   p.x=e.x+47;p.y=e.y
-  step(.8)
+  close(blast.wind,.86/6)
+  step(.8/6)
   assert.equal(p.hp,p.maxHp)
-  step(.15)
+  step(.15/6)
   assert(blast.hit && p.hp<p.maxHp)
 }
 {
@@ -271,11 +274,12 @@ for(const d of [184,191,187]) {
   const f=cast('slab')
   assert(f.origin && near(f.pools[0],s.fields[0]))
   const z=s.fields[1]
-  assert(z.kind==='fissure' && z.wind>.8)
+  assert.equal(z.kind,'fissure')
+  close(z.wind,.93/6)
   p.y+=79
-  step(.85)
+  step(.85/6)
   assert.equal(p.hp,p.maxHp)
-  step(.2)
+  step(.2/6)
   assert(z.hit)
 }
 {
@@ -287,9 +291,9 @@ for(const d of [184,191,187]) {
   assert.equal(forks.length,2)
   assert(forks.every(z=>near(z,e)) && forks[0].to.y<p.y && forks[1].to.y>p.y)
   p.y=forks[0].to.y
-  step(.87)
+  step(.87/6)
   assert.equal(p.hp,p.maxHp)
-  step(.17)
+  step(.17/6)
   assert(forks[0].hit && !forks[1].hit)
 }
 {
@@ -298,10 +302,10 @@ for(const d of [184,191,187]) {
   assert.equal(e.plates,1)
   assert.equal(s.fields.length,2)
   assert(s.fields.every(z=>z.kind==='fragment' && z.origin.x===e.x))
-  step(.6)
+  step(.6/6)
   assert(s.fields.every(z=>z.stone.x>e.x && z.stone.x<p.x && z.stone.y<z.origin.y))
   p.y=s.fields[1].y
-  step(.58)
+  step(.58/6)
   assert(s.fields[1].hit)
 }
 {
@@ -311,7 +315,7 @@ for(const d of [184,191,187]) {
   assert(a.to && b.to && near(burst,f.center))
   for(const l of [a,b]) assert(G.Combat.segment(l,l.to,{...burst,r:0},0.001))
   p.x=burst.x;p.y=burst.y+49
-  step(.92)
+  step(.92/6)
   assert(burst.hit && p.hp<p.maxHp)
 }
 {
@@ -323,9 +327,9 @@ for(const d of [184,191,187]) {
   const z=s.fields.at(-1)
   assert(f.linked && f.origin && z.kind==='charge' && near(z,f.pools[0]))
   assert(z.y===p.y-52 && M.covers(s.fields[0],z))
-  step(.8)
+  step(.8/6)
   assert(!z.hit)
-  step(.14)
+  step(.14/6)
   assert(z.hit)
 }
 {
@@ -333,22 +337,23 @@ for(const d of [184,191,187]) {
   const f=cast('blocks')
   const [a,b,link]=s.fields
   assert(f.pools.length===2 && near(a,link) && near(b,link.to))
-  step(.8)
+  step(.8/6)
   assert(p.hp===p.maxHp)
-  step(.2)
+  step(.2/6)
   assert(link.hit)
 }
 {
   const {p,s,e,cast,step}=fight(190,173)
   const fan=cast('fanfall')
   assert(fan.pools.length===3 && s.fields.length===3)
+  step(.25) // Let the first impacts clear before testing the return dive.
   p.y+=114
   const dive=cast('plunge')
   assert(near(e,fan.pools[1]) && !dive.hit)
   const fires=s.fields.filter(z=>z.kind==='lava')
   assert.equal(fires.length,3)
   assert(fires.every((z,i)=>near(z,fan.pools[i])))
-  step(.84)
+  step(.84/6)
   assert(fires[2].hit)
 }
 {
@@ -450,7 +455,10 @@ for(const level of [1,2,3,4,5,6,7,8,9,10,12]) {
   const {p,e,s,spawn,st,cast}=fight(183)
   cast('blocks')
   const kiln=spawn(187),heart=spawn(194)
+  // This fixture advances individual hunters, including their stagger.
+  e.update(.6,p)
   cast('kiln',kiln)
+  kiln.update(.6,p)
   cast('shed',heart)
   assert.equal(carriers().length,5)
   p.x=4.5*G.Chests.levelSize

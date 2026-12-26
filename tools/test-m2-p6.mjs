@@ -54,28 +54,30 @@ function fixture() {
     const archer=foe(25,-185)
     archer.cool=0
     archer.update(dt,p)
-    check(archer.wind>=.6 && shots.all().length===0,'archer aim')
+    close(archer.wind,.74/6-dt)
+    check(shots.all().length===0,'archer aim')
     p.y=95
-    for(let i=0;i<36;i++) archer.update(dt,p)
+    for(let i=0;i<6;i++) archer.update(dt,p)
     check(!shots.all().length && archer.x===-185,'stop at range')
-    for(let i=0;i<10;i++) archer.update(dt,p)
+    archer.update(dt,p)
     const [shot]=shots.all()
     check(shot && shot.vx>400 && !shot.friendly && shot.vy===0,'strafe the locked aim')
     start()
     const charger=foe(7,-180)
     charger.cool=0
     charger.update(dt,p)
-    check(charger.wind>=.7,'lane warning')
+    close(charger.wind,.82/6-dt)
     p.y=100
-    for(let i=0;i<82;i++) charger.update(dt,p)
+    for(let i=0;i<41;i++) charger.update(dt,p)
     close(charger.y,0)
     check(charger.x>60 && p.hp===p.maxHp,'sidestep rush')
     start()
     const caster=foe(5,216)
     caster.cool=0
-    for(let i=0;i<50;i++) caster.update(dt,p)
+    for(let i=0;i<10;i++) caster.update(dt,p)
+    close(caster.wind,1.05/6-10*dt)
     check(caster.wind>0 && caster.x===216 && foes.list.length===1,'summon windup')
-    for(let i=0;i<70;i++) caster.update(dt,p)
+    caster.update(dt,p)
     const adds=foes.list.filter(e=>e.caller===caster)
     check(adds.length===2 && adds.every(e=>e.hp<caster.hp*.25 && e.scale<caster.scale),'fragile summons')
     caster.die(null,true)
@@ -116,15 +118,19 @@ function fixture() {
       if(key==='Warded') {close(e.hurt(10),5);e.update(1.7,p);close(e.hurt(10),10)}
     }
     const [root,ember]=[true,false].map(snare=>st.enemyFields.find(f=>f.snare===snare))
-    check(root.wind>=.8 && ember.wind>0 && root.x===0 && ember.x<0,'affix fields')
-    G.Tactics.fields(.4,p,st)
+    close(root.wind,.94/6)
+    close(ember.wind,.48/6)
+    close(root.life-root.wind,.18)
+    close(ember.life-ember.wind,1.27)
+    check(root.x===0 && ember.x<0,'affix fields')
+    G.Tactics.fields(.4/6,p,st)
     check(!p.chill && p.hp===p.maxHp,'affix warning')
-    G.Tactics.fields(.55,p,st)
+    G.Tactics.fields(.55/6,p,st)
     check(p.chill>0,'root snare')
     p.x=ember.x
     G.Tactics.fields(.1,p,st)
     check(p.hp<p.maxHp,'ember burn')
-    G.Tactics.fields(1,p,st)
+    G.Tactics.fields(1.1,p,st)
     check(!st.enemyFields.length,'ember expiry')
     const e=rolled.get('Swift')
     game.active=false
@@ -306,12 +312,12 @@ function fixture() {
       foe(68,-248,-58);foe(67,246,110);foe(70,265,-85);foe(51,-101,161)
     } else {
       const archer=foe(25,-267,-62),charger=foe(13,216,90)
-      archer.special(p,280,.17);archer.wind=.29
-      charger.special(p,225,Math.PI+.32);charger.wind=.48
+      archer.special(p,280,.17);archer.wind=.29/6
+      charger.special(p,225,Math.PI+.32);charger.wind=.48/6
       const elite=foe(68,198,-88)
       Object.assign(elite,{elite:true,affix:'Swift',hp:elite.hp*.69})
       const caller=foe(29,-78,160)
-      caller.special(p,160,0);caller.wind=.46
+      caller.special(p,160,0);caller.wind=.46/6
       foe(34,-277,135);foe(12,-223,150);foe(8,328,18);foe(12,86,-116)
     }
     game.active=false

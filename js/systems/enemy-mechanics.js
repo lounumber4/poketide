@@ -59,7 +59,7 @@ G.EnemyMechanics=(()=>{
     if(!shape) throw Error('Unknown cast '+spec.kind)
     const origin=shape==='target'?p:e
     const a=Math.atan2(p.y-e.y,p.x-e.x)
-    const f={...spec,shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint}
+    const f={...spec,wind:G.Tactics.windup(spec.wind),shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint}
     if(shape==='lane' && spec.length) f.to=offset(e,a,spec.length)
     if(G.Fen.handles(e)) G.Fen.plan(e,p,f)
     if(G.Peaks.handles(e)) G.Peaks.plan(e,p,f)
@@ -293,6 +293,7 @@ G.EnemyMechanics=(()=>{
     if(st.landing || st.echo || G.BossEncounter.dueAt(st,st.boss)-st.time<2) {
       if(e.intent?.partner) e.intent.partner.dead=true
       e.intent=null
+      e.huntDelay=0
       e.submerged=false
       e.combo=null
       if(e.c.mechanics.some(m=>m.tidal) || G.Fen.handles(e) || G.Peaks.handles(e) || G.Forest.handles(e)) e.turn=0
@@ -301,6 +302,7 @@ G.EnemyMechanics=(()=>{
       e.cool=Math.max(e.cool,1.5)
       return false
     }
+    if(e.huntDelay>0) e.huntDelay-=dt
     if(!e.intent) {
       const spec=e.c.mechanics[e.turn??0]
       if(spec.kind==='fuse' || spec.kind==='reanimate') return false
@@ -317,12 +319,15 @@ G.EnemyMechanics=(()=>{
       if(e.cool>0 || e.stun || e.root || d>spec.reach && !e.lit && !e.combo || e.march || e.flank) return false
       if(spec.kind==='plant' && e.banner && !e.banner.dead && !e.banner.retired) return false
       if(G.Fen.handles(e) && !G.Fen.ready(e,spec,st)) return false
-      // Separate the starts of deep hunts. Waiting hunters keep pursuing.
-      if(e.miniBoss && G.EnemyMgr.list.some(o=>!o.dead && o.miniBoss && o.intent?.age<.75)) return false
+      // A short cast can finish before the 750 ms gap between hunters ends.
+      if(e.miniBoss) {
+        if(G.EnemyMgr.list.some(o=>o!==e && !o.dead && o.huntDelay>0)) return false
+        e.huntDelay=.75-dt
+      }
       e.intent=plan(e,p,spec)
-      if(spec.tidal) G.Brine.begin(e,e.intent)
+      if(spec.tidal) G.Brine.begin(e,e.intent,spec.wind)
       if(spec.pattern==='split') G.Solar.pair(e,e.intent)
-      if(spec.brace) G.Solar.shield(e,e.intent.a,spec.wind+.15)
+      if(spec.brace) G.Solar.shield(e,e.intent.a,e.intent.wind+.15)
       e.vx=e.vy=0
       if(e.miniBoss) G.Audio.warning()
     }
@@ -332,8 +337,8 @@ G.EnemyMechanics=(()=>{
     if(f.progress==null) {
       f.age+=dt
       if(f.volcanic && f.origin) G.Peaks.flight(f)
-      if(f.kind==='glass') f.glint=f.wind-f.age<=.22
-      if(f.kind==='leap') G.Brine.leap(e,f)
+      if(f.kind==='glass') f.glint=f.wind-f.age<=G.Tactics.windup(.22)
+      if(f.kind==='leap' && f.wind>0) G.Brine.leap(e,f)
       if(f.fen) G.Fen.windup(e,f)
       if(f.age+1e-9<f.wind) return true
       release(e,p,f,st)
@@ -362,7 +367,7 @@ G.EnemyMechanics=(()=>{
       return {vx:vx-2*dot*nx,vy:vy-2*dot*ny}
     },
     flank({spread,range},p,a,side) {return offset(p,a+side*spread,range)},
-    fuse({wind,r,power},at) {return {kind:'blast',wind,r,power,x:at.x,y:at.y}},
+    fuse({wind,r,power},at) {return {kind:'blast',wind:G.Tactics.windup(wind),r,power,x:at.x,y:at.y}},
     phase({delay,life},age) {return age<delay?'hidden':age<delay+life?'active':'spent'}
   }
 

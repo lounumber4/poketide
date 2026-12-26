@@ -219,8 +219,9 @@ for(const d of [119,124]) {
   const hp=p.hp
   o.update(dt,p)
   assert(!o.solar && st.reflections.length===1)
-  M.fields(st,p,.91);assert.equal(p.hp,hp)
-  M.fields(st,p,.1)
+  close(st.reflections[0].wind,1/6)
+  M.fields(st,p,.15);assert.equal(p.hp,hp)
+  M.fields(st,p,.02)
   assert(p.hp<hp && st.plains.flare)
 }
 {
@@ -325,7 +326,7 @@ console.log('PASS 116–134 guard, links, flares, turns, outriders, breakable st
   const {p,st}=start(4,3)
   const bear=H.spawn(G.getCreature(195),p.x-115,p.y+36,0,3)
   bear.cool=0;bear.arrival=0
-  bear.update(.76,p)
+  bear.update(.76/6,p)
   assert.equal(bear.intent.shape,'annulus')
   const rects=[]
   let vy=0

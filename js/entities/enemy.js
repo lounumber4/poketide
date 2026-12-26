@@ -165,7 +165,7 @@ G.Enemy = class {
         break
       case 'tank': this.shield=2; break
       case 'beamer': G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y,types:this.types}); break
-      case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage,null,1.3,this.types); break
+      case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage,null,G.Tactics.windup(1.3),this.types); break
     }
   }
   update(dt,pl) {

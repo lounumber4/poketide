@@ -60,12 +60,13 @@ G.Brine=(()=>{
     e.y=G.U.lerp(f.from.y,f.y,k)
     f.lift=42*Math.sin(k*Math.PI)
   }
-  function begin(e,f) {
+  function begin(e,f,baseWind) {
     if(f.dive) {
       e.submerged=true
       G.FX.impact.ring(e.x,e.y,6,38,f.tint,.32)
     }
-    if(f.wake) launch(e,f,f.bank,e,f.wind*1.12)
+    // The Reef Pike's projectile keeps its original flight speed.
+    if(f.wake) launch(e,f,f.bank,e,baseWind*1.12)
   }
   function advance(s,dt) {
     if(!s.bounced && s.t>=s.bounceAt) {

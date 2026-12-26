@@ -315,16 +315,20 @@ for(const id of [198,204,209]) {
   step(2)
   assert(!p.chill && pack.every(o=>!o.flank))
 }
-{
-  const {p,s,cast,step}=fight(205),hp=p.hp
-  cast('spore-slam')
-  step(.2)
-  assert(p.hp<hp && p.chill && !p.snag)
+for(const dodge of [false,true]) {
+  const {p,e,s,cast,step}=fight(205),hp=p.hp
+  cast('spore-slam',e,f=>{if(dodge) p.x+=f.r+60})
+  step(.1)
+  if(dodge) assert(p.hp===hp && !p.chill)
+  else assert(p.hp<hp && p.chill && !p.snag)
   const rim=s.fields.find(q=>q.kind==='rim')
+  close(rim.wind,1.12/6)
   assert(!M.covers(rim,p))
-  p.x+=rim.r
-  step(.98)
-  assert(p.snag && rim.hit)
+  // Only the player who dodged the slam can take a second hit this soon.
+  p.x=rim.x+rim.r
+  step(.1)
+  assert.equal(!!p.snag,dodge)
+  assert.equal(!!rim.hit,dodge)
 }
 {
   const {e,p,spawn,cast}=fight(210)
@@ -428,7 +432,7 @@ for(const id of [197,198,199,200,203,205,206,208,211,212,213]) {
   cast('divide')
   const b=spawn(212)
   s.next=0
-  step(1.12,b)
+  step(1.12/6,b)
   assert(b.submerged && s.fields.length && e.bark && a.flank && s.marks.length)
   st.landing={x:p.x,y:p.y,r:110}
   step(dt)
@@ -439,9 +443,10 @@ for(const id of [197,198,199,200,203,205,206,208,211,212,213]) {
   assert(!s.marks.length)
 }
 {
-  const {p,s,spawn,e,cast,st}=fight(207)
+  const {p,s,spawn,e,cast,st,step}=fight(207)
   cast('oak-ring')
   const second=spawn(214),third=spawn(203),ally=spawn(67)
+  step(.6,e) // Finish the gap between hunters even after the first cast ends.
   cast('divide',second)
   assert(ally.flank && s.fields.length===8)
   p.x=4.5*G.Chests.levelSize

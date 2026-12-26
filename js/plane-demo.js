@@ -42,7 +42,7 @@ G.PlaneDemo=(()=>{
     },
     tides:{
       terrain:'Rising tide',tip:'Deep water slows movement and attacks. Recover air on sandbars or rocks.',
-      foe:149,warning:'Currents push or pull. Leave the circle before the Selkie lands.'
+      foe:149,warning:'Currents push or pull. Keep your distance. The Selkie leaps without warning.'
     },
     bog:{
       terrain:'Mire Grasp',tip:'Dodge venomous hands and sidestep the sweep of waking trees.',

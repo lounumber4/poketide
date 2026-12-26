@@ -19,7 +19,13 @@ let chests=[],won,offers=0
 G.UI={
   resume(){game.active=true},
   level(){offers++;G.LevelUp.offer(game.player)[0].apply()},
-  shop(free){assert(free);chests.push(game.st.slain)},
+  shop(free,chest){
+    // Faster attacks can knock the player onto a field chest. Skip it
+    // through the normal path and count only free boss rewards.
+    if(!free) return assert(G.Chests.burn(chest))
+    assert.equal(chest,null)
+    chests.push(game.st.slain)
+  },
   end(win){won=win}
 }
 function start(dex=1,plane=planes[0]){

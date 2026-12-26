@@ -104,10 +104,9 @@ for(const depth of [2,3,6,7,9,10,12]) {
   const pair=[120,200].map(d=>H.spawn(G.getCreature(175),p.x-d,p.y,0,10))
   for(const e of pair) e.cool=0
   for(let n=0;n<44;n++) for(const e of pair) e.update(dt,p)
-  assert(pair[0].intent && !pair[1].intent)
+  assert(!pair[0].intent && pair[0].cool>0 && !pair[1].intent)
   for(let n=0;n<4;n++) for(const e of pair) e.update(dt,p)
-  assert(pair.every(e=>e.intent))
-  assert(pair[0].intent.age-pair[1].intent.age>.7)
+  assert(pair[1].intent && pair[1].intent.age<=4*dt)
 }
 console.log('PASS levels 2–12, 1/2/3 caps, retreat, cadence and scripted/endless/echo blackout')
 
@@ -125,7 +124,8 @@ for(const [i,dex] of pilots.entries()) {
   for(let j=0;j<45;j++) {st.time+=dt;Spawner.update(dt,p,st)}
   assert(dist()<before-50)
   for(let j=0;j<360&&!e.intent;j++) {st.time+=dt;Spawner.update(dt,p,st)}
-  assert(e.intent && e.intent.age<.1 && e.intent.wind>=.9 && e.intent.wind<=1.2)
+  assert(e.intent && e.intent.age<.1)
+  close(e.intent.wind,e.c.mechanics[0].wind/6)
   const shape=e.intent
   p.y+=65
   e.update(.1,p)
@@ -148,7 +148,7 @@ function fight(i,d=135) {
     e.update(dt,p)
     const f=e.intent
     assert.equal(f.kind,kind)
-    assert(f.wind>=.9 && f.wind<=1.2)
+    close(f.wind,e.c.mechanics[e.turn??0].wind/6)
     const a=f.a
     for(let j=1;j<Math.round(f.wind/dt)-1;j++) e.update(dt,p)
     assert(e.intent && e.intent.progress==null && p.hp===hp)

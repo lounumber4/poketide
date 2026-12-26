@@ -120,10 +120,11 @@ for(const d of [156,164]) for(const dodge of [true,false]) {
   }
   kill(e)
   const blast=s.fields.find(f=>f.kind==='blast')
-  step(.85)
+  assert.equal(blast.wind,(d===156?.95:1)/6)
+  step(.85/6)
   assert(blast && blast.age<blast.life && p.hp===p.maxHp)
   if(dodge) p.y+=140
-  step(.2)
+  step(.2/6)
   assert.equal(p.hp===p.maxHp,dodge)
   assert(!s.fields.includes(blast))
 }

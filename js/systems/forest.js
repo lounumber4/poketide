@@ -167,7 +167,7 @@ G.Forest=(()=>{
         G.FX.impact.ring(f.x,f.y,9,r,f.tint,.32,7)
         strike(p,f,e.damage*f.power)
         cloud(e,f,0)
-        field(e,'rim',f,r,delay,.32,.54,{shape:'annulus',width:f.width,root:f.root})
+        field(e,'rim',f,r,G.Tactics.windup(delay),.32,.54,{shape:'annulus',width:f.width,root:f.root})
         break
       case 'oak-ring': case 'divide':
         brace(e,f,plant(e,f,pools,life))

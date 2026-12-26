@@ -36,7 +36,8 @@ G.Fen=(()=>{
     const spec=e.c.mechanics?.[0],kind=spec?.kind
     const fuse=kind==='fuse'?spec:spec?.fuse
     if(fuse) {
-      field(s,e,{...M().hooks.fuse(fuse,e),life:fuse.wind})
+      const blast=M().hooks.fuse(fuse,e)
+      field(s,e,{...blast,life:blast.wind})
       return
     }
     // A nearby sovereign has first claim on a body. Keep on-death

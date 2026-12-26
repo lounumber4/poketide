@@ -123,7 +123,11 @@ for(const c of G.STARTERS) for(const plane of Regions.ALL) {
       if(G.Environment.walls.size && p.x>176) observed.add('wilds')
     }
     if(id==='outer') {
-      if(G.EnemyMgr.list[0].intent) observed.add('foe')
+      const foe=G.EnemyMgr.list[0]
+      if(foe.dex===149) {
+        assert(!foe.intent)
+        if(foe.cool>3 && foe.x===p.x && foe.y===p.y) observed.add('foe')
+      } else if(foe.intent) observed.add('foe')
       if((st.plains?.paths||st.peaks?.vents||st.shoals?.lanes||st.fen?.vents||st.forest?.marks).length)
         observed.add('outer')
     }

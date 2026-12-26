@@ -22,6 +22,7 @@ G.Peaks=(()=>{
       if(i<0 || kind==='print') return
       s.fields.splice(i,1)
     }
+    wind=G.Tactics.windup(wind)
     const z={kind,...at(from),r,wind,life,age:0,next:wind,dmg:e.damage*power,
       types:e.types,owner:e.leader||e,...extra}
     s.fields.push(z)
@@ -136,7 +137,8 @@ G.Peaks=(()=>{
   function ignite(e,delay=0) {
     if(e.dead || e.fuse) return
     const m=e.c.mechanics[0]
-    e.fuse={age:0,wind:m.wind+delay,r:m.r,power:m.power}
+    // Carriers still need their travel time to reach the marked sites.
+    e.fuse={age:0,wind:G.Tactics.windup(m.wind)+delay,r:m.r,power:m.power}
   }
   function spawn(owner,q,bomb=false) {
     if(list().filter(o=>o.carrier && !o.dead).length>=caps.adds) return
@@ -162,7 +164,7 @@ G.Peaks=(()=>{
       return true
     }
     // Commit the last part of the countdown to a stationary, killable body.
-    if(f.wind-f.age<.72) {e.anim.loop('Idle');return true}
+    if(f.wind-f.age<G.Tactics.windup(.72)) {e.anim.loop('Idle');return true}
     if(e.batch) {
       const a=angle(e,e.target),d=dist(e,e.target)
       e.anim.dir=G.Sprites.dirFromAngle(a)

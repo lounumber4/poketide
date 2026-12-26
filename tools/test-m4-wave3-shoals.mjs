@@ -146,7 +146,8 @@ for(const dodge of [false,true]) {
   const {p,e,cast}=fight(141)
   cast('surface',f=>{
     const [orb]=shots.all()
-    shots.update(f.wind-.01,p,enemies.list)
+    close(orb.bounceAt,1.16*1.12)
+    shots.update(1.16-.01,p,enemies.list)
     assert(orb.x>p.x && !orb.bounced && e.submerged)
   })
   assert(e.x===p.x && p.hp<p.maxHp)
@@ -222,14 +223,14 @@ function paired(st,p) {
   close(p.S.armor,.35*armor)
 }
 {
-  const {e,p,cast}=fight(149)
+  const {e,p}=fight(149)
   e.submersion=.5
   close(e.headY(),e.y-e.bodyH*.5)
-  cast('leap',f=>{
-    assert(e.x>f.from.x && e.rise()>0)
-    close(e.headY(),e.y-e.rise()-e.bodyH)
-    assert(e.barY()<e.headY())
-  })
+  e.update(dt,p)
+  assert(!e.intent && p.hp<p.maxHp && e.barY()<e.headY())
+  close(e.cool,3.75)
+  close(p.vx,4*385)
+  close(p.vy,0)
   close(e.headY(),e.y-e.bodyH*.5)
   close(e.x,p.x)
   displacement(p,1)

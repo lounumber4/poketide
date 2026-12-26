@@ -178,7 +178,10 @@ G.Combat = (() => {
     spell.t=m.cd
     if(!pl.anim.busy()) pl.anim.play('Attack')
   }
-  function danger(x,y,r,dmg,origin) {fields.push({x,y,r,dmg,origin,wind:.85,life:.85,age:0})}
+  function danger(x,y,r,dmg,origin) {
+    const wind=G.Tactics.windup(.85)
+    fields.push({x,y,r,dmg,origin,wind,life:wind,age:0})
+  }
   function tickFields(pl,dt,attackDt) {
     for(let i=fields.length-1;i>=0;i--){
       const f=fields[i],m=f.m

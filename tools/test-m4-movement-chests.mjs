@@ -78,26 +78,26 @@ function scenarios() {
     pl=start()
     const enemy=dex=>new G.Enemy(G.getCreature(dex),145,0,G.Enemies.TIERS[2])
     enemy(21).special(pl,145,Math.PI)
-    check(hazards.zones.some(z=>z.x===pl.x && z.y===pl.y && z.wind>1),'zoner aim')
+    check(hazards.zones.some(z=>z.x===pl.x && z.y===pl.y && close(z.wind,1.3/6)),'zoner aim')
     for(const dex of [7,15]) {
       const e=enemy(dex)
       e.special(pl,145,Math.PI)
-      check(e.wind>0 && e.charge[0]<0,'dash warning')
+      check(close(e.wind,.82/6) && e.charge[0]<0,'dash warning')
     }
     for(const dex of [25,16]) {
       G.Projectiles.clear()
       const e=enemy(dex)
       e.cool=0
       e.update(1/60,pl)
-      check(e.wind>=.6 && !G.Projectiles.all().length,'aim before volley')
-      for(let i=0;i<45;i++) e.update(1/60,pl)
+      check(close(e.wind,.74/6-1/60) && !G.Projectiles.all().length,'aim before volley')
+      for(let i=0;i<7;i++) e.update(1/60,pl)
       check(e.cool>=1.5 && e.cool<=3.2 && G.Projectiles.all().some(p=>p.vx<0 && close(p.vy,0)),'aimed volley')
     }
     pl=start()
     enemy(4).special(pl,145,Math.PI)
-    frames(42)
+    frames(8)
     check(pl.hp===pl.maxHp,'beam fired before warning')
-    frames(15)
+    frames(1)
     check(pl.hp<pl.maxHp,'beam missed stationary player')
 
     check(step===2500,'units per depth')

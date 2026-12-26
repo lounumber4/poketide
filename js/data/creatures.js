@@ -28484,11 +28484,11 @@ G.Creatures = [
         "kind": "leap",
         "reach": 215,
         "r": 64,
-        "wind": 1.1,
+        "wind": 0,
         "recover": 3.75,
         "tidal": true,
         "power": 0.71,
-        "force": 385
+        "force": 1540
       }
     ],
     "art": {
