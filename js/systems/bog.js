@@ -18,7 +18,7 @@ G.Bog=(()=>{
       for(let i=0;i<ring;i++) {
         const d=[0,174,-174][i]
         s.vents.push({x:p.x+d*Math.cos(a),y:p.y+d*Math.sin(a),age:0,r:43+ring*5,
-          ring,key:'b',planeHazard:true,wind:1.4+i*.26,life:[0,.75,2.3,2.9][ring],next:0})
+          ring,key:'b',planeHazard:true,sourceName:'Mire vent',wind:1.4+i*.26,life:[0,.75,2.3,2.9][ring],next:0})
       }
       s.next=period[ring]
       G.Audio.warning()

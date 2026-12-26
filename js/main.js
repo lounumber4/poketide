@@ -216,7 +216,10 @@ G.UI = (() => {
     const actions=element('div',p,null,'menu-actions')
     const modes=element('div',actions,null,'play-modes')
     button(modes,'Begin a run',pick,'play','primary')
-    icon(button(modes,'Bestiary',()=>arenaUI.picker(),'bestiary'),'best')
+    const practice=button(modes,null,()=>arenaUI.picker(),'bestiary')
+    icon(practice,'best')
+    const label=element('span',practice,'Bestiary')
+    element('span',label,'1v1 Practice','practice-hint')
     const nav=element('nav',actions)
     const {leaderboards,mastery}=records
     for(const [id,fn] of Object.entries({best,summon,sanctum,missions,leaderboards,mastery,settings})){
@@ -279,6 +282,7 @@ G.UI = (() => {
     grid.setAttribute('aria-label','Champions')
     const detail=element('div',p,null,'profile')
     detail.setAttribute('aria-live','polite')
+    element('p',p,G.L('hint'),'pick-hint')
     const choose=button(p,'Choose plane',()=>planes(selected.dex),'choose-champion','primary')
     const cards=G.STARTERS.map(c=>{
       const mana=color(c.colors[0])
@@ -322,7 +326,6 @@ G.UI = (() => {
       choose.setAttribute('aria-label','Choose plane for '+c.name)
     }
     select(selected)
-    element('p',p,G.L('hint'),'pick-hint')
   }
   function planes(id) {
     const p=page('planes',G.L('plane'),()=>pick(G.STARTERS.find(c=>c.dex===id)))
@@ -972,8 +975,17 @@ G.UI = (() => {
     const n=b.parentNode.childElementCount
     if(n<=9) element('kbd',b,n)
   }
+  function dismissTips() {
+    if(screen!=='run' || !game.active) return false
+    const action=$('#got-it')
+    if(!action) return false
+    action.click()
+    return true
+  }
   window.addEventListener('keydown',e=>{
     if(screen==='demo') return demoUI.keydown(e)
+    if(!e.repeat && (e.code==='Space' || e.key===' ' || e.key==='Enter') &&
+       !e.ctrlKey && !e.altKey && !e.metaKey && dismissTips()) return e.preventDefault()
     if(game.st?.arena) {
       if(e.code==='KeyP' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
         e.preventDefault()
@@ -1199,6 +1211,7 @@ G.UI = (() => {
   function escape() {
     if(screen==='demo') return demoUI.skip()
     if(screen==='relics') return $('#cancel-sacrifice')?.click()
+    if(dismissTips()) return
     if(game.active && G.Wilderness.cancel()) return
     if(game.active) pause()
     else if(screen==='paused' || screen==='arena-pause') resume()

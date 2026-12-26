@@ -85,6 +85,9 @@ export async function challenge(batch) {
         g.draw()
         for(let j=0;j<180 && g.active;j++) g.frameStep(1/60,[0,0])
         $('.relics section > button').click()
+        // The eastward run can end on a random paid chest. Keep it from
+        // reopening the relic picker between the boss reward and the tap.
+        p.gold=0
         g.frameStep(1/60,[0,0])
         g.draw()
         $('#boss-item').click()

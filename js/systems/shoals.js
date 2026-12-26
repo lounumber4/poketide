@@ -61,7 +61,7 @@ G.Shoals=(()=>{
       const mid={x:p.x-dy*side,y:p.y+dx*side}
       const pull=(s.turn+i)%2===0
       s.lanes.push({x:mid.x-span*dx,y:mid.y-span*dy,to:{x:mid.x+span*dx,y:mid.y+span*dy},
-        r,a,span,dx,dy,pull,key:'u',planeHazard:true,age:0,wind:1.35+i*.22,life:pull?2.1:1.45})
+        r,a,span,dx,dy,pull,key:'u',planeHazard:true,sourceName:'Riptide',age:0,wind:1.35+i*.22,life:pull?2.1:1.45})
     }
     G.Audio.warning()
   }

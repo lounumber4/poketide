@@ -457,12 +457,14 @@
   }
   register('between-suns',{
     wipe:true,layout:d=>[at(d.anchor,up,70)],preview:moons,
+    // The left pad saves the left moon. Otherwise the right one survives.
+    sacrifice:d=>dist(d.p,d.moons[0])<=44?1:0,
     enter(d) {
       d.cage=d.fence
       E.contain(d.p)
       E.wipe()
       impact(d)
-      const lost=d.moons.splice(dist(d.p,d.moons[0])<=44?1:0,1)[0]
+      const lost=d.moons.splice(d.plan.sacrifice(d),1)[0]
       d.void={...lost,until:d.clock+4}
       ring(lost,50,'#ff5269')
     },

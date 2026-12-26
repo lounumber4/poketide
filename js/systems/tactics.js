@@ -22,7 +22,7 @@ G.Tactics=(()=>{
         if(fields.length>=7 || G.Game.st.landing) break
         const at=snare?p:e
         const wind=windup(snare?.94:.48)
-        fields.push({x:at.x,y:at.y,types:e.types,snare,r:snare?58:22,age:0,wind,
+        fields.push({x:at.x,y:at.y,types:e.types,sourceName:e.c.name,snare,r:snare?58:22,age:0,wind,
           life:wind+(snare?.18:1.27),dmg:e.damage*.55})
         break
       }

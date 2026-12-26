@@ -29,10 +29,10 @@ G.Hazards = (() => {
     d.p.sandTime=0
     resetAnchor(d.p)
   }
-  function zone(pl,x,y,r,dmg,key,wind=1.3,types) {
+  function zone(pl,x,y,r,dmg,key,wind=1.3,types,sourceName) {
     const d=G.Game.st.encounter
     if(d && G.U.dist(x,y,d.anchor.x,d.anchor.y)<=d.radius+r) return
-    zones.push({x,y,r,dmg,key,wind,types,age:0,theme:themes[key]||hostile,planeHazard:!!key,
+    zones.push({x,y,r,dmg,key,wind,types,sourceName,age:0,theme:themes[key]||hostile,planeHazard:!!key,
       entered:G.U.dist2(x,y,pl.x,pl.y)<=r*r})
     G.Audio.warning()
   }

@@ -52,6 +52,14 @@ async function test({send,evaluate:ev,wait,origin}) {
       const overflow=await ev(`document.fonts.ready.then(()=>[...document.querySelectorAll("main,#hud,#hud > *,.boss-title,dialog[open]")]
         .filter(e=>e.scrollWidth>e.clientWidth).map(e=>[e.id||e.className,e.scrollWidth,e.clientWidth]))`)
       assert.deepEqual(overflow,[],name+' overflow at '+width+'x'+height+': '+JSON.stringify(overflow))
+      if(name==='auth' && width===390) assert(await ev(`(()=>{
+        const top=()=>document.querySelector('.auth-tabs').getBoundingClientRect().top
+        const before=top()
+        document.querySelector('#auth-tab-register').click()
+        const after=top()
+        document.querySelector('#auth-tab-login').click()
+        return before===after && top()===before
+      })()`),'mobile auth tabs shifted')
       if(name==='relics') assert(await ev('document.querySelector("main").scrollHeight<=innerHeight'),
         'relic picker too tall at '+width+'x'+height)
       if(name==='run') assert(await ev(`(()=>{
@@ -151,6 +159,34 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert(await ev('!document.querySelector(".menu .progress, .menu .balance")'))
   await shot('menu')
   await fit()
+  current='practice opponent'
+  assert(await ev(`(()=>{
+    const $=s=>document.querySelector(s)
+    if(!$('#bestiary').textContent.includes('1v1 Practice')) return false
+    $('#bestiary').click()
+    $('[data-plane=wilds]').click()
+    const tab=name=>[...document.querySelectorAll('.arena-roster .arena-tabs button')].find(b=>b.textContent===name).click()
+    tab('Bosses')
+    for(const plane of ['wilds','peaks']) {
+      $('[data-plane='+plane+']').click()
+      const card=$('.arena-list button')
+      if(card.ariaPressed!=='true' || !G.getCreature(+card.dataset.monster).boss ||
+         !$('.arena-summary').textContent.includes(card.querySelector('b').textContent)) return false
+    }
+    const id=+$('.arena-list button').dataset.monster
+    $('#enter-arena').click()
+    if(G.Game.st.arena.target.dex!==id) return false
+    G.UI.pause()
+    if($('#resume').textContent!=='Resume') return false
+    tab('Wandering')
+    $('[data-monster="231"]').click()
+    if($('#resume').textContent!=='Start duel') return false
+    $('#resume').click()
+    const ok=G.Game.st.arena.target.dex===231
+    G.UI.menu()
+    return ok
+  })()`))
+  console.log('PASS practice | visible selection, plane changes, footer, arena target and fresh duel')
   current='attribution'
   await click('#credits')
   await until('document.querySelector("dialog").open')
@@ -253,6 +289,10 @@ async function test({send,evaluate:ev,wait,origin}) {
     const dex=await ev('G.STARTERS['+index+'].dex')
     assert.deepEqual(await ev('[...document.querySelectorAll(".pick [data-dex]")].map(b=>G.getCreature(+b.dataset.dex).colors.join(""))'),colors)
     await click('[data-dex="'+dex+'"]')
+    assert(await ev(`['.pick-hint','#choose-champion'].every(s=>{
+      const r=document.querySelector(s).getBoundingClientRect()
+      return r.top>=0 && r.bottom<=innerHeight
+    })`),'controls or Choose plane below the fold')
     await click('#choose-champion')
     await screen('planes')
     await until('[...document.images].every(i=>i.naturalWidth===720)')
@@ -267,12 +307,26 @@ async function test({send,evaluate:ev,wait,origin}) {
     await click('#demo-skip')
     await screen('run')
     assert.deepEqual(await ev('mixerLevels()'),[75,45])
+    assert(await ev(`(()=>{
+      const g=G.Game,p=g.player
+      for(let i=0;i<1200;i++) g.frameStep(1/60,[0,0])
+      return document.querySelector('#got-it') && g.st.time===0 && p.hp===p.maxHp &&
+        !G.EnemyMgr.list.length && !G.Hazards.zones.length && !G.Hazards.campTime
+    })()`),'combat advanced behind tips')
+    if(index===1) await click('#got-it')
+    if(index>=2) {
+      const code=['Space','Enter','Escape'][index-2]
+      for(const type of ['keyDown','keyUp'])
+        await send('Input.dispatchKeyEvent',{type,code,key:code==='Space'?' ':code})
+    }
+    if(index) await until('G.Game.st.time>0 && !document.querySelector("#got-it")')
     const [name,actual]=await ev('[G.Game.player.creature.name,G.Game.player.creature.colors[0]]')
     assert.equal(actual,id)
     assert.equal(name,['Sylvara Thornwarden','Rhogar Ashenmaw','Vhalrik, the Pale Sovereign','Kaelis Dawnmane','Ilyrien Starweaver'][index])
     await key('ArrowRight',true)
     await until('G.Game.player.x>2 && !G.Game.player.anim.lastFlip')
     await key('ArrowRight',false)
+    assert(await ev('!document.querySelector("#got-it")'))
     const x=await ev('G.Game.player.x')
     await key('ArrowLeft',true)
     await until('G.Game.player.x<'+(x-3)+' && G.Game.player.anim.lastFlip && G.Game.player.anim.dir===6')
@@ -336,6 +390,7 @@ async function test({send,evaluate:ev,wait,origin}) {
     await until('G.Game.st.time>.15 && G.EnemyMgr.list.length>0')
     await shot('plane-'+i)
     await ev('G.Game.surrender()')
+    assert.equal(await ev('document.querySelector(".end h2").textContent'),'Surrendered')
     await click('#home')
   }
   await ev('G.Game.start(G.FIRST_PARTNER[0],G.Regions.ALL[0]); G.Game.st.spawn=30; G.Game.player.gold=50; G.Game.grantLevels(7)')

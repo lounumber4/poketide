@@ -55,7 +55,7 @@ G.PeaksArt=(()=>{
     path(c,Array.from({length:10},(_,i)=>at(q,up+pi*i/5,i%2?7:16)))
     c.closePath();fill(c,white,gold,1.5)
   }
-  function seam(c,d) {
+  function seam(c,d,hotCount) {
     const o=d.anchor,col=d.cold?mint:ice
     c.save();c.translate(o.x,o.y)
     const g=c.createLinearGradient(-35,0,35,0)
@@ -65,7 +65,20 @@ G.PeaksArt=(()=>{
       c.setLineDash([12,9])
       stroke(c,{x:i*35,y:-166},{x:i*35,y:166},col,3)
       c.setLineDash([])
-      for(const y of [-108,100]) chevron(c,{x:i*20,y},i<0?0:pi,col,9)
+      if(!d.cold) for(const y of [-108,100]) chevron(c,{x:i*20,y},i<0?0:pi,col,9)
+    }
+    // Cut the guide at every threatened capsule, including the runner's
+    // radius used by Combat.segment. Cooling never grants immunity here.
+    if(hotCount) {
+      c.beginPath();c.rect(-39,-166,78,332);c.clip()
+      c.translate(-o.x,-o.y)
+      c.strokeStyle=ink
+      for(let i=0;i<hotCount;i++) {
+        const l=d.fuses[i]
+        path(c,[l.from,l.to])
+        c.lineWidth=l.width+2*d.p.r
+        c.stroke()
+      }
     }
     c.restore()
   }
@@ -88,25 +101,28 @@ G.PeaksArt=(()=>{
         edge(c,gold,5)
       }
     }
-    if(['enter','split','ready','fuse','burn','eggs'].includes(s)) seam(c,d)
+    const hotCount=d.plan.hotCount(d)
+    if(['enter','split','ready','fuse','burn','eggs'].includes(s)) seam(c,d,hotCount)
     if(s==='enter') disk(c,o,62,gold,d.k)
     if(s==='eggs'&&!d.cold) for(const b of d.bodies) blast(c,b,76,d.k)
     if(['fuse','burn','eggs'].includes(s)) {
       const f=d.fuses
-      for(const [i,l] of f.entries()) {
-        const cold=d.cold&&(s==='eggs'||i>=Math.floor(f.length/2))
+      // Draw live segments last where the path doubles back on itself.
+      for(let i=f.length-1;i>=0;i--) {
+        const l=f[i],cold=i>=hotCount
         const lit=d.ignited&&i<Math.ceil(d.k*3*f.length)
-        stroke(c,l.from,l.to,cold?'#157677':lit?'#ff5630':'#a42a45',l.width)
+        stroke(c,l.from,l.to,cold?iron:lit?'#ff5630':'#a42a45',l.width)
         c.setLineDash([6,10])
-        stroke(c,l.from,l.to,cold?mint:lit?white:gold,5)
+        stroke(c,l.from,l.to,cold?'#b1a5bf':lit?white:gold,5)
         c.setLineDash([])
         if(s==='eggs'&&!cold) coin(c,mix(l.from,l.to,d.k),6,white,hot)
       }
-      if(s!=='eggs') disk(c,d.end,26,d.cold?mint:red,s==='burn'?1:d.k)
+      if(s!=='eggs') disk(c,d.end,26,d.cold?gold:red,s==='burn'?1:d.k)
     }
     if(s==='relay'||s==='dash') {
       arrowLane(c,d.dive,s==='dash'?1:d.k)
-      if(d.cold) glow(c,d.end,24)
+      coin(c,d.end,21,'#8f1832',red,4)
+      for(const i of sides) stroke(c,at(d.end,i*pi/4,-13),at(d.end,i*pi/4,13),white,5)
     }
   }
   function paw(c,q,a,col) {

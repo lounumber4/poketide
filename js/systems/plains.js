@@ -8,7 +8,7 @@ G.Plains=(()=>{
     const sky=st.plains
     if(!sky?.ring || st.landing || st.encounter || sky.paths.length>=2) return
     const count=mason?4:2+sky.ring*2
-    const path={age:0,mason,segments:[],planeHazard:true,key:'W',x:p.x,y:p.y}
+    const path={age:0,mason,segments:[],planeHazard:true,key:'W',sourceName:'Ground fissure',x:p.x,y:p.y}
     const point=i=>{
       const along=(i-count/2)*43,side=i%2?8:-8
       return {x:p.x+along*Math.cos(a)-side*Math.sin(a),y:p.y+along*Math.sin(a)+side*Math.cos(a)}

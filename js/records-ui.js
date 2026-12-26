@@ -129,7 +129,8 @@ G.RecordsUI = ({element,button,page,color,portrait,menu}) => {
   }
   function end(_win,reward) {
     const {st,player:p}=G.Game
-    const panel=page('end','Your champion has fallen',null)
+    const panel=page('end',st.surrendered?'Surrendered':'Your champion has fallen',null)
+    if(!st.surrendered && p.lastDamageSource) element('small',panel,'Defeated by '+p.lastDamageSource)
     const row=G.Records.summary(st,p)
     portrait(panel,p.creature)
     element('strong',panel,p.creature.name+' · '+st.plane.name)

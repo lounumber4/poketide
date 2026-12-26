@@ -197,12 +197,24 @@ G.PlainsArt=(()=>{
       arrow(c,at(p,a,70),at(q,a+tau/2,68))
     }
   }
+  const signals=new WeakMap()
+  function signalOpacity(d,clearance) {
+    // Switch early, with a little hysteresis so the cue stays put at the edge.
+    const last=signals.get(d)
+    const high=clearance>(last?.high?30:48)
+    const step=last?Math.max(0,d.clock-last.time)*9:1
+    const alpha=clearance<=0?0:!last||G.Settings.get('reduceMotion')?Number(high):
+      G.U.clamp(last.alpha+(high?step:-step),0,1)
+    signals.set(d,{time:d.clock,alpha,high})
+    return alpha
+  }
   function signal(c,d,s) {
     const p=at(d.p,-tau/4,30),stop=s==='stop',col=stop?red:mint
     disk(c,p,62,col)
     disk(c,p,54,!stop&&d.remaining<.3?gold:white,1-d.k)
-    if(!stop) return
-    c.save();c.translate(p.x,p.y-100)
+  }
+  function stopHand(c,x) {
+    c.save();c.translate(x,0)
     c.beginPath()
     for(let i=0;i<8;i++) {
       const a=(i+.5)*tau/8
@@ -306,15 +318,27 @@ G.PlainsArt=(()=>{
     }
     c.restore()
     if(!s.call && s.name!=='keys') return
-    c.save();c.resetTransform()
     const scale=Math.min(w/490,h/560,h>w?1.4:1.16)
-    const top=d.st.arena ? .23 : h>w ? .293 : .234
-    c.translate(w/2,h*top)
+    const top=h*(d.st.arena ? .23 : h>w ? .293 : .234)
+    // Crossfade between clear bands instead of sliding through the runner.
+    // The signal ring extends 92 units above the feet, the card 35 below.
+    const light=s.name==='green'||s.name==='stop'
+    const clearance=p.y-y-top-35*scale-100
+    const high=light?signalOpacity(d,clearance):1
+    if(high>0) cue(c,d,w/2,top,scale,high)
+    if(high<1) cue(c,d,w/2,h*(d.st.arena&&innerHeight>520?.785:.75),scale,1-high)
+  }
+  function cue(c,d,x,y,scale,opacity) {
+    const s=d.stage
+    c.save();c.resetTransform()
+    c.globalAlpha=opacity
+    c.translate(x,y)
     c.scale(scale,scale)
     c.font='900 25px Nunito, sans-serif'
     c.textBaseline='middle';c.textAlign='center'
     const size=s.call?Math.max(158,c.measureText(s.call).width+100):88
     const col=s.name==='stop'?red:s.name==='green'?mint:gold
+    if(s.name==='stop') stopHand(c,-size/2-39)
     c.beginPath();c.roundRect(-size/2,-24,size,48,11)
     c.fillStyle='#100b20f5';c.fill();edge(c,col,2)
     if(s.call) {c.fillStyle=col;c.fillText(s.call,-30,-2)}

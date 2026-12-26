@@ -19,7 +19,7 @@ G.Caldera=(()=>{
     if(normal==null) {s.next=.75;return}
     const a=normal-tau/4
     const mark=(kind,o,r,delay,life,to)=>s.vents.push({...o,kind,ring,r,to,age:0,wind:1.4+delay,
-      life,planeHazard:true,key:'r'})
+      life,planeHazard:true,key:'r',sourceName:kind==='vent'?'Lava vent':'Lava fissure'})
     if(ring===1) mark('vent',{x:p.x,y:p.y},48,0,.84)
     else if(ring===2) {
       const left=offset(p,a,-108),right=offset(p,a,108)

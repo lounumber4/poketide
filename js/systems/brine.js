@@ -50,7 +50,7 @@ G.Brine=(()=>{
     const d=dist(e,bank),a=aim(e,bank),speed=flight?d/flight:f.speed
     const b=aim(bank,back),nx=Math.cos(a)-Math.cos(b),ny=Math.sin(a)-Math.sin(b)
     const len=Math.hypot(nx,ny)||1
-    G.Projectiles.spawn({...copy(e),brine:true,friendly:false,types:e.types,bank,nx:nx/len,ny:ny/len,
+    G.Projectiles.spawn({...copy(e),brine:true,friendly:false,types:e.types,sourceName:e.c.name,bank,nx:nx/len,ny:ny/len,
       vx:Math.cos(a)*speed,vy:Math.sin(a)*speed,bounceAt:d/(speed||1),lob:f.lob,
       strip:f.strip,life:d/(speed||1)+(f.kind==='bell'?d/speed:1.42),r:9,dmg:e.damage*(f.orbPower??f.power)})
   }
@@ -123,7 +123,7 @@ G.Brine=(()=>{
       case 'trench':
       case 'surge':
         G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,f.tint,2*f.r)
-        if(f.trench) zone(st,{...f.trench,kind:'trench',types:e.types,tint:f.tint,life:1.55,power:.38,interval:2},e.damage)
+        if(f.trench) zone(st,{...f.trench,kind:'trench',types:e.types,sourceName:e.c.name,tint:f.tint,life:1.55,power:.38,interval:2},e.damage)
         if(covers(f,p) && damage() && !G.BossItems.is(p,'keel')) push(p,f.a,f.force)
         if(f.dive) Object.assign(e,point(f,f.a,f.length*.42))
         return

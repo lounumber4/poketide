@@ -2,7 +2,7 @@
 // coral hatching hurts, mint double rims invite movement, gold counts down.
 G.WanderingArt=(()=>{
   const {at,angle,dist,mix}=G.Encounters
-  const {edge,disk,glow,lane,chevron,arrow}=G.PlainsArt
+  const {edge,disk,glow,lane,chevron,arrow,badge}=G.PlainsArt
   const pi=Math.PI,tau=2*pi,up=-pi/2,sides=[-1,1],zero={x:0,y:0}
   const ink='#100d2c',indigo='#33255e',lilac='#c2aeff',gold='#ffce66',ice='#8bddff'
   const mint='#67ffdb',white='#fffbe5',red='#ff455a',green='#0c514f'
@@ -325,9 +325,26 @@ G.WanderingArt=(()=>{
       dot(c,q,16,col)
       dot(c,at(q,-.8,7),14,ink)
       star(c,at(q,-.5,5),6,white)
-      const doomed=s==='enter'?i===(dist(d.p,d.moons[0])<=44?1:0):s==='eclipse'&&q===d.lost
+      const doomed=s==='enter'?i===d.plan.sacrifice(d):s==='eclipse'&&q===d.lost
       if(doomed) {
         for(let n=-1;n<=1;n++) stroke(c,at(q,.7,n*9-1),at(at(q,.7,n*9),.7+pi/2,18),red,3)
+      }
+    }
+    if(s==='enter') {
+      const [left,right]=d.moons
+      badge(c,'−1 moon (right)',left.x-10,left.y+78,white)
+      badge(c,'−1 moon (left)',right.x+10,right.y+78,white)
+    } else if(d.void && d.void.until-d.clock>2.5) {
+      const kept=d.moons[0]
+      badge(c,'Saved',kept.x,kept.y+68,mint)
+      badge(c,'−25% speed',d.void.x,d.void.y+68,white)
+    } else if(s==='deposit' || (s==='eclipse' && d.saved)) {
+      for(const q of d.moons) {
+        // Stay tangent to the radial shadow and away from the other label.
+        const other=q===d.moons[0]?d.moons[1]:d.moons[0]
+        const label=Math.abs(q.x-d.anchor.x)<1?at(q,0,q.x<other.x?-90:90):
+          at(q,angle(d.anchor,q)+(q.x<d.anchor.x?-1:1)*pi/2,90)
+        badge(c,q===d.lost?'Lost':d.saved?'Saved':'Save',label.x,label.y,q===d.lost?white:mint)
       }
     }
     if(s==='return'||s==='outward') star(c,d.lost,19,mint)

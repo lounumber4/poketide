@@ -94,7 +94,7 @@
       },k=>{
         snuff(d)
         const n=d.fuses.length
-        const lit=Math.min(n,Math.ceil(k*3*n),d.cold?Math.floor(n/2):n)
+        const lit=Math.min(d.plan.hotCount(d),Math.ceil(k*3*n))
         if(!d.scorched&&d.fuses.some((l,i)=>i<lit&&on(d.p,l))) {
           d.scorched=true
           d.hit()
@@ -119,6 +119,11 @@
     },()=>snuff(d),2)
   }
   register('solar-forge',{
+    // Cooling cancels the eggs or the back half of the wick, never the dive.
+    hotCount(d) {
+      if(!d.cold) return d.fuses?.length??0
+      return d.stage.name==='eggs'?0:Math.floor(d.fuses.length/2)
+    },
     layout:d=>sides.map(i=>({x:d.anchor.x+116*i,y:d.anchor.y-50})),
     enter(d) {
       nest(d)

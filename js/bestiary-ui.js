@@ -40,19 +40,23 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     }
     return bar
   }
-  function roster(panel,groups,selected,choose) {
+  const groupFor=(groups,c)=>Object.keys(groups).find(name=>groups[name].includes(c))
+  function roster(panel,groups,selected,choose,category=groupFor(groups,selected)) {
     panel.replaceChildren()
     const categories=Object.keys(groups)
-    const category=categories.find(name=>groups[name].includes(selected))
     tabs(panel,categories,category,show)
     const list=div(panel,'arena-list')
     function show(name) {
       list.replaceChildren()
+      if(!groups[name].includes(selected)) {
+        selected=groups[name][0]
+        choose(selected,name)
+      }
       for(const c of groups[name]) {
         const b=button(list,null,()=>{
           for(const card of list.children) pressed(card,card===b)
           selected=c
-          choose(c)
+          choose(c,name)
         })
         b.dataset.monster=c.dex
         pressed(b,c===selected)
@@ -70,7 +74,7 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     }
     show(category)
   }
-  function picker(plane=G.Regions.ALL[0],hero=G.STARTERS[0]) {
+  function picker(plane=G.Regions.ALL[0],hero=G.STARTERS[0],monster) {
     game.leavePractice()
     hud.replaceChildren()
     const panel=page('arena-picker','Bestiary')
@@ -86,7 +90,7 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     const ledger=div(panel,'arena-roster')
     const footer=el('footer',panel)
     const summary=div(footer,'arena-summary')
-    let monster
+    let category
     function describe() {
       summary.replaceChildren()
       el('b',summary,short(hero)+'  vs  '+monster.name)
@@ -98,9 +102,12 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
       ink(panel,r.color)
       for(const card of maps.children) pressed(card,card.dataset.plane===r.id)
       const groups=B.roster(r)
-      monster=groups.Regulars[0]
-      roster(ledger,groups,monster,c=>{monster=c;describe()})
-      describe()
+      category??=groupFor(groups,monster)??'Regulars'
+      roster(ledger,groups,monster,(c,name)=>{
+        monster=c
+        category=name
+        describe()
+      },category)
     }
     for(const r of G.Regions.ALL) {
       const b=button(maps,null,()=>selectPlane(r))
@@ -125,6 +132,7 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
       el('strong',text,short(c))
       el('span',text,c.archetype)
     }
+    if(monster) describe()
     selectPlane(plane)
   }
   function buildPanel(panel,a) {
@@ -225,9 +233,9 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     const title=div(header,'arena-info')
     el('strong',title,'Practice paused')
     el('span',title,a.plane.name)
-    button(header,'Change plane',()=>picker(a.plane,a.hero),'change-plane')
+    button(header,'Change plane',()=>picker(a.plane,a.hero,a.monster),'change-plane')
     button(header,'Main menu',menu,'arena-menu')
-    button(header,'Resume',resume,'resume','primary')
+    const start=button(header,'Resume',resume,'resume','primary')
     tabs(panel,['Monsters','Champion'], 'Monsters',label=>{panel.dataset.view=label})
     panel.dataset.view='Monsters'
     const left=div(panel,'arena-library')
@@ -235,6 +243,7 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     ink(right,a.hero.colors[0])
     const selected=div(left,'arena-hero')
     const ledger=div(left,'arena-roster')
+    const note=div(left,'arena-note','Changing opponents resets your streak.')
     function describe() {
       selected.replaceChildren()
       portrait(selected,a.monster)
@@ -247,9 +256,10 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
       a.monster=c
       a.streak=0
       game.restartDuel()
+      start.textContent='Start duel'
+      note.textContent='Press Start duel or Esc to fight '+c.name+'.'
       describe()
     })
-    div(left,'arena-note','Pick a monster to start a fresh duel at +0% strength.')
     buildPanel(right,a)
   }
   let ui

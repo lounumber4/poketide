@@ -101,10 +101,12 @@ G.RunUI = ({element,button,hud}) => {
       element('b',notice,text)
       return
     }
-    button(notice,cross?'Dismiss':'Got it',()=>{
+    const footer=tips?element('footer',notice,'Paused · Move or confirm to start'):notice
+    const action=button(footer,cross?'Dismiss':'Got it',()=>{
       st.crossingUntil=st.tipsUntil=0
       coach(st)
     },cross?'dismiss-crossing':'got-it')
+    if(tips) action.setAttribute('aria-keyshortcuts','Space Enter Escape')
   }
   function puzzle(st) {
     const q=st.puzzle

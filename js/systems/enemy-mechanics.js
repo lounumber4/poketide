@@ -59,7 +59,7 @@ G.EnemyMechanics=(()=>{
     if(!shape) throw Error('Unknown cast '+spec.kind)
     const origin=shape==='target'?p:e
     const a=Math.atan2(p.y-e.y,p.x-e.x)
-    const f={...spec,wind:G.Tactics.windup(spec.wind),shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint}
+    const f={...spec,wind:G.Tactics.windup(spec.wind),shape,a,x:origin.x,y:origin.y,age:0,types:e.types,tint:e.c.tint,sourceName:e.c.name}
     if(shape==='lane' && spec.length) f.to=offset(e,a,spec.length)
     if(G.Fen.handles(e)) G.Fen.plan(e,p,f)
     if(G.Peaks.handles(e)) G.Peaks.plan(e,p,f)
@@ -183,7 +183,7 @@ G.EnemyMechanics=(()=>{
       case 'charge':
         f.progress=0
         if(f.trail) f.crack=zone(st,{...f.trail,x:e.x,y:e.y,to:{x:e.x,y:e.y},
-          types:e.types,tint:f.tint},e.damage)
+          types:e.types,tint:f.tint,sourceName:e.c.name},e.damage)
         return
       case 'thrust':
         G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,f.tint,2*f.r)

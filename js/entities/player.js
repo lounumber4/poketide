@@ -171,6 +171,9 @@ G.Player = class {
     if(origin?.boss && !origin.ascended) loss=Math.min(loss,this.maxHp*.62)
     loss=Math.min(loss,cap)
     this.hp-=loss
+    // Record only landed hits. An unidentified hit clears the previous name.
+    if(loss>0) this.lastDamageSource=origin?.c?.name ?? origin?.source?.c?.name ??
+      origin?.owner?.c?.name ?? origin?.sourceName ?? origin?.theme?.name ?? origin?.name
     G.FX.damage(this,loss)
     this.invuln=.55*(source?G.DevMode.values.contactGrace:1)+this.S.ward
     this.hitFlash=.12

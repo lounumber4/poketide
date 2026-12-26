@@ -108,6 +108,7 @@ G.Game = (() => {
   }
   function surrender() {
     if(!st || st.demo || st.over) return
+    st.surrendered=true
     pl.hp=0
     finish()
   }
@@ -352,6 +353,12 @@ G.Game = (() => {
   // simulation delta, including movement, cooldowns and the landing timer.
   function frameStep(dt,axis) {
     if(!active || G.DevMode.paused) return
+    // Keep drawing the opening HUD and reading input, without advancing
+    // any combat clocks. The first movement also counts as acknowledgement.
+    if(st.time<st.tipsUntil) {
+      if(!axis[0] && !axis[1]) return
+      st.tipsUntil=0
+    }
     if(st.impact>0) {
       const hold=Math.min(dt,st.impact)
       st.impact-=hold

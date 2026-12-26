@@ -80,7 +80,7 @@ G.Solar=(()=>{
     const r=mirror.c.mechanics[0].redirect
     const flashes=st.reflections??=[]
     if(flashes.length<3) flashes.push({x:o.x,y:o.y,r,shape:'circle',age:0,wind:G.Tactics.windup(1),
-      kind:'reflection',tint:'#fff497',types:mirror.types,damage:mirror.damage*.77,life:1.35,a:angle(o,mirror)})
+      kind:'reflection',sourceName:mirror.c.name,tint:'#fff497',types:mirror.types,damage:mirror.damage*.77,life:1.35,a:angle(o,mirror)})
   }
   function tick(o,dt,st,p) {
     if(o.reflected) o.reflected=Math.max(0,o.reflected-dt)

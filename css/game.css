@@ -100,6 +100,7 @@ button svg,.auth-field svg,.account-bar svg{display:block;flex:none;width:21px;h
  .account-bar{position:absolute;top:0;right:0;max-width:28%}
 }
 @media(max-width:580px){
+ .auth{align-items:start;padding-top:clamp(14px,calc(50dvh - 365px),12dvh)}
  .auth small{font-size:.84rem;letter-spacing:.12em}
  .auth form{padding:14px 10px 10px}
  .auth-tabs button{font-size:1.06rem}
@@ -226,9 +227,9 @@ progress::-webkit-progress-value{background:var(--ink)}
 .controls button,.controls label{display:flex;align-items:center;justify-content:space-between;gap:9px;font-weight:700;font-size:.95rem}
 .controls button{margin:0;padding:12px}
 .controls button[aria-pressed=true] b{color:#abf1bb}
-.controls output{color:var(--gold);width:42px;text-align:right}
+.controls output{color:var(--gold);min-width:4.5ch;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
 .controls input{min-width:0;width:100%;min-height:36px;accent-color:var(--gold)}
-.controls label{display:grid;grid-template-columns:11em minmax(0,1fr) 42px}
+.controls label{display:grid;grid-template-columns:11em minmax(0,1fr) max-content}
 .controls label:has(#dangerOpacity){border-top:1px solid #eac48545;padding-top:9px;color:var(--light)}
 .effect-hint{margin-top:-10px;color:var(--muted);font-size:.83rem}
 .effect-hint span{display:block;color:var(--gold)}
@@ -594,6 +595,14 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 .badges b{color:var(--light);padding-left:3px}
 .pick #choose-champion{margin:20px auto 0}
 .pick-hint{font-size:.9rem;color:var(--muted);margin:18px auto 0}
+@media(min-width:821px) and (max-height:860px){
+ .pick{padding-top:14px}
+ .pick h2{margin-bottom:14px}
+ .pick .lineup{margin:14px auto}
+ .lineup .portrait{width:min(100%,17vh)}
+ .profile{padding-block:16px}
+ .pick-hint,.pick #choose-champion{margin-top:12px}
+}
 @media(max-width:820px){
  .lineup button[data-dex]{padding:9px 3px}
  .lineup button>span,.lineup button strong{display:none}
@@ -856,8 +865,7 @@ body:has(#dev-panel:not([hidden])) #boss-item{display:none}
  #hud .vitals .build{font-size:1em}
  .paused .controls{order:-1}
  .controls{gap:8px;padding:14px}
- .controls label{font-size:.86rem;grid-template-columns:minmax(0,1.35fr) minmax(80px,1fr) 34px}
- .controls output{width:34px}
+ .controls label{font-size:.86rem;grid-template-columns:minmax(0,1.35fr) minmax(80px,1fr) max-content}
 }
 @media(max-height:520px){
  #hud:has(#boss-item) .run-actions{align-items:flex-start;flex-direction:column;gap:9px;max-width:27vw}
@@ -1226,6 +1234,7 @@ button.tree-slot,.tree-node.choice,.tree-node.choice:is(:hover,:focus-visible,:a
 .run-notice[data-kind=toast]{width:max-content;max-width:90vw;padding:10px 18px;text-align:center}
 .run-notice strong{font-size:1.35rem;color:var(--gold);margin-bottom:6px}
 .run-notice div+div{margin-top:6px}
+.run-notice footer{display:flex;align-items:baseline;gap:8px;font-size:.9em;color:var(--muted)}
 .run-notice b,.cipher small{color:#ffda89}
 #hud .run-notice button,#hud .cipher button{min-height:42px;margin:0;padding:7px 13px;color:var(--light);font-size:.9rem}
 #hud .run-notice button{display:block;margin:9px 0 0 auto;min-height:38px;padding:5px 18px}
@@ -1243,6 +1252,10 @@ button.tree-slot,.tree-node.choice,.tree-node.choice:is(:hover,:focus-visible,:a
 .cipher-feedback{margin-top:11px;color:#ffd29c;font-size:.82rem}
 @media(max-width:1199px) and (min-height:521px){
  .run-notice{bottom:184px}
+ /* Leave room for the sandbox dock above Depth while reading the tips. */
+ body:has(#dev-dock) .run-notice[data-kind=tips]{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 208px);line-height:1.25}
+ #hud .run-notice[data-kind=tips] button{margin-top:4px}
+ .run-notice[data-kind=tips] div+div{margin-top:4px}
  .ward-stock{bottom:90px;left:8px}
  .cipher{right:1vw;width:36vw}
 }
@@ -1271,6 +1284,10 @@ button.tree-slot,.tree-node.choice,.tree-node.choice:is(:hover,:focus-visible,:a
  .run-notice,.cipher{bottom:90px}
  #hud:has(.cipher:not([hidden]),.run-notice:not([hidden]):not([data-kind=toast])) #depth-badge{visibility:hidden}
  #hud:has(.cipher:not([hidden]),.run-notice:not([hidden]):not([data-kind=toast])) .ward-stock{top:20%;bottom:auto;right:8px;left:auto}
+}
+@media(max-width:900px) and (min-height:521px) and (max-height:760px){
+ #hud:has(.run-notice[data-kind=tips])~#dev-layer{--dock-offset:76px}
+ body:has(#dev-dock) .run-notice[data-kind=tips]{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 126px)}
 }
 @media(max-height:520px){
  .run-notice,.cipher{transform:none;top:64px;left:auto;bottom:auto;right:8px;width:min(36vw,365px);font-size:.75rem;padding:10px}

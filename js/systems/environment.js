@@ -73,7 +73,7 @@ G.Environment=(()=>{
     if((drain-=dt)<=0) {
       drain=1
       // Keep the early danger floor, but let higher-health builds weather longer crossings.
-      p.hurt(Math.max(8,p.maxHp*.04),null,{x:p.x,y:p.y,planeHazard:true})
+      p.hurt(Math.max(8,p.maxHp*.04),null,{x:p.x,y:p.y,planeHazard:true,sourceName:'Drowning'})
       G.Audio.environment('gasp')
     }
   }
@@ -81,7 +81,7 @@ G.Environment=(()=>{
   function wake(b,p,r=134) {
     if(distance(p,b)>r-22 || lashes.length>=2 ||
        lashes.some(l=>l.x===b.x && l.y===b.y)) return
-    lashes.push({x:b.x,y:b.y,age:0,wind:.84,angle:Math.atan2(p.y-b.y,p.x-b.x),arc:.83,r,planeHazard:true})
+    lashes.push({x:b.x,y:b.y,age:0,wind:.84,angle:Math.atan2(p.y-b.y,p.x-b.x),arc:.83,r,planeHazard:true,sourceName:'Tree lash'})
     G.Audio.warning()
   }
   function trees(dt,p,st) {
@@ -234,7 +234,7 @@ G.Environment=(()=>{
     const slow=['mud','dust','rubble','foam','rime','snare','root','kelp','vine','whirlpool'].includes(type)
     const snare=['root','snare','kelp','vine'].includes(type)
     const wind=burst?.9:1,life=burst?2.7:3.8
-    const t={x,y,type,role,barrier,slow:snare?.38:slow?.62:0,r:burst?56:e.elite?54:39,
+    const t={x,y,type,role,barrier,sourceName:e.c?.name,slow:snare?.38:slow?.62:0,r:burst?56:e.elite?54:39,
       age:0,wind,life,key:plane.color.toLowerCase(),planeHazard:true,next:wind}
     if(role===3) {
       const a=e.aim??Math.atan2(st.time%2-1,1)

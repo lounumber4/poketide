@@ -131,7 +131,7 @@ G.Peaks=(()=>{
     const a=Math.atan2(-shot.vy,-shot.vx)
     const dmg=G.EnemyMechanics.hooks.reflect(s,(shot.m.dmg??1)*p.atk,true)
     shots[i]={...offset(e,a,e.r+4),vx:338*Math.cos(a),vy:338*Math.sin(a),
-      r:6,life:1.23,t:0,dmg,types:e.types,friendly:false,reflection:true}
+      r:6,life:1.23,t:0,dmg,types:e.types,sourceName:e.c.name,friendly:false,reflection:true}
     return true
   }
   function ignite(e,delay=0) {

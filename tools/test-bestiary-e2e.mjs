@@ -147,8 +147,15 @@ try {
   await tab('Bosses')
   await ready()
   await click('[data-monster="56"]')
+  // The 5.0 arrival telegraph owns the pending boss until it lands.
+  assert.equal(await page.locator('#resume').innerText(),'Start duel')
+  assert(await ev(()=>G.Game.st.arena.target.pending && G.Game.st.landing?.dex===56 &&
+    !G.Projectiles.all().length && !G.Hazards.zones.length && !G.EnemyMgr.list.length))
+  await click('#resume')
+  await wait(()=>G.Game.active && G.EnemyMgr.list.includes(G.Game.st.arena.target))
   assert(await ev(()=>G.Game.st.arena.target.boss && !G.Projectiles.all().length &&
     !G.Hazards.zones.length && G.EnemyMgr.list.length===1))
+  await page.keyboard.press('Escape')
   await tab('Mini-Bosses')
   await ready()
   await click('[data-monster="175"]')
@@ -165,7 +172,11 @@ try {
   assert.equal(next.maxHp,first.maxHp*1.1)
   assert.equal(next.damage,first.damage*1.1)
   assert.match(await page.locator('.arena-record').innerText(),/Streak 1\s*·\s*\+10%\s*Total killed: 1/)
-  await wait(()=>G.Game.st.arena.target.intent?.age>.2)
+  // Windup age stops advancing during the charge (1.15 / 6 seconds).
+  await wait(()=>{
+    const f=G.Game.st.arena.target.intent
+    return f?.kind==='charge' && f.age>=f.wind && f.progress>0
+  })
   await shot('03-bestiary-arena-combat-desktop')
   await ev(()=>{const p=G.Game.player;p.hp=0;p.dead=true})
   await wait(()=>G.Game.st.arena.result==='loss')

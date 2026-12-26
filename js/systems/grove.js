@@ -29,7 +29,8 @@ G.Grove=(()=>{
     s.exit={x:p.x,y:p.y,to:offset(p,normal,72)}
     function mark(kind,d,r,delay,life,length) {
       const q=offset(p,normal,d),start=offset(q,a,-length)
-      const z={...start,r,kind,age:0,wind:1.4+delay,life,key:'g',planeHazard:true}
+      const z={...start,r,kind,age:0,wind:1.4+delay,life,key:'g',planeHazard:true,
+        sourceName:kind==='snag'?'Root snare':'Brambles'}
       if(length) z.to=offset(q,a,length)
       else Object.assign(z,offset(q,a,-75),{vx:60*Math.cos(a),vy:60*Math.sin(a)})
       s.marks.push(z)
