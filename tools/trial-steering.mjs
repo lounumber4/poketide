@@ -7,6 +7,53 @@ export function evade(G,p,st,axis) {
     const {at,angle,dist,mix,closest}=G.Encounters
     const s=duel.stage.name
     const toward=(q,r=9)=>dist(p,q)<=r?[0,0]:G.U.norm(q.x-p.x,q.y-p.y)
+    if(duel.dex===56) {
+      const o=duel.anchor
+      if(['split','ready','recover'].includes(s)) return toward(at(o,0,-68))
+      if(['eggs','fuse','burn'].includes(s)) {
+        if(!duel.cold) return toward(at(o,Math.PI/2,72),1)
+        return toward({x:o.x+60,y:o.y+48})
+      }
+      if(s==='relay'||s==='dash'||s==='gap'&&duel.cue==='a') return toward(at(o,Math.PI/2,65))
+    }
+    if(duel.dex===229) {
+      if(s==='enter') return toward(at(duel.anchor,angle(duel.stride.from,duel.stride.to)+Math.PI/2,78))
+      if(s==='read') return toward(duel.anchor)
+      if(s==='bracket'||s==='hounds') {
+        const l=duel.lanes[0],a=angle(l.from,l.to)
+        return toward(at(mix(l.from,l.to,.42),a+Math.PI/2,duel.turn?-110*duel.turn:52))
+      }
+      if(s==='pounce'||s==='dash'&&duel.cue==='b') {
+        const l=duel.leap,a=angle(l.from,l.to)+Math.PI/2
+        const targets=[-88,88].map(h=>at(mix(l.from,l.to,.5),a,h))
+        return toward(targets.sort((a,b)=>dist(a,duel.anchor)-dist(b,duel.anchor))[0])
+      }
+      if(s==='collar') return toward(duel.collar)
+    }
+    if(duel.dex===50) {
+      if(s==='breath') {
+        const side=Math.cos(duel.aim)>0?-1:1
+        return toward(at(duel.owner,duel.aim+1.32*side,90))
+      }
+      if(duel.vent) return s==='gap'?[0,0]:toward(duel.vent)
+    }
+    if(duel.dex===217) {
+      if(s==='cross') {
+        const {o}=duel.order[duel.current]
+        const corners=[-1,1].flatMap(x=>[-1,1].map(y=>({x:o.x+68*x,y:o.y+68*y})))
+        return toward(corners.sort((a,b)=>dist(a,duel.owner)-dist(b,duel.owner))[0])
+      }
+      if(s==='ring') return toward(duel.order[duel.current].o)
+      if(s==='bid'||s==='sweep') return toward(at(duel.owner,duel.start-.96,76))
+    }
+    if(duel.dex===230) {
+      if(s==='race'||s==='gap'&&duel.cue==='a'||s==='rail') {
+        const q=duel.plates.at(-1)
+        if(!q.cold&&!q.taken) return toward(q)
+        if(q.cold) return toward(at(q,angle(duel.gun,q),42))
+        return toward(duel.owner)
+      }
+    }
     if(duel.dex===43) {
       if(['enter','split','ready','wick'].includes(s)&&!duel.lamp) return toward(duel.knot)
       if(s==='siphon'||s==='procession') {

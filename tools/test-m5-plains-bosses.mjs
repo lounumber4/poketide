@@ -57,8 +57,8 @@ function phase(d) {
   if(!d.owner.exposed) assert.equal(stage(d),'phase2_burst')
 }
 const generated=JSON.parse(readFileSync('content/encounters.json'))
-assert.deepEqual(Object.keys(G.EncounterProfiles),['11','17','24','30','37','43','215','216','219','220','223','224','225','226','227'])
-assert.equal(Object.keys(G.Bosses).filter(k=>!E.profile(+k)).length,15)
+assert.deepEqual(Object.keys(G.EncounterProfiles),['11','17','24','30','37','43','50','56','215','216','217','219','220','223','224','225','226','227','229','230'])
+assert.equal(Object.keys(G.Bosses).filter(k=>!E.profile(+k)).length,10)
 assert.equal(new Set(generated.map(b=>b.musicProfile.motifSequence.join())).size,5)
 for(const [id,name,time,n,bpm,key,a,b] of specs) {
   const profile=E.profile(id)
@@ -117,7 +117,7 @@ for(const [id,name,time,n,bpm,key,a,b] of specs) {
     }
   }
 }
-console.log('PASS Plains | 10 run/practice encounters, 5 profiles, 15 legacy plans, 5 rewards, 5 practice rematches')
+console.log('PASS Plains | 10 run/practice encounters, 5 profiles, 10 legacy plans, 5 rewards, 5 practice rematches')
 
 for(const id of [220,227,11]) {
   let wall,foe
@@ -546,7 +546,7 @@ function openings() {
         G.Spawner.drawBoss=()=>id
         try {g.tick(dt,idle)} finally {G.Spawner.drawBoss=draw}
         assert.equal(st.landing.dex,id)
-        const isNew=specs.some(([dex])=>dex===id)||[24,30,37,43,215,216,219,224,225,226].includes(id)
+        const isNew=specs.some(([dex])=>dex===id)||[24,30,37,43,50,56,215,216,217,219,224,225,226,229,230].includes(id)
         assert.equal(!!st.encounter,isNew)
         if(!isNew) assert(Math.abs(st.landing.at-st.time-3)<1e-6)
         const n=Math.round((st.landing.duration??3)*60)
@@ -564,8 +564,8 @@ function openings() {
       }
     }
   }
-  assert.equal(bosses.size,15)
-  assert.deepEqual(byId,{11:4,17:6,24:4,30:6,37:4,43:6,215:2,216:3,219:3,220:3,223:2,224:2,225:2,226:2,227:3})
+  assert.equal(bosses.size,10)
+  assert.deepEqual(byId,{11:4,17:6,24:4,30:6,37:4,43:6,50:4,56:6,215:2,216:3,217:2,219:3,220:3,223:2,224:2,225:2,226:2,227:3,229:3,230:2})
   console.log('PASS scheduled openings |',draws,'slots,',legacy,'legacy across',bosses.size,'bosses. Migrated',byId)
 }
 openings()

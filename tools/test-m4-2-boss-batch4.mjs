@@ -266,7 +266,10 @@ console.log('PASS Othruun | six-second rotation, normal damage, gap crossing, th
     for(const o of [b,...others]) {o.hurt(1);C.cast(o,p)}
     caps(st)
     if(i===0) {
-      st.landing=C.warn(G.getCreature(230),2,p,st.time)
+      // Keep the three-mark preemption check on the legacy crater path.
+      G.Encounters.disabled.add(230)
+      try {st.landing=C.warn(G.getCreature(230),2,p,st.time)}
+      finally {G.Encounters.disabled.delete(230)}
       caps(st);st.landing=null
     }
     step(190)

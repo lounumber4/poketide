@@ -137,7 +137,15 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[1,231],[4,231]]) {
   g.practice(plane,heroes[1],c)
   const a=g.st.arena,base=a.target
   const n=B.total(dex),local=B.planeTotal(plane)
-  const ally=G.Spawner.minion(base,0,0)
+  function land() {
+    if(!a.target.pending) return
+    assert.equal(g.st.landing.dex,dex)
+    assert.equal(enemies.list.length,0)
+    step(Math.round(g.st.landing.duration*60))
+    assert(!a.target.pending&&enemies.list.includes(a.target))
+  }
+  land()
+  const ally=g.st.encounter?.lock?new G.Enemy(G.getCreature(38),0,0,{hp:1,dmg:1,spd:1,xp:0}):G.Spawner.minion(base,0,0)
   const allyTotal=B.total(ally.dex)
   ally.die(null,true)
   assert.equal(a.streak,0)
@@ -161,6 +169,7 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[1,231],[4,231]]) {
     assert.equal(a.target.dex,dex)
     assert.equal(a.target.hp,base.maxHp*(1+.1*streak))
     assert.equal(a.target.damage,base.damage*(1+.1*streak))
+    land()
     assert.equal(enemies.list.length,1)
     assert.equal(g.st.rewards.length+g.st.drops.length+g.st.hearts.length,0)
   }
@@ -189,6 +198,7 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[1,231],[4,231]]) {
   assert.equal(B.total(dex),n+3)
   assert(!g.st.foeZones && !g.st.cairns)
   assert.equal(G.Hazards.zones.length+G.Projectiles.all().length+G.Combat.fieldCount,0)
+  land()
   assert.equal(enemies.list.length,1)
   g.leavePractice()
   assert(!g.active && !g.player && !g.st && !enemies.list.length)

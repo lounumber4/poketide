@@ -164,7 +164,8 @@ G.Bosses = {
       "scorch",
       "breath",
       "bombs"
-    ]
+    ],
+    "encounter": "deep-furnace"
   },
   "56": {
     "dex": 56,
@@ -180,7 +181,8 @@ G.Bosses = {
       "salvo",
       "fireDive",
       "salvo"
-    ]
+    ],
+    "encounter": "solar-forge"
   },
   "63": {
     "dex": 63,
@@ -297,7 +299,8 @@ G.Bosses = {
       "doubleToll",
       "kilnArc",
       "tollGold"
-    ]
+    ],
+    "encounter": "toll"
   },
   "218": {
     "dex": 218,
@@ -495,7 +498,8 @@ G.Bosses = {
       "ringQuarry",
       "lowPounce",
       "scentCut"
-    ]
+    ],
+    "encounter": "ember-hunt"
   },
   "230": {
     "dex": 230,
@@ -511,7 +515,8 @@ G.Bosses = {
       "walkingFoundry",
       "hammerCall",
       "rivetBattery"
-    ]
+    ],
+    "encounter": "unfinished-wars"
   },
   "231": {
     "dex": 231,

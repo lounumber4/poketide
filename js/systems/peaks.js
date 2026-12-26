@@ -10,7 +10,7 @@ G.Peaks=(()=>{
   const angle=(a,b)=>Math.atan2(b.y-a.y,b.x-a.x)
   const offset=(p,a,d)=>({x:p.x+d*Math.cos(a),y:p.y+d*Math.sin(a)})
   const state=st=>st.peaks??={fields:[],vents:[],next:4,turn:0,weights:[1,0,0,0],ring:0}
-  const landing=st=>st.landing || st.echo
+  const landing=st=>st.landing || st.echo || st.encounter
   function field(e,kind,from,r,wind,life,power,extra={}) {
     const st=G.Game.st
     if(landing(st)) return

@@ -145,7 +145,8 @@
       "scorch",
       "breath",
       "bombs"
-    ]
+    ],
+    "encounter": "deep-furnace"
   },
   {
     "dex": 56,
@@ -161,7 +162,8 @@
       "salvo",
       "fireDive",
       "salvo"
-    ]
+    ],
+    "encounter": "solar-forge"
   },
   {
     "dex": 63,
@@ -278,7 +280,8 @@
       "doubleToll",
       "kilnArc",
       "tollGold"
-    ]
+    ],
+    "encounter": "toll"
   },
   {
     "dex": 218,
@@ -476,7 +479,8 @@
       "ringQuarry",
       "lowPounce",
       "scentCut"
-    ]
+    ],
+    "encounter": "ember-hunt"
   },
   {
     "dex": 230,
@@ -492,7 +496,8 @@
       "walkingFoundry",
       "hammerCall",
       "rivetBattery"
-    ]
+    ],
+    "encounter": "unfinished-wars"
   },
   {
     "dex": 231,
