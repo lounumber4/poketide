@@ -6,10 +6,10 @@ import {evade} from './trial-steering.mjs'
 import {challenge} from './boss-sandbox.mjs'
 
 const specs=[
-  [228,124,'Ab Lydian',12,1,'bow','banquet','banquet',1.8],
-  [221,138,'C whole tone',10,-2,'knot','script','script',1.55],
+  [228,124,'Ab Lydian',12,1,'skewer','banquet','thrust',1.8],
+  [221,138,'C whole tone',10,-2,'thunder','splitSky','splitSky',1.55],
   [113,100,'Bb Locrian',14,1,'rail','mass','pivot',2.05],
-  [114,130,'C Lydian',12,5,'prism','starfall','prism',2.3],
+  [114,130,'C Lydian',12,5,'rain','starfall','comet',2.3],
   [231,76,'C# Locrian',18,-1,'belt','eclipse','outward',2.4]
 ]
 const {G,start}=harness()
@@ -184,70 +184,63 @@ function duel(id,name) {
   return d
 }
 
-// No projectile is needed to set a place. Missing courses cannot squeeze
-// the runner out of the court, and a piercing hit still damages the host.
+// Hosts share every weapon debit. There is no changing table width
+// or compulsory aisle, and a second blink leads the second frenzy cut.
 {
-  const d=duel(228,'bow'),{p}=d
-  frames(72)
-  assert.equal(d.course.petals,3)
-  assert(!P.all().length)
-  for(let i=0;i<4;i++) {until(d,'banquet');until(d,'bow')}
-  assert.equal(d.half,122)
-  const hp=d.owner.hp
-  const bolt=shot(d,'w')
+  const d=duel(228,'skewer'),{p}=d
+  assert.equal(d.stage.marks.length,2)
+  const hp=d.owner.hp,bolt=shot(d,'w')
   step()
-  assert(d.owner.hp<hp&&bolt.hits.has(d.owner)&&d.course.petals===1)
-  shot(d,'w');shot(d,'w');shot(d,'w');step()
-  assert.equal(d.course.petals,3)
-  put(p,d.course);step()
+  assert(d.owner.hp<hp&&bolt.hits.has(d.owner)&&!d.course)
+  close(d.bodies[1].hp,d.owner.hp)
+  until(d,'thrust')
+  for(const l of d.stage.marks) assert(G.EncounterActions.covers(l,p))
   until(d,'banquet')
-  assert.equal(d.half,148)
-  assert.equal(d.cut.aisle,45)
-  put(p,d.anchor)
+  assert.equal(d.half,190)
+  put(p,E.at(d.anchor,Math.PI,142))
   solve(d)
   until(d,'recover');shift(d)
-  const first=d.course
-  put(p,first);frames(95)
-  assert(first.eaten&&d.course!==first&&!d.course.eaten)
-  put(p,d.course);step()
   until(d,'banquet')
-  put(p,d.anchor)
+  const first=d.blink.body
   until(d,'blink')
-  assert.equal(d.cut.aisle,45)
+  assert.notEqual(d.blink.body,first)
+  until(d,'banquet')
+  const blade=d.stage.marks[0]
+  put(p,E.at(blade,blade.a+Math.PI/2,88))
   solve(d)
+  assert.equal(d.half,190)
   g.leavePractice()
 }
 
-// Reverse on the final possible frame, after the wind is gone. A late
-// cancellation in phase two must not launch or teleport to an empty row.
-{
-  const d=duel(221,'knot'),{p}=d
-  shift(d)
-  const start=E.pos(d.owner)
-  frames(16,east)
-  const n=Math.ceil(36/p.walked)
-  while(d.remaining>(n+.1)*dt) step()
-  frames(n,[-1,0])
-  assert.equal(stage(d),'exposed')
-  assert(!d.knots&&!d.queue.length&&!d.blink)
-  close(E.dist(d.owner,start),0)
-  until(d,'knot')
-  frames(52,east)
-  assert.equal(d.knots,3)
-  until(d,'script')
-  assert(d.queue[0].r===64&&d.queue[1].line&&d.queue[2].r===48)
-  close(E.dist(d.owner,E.fit(d.queue[0],70)),0)
-  put(p,E.mix(d.thread.from,d.thread.to,.5));step([0,1])
-  assert.equal(d.queue.length,2)
-  assert(!d.thread)
+// Each bolt retargets between tells, never during one. A reversal has
+// no effect on the volley count or the cross after the blink.
+for(const second of [false,true]) {
+  const d=duel(221,'thunder'),{p}=d
+  if(second) shift(d)
+  for(let i=0;i<(second?3:2);i++) {
+    const m=d.stage.marks[0]
+    const start=E.pos(p)
+    frames(18,i%2?[-1,0]:east)
+    close(E.dist(m,start),0)
+    while(d.stage.marks?.[0]===m) step()
+  }
+  assert.equal(stage(d),'gap')
+  until(d,'splitSky')
+  const [a,b]=d.stage.marks
+  assert(d.blink&&!d.knots&&!d.thread)
+  assert(G.EncounterActions.covers(a,p)&&G.EncounterActions.covers(b,p))
+  put(p,E.at(p,E.angle(a.from,a.to)+.69,108))
+  p.invuln=0
+  solve(d)
+  close(p.hp,p.maxHp)
   g.leavePractice()
 }
 
-// A quarter-turn is harmless. The Keel blocks the pull and the push
-// without blocking the actual walk from one calm eye to the other.
+// A quarter-turn is harmless. The Keel blocks the pull while the red
+// disk and outer annulus still share one damage ledger.
 {
   const d=duel(113,'rail'),{p}=d
-  put(p,E.at(d.wells[0],Math.PI,152))
+  put(p,d.wells[0])
   p.invuln=0
   until(d,'gap')
   assert(p.hp<p.maxHp)
@@ -257,59 +250,49 @@ function duel(id,name) {
   until(d,'rail')
   close(d.axis,Math.PI/2)
   until(d,'mass')
+  const [core,band]=d.stage.marks
+  assert(core.r===82&&band.inner===174&&band.r===248)
+  put(p,E.at(core,0,128))
+  frames(6);close(E.dist(p,core),124.8)
   G.BossItems.give(p,{dex:226})
   assert(G.BossItems.activate()&&G.BossItems.is(p,'keel'))
-  for(const q of d.wells) {
-    const v=E.at(q,0,65)
-    put(p,v);frames(4)
-    close(E.dist(p,v),0)
-  }
-  put(p,d.anchor)
-  frames(32,[0,1])
-  assert(d.charged)
-  frames(32,[0,-1])
-  assert.equal(stage(d),'mass')
-  until(d,'exposed',[0,-1])
+  const q=E.pos(p)
+  p.invuln=0
+  const hp=p.hp
+  solve(d)
+  close(p.hp,hp)
+  close(E.dist(q,p),0)
   close(d.remaining,2.05)
   g.leavePractice()
 }
 
-// Physical, colorless route through the hollow slot. Neither a repeated
-// center crossing nor multiple matching hits can pay for two steps.
-{
-  const d=duel(114,'prism'),{p}=d
-  shift(d)
-  const [first,hollow,last]=d.row
-  assert.equal(new Set(d.row).size,3)
-  put(p,d.pads[first]);step()
-  put(p,d.pads[hollow]);step()
-  assert.equal(d.progress,1)
-  assert(d.choices.length===2&&d.choices.every(i=>!d.row.includes(i)))
-  put(p,d.pads[d.choices[1]]);step()
-  put(p,d.pads[last]);step()
+// The next comet targets the runner, independent of spell color. A
+// straight step between the pillars is enough to expose the titan.
+for(const second of [false,true]) {
+  const d=duel(114,'rain'),{p}=d
+  if(second) shift(d)
+  assert(!d.pads&&!d.choices&&d.cage)
+  const drops=d.stage.marks
+  assert.equal(drops.length,second?3:2)
+  const hp=d.owner.hp
+  shot(d,'w');shot(d,'r');step()
+  assert(d.owner.hp<hp&&drops===d.stage.marks)
+  put(p,E.at(d.anchor,Math.PI/2,100))
+  until(d,'comet')
+  close(E.dist(d.stage.marks[0],p),0)
+  until(d,'starfall')
+  const lanes=d.stage.marks
+  assert.equal(lanes.length,second?3:2)
+  const a=E.angle(lanes[0].from,lanes[0].to)
+  put(p,E.at(p,a-Math.PI/2,74))
+  p.invuln=0
   solve(d)
-  until(d,'prism')
-  put(p,d.anchor);step()
-  assert(d.center&&d.progress===1)
-  put(p,d.pads[d.row[0]]);step()
-  put(p,d.anchor);step()
-  assert.equal(d.progress,1)
-  shot(d,'c');step()
-  assert(!d.spark)
-  const type=d.pads[d.row[0]].color
-  shot(d,type);shot(d,type);step()
-  assert(d.banked&&d.spark)
-  step()
-  assert.equal(d.progress,2)
-  shot(d,type);frames(2)
-  assert(!d.spark&&d.progress===2)
-  put(p,d.pads[d.row[2]]);step()
-  solve(d)
+  close(p.hp,p.maxHp)
   g.leavePractice()
 }
 
-// Ordinary creatures vanish without credit. The moon choice, belt hits,
-// deposit and reverse passage leave all of the runner's possessions intact.
+// The entrance still consumes only ordinary creatures without credit.
+// Both lunar apertures stay open on both passes without a deposit.
 {
   let victim,elite
   const d=enter(231,false,p=>{
@@ -319,49 +302,44 @@ function duel(id,name) {
   })
   const {p,st}=d
   const inventory=()=>JSON.stringify([p.items,p.heldBossItem,p.moves.map(m=>m.id),p.gold,p.kills])
-  const before=inventory(),saved=d.moons[0]
-  put(p,saved);land(d)
-  assert(victim.dead&&!elite.dead&&d.moons.includes(saved)&&!st.drops.length)
-  put(p,d.void)
-  close(d.plan.speed(d),.75)
+  const before=inventory()
+  land(d)
+  assert(victim.dead&&!elite.dead&&!st.drops.length&&!d.void&&!d.saved)
   until(d,'belt')
   put(p,E.at(d.anchor,0,145))
   p.invuln=0
   until(d,'gap')
-  assert(!d.charged&&d.belt.spent&&p.hp<p.maxHp)
+  assert(!d.belt&&p.hp<p.maxHp)
   p.invuln=500
   shift(d)
-  const q=d.moons[0]
-  put(p,q)
   until(d,'eclipse')
-  assert(d.saved===q&&d.lost!==q)
+  assert(G.EncounterActions.covers(d.stage.marks[0],p))
   until(d,'return')
-  assert(!d.moons.includes(d.lost)&&d.moons.length===1)
-  const a=E.angle(d.anchor,d.lost)
-  close(a,d.belt.gaps[0])
-  put(p,E.at(d.anchor,a,134))
+  put(p,E.at(d.anchor,d.belt.gaps[0],134))
+  p.invuln=0
+  const hp=p.hp
   until(d,'outward')
   while(stage(d)==='outward') {
+    assert.equal(d.belt.gaps.length,2)
     close(Math.sin(d.belt.half)*2*d.belt.r,82)
     step()
   }
   assert.equal(stage(d),'exposed')
-  assert.equal(d.moons.length,2)
+  close(p.hp,hp)
   assert.equal(inventory(),before)
   assert(!st.aperture)
   g.surrender()
 }
-// Check both sides of the same visible edge at the moment of first
-// contact. A stationary runner can only be hit once per crossing.
+// Check both sides of a radial lip at the moment the moving belt
+// crosses the player. The player's radius counts even inside the gap.
 for(const inside of [true,false]) {
   const d=duel(231,'belt'),{p}=d
-  const a=d.belt.gaps[0]+Math.asin(41/166)+(inside?-.01:.01)
-  put(p,E.at(d.anchor,a,150))
+  const a=d.belt.gaps[0]+(inside?.06:.29)
+  put(p,E.at(d.anchor,a,130))
   p.invuln=0
   until(d,'gap')
-  assert.equal(d.charged,inside)
   assert.equal(p.hp===p.maxHp,inside)
-  assert(d.belt.spent&&d.paid<=p.maxHp*.32+1e-6)
+  assert(!d.belt&&d.paid<=p.maxHp*.32+1e-6)
   g.leavePractice()
 }
 {
@@ -371,19 +349,19 @@ for(const inside of [true,false]) {
   st.landing=G.BossCombat.warn(G.getCreature(228),1,p,st.time)
   const next=st.encounter
   assert(d.parked&&!d.stage&&!d.cage&&!d.belt)
-  until(next,'bow')
+  until(next,'skewer')
   next.bodies[1].die(null,true)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
   close(d.owner.hp,hp)
   until(d,'belt')
-  assert(d.moons.length===2&&d.cage&&!d.void)
+  assert(d.belt.gaps.length===2&&d.cage&&!d.void)
   g.surrender()
   assert(!st.encounter&&!st.spawnLocks.size)
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Wandering | dishes, rewinds, gravity, hollow glyphs, eclipses, handoff, 12 poses')
+console.log('PASS Wandering | skewers, lightning, gravity, starfall, eclipses, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -447,15 +425,16 @@ function scenes() {
       if(!d.st.arena) check((y-b.bodyH-12)*innerHeight/h>=bars[0].getBoundingClientRect().bottom,'boss behind HUD')
     }
     if(s==='enter') check(disks(39)>=d.points.length,'arrival')
-    if(s==='bow') check(disks(34)&&d.bodies.length===2,'twin setting')
-    if(s==='banquet') check(disks(260)&&disks(92),'crescent')
-    if(s==='knot') check(disks(13)&&disks(39),'stroke and knot')
-    if(s==='script') check(disks(48),'snapshot')
-    if(d.dex===113) check(disks(38)>=2,'calm eyes')
-    if(s==='rail') check(lanes(34)===2,'twin rails')
-    if(s==='mass') check(disks(258)&&disks(38)>=3,'transfer')
-    if(s==='prism') check(disks(31)&&disks(19)>=5+d.row.length,'glyphs')
-    if(s==='starfall') check(disks(d.fence+6)&&disks(12),'sectors')
+    if(s==='skewer'||s==='thrust') check(lanes(42)===2&&d.bodies.length===2,'twin blades')
+    if(s==='banquet') check(disks(184),'knife arc')
+    if(s==='thunder') check(disks(52),'lightning')
+    if(s==='splitSky') check(lanes(40)===2,'frost cross')
+    if(d.dex===113) check(disks(24)>=2,'binary stars')
+    if(s==='rail') check(lanes(48)===2,'twin rails')
+    if(s==='mass') check(disks(82),'collapse')
+    if(s==='rain') check(disks(54)===(d.second?3:2),'skyfall')
+    if(s==='comet') check(disks(60),'comet')
+    if(s==='starfall') check(lanes(70)===(d.second?3:2),'pillars')
     if(s==='belt'||s==='outward') {
       const b=d.belt
       const arcs=paths.filter(q=>q.kind==='arc'&&q.r===b.r&&visible(q))
@@ -465,7 +444,7 @@ function scenes() {
         check(Math.abs((a.h+a.end)/2-b.gaps[i])<.0001,'gap bearing')
       }
     }
-    if(s==='eclipse') check(disks(d.fence+5)&&disks(23)>=2,'shelter')
+    if(s==='eclipse') check(disks(82)&&disks(26),'eclipse')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')

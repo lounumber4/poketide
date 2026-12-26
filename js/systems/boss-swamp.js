@@ -248,126 +248,38 @@
     }
   })
 
-  // Chalk graves work on an empty floor. Once a march starts, its fixed
-  // routes are the only source of echoes. Bearers use targetable, lootless
-  // grave nodes, so even an auto-attack on the arrival frame has one owner.
-  function retire(d) {
-    for(const l of d.routes||[]) if(l.body) l.body.dead=true
-    d.routes=[]
-    d.echoes=[]
-    d.blink=null
-  }
-  function cemetery(d) {
-    retire(d)
-    d.first=d.shelter=null
-    d.reversed=false
-    d.thread=null
-    d.bell=at(d.anchor,up,64)
-    d.graves=[{x:d.anchor.x,y:d.anchor.y+128},
-      ...sides.map(i=>({x:d.anchor.x+i*98,y:d.anchor.y+22}))]
-    // Only use a recent position when it leaves all three seals legible.
-    for(const q of d.sites||[]) {
-      const g=d.graves.find(v=>!v.used&&dist(v,q)<52)
-      if(g&&dist(q,d.bell)<=200&&dist(q,d.bell)>=112&&
-        d.graves.every(v=>v===g||(dist(v,q)>108&&dist(v,q)<=200))) {
-        move(g,q)
-        g.used=true
-      }
-    }
-    d.sites=[]
-  }
-  function seal(d) {
-    if(d.shelter) return
-    const p=d.p
-    for(const q of d.graves) {
-      if(q===d.first||dist(p,q)>38) continue
-      q.sealed=true
-      ring(q,52)
-      if(d.second&&!d.first) {
-        d.first=q
-        const next=d.graves.filter(v=>v!==q).sort((a,b)=>dist(a,p)-dist(b,p))[0]
-        d.thread=line(q,next,22)
-        d.bell=pos(q)
-      } else d.shelter=q
-      break
-    }
-  }
-  function turnBack(d) {
-    if(!d.thread||d.reversed||!on(d.p,d.thread)||dist(d.first,d.p)<48||!d.p.walked) return
-    d.reversed=true
-    ring(d.p,48)
-  }
-  function march(d) {
-    impact(d)
-    d.routes=d.graves.filter(q=>!q.sealed).map(q=>{
-      const l=line(q,d.bell,42)
-      const c=G.getCreature(38)
-      const e=l.body=new G.Enemy(c,q.x,q.y,{hp:d.owner.maxHp*.009,spd:70,dmg:0,xp:0})
-      e.grave=true
-      e.goldDrop=0
-      e.r=16
-      G.EnemyMgr.list.push(e)
-      return l
-    })
-    d.go('march',2.86,'charge','',()=>{
-      for(const l of d.routes) l.body.dead=true
-      d.gap()
-    },(k,dt)=>{
-      turnBack(d)
-      for(const l of d.routes) {
-        const e=l.body
-        if(e.dead) continue
-        const goal=d.reversed?l.from:l.to
-        if(dist(e,goal)>70*dt+1e-8) move(e,at(e,angle(e,goal),70*dt))
-        else {
-          e.dead=true
-          if(!d.reversed) d.echoes.push(l)
-          ring(goal,35,d.reversed?'#67ffdb':'#ff5269')
-        }
-      }
-      if(d.routes.every(l=>l.body.dead)) d.gap()
-    })
-  }
-  function toll(d) {
-    impact(d)
-    const safe=d.shelter&&dist(d.p,d.shelter)<=48
-    if(!safe&&dist(d.p,d.bell)<=260) d.hit()
-    ring(d.bell,260,'#ff5269')
-    if(!d.echoes.length) return safe?d.solve():d.gap()
-    d.go('echo',1.12,'channel','',()=>{
-      impact(d)
-      if(d.echoes.some(l=>on(d.p,l))) d.hit()
-      for(const l of d.echoes) G.FX.impact.line(l.from.x,l.from.y,l.to.x,l.to.y,'#fff4cf',42)
-      retire(d)
-      d.gap()
-    },null,d.echoes.length)
-  }
+  // Orsaveth sends a line of pallbearers, then rings the bell. The
+  // apparitions are the moving heads of the marked lanes, never targets.
   register('ash-bell',{
     layout:above,
     preview(d) {
-      d.sites=[...d.st.remains,...(d.st.fen?.corpses||[])].reverse().map(pos)
       d.ashes=G.EnemyMgr.list.filter(e=>E.ordinary(e)&&dist(e,d.anchor)<300).slice(0,6).map(pos)
-      cemetery(d)
     },
-    approach:seal,
-    enter(d) {d.ashes=[];d.fresh=true},
-    restore:cemetery,transform:cemetery,dispose:retire,
+    enter(d) {d.ashes=[]},
+    transform(d) {d.blink=null},
+    dispose(d) {d.blink=null;d.ashes=[]},
     tick(d,dt) {
-      if(d.stage.name==='ready'||d.stage.name==='pall') seal(d)
-      if(d.stage.name==='pall') {
+      if(['ready','pall','recover'].includes(d.stage.name)) {
         const q=at(d.anchor,up,98)
         q.x+=92*Math.sin(d.clock*2)
         move(d.owner,mix(d.owner,q,Math.min(1,dt*4)))
       }
     },
     a(d) {
-      if(!d.fresh) cemetery(d)
-      d.fresh=false
-      d.go('pall',d.second?2.04:1.52,'windup','',()=>march(d),()=>turnBack(d))
+      const p=d.p,a=d.second?pi/4:0
+      const ranks=(d.second?[-1,0,1]:[0,1]).map(i=>{
+        const q=at(p,a+pi/2,i*118)
+        return line(at(q,a,-218),at(q,a,218),46)
+      })
+      G.EncounterActions.attack(d,'pall',d.second?.86:1.02,ranks,{flight:'march',duration:.78})
     },
     b(d) {
-      blink(d,d.owner,pos(d.bell),()=>{
-        d.go('toll',1.34,'windup','',()=>toll(d),null,1)
+      const q=fit(at(d.p,up,72),66)
+      blink(d,d.owner,q,()=>{
+        const A=G.EncounterActions,o=pos(d.p)
+        A.attack(d,'toll',d.second?.86:1,[A.blast(o,66)],{end(){
+          A.attack(d,'echo',d.second?.82:.96,[A.blast(o,182,88)],{pose:'channel'})
+        }})
       })
     }
   })

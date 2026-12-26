@@ -462,4 +462,5 @@ for(const dex of ids) {
 execFileSync(process.execPath,['tools/check-originality.mjs','--strings'])
 console.log('PASS 30 bosses, all five planes and weighted slots, 80 SHA-256 records and zero blocked strings')
 
-await challenge(ids)
+// Also verify the foreground encounter's phase II tell and zone budget.
+await challenge(ids,{221:['thunder',1],222:['rake',1]})

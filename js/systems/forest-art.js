@@ -1,8 +1,8 @@
 // Forest floor. Hatched crimson is a damaging footprint, gold counts down,
-// and a double mint rim marks a safe approach or a physical interaction.
+// and a double mint rim marks clear ground.
 G.ForestArt=(()=>{
   const {at,angle,dist,mix}=G.Encounters
-  const {edge,disk,lane,chevron,glow}=G.PlainsArt
+  const {edge,disk,lane,chevron}=G.PlainsArt
   const pi=Math.PI,tau=2*pi,up=-pi/2,sides=[-1,1],zero={x:0,y:0}
   const ink='#0b1b29',pine='#104b42',leaf='#88d63d',mint='#67ffdb',gold='#ffcf54'
   const white='#fffbe1',red='#ff455a',clay='#ae5936',slate='#53657b',stone='#b6c5be'
@@ -42,10 +42,6 @@ G.ForestArt=(()=>{
     for(let i=1;i<=n;i++) chevron(c,mix(l.from,l.to,i/(n+1)),a,white,size)
     if(k!=null) disk(c,l.to,l.width/2+4,gold,k)
   }
-  function beacon(c,q,r) {
-    glow(c,q,r)
-    for(let i=0;i<4;i++) chevron(c,at(q,i*pi/2,r+10),i*pi/2+pi,mint,7)
-  }
   function frond(c,q,a,r,col=leaf) {
     c.save();c.translate(q.x,q.y);c.rotate(a)
     c.beginPath();c.moveTo(0,0)
@@ -55,9 +51,6 @@ G.ForestArt=(()=>{
     c.beginPath();c.moveTo(0,0);c.lineTo(r*.75,0)
     c.lineWidth=1.5;c.strokeStyle=white;c.stroke()
     c.restore()
-  }
-  function sprout(c,q,col=leaf) {
-    for(const i of sides) frond(c,q,up+i*.81,19,col)
   }
   function fence(c,o,r,slabs=false) {
     disk(c,o,r,slabs?stone:leaf)
@@ -98,98 +91,25 @@ G.ForestArt=(()=>{
     path(c,Array.from({length:6},(_,i)=>at(q,up+i*pi/3,r)))
     c.closePath();fill(c,col,rim,3)
   }
-  function comb(c,q,i,off,t) {
-    const col=off?mint:gold
-    hex(c,q,24,off?pine:'#935226',col)
-    if(!off) {
-      c.save();c.translate(q.x,q.y)
-      if(i) {
-        path(c,[{x:-10,y:-7},{x:0,y:-11},{x:10,y:-7},{x:8,y:4},{x:0,y:12},{x:-8,y:4}])
-        c.closePath();fill(c,'#5bacc2',white)
-      } else for(const x of [-3,6]) chevron(c,{x,y:0},0,white,7)
-      c.restore()
-      // A tiny striped drone hovers clear of the pollen track.
-      const b=at(q,up,36+3*Math.sin(t*7))
-      for(const side of sides) dot(c,at(b,up+side*.8,9),5,'#a4eaf3')
-      dot(c,b,7,gold,ink)
-      stroke(c,at(b,0,-5),at(b,0,5),ink,2)
-    } else sprout(c,at(q,pi/2,6),mint)
-  }
   function orchard(c,d,s) {
-    const cut=s==='sickle'||s==='harvest'
-    if(cut) {
-      for(const l of d.stems) {
-        if(l.safe) lane(c,l,mint)
-        else warn(c,l,null,7)
-      }
-      if(s==='sickle') {
-        for(const l of d.stems) if(!l.safe) {
-          const end=at(d.anchor,pi/2,106)
-          c.setLineDash([5,9]);stroke(c,l.from,end,red,2);c.setLineDash([])
-          chevron(c,mix(l.from,end,.47),angle(l.from,end),gold,9)
-        }
-        disk(c,d.hub,42,gold,d.k)
-      }
-    } else for(const q of d.combs) {
-      c.setLineDash([8,8])
-      stroke(c,q,d.hub,q.off>d.clock?mint:gold,3)
-      c.setLineDash([])
+    G.EncounterActions.draw(c,d,(c,q,a)=>{
+      frond(c,q,a+pi/2,20,gold)
+      frond(c,q,a-pi/2,20,gold)
+      dot(c,q,8,red)
+    })
+    if(s==='bloom') for(const q of d.stage.marks) {
+      for(let j=0;j<6;j++) dot(c,at(q,j*pi/3+time(d)*2,13),5,gold,white,1)
+      dot(c,q,7,red)
     }
-    if(s==='pollen'||s==='enter'||s==='ready') {
-      const [l,r]=d.combs
-      stroke(c,l,r,gold,4)
-      for(const k of [.25,.5,.75]) chevron(c,mix(l,r,k),d.destination===0?pi:0,white,7)
-    }
-    const active=d.catches>0
-    if(active) beacon(c,d.hub,36)
-    hex(c,d.hub,22,active?pine:clay,active?mint:gold)
-    if(active) sprout(c,at(d.hub,pi/2,6),mint)
-    else hex(c,d.hub,9,gold,white)
-    for(const [i,q] of d.combs.entries()) comb(c,q,i,q.off>d.clock,time(d))
   }
   function briar(c,d,s) {
-    const o=d.anchor,r=d.fence
-    fence(c,o,r)
-    if(!d.open) {
-      const a=d.hedge,h=35*pi/180
-      c.beginPath();c.arc(o.x,o.y,r,a-h,a+h)
-      c.arc(o.x,o.y,r-48,a+h,a-h,true);c.closePath()
-      fill(c,pine,leaf,3)
-      for(let i=-4;i<=4;i++) {
-        const v=a+i*h/5
-        frond(c,at(o,v,r-10),v+pi+.2,35,i%2?leaf:mint)
-      }
-    }
-    for(const [i,l] of d.links.entries()) {
-      const current=i===d.links.length-1
-      if(!l.cut&&(!current||!['graft','bite'].includes(s))) continue
-      if(l.cut) {
-        if(s!=='exposed') {
-          disk(c,l.q,25,mint)
-          sprout(c,at(l.q,pi/2,6),mint)
-        }
-      } else {
-        for(const arm of l.arms) {
-          if(s==='bite') warn(c,arm,null,8)
-          else {
-            stroke(c,arm.from,arm.to,pine,15)
-            c.setLineDash([6,9]);stroke(c,arm.from,arm.to,leaf,4);c.setLineDash([])
-          }
-        }
-        if(s==='graft') {
-          beacon(c,l.q,32)
-          disk(c,l.q,39,gold,d.k)
-          for(const i of sides) chevron(c,at(l.q,0,i*4),i>0?0:pi,white,10)
-        } else disk(c,l.q,31,white,d.k)
-      }
-    }
-    if(s==='seed') {
-      blast(c,d.seed,54,d.k)
-      for(const i of sides) chevron(c,at(d.seed,0,i*76),i>0?0:pi,mint)
-    }
-    if(s==='exposed') {
-      glow(c,o,46)
-      for(const b of d.bodies) stroke(c,o,b,mint,4)
+    fence(c,d.anchor,d.fence)
+    G.EncounterActions.draw(c,d)
+    if(s==='seed') for(const [i,q] of d.stage.marks.entries()) {
+      const v=mix(d.bodies[i],q,d.k)
+      v.y-=60*Math.sin(pi*d.k)
+      dot(c,v,10,clay,leaf)
+      for(const j of sides) frond(c,v,up+j*.8,14)
     }
   }
   function stump(c,q) {
@@ -226,81 +146,37 @@ G.ForestArt=(()=>{
     if(['trample','rush','fork'].includes(s)) {
       for(const [i,l] of d.course.entries()) {
         if(s==='fork'&&!i) continue
-        warn(c,l,s==='trample'?d.k:1,l.echo?7:14)
+        const head=s==='rush'&&!i||s==='fork'?(l.echo?d.dust:d.owner):l.from
+        warn(c,{...l,from:head},s==='trample'?d.k:1,l.echo?7:14)
         if(l.echo) {
-          c.setLineDash([4,10]);stroke(c,l.from,l.to,gold,3);c.setLineDash([])
+          c.setLineDash([4,10]);stroke(c,head,l.to,gold,3);c.setLineDash([])
         }
       }
       if(d.dust) dust(c,d.dust,time(d))
     }
     if(s!=='afterstep'&&s!=='exposed') for(const q of d.stumps) stump(c,q)
     if(s==='afterstep') for(const q of d.prints) {
-      if(q.spent&&!q.safe) continue
-      const k=G.U.clamp(1-(q.at-d.elapsed)/1.05,0,1)
-      if(q.safe) glow(c,q,34)
-      else if(k) blast(c,q,52,k)
-      print(c,q,q.safe?mint:k?red:clay)
+      if(q.spent) continue
+      const k=G.U.clamp(1-(q.at-d.elapsed)/d.wind,0,1)
+      if(k) {
+        blast(c,q,52,k)
+        print(c,q,red)
+      }
     }
   }
   function block(c,x,y,w,h,col,rim) {
     c.beginPath();c.roundRect(x,y,w,h,4);fill(c,col,rim)
   }
-  function slab(c,w,lit,awake,t) {
-    c.save();c.translate(w.x,w.y)
-    if(awake) for(const i of sides) {
-      const q={x:i*11,y:52+i*5*Math.sin(t*13)}
-      stroke(c,{x:q.x,y:36},q,stone,7)
-      block(c,q.x-8,q.y,16,7,slate,stone)
-    }
-    block(c,-16,-48,32,96,slate,stone)
-    for(let j=-1;j<=1;j++) {
-      block(c,-14,31*j-14,28,28,j===0&&lit?pine:slate,j===0&&lit?mint:stone)
-      c.fillStyle='#dce9d88c';c.fillRect(-11,31*j-10,20,4)
-    }
-    if(lit) {
-      glow(c,zero,20)
-      path(c,[{x:-3,y:-21},{x:4,y:-8},{x:-4,y:4},{x:3,y:19}]);edge(c,mint,4)
-    }
-    sprout(c,{x:1,y:-45})
-    c.restore()
-  }
-  function cairn(c,d,s) {
+  function cairn(c,d) {
     fence(c,d.anchor,d.fence,true)
-    if(s==='rake') {
-      const l=d.rake
-      if(l.far) lane(c,{from:l.to,to:l.far,width:l.width},mint)
-      warn(c,l,d.k)
-    }
-    if(d.walk) {
-      c.save();c.globalAlpha*=.85
-      const q=d.walk.to,w=d.seam
-      c.beginPath();c.rect(Math.min(w.x,q.x)-16,w.y-48,Math.abs(q.x-w.x)+32,96)
-      hatch(c,mix(w,q,.5),112)
-      chevron(c,mix(w,q,.72),angle(w,q),white,15)
+    G.EncounterActions.draw(c,d,(c,q)=>{
+      dot(c,q,29,slate,red,4)
+      c.save();c.translate(q.x,q.y);c.rotate(time(d)*9)
+      path(c,[{x:-17,y:-24},{x:4,y:-14},{x:18,y:-17},{x:8,y:4},{x:-12,y:8}])
+      c.closePath();c.fillStyle=stone;c.fill()
+      stroke(c,{x:-9,y:15},{x:12,y:10},ink,3)
       c.restore()
-    }
-    if(s==='ram') stroke(c,d.seam,d.owner,mint,7)
-    for(const w of d.walls) slab(c,w,w===d.seam&&d.pushable,w===d.seam&&!!d.walk,time(d))
-    if(s==='kneel') disk(c,d.seam,34,gold,d.k)
-  }
-  function boulder(c,d) {
-    const q=d.rock
-    if(d.pushable) {
-      const a=d.roll?.a??angle(q,d.seam)
-      if(!d.roll) {
-        const behind=at(q,a,-38)
-        chevron(c,behind,a,mint,12)
-        beacon(c,q,25)
-      }
-      const to=at(q,a,Math.min(110,dist(q,d.seam)))
-      stroke(c,q,to,mint,5)
-      chevron(c,to,a,white,9)
-    }
-    dot(c,q,19,slate,d.pushable?mint:gold,3)
-    c.save();c.translate(q.x,q.y);c.rotate(d.roll?time(d)*9:0)
-    path(c,[{x:-12,y:-3},{x:-6,y:-11},{x:4,y:-13},{x:11,y:-5},{x:0,y:1}])
-    c.closePath();c.fillStyle=stone;c.fill()
-    stroke(c,{x:-6,y:9},{x:6,y:6},ink,2);c.restore()
+    })
   }
   const painters={69:pack,218:orchard,10:briar,63:monarch,222:cairn}
   function ground(c,d,s,{x,y,w,h}) {
@@ -325,31 +201,9 @@ G.ForestArt=(()=>{
       }
       c.restore()
     }
-    const q=d.patch
-    if(q&&d.clock<q.until) {
-      disk(c,q,q.r,'#ed9141',1,true)
-      for(let i=0;i<8;i++) sprout(c,at(q,i*pi/4,q.r*.69),gold)
-    }
     painters[d.dex](c,d,s)
   }
-  function front(c,d) {
-    const s=d.stage.name
-    if(s==='relocate') return
-    c.save();c.globalAlpha=G.Settings.get('dangerOpacity')
-    c.lineJoin=c.lineCap='round'
-    if(d.pad&&(['trample','rush','fork','afterstep'].includes(s)||s==='gap'&&d.cue==='a')) {
-      beacon(c,d.pad,34)
-      sprout(c,at(d.pad,pi/2,6),mint)
-    }
-    if(d.rock) boulder(c,d)
-    if(d.pollen) {
-      const q=d.pollen
-      glow(c,q,30,gold)
-      for(let j=0;j<6;j++) dot(c,at(q,j*pi/3+time(d)*3,14),6,gold,white,1)
-      dot(c,q,9,white,gold)
-    }
-    c.restore()
-  }
+  function front() {}
   function draw(c,d,s) {
     if(s==='exposed') {
       const q=d.owner
@@ -381,11 +235,10 @@ G.ForestArt=(()=>{
           frond(c,{x:-h*.16,y:0},a,h*.48,'#f4cf75')
         }
         if(d.second) hex(c,{x:0,y:-h*.48},12,col,white)
-        if(b.shield) disk(c,zero,h*.59,'#96deff')
         break
       case 10:
         c.translate(h*.24,h*.19)
-        const spitting=s==='seed'&&b===d.bodies[d.links.length-1]
+        const spitting=s==='seed'&&d.stage.marks[d.bodies.indexOf(b)]
         dot(c,zero,spitting?7+9*k:6,s==='bite'?red:leaf,col)
         break
       case 63:

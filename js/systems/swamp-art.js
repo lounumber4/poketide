@@ -188,37 +188,10 @@ G.SwampArt=(()=>{
       for(const q of d.ashes) bearer(c,q)
       c.restore()
     }
-    if(s==='toll') {
-      const q=d.bell
-      c.beginPath();c.arc(q.x,q.y,260,0,tau)
-      c.fillStyle='#f6234c59';c.fill();edge(c,red,5)
-      for(const f of [0,.16,.32]) if(d.k>f) disk(c,q,260*(d.k-f),f?red:white)
-    }
-    if(s==='pall'||s==='march') {
-      for(const q of d.graves) if(!q.sealed) {
-        const col=d.reversed?mint:gold
-        const a=angle(q,d.bell)+(d.reversed?pi:0)
-        c.setLineDash([5,9]);stroke(c,q,d.bell,col,2);c.setLineDash([])
-        chevron(c,mix(q,d.bell,.46),a,col)
-      }
-      if(d.thread&&!d.reversed) chain(c,d.thread,mint)
-    }
-    if(s==='echo') for(const l of d.echoes) lane(c,l)
-    if(['pall','march','enter','ready','toll','blink'].includes(s)||s==='gap'&&d.cue==='a') {
-      for(const q of d.graves) {
-        if(q===d.shelter) shelter(c,q,48)
-        else if(q===d.first) {
-          disk(c,q,34,red)
-          bell(c,q.x,q.y,16,red)
-        } else if(!d.shelter&&['enter','ready','pall'].includes(s)) {
-          glow(c,q,38)
-          c.beginPath();c.moveTo(q.x-10,q.y+10);c.lineTo(q.x-10,q.y-6)
-          c.arc(q.x,q.y-6,10,pi,tau);c.lineTo(q.x+10,q.y+10);c.closePath()
-          paint(c,ink,white)
-          c.fillStyle=mint;c.fillRect(q.x-5,q.y-5,10,5)
-        } else {disk(c,q,24,violet);skull(c,q)}
-      }
-      if(!d.first&&s!=='toll') bell(c,d.bell.x,d.bell.y,20,gold)
+    G.EncounterActions.draw(c,d,(c,q)=>bearer(c,q))
+    if(s==='toll'||s==='echo') {
+      const q=d.stage.marks[0]
+      bell(c,q.x,q.y,18,s==='echo'?mint:gold)
     }
   }
   function scales(c,d,s) {
@@ -245,7 +218,7 @@ G.SwampArt=(()=>{
     shade.addColorStop(0,'#10082337');shade.addColorStop(1,'#0f091bac')
     c.fillStyle=shade;c.fillRect(x,y,w,h)
     if(s==='relocate') return
-    if(d.st.arena&&(s==='toll'||d.dex===37)) {
+    if(d.st.arena&&(d.dex===215||d.dex===37)) {
       const b=d.st.arena.bounds
       c.beginPath();c.rect(-b.x,-b.y,2*b.x,2*b.y);c.clip()
     }
@@ -268,7 +241,6 @@ G.SwampArt=(()=>{
       if(!d.lamp) knot(c,d.knot)
     }
     if(s==='slam') disk(c,d.slam,d.slam.r,red)
-    if(s==='march') for(const l of d.routes) if(!l.body.dead) bearer(c,l.body)
     if(d.dex===37) for(const {body} of d.rushes||[]) if(!body.dead) {
       bearer(c,body)
       if(s==='nova'&&dist(body,d.nova)<=d.nova.r+body.r) {
@@ -284,8 +256,6 @@ G.SwampArt=(()=>{
       lamp(c,d.p.x+28,d.p.y-44,mint)
     }
     if(s==='procession') flame(c,d.bead,16,d.lamp?mint:red)
-    if(s==='toll') for(const [j] of d.echoes.entries())
-      bell(c,d.bell.x+30*(j-(d.echoes.length-1)/2),d.bell.y+29,11,red)
   }
   function attachment(c,d,b,p,rise) {
     const h=b.bodyH,side=b.anim.lastFlip?-1:1,t=time(d)

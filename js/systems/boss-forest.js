@@ -7,7 +7,6 @@
   const line=(from,to,width)=>({from:pos(from),to:pos(to),width})
   const on=(q,l)=>G.Combat.segment(l.from,l.to,q,l.width)
   const ring=(p,r,col='#67ffdb')=>G.FX.impact.ring(p.x,p.y,5,r,col,.32,4)
-  const strike=l=>G.FX.impact.line(l.from.x,l.from.y,l.to.x,l.to.y,'#fff6da',l.width)
   const impact=d=>d.sound(d.cue||'enter',true)
   function register(name,plan) {
     E.register(name,{art:G.ForestArt,framing:{height:936,offset:72},wordless:true,
@@ -25,10 +24,7 @@
   function push(p,a,n) {
     G.World.move(p,Math.cos(a)*n,Math.sin(a)*n)
   }
-  function slow(d) {
-    const q=d.patch
-    return q&&d.clock<q.until&&dist(d.p,q)<=q.r+d.p.r ? .7 : 1
-  }
+  const A=G.EncounterActions
   // The landscape practice floor can be shallower than a full-size cage.
   const radius=(d,r)=>Math.min(r,(d.st.arena?.bounds.y??Infinity)-12)
 
@@ -128,101 +124,38 @@
     b:claim
   })
 
-  // Orchard drones carry the traits instead of adding targets to the
-  // board. Their linked stems scissor shut about the moving queen cell.
-  function orchard(d) {
-    d.combs=sides.map(i=>({x:d.anchor.x+i*112,y:d.anchor.y+68,off:0}))
-    d.hub=at(d.anchor,up,52)
-    d.dir=1
-    d.destination=1
-    d.hubDir=1
-    d.stems=[]
-    d.catches=0
-    d.pollen=d.patch=null
-    if(d.owner) d.owner.shield=0
-  }
-  function pollen(d,pass) {
-    const i=d.dir>0?1:0
-    const from=d.combs[1-i],to=d.combs[i]
-    d.dir*=-1
-    d.pollen=pos(from)
-    d.destination=i
-    d.go('pollen',d.second?1.32:1.88,'channel','',()=>{
-      if(d.pollen) {
-        d.patch={...pos(to),r:68,until:d.clock+2}
-        d.owner.hp=Math.min(d.owner.maxHp,d.owner.hp+d.owner.maxHp*.01)
-      }
-      d.pollen=null
-      if(d.second&&!pass) pollen(d,1)
-      else d.gap()
-    },k=>{
-      if(!d.pollen) return
-      move(d.pollen,mix(from,to,k))
-      if(dist(d.p,d.pollen)>30) return
-      ring(d.pollen,43)
-      d.pollen=null
-      d.catches++
-      to.off=d.clock+5
-      if(i===1) d.owner.shield=0
-      impact(d)
-    })
-  }
-  function stems(d,k) {
-    d.stems=d.combs.map(q=>{
-      const end=mix(q,at(d.anchor,up,-106),k)
-      return {...line(end,d.hub,38),safe:d.catches===2||q.off>d.clock}
-    })
-  }
-  function harvest(d) {
-    stems(d,0)
-    let hit=false
-    function check(k) {
-      stems(d,k)
-      if(d.catches&&dist(d.p,d.hub)<=36) {
-        d.owner.shield=0
-        d.patch=null
-        ring(d.hub,64)
-        d.solve()
-      }
-    }
-    d.go('sickle',1.12,'windup','',()=>{
-      impact(d)
-      d.go('harvest',d.combs[0].off>d.clock ? .88 : .72,'charge','',()=>d.gap(),k=>{
-        check(k)
-        if(hit||d.owner.exposed) return
-        // A clipped stem wins overlaps, including the very tip of the fork.
-        if(d.stems.some(l=>l.safe&&on(d.p,l))) return
-        if(d.stems.some(l=>on(d.p,l))) {hit=true;d.hit()}
-      },2)
-    },()=>check(0),2)
+  // The queen drops exploding blossoms and scythes through their wake.
+  function bloom(d) {
+    const petals=d.second?[-1,0,1]:[0,1]
+    const a=angle(d.owner,d.p)+pi/2
+    A.attack(d,'bloom',d.second?.84:1,petals.map(i=>A.blast(at(d.p,a,i*122),48)))
   }
   register('orchard',{
-    layout:d=>[at(d.anchor,up,108)],preview:orchard,enter:orchard,
-    dispose:orchard,transform:orchard,speed:slow,
+    layout:d=>[at(d.anchor,up,108)],enter(){},
     tick(d,dt) {
-      if(['relocate','exposed'].includes(d.stage.name)) return
-      if(d.second) {
-        d.hub.x+=45*dt*d.hubDir
-        if(Math.abs(d.hub.x-d.anchor.x)>=54) d.hubDir=d.hub.x>d.anchor.x?-1:1
+      if(['ready','gap','bloom','recover'].includes(d.stage.name)) {
+        const q=at(d.points[0],0,Math.sin(d.clock*2)*(d.second?130:96))
+        move(d.owner,mix(d.owner,q,Math.min(1,dt*5)))
       }
-      d.owner.x=d.hub.x
-      if(d.stage.name==='pollen'&&d.combs[1].off<=d.clock) d.owner.shield=.08
     },
-    a(d) {d.catches=0;d.stems=[];pollen(d,0)},
-    b:harvest
+    a:bloom,
+    b(d) {
+      const p=d.p,a=angle(d.owner,p)
+      const blades=sides.map(i=>{
+        const v=a+i*.62
+        return line(at(p,v,-164),at(p,v,164),38)
+      })
+      A.attack(d,'sickle',d.second?.78:.96,blades,{flight:'harvest',duration:.54})
+    }
   })
 
-  // A single root with three linked hurtboxes. Only the bright junction
-  // is cuttable. Severing it draws the sprout onto the clipped stem.
+  // Three linked heads recoil to their perches between the bite and spit.
   function triangle(d) {
     return [0,1,2].map(i=>at(d.anchor,up+(d.second?pi/3:0)+i*2*pi/3,130))
   }
   function prune(d) {
-    d.links=[]
-    d.seed=d.patch=d.blink=null
+    d.blink=null
     d.reforming=false
-    d.open=false
-    d.hedge=up
     d.fence=radius(d,226)
   }
   function root(d) {
@@ -230,58 +163,13 @@
     d.cage=d.fence
     E.contain(d.p)
   }
-  function fence(d) {
-    const {p,anchor:o}=d
-    const hedge=!d.open&&Math.cos(angle(o,p)-d.hedge)>Math.cos(35*pi/180)
-    const r=d.cage-p.r-(hedge?48:0)
-    if(dist(o,p)<=r) return false
-    move(p,at(o,angle(o,p),r))
-    return true
-  }
-  function graft(d,i) {
-    const q=at(d.anchor,0,d.second?sides[i]*36:0)
-    const heads=[d.bodies[(i+1)%3],d.bodies[(i+2)%3]]
-    const l={q,arms:heads.map(b=>line(b,q,36)),cut:false}
-    d.links.push(l)
-    d.hedge=angle(d.anchor,d.bodies[i])
-    d.go('graft',d.second?1.28:1.52,'channel','',()=>{
-      const done=()=>{
-        if(d.second&&!i) graft(d,1)
-        else d.gap()
-      }
-      if(l.cut) return done()
-      const b=d.owner
-      b.hp=Math.min(b.maxHp,b.hp+b.maxHp*.01)
-      d.go('bite',.84,'windup','',()=>{
-        impact(d)
-        l.arms.forEach(strike)
-        if(l.arms.some(a=>on(d.p,a))) d.hit()
-        done()
-      },null,2)
-    },()=>{
-      if(l.cut||!d.p.walked||dist(d.p,q)>32) return
-      l.cut=true
-      ring(q,53)
-      impact(d)
-    })
-  }
-  function seed(d) {
-    const cut=d.links.findLast(l=>l.cut)
-    const q=d.seed=pos(cut?.q??d.p)
-    d.go('seed',1.1,'windup','',()=>{
-      impact(d)
-      const hit=dist(d.p,q)<=54+d.p.r
-      if(hit) d.hit()
-      if(cut) {
-        ring(cut.q,74)
-        d.open=true
-        if(!hit) return d.solve()
-      } else d.patch={...q,r:54,until:d.clock+2}
-      d.gap()
-    },null,1)
+  function bite(d) {
+    const heads=d.second?d.bodies:d.bodies.slice(1)
+    const lanes=heads.map(b=>A.line(b,d.p,42,b))
+    A.attack(d,'bite',d.second?.94:1.08,lanes,{flight:'snap',duration:.34})
   }
   register('briar-pass',{
-    layout:triangle,preview:prune,dispose:prune,contain:fence,speed:slow,
+    layout:triangle,preview:prune,dispose:prune,restore:root,
     enter(d) {
       root(d)
       for(const b of d.bodies) move(b,d.anchor)
@@ -292,26 +180,31 @@
       d.points=triangle(d)
       d.reforming=true
     },
-    tick(d) {
+    tick(d,dt) {
       const s=d.stage.name
       if(s==='phase2_burst')
         for(const [i,b] of d.bodies.entries()) move(b,mix(d.oldPoints[i],d.anchor,d.k))
       if(s==='split'||s==='uncoil')
         for(const [i,b] of d.bodies.entries()) move(b,mix(d.anchor,d.points[i],d.k))
+      if(s==='gap'||s==='seed')
+        for(const [i,b] of d.bodies.entries()) move(b,mix(b,d.points[i],Math.min(1,dt*13)))
     },
     a(d) {
-      d.links=[]
-      d.open=false
-      if(!d.reforming) return graft(d,0)
+      if(!d.reforming) return bite(d)
       d.reforming=false
       d.blink={body:d.owner,at:d.clock+.16}
-      d.go('uncoil',.54,'split','',()=>{d.place();d.blink=null;graft(d,0)})
+      d.go('uncoil',.42,'split','',()=>{d.place();d.blink=null;bite(d)})
     },
-    b:seed
+    b(d) {
+      const p=d.p,v=angle(d.anchor,p)+pi/2
+      const seeds=[A.blast(p,54)]
+      if(d.second) for(const i of sides) seeds.push(A.blast(at(p,v,i*118),42))
+      A.attack(d,'seed',d.second?.9:1.04,seeds,{pose:'channel'})
+    }
   })
 
   // The Walking Earthquake. Lock every branch before launch. A new
-  // obstruction may cancel a leg, never reroute it through the refuge.
+  // obstruction may cancel a leg, never reroute it through safe floor.
   function stampede(d) {
     d.columns=sides.map(i=>{
       const q=at(d.anchor,pi/2,86*i)
@@ -320,7 +213,7 @@
     d.stumps=d.columns.map(l=>l.to)
     d.course=[]
     d.prints=[]
-    d.pad=d.dust=null
+    d.dust=null
   }
   function clear(l) {
     const steps=Math.ceil(dist(l.from,l.to)/8)
@@ -343,21 +236,6 @@
       l.echo=side!==sign
       if(clear(l)) d.course.push(l)
     }
-    // Use the actual clipped approach in practice. Prefer the inside
-    // shoulder, with enough room for both the pad and the runner.
-    const heading=angle(o,fork)
-    const choices=[.55,.25,0].flatMap(k=>sides.map(i=>
-      fit(at(mix(o,fork,k),heading+i*pi/2,104),38)))
-    const safe=q=>G.World.floor(q.x,q.y)&&!d.course.some(l=>on({...q,r:35},l))
-    const score=q=>dist(q,d.anchor)+(dist(q,at(o,up,o.bodyH*.5))<105?140:0)
-    d.pad=choices.filter(safe).sort((a,b)=>score(a)-score(b))[0]
-    if(!d.pad) {
-      for(let i=0;i<12;i++) {
-        const q=at(d.anchor,i*pi/6,148)
-        if(safe(q)) {d.pad=q;break}
-      }
-      if(!d.pad) return d.relocate()
-    }
     d.prints=[]
     d.go('trample',1.26,'windup','',()=>{
       const [main]=d.course
@@ -372,20 +250,12 @@
       let hit=false
       function sweep(l,from,to) {
         const r=line(from,to,l.width)
-        const prey=E.wipe(e=>on(e,r))
-        if(prey) {
-          const trail=tracks[d.course.indexOf(l)]
-          trail[dist(to,trail[0])<dist(to,trail[1])?0:1].safe=true
-        }
+        E.wipe(e=>on(e,r))
         if(!hit&&on(d.p,r)) {hit=true;d.hit()}
       }
       function finish() {
         d.dust=null
         d.prints=tracks.flat().reverse()
-        if(d.second) {
-          d.prints.sort((a,b)=>dist(b,fork)-dist(a,fork))
-          d.prints.push({...fork,safe:true})
-        }
         d.gap()
       }
       impact(d)
@@ -407,24 +277,29 @@
     },null,d.course.length)
   }
   function prints(d) {
-    const stride=.36
-    d.prints.forEach((q,i)=>q.at=1.05+i*stride)
-    const pads=[d.pad,...d.prints.filter(q=>q.safe)]
-    d.go('afterstep',d.prints.at(-1).at+.4,'channel','',()=>d.gap(),()=>{
-      const pad=pads.find(q=>dist(d.p,q)<=34)
-      if(pad) {
-        ring(pad,56)
-        const from=pos(d.owner),to=fit(at(pad,angle(pad,from),52),48)
-        return d.go('bogged',.34,'charge','',()=>d.solve(),k=>move(d.owner,mix(from,to,k)))
-      }
+    // Erupt back along the locked tracks, at most three live prints.
+    const stride=.34,wind=d.second?.86:.98
+    d.prints.forEach((q,i)=>q.at=wind+i*stride)
+    let caught=false
+    // Follow the quake back toward the runner while the prints erupt.
+    // Only the red prints can hit on the return.
+    const start=pos(d.owner),near=fit(at(d.p,angle(d.p,start),74),60)
+    function stumble() {
+      if(caught) return d.gap()
+      // Stagger back into melee reach on a clean dodge.
+      const from=pos(d.owner),to=fit(at(d.p,angle(d.p,from),56),56)
+      d.go('bogged',.36,'charge','',()=>d.solve(),k=>move(d.owner,mix(from,to,k)))
+    }
+    d.go('afterstep',d.prints.at(-1).at+.12,'channel','',stumble,()=>{
+      move(d.owner,mix(start,near,Math.min(1,d.elapsed/.76)))
       for(const q of d.prints) if(!q.spent&&d.elapsed>=q.at) {
         q.spent=true
-        if(q.safe) continue
         impact(d)
         ring(q,52,'#ff5269')
-        if(dist(q,d.p)<=52+d.p.r) d.hit()
+        if(dist(q,d.p)<=52+d.p.r) {caught=true;d.hit()}
       }
-    },3)
+    },Math.min(3,d.prints.length))
+    d.wind=wind
   }
   register('earthquake',{
     wipe:true,layout:d=>[at(d.anchor,0,-160)],
@@ -443,133 +318,26 @@
     a:trample,b:prints
   })
 
-  // Stone Shepherd. The two slabs are encounter geometry, not map tiles.
-  // The same rectangles clip the rake, stop feet and catch the roller.
-  function slab(q,w,r) {
-    return Math.abs(q.x-w.x)<16+r&&Math.abs(q.y-w.y)<48+r
-  }
-  function court(d) {
-    const {p,anchor:o}=d
-    let blocked=false
-    const r=d.cage-p.r
-    if(dist(p,o)>r) {
-      move(p,at(o,angle(o,p),r))
-      blocked=true
-    }
-    for(const w of d.walls) if(slab(p,w,p.r)) {
-      const x=p.x-w.x,y=p.y-w.y
-      if(16-Math.abs(x)<48-Math.abs(y)) p.x=w.x+(x<0?-1:1)*(16+p.r)
-      else p.y=w.y+(y<0?-1:1)*(48+p.r)
-      blocked=true
-    }
-    return blocked
-  }
-  function roller(d) {
-    const {p,anchor:o,seam}=d
-    const free=q=>dist(o,q)<d.fence-22&&G.World.floor(q.x,q.y)&&!d.walls.some(w=>slab(q,w,22))
-    const toward=angle(p,seam)
-    for(const center of [p,o]) for(let i=0;i<16;i++) {
-      const a=toward+Math.ceil(i/2)*(i%2?-1:1)*pi/8
-      const q=at(center,a,60)
-      if(free(q)&&free(at(q,angle(q,seam),-35))&&clear(line(q,seam,40))) {
-        d.rock=q
-        d.roll=null
-        return
-      }
-    }
-    d.rock=pos(o)
-    d.roll=null
-  }
-  function ridge(d) {
-    d.fence=radius(d,228)
-    d.pushable=false
-    d.walls=sides.map(i=>({x:d.anchor.x+i*134,y:d.anchor.y+i*22}))
-    d.seam=d.walls[d.second?0:1]
-    d.rake=d.walk=null
-    roller(d)
-  }
+  // Stone Shepherd. A stationary thrower in a solid circular court.
+  function ridge(d) {d.fence=radius(d,228)}
   function raise(d) {
     ridge(d)
     d.cage=d.fence
     E.contain(d.p)
   }
-  function rake(d) {
-    const from=d.owner,a=angle(from,d.p)
-    d.pushable=true
-    d.rake=line(from,at(from,a,334),36)
-    for(let n=0;n<=334;n+=2) {
-      const q=at(from,a,n)
-      if(d.walls.some(w=>slab(q,w,0))) {
-        d.rake.far=d.rake.to
-        d.rake.to=q
-        break
-      }
-    }
-    d.go('rake',1.18,'windup','',()=>{
-      impact(d)
-      strike(d.rake)
-      const beyond=d.rake.far&&dist(d.p,from)>dist(d.rake.to,from)
-      if(on(d.p,d.rake)&&!beyond) d.hit()
-      d.gap('',(k,dt)=>shepherd(d,dt))
-    },(k,dt)=>shepherd(d,dt),1)
-  }
-  function breakWall(d) {
-    const w=d.seam
-    ring(w,68)
-    d.pushable=false
-    d.roll=d.rock=d.walk=null
-    if(!d.second) return d.solve()
-    const from=pos(w)
-    d.go('ram',.46,'charge','',()=>{
-      ring(d.owner,89)
-      impact(d)
-      d.solve()
-    },k=>move(w,mix(from,d.owner,k)))
-  }
-  function shepherd(d,dt) {
-    const {rock:q,p,seam:w}=d
-    if(!d.roll) {
-      if(!G.World.floor(q.x,q.y)||d.walls.some(b=>slab(q,b,18))) return roller(d)
-      if(!p.walked||p.steering==null||dist(p,q)>p.r+22||Math.cos(p.steering-angle(p,q))<.3) return
-      // Snap to the lit seam when shouldered from the arrow side.
-      const a=angle(q,w)
-      d.roll={a:Math.cos(p.steering-a)>.48?a:p.steering,left:260}
-      impact(d)
-    }
-    const r=d.roll
-    move(q,at(q,r.a,240*dt))
-    if(slab(q,w,20)) return breakWall(d)
-    if((r.left-=240*dt)<=0||dist(q,d.anchor)>d.cage-19||!G.World.floor(q.x,q.y)||
-      d.walls.some(b=>slab(q,b,20))) roller(d)
-  }
-  function awaken(d) {
-    const w=d.seam
-    d.walk=line(w,at(w,d.second?0:pi,154),32)
-    d.go('kneel',1.52,'channel','',()=>{
-      impact(d)
-      let hit=false
-      d.go('sentinel',2.8,'charge','',()=>{
-        raise(d)
-        d.gap()
-      },(k,dt)=>{
-        move(w,mix(d.walk.from,d.walk.to,k))
-        if(!hit&&slab(d.p,w,d.p.r+2)) {hit=true;d.hit()}
-        E.contain(d.p)
-        shepherd(d,dt)
-      },1)
-    },(k,dt)=>shepherd(d,dt),1)
-  }
   register('walking-cairn',{
-    layout:d=>[at(d.anchor,up,122)],preview:ridge,enter:raise,transform:raise,contain:court,
-    dispose(d) {
-      d.walls=[]
-      d.pushable=false
-      d.rock=d.roll=d.rake=d.walk=d.cage=null
+    layout:d=>[at(d.anchor,up,122)],preview:ridge,enter:raise,transform:raise,
+    a(d) {
+      const q=d.owner,a=angle(q,d.p)
+      A.attack(d,'rake',d.second?1.06:1.2,[A.arc(q,a,.72,194)])
     },
-    tick(d) {
-      if(d.stage.name==='recover'&&d.stage.elapsed===0) raise(d)
-      if(d.rock&&!d.roll&&!G.World.floor(d.rock.x,d.rock.y)) roller(d)
-    },
-    a:rake,b:awaken
+    b(d) {
+      const o=d.owner,a=angle(o,d.p)
+      const rocks=(d.second?[-1,0,1]:[0,1]).map(i=>{
+        const q=at(o,a+pi/2,i*132)
+        return line(q,at(q,a,386),60)
+      })
+      A.attack(d,'roll',d.second?.94:1.1,rocks,{flight:'avalanche',duration:.72})
+    }
   })
 })()

@@ -55,7 +55,22 @@ function play(c,slot,depth,hero) {
     const d=Math.hypot(b.x-p.x,b.y-p.y)
     const dir=a+Math.PI/2+G.U.clamp((d-Math.min(185,p.signature.range*.76))/55,-1.15,1.15)
     const orbit=[Math.cos(dir),Math.sin(dir)]
-    // A fixed orbit ignores stop lights, plates and changing safe zones.
+    // Validate the geometry used by the pilot, including moving lane heads.
+    const stage=st.encounter?.stage
+    if(stage?.marks) {
+      assert.equal(stage.zones,stage.marks.length,id)
+      assert(stage.zones>0&&stage.zones<=3&&!stage.call,id)
+      for(const m of stage.marks) {
+        if(m.from) {
+          assert(m.width>0&&Number.isFinite(m.from.x+m.from.y+m.to.x+m.to.y),id)
+          if(m.head) assert(G.Combat.segment(m.from,m.to,{...m.head,r:.001},0),id)
+        } else assert(m.r>m.inner&&m.inner>=0&&Number.isFinite(m.x+m.y+m.r),id)
+      }
+    }
+    if(c.dex===50&&st.encounter?.heat) {
+      const d=st.encounter
+      assert(d.heat.length+(d.rain?1:0)<=3&&d.heat.every(q=>Number.isFinite(q.x+q.y+q.r+q.until)),id)
+    }
     g.tick(dt,st.encounter?evade(G,p,st,orbit):orbit)
     assert(C.zones()<=3,id)
     for(const o of [p,...M.list]) assert(Number.isFinite(o.hp+o.maxHp+o.x+o.y+o.vx+o.vy),id)

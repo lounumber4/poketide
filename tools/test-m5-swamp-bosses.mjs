@@ -8,7 +8,7 @@ const specs=[
   [43,88,'F# Phrygian',9,-1,'siphon','wick','procession',1.55],
   [224,118,'G Dorian',8,3,'slam','tendrils','pulse',1.4],
   [37,78,'D harmonic minor',15,1,'lances','raise','nova',2],
-  [215,90,'Ab Aeolian',10,-2,'pall','toll','toll',1.85],
+  [215,90,'Ab Aeolian',10,-2,'pall','toll','echo',1.85],
   [225,116,'A Phrygian',12,0,'lunge','cleave','shockwave',1.75]
 ]
 const {G,start}=harness()
@@ -120,18 +120,18 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     }
     p.invuln=0
     until(d,a)
-    if(id===215||id===43) until(d,b)
+    if(id===43) until(d,b)
     for(let j=0;j<180&&p.hp===p.maxHp;j++) step()
     const loss=(p.maxHp-p.hp)/p.maxHp
     assert(loss>.1&&loss<=.32+1e-8,id+' idle damage '+loss)
     const hp=p.hp
     frames(35);close(p.hp,hp)
     p.invuln=500
-    if(id!==215&&id!==43) until(d,b)
+    if(id!==43) until(d,b)
     shift(d)
     until(d,a)
     until(d,b)
-    if(id===225) until(d,next)
+    if(id===225||id===215) until(d,next)
     assert(!st.fen.vents.length&&!st.fen.fields.length&&!st.fen.returns.length)
     assert(!G.Hazards.zones.length&&!G.Hazards.campTime&&st.spawnLocks.size===1)
     const e=d.owner,f=d.bodies.at(-1)
@@ -292,36 +292,41 @@ for(const second of [false,true]) {
   d.owner.die(null,true)
   assert(c.body.dead&&!d.rushes.length)
 }
-{
-  const d=enter(215),p=d.p
-  assert.equal(d.st.remains.length,0)
-  put(p,d.graves[0]);step()
-  until(d,'march')
-  assert.equal(d.routes.length,2)
-  for(const l of d.routes) {
-    assert(E.dist(l.from,d.shelter)>80)
-    l.body.hurt(1e6)
-  }
+// Marching ghosts occupy only their red lanes. The first bell locks
+// its center once, then the empty center becomes safe for the echo.
+for(const second of [false,true]) {
+  const d=enter(215),{p}=d
+  land(d)
+  if(second) shift(d)
+  until(d,'pall')
+  const lines=d.stage.marks
+  assert.equal(lines.length,second?3:2)
+  assert(!d.graves&&!d.shelter&&!d.thread)
+  const l=lines.find(l=>G.EncounterActions.covers(l,p))
+  const mid=E.mix(l.from,l.to,.5)
+  put(p,E.at(mid,E.angle(l.from,l.to)+Math.PI/2,59))
   p.invuln=0
+  until(d,'march')
+  frames(20)
+  assert(E.dist(l.head,l.from)>160)
+  until(d,'toll')
+  assert(d.blink&&M.list.length===1)
+  const q=d.stage.marks[0]
+  put(p,E.at(q,0,106))
+  until(d,'echo')
+  const echo=d.stage.marks[0]
+  close(E.dist(q,echo),0)
+  assert(echo.r===182&&echo.inner===88&&G.EncounterActions.covers(echo,p))
+  put(p,q)
   until(d,'exposed')
   close(p.hp,p.maxHp)
-  assert(!p.kills&&!d.echoes.length&&!d.st.remains.length)
-  until(d,'recover');shift(d)
-  put(p,d.graves[0]);step()
-  assert(d.first&&!d.shelter)
-  put(p,E.mix(d.thread.from,d.thread.to,.55));step(east)
-  put(p,d.thread.to);step()
-  assert(d.reversed&&d.shelter!==d.first)
-  until(d,'toll')
-  assert(!d.echoes.length)
-  close(E.dist(d.bell,d.first),0)
-  until(d,'exposed')
+  close(d.remaining,1.85)
+  assert(!p.kills&&!d.st.remains.length)
 }
 {
   const d=enter(215)
   land(d);until(d,'echo')
-  assert.equal(d.echoes.length,3)
-  put(d.p,E.mix(d.echoes[1].from,d.bell,.52))
+  put(d.p,E.at(d.stage.marks[0],0,142))
   d.p.invuln=0;until(d,'gap')
   assert(d.p.hp<d.p.maxHp)
 }
@@ -366,7 +371,7 @@ for(const second of [false,true]) {
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS counterplay | shared siphon, Cork, shockwaves, nova friendly fire, empty graves, dash and cleave, handoff, 12 poses')
+console.log('PASS counterplay | shared siphon, Cork, shockwaves, nova friendly fire, bearers and bell echo, dash and cleave, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -440,10 +445,9 @@ function scenes() {
     if(s==='lances'||s==='tendrils') check(paths.filter(q=>q.mid&&q.h===d.lanes[0].width&&visible(q.mid)).length===d.lanes.length,'sweep')
     if(s==='raise'||s==='rush') check(lanes(38)===d.rushes.length,'undead')
     if(s==='nova') check(disks(d.nova.r),'soul nova')
-    if(s==='pall') check(disks(38)||disks(48),'seals')
-    if(s==='march') check(d.routes.length&&d.routes.length<=3,'procession')
-    if(s==='toll') check(disks(260)&&disks(48),'bell and shelter')
-    if(s==='echo') check(lanes(42)===d.echoes.length,'echo lanes')
+    if(s==='pall'||s==='march') check(lanes(46)===(d.second?3:2),'bearer lanes')
+    if(s==='toll') check(disks(66),'bell strike')
+    if(s==='echo') check(disks(182)&&disks(88),'echo band')
     if(s==='lunge') check(lanes(56),'lunge')
     if(s==='cleave') check(disks(d.reach),'scythe')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
@@ -481,12 +485,6 @@ function scenes() {
         return render()
       }
       let axis=[0,0]
-      if(d.dex===215) {
-        const q=d.first?d.thread.to:d.graves[0]
-        if((s==='enter'||s==='pall')&&!d.shelter&&G.Encounters.dist(d.p,q)>5)
-          axis=G.U.norm(q.x-d.p.x,q.y-d.p.y)
-        if(s==='march'&&d.k<.27) axis=[1,0]
-      }
       if(d.dex===43) {
         if(s==='split'&&d.owner.hp===d.owner.maxHp) d.bodies[1].hurt(85)
         if(s==='siphon'&&d.k<.34) axis=d.second?[0,1]:[1,0]

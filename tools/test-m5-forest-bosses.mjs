@@ -6,10 +6,10 @@ import {evade} from './trial-steering.mjs'
 
 const specs=[
   [69,144,'E Dorian',8,2,'flush','claim','alpha',1.65],
-  [218,136,'B Mixolydian',13,1,'pollen','sickle','pollen',1.6],
-  [10,106,'G Phrygian',16,-1,'graft','seed','graft',2],
+  [218,136,'B Mixolydian',13,1,'bloom','sickle','harvest',1.6],
+  [10,106,'G Phrygian',16,-1,'bite','seed','bite',2],
   [63,120,'D Aeolian',14,2,'trample','afterstep','trample',1.7],
-  [222,82,'F Ionian',15,-2,'rake','kneel','sentinel',2.25]
+  [222,82,'F Ionian',15,-2,'rake','roll','avalanche',2.25]
 ]
 const {G,start}=harness()
 const {Game:g,Encounters:E,Spawner:S,EnemyMgr:M,Projectiles:P}=G
@@ -217,98 +217,83 @@ for(const id of [69,63]) {
   until(d,'exposed')
   assert.notEqual(lead,d.leader)
 }
-// The ward drops at interception. Even in motion a protected stem follows
-// the queen cell, and overlapping blades cannot cut its safe side.
-{
-  const d=enter(218),{p}=d
-  land(d);until(d,'pollen');frames(5)
-  assert(d.owner.shield>0)
-  put(p,d.pollen);step()
-  assert(!d.owner.shield&&d.catches===1)
+// No pollen, healing or shield. Blades keep their locked crossing as the
+// player sidesteps and grant the full opening on either side.
+for(const second of [false,true]) {
+  const d=enter(218),p=d.p
+  land(d)
+  if(second) shift(d)
+  until(d,'bloom')
+  assert.equal(d.stage.marks.length,second?3:2)
+  const from=E.pos(d.owner),hp=d.owner.hp
   until(d,'sickle')
-  assert(!d.stems[0].safe&&d.stems[1].safe)
-  put(p,d.hub);step()
-  assert(d.owner.exposed)
-  until(d,'recover');shift(d)
-  until(d,'pollen')
-  put(p,d.pollen);step()
-  put(p,d.anchor)
-  until(d,'sickle')
-  const before=E.pos(d.hub)
-  frames(15)
-  close(E.dist(before,d.hub),45*.25)
-  close(E.dist(d.stems[1].to,d.hub),0)
-  assert(d.stems[1].safe&&!d.owner.shield&&!d.stems[0].safe)
-  until(d,'harvest')
+  assert(E.dist(from,d.owner)>10&&!d.owner.shield&&!d.pollen)
+  const blades=d.stage.marks
+  for(const l of blades) close(E.dist(E.mix(l.from,l.to,.5),p),0)
+  const a=E.angle(blades[0].from,blades[0].to)+.62+Math.PI/2
+  put(p,E.at(p,a,94))
   p.invuln=0
-  for(let j=0;j<32;j++) {
-    const l=d.stems[1]
-    put(p,E.mix(l.from,l.to,.28));step()
-  }
+  until(d,'harvest')
+  frames(15)
+  assert(blades.every(l=>E.dist(l.head,l.from)>110))
+  until(d,'exposed')
   close(p.hp,p.maxHp)
-  until(d,'pollen')
-  for(let j=0;j<176&&stage(d)!=='gap';j++) {
-    if(d.pollen) put(p,d.pollen)
-    step()
-  }
-  until(d,'sickle')
-  assert(d.catches===2&&d.stems.every(l=>l.safe))
-  put(p,d.hub);step()
-  assert(d.owner.exposed)
+  close(d.owner.hp,hp)
+  close(d.remaining,1.6)
 }
-// Interrupt a clipped link. Re-form the same three actors without a heal,
-// then cut both rotated junctions and walk out of the locked seed shadow.
+// Interrupt the two-head snap. The very same actors regroup into the
+// rotated three-way bite. No junction, hedge or automatic heal survives.
 {
   const d=enter(10),{p}=d
-  land(d);until(d,'graft')
-  step(east)
-  const old=d.links[0],actors=[...d.bodies]
-  assert(old.cut)
+  land(d);until(d,'bite')
+  assert.equal(d.stage.marks.length,2)
+  const retired=d.stage.marks,actors=[...d.bodies]
   shift(d)
   const hp=d.owner.hp
-  assert(!d.links.length)
-  until(d,'graft')
-  assert.equal(d.bodies.length,3)
+  until(d,'bite')
+  const lanes=d.stage.marks
+  assert(lanes.length===3&&lanes!==retired)
   assert(d.bodies.every((b,i)=>b===actors[i]&&E.dist(b,d.points[i])<.01))
-  assert(!d.links.includes(old))
-  for(const i of [0,1]) {
-    for(let j=0;j<100&&!d.links[i];j++) step()
-    const l=d.links[i]
-    put(p,l.q);step(east)
-    assert(l.cut)
-  }
+  const q=E.pos(p)
+  put(p,E.at(q,0,130))
+  until(d,'snap')
+  until(d,'gap')
+  for(const l of lanes) close(E.dist(l.body,q),0)
   until(d,'seed')
+  assert.equal(d.stage.marks.length,3)
   close(d.owner.hp,hp)
-  close(E.dist(d.seed,d.links[1].q),0)
-  put(p,E.at(d.anchor,0,300));E.contain(p)
-  assert(E.dist(p,d.anchor)<=226-p.r)
+  put(p,E.at(d.anchor,Math.PI,300));E.contain(p)
+  close(E.dist(p,d.anchor),d.cage-p.r)
+  p.invuln=0
   until(d,'exposed')
-  assert(d.open&&!d.patch)
+  close(p.hp,p.maxHp)
   close(d.remaining,2)
 }
-// A blocked dust branch is suppressed in place. No unannounced rotation
-// into the safe pad. A trampled enemy leaves a second refuge.
+// An obstructed fork cancels in place. Even on an empty court, dodging
+// the rolling footprints grants a break and brings the monarch in reach.
 {
   const d=enter(63),{p}=d
   land(d);until(d,'trample');shift(d)
   const [main,heavy,echo]=d.course
-  const prey=ordinary(E.mix(main.from,main.to,.5)),pad=E.pos(d.pad)
+  const prey=ordinary(E.mix(main.from,main.to,.5))
   const floor=G.World.floor
   G.World.floor=(x,y)=>E.dist({x,y},echo.to)>14&&floor(x,y)
   try {until(d,'rush')} finally {G.World.floor=floor}
   assert(d.course.length===2&&d.course[1]===heavy)
-  close(E.dist(d.pad,pad),0)
-  assert(!d.course.some(l=>G.Combat.segment(l.from,l.to,{...pad,r:34},l.width)))
   until(d,'afterstep')
-  assert(prey.dead&&!p.kills&&d.prints.filter(q=>q.safe).length>=2)
+  assert(prey.dead&&!p.kills&&d.prints.length===4&&!d.pad)
   close(E.dist(d.owner,heavy.to),0)
-  put(p,pad)
+  const q=E.at(d.anchor,-Math.PI/2,144)
+  assert(d.prints.every(v=>E.dist(q,v)>52+p.r))
+  put(p,q)
+  p.invuln=0
+  until(d,'bogged')
+  assert(d.prints.every(v=>v.spent))
   until(d,'exposed')
   assert(E.dist(d.owner,p)<95)
+  close(p.hp,p.maxHp)
   close(d.remaining,1.7)
 }
-// At the short practice edge the inside shoulder can collapse onto the
-// main lane. The marked refuge must still fit a complete disk on dry floor.
 {
   const d=enter(63),{p,st}=d
   land(d);until(d,'ready')
@@ -316,70 +301,62 @@ for(const id of [69,63]) {
   put(d.owner,{x:-46,y:48-edge.y})
   put(p,{x:14,y:22-edge.y})
   until(d,'trample')
-  assert(Math.abs(d.pad.y)+34<=edge.y&&Math.abs(d.pad.x)+34<=edge.x)
-  for(const l of d.course) assert(!G.Combat.segment(l.from,l.to,{...d.pad,r:34},l.width))
-}
-// A direct shove during the rake interrupts it before the hit frame.
-{
-  const d=enter(222),{p}=d
-  land(d);until(d,'rake')
+  assert(d.course.every(l=>Math.abs(l.to.y)+45<=edge.y&&Math.abs(l.to.x)+45<=edge.x))
+  until(d,'afterstep')
+  put(p,d.prints[0])
   p.invuln=0
-  const a=E.angle(p,d.rock)
-  until(d,'exposed',[Math.cos(a),Math.sin(a)])
-  assert(d.cue==='a'&&!d.roll&&!d.rock)
+  frames(Math.floor(d.wind/dt)-1)
   close(p.hp,p.maxHp)
+  frames(2)
+  assert(p.hp<p.maxHp)
+  until(d,'gap')
 }
-// Relocate an obstructed roller, test solid cover, then solve both phases
-// by walking alone. Props may never outlive their arena lease.
-{
+// The outer cage stays solid, the interior is open. The old roller and
+// slabs cannot block movement or be used to cancel the sweep.
+for(const second of [false,true]) {
   const d=enter(222),{p,st}=d
   land(d)
-  const first=d.rock,floor=G.World.floor
-  G.World.floor=(x,y)=>E.dist({x,y},first)>14&&floor(x,y)
-  try {step()} finally {G.World.floor=floor}
-  assert(E.dist(first,d.rock)>14)
-  put(p,E.at(d.seam,E.angle(d.owner,d.seam),54))
-  p.invuln=0
+  if(second) shift(d)
   until(d,'rake')
-  assert(d.rake.far)
-  until(d,'gap')
+  const [arc]=d.stage.marks
+  assert(G.EncounterActions.covers(arc,p)&&!d.rock&&!d.walls)
+  put(p,E.at(d.anchor,0,134));assert(!E.contain(p))
+  put(p,d.anchor)
+  until(d,'roll')
+  assert.equal(d.stage.marks.length,second?3:2)
+  put(p,E.at(d.anchor,0,66))
+  p.invuln=0
+  until(d,'avalanche')
+  frames(15)
+  assert(d.stage.marks.every(l=>E.dist(l.head,l.from)>100))
+  until(d,'exposed')
+  close(d.remaining,2.25)
   close(p.hp,p.maxHp)
-  until(d,'kneel')
-  for(const phase of [1,2]) {
-    if(phase===2) {until(d,'recover');shift(d);until(d,'kneel')}
-    const a=E.angle(d.rock,d.seam)
-    put(p,E.at(d.rock,a,-42))
-    frames(9,[Math.cos(a),Math.sin(a)])
-    assert(d.roll&&!P.all().length)
-    if(phase===2) until(d,'ram')
-    until(d,'exposed')
-    close(d.remaining,2.25)
-  }
   g.leavePractice()
-  assert(!d.walls.length&&!d.cage&&!d.rock&&!st.spawnLocks.size)
+  assert(!d.stage&&!d.cage&&!st.spawnLocks.size)
 }
 // An incoming wave invalidates all callbacks, then returns the forest
 // encounter with new geometry and the original health.
 {
   const d=enter(222,false),{p,st}=d
-  land(d);until(d,'sentinel')
+  land(d);until(d,'avalanche')
   const hp=d.owner.hp
   st.landing=G.BossCombat.warn(G.getCreature(69),1,p,st.time)
   const next=st.encounter
-  assert(d.parked&&!d.walls.length&&!d.stage&&!d.cage)
+  assert(d.parked&&!d.stage&&!d.cage)
   until(next,'flush')
   next.bodies[1].die(null,true)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
   close(d.owner.hp,hp)
   until(d,'rake')
-  assert(d.walls.length===2&&d.rock)
+  assert(d.cage&&d.stage.marks.length===1)
   g.surrender()
   assert(!st.encounter&&!st.spawnLocks.size)
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Forest counterplay | pack collision, clipped stems, split, blocked fork, ram, handoff, 12 poses')
+console.log('PASS Forest counterplay | pack collision, sickles, triple bite, blocked fork, boulders, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -447,17 +424,17 @@ function scenes() {
     if(s==='flush') check(disks(210),'howl')
     if(s==='claim') check(lanes(40)===2&&disks(29),'converging lanes')
     if(s==='alpha') check(disks(54),'third hunter')
-    if(s==='pollen') check(disks(30)&&d.combs.length===2,'carrier')
-    if(s==='sickle') check(lanes(38)===2&&disks(42),'scissors')
+    if(s==='bloom') check(disks(48)===(d.second?3:2),'blossoms')
+    if(s==='sickle'||s==='harvest') check(lanes(38)===2,'scissors')
     const boundary=r=>Math.min(r,(d.st.arena?.bounds.y??Infinity)-12)
     if(d.dex===10) check(disks(boundary(226)),'thorn fence')
-    if(s==='graft') check(disks(32)&&disks(39),'cuttable junction')
+    if(s==='bite') check(lanes(42)===(d.second?3:2),'snapping heads')
     if(s==='seed') check(disks(54),'sprout')
-    if(s==='trample') check(lanes(90)===(d.second?3:2)&&disks(34),'fork and refuge')
-    if(s==='afterstep') check(disks(52)&&disks(34),'backward steps')
-    if(d.dex===222) check(disks(boundary(228))&&disks(19)&&lanes(96)===2,'roller and walls')
-    if(s==='rake') check(lanes(36),'rake')
-    if(s==='kneel'||s==='sentinel') check(disks(20)&&disks(25),'seam and push')
+    if(s==='trample') check(lanes(90)===(d.second?3:2)&&!d.pad,'fork')
+    if(s==='afterstep') check(disks(52)>0&&disks(52)<=3,'backward steps')
+    if(d.dex===222) check(disks(boundary(228))&&!d.walls,'open court')
+    if(s==='rake') check(disks(194),'rake')
+    if(s==='roll'||s==='avalanche') check(lanes(60)===(d.second?3:2),'boulders')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -553,7 +530,7 @@ await browser(async({send,evaluate:ev})=>{
       }
       await shot('enter')
       for(const s of [a,b]) {
-        await ev('forest.seek("'+s+'",'+(s==='pollen'?.35:.55)+')')
+        await ev('forest.seek("'+s+'",'+.55+')')
         await shot(s)
       }
       await ev('forest.seek("phase2_burst",.38,true)')

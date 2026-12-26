@@ -267,4 +267,5 @@ for(const name of labels) assert(!reserved.has(name),name)
 execFileSync(process.execPath,['tools/check-originality.mjs','--strings'])
 console.log('PASS all 30 landings, four rare item lifecycles and effects, original strings and dual sprite sets')
 
-await challenge(batch)
+// Also verify the foreground encounter's phase II tell and zone budget.
+await challenge(batch,{215:['pall',3],217:['cross',2],218:['bloom',3]})

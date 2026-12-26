@@ -405,4 +405,5 @@ for(const dex of ids) {
 }
 execFileSync(process.execPath,['tools/check-originality.mjs','--strings'])
 console.log('PASS 64 SHA-256 checks and zero blocked strings')
-await challenge(ids)
+// Also verify the foreground encounter's phase II tell and zone budget.
+await challenge(ids,{228:['skewer',2],229:['bracket',3],230:['hammer',1],231:['belt',1]})

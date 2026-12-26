@@ -5,11 +5,11 @@ import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
 const specs=[
-  [56,154,'E Mixolydian',10,2,'fuse','relay','eggs',1.35],
+  [56,154,'E Mixolydian',10,2,'flare','dive','flare',1.35],
   [229,166,'F# Aeolian',6,-1,'bracket','pounce','hounds',1.6],
   [50,98,'C Phrygian',18,0,'breath','embers','strafe',1.9],
-  [217,142,'Bb harmonic minor',11,3,'choice','bid','ring',1.7],
-  [230,128,'Eb Dorian',12,-2,'race','rail','rail',2.15]
+  [217,142,'Bb harmonic minor',11,3,'cross','scythe','ring',1.7],
+  [230,128,'Eb Dorian',12,-2,'hammer','rail','rivet',2.15]
 ]
 const {G,start}=harness()
 const {Game:g,Encounters:E,Spawner:S,EnemyMgr:M,Projectiles:P}=G
@@ -173,20 +173,26 @@ for(const id of [56,229]) {
   assert(id===56?d.rimUntil===0:stage(d)==='ready'&&E.dist(d.owner,d.stride.to)>60)
 }
 
-// Cross a live wick and interrupt the next one. Both eggs take weapon
-// damage, but one piercing shot may only spend its hit once.
+// Flares commit to the snapshot and the two divers still share a meter.
+// Phase change must cancel the old volley before a piercing hit lands.
 {
   const d=enter(56),{p}=d
-  land(d);until(d,'fuse')
-  step(east)
-  assert(d.cold)
+  land(d);until(d,'flare')
+  const marks=d.stage.marks
+  assert.equal(marks.length,2)
+  frames(26,[0,1])
+  assert(!marks.some(m=>G.EncounterActions.covers(m,p)))
+  until(d,'dive')
+  const l=d.stage.marks[0]
+  assert.equal(l.body,d.owner)
+  put(p,E.at(l.from,E.angle(l.from,l.to)+Math.PI/2,82))
   until(d,'exposed')
   assert(d.bodies.every(b=>b.exposed))
   close(d.remaining,1.35)
-  until(d,'fuse')
-  const retired=d.fuses
+  close(E.dist(l.body,l.to),0)
+  until(d,'flare')
   shift(d)
-  assert(stage(d)==='eggs'&&d.fuses.length===2&&retired!==d.fuses&&!d.ignited)
+  assert(stage(d)==='flare'&&d.stage.marks.length===3&&!d.stage.marks.includes(marks[0]))
   const [a,b]=d.bodies
   const hp=a.hp
   a.hurt(10)
@@ -199,50 +205,39 @@ for(const id of [56,229]) {
   put(q,a);G.Combat.tick(0,p)
   assert(q.hits.size===1&&a.hp===after&&b.hp===after)
   close(d.health().hp,after)
-  step([-1,0])
-  assert(d.cold)
-  p.invuln=0
-  frames(40,[0,1])
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
+  until(d,'dive')
+  const first=d.stage.marks[0].body
+  until(d,'swoop');until(d,'dive')
+  assert.notEqual(d.stage.marks[0].body,first)
+  assert(!d.fuses&&!d.cold)
 }
-// Feed reflected curves using input alone. Neither jaw may cross the
-// outside tangent. The ghost is a path, never a target or a second meter.
-{
-  const paths=[]
-  for(const sign of [-1,1]) {
-    const d=enter(229),p=d.p
-    land(d);until(d,'read')
-    for(let i=0;i<4;i++) {
-      const a=sign*(i-3)*Math.PI/8
-      frames(8,[Math.cos(a),Math.sin(a)])
-    }
-    until(d,'bracket')
-    assert.equal(d.turn,sign)
-    for(const l of d.lanes) for(let i=0;i<=16;i++) {
-      const q=E.at(p,0,10*i)
-      assert(!G.Combat.segment(l.from,l.to,{...q,r:p.r+6},36))
-    }
-    paths.push(d.lanes)
-    until(d,'pounce')
-    frames(28,[0,-sign])
-    until(d,'collar')
-    put(p,d.collar);step(east)
-    assert.equal(stage(d),'exposed')
-    until(d,'recover')
-    shift(d)
-    frames(55,[-1,0])
-    frames(33,[0,sign])
-    until(d,'bracket')
-    assert(d.ghost.length>3&&d.ghost.at(-1).length<=160)
-    until(d,'hounds');frames(22)
-    assert(E.dist(d.ghostHead,d.ghost[0])>10)
-    assert.equal(M.list.length,1)
+// No turn or collar input. Both the pack and the blink pounce commit
+// to the published capsule even if the runner turns during windup.
+for(const second of [false,true]) {
+  const d=enter(229),{p}=d
+  land(d)
+  if(second) shift(d)
+  until(d,'bracket')
+  const lanes=d.stage.marks
+  assert.equal(lanes.length,second?3:2)
+  const origin=E.pos(p)
+  frames(15,east)
+  until(d,'hounds')
+  frames(10)
+  for(const l of lanes) {
+    close(E.dist(E.mix(l.from,l.to,.5),origin),0)
+    assert(E.dist(l.head,l.from)>60)
   }
-  for(const [i,l] of paths[0].entries()) for(const k of ['from','to']) {
-    close(l[k].x,paths[1][i][k].x)
-    close(l[k].y,-paths[1][i][k].y)
-  }
+  assert.equal(M.list.length,1)
+  until(d,'pounce')
+  const l=d.stage.marks[0],to=E.pos(l.to)
+  assert(d.blink&&E.dist(l.from,d.owner)===0)
+  put(p,E.at(l.from,E.angle(l.from,l.to)+Math.PI/2,82))
+  p.invuln=0
+  until(d,'exposed')
+  close(E.dist(to,d.owner),0)
+  close(p.hp,p.maxHp)
+  assert(!d.collar&&!d.history)
 }
 function ordinary(q) {
   const e=new G.Enemy(G.getCreature(38),q.x,q.y,{hp:100,spd:100,dmg:6,xp:80})
@@ -268,7 +263,7 @@ for(const id of [50,217,230]) {
   assert(victims.every(e=>e.dead)&&!elite.dead&&!safe.dead)
   assert(!p.kills&&!st.drops.length&&!st.remains.length&&!P.all().some(q=>!q.friendly))
   close(p.gold,gold)
-  if(id===230) assert.equal(d.plates.length,4)
+  if(id===230) assert.equal(d.belts.length,2)
   if(id===50) until(d,'ready')
   close(p.hp,p.maxHp)
 }
@@ -295,6 +290,7 @@ for(const id of [50,217,230]) {
   for(let j=0;j<2;j++) {
     until(d,'breath')
     close(d.remaining,.7)
+    assert(d.heat.some(q=>q.until>d.clock+d.remaining),'previous breath still burning')
     put(p,E.at(d.owner,d.aim+(j?1.4:-1.4),96))
     until(d,'blaze')
   }
@@ -309,8 +305,15 @@ for(const id of [50,217,230]) {
   until(d,'afterburn')
   close(E.dist(d.owner,l.to),0)
   until(d,'exposed')
-  assert(!d.trail&&!d.embers.length)
+  assert(!d.trail&&!d.embers.length&&d.heat.length===2)
   close(p.hp,hp)
+  assert(d.rain&&E.dist(d.rain,d.owner)>200)
+  const drop=E.pos(d.rain)
+  frames(80)
+  assert(!d.rain&&d.heat.length===1)
+  close(E.dist(d.heat[0],drop),0)
+  until(d,'breath')
+  assert(d.heat[0].until>d.clock+d.remaining)
 }
 {
   const d=enter(50),{p}=d
@@ -327,74 +330,103 @@ for(const id of [50,217,230]) {
   step()
   const loss=p.maxHp-p.hp
   assert(loss>0&&loss<=p.maxHp*.16+1e-8)
-  until(d,'gap')
+  assert(d.remaining>1.5)
+  frames(50)
   close(p.maxHp-p.hp,loss)
-  assert(!d.trail)
+  until(d,'gap')
+  assert(p.maxHp-p.hp<=p.maxHp*.32+1e-8&&!d.trail)
+  assert(d.heat.length===2)
   until(d,'blaze')
   shift(d)
-  assert(!d.stream&&!d.trail&&!d.embers.length)
+  assert(!d.stream&&!d.trail&&!d.embers.length&&!d.heat.length)
 }
-// Final legal tick spends just the free token. The order stays locked,
-// including the origin of the second shape, while real gold is untouched.
+// A corner and the previous pool block opposite shoulders. Allow the
+// slower walk, and keep the new mark entirely on the practice floor.
 {
-  const d=enter(217),{p}=d
-  put(p,d.star);step()
-  assert(d.spent)
-  put(p,d.anchor);until(d,'choice')
-  assert.equal(d.order[0].kind,'ring')
-  put(p,d.star);until(d,'ring')
-  assert.equal(d.order.length,1)
-}
-{
-  const d=enter(217),{p}=d
+  const d=enter(50),{p}=d
   land(d);shift(d)
-  const gold=p.gold
-  assert.deepEqual(d.order.map(l=>l.kind),['cross','ring'])
-  frames(Math.ceil(d.remaining/dt)-1)
-  put(p,d.star);step()
-  assert(d.spent&&stage(d)==='ring')
-  const chosen=d.order
-  assert.deepEqual(chosen.map(l=>l.kind),['ring','cross'])
-  close(E.dist(d.star,chosen[1].o),0)
-  until(d,'cross')
-  assert.equal(chosen,d.order)
-  until(d,'bid')
-  put(p,E.at(d.owner,d.start-.8,90))
-  until(d,'exposed')
-  assert(!d.beam&&d.star&&!d.dummy)
-  close(p.gold,gold)
+  d.st.arena.bounds={x:259,y:376}
+  put(d.owner,{x:-122,y:-90})
+  put(p,{x:-247,y:73})
+  d.heat=[{x:-211,y:43,r:34,until:d.clock+1.7}]
+  until(d,'breath')
+  close(d.remaining,.94)
+  const aim=d.aim
+  until(d,'blaze')
+  frames(36)
+  const mark=d.heat.at(-1)
+  assert(Math.abs(mark.x)+mark.r<=259+1e-6)
+  close(E.angle(d.owner,mark),aim)
+  assert(mark.r<E.dist(mark,d.owner)*Math.sin(d.jet))
+  assert(mark.until-d.clock>2.2)
 }
-// Resolve ties before worker collection, keep cover through lock and
-// stop both the damage and the board wipe at the plate.
+// A lingering patch can hurt on the B warning, but a ledger reset
+// cannot produce another fire hit inside the same 900 ms grace.
 {
-  const d=enter(230),{p}=d
-  land(d);until(d,'race')
-  const q=d.plates[0]
-  put(d.worker,q);put(p,q);step()
-  assert(q.cold&&!q.taken&&d.loaded===0)
-  for(const plate of d.plates.slice(1)) {put(p,plate);step()}
-  const cover=d.plates.at(-1)
-  put(p,E.at(cover,E.angle(d.gun,cover),50))
-  until(d,'rail')
-  assert(d.rails[0].cover===cover&&!d.loaded)
-  const behind=ordinary(p),front=ordinary(E.mix(cover,d.gun,.78))
+  const d=enter(50),{p}=d
+  land(d);until(d,'gap')
+  const q=d.heat[0]
+  put(p,q)
+  p.invuln=0
+  d.nextScorch=0
+  d.hitAt=-Infinity
+  step()
+  const hp=p.hp
+  assert(hp<p.maxHp&&hp>=.84*p.maxHp)
+  until(d,'embers')
+  frames(42)
+  close(p.hp,hp)
+  assert(d.heat.length&&d.embers.length===2)
+}
+// The toll is always a cross, then an annulus in frenzy. No gold or
+// position input changes the order or the locked origin.
+for(const second of [false,true]) {
+  const d=enter(217),{p}=d
+  land(d)
+  if(second) shift(d)
+  until(d,'cross')
+  const gold=p.gold,q=E.pos(p)
+  assert(!d.star&&!d.dummy&&d.stage.marks.length===2)
+  put(p,E.at(q,Math.PI/4,72))
+  if(second) {
+    until(d,'ring')
+    const [m]=d.stage.marks
+    close(E.dist(q,m),0)
+    assert(m.inner===92&&m.r===176)
+  }
+  until(d,'scythe')
+  const [arc]=d.stage.marks
+  assert(G.EncounterActions.covers(arc,p))
+  put(p,E.at(arc,arc.a+1.36,110))
   p.invuln=0
   until(d,'exposed')
-  assert(front.dead&&!behind.dead&&!p.kills&&d.returned===cover)
   close(p.hp,p.maxHp)
-  until(d,'recover')
-  shift(d)
-  const start=E.pos(d.gun),anvil=E.pos(d.owner)
-  frames(30)
-  close(E.dist(d.gun,start),28)
+  close(p.gold,gold)
+}
+// Hammer, shock band, then a volley. Only swept rivets hit bystanders.
+for(const second of [false,true]) {
+  const d=enter(230),{p}=d
+  land(d)
+  if(second) shift(d)
+  until(d,'hammer')
+  const q=d.stage.marks[0]
+  assert.equal(q.r,78)
+  until(d,'anvil')
+  close(E.dist(q,d.stage.marks[0]),0)
+  assert(!G.EncounterActions.covers(d.stage.marks[0],p))
   until(d,'rail')
-  close(E.dist(d.owner,anvil),0)
-  assert(d.loaded>=2&&d.rails.length===2)
-  const l=d.rails[1],target=d.plates.find(q=>!q.taken&&!q.cold)??d.lastHot
-  assert(G.Combat.segment(l.from,l.to,{...target,r:0},1))
-  const origin=E.pos(d.gun)
-  frames(38)
-  close(E.dist(origin,d.gun),0)
+  const rails=d.stage.marks,l=rails[0]
+  assert(rails.length===(second?3:2)&&!d.worker&&!d.plates)
+  const target=ordinary(E.mix(l.from,l.to,.38))
+  put(p,E.at(l.from,0,55))
+  const safe=ordinary(p),o=E.pos(d.owner)
+  p.invuln=0
+  until(d,'rivet')
+  assert(!target.dead)
+  until(d,'exposed')
+  assert(target.dead&&!safe.dead&&!p.kills)
+  close(p.hp,p.maxHp)
+  close(E.dist(d.owner,o),0)
 }
 // An incoming wave cancels a committed attack and leases the arena once.
 {
@@ -403,20 +435,20 @@ for(const id of [50,217,230]) {
   const hp=d.owner.hp
   st.landing=G.BossCombat.warn(G.getCreature(56),1,p,st.time)
   const next=st.encounter
-  assert(d.parked&&!d.rails.length&&!d.stage)
-  until(next,'fuse')
+  assert(d.parked&&!d.stage)
+  until(next,'flare')
   next.bodies[1].die(null,true)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
   close(d.owner.hp,hp)
-  until(d,'race')
-  assert(d.plates.length===3)
+  until(d,'hammer')
+  assert.equal(d.stage.marks.length,1)
   g.surrender()
   assert(!st.encounter&&!st.spawnLocks.size)
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Peaks counterplay | shared eggs, mirrored arcs, sweeping flame, ember pair and fading trail, token order, plate ties, handoff, 12 poses')
+console.log('PASS Peaks counterplay | twin dives, hounds, lingering flame, double toll, hammer and rivets, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -481,25 +513,21 @@ function scenes() {
     if(s==='enter') check(disks(39)>=d.points.length,'arrival')
     if(s==='enter'&&d.dex===56) check(disks(142)>=2&&disks(62),'open sun')
     if(s==='enter'&&d.dex===50) check(disks(48),'cold center')
-    if(s==='enter'&&d.dex===217) check(disks(52)===2&&disks(32),'mint')
+    if(s==='enter'&&d.dex===217) check(disks(52)===2&&!d.star,'landing bombs')
     if(s==='enter'&&d.dex===230) check(lanes(48)===2,'belts')
-    if(s==='fuse') check(disks(26)&&d.fuses.length>1,'fuse')
-    if(s==='relay') check(lanes(46),'relay')
-    if(s==='eggs') check(disks(76)===2,'both flares')
-    if(s==='bracket') check(lanes(36)>=2,'jaws')
+    if(s==='flare') check(disks(46)===(d.second?3:2),'wing flares')
+    if(s==='dive') check(lanes(54)&&d.stage.marks[0].body,'dive')
+    if(s==='bracket'||s==='hounds') check(lanes(36)===(d.second?3:2),'hound pack')
     if(s==='pounce') check(lanes(56),'pounce')
-    if(s==='hounds') check(disks(18)&&d.ghost.length>1,'ghost')
     if(s==='breath'||s==='blaze') check(disks(d.range),'cone')
     if(s==='embers'||s==='strafe') check(disks(44)>=2&&lanes(48),'ember pair and fire trail')
     if(s==='afterburn') check(lanes(48)&&!d.embers.length,'fire trail')
-    if(s==='choice') check(disks(32)&&disks(20),'free star')
-    if(s==='ring') check(disks(184)&&disks(98)&&d.order.length===2,'double toll')
-    if(s==='bid') check(lanes(42)&&disks(24),'beam and dummy')
-    if(s==='race') check(disks(31)&&disks(24),'plates and worker')
-    if(s==='rail') {
-      check(lanes(44)>=d.rails.length&&d.rails.length===2,'armed cannon')
-      check(d.rails[0].cover?.cold&&lanes(44)>=3,'no cover on the locked shot')
-    }
+    if(s==='afterburn') check(disks(44)>=2&&d.heat.length===2,'burning pools')
+    if(s==='cross') check(lanes(48)===2,'cross')
+    if(s==='ring') check(disks(176)&&disks(92),'double toll')
+    if(s==='scythe') check(disks(206),'locked scythe')
+    if(s==='hammer') check(disks(78),'hammer')
+    if(s==='rail'||s==='rivet') check(lanes(44)===(d.second?3:2),'rivet lanes')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -539,15 +567,9 @@ function scenes() {
       if(d.dex===56&&s==='ready') axis=[.85,.52]
       if(d.dex===229&&d.second) {
         if(s==='phase2_burst') axis=[-1,0]
-        if(s==='read'&&d.k<.5) axis=[1,0]
         if(s==='bracket'&&d.k<.3) axis=[0,1]
       }
       if(d.dex===50&&s==='breath'&&d.k<.36) axis=[1,0]
-      if(d.dex===230&&(s==='race'||s==='ready')) {
-        const q=d.plates.at(-1)
-        const target=q.cold?G.Encounters.at(q,G.Encounters.angle(d.gun,q),43):q
-        if(G.Encounters.dist(d.p,target)>5) axis=G.U.norm(target.x-d.p.x,target.y-d.p.y)
-      }
       g.tick(1/60,axis)
     }
     check(false,'missed '+name)
@@ -607,7 +629,7 @@ await browser(async({send,evaluate:ev})=>{
       }
       await shot('enter')
       for(const s of id===50?[a,'blaze',b,'strafe','afterburn']:[a,b]) {
-        await ev('peaks.seek("'+s+'",'+(s==='race'?.15:.55)+')')
+        await ev('peaks.seek("'+s+'",'+.55+')')
         await shot(s)
       }
       await ev('peaks.seek("phase2_burst",.38,true)')
