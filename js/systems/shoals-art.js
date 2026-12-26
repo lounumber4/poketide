@@ -98,30 +98,33 @@ G.ShoalsArt=(()=>{
     c.beginPath();c.moveTo(q.x-r*.48,q.y);c.lineTo(q.x,q.y);c.lineTo(hand.x,hand.y)
     edge(c,white,3)
   }
+  function crossfire(c,d,s) {
+    if(s==='arcane'||s==='cleave'||s==='sweep') {
+      const l={...d.sweep,from:d.head},live=s==='sweep'
+      lane(c,l)
+      trail(c,l,white,5)
+      disk(c,d.head,l.width/2,red,1,true)
+      if(live) {
+        if(d.dex===216) swirl(c,d.head,33,time(d)*8,white)
+        else crystal(c,d.head,26,white)
+      } else disk(c,mix(l.from,l.to,.5),l.width/2-5,white,d.k)
+    }
+    if(s==='volley'||s==='surge') for(const l of d.lanes) {
+      lane(c,l)
+      trail(c,l,white,6)
+      if(s==='volley') for(const k of [d.k*.45,1-d.k*.45]) crystal(c,mix(l.from,l.to,k),10,gold)
+    }
+  }
   function hours(c,d,s) {
     if(s==='enter') dial(c,d.anchor,76,d.k,ice)
-    if(s==='ready'&&d.shadow) d.p.anim.draw(c,d.shadow.x,d.shadow.y,{silhouette:true,alpha:.4})
-    if(['record','rewind','vanish','replay','enter'].includes(s)) {
-      const points=s==='enter'?d.history:d.path
-      const col=s==='enter'||s==='record'?ice:red
-      c.beginPath()
-      for(const q of points) c.lineTo(q.x,q.y)
-      c.strokeStyle=ink;c.lineWidth=9;c.stroke()
-      c.strokeStyle=col;c.lineWidth=4;c.setLineDash([4,8]);c.stroke();c.setLineDash([])
-      if(!points.length) return
-      const first=points[0],last=points.at(-1)
-      if(s!=='enter') crystal(c,first,14,gold)
-      if(s==='rewind'||s==='vanish') {
-        target(c,last,32,d.k)
-        if(d.second) target(c,first,32,d.k)
-        disk(c,d.destination,30,ice)
-      }
-      if(s==='replay') for(const q of d.echoes) {
-        disk(c,q,32,red,1,true)
-        d.p.anim.draw(c,q.x,q.y,{alpha:.72,silhouette:true})
-        dial(c,q,24,-d.k,red)
-      }
-      if(d.second&&s!=='record'&&s!=='enter') haven(c,{...d.fold,r:64})
+    crossfire(c,d,s)
+    if(s==='crash') {
+      const q=d.wave
+      c.beginPath();c.arc(q.x,q.y,q.outer,0,tau)
+      c.moveTo(q.x+q.inner,q.y);c.arc(q.x,q.y,q.inner,0,tau)
+      c.fillStyle='#ff174e70';c.fill('evenodd');edge(c,red,5)
+      disk(c,q,q.inner+(q.outer-q.inner)*d.k,white)
+      for(let i=0;i<12;i++) chevron(c,at(q,i*pi/6,132),i*pi/6,red,9)
     }
   }
   function twins(c,d,s) {
@@ -137,51 +140,19 @@ G.ShoalsArt=(()=>{
       lane(c,l);trail(c,l,white)
       disk(c,l.to,26,gold,s==='lunge'?d.k:1)
     }
-    if(s==='exchange'||s==='swap'||s==='gap'&&d.cue==='a') {
-      if(s!=='gap'&&!d.pearl.gold) for(const l of d.blades) {
-        lane(c,l);chevron(c,l.to,angle(l.from,l.to),white)
-      }
-      lane(c,d.rail,d.pearl.gold?gold:mint)
-      if(!d.pearl.gold) {
-        const a=angle(d.rail.from,d.rail.to)+pi/2,q=mix(d.rail.from,d.rail.to,.5)
-        for(const side of [-1,1]) chevron(c,at(q,a,side*18),a+(side===1?pi:0),mint)
-      }
-    }
-    if(s==='blades') for(const l of d.blades) {
+    if(s==='exchange'||s==='swap'||s==='blades') for(const l of d.blades) {
       const tip=l.tip??l.from,a=angle(l.from,l.to)
-      arrow(c,at(tip,a,-40),tip,d.pearl.gold?gold:red)
-      crystal(c,tip,8,white)
+      lane(c,{...l,from:tip})
+      chevron(c,l.to,a,white)
+      if(s==='blades') {
+        arrow(c,at(tip,a,-40),tip,red)
+        crystal(c,tip,8,white)
+      }
     }
   }
   function glass(c,d,s) {
     if(s==='enter') for(const i of [-1,0,1]) crystal(c,{x:d.anchor.x+i*100,y:d.anchor.y+62},22,ice)
-    for(const q of d.shards||[]) {
-      if(s==='ready') disk(c,q,22,mint)
-      crystal(c,q,s==='ready'?14:8,ice)
-    }
-    if((s==='ready'&&d.patch)||s==='mirror') {
-      if(d.nextPatch) {
-        disk(c,d.patch,d.patch.r,ice)
-        haven(c,d.nextPatch)
-        arrow(c,d.patch,d.nextPatch,white)
-      } else {
-        haven(c,d.patch)
-        if(s==='mirror') disk(c,d.patch,d.patch.r-12,white,1-d.k)
-        for(const i of [-1,1]) {
-          const q=at(d.patch,0,i*7)
-          c.beginPath();c.moveTo(q.x,q.y-12);c.lineTo(q.x,q.y+12);edge(c,white,6)
-        }
-      }
-    }
-    if(s==='answer') {
-      if(!d.rays.length) {
-        for(let i=0;i<6;i++) arrow(c,at(d.owner,i*tau/6,124),at(d.owner,i*tau/6,72))
-      } else for(const l of d.rays) {
-        lane(c,l)
-        trail(c,l,white,4)
-        crystal(c,mix(l.from,l.to,d.k),9,gold)
-      }
-    }
+    crossfire(c,d,s)
   }
   function king(c,d,s) {
     const q=d.anchor,left=q.x-174,top=q.y-180
@@ -215,7 +186,7 @@ G.ShoalsArt=(()=>{
     }
     if(s==='breach'||s==='submerge') {
       target(c,d.breach,62,s==='breach'?d.k:1)
-      swirl(c,d.breach,52,time(d)*5,d.drain?mint:white)
+      swirl(c,d.breach,52,time(d)*5,white)
     }
   }
   function front(c,d) {
@@ -223,14 +194,6 @@ G.ShoalsArt=(()=>{
     c.save()
     c.globalAlpha=G.Settings.get('dangerOpacity')
     c.lineJoin='round'
-    // A reverse echo starts directly beneath its caster. Keep the route,
-    // both clocks and the safe fold together above the robe.
-    if(s==='replay') hours(c,d,s)
-    if(s==='thread') {
-      lane(c,d.thread,mint)
-      trail(c,d.thread,gold,3)
-      dial(c,d.pin,31,1-d.k,gold)
-    }
     if(s==='breaker'||s==='undertow'||s==='wave') {
       const x=d.gapX,sign=d.wallSign,y=d.wallY,left=d.anchor.x-174
       for(let j=-2;j<=2;j++) for(const side of [-1,1])
@@ -254,21 +217,14 @@ G.ShoalsArt=(()=>{
     if(d.blink&&d.clock-d.blink.at<.24) {
       disk(c,d.blink.from,32,ice);disk(c,d.blink.to,38,gold)
     }
-    if(d.ghosts?.length && d.clock<(d.dex===24?1.6:3)) {
-      for(const q of d.ghosts) crystal(c,q,8,ice)
+    if(d.st.arena&&[24,216,219].includes(d.dex)) {
+      const b=d.st.arena.bounds
+      c.beginPath();c.rect(-b.x,-b.y,2*b.x,2*b.y);c.clip()
     }
-    if(s!=='replay') painters[d.profile.plan](c,d,s,view)
+    painters[d.profile.plan](c,d,s,view)
   }
   function draw(c,d,s) {
     if(d.gustUntil>d.clock) swirl(c,d.p,35,time(d)*5,mint)
-    if(d.dex===219&&d.pearl&&(s==='exchange'||s==='swap'||s==='gap'&&d.cue==='a'))
-      pearl(c,d.pearl,14,d.pearl.gold?gold:white)
-    if(d.dex===24&&(s==='mirror'||s==='answer')) {
-      for(let i=0;i<3;i++) {
-        const q={x:d.owner.x+(i-1)*30,y:d.owner.y+18}
-        crystal(c,q,13,i<d.glints?red:ink)
-      }
-    }
   }
   function attachment(c,d,b,p,rise) {
     const h=b.bodyH,t=time(d),side=b.anim.lastFlip?-1:1

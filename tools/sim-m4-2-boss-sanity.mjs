@@ -37,7 +37,8 @@ function play(c,slot,depth,hero) {
   const scale=S.scale(Math.hypot(b.x,b.y),st,p,slot+1)
   const expected=G.Enemies.BOSS_SLOTS[slot].hp*(scale.bossHpMult*(G.Bosses[c.dex].hpMult??1))
   assert.equal(b.hp,expected,id)
-  assert(b.maxHp>0 && b.maxHp<=G.Enemies.BOSS_SLOTS[slot].hp*2,id)
+  const boost=c.dex===43?3:c.dex===37?1.8:1
+  assert(b.maxHp>0 && b.maxHp<=G.Enemies.BOSS_SLOTS[slot].hp*2*boost,id)
   let peak=0
   const hurt=p.hurt
   p.hurt=function(...args) {
@@ -49,7 +50,7 @@ function play(c,slot,depth,hero) {
   }
   C.land(site,b,p)
   M.list.push(b)
-  for(let i=0;i<120/dt && !b.dead && !p.dead;i++) {
+  for(let i=0;i<120*boost/dt && !b.dead && !p.dead;i++) {
     const a=Math.atan2(p.y-b.y,p.x-b.x)
     const d=Math.hypot(b.x-p.x,b.y-p.y)
     const dir=a+Math.PI/2+G.U.clamp((d-Math.min(185,p.signature.range*.76))/55,-1.15,1.15)

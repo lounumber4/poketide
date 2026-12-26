@@ -144,7 +144,7 @@ G.Player = class {
   }
   hurt(n,source,origin=source,cap=Infinity) {
     const d=G.Game.st.encounter
-    if(d?.lock && origin!==d.owner && origin!==d.site && G.Encounters.dist(this,d.anchor)<=d.radius) return false
+    if(d?.lock && origin!==d.owner && origin!==d.site && origin?.court!==d && G.Encounters.dist(this,d.anchor)<=d.radius) return false
     if(G.Wilderness.protected(this,origin)) return false
     if(this.invuln>0 || this.dead) return false
     if(G.BossItems.absorb(this)) return false

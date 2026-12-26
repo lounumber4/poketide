@@ -7,7 +7,7 @@ import {evade} from './trial-steering.mjs'
 const specs=[
   [56,154,'E Mixolydian',10,2,'fuse','relay','eggs',1.35],
   [229,166,'F# Aeolian',6,-1,'bracket','pounce','hounds',1.6],
-  [50,98,'C Phrygian',18,0,'breath','heel','outward',1.9],
+  [50,98,'C Phrygian',18,0,'breath','embers','strafe',1.9],
   [217,142,'Bb harmonic minor',11,3,'choice','bid','ring',1.7],
   [230,128,'Eb Dorian',12,-2,'race','rail','rail',2.15]
 ]
@@ -284,21 +284,55 @@ for(const id of [50,217,230]) {
   const a=d.aim
   put(p,E.at(d.owner,a+1.4,96))
   const foe=ordinary(E.at(d.owner,a,86)),hp=p.hp
-  until(d,'heel')
+  until(d,'blaze')
+  close(d.aim,a)
+  const start=d.stream
+  frames(44)
   assert(foe.dead&&!p.kills)
-  put(p,d.vent)
-  until(d,'rebound')
-  assert(d.frozen&&d.gate===90&&!d.owner.exposed)
+  assert(Math.abs(start-d.stream)>.25&&Math.abs(d.stream-a)+d.jet<=d.half)
+  close(p.hp,hp)
+  // Phase two fires three successive cones before the flight.
+  for(let j=0;j<2;j++) {
+    until(d,'breath')
+    close(d.remaining,.7)
+    put(p,E.at(d.owner,d.aim+(j?1.4:-1.4),96))
+    until(d,'blaze')
+  }
+  until(d,'embers')
+  const l=structuredClone(d.trail)
+  assert(d.embers.length===2&&d.stage.zones===3)
+  put(p,E.at(d.anchor,Math.PI/2,130))
+  until(d,'strafe')
+  frames(18)
+  assert.deepEqual(d.trail,l)
+  assert(E.dist(d.owner,l.from)>40)
+  until(d,'afterburn')
+  close(E.dist(d.owner,l.to),0)
   until(d,'exposed')
+  assert(!d.trail&&!d.embers.length)
   close(p.hp,hp)
 }
 {
-  const d=enter(50)
-  land(d);shift(d);until(d,'heel')
-  const a=d.bearing
-  put(d.p,E.at(d.owner,a+Math.PI,48))
-  until(d,'rebound')
-  assert(!d.frozen&&d.gate===76&&d.bearing===a)
+  const d=enter(50),{p}=d
+  land(d);until(d,'breath')
+  close(d.remaining,.8)
+  const locked=d.aim
+  frames(22,east)
+  close(d.aim,locked)
+  until(d,'embers')
+  put(p,E.at(d.anchor,Math.PI/2,130))
+  until(d,'afterburn')
+  p.invuln=0
+  put(p,E.mix(d.trail.from,d.trail.to,.5))
+  step()
+  const loss=p.maxHp-p.hp
+  assert(loss>0&&loss<=p.maxHp*.16+1e-8)
+  until(d,'gap')
+  close(p.maxHp-p.hp,loss)
+  assert(!d.trail)
+  until(d,'blaze')
+  shift(d)
+  assert(!d.stream&&!d.trail&&!d.embers.length)
 }
 // Final legal tick spends just the free token. The order stays locked,
 // including the origin of the second shape, while real gold is untouched.
@@ -382,7 +416,7 @@ for(const id of [50,217,230]) {
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Peaks counterplay | shared eggs, mirrored arcs, cold bridge, token order, plate ties, handoff, 12 poses')
+console.log('PASS Peaks counterplay | shared eggs, mirrored arcs, sweeping flame, ember pair and fading trail, token order, plate ties, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -455,8 +489,9 @@ function scenes() {
     if(s==='bracket') check(lanes(36)>=2,'jaws')
     if(s==='pounce') check(lanes(56),'pounce')
     if(s==='hounds') check(disks(18)&&d.ghost.length>1,'ghost')
-    if(s==='breath') check(disks(280),'cone')
-    if(s==='heel'||s==='outward') check(disks(40)&&disks(24),'vent and gap')
+    if(s==='breath'||s==='blaze') check(disks(d.range),'cone')
+    if(s==='embers'||s==='strafe') check(disks(44)>=2&&lanes(48),'ember pair and fire trail')
+    if(s==='afterburn') check(lanes(48)&&!d.embers.length,'fire trail')
     if(s==='choice') check(disks(32)&&disks(20),'free star')
     if(s==='ring') check(disks(184)&&disks(98)&&d.order.length===2,'double toll')
     if(s==='bid') check(lanes(42)&&disks(24),'beam and dummy')
@@ -571,7 +606,7 @@ await browser(async({send,evaluate:ev})=>{
         writeFileSync('artifacts/peaks/'+[width,practice?'practice':'run',id,name].join('-')+'.png',png)
       }
       await shot('enter')
-      for(const s of [a,b]) {
+      for(const s of id===50?[a,'blaze',b,'strafe','afterburn']:[a,b]) {
         await ev('peaks.seek("'+s+'",'+(s==='race'?.15:.55)+')')
         await shot(s)
       }

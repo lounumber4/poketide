@@ -132,7 +132,8 @@ G.Bosses = {
       "raise",
       "mire",
       "raise"
-    ]
+    ],
+    "hpMult": 1.8
   },
   "43": {
     "dex": 43,
@@ -149,7 +150,8 @@ G.Bosses = {
       "siphon",
       "lanterns",
       "soulLance"
-    ]
+    ],
+    "hpMult": 3
   },
   "50": {
     "dex": 50,

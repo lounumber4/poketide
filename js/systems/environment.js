@@ -47,12 +47,16 @@ G.Environment=(()=>{
   }
   const wet=zone=>zone==='shallow' || zone==='deep'
   function water(p) {
+    const d=G.Game.st.encounter
+    if(d?.cage && d.p===p && d.plan.water) return d.plan.water(d)
     if(traps.some(t=>t.type==='undertow' && t.armed && distance(t,p)<=t.r) ||
        G.Shoals.undertow(G.Game.st.shoals,p)) return 'deep'
     return G.Routes.water(p.x,p.y,G.Routes.tide(G.Game.st.time))
   }
   function speed(p) {
     if(G.Game.st.landing || G.Wilderness.guards({planeHazard:true}) || (plane.id==='tides' && G.Game.st.echo)) return 1
+    // Flooded courts supply their own lane speed and gate travel budget.
+    if(G.Game.st.encounter?.plan.water) return 1
     const zone=plane.id==='tides' && !G.BossItems.is(p,'tide')?water(p):null
     let factor=zone==='deep'?.56:zone==='shallow'?.8:1
     for(const t of traps) if(t.armed && t.slow && inside(t,p)) factor=Math.min(factor,t.slow)
@@ -73,9 +77,16 @@ G.Environment=(()=>{
     if((drain-=dt)<=0) {
       drain=1
       // Keep the early danger floor, but let higher-health builds weather longer crossings.
-      p.hurt(Math.max(8,p.maxHp*.04),null,{x:p.x,y:p.y,planeHazard:true,sourceName:'Drowning'})
+      const court=st.encounter?.plan.water && st.encounter.cage ? st.encounter : null
+      p.hurt(Math.max(8,p.maxHp*.04),null,{x:p.x,y:p.y,planeHazard:true,sourceName:'Drowning',court})
       G.Audio.environment('gasp')
     }
+  }
+
+  function clearBreath(p) {
+    p.drowning=p.submersion=drain=pulse=0
+    p.wake=null
+    p.water=plane.id==='tides'?'sandbar':null
   }
 
   function wake(b,p,r=134) {
@@ -291,10 +302,8 @@ G.Environment=(()=>{
     }
   }
   function update(dt,p,st) {
-    if(plane.id==='tides') {
-      G.Shoals.tick(st,p,dt)
-      breathe(dt,p,st)
-    }
+    if(plane.id==='tides') G.Shoals.tick(st,p,dt)
+    if(plane.id==='tides'||st.encounter?.plan.water) breathe(dt,p,st)
     if(G.BossEncounter.locked(st)) return
     updateTraps(dt,p)
     if((ambience-=dt)<=0) {
@@ -308,6 +317,6 @@ G.Environment=(()=>{
       case 'wilds': grove(dt,p,depth);cut=Math.max(0,cut-dt);break
     }
   }
-  return {reset,suspendCourt,restoreCourt,clearThreats,blocked,death,update,chop,speed,water,walls,traps,embers,lashes,effects,
+  return {reset,suspendCourt,restoreCourt,clearThreats,blocked,death,update,breathe,clearBreath,chop,speed,water,walls,traps,embers,lashes,effects,
     get remaining(){return fade}}
 })()

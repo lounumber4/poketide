@@ -56,7 +56,7 @@ G.Enemy = class {
     if(this.dead || this.submerged || this.pending || this.yielding) return 0
     const {credit=true,ultHits=0}=move
     if(n>0 && (G.BossDuels.block(this) || G.BossDuels.deflect(this))) return 0
-    if(this.fixture || this.encounter || this.offering) knock=0
+    if(this.fixture || this.encounter) knock=0
     if(this.recruit && (G.BossRites.shared(this)&2)) n*=.68
     if(this.openBark) n*=1.35
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
@@ -203,7 +203,7 @@ G.Enemy = class {
       if(this.dead) return
     }
     if(this.rising>0 && (this.rising-=dt)>0) return
-    if(this.outrider || this.grave || this.offering) return
+    if(this.outrider || this.grave) return
     if(this.standard) {
       if(G.Game.st.landing) this.die(null,false)
       else if(!this.freeze && (this.cool-=dt)<=0) {

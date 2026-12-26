@@ -176,9 +176,12 @@ G.Bestiary=(()=>{
     }
     st.time+=dt
     p.update(dt,axis)
-    // At the starting ring this initializes sun rays and enemy mirror
-    // telegraphs. The dry floor never runs the water or drowning systems.
+    // Only a flooded encounter can submerge the hero on the practice floor.
     if(st.plane.id==='tides') G.Shoals.tick(st,p,dt)
+    if(st.encounter?.plan.water && st.encounter.cage) {
+      G.Environment.breathe(dt,p,st)
+      G.Shoals.wade(p,dt)
+    }
     G.Hazards.update(dt,p,st)
     if(!p.dead) G.Spawner.update(dt,p,st)
     if(!p.dead) G.Combat.tick(dt,p)

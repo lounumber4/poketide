@@ -281,60 +281,74 @@
     b:pounce
   })
 
-  // A cold center, four hot arms. The vent is both the bearing of the
-  // next fissure and a bridge across the rebound when intercepted.
+  // The original four-arm landing keeps its safe center and shove.
   function fault(d,q) {
     const r=dist(q,d.anchor)
     return r>48&&r<=300+q.r&&Math.min(Math.abs(q.x-d.anchor.x),Math.abs(q.y-d.anchor.y))<=32+q.r
   }
   function settle(d) {
-    d.shove=d.vent=d.aim=null
-    d.frozen=false
+    d.shove=d.aim=d.trail=d.stream=null
+    d.embers=[]
   }
-  function breathe(d) {
-    const o=d.owner,a=d.aim
-    impact(d)
-    const inside=q=>{
-      const r=dist(q,o)
-      if(r<=q.r) return true
-      const delta=Math.acos(G.U.clamp(Math.cos(angle(o,q)-a),-1,1))
-      return r<=280+q.r&&delta<=d.half+Math.asin(q.r/r)
-    }
-    E.wipe(inside)
-    if(inside(d.p)) d.hit()
-    d.vent=fit(at(o,a,Math.min(216,Math.max(134,dist(o,d.p)))),34)
-    d.heatUntil=d.clock+4
-    d.bearing=angle(o,d.vent)
-    d.aim=null
-    ring(d.vent,54,'#ff5269')
-    d.gap()
+  function burns(d,q) {
+    const o=d.owner,r=dist(o,q),a=d.stream
+    if(r<=d.range+q.r&&Math.cos(angle(o,q)-a)>=Math.cos(d.jet)) return true
+    return sides.some(i=>G.Combat.segment(o,at(o,a+i*d.jet,d.range),q,0))
   }
-  function quake(d,back) {
-    const end=()=>{
-      if(d.second&&!back) {
-        d.gate=d.frozen?90:76
-        d.go('rebound',1.12,'windup','',()=>quake(d,true),null,1)
-      } else {
-        const won=d.frozen
-        settle(d)
-        if(won) d.solve()
-        else d.gap()
-      }
+  // Track briefly, then lock the entire swept sector before ignition.
+  // Consecutive jets share one hit ledger, even across a change of aim.
+  function inhale(d,left) {
+    d.range=280
+    d.half=.57
+    d.jet=.27
+    d.turn=left%2?1:-1
+    const track=()=>{d.aim=angle(d.owner,d.p)}
+    track()
+    d.go('inhale',.22,'channel','',()=>{
+      d.go('breath',d.second?.7:.8,'windup','',()=>{
+        impact(d)
+        const sweep=k=>{d.stream=d.aim+d.turn*(2*k-1)*(d.half-d.jet)}
+        sweep(0)
+        d.go('blaze',1.16,'channel','',()=>{
+          d.stream=d.aim=null
+          if(left>1) inhale(d,left-1)
+          else d.gap()
+        },k=>{
+          sweep(k)
+          E.wipe(e=>burns(d,e))
+          if(burns(d,d.p)) d.hit(true)
+        },1)
+      },null,1)
+    },track,1)
+  }
+  function strafe(d) {
+    const o=d.owner
+    const side=o.x>d.anchor.x?-1:1
+    const trail=d.trail=line(o,at(d.points[0],0,side*122),48)
+    const p=d.p
+    // Keep the two impacts on one row, leaving a perpendicular escape.
+    const embers=d.embers=[0,p.x>d.anchor.x?-1:1].map(i=>({...at(p,0,i*120),r:44}))
+    let scorched=false
+    const burn=()=>{
+      if(on(d.p,{...trail,to:o})) {scorched=true;d.hit(true)}
     }
-    impact(d)
-    let hit=false
-    d.go(back?'outward':'inward',190/150,'channel','',end,k=>{
-      d.radiusNow=back?70+190*k:260-190*k
-      const r=dist(d.p,d.owner)
-      if(Math.abs(r-d.radiusNow)>d.p.r+12) return
-      const a=angle(d.owner,d.p)-d.bearing
-      if(Math.cos(a)>0&&Math.abs(Math.sin(a)*d.radiusNow)<=d.gate/2) {
-        if(!back&&d.vent&&!d.frozen&&dist(d.vent,d.p)<=40) {
-          d.frozen=true
-          ring(d.vent,64)
-        }
-      } else if(!hit) {hit=true;d.hit()}
-    },1)
+    d.go('embers',d.second?.72:.86,'windup','',()=>{
+      impact(d)
+      d.go('strafe',.62,'charge','',()=>{
+        impact(d)
+        for(const q of embers) ring(q,q.r,'#ff455a')
+        if(embers.some(q=>dist(q,p)<=q.r+p.r)) {scorched=true;d.hit(true)}
+        d.embers=[]
+        d.go('afterburn',.68,'channel','',()=>{
+          d.trail=null
+          if(scorched) d.gap()
+          else d.solve()
+        },burn,1)
+      },k=>{
+        move(o,mix(trail.from,trail.to,k))
+        burn()
+      },3)
+    },null,3)
   }
   register('deep-furnace',{
     wipe:true,layout:above,
@@ -358,29 +372,9 @@
         G.World.move(d.p,delta.x,delta.y)
         if((d.shove.left-=dt)<=0) d.shove=null
       }
-      // The open fissure always takes precedence over the vent underneath.
-      if(!d.vent||d.frozen||d.scorched||d.clock>=d.heatUntil) return
-      const across=dist(d.p,d.owner)*Math.sin(angle(d.owner,d.p)-d.bearing)
-      if(d.stage.name!=='gap'&&Math.abs(across)<=d.gate/2) return
-      if(dist(d.p,d.vent)<=54+d.p.r) {
-        d.hit(true)
-        d.scorched=true
-      }
     },
-    a(d) {
-      d.scorched=false
-      d.half=65*pi/360
-      const aim=()=>{d.aim=angle(d.owner,d.p)}
-      aim()
-      d.go('inhale',.5,'channel','',()=>{
-        d.go('breath',1.18,'windup','',()=>breathe(d),null,1)
-      },aim,1)
-    },
-    b(d) {
-      d.gate=90
-      d.radiusNow=260
-      d.go('heel',1.25,'windup','',()=>quake(d,false),null,1)
-    }
+    a:d=>inhale(d,d.second?3:2),
+    b:strafe
   })
 
   // One physical star buys a single change. Resolve it on the final input

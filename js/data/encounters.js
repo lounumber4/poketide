@@ -470,8 +470,8 @@ G.EncounterProfiles = {
     "bodyCount": 1,
     "warning": 2.3,
     "gaps": [
-      0.34,
-      0.48
+      0.2,
+      0.3
     ],
     "exposed": 2,
     "musicProfile": {
@@ -656,8 +656,8 @@ G.EncounterProfiles = {
     "bodyCount": 1,
     "warning": 1.85,
     "gaps": [
-      0.42,
-      0.45
+      0.12,
+      0.18
     ],
     "exposed": 1.9,
     "musicProfile": {
@@ -1576,8 +1576,8 @@ G.EncounterProfiles = {
     "bodyCount": 2,
     "warning": 1.9,
     "gaps": [
-      0.4,
-      0.62
+      0.22,
+      0.34
     ],
     "exposed": 1.6,
     "musicProfile": {

@@ -93,67 +93,47 @@ G.SwampArt=(()=>{
     }
     if((early&&!d.lamp)||(d.second&&d.lamp&&['siphon','procession'].includes(s))) knot(c,d.knot)
   }
-  function drop(c,q,r,col) {
-    wash(c,q,r*2,col)
-    dot(c,q,r,col)
-    c.beginPath();c.arc(q.x,q.y,r*.67,pi,pi*1.46)
-    c.lineWidth=4;c.strokeStyle=white;c.stroke()
-    dot(c,at(q,pi/4,r*.4),r*.12,ink,col)
-  }
-  function cross(c,q) {
-    c.beginPath();c.moveTo(q.x-10,q.y);c.lineTo(q.x+10,q.y)
-    c.moveTo(q.x,q.y-10);c.lineTo(q.x,q.y+10);edge(c,white,6)
-  }
   function hoop(c,q,r,k) {
     c.beginPath();c.arc(q.x,q.y,r,0,tau);paint(c,'#170d26a8',brass,10)
     disk(c,q,r-6,gold)
     for(let j=0;j<16;j++) dot(c,at(q,tau*j/16+k,r),4,brass,gold)
+    c.beginPath();c.arc(q.x,q.y,r-6,0,tau);c.clip()
   }
-  function brew(c,d,s) {
-    const o=d.anchor,t=time(d)
-    hoop(c,o,218,s==='phase2_burst'&&!still()?d.k*pi/2:0)
-    const a=d.slope||0
-    if(s==='enter'||d.clock<d.flowUntil) {
-      for(const i of sides) for(let j=-2;j<=2;j++)
-        chevron(c,at(at(o,a+pi/2,135*i),a,54*j+(t*38)%35-17),a,gold,9)
-    }
-    const spill=d.spill
-    if(spill&&!spill.spent) {
-      c.beginPath();c.arc(spill.x,spill.y,spill.r,0,tau);hatch(c,spill,48)
-      flame(c,spill,12,red)
-    }
-    for(const q of d.pools||[]) {
-      glow(c,q,q.r);cross(c,q)
-      if(d.second) chevron(c,at(q,a,33),a,mint)
-    }
-    const tap=d.tap??at(o,0,176)
-    glow(c,tap,32);cross(c,tap)
-    if(s==='foam'||s==='culture') {
-      const [a,b]=d.drops
-      stroke(c,a,b,violet,3)
-      for(const q of d.drops) {
-        const col=d.lured===q?mint:violet
-        if(s==='foam') disk(c,q,32,white,d.k)
-        drop(c,q,19+2*Math.sin(t*8),col)
-        if(!d.lured) chevron(c,at(q,angle(mix(a,b,.5),q),32),angle(mix(a,b,.5),q),mint,10)
+  function surge(c,d) {
+    const q=d.wave
+    c.beginPath();c.arc(q.x,q.y,q.outer,0,tau)
+    c.moveTo(q.x+q.inner,q.y);c.arc(q.x,q.y,q.inner,0,tau)
+    hatch(c,q,q.outer)
+    disk(c,q,q.inner+(q.outer-q.inner)*d.k,white)
+  }
+  function lanes(c,d,bone) {
+    for(const l of d.lanes) {
+      lane(c,l)
+      const a=angle(l.from,l.to)
+      for(let i=1;i<=5;i++) {
+        const q=mix(l.from,l.to,i/6)
+        chevron(c,q,a,white,9)
+        if(bone) for(const side of sides) dot(c,at(q,a+side*pi/2,11),3,white)
+      }
+      if(!bone) {
+        c.beginPath()
+        for(let i=0;i<=44;i++) {
+          const q=at(mix(l.from,l.to,i/44),a+pi/2,10*Math.sin(i*.68-time(d)*6))
+          c.lineTo(q.x,q.y)
+        }
+        edge(c,red,5)
       }
     }
-    if(s==='fusion') danger(c,d.splash,82,d.k)
-    if(s==='boil'||s==='pulse') {
-      const col=d.stains?red:mint
-      disk(c,o,202,col,d.k)
-      disk(c,d.p,44+85*(1-d.k),col)
-      if(d.stains) shelter(c,tap,32)
-    }
   }
-  function rib(c,l) {
-    c.save();c.translate(l.from.x,l.from.y);c.rotate(l.a)
-    for(let j=-1;j<=1;j++) {
-      const y=j*27
-      c.beginPath();c.moveTo(7,y-11);c.quadraticCurveTo(-13,y,7,y+11);edge(c,white,6)
-      for(const i of sides) dot(c,{x:8,y:y+11*i},4,white,gold)
+  function brew(c,d,s) {
+    hoop(c,d.anchor,218,s==='phase2_burst'&&!still()?d.k*pi/2:0)
+    if(s==='slam') danger(c,d.slam,d.slam.r,d.k)
+    if(s==='shockwave') surge(c,d)
+    if(s==='tendrils') lanes(c,d,false)
+    if(s==='pulse') for(const q of d.pulses) {
+      danger(c,q,q.r,d.k)
+      disk(c,q,q.r*d.k,red)
     }
-    c.restore()
   }
   function skull(c,q) {
     dot(c,q,16,white,gold)
@@ -169,21 +149,20 @@ G.SwampArt=(()=>{
         stroke(c,q,tip,violet);skull(c,tip)
       }
     }
-    if(s==='dividend') {
-      const o=d.source
-      c.beginPath();c.arc(o.x,o.y,320,0,tau)
-      c.fillStyle='#e51a4759';c.fill();edge(c,red,5)
-      disk(c,o,Math.max(9,320*d.k),red)
-      for(const l of d.shadows) {
-        c.save();c.translate(l.from.x,l.from.y);c.rotate(l.a)
-        const n=dist(l.from,l.to)
-        c.beginPath();c.rect(0,-45,n,90);paint(c,'#10514e',mint,4)
-        for(let j=30;j<n-12;j+=38) chevron(c,{x:j,y:0},0,mint,10)
-        c.restore()
-        rib(c,l)
+    if(s==='lances') lanes(c,d,true)
+    if(s==='shockwave') surge(c,d)
+    if(s==='raise'||s==='rush') for(const l of d.rushes) if(!l.body.dead) {
+      lane(c,{...l,from:l.body})
+      chevron(c,l.to,angle(l.from,l.to),white)
+    }
+    if(s==='nova') {
+      const q=d.nova
+      danger(c,q,q.r,d.k)
+      for(let i=0;i<8;i++) {
+        const a=tau*i/8
+        flame(c,at(q,a,q.r*d.k),9,red)
       }
-      if(d.second) skull(c,o)
-    } else for(const q of d.ribs||[]) rib(c,{from:q,a:angle(d.points[0],q)})
+    }
   }
   function bell(c,x,y,r,col) {
     c.save();c.translate(x,y);c.scale(r/20,r/20)
@@ -242,40 +221,20 @@ G.SwampArt=(()=>{
       if(!d.first&&s!=='toll') bell(c,d.bell.x,d.bell.y,20,gold)
     }
   }
-  function pan(c,q,inner) {
-    dot(c,q,23,brass,gold)
-    dot(c,q,13,ink,white)
-    if(inner) dot(c,q,7,gold,gold)
-    else disk(c,q,12,gold)
-  }
   function scales(c,d,s) {
-    const o=d.anchor
-    hoop(c,o,210,0)
-    if(d.closed||['enter','pledge'].includes(s)) {
-      c.beginPath()
-      if(d.inner) c.arc(o.x,o.y,62,0,tau)
-      else {
-        c.arc(o.x,o.y,210,0,tau)
-        c.moveTo(o.x+170,o.y);c.arc(o.x,o.y,170,0,tau)
-      }
-      hatch(c,o,210,gold)
+    hoop(c,d.anchor,210,0)
+    if(s==='lunge'||s==='dash') {
+      const l=d.strike,a=angle(l.from,l.to)
+      lane(c,{...l,from:d.owner})
+      for(let i=1;i<=3;i++) chevron(c,mix(d.owner,l.to,i/4),a,white,9)
     }
-    if(s==='enter'||s==='pledge') {
-      for(const q of d.weights) {
-        if(d.choice===q) glow(c,q,33)
-        pan(c,q,q.inner)
-      }
+    if(s==='cleave') {
+      const o=d.owner,a=d.arc,h=d.half
+      c.beginPath();c.moveTo(o.x,o.y);c.arc(o.x,o.y,d.reach,a-h,a+h);c.closePath()
+      hatch(c,o,d.reach)
+      c.beginPath();c.arc(o.x,o.y,d.reach*d.k,a-h,a+h);edge(c,white,4)
     }
-    if(s==='cleave'||s==='swing') {
-      const a=d.arc,h=d.half
-      c.beginPath();c.moveTo(o.x,o.y);c.arc(o.x,o.y,260,a-h,a+h);c.closePath()
-      hatch(c,o,260)
-      c.beginPath();c.arc(o.x,o.y,260*d.k,a-h,a+h);edge(c,white,4)
-      for(const i of sides) for(const j of [91,139]) {
-        const v=a+pi+i*.36
-        chevron(c,at(o,v,j),v,mint,10)
-      }
-    }
+    if(s==='shockwave') surge(c,d)
   }
   const painters={43:lantern,224:brew,37:court,215:ash,225:scales}
   function ground(c,d,s,{x,y,w,h}) {
@@ -286,7 +245,7 @@ G.SwampArt=(()=>{
     shade.addColorStop(0,'#10082337');shade.addColorStop(1,'#0f091bac')
     c.fillStyle=shade;c.fillRect(x,y,w,h)
     if(s==='relocate') return
-    if(d.st.arena&&(s==='dividend'||s==='toll')) {
+    if(d.st.arena&&(s==='toll'||d.dex===37)) {
       const b=d.st.arena.bounds
       c.beginPath();c.rect(-b.x,-b.y,2*b.x,2*b.y);c.clip()
     }
@@ -308,39 +267,13 @@ G.SwampArt=(()=>{
       stroke(c,d.flanks[0].from,d.flanks[1].from,mint,8)
       if(!d.lamp) knot(c,d.knot)
     }
-    if(s==='offer') {
-      if(d.second) {
-        if(!d.mobile) {
-          chain(c,{from:d.seats[0],to:d.seats[1]},violet)
-          knot(c,d.knot)
-        } else rib(c,{from:d.mobile,a:angle(d.source,d.mobile)})
-      }
-      for(const q of d.seats) if(!q.cut) {
-        if(!d.second) {
-          chain(c,q.cord,mint)
-          for(const i of sides) {
-            const a=angle(q.cord.from,q)+i*pi/2
-            chevron(c,at(mix(q.cord.from,q,.6),a,18),a+pi,mint,7)
-          }
-        }
-        if(!q.foe||q.foe.dead) skull(c,q)
-        disk(c,q,24,gold,d.k)
-      }
-    }
+    if(s==='slam') disk(c,d.slam,d.slam.r,red)
     if(s==='march') for(const l of d.routes) if(!l.body.dead) bearer(c,l.body)
-    if(s==='names'||s==='swing') {
-      for(const l of s==='swing'?[d.loose]:d.chains) if(!l.cut) {
-        const active=s==='swing'||!d.second||!d.loose
-        const col=active?mint:gold
-        chain(c,l,col)
-        dot(c,l.to,15,brass,col)
-        if(active) {
-          const a=angle(l.from,l.to)
-          for(const i of sides) {
-            const v=a+i*pi/2
-            chevron(c,at(mix(l.from,l.to,.65),v,19),v+pi,mint,8)
-          }
-        }
+    if(d.dex===37) for(const {body} of d.rushes||[]) if(!body.dead) {
+      bearer(c,body)
+      if(s==='nova'&&dist(body,d.nova)<=d.nova.r+body.r) {
+        disk(c,body,21,red)
+        skull(c,at(body,up,41))
       }
     }
     c.restore()
@@ -351,8 +284,6 @@ G.SwampArt=(()=>{
       lamp(c,d.p.x+28,d.p.y-44,mint)
     }
     if(s==='procession') flame(c,d.bead,16,d.lamp?mint:red)
-    if(d.stains) for(let j=0;j<d.stains;j++)
-      drop(c,{x:d.p.x+32,y:d.p.y-46+j*23},9,red)
     if(s==='toll') for(const [j] of d.echoes.entries())
       bell(c,d.bell.x+30*(j-(d.echoes.length-1)/2),d.bell.y+29,11,red)
   }
@@ -380,9 +311,9 @@ G.SwampArt=(()=>{
         c.translate(0,h*.31)
         c.rotate(open?.28:.08*Math.sin(t*5))
         c.beginPath();c.arc(0,0,32,0,pi);paint(c,'#612744',gold,4)
-        c.beginPath();c.ellipse(0,0,33,9,0,0,tau);paint(c,d.stains?red:'#8af189',gold)
+        c.beginPath();c.ellipse(0,0,33,9,0,0,tau);paint(c,wind?red:'#8af189',gold)
         c.translate(0,-10-(wind?k*12:0))
-        if(d.stage.name==='boil'||open) {
+        if(d.stage.name==='slam'||open) {
           c.rotate(Math.sin(t*32)*.15)
           c.beginPath();c.arc(0,0,26,pi,2*pi);paint(c,brass,gold)
           dot(c,{x:0,y:-25},6,ink,gold)
@@ -398,10 +329,6 @@ G.SwampArt=(()=>{
         c.lineTo(0,-21);c.lineTo(12,-3);c.lineTo(29,-15);c.lineTo(27,9);c.closePath()
         paint(c,ink,gold)
         dot(c,{x:0,y:0},6,col)
-        for(let i=0;i<d.teeth;i++) {
-          const x=sides[i]*17
-          c.beginPath();c.moveTo(x-5,10);c.lineTo(x,24);c.lineTo(x+5,10);paint(c,white,gold,2)
-        }
         break
       case 215:
         c.translate(h*.36,open?20:0)
@@ -410,7 +337,7 @@ G.SwampArt=(()=>{
         break
       case 225: {
         c.translate(0,-h*.32)
-        const a=wind?(d.stage.name==='swing'?1:-1)*k*.5:.14*Math.sin(t*3)
+        const a=wind?-k*.5:.14*Math.sin(t*3)
         const left=at({x:0,y:0},a,-46),right=at({x:0,y:0},a,46)
         stroke(c,left,right,gold,5)
         for(const q of [left,right]) {

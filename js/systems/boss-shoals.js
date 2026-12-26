@@ -13,10 +13,6 @@
   const framing={height:946,offset:98}
   function clear(d) {
     d.blink=null
-    d.truce=false
-    d.ghosts=[]
-    d.echoes=[]
-    d.shards=[]
     d.gustUntil=d.streamUntil=0
   }
   function register(name,plan) {
@@ -38,18 +34,6 @@
     a.push({...pos(d.p),t:d.st.time})
     while(a.length>2 && a[1].t<d.st.time-seconds) a.shift()
   }
-  function sample(a,k) {
-    const n=(a.length-1)*G.U.clamp(k,0,1),i=Math.floor(n)
-    return mix(a[i],a[Math.min(i+1,a.length-1)],n-i)
-  }
-  // Capture harmless glass copies before the spawn lock retires hostile
-  // projectiles. Neither encounters nor their shields convert player shots.
-  function suspend(d,limit) {
-    d.ghosts=G.Projectiles.all().filter(q=>!q.friendly&&!q.boss&&q.life>q.t)
-      .sort((a,b)=>dist(a,d.p)-dist(b,d.p)).slice(0,limit).map(pos)
-    d.history=[]
-  }
-
   function catchWind(d) {
     if(d.collected || !d.p.walked || !on(d.p,d.tail)) return
     d.collected=true
@@ -145,86 +129,71 @@
     }
   })
 
-  function unspool(d) {
-    const path=d.path
-    arrive(d)
-    impact(d)
-    const p=d.p
-    const start=pos(d.owner)
-    const perch={x:start.x,y:Math.min(start.y,Math.max(d.points[0].y,start.y-144))}
-    // Leave the fold clear even on a short L-shaped recording.
-    const rest=[perch,d.points[0],start].find(q=>dist(q,d.pin)>=94)??start
-    d.echoes=d.second?[pos(path[0]),pos(path.at(-1))]:[pos(path.at(-1))]
-    let struck=false
-    d.go('replay',d.second?1.1:1.38,'channel','',()=>{
-      d.echoes=[]
-      d.gap()
-    },k=>{
-      move(d.owner,mix(start,rest,Math.min(1,k*2.2)))
-      for(const [i,q] of d.echoes.entries()) {
-        const old=pos(q)
-        move(q,sample(path,d.second?(i?1-k/2:k/2):1-k))
-        if(!struck && (!d.second||dist(p,d.fold)>64) && G.Combat.segment(old,q,p,64)) {
-          d.hit();struck=true
+  // A single published capsule is swept end to end. Only the bright
+  // leading edge hits, leaving the crossed part safe to step back onto.
+  function sweep(d,name,l,warning,travel,end) {
+    d.sweep=l
+    d.head=l.from
+    d.go(name,warning,'windup','',()=>{
+      impact(d)
+      let struck=false
+      d.go('sweep',travel,'charge','',end,k=>{
+        const old=d.head
+        d.head=mix(l.from,l.to,k)
+        if(!struck && G.Combat.segment(old,d.head,d.p,l.width)) {
+          struck=true
+          d.hit()
         }
-      }
-    },d.echoes.length)
+      },1)
+    },null,1)
+  }
+  function discharge(d,name,seconds,lanes,end) {
+    d.lanes=lanes
+    d.go(name,seconds,'windup','',()=>{
+      impact(d)
+      for(const l of lanes) G.FX.impact.line(l.from.x,l.from.y,l.to.x,l.to.y,'#ff455a',l.width)
+      const hit=lanes.some(l=>on(d.p,l))
+      if(hit) d.hit()
+      end(hit)
+    },null,lanes.length)
   }
   register('borrowed-hours',{
     layout:above,
-    preview:d=>suspend(d,12),
-    approach:d=>remember(d,2),
-    enter(d) {
-      d.intro=d.history.length?d.history:[pos(d.p)]
-      d.pin=d.intro.find(q=>dist(q,d.p)<=100)??pos(d.p)
-    },
-    tick(d) {
-      if(d.stage.name==='ready'&&d.intro) d.shadow=sample(d.intro,1-d.k)
-    },
+    enter(d) {d.side=1},
     a(d) {
-      d.path=[pos(d.p)]
-      d.go('record',1.4,'channel','',()=>{
-        d.fold=sample(d.path,.5)
-        d.pin=d.second?d.fold:d.path[0]
-        const end=fit(d.path.at(-1),d.owner.r)
-        // A stationary recording still needs a visible, cuttable thread.
-        if(dist(end,d.pin)<75) {
-          const a=dist(end,d.anchor)>32?angle(end,d.anchor):up
-          Object.assign(end,fit(at(end,a,132),d.owner.r))
-        }
-        d.destination=end
-        d.go('rewind',.88,'windup','',()=>{
-          blink(d,d.owner,end)
-          d.go('vanish',.16,'teleport_out','',()=>unspool(d),null,d.second?2:1)
-        },null,d.second?2:1)
-      },()=>d.path.push(pos(d.p)))
+      const o=d.owner,a=angle(o,d.p)
+      const l=line(o,at(o,a,Math.max(340,dist(o,d.p)+90)),92)
+      sweep(d,'cleave',l,d.second?.86:1.06,.44,()=>d.gap())
     },
     b(d) {
-      d.thread=line(d.pin,d.owner,14)
-      d.go('thread',1.82,'channel','',()=>{
-        const b=d.owner
-        b.hp=Math.min(b.maxHp,b.hp+b.maxHp*.015)
-        ring(b,70,'#ff8862')
-        d.gap()
-      },()=>{
-        if(d.p.walked&&on(d.p,d.thread)) {impact(d);ring(d.p,52);d.solve()}
-      },1)
+      d.side*=-1
+      blink(d,d.owner,fit({x:d.anchor.x+d.side*120,y:d.anchor.y-84},60))
+      d.go('vanish',.16,'teleport_out','',()=>{
+        arrive(d)
+        // An open channel on either side of the aimed surge.
+        const a=d.second?pi/2+d.side*.32:pi/2
+        const lanes=(d.second?[-1,0,1]:[0,d.side]).map(i=>{
+          const q=at(d.p,a+pi/2,132*i)
+          return line(at(q,a,-275),at(q,a,275),62)
+        })
+        discharge(d,'surge',d.second?.9:1.1,lanes,()=>{
+          const wave=d.wave={...pos(d.owner),inner:94,outer:186}
+          d.go('crash',d.second?.92:1.08,'channel','',()=>{
+            impact(d)
+            const r=dist(wave,d.p)
+            ring(wave,wave.outer,'#ff455a')
+            if(r+d.p.r>=wave.inner&&r-d.p.r<=wave.outer) {d.hit();d.gap()}
+            else d.solve()
+          },null,1)
+        })
+      })
     }
   })
 
-  function gild(d) {
-    if(d.pearl.gold||!d.p.walked||!on(d.p,d.rail)) return
-    d.pearl.gold=true
-    ring(d.pearl,38,'#ffe474')
-  }
   function thrust(d) {
     const lanes=d.lanes
     impact(d)
-    d.go('thrust',d.second?.77:.32,'charge','',()=>{
-      d.rail={...lanes.at(-1),width:18}
-      d.pearl={...pos(d.rail.to),gold:false}
-      d.gap('',()=>gild(d))
-    },k=>{
+    d.go('thrust',d.second?.77:.32,'charge','',()=>d.gap(),k=>{
       for(const [i,l] of lanes.entries()) {
         const t=(d.elapsed-i*.45)/.32
         if(t<=0||l.done) continue
@@ -236,23 +205,26 @@
     },lanes.length)
   }
   function fan(d) {
-    const b=d.bodies[d.rail.i],old=pos(d.blink.body)
+    const b=d.bodies[d.lanes.at(-1).i],old=pos(d.blink.body)
     arrive(d)
     move(b,old)
+    b.trailPoints.length=0
     impact(d)
-    const returned=d.pearl.gold
-    if(returned) d.blades=[line(d.pearl,b,16)]
-    d.go('blades',returned?.32:1.26,'channel','',()=>{
+    let struck=false
+    d.go('blades',.74,'channel','',()=>{
       d.lead=1-d.lead
-      if(returned) {ring(b,75);d.solve()}
-      else d.gap()
+      if(struck) d.gap()
+      else d.solve()
     },k=>{
       for(const l of d.blades) {
         const prev=l.tip??l.from
         l.tip=mix(l.from,l.to,k)
-        if(!returned && G.Combat.segment(prev,l.tip,d.p,16)) d.hit()
+        if(!struck&&G.Combat.segment(prev,l.tip,d.p,l.width)) {
+          struck=true
+          d.hit()
+        }
       }
-    },returned?0:3)
+    },d.blades.length)
   }
   register('second-shore',{
     layout:d=>[-1,1].map(i=>({x:d.anchor.x+82*i,y:d.anchor.y-96})),
@@ -271,100 +243,37 @@
         return {...line(at(q,a,-140),at(q,a,140),44),i}
       })
       d.lanes=d.second?set:[set[0]]
-      d.go('lunge',d.second?1.18:.98,'windup','',()=>thrust(d),k=>{
+      d.go('lunge',d.second?.68:.64,'windup','',()=>thrust(d),k=>{
         for(const l of set) move(d.bodies[l.i],mix(starts[l.i],l.from,Math.min(1,k*3)))
         if(d.second&&k>=.5) d.lead=1-lead
       },d.lanes.length)
     },
     b(d) {
-      const a=angle(d.pearl,d.p)
-      d.blades=[-1,0,1].map(i=>line(d.pearl,at(d.pearl,a+i*22*pi/180,252),16))
-      d.go('exchange',.94,'windup','',()=>{
-        blink(d,d.bodies[1-d.rail.i],d.pearl)
-        d.go('swap',.16,'teleport_out','',()=>fan(d),()=>gild(d),3)
-      },()=>gild(d),3)
+      const {to,i}=d.lanes.at(-1),a=angle(to,d.p)
+      d.blades=[-1,0,1].map(j=>line(to,at(to,a+j*.53,Math.max(280,dist(to,d.p)+60)),16))
+      d.go('exchange',.6,'windup','',()=>{
+        blink(d,d.bodies[1-i],to)
+        d.go('swap',.16,'teleport_out','',()=>fan(d),null,3)
+      },null,3)
     }
   })
 
-  function crystal(d,q) {
-    d.patch={...fit(q,58),r:58}
-    d.nextPatch=null
-  }
-  function mirrors(d) {
-    d.truce=false
-    const b=d.owner,h=d.history
-    const n=d.sealed?0:Math.max(d.second?1:0,d.glints)
-    d.rays=Array.from({length:n},(_,i)=>{
-      const q=h.findLast(v=>v.t<=d.st.time-i*.4+1e-8)??h[0]
-      const a=angle(b,q)
-      return line(b,at(b,a,Math.max(320,dist(b,q)+126)),36)
-    })
-    d.go('answer',wind(d),'windup','',()=>{
-      impact(d)
-      if(!n) {ring(b,84);return d.solve()}
-      if(d.rays.some(l=>on(d.p,l))) d.hit()
-      for(const l of d.rays) G.FX.impact.line(b.x,b.y,l.to.x,l.to.y,'#fff6da',l.width)
-      d.gap()
-    },null,n)
-  }
   register('glass-sea',{
     layout:above,
-    preview:d=>suspend(d,6),
-    approach:d=>remember(d,.85),
-    enter(d) {
-      d.shards=[-1,0,1].map(i=>fit({x:d.anchor.x+i*100,y:d.anchor.y+62}))
-      d.history.push({...pos(d.p),t:d.st.time})
-    },
-    tick(d) {
-      remember(d,.85)
-      if(d.clock>=5) d.shards=[]
-      if(d.stage.name==='ready') {
-        const q=d.shards.find(v=>dist(v,d.p)<24+d.p.r)
-        if(q) {crystal(d,q);d.shards.splice(d.shards.indexOf(q),1)}
-      }
-    },
-    intercept(d,shot) {
-      if(shot.boss||!d.shards) return false
-      const i=d.shards.findIndex(q=>dist(q,shot)<=shot.r+19)
-      if(i<0) return false
-      ring(d.shards.splice(i,1)[0],42)
-      return true
-    },
+    enter(d) {d.side=1},
     a(d) {
-      if(!d.patch || d.index>1 || dist(d.patch,d.p)>156) {
-        const a=dist(d.p,d.anchor)>32?angle(d.p,d.anchor):0
-        crystal(d,at(d.p,a,74))
-      }
-      d.glints=0;d.sealed=false;d.nextPatch=null
-      let bank=0,drain=0,still=0
-      d.go('mirror',d.owner.signature.timing.figure[d.phase-1],'channel','',()=>{
-        d.truce=false
-        d.gap()
-      },(k,dt)=>{
-        const inside=dist(d.p,d.patch)<=d.patch.r
-        d.truce=inside
-        if(inside) {
-          bank=0;drain+=dt
-          if(drain>=.3-1e-9) {d.glints=Math.max(0,d.glints-1);drain=0}
-          still=d.p.walked?0:still+dt
-          if(d.second&&!d.nextPatch&&still>=.32) {
-            const a=angle(d.patch,d.anchor)
-            d.nextPatch={...fit(at(d.patch,a,94),44),r:44}
-            d.stage.duration=Math.max(d.stage.duration,d.elapsed+1.1)
-          }
-        } else {
-          still=drain=0
-          bank+=dt
-          if(bank>=.4-1e-9) {d.glints=Math.min(3,d.glints+1);bank=0}
-        }
-        if(d.nextPatch&&dist(d.p,d.nextPatch)<=d.nextPatch.r) {
-          d.glints=0;d.sealed=true;d.truce=false
-          ring(d.nextPatch,62)
-          d.begin('b')
-        }
-      })
+      d.side*=-1
+      const a=d.side*(d.second?.42:.22)
+      const l=line(at(d.p,a,-280*d.side),at(d.p,a,280*d.side),84)
+      sweep(d,'arcane',l,d.owner.signature.timing.figure[d.phase-1],.56,()=>d.gap())
     },
-    b:mirrors
+    b(d) {
+      const lanes=(d.second?[-1,0,1]:[-1,1]).map(i=>{
+        const a=pi/2+i*(d.second?pi/3:pi/4)
+        return line(at(d.p,a,-246),at(d.p,a,246),34)
+      })
+      discharge(d,'volley',d.second?1:1.15,lanes,hit=>hit?d.gap():d.solve())
+    }
   })
 
   const strip=(d,i)=>at(d.anchor,0,(i-1)*116)
@@ -428,7 +337,13 @@
       }
       return p.x!==old.x||p.y!==old.y
     },
-    speed:d=>d.cage&&d.flood[laneOf(d,d.p)]>d.clock?.7:1,
+    water:d=>d.flood[laneOf(d,d.p)]>d.clock?'deep':'sandbar',
+    speed:d=>d.cage&&d.plan.water(d)==='deep'?.7:1,
+    dispose(d) {
+      clear(d)
+      if(d.flood) G.Environment.clearBreath(d.p)
+      d.flood=null
+    },
     a:d=>breaker(d,1),
     b(d) {
       const q=d.breach={...pos(d.p),r:62},i=laneOf(d,q)

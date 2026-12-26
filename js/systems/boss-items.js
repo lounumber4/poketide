@@ -252,7 +252,6 @@ G.BossItems=(()=>{
     p.bossVenom=false
     p.venomTypes=null
     const st=G.Game.st
-    st.encounter?.plan.purge?.(st.encounter)
     let list,index,range=166
     function check(fields,test) {
       for(let i=0;i<(fields?.length||0);i++) {

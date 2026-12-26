@@ -208,8 +208,8 @@ G.Game = (() => {
     if(st.puzzle && G.BossEncounter.locked(st)) G.Wilderness.cancel()
     if(pl.dead) return finish()
     G.Combat.tick(dt,pl)
+    if(st.shoals || st.encounter?.plan.water) G.Shoals.wade(pl,dt)
     if(st.shoals) {
-      G.Shoals.wade(pl,dt)
       for(const e of G.EnemyMgr.list) G.Shoals.wade(e,dt)
     }
     if(pl.dead) return finish()

@@ -113,7 +113,8 @@
       "raise",
       "mire",
       "raise"
-    ]
+    ],
+    "hpMult": 1.8
   },
   {
     "dex": 43,
@@ -130,7 +131,8 @@
       "siphon",
       "lanterns",
       "soulLance"
-    ]
+    ],
+    "hpMult": 3
   },
   {
     "dex": 50,

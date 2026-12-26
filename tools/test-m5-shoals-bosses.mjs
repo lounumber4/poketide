@@ -6,9 +6,9 @@ import {evade} from './trial-steering.mjs'
 
 const specs=[
   [30,134,'F Lydian',9,2,'squall','bolt'],
-  [216,112,'C# Dorian',14,-2,'record','thread'],
+  [216,112,'C# Dorian',14,-2,'cleave','surge'],
   [219,158,'G harmonic minor',6,1,'lunge','exchange'],
-  [24,96,'Eb whole tone',12,2,'mirror','answer'],
+  [24,96,'Eb whole tone',12,2,'arcane','volley'],
   [226,102,'Bb Mixolydian',11,-2,'breaker','breach']
 ]
 const {G,start}=harness()
@@ -103,19 +103,23 @@ for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
     if(id===30) close(d.remaining,.84)
     if(id===24) close(d.remaining,1.4)
     until(d,b)
-    if(id===30||id===24) close(d.remaining,.84)
+    if(id===30) close(d.remaining,.84)
+    if(id===24) close(d.remaining,1.15)
+    if(id===219) close(d.remaining,.6)
     shift(d)
     assert.equal(stage(d),a)
     if(id===30) close(d.remaining,.8)
     if(id===24) close(d.remaining,1.25)
     until(d,b)
-    if(id===30||id===24) close(d.remaining,.8)
+    if(id===30) close(d.remaining,.8)
+    if(id===24) close(d.remaining,1)
+    if(id===219) close(d.remaining,.6)
     assert(!st.shoals.lanes.length&&!G.Hazards.zones.length&&!G.Hazards.campTime)
     assert.equal(st.spawnLocks.size,1)
     const e=d.owner,f=d.bodies.at(-1)
     e.hp=1;e.pressure=0
     f.hurt(200);f.hurt(200)
-    assert(d.ended&&!st.encounter&&!d.cage&&!st.spawnLocks.size&&!d.truce)
+    assert(d.ended&&!st.encounter&&!d.cage&&!st.spawnLocks.size&&!d.stage)
     if(practice) {
       assert.equal(st.arena.result,'win')
       assert.equal(st.arena.streak,1)
@@ -140,7 +144,7 @@ for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
 console.log('PASS Shoals | 5 scheduled runs and 5 practice rematches, clear courts, timing, resets and single rewards')
 
 // Let the first attack land without defenses. Overlapping rays, touching
-// blades and a lingering echo must not charge for the same strike twice.
+// blades and a sweeping wave must not charge for the same strike twice.
 for(const [id] of specs) {
   const d=enter(id),p=d.p
   land(d)
@@ -153,27 +157,24 @@ for(const [id] of specs) {
   close(p.hp,hp)
 }
 
-// Park an active truce under the twin fight. No old stage or court should
-// survive the handoff, and resumption must retain the original HP ledger.
+// Park a sweep under the twin fight. No stale stage can survive a handoff.
 {
   const d=enter(24,false),{p,st}=d
-  land(d);until(d,'mirror')
-  put(p,d.patch);step()
+  land(d);until(d,'sweep')
   const hp=d.owner.hp
-  assert(d.truce)
   st.landing=G.BossCombat.warn(G.getCreature(219),1,p,st.time)
   const twins=st.encounter
-  assert(d.parked&&!d.truce&&!d.stage&&st.spawnLocks.has(twins.id))
+  assert(d.parked&&!d.stage&&st.spawnLocks.has(twins.id))
   until(twins,'exchange')
   twins.bodies[1].die(null,true)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
   close(d.owner.hp,hp)
-  until(d,'mirror')
+  until(d,'arcane')
   g.surrender()
   assert(!st.encounter&&!st.spawnLocks.size)
 }
-console.log('PASS punishment and handoff | five bounded strikes, no duplicate payment, parked truce resumes cleanly')
+console.log('PASS punishment and handoff | five bounded strikes, no duplicate payment, parked sweep resumes cleanly')
 
 // Use input on the live step for pickups and deflections. No cast can
 // retroactively track a position after the warning has locked.
@@ -217,29 +218,29 @@ console.log('PASS punishment and handoff | five bounded strikes, no duplicate pa
 }
 {
   const d=enter(216),p=d.p
-  land(d);until(d,'record')
-  frames(35,east);until(d,'rewind',[0,1])
-  const path=structuredClone(d.path)
-  until(d,'replay',[-1,0])
-  frames(40,[-1,0])
-  assert.deepEqual(d.path,path)
-  const mid=path[Math.round((1-d.k)*(path.length-1))]
-  assert(E.dist(mid,d.echoes[0])<4)
-  until(d,'thread')
-  const hp=d.owner.hp*=.85
-  frames(Math.ceil(d.remaining/dt)-1)
-  put(p,E.mix(d.thread.from,d.thread.to,.5));step(east)
-  assert.equal(stage(d),'exposed');close(d.owner.hp,hp)
-  until(d,'replay')
-  shift(d)
-  assert(!d.echoes.length)
-  until(d,'replay')
-  assert.equal(d.echoes.length,2)
-  put(p,d.fold);p.invuln=0
-  until(d,'thread');close(p.hp,p.maxHp)
-  const old=d.owner.hp
+  land(d);until(d,'cleave')
+  const line=structuredClone(d.sweep),start=E.pos(d.owner)
+  p.invuln=0
+  frames(24,east)
+  assert.deepEqual(d.sweep,line)
+  until(d,'surge')
+  assert(E.dist(start,d.owner)>100&&!d.history&&!d.thread)
+  assert.equal(d.lanes.length,2)
+  const [a,b]=d.lanes
+  put(p,E.mix(E.mix(a.from,a.to,.5),E.mix(b.from,b.to,.5),.5))
+  until(d,'crash')
+  put(p,E.at(d.wave,0,d.wave.inner-p.r-1))
+  until(d,'exposed')
+  close(p.hp,p.maxHp)
+  until(d,'recover');shift(d)
+  until(d,'surge')
+  assert.equal(d.lanes.length,3)
+  p.invuln=500
+  until(d,'crash')
+  put(p,E.at(d.wave,0,d.wave.outer+p.r-1))
+  p.invuln=0
   until(d,'gap')
-  close(d.owner.hp-old,d.owner.maxHp*.015)
+  assert(p.hp<p.maxHp)
 }
 {
   const d=enter(219),p=d.p
@@ -262,7 +263,9 @@ console.log('PASS punishment and handoff | five bounded strikes, no duplicate pa
   close(d.health().hp,hp)
   shoot(right);G.Combat.tick(0,p)
   assert(left.hp<hp&&right.scorch===2)
+  until(d,'lunge');close(d.remaining,.64)
   shift(d)
+  close(d.remaining,.68)
   const lanes=structuredClone(d.lanes),lead=d.lead
   frames(40)
   assert.deepEqual(d.lanes,lanes)
@@ -270,60 +273,87 @@ console.log('PASS punishment and handoff | five bounded strikes, no duplicate pa
   until(d,'thrust');frames(22)
   assert(d.lanes[0].done&&!d.lanes[1].done)
   until(d,'gap')
-  close(E.dist(d.pearl,d.lanes[1].to),0)
-  put(p,E.mix(d.rail.from,d.rail.to,.5))
-  step(east)
-  assert(d.pearl.gold)
-  until(d,'blades');assert.equal(d.blades.length,1)
+  close(d.remaining,.22)
+  until(d,'exchange')
+  close(d.remaining,.6)
+  assert(!d.rail&&!d.pearl&&d.blades.length===3)
+  const blades=structuredClone(d.blades)
+  const l=blades[1]
+  put(p,E.at(l.from,E.angle(l.from,l.to)+Math.PI,72))
+  p.invuln=0
+  until(d,'blades')
+  assert.deepEqual(d.blades,blades)
+  close(d.remaining,.74)
   until(d,'exposed');assert(right.exposed&&left.exposed)
+  close(p.hp,p.maxHp)
 }
 for(const orbit of [false,true]) {
   const d=enter(24,false,p=>{
     for(let i=1;i<=8;i++) P.spawn({x:p.x+i*10,y:p.y,friendly:false,life:10})
   })
-  assert.equal(d.ghosts.length,6)
   land(d)
-  const shard=d.shards[0]
-  const intercepted=P.spawn({...E.pos(shard),friendly:false})
-  step()
-  assert(!P.all().includes(intercepted)&&d.shards.length===2)
+  assert(!P.all().some(q=>!q.friendly))
   if(orbit) for(let i=0;i<8;i++) P.spawnOrb({owner:d.p,oa:i*Math.PI/4,ospeed:2,orad:86,r:9,
     m:{dmg:.1,kind:'orbit',type:'u',knock:0}})
-  until(d,'mirror')
-  until(d,'answer',[-1,0])
-  assert.equal(d.glints,3)
-  assert.equal(d.rays.length,3)
-  const rays=structuredClone(d.rays)
-  frames(20,[0,1])
-  assert.deepEqual(d.rays,rays)
+  until(d,'arcane')
+  const home=E.pos(d.owner),l=structuredClone(d.sweep)
+  d.p.signature.t=1
+  frames(22,[0,1])
+  assert(!d.patch&&!d.truce&&!d.history&&d.p.signature.t<.7)
+  d.p.signature.t=500
+  until(d,'sweep')
+  assert.deepEqual(d.sweep,l)
+  d.p.invuln=0
+  until(d,'volley')
+  const lanes=structuredClone(d.lanes)
+  assert.equal(lanes.length,2)
+  frames(22,east)
+  assert.deepEqual(d.lanes,lanes)
+  until(d,'exposed')
+  close(E.dist(home,d.owner),0)
+  close(d.p.hp,d.p.maxHp)
+  until(d,'recover');shift(d)
+  d.p.invuln=500
+  until(d,'volley')
+  assert.equal(d.lanes.length,3)
+  d.p.invuln=0
+  until(d,'gap')
+  assert(d.p.hp<d.p.maxHp)
   assert(P.all().every(q=>q.friendly))
 }
-{
-  const d=enter(24),p=d.p
+// Exercise both clocks with a long flooded lane. The normal court lock must
+// still reject ambient damage while allowing the encounter's own drowning.
+for(const practice of [true,false]) {
+  const d=enter(226,practice),{p}=d
   land(d)
-  put(p,d.shards[1]);step()
-  assert(d.patch&&d.shards.length===2)
-  until(d,'mirror')
-  p.signature.t=.27
-  frames(22)
-  assert(d.truce);close(p.signature.t,.27)
-  put(p,d.anchor)
-  p.signature.t=0;step()
-  assert(p.cast)
-  put(p,d.patch);frames(10)
-  assert(!p.cast&&d.truce)
-  until(d,'answer')
-  assert.equal(d.rays.length,0)
-  until(d,'exposed')
-  assert(!d.truce)
-  p.signature.t=500
-  until(d,'recover')
-  shift(d)
-  put(p,d.patch);frames(25)
-  assert(d.nextPatch)
-  put(p,d.nextPatch);step()
-  assert(d.sealed&&!d.truce&&!d.rays.length)
-  until(d,'exposed')
+  put(p,E.at(d.anchor,0,116))
+  const cues=[],sound=G.Audio.environment
+  G.Audio.environment=key=>cues.push(key)
+  try {
+    frames(60)
+    close(p.drowning,.2);close(p.submersion,.5)
+    assert.equal(p.water,'deep')
+    put(p,d.anchor);frames(12)
+    close(p.drowning,.04)
+    frames(5);close(p.drowning,0);close(p.submersion,0)
+    // Keep the wave from draining the test strip while sampling 6 seconds.
+    d.go('ready',8,'hover')
+    d.flood[2]=d.clock+7
+    put(p,E.at(d.anchor,0,116))
+    p.invuln=0
+    assert(!p.hurt(10,null,{planeHazard:true,sourceName:'Drowning'}))
+    frames(209);assert(!cues.includes('heartbeat'))
+    frames(2);assert(cues.includes('heartbeat'))
+    frames(88);close(p.hp,p.maxHp)
+    frames(2)
+    close(p.drowning,1)
+    const damage=Math.max(8,p.maxHp*.04)*G.Stats.taken(p.S)
+    close(p.maxHp-p.hp,damage)
+    assert.equal(p.lastDamageSource,'Drowning')
+    frames(60);close(p.maxHp-p.hp,damage*2)
+    d.owner.die(null,true)
+    assert(!p.drowning&&!p.submersion&&!p.wake&&!d.flood&&p.water!=='deep')
+  } finally {G.Audio.environment=sound}
 }
 for(const sign of [-1,1]) {
   const d=enter(226),p=d.p
@@ -355,7 +385,7 @@ for(const sign of [-1,1]) {
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS counterplay | gust catch, fixed echoes, final-tick cut, piercing, parry, truce, both chilled gates, 12 poses')
+console.log('PASS counterplay | gust catch, sweeps, wave bands, piercing, parry, crossing volleys, breath in both modes, both chilled gates, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -394,7 +424,8 @@ function scenes() {
   c.fillText=function(t,...args) {labels.push(String(t));return text.call(c,t,...args)}
   for(const [kind,fn] of Object.entries({arc,rect})) c[kind==='rect'?'roundRect':'arc']=function(x,y,r,...args) {
     const q=new DOMPoint(x,y).matrixTransform(this.getTransform())
-    paths.push({kind,r,h:args[0],x:q.x,y:q.y})
+    const mid=kind==='rect'&&new DOMPoint(x+r/2,y+args[0]/2).matrixTransform(this.getTransform())
+    paths.push({kind,r,h:args[0],x:q.x,y:q.y,mid})
     return fn.call(this,x,y,r,...args)
   }
   function render() {
@@ -408,7 +439,7 @@ function scenes() {
     check(bars.length===1,'owner meter')
     const life=parseFloat(bars[0].style.getPropertyValue('--life'))
     if(d.owner) check(Math.abs(life-100*d.owner.hp/d.owner.maxHp)<.001,'owner HP')
-    if(!d.st.arena&&d.owner&&['squall','gust','rewind','answer','wave'].includes(s)) {
+    if(!d.st.arena&&d.owner&&['squall','gust','surge','volley','wave'].includes(s)) {
       const top=(d.owner.y-d.owner.bodyH-12-d.p.y-d.st.panY+h/2)*innerHeight/h
       check(top>=bars[0].getBoundingClientRect().bottom,'boss hidden behind HUD')
     }
@@ -419,16 +450,22 @@ function scenes() {
     if(s==='squall'||s==='gust') check(lanes(74),'crosswind')
     if(s==='bolt') check(lanes(46),'bolt')
     if(s==='return') check(disks(56),'calm eye')
-    if(s==='rewind'||s==='replay') check(disks(32)>=(d.second?2:1),'echo endpoints')
-    if(s==='thread') check(lanes(14)&&disks(31),'cuttable link')
+    // The outer cap can extend past the portrait view. Check the center
+    // of the painted capsule, where the player actually has to dodge.
+    const stripes=width=>paths.filter(q=>q.mid&&q.h===width&&visible(q.mid)).length
+    if(s==='cleave'||s==='arcane'||s==='sweep') check(stripes(d.sweep.width),'sweeping lane')
+    if(s==='surge'||s==='volley') check(stripes(d.lanes[0].width)===d.lanes.length,'locked volley')
+    if(s==='crash') check(disks(d.wave.inner)&&disks(d.wave.outer),'wave band')
     if(s==='lunge') check(lanes(44)===d.lanes.length,'sword lanes')
-    if(s==='exchange') check(lanes(18)&&lanes(16)===3,'pearl and fan')
-    if(s==='mirror') check(disks(58)&&(!d.second||disks(44)),'truce')
-    if(s==='answer') check(d.rays.length===3&&lanes(36)===3,'mirror discharge')
+    if(s==='exchange') check(lanes(16)===3,'blade fan')
     if(s==='breaker'||s==='wave'||s==='undertow') {
       const box=paths.find(q=>q.kind==='rect'&&q.r===348&&q.h===360)
       check(box&&box.x>=0&&box.x+348<w&&box.y>0&&box.y+360<h,'clipped court')
       check(Math.abs(d.gapX-d.anchor.x)+42<=174,'clipped gap')
+    }
+    if(s==='wave'&&!d.second) {
+      const meter=document.querySelector(d.st.arena?'.arena-self':'.breath')
+      check(d.p.drowning>0&&d.p.submersion>0&&meter.innerText.includes('Breath '+(100-Math.floor(d.p.drowning*100))+'%'),'flooded breath HUD')
     }
     if(s==='breach') check(disks(62),'breach')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
@@ -464,18 +501,10 @@ function scenes() {
         return render()
       }
       let axis=[0,0]
-      if(d.dex===216) {
-        if(s==='ready') axis=[-1,0]
-        if(s==='phase2_burst') axis=G.U.norm(-d.p.x,-d.p.y)
-        if(s==='record') axis=d.k<.55?[1,0]:[0,1]
-        if(s==='rewind'&&d.k<.52) axis=[1,0]
-      }
       if(d.dex===30&&s==='squall'&&d.k<.44) axis=[0,1]
       if(d.dex===219&&s==='lunge'&&d.k<.4) axis=[1,0]
-      if(d.dex===24&&s==='mirror'&&!d.second) axis=d.k<.48?[-1,0]:d.k<.8?[1,0]:[0,1]
-      if(d.dex===24&&s==='mirror'&&d.second&&G.Encounters.dist(d.p,d.patch)>6)
-        axis=G.U.norm(d.patch.x-d.p.x,d.patch.y-d.p.y)
       if(d.dex===226&&s==='breaker'&&d.k<.36) axis=[0,1]
+      if(d.dex===226&&s==='wave'&&!d.second&&d.p.x<d.anchor.x+92) axis=[1,0]
       g.tick(1/60,axis)
     }
     check(false,'missed '+name)
@@ -510,13 +539,13 @@ await browser(async({send,evaluate:ev})=>{
         assert.equal(png.readUInt32BE(20),height)
         writeFileSync('artifacts/shoals/'+[width,practice?'practice':'run',id,name].join('-')+'.png',png)
       }
-      const stages=id===30?[a,'gust',b]:id===216?[a,'rewind','replay',b]:id===226?[a,'wave',b]:[a,b]
+      const stages=id===30?[a,'gust',b]:id===216?[a,'sweep',b,'crash']:id===226?[a,'wave',b]:[a,b]
       for(const s of stages) {
         await ev('shoals.seek("'+s+'")')
         if(s!==a||id===24||id===219) await shot(s)
       }
       await ev('shoals.seek("phase2_burst",.38,true)')
-      const next=({216:'replay',226:'undertow'})[id]??a
+      const next=({216:'surge',226:'undertow'})[id]??a
       await ev('shoals.seek("'+next+'",.68)')
       await shot(next+'-phase2')
       if(id===30) {

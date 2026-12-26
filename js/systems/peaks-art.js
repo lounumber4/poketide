@@ -177,39 +177,72 @@ G.PeaksArt=(()=>{
     coin(c,o,48,'#104448',mint)
     glow(c,o,48)
   }
-  function furnace(c,d,s) {
-    const o=d.owner
-    if(s==='enter'||s==='shock') return faults(c,d,s)
-    if(s==='inhale'||s==='breath') {
-      const a=d.aim,h=d.half
-      c.beginPath();c.moveTo(o.x,o.y);c.arc(o.x,o.y,280,a-h,a+h);c.closePath()
-      hatch(c,o,280)
-      c.beginPath();c.arc(o.x,o.y,280*(s==='breath'?d.k:.22),a-h,a+h);edge(c,gold,5)
-      for(const i of sides) chevron(c,at(o,a+(h+.3)*i,154),a+i*pi/2,mint)
+  function fire(c,o,a,h,r,t) {
+    c.save()
+    c.translate(o.x,o.y);c.rotate(a)
+    c.beginPath();c.moveTo(0,0);c.arc(0,0,r,-h,h);c.closePath()
+    const g=c.createRadialGradient(0,0,0,0,0,r)
+    g.addColorStop(0,'#fff9bc');g.addColorStop(.28,'#ff9523')
+    g.addColorStop(.68,'#ff3019');g.addColorStop(1,'#f50628be')
+    fill(c,g,red,4)
+    c.clip()
+    for(let j=-5;j<=5;j++) {
+      const v=h*j/5
+      c.beginPath()
+      for(let i=0;i<=14;i++) {
+        const q=at(origin,v+.032*Math.sin(i*1.6+j+t*13),r*i/14)
+        c.lineTo(q.x,q.y)
+      }
+      c.strokeStyle=j%2?'#ffba428c':'#e409264f';c.lineWidth=7;c.stroke()
+      const q=at(origin,v,r*((t*1.6+j*.36+3)%1))
+      c.fillStyle=white;c.fillRect(q.x,q.y,10,3)
     }
-    if(!d.vent) return
-    const v=d.vent
-    if(s==='gap') return blast(c,v,54,1)
-    const a=d.bearing,back=s==='rebound'||s==='outward',r=d.radiusNow
-    const h=Math.asin(d.gate/2/r)
-    const q=at(o,a,r)
-    if(d.clock<d.heatUntil&&!d.frozen&&!d.scorched) {
-      c.beginPath();c.arc(v.x,v.y,54,0,tau)
-      hatch(c,v,54)
-    }
-    c.save();c.translate(o.x,o.y);c.rotate(a)
-    c.beginPath();c.rect(48,-d.gate/2,232,d.gate);fill(c,'#164455',ice,3)
     c.restore()
-    for(const x of [88,154,224]) chevron(c,at(o,a,x),back?a:a+pi,mint,9)
-    disk(c,v,40,d.frozen?mint:gold)
-    if(d.frozen) glow(c,v,40)
-    c.beginPath();c.arc(o.x,o.y,r+12,a+h,a+tau-h)
-    c.arc(o.x,o.y,r-12,a+tau-h,a+h,true);c.closePath();hatch(c,o,r+12)
-    for(let j=1;j<12;j++) {
-      const b=a+tau*j/12
-      if(Math.min(j,12-j)*tau/12>h) chevron(c,at(o,b,r),b+(back?0:pi),gold,8)
+  }
+  function furnace(c,d,s) {
+    const o=d.owner,t=time(d)
+    if(s==='enter'||s==='shock') return faults(c,d,s)
+    if(s==='inhale'||s==='breath'||s==='blaze') {
+      const a=d.aim,h=d.half,r=d.range
+      c.beginPath();c.moveTo(o.x,o.y);c.arc(o.x,o.y,r,a-h,a+h);c.closePath()
+      c.shadowColor='#ff1809'
+      c.shadowBlur=14
+      hatch(c,o,r)
+      c.shadowBlur=0
+      if(s==='blaze') fire(c,o,d.stream,d.jet,r,t)
+      else {
+        c.beginPath();c.arc(o.x,o.y,r*(s==='breath'?d.k:.12),a-h,a+h);edge(c,gold,4)
+        for(const i of sides) chevron(c,at(o,a+(h+.3)*i,154),a+i*pi/2,mint)
+      }
+      for(let i=-1;i<=1;i++) {
+        const v=a+i*.35
+        chevron(c,at(o,v,r-16),v+d.turn*pi/2,white,8)
+      }
     }
-    glow(c,q,24)
+    if(!d.trail) return
+    const l=d.trail
+    lane(c,l)
+    if(s!=='embers') {
+      c.save()
+      if(s==='afterburn') c.globalAlpha*=1-.7*d.k
+      stroke(c,l.from,o,'#ff1d16',l.width-5)
+      const n=Math.ceil(dist(o,l.from)/12)
+      for(let i=0;i<=n;i++) {
+        const q=mix(l.from,o,i/Math.max(1,n))
+        const h=15+7*Math.sin(i*3+t*14)
+        c.beginPath();c.moveTo(q.x-10,q.y+10);c.lineTo(q.x+4,q.y-h);c.lineTo(q.x+10,q.y+10)
+        c.fillStyle=i%2?gold:hot;c.fill()
+      }
+      c.restore()
+    }
+    for(const q of d.embers) {
+      blast(c,q,q.r,s==='embers'?d.k*.55:.55+d.k*.45)
+      if(s==='strafe') {
+        const v=mix(l.from,q,d.k)
+        v.y-=90*Math.sin(pi*d.k)
+        coin(c,v,12,red,gold)
+      }
+    }
   }
   function face(c,q,kind,active) {
     coin(c,q,20,ink,active?gold:brass)
@@ -341,6 +374,23 @@ G.PeaksArt=(()=>{
   }
   function front(c,d) {
     const s=d.stage.name
+    if(d.dex===50&&s==='blaze') {
+      // Connect the hovering jaw to the ground cone, below the hero.
+      const b=d.owner,side=b.anim.lastFlip?-1:1
+      const mouth={x:b.x+side*b.bodyH*.32,y:b.y-G.BossEffects.lift(d)-b.bodyH*.76}
+      const tip=at(b,d.stream,42)
+      c.save()
+      c.globalAlpha=G.Settings.get('dangerOpacity')
+      c.lineCap='round'
+      c.shadowColor='#ff2911';c.shadowBlur=12
+      for(const [w,col] of [[20,red],[13,hot],[6,white]]) {
+        c.beginPath();c.moveTo(mouth.x,mouth.y)
+        c.quadraticCurveTo(b.x,b.y,tip.x,tip.y)
+        c.lineWidth=w;c.strokeStyle=col;c.stroke()
+      }
+      c.restore()
+      return
+    }
     if(d.dex!==217||s==='relocate') return
     c.save();c.globalAlpha=G.Settings.get('dangerOpacity')
     if(['enter','ready','choice','exposed'].includes(s)&&!d.spent) star(c,d.star)
@@ -399,7 +449,7 @@ G.PeaksArt=(()=>{
       case 50:
         c.translate(h*.19,4)
         coin(c,origin,(s==='inhale'||s==='breath'?15+9*k:11),s==='breath'?white:hot,col)
-        if(s==='heel'||s==='inward'||s==='rebound') {
+        if(s==='embers'||s==='strafe'||s==='blaze') {
           c.translate(h*.21,wind?-36*k:20)
           for(let i=-1;i<=1;i++) {
             c.beginPath();c.moveTo(i*13-4,0);c.lineTo(i*13+7,3);c.lineTo(i*13,20);c.closePath()

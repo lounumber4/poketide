@@ -8,7 +8,7 @@ const {G,start,seed}=harness()
 const {EnemyMgr,MiniBoss:H,Spawner:S,BossEncounter:enc}=G
 const close=(a,b)=>assert(Math.abs(a-b)<1e-9,a+' != '+b)
 // Species adjustments compound with the unchanged slot and Depth curves.
-const health={217:1.1,220:.9,227:.94}
+const health={37:1.8,43:3,217:1.1,220:.9,227:.94}
 const damage={37:.86,63:.72,69:.95,217:.88,224:.87,225:.78}
 const pursuit={11:1.3,215:1.65,218:1.55,219:1.5,221:1.55,222:1.6,223:1.7,227:1.5,229:1.65,230:1.6}
 // Recorded on 8dd52b8b at 40s, hero level 1, x=(depth-.5)*2500, y=0.

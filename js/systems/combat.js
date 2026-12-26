@@ -216,16 +216,14 @@ G.Combat = (() => {
     // Time already spent winding up is preserved on every shoreline crossing.
     const attackDt=dt*(pl.attackRate??1)*G.BossItems.haste(pl)
     const duel=G.Game.st.encounter
-    const truce=duel?.truce
     pl.attackClock=(pl.attackClock??0)+attackDt
     let dash
     for(const spell of pl.moves) {
       const m=G.Stats.moveFor(pl,spell)
       if(pl.creature.signature?.id===m.id) {
-        G.Signatures.tick(pl,spell,m,dt,hit,attackDt,truce)
+        G.Signatures.tick(pl,spell,m,dt,hit,attackDt)
         continue
       }
-      if(truce) continue
       if(m.kind==='dash' && G.Game.st.puzzle) continue
       if(m.kind==='orbit') {
         if(spell.version!==m){
@@ -256,7 +254,7 @@ G.Combat = (() => {
     const shots=G.Projectiles.all()
     for(let i=shots.length-1;i>=0;i--){
       const p=shots[i]
-      if(G.Cairns.cover(p) || (!p.friendly && (duel?.plan.intercept?.(duel,p) || G.BossItems.intercept(pl,p)))) {
+      if(G.Cairns.cover(p) || (!p.friendly && G.BossItems.intercept(pl,p))) {
         shots.splice(i,1)
         continue
       }

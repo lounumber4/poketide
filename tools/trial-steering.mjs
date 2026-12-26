@@ -103,12 +103,54 @@ export function evade(G,p,st,axis) {
       }
       if(s==='collar') return toward(duel.collar)
     }
-    if(duel.dex===50) {
-      if(s==='breath') {
-        const side=Math.cos(duel.aim)>0?-1:1
-        return toward(at(duel.owner,duel.aim+1.32*side,90))
+    // Read the current red shapes and take a short step to open floor.
+    // Favor a pocket near the boss so melee builds can punish the dodge.
+    if([24,216,219,224,37,225,50].includes(duel.dex)&&duel.owner) {
+      const d=duel,o=d.owner,pi=Math.PI
+      const on=(l,q)=>G.Combat.segment(l.from,l.to,q,l.width)
+      const outside=(q,l)=>!on(l,q)
+      const band=q=>dist(q,d.wave)<d.wave.inner-q.r||dist(q,d.wave)>d.wave.outer+q.r
+      const cone=(q,r)=>dist(q,o)>r+q.r||dist(q,o)>q.r&&
+        Math.cos(angle(o,q)-(d.aim??d.arc))<Math.cos(d.half+Math.asin(q.r/dist(q,o)))
+      let safe
+      if(s==='arcane'||s==='cleave'&&d.dex===216||s==='sweep') safe=q=>outside(q,d.sweep)
+      if(['volley','surge','lances','tendrils'].includes(s)||d.dex===219&&['lunge','thrust'].includes(s))
+        safe=q=>d.lanes.every(l=>outside(q,l))
+      if(['exchange','swap','blades'].includes(s)) safe=q=>d.blades.every(l=>outside(q,l))
+      if(s==='crash'||s==='shockwave') safe=band
+      if(s==='slam') safe=q=>dist(q,d.slam)>d.slam.r+q.r
+      if(s==='pulse') safe=q=>d.pulses.every(v=>dist(q,v)>v.r+q.r)
+      if(s==='raise'||s==='rush') safe=q=>d.rushes.every(l=>l.body.dead||outside(q,l))
+      if(s==='nova') safe=q=>dist(q,d.nova)>d.nova.r+q.r
+      if(d.dex===225) {
+        if(s==='lunge'||s==='dash') safe=q=>outside(q,d.strike)
+        if(s==='cleave') safe=q=>cone(q,d.reach)
       }
-      if(duel.vent) return s==='gap'?[0,0]:toward(duel.vent)
+      if(s==='breath'||s==='blaze') safe=q=>cone(q,d.range)
+      if(d.dex===50&&['inhale','exposed','ready','recover'].includes(s)) return toward(o,23)
+      if(d.dex===50&&d.trail) safe=q=>outside(q,d.trail)&&d.embers.every(v=>dist(q,v)>v.r+q.r)
+      if(safe) {
+        // Browser trials serialize evade by itself. Store the destination
+        // on the pilot so it commits to one side for each fixed tell.
+        const dodgeGoals=evade.goals??=new WeakMap()
+        const chosen=dodgeGoals.get(d.stage)
+        if(chosen&&safe(chosen)) return toward(chosen,2)
+        const bounds=st.arena?.bounds
+        let best=Infinity,goal
+        for(const r of [0,44,72,96,120,144,176,204]) {
+          if(r>best) break
+          for(let i=0;i<(r?24:1);i++) {
+            const q={...at(p,i*pi/12,r),r:p.r+6}
+            if(bounds&&(Math.abs(q.x)>bounds.x-p.r||Math.abs(q.y)>bounds.y-p.r)) continue
+            if(d.cage&&dist(q,d.anchor)>d.cage-p.r||!safe(q)) continue
+            const target=d.dex===50&&d.trail?d.trail.to:o
+            const score=r+Math.max(0,dist(q,target)-50)*(s==='breath'||s==='strafe'||s==='afterburn'?1.35:.76)
+            if(score<best) {best=score;goal=q}
+          }
+        }
+        if(goal) dodgeGoals.set(d.stage,goal)
+        return goal?toward(goal,2):[0,0]
+      }
     }
     if(duel.dex===217) {
       if(s==='cross') {
@@ -136,35 +178,10 @@ export function evade(G,p,st,axis) {
         return toward([at(q,a,87),at(q,a,-87)].sort((a,b)=>dist(a,p)-dist(b,p))[0])
       }
     }
-    if(duel.dex===224&&duel.cage) {
-      if(duel.stains) return toward(duel.tap)
-      if(s==='foam'||s==='culture') return toward(at(duel.anchor,duel.slope,-44))
-      if(s==='fusion'||s==='boil'||s==='pulse') return toward(duel.owner,54)
-    }
-    if(duel.dex===37) {
-      if(s==='offer') {
-        if(duel.second) return toward(duel.knot)
-        const q=duel.seats.find(q=>!q.cut)
-        if(q) return toward(mix(duel.owner,q,.53))
-      }
-      if(s==='dividend'&&!duel.mobile) {
-        const targets=duel.shadows.map(l=>at(l.from,l.a,28))
-        return toward(targets.sort((a,b)=>dist(p,a)-dist(p,b))[0])
-      }
-    }
     if(duel.dex===215) {
       if(['enter','ready','pall'].includes(s)) return toward(duel.shelter??duel.thread?.to??duel.graves[0])
       if(s==='toll'&&duel.shelter) return toward(duel.shelter)
       if(s==='echo') return toward(duel.shelter??at(duel.anchor,-Math.PI/2,150))
-    }
-    if(duel.dex===225) {
-      if(s==='names') {
-        if(duel.second&&duel.loose) return toward(duel.chains.find(l=>l.cut).to)
-        const l=duel.chains.find(l=>!l.cut)
-        if(l) return toward(mix(l.from,l.to,.64))
-      }
-      if(s==='cleave') return toward(at(duel.anchor,duel.arc+Math.PI,78))
-      if(s==='swing') return toward(mix(duel.loose.from,duel.loose.to,.55))
     }
     if(s==='enter') return duel.refuges?toward(duel.refuges[1]):duel.plan.wordless?[0,0]:axis
     if(duel.dex===30) {
@@ -179,26 +196,6 @@ export function evade(G,p,st,axis) {
         return toward(at(mix(duel.bolt.from,duel.bolt.to,.5),angle(duel.bolt.from,duel.bolt.to)+Math.PI/2,81))
       }
       if(s==='return') return toward(duel.eye)
-    }
-    if(duel.dex===216) {
-      if(s==='thread') return toward(mix(duel.pin,duel.owner,.5))
-      if(s==='record') return toward(duel.owner,45)
-      if(['rewind','vanish','replay'].includes(s)) {
-        if(duel.second) return toward(duel.fold)
-        const end=duel.path.at(-1)
-        return toward(at(end,angle(duel.path[0],end)+Math.PI/2,80))
-      }
-    }
-    if(duel.dex===219) {
-      if(s==='lunge'||s==='thrust') return toward(at(mix(duel.lanes[0].from,duel.lanes[0].to,.5),0,111))
-      if((s==='gap'&&duel.cue==='a')||s==='exchange') return toward(mix(duel.rail.from,duel.rail.to,.5))
-    }
-    if(duel.dex===24) {
-      if(s==='mirror') return toward(duel.nextPatch??duel.patch)
-      if(s==='answer'&&duel.rays.length) {
-        const l=duel.rays[0]
-        return toward(at(mix(l.from,l.to,.45),angle(l.from,l.to)+Math.PI/2,86))
-      }
     }
     if(duel.dex===226) {
       if(s==='wave'&&duel.crossed&&(!duel.second||duel.wallSign<0)||s==='gap'&&duel.cue==='a') {

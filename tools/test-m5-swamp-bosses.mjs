@@ -6,10 +6,10 @@ import {evade} from './trial-steering.mjs'
 
 const specs=[
   [43,88,'F# Phrygian',9,-1,'siphon','wick','procession',1.55],
-  [224,118,'G Dorian',8,3,'foam','boil','culture',1.4],
-  [37,78,'D harmonic minor',15,1,'offer','dividend','dividend',2],
+  [224,118,'G Dorian',8,3,'slam','tendrils','pulse',1.4],
+  [37,78,'D harmonic minor',15,1,'lances','raise','nova',2],
   [215,90,'Ab Aeolian',10,-2,'pall','toll','toll',1.85],
-  [225,116,'A Phrygian',12,0,'names','cleave','swing',1.75]
+  [225,116,'A Phrygian',12,0,'lunge','cleave','shockwave',1.75]
 ]
 const {G,start}=harness()
 const {Game:g,Encounters:E,Spawner:S,EnemyMgr:M,Projectiles:P}=G
@@ -110,15 +110,24 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     const left=d.remaining
     g.active=false;frames(10);close(d.remaining,left);g.active=true
     land(d)
+    if(id===43||id===37) {
+      const e=d.owner,slot=e.wave-1
+      const scale=S.scale(Math.hypot(d.anchor.x,d.anchor.y),st,p,e.wave)
+      const base=G.Enemies.BOSS_SLOTS[slot].hp*scale.bossHpMult
+      close(e.maxHp,base*(id===43?3:1.8))
+      close(e.hp,d.health().maxHp)
+      close(e.hp,e.maxHp)
+    }
     p.invuln=0
     until(d,a)
-    until(d,b)
+    if(id===215||id===43) until(d,b)
     for(let j=0;j<180&&p.hp===p.maxHp;j++) step()
     const loss=(p.maxHp-p.hp)/p.maxHp
     assert(loss>.1&&loss<=.32+1e-8,id+' idle damage '+loss)
     const hp=p.hp
     frames(35);close(p.hp,hp)
     p.invuln=500
+    if(id!==215&&id!==43) until(d,b)
     shift(d)
     until(d,a)
     until(d,b)
@@ -128,7 +137,7 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     const e=d.owner,f=d.bodies.at(-1)
     e.hp=1;e.pressure=0
     f.hurt(200);f.hurt(200)
-    assert(d.ended&&!st.encounter&&!d.cage&&!st.spawnLocks.size&&!d.stains&&!d.flowUntil)
+    assert(d.ended&&!st.encounter&&!d.cage&&!st.spawnLocks.size&&!d.rushes?.length)
     if(practice) {
       assert.equal(st.arena.result,'win')
       assert.equal(st.arena.streak,1)
@@ -192,49 +201,43 @@ console.log('PASS Swamp | 5 scheduled runs + 5 rematches, locked courts, hazards
   const old=d.bead
   frames(10);close(E.dist(old,d.bead),20)
 }
-// Test a live Cork between two pulses and both exits from a sliding bowl.
+// A Cork still purges ordinary poison. The bowl no longer drags the player.
 {
   const d=enter(224,false),{p}=d
   land(d)
-  const x=p.x
-  frames(60);close(p.x-x,38)
-  p.invuln=0
-  until(d,'pulse')
-  const hp=p.hp
-  assert(hp<p.maxHp&&d.stains===1)
+  const start=E.pos(p)
+  frames(60);close(E.dist(p,start),0)
+  p.venom=5
   p.heldBossItem=G.BossItems.items[224]
   assert(G.BossItems.activate())
   step()
-  assert(!d.stains)
-  until(d,'exposed')
-  assert(p.hp>=hp)
-  until(d,'foam')
-  d.owner.die(null,true)
-  assert(!d.slope&&!d.stains&&!d.spill&&!d.cage&&!d.flowUntil)
+  assert(!p.venom)
 }
 for(const second of [false,true]) {
   const d=enter(224),p=d.p
   land(d)
-  if(second) {shift(d);close(d.slope,Math.PI/2)}
+  if(second) shift(d)
+  until(d,'slam')
+  const q=E.pos(d.slam)
   put(p,E.at(d.anchor,0,300));E.contain(p)
   close(E.dist(p,d.anchor),218-p.r)
-  until(d,'culture')
-  put(p,d.drops[0])
-  frames(33,second?east:[0,-1])
-  assert(d.lured)
-  until(d,'gap')
-  assert.equal(d.pools.length,2)
-  const q=d.pools[0],start=E.pos(q)
-  frames(12);close(E.dist(q,start),second?8.4:0)
-  put(p,d.spill);step()
-  assert(d.stains===1)
-  step();assert.equal(d.stains,1)
-  put(p,second?d.tap:q);step()
-  assert(!d.stains)
+  p.invuln=0
+  until(d,'shockwave')
+  close(E.dist(q,d.slam),0)
+  close(E.dist(q,d.wave),0)
+  put(p,E.at(q,0,d.wave.inner-p.r-1))
+  until(d,'tendrils')
+  assert.equal(d.lanes.length,second?3:2)
+  const [a,b]=d.lanes
+  put(p,E.mix(E.mix(a.from,a.to,.5),E.mix(b.from,b.to,.5),.5))
+  until(d,'pulse')
+  assert.equal(d.pulses.length,second?3:2)
+  put(p,d.anchor)
   until(d,'exposed')
+  close(p.hp,p.maxHp)
 }
-// Resolve a final-frame weapon kill before a simultaneous sacrifice.
-// The dead foe cannot be eaten or claimed again by the fen.
+// The opening harvest still spares bystanders. A final-frame weapon kill
+// and a nova kill of the other grave both remain lootless.
 {
   const victims=[]
   const d=enter(37,false,p=>{
@@ -247,37 +250,47 @@ for(const second of [false,true]) {
   const {p,st}=d
   land(d)
   assert.equal(d.wiped,6)
-  assert(victims.slice(0,6).every(e=>e.dead)&&d.ribs.length===3)
+  assert(victims.slice(0,6).every(e=>e.dead))
+  assert(victims.slice(6).every(e=>!e.dead&&e.yielding===d.id))
   assert(!p.kills&&!st.drops.length&&!P.all().some(q=>!q.friendly))
-  until(d,'offer')
-  const [left,right]=d.seats.map(q=>q.foe)
-  assert(left&&right&&!left.yielding&&!right.yielding)
+  until(d,'lances')
+  assert.equal(d.lanes.length,2)
+  until(d,'raise')
+  const [left,right]=d.rushes.map(l=>l.body)
+  assert(left.grave&&right.grave)
+  until(d,'nova')
+  const nova=E.pos(d.nova)
+  p.invuln=0
+  put(p,E.at(nova,Math.PI,130))
   frames(Math.ceil(d.remaining/dt)-1)
   left.hurt(1000)
+  assert(left.dead&&!right.dead)
   step()
-  assert(left.dead&&right.dead&&p.kills===1&&d.teeth===1)
-  assert.equal(st.drops.length,1)
-  assert(!st.remains.length&&!st.fen.returns.length&&!st.fen.corpses.length)
-  until(d,'dividend')
-  p.invuln=0
-  put(p,E.mix(d.shadows[0].from,d.shadows[0].to,.44))
-  until(d,'gap')
+  assert(right.dead&&d.owner.exposed)
   close(p.hp,p.maxHp)
-  assert(!d.teeth&&d.ribs.length===2)
+  assert(!p.kills&&!st.drops.length&&!st.remains.length&&!st.fen.returns.length&&!st.fen.corpses.length)
 }
 {
   const d=enter(37),p=d.p
-  land(d);until(d,'offer')
-  assert(d.seats.every(q=>!q.foe))
-  for(const q of d.seats) {put(p,E.mix(d.owner,q,.66));step(east)}
+  land(d);shift(d)
+  assert.equal(d.lanes.length,3)
+  until(d,'shockwave')
+  put(p,E.at(d.wave,0,d.wave.inner+p.r))
+  p.invuln=0
+  until(d,'gap');assert(p.hp<p.maxHp)
+  until(d,'raise')
+  assert.equal(d.rushes.length,3)
+  const [a,b,c]=d.rushes
+  put(p,E.mix(a.to,b.to,.5))
+  const hp=p.hp
+  until(d,'nova')
+  close(p.hp,hp)
+  put(p,E.at(d.nova,Math.PI,130))
   until(d,'exposed')
-  until(d,'recover');shift(d)
-  put(p,d.knot);step(east)
-  assert(d.mobile)
-  until(d,'dividend')
-  put(p,E.at(d.source,Math.PI,130));p.invuln=0
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
+  assert(a.body.dead&&b.body.dead&&!c.body.dead)
+  close(p.hp,hp)
+  d.owner.die(null,true)
+  assert(c.body.dead&&!d.rushes.length)
 }
 {
   const d=enter(215),p=d.p
@@ -312,51 +325,48 @@ for(const second of [false,true]) {
   d.p.invuln=0;until(d,'gap')
   assert(d.p.hp<d.p.maxHp)
 }
-for(const inner of [false,true]) {
+for(const second of [false,true]) {
   const d=enter(225),p=d.p
-  put(p,d.weights[inner?0:1]);step()
-  until(d,'names')
-  assert(d.closed&&d.inner===inner)
-  put(p,E.at(d.anchor,0,inner?4:194));E.contain(p)
-  close(E.dist(p,d.anchor),inner?62+p.r:170-p.r)
-  const cut=l=>{put(p,E.mix(l.from,l.to,.7));step(east)}
-  cut(d.chains[0]);cut(d.chains[1])
-  assert(stage(d)==='exposed'&&!d.closed)
-  until(d,'recover');shift(d)
-  cut(d.chains[0]);cut(d.chains[1])
-  assert(d.loose===d.chains[1]&&!d.loose.cut)
+  land(d)
+  if(second) shift(d)
+  until(d,'lunge')
+  const l=structuredClone(d.strike)
+  assert(d.cage===210&&!d.weights&&!d.chains)
+  put(p,E.at(d.anchor,0,300));E.contain(p)
+  close(E.dist(p,d.anchor),210-p.r)
+  p.invuln=0
+  until(d,'dash')
+  assert.deepEqual(d.strike,l)
   until(d,'cleave')
+  close(E.dist(d.owner,l.to),0)
   const arc=d.arc
-  put(p,E.at(d.anchor,arc+Math.PI,82));p.invuln=0
-  until(d,'swing')
-  close(d.arc,arc+Math.PI)
-  assert(!d.closed)
-  cut(d.loose)
-  assert(stage(d)==='exposed'&&d.inner!==inner)
+  put(p,E.at(d.owner,arc+Math.PI,60))
+  until(d,'shockwave')
+  close(d.arc,arc)
+  until(d,'exposed')
   close(p.hp,p.maxHp)
 }
 {
   const d=enter(224,false),{p,st}=d
   land(d)
-  until(d,'boil')
-  assert(d.stains)
+  until(d,'pulse')
   const hp=d.owner.hp
   st.landing=G.BossCombat.warn(G.getCreature(43),1,p,st.time)
   const next=st.encounter
-  assert(d.parked&&!d.cage&&!d.stains&&!d.spill&&!d.stage)
+  assert(d.parked&&!d.cage&&!d.stage)
   until(next,'wick')
   next.bodies[1].die(null,true)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
   close(d.owner.hp,hp)
-  until(d,'foam')
-  assert(d.cage&&!d.stains)
+  until(d,'slam')
+  assert(d.cage===218&&d.slam.r===78)
   g.surrender()
   assert(!st.encounter&&!st.spawnLocks.size&&!d.cage)
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS counterplay | shared siphon, Cork, moving rinse, simultaneous offering, empty graves, return cut, handoff, 12 poses')
+console.log('PASS counterplay | shared siphon, Cork, shockwaves, nova friendly fire, empty graves, dash and cleave, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -395,7 +405,8 @@ function scenes() {
   c.fillText=function(t,...args) {labels.push(String(t));return text.call(c,t,...args)}
   for(const [kind,fn] of Object.entries({arc,rect})) c[kind==='rect'?'roundRect':'arc']=function(x,y,r,...args) {
     const q=new DOMPoint(x,y).matrixTransform(this.getTransform())
-    paths.push({kind,r,h:args[0],x:q.x,y:q.y})
+    const mid=kind==='rect'&&new DOMPoint(x+r/2,y+args[0]/2).matrixTransform(this.getTransform())
+    paths.push({kind,r,h:args[0],x:q.x,y:q.y,mid})
     return fn.call(this,x,y,r,...args)
   }
   function render() {
@@ -423,17 +434,18 @@ function scenes() {
     if(s==='wick') check(lanes(16)===2&&disks(30),'knot and flanks')
     if(d.cage) check(paths.some(q=>q.kind==='arc'&&q.r===d.cage&&
       q.x-q.r>=0&&q.x+q.r<=w&&q.y-q.r>=0&&q.y+q.r<=h),'clipped rim')
-    if(s==='foam'||s==='culture') check(disks(32)&&d.drops.length===2,'tap and drops')
-    if(s==='fusion') check(disks(82),'fusion')
-    if(s==='boil') check(disks(202)&&disks(32)&&d.stains,'boil')
-    if(s==='offer') check(disks(24)>=2,'seats')
-    if(s==='dividend') check(disks(320)&&d.shadows.length>=2,'bone lanes')
+    if(s==='slam') check(disks(d.slam.r),'slam')
+    if(s==='pulse') check(disks(46)>=d.pulses.length,'pulse')
+    if(s==='shockwave') check(disks(d.wave.inner)&&disks(d.wave.outer),'shockwave')
+    if(s==='lances'||s==='tendrils') check(paths.filter(q=>q.mid&&q.h===d.lanes[0].width&&visible(q.mid)).length===d.lanes.length,'sweep')
+    if(s==='raise'||s==='rush') check(lanes(38)===d.rushes.length,'undead')
+    if(s==='nova') check(disks(d.nova.r),'soul nova')
     if(s==='pall') check(disks(38)||disks(48),'seals')
     if(s==='march') check(d.routes.length&&d.routes.length<=3,'procession')
     if(s==='toll') check(disks(260)&&disks(48),'bell and shelter')
     if(s==='echo') check(lanes(42)===d.echoes.length,'echo lanes')
-    if(s==='names') check(disks(15)>=2,'brass tokens')
-    if(s==='cleave'||s==='swing') check(disks(260),'scythe')
+    if(s==='lunge') check(lanes(56),'lunge')
+    if(s==='cleave') check(disks(d.reach),'scythe')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -479,8 +491,8 @@ function scenes() {
         if(s==='split'&&d.owner.hp===d.owner.maxHp) d.bodies[1].hurt(85)
         if(s==='siphon'&&d.k<.34) axis=d.second?[0,1]:[1,0]
       }
-      if(d.dex===224&&s==='foam'&&d.k<.23) axis=[0,1]
-      if(d.dex===37&&s==='offer'&&!d.second&&d.k>.66) axis=[0,1]
+      if(d.dex===224&&s==='slam'&&d.k<.23) axis=[0,1]
+      if(d.dex===37&&s==='raise'&&!d.second&&d.k>.66) axis=[0,1]
       if(d.dex===225&&s==='gap'&&d.cue==='a') axis=[1,0]
       g.tick(1/60,axis)
     }
@@ -539,7 +551,7 @@ await browser(async({send,evaluate:ev})=>{
         assert.equal(png.readUInt32BE(20),height)
         writeFileSync('artifacts/swamp/'+[width,practice?'practice':'run',id,name].join('-')+'.png',png)
       }
-      const stages=({43:[a,b],224:[a,'culture','fusion',b],37:[a,b],215:[a,'march',b,'echo'],225:[a,b]})[id]
+      const stages=({43:[a,b],224:[a,'shockwave',b,'pulse'],37:[a,'shockwave',b,'rush','nova'],215:[a,'march',b,'echo'],225:[a,'dash',b,'shockwave']})[id]
       for(const s of stages) {
         await ev('swamp.seek("'+s+'")')
         if(s!==a||id!==224) await shot(s)

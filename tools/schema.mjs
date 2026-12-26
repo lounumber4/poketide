@@ -211,7 +211,7 @@ export function load(){
       check(t.wind[1]>=.8&&t.figure[1]>=.8,'minimum telegraph')
     }
     for(const key of ['hpMult','damageMult','pursuitMult'])
-      if(b[key]!==undefined) check(range(b[key],.5,2),key)
+      if(b[key]!==undefined) check(range(b[key],.5,key==='hpMult'&&b.dex===43?3:2),key)
     check(b.threshold===.5,'threshold')
     for(const k of ['phase1','phase2']) check(list(b[k],text)&&new Set(b[k]).size>=2,k)
     check(b.phase2.some(id=>!b.phase1.includes(id)),'phase change')

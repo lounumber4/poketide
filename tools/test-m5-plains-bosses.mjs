@@ -309,12 +309,15 @@ for(const second of [false,true]) {
   until(d,'green')
   const q=d.target
   assert.equal(d.stage.call,'GO')
-  assert(E.dist(p,q)>=210&&G.World.floor(q.x,q.y))
-  close(d.remaining,second?.64:.82)
+  assert(E.dist(p,q)>=(second?180:212)&&G.World.floor(q.x,q.y))
+  close(d.remaining,second?1.25:1.5)
+  const slowest=Math.min(...G.STARTERS.map(h=>h.spd))*1.68
+  assert(E.dist(p,q)-q.r<=slowest*(d.remaining-.33))
+  frames(44) // A late start still gets another GO at the same goal.
   vulnerable(p)
   while(stage(d)==='green') frames(1,G.U.norm(q.x-p.x,q.y-p.y))
   assert.equal(stage(d),'stop');assert.equal(d.stage.call,'STOP')
-  close(d.remaining,second?.62:.8)
+  close(d.remaining,second?.9:1.05)
   p.vx=610
   until(d,'green')
   close(loss(p),0);assert.equal(d.target,q)
@@ -323,6 +326,11 @@ for(const second of [false,true]) {
   assert.equal(stage(d),'exposed')
   close(d.remaining,1.65);close(loss(p),0)
   assert(!d.target)
+  until(d,'green')
+  const goal=d.target
+  frames(18)
+  while(stage(d)==='green') frames(1,G.U.norm(goal.x-p.x,goal.y-p.y))
+  assert.equal(stage(d),'exposed')
   until(d,'stop')
   vulnerable(p)
   frames(1,[1,0]);assert(loss(p)>.3)

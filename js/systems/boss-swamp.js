@@ -122,223 +122,129 @@
     }
   })
 
-  // A pour owns exactly one drifting spill. Pulse count is read again
-  // at each lid strike so a rinse or a Cork can cancel the remaining bill.
-  function rinse(d) {
-    if(d.stains) ring(d.p,56)
-    d.stains=0
+  // The expanding crest is a countdown. The entire red band lands at
+  // once, leaving both the eye and the far side open for the dodge.
+  function shock(d,origin,inner,outer,seconds,end) {
+    const q=d.wave={...pos(origin),inner,outer}
+    d.go('shockwave',seconds,'channel','',()=>{
+      impact(d)
+      ring(q,outer,'#ff455a')
+      const r=dist(d.p,q),hit=r+d.p.r>=inner && r-d.p.r<=outer
+      if(hit) d.hit()
+      end(hit)
+    },null,1)
   }
-  function pour(d) {
-    if(d.second) d.slope=(d.slope+pi/2)%(2*pi)
-    d.flowUntil=d.clock+3
-    d.spill={...at(d.anchor,d.slope,-168),r:48,start:d.clock}
-    d.tap=at(d.anchor,d.slope,176)
-    d.pools=[]
-    d.drops=[]
-    E.contain(d.p)
+  function punish(d,hit) {
+    if(hit) d.gap()
+    else d.solve()
   }
-  function vat(d) {
-    d.cage=218
-    d.stains=0
-    d.slope=0
-    pour(d)
-  }
-  function stain(d) {
-    d.stains=Math.min(2,d.stains+1)
-    ring(d.p,38,'#ff5269')
-  }
-  function culture(d) {
-    impact(d)
-    const [a,b]=d.drops
-    d.go('culture',2.38,'channel','',()=>{
-      d.pools=d.drops.map((q,i)=>{
-        const start=d.second?at(at(d.anchor,d.slope,-92),d.slope+pi/2,sides[i]*93):pos(q)
-        return {...start,start,t:d.clock,r:48}
-      })
-      d.drops=[]
-      d.gap()
-    },(k,dt)=>{
-      const p=d.p
-      const nearest=dist(p,a)<dist(p,b)?a:b
-      if(p.walked&&dist(p,nearest)<=70&&!d.lured) d.lured=nearest
-      const targets=[pos(b),pos(a)]
-      for(const [i,q] of d.drops.entries()) {
-        const target=q===d.lured?p:targets[i]
-        const speed=q===d.lured?58:30
-        move(q,at(q,angle(q,target),Math.min(dist(q,target),dt*speed)))
-      }
-      if(dist(a,b)>14) return
-      const q=d.splash=mix(a,b,.5)
-      d.drops=[]
-      d.go('fusion',1.04,'windup','',()=>{
-        ring(q,82,'#ff5269')
-        if(dist(p,q)<=82+p.r) stain(d)
-        d.gap()
-      },null,2)
-    },1)
-  }
-  function boil(d) {
-    impact(d)
-    if(!d.stains) {
-      ring(d.owner,78)
-      d.spill=null
-      d.flowUntil=0
-      return d.solve()
-    }
-    ring(d.p,80,'#ff5269')
-    d.hit(true)
-    if(--d.stains) d.go('pulse',.8,'channel','',()=>boil(d),null,1)
-    else {pour(d);d.gap()}
+  function sweep(d,name,a,width,spacing,seconds,end) {
+    const lanes=d.lanes=(d.second?[-1,0,1]:[0,1]).map(i=>{
+      const q=at(d.p,a+pi/2,spacing*i)
+      return line(at(q,a,-268),at(q,a,268),width)
+    })
+    d.go(name,seconds,'windup','',()=>{
+      impact(d)
+      for(const l of lanes) G.FX.impact.line(l.from.x,l.from.y,l.to.x,l.to.y,'#ff455a',l.width)
+      if(lanes.some(l=>on(d.p,l))) d.hit()
+      end()
+    },null,lanes.length)
   }
   register('ninth-mire',{
-    layout:above,enter:vat,purge:rinse,
-    dispose(d) {
-      d.stains=d.flowUntil=0
-      d.slope=d.spill=d.lured=null
-      d.pools=[];d.drops=[]
-    },
-    transform:pour,
+    layout:above,
+    enter(d) {d.cage=218;E.contain(d.p)},
     tick(d,dt) {
-      if(!d.cage) return
-      if(d.clock<=d.flowUntil+1e-9) {
-        const v=at({x:0,y:0},d.slope,38*dt)
-        G.World.move(d.p,v.x,v.y)
-      }
-      const z=d.spill
-      if(z) {
-        move(z,at(d.anchor,d.slope,Math.min(168,-168+(d.clock-z.start)*40)))
-        if(!z.spent&&dist(z,d.p)<=z.r+d.p.r) {z.spent=true;stain(d)}
-      }
-      if(d.second) for(const q of d.pools) move(q,at(q.start,d.slope,Math.min(196,(d.clock-q.t)*42)))
-      if(dist(d.p,d.tap)<=32||d.pools.some(q=>dist(d.p,q)<=q.r)) rinse(d)
-      if(['ready','foam','culture','gap'].includes(d.stage.name)) {
-        const q=at(d.anchor,0,96*Math.sin(d.clock*1.5))
-        q.y-=84
+      if(['ready','gap','recover'].includes(d.stage.name)) {
+        const q=at(d.points[0],0,96*Math.sin(d.clock*1.5))
         move(d.owner,mix(d.owner,q,Math.min(1,dt*4)))
       }
     },
     a(d) {
-      if(!d.spill) pour(d)
-      d.lured=null
-      d.drops=sides.map(i=>at(at(d.anchor,d.slope,88),d.slope+pi/2,48*i))
-      d.go('foam',.96,'windup','',()=>culture(d))
+      const home=pos(d.owner),q=d.slam={...fit(d.p,52),r:78}
+      d.go('slam',d.second?.96:1.16,'windup','',()=>{
+        impact(d)
+        ring(q,q.r,'#ff455a')
+        if(dist(q,d.p)<=q.r+d.p.r) d.hit()
+        shock(d,q,98,170,d.second?.9:1.04,()=>d.gap())
+      },k=>move(d.owner,mix(home,q,Math.max(0,k*4-3))),1)
     },
-    b(d) {d.go('boil',1.32,'windup','',()=>boil(d),null,1)}
+    b(d) {
+      sweep(d,'tendrils',d.second?pi*.32:0,58,130,d.second?.9:1.04,()=>{
+        const a=angle(d.p,d.anchor)+pi/2
+        const pools=d.pulses=(d.second?[-1,0,1]:[0,1]).map(i=>({...at(d.p,a,124*i),r:46}))
+        d.go('pulse',d.second?.82:.98,'windup','',()=>{
+          impact(d)
+          for(const q of pools) ring(q,q.r,'#ff455a')
+          const hit=pools.some(q=>dist(q,d.p)<=q.r+d.p.r)
+          if(hit) d.hit()
+          punish(d,hit)
+        },null,pools.length)
+      })
+    }
   })
 
-  // The court borrows up to two ordinary foes after the opening meal.
-  // They stay targetable but cannot run their own AI or drop loot twice.
-  function returnSeat(d,q) {
-    const e=q.foe
-    if(!e?.offering) return
-    delete e.offering
-    if(!e.dead) {
-      move(e,q.home)
-      e.yielding=d.id
-    }
-  }
+  // Grave nodes are targetable, lootless and driven solely by this stage.
+  // Only the nova's disk destroys survivors. The others fade on the reset.
   function clearCourt(d) {
-    for(const q of d.seats||[]) returnSeat(d,q)
-    d.seats=[]
-    d.mobile=null
-    d.teeth=0
+    for(const l of d.rushes||[]) l.body.dead=true
+    d.rushes=[]
   }
-  function ribs(d) {
-    d.source=pos(d.owner)
-    const headings=[pi*.12,pi*.88,pi/2]
-    d.ribs=headings.slice(0,d.ribCount).map(a=>at(d.owner,a,112))
-  }
-  // A rib projects a parallel, 90-wide shadow away from the firing origin.
-  function shields(d) {
-    const q=d.source
-    if(d.mobile) move(d.mobile,mix(q,d.p,.54))
-    d.shadows=[...d.ribs,...(d.mobile?[d.mobile]:[])].map(b=>{
-      const a=angle(q,b)
-      return {...line(b,at(q,a,320),90),a}
-    })
-  }
-  function covered(d) {
-    return d.shadows.some(l=>{
-      const x=d.p.x-l.from.x,y=d.p.y-l.from.y
-      return x*Math.cos(l.a)+y*Math.sin(l.a)>=0 &&
-        Math.abs(y*Math.cos(l.a)-x*Math.sin(l.a))<=l.width/2
-    })
-  }
-  function offerings(d) {
-    clearCourt(d)
-    ribs(d)
-    const candidates=d.reserve.filter(e=>!e.dead&&!e.retired&&e.yielding===d.id)
-    d.seats=sides.map((i,j)=>{
-      const q={x:d.anchor.x+i*(d.second?54:82),y:d.anchor.y+88}
-      const e=candidates[j]
-      if(e) {
-        q.home=pos(e)
-        q.foe=e
-        delete e.yielding
-        e.offering=true
-        move(e,q)
-      }
-      q.cord=line(d.owner,q,16)
-      return q
-    })
-    d.knot=mix(...d.seats,.5)
-    d.source=pos(d.second?d.seats[1]:d.owner)
-    d.go('offer',1.92,'channel','',()=>{
+  function nova(d) {
+    const q=d.nova={...pos(d.p),r:106}
+    d.go('nova',d.second?1.04:1.2,'windup','',()=>{
       impact(d)
-      for(const q of d.seats) {
-        if(!q.cut&&(!q.foe||E.wipe(e=>e===q.foe))) d.teeth++
-        returnSeat(d,q)
+      ring(q,q.r,'#ff455a')
+      for(const {body} of d.rushes) if(!body.dead&&dist(q,body)<=q.r+body.r) {
+        ring(body,42)
+        body.die('#67ffdb',false)
       }
-      if(!d.second&&!d.teeth) d.solve()
-      else d.gap()
-    },()=>{
-      if(!d.p.walked) return
-      if(d.second) {
-        if(!d.mobile&&dist(d.p,d.knot)<=30) {
-          d.seats[0].cut=true
-          d.mobile=pos(d.knot)
-          ring(d.knot,54)
-        }
-      } else for(const q of d.seats) {
-        if(!q.cut&&dist(d.p,d.owner)>36&&on(d.p,q.cord)) {
-          q.cut=true
-          ring(q,38)
-          returnSeat(d,q)
-        }
-      }
-    })
+      const hit=dist(q,d.p)<=q.r+d.p.r
+      if(hit) d.hit()
+      punish(d,hit)
+    },null,1)
   }
   register('drowned-court',{
-    wipe:true,layout:d=>[at(d.anchor,up,40)],
+    wipe:true,layout:above,
     preview(d) {
       const nearby=G.EnemyMgr.list.filter(e=>E.ordinary(e)&&dist(e,d.anchor)<=320)
         .sort((a,b)=>dist(a,d.anchor)-dist(b,d.anchor))
       d.meal=nearby.slice(0,6).map(e=>({e,from:pos(e)}))
-      d.reserve=nearby.slice(6,8)
     },
     enter(d) {
       d.wiped=E.wipe(e=>d.meal.some(v=>v.e===e))
       d.meal=[]
-      d.ribCount=Math.max(2,Math.ceil(d.wiped/2))
-      d.teeth=0
       d.sound('enter',true)
-      ribs(d)
     },
-    restore:ribs,dispose:clearCourt,transform:clearCourt,
-    a:offerings,
+    restore:clearCourt,dispose:clearCourt,transform:clearCourt,
+    a(d) {
+      clearCourt(d)
+      sweep(d,'lances',angle(d.owner,d.p),42,110,d.second?.76:.92,()=>{
+        shock(d,d.owner,76,156,d.second?.84:.98,()=>d.gap())
+      })
+    },
     b(d) {
-      shields(d)
-      d.go('dividend',1.36,'windup','',()=>{
+      const p=d.p,sign=p.x>=d.anchor.x?1:-1
+      const rushes=d.rushes=(d.second?[-1,0,1]:[0,p.y>d.anchor.y?-1:1]).map(i=>{
+        const q=at(p,pi/2,i*100)
+        const l=line(fit(at(q,0,-sign*222),18),fit(at(q,0,sign*32),18),38)
+        const e=l.body=new G.Enemy(G.getCreature(38),l.from.x,l.from.y,
+          {hp:d.owner.maxHp*.012,spd:0,dmg:0,xp:0})
+        e.grave=true
+        e.goldDrop=0
+        e.r=16
+        G.EnemyMgr.list.push(e)
+        return l
+      })
+      d.go('raise',d.second?.74:.88,'windup','',()=>{
         impact(d)
-        const safe=covered(d)
-        if(!safe&&dist(d.source,d.p)<=320) d.hit()
-        ring(d.source,320,'#ff5269')
-        const stripped=!!d.mobile
-        d.ribs.length=Math.max(1,d.ribs.length-d.teeth)
-        clearCourt(d)
-        if(stripped&&safe) d.solve()
-        else d.gap()
-      },()=>shields(d),1)
+        d.go('rush',.48,'charge','',()=>nova(d),k=>{
+          for(const l of rushes) if(!l.body.dead) {
+            const old=pos(l.body)
+            move(l.body,mix(l.from,l.to,k))
+            if(G.Combat.segment(old,l.body,p,l.width)) d.hit()
+          }
+        },rushes.length)
+      },null,rushes.length)
     }
   })
 
@@ -466,107 +372,40 @@
     }
   })
 
-  // The two scale pans are a choice of blocked band. Never damage the
-  // runner for a pledge, and never close the 108-unit crossing between them.
-  function scales(d) {
-    d.weights=sides.map(i=>({x:d.anchor.x+48*i,y:d.anchor.y+62,inner:i<0}))
-    d.inner=false
-    d.closed=false
-    d.chains=[]
-  }
-  function pledge(d) {
-    if(d.choice) return
-    const q=d.weights.find(w=>dist(d.p,w)<=32)
-    if(q) {
-      d.choice=q
-      d.inner=q.inner
-      ring(q,42)
-    }
-  }
-  function clampCourt(d) {
-    const {p,anchor}=d
-    const r=dist(p,anchor),min=d.closed&&d.inner?62+p.r:0
-    const max=(d.closed&&!d.inner?170:210)-p.r
-    if(r>=min&&r<=max) return false
-    move(p,at(anchor,r?angle(anchor,p):pi/2,G.U.clamp(r,min,max)))
-    return true
-  }
-  function balance(d) {
-    d.cage=210
-    d.closed=false
-    d.chains=[]
-    E.contain(d.p)
-  }
-  function cut(d,l) {
-    if(!d.p.walked||dist(d.p,d.anchor)<46||!on(d.p,l)) return false
-    l.cut=true
-    ring(l.to,46)
-    impact(d)
-    return true
-  }
-  function cleave(d,back) {
-    const a=d.arc
-    // The first stroke releases the band. The short return must allow
-    // crossing straight through the center even on an inner pledge.
-    d.closed=!back
-    E.contain(d.p)
-    d.go(back?'swing':'cleave',back?1.25:1.32,'windup','',()=>{
-      impact(d)
-      if(dist(d.p,d.anchor)<=260&&Math.cos(angle(d.anchor,d.p)-a)>=Math.cos(d.half)) d.hit()
-      ring(at(d.anchor,a,110),88,'#ff5269')
-      if(d.second&&!back) {
-        d.arc+=pi
-        cleave(d,true)
-      } else {d.closed=false;d.gap()}
-    },()=>{
-      if(back&&cut(d,d.loose)) {
-        d.inner=!d.inner
-        d.closed=false
-        d.solve()
-      }
-    },1)
-  }
   register('unpaid-names',{
-    layout:d=>[at(d.anchor,up,28)],
-    preview:scales,approach:pledge,
-    enter(d) {
-      balance(d)
-      d.go('pledge',1.2,'idle','',()=>{
-        d.closed=true
-        E.contain(d.p)
-        d.begin('a')
-      },()=>pledge(d))
+    layout:above,
+    enter(d) {d.cage=210;E.contain(d.p)},
+    facing(d) {
+      if(['lunge','dash'].includes(d.stage.name)) return angle(d.strike.from,d.strike.to)
+      if(d.stage.name==='cleave') return d.arc
     },
-    restore:balance,transform:balance,contain:clampCourt,
-    dispose(d) {d.chains=[];d.closed=false},
-    facing:d=>['cleave','swing'].includes(d.stage.name)?d.arc:undefined,
     a(d) {
-      const a=dist(d.p,d.anchor)>68?angle(d.anchor,d.p):pi/2
-      d.loose=null
-      d.chains=sides.map(i=>{
-        const to=fit(at(d.anchor,a+1.02*i,150),24)
-        return line(d.anchor,to,18)
-      })
-      d.go('names',1.94,'channel','',()=>{
-        d.closed=false
-        d.gap()
-      },()=>{
-        if(d.second&&d.loose) return
-        for(const l of d.chains) if(!l.cut&&cut(d,l)) {
-          d.loose=d.chains.find(v=>!v.cut)
-          if(!d.loose) {
-            d.closed=false
-            d.solve()
-          }
-          break
-        }
-      })
+      const o=d.owner,a=angle(o,d.p)
+      let to=at(d.p,a,92)
+      if(dist(to,d.anchor)>160) to=at(d.anchor,angle(d.anchor,to),160)
+      const l=d.strike=line(o,fit(to,o.r),56)
+      d.go('lunge',d.second?.64:.78,'windup','',()=>{
+        impact(d)
+        d.go('dash',.3,'charge','',()=>d.gap(),k=>{
+          const old=pos(o)
+          move(o,mix(l.from,l.to,k))
+          if(G.Combat.segment(old,o,d.p,l.width)) d.hit()
+        },1)
+      },null,1)
     },
     b(d) {
-      d.arc=angle(d.anchor,d.loose?.to??d.p)
-      d.half=d.loose?.4*pi:pi/2
-      if(!d.loose) d.loose=line(d.anchor,at(d.anchor,d.arc,150),18)
-      cleave(d,false)
+      d.arc=angle(d.owner,d.p)
+      d.half=d.second?1.18:1.04
+      d.reach=164
+      d.go('cleave',d.second?.94:1.12,'windup','',()=>{
+        impact(d)
+        const o=d.owner,p=d.p
+        const inside=dist(o,p)<=d.reach+p.r&&Math.cos(angle(o,p)-d.arc)>=Math.cos(d.half)
+        const edge=sides.some(i=>G.Combat.segment(o,at(o,d.arc+i*d.half,d.reach),p,0))
+        if(inside||edge) d.hit()
+        ring(at(o,d.arc,86),78,'#ff455a')
+        shock(d,o,86,168,d.second?.8:.96,hit=>punish(d,hit))
+      },null,1)
     }
   })
 })()

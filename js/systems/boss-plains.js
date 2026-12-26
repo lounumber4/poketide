@@ -191,18 +191,22 @@
     enter:cage,restore:cage,noRush:()=>true,
     transform:endRace,dispose:endRace,
     a(d) {
+      const go=d.second?1.25:1.5
       if(!d.target) {
+        // Leave at least a third of a second to react before walking.
+        const speed=d.p.creature.spd*d.p.S.spd*1.68*G.DevMode.values.playerSpeed
+        const run=Math.min(d.second?192:224,40+speed*(go-.34)*(d.p.chill>0?.68:1))
         // Race back across the clear court. Pick a bearing with enough
         // runway on either practice aspect ratio and away from the boss.
         const a=dist(d.p,d.anchor)>1?angle(d.p,d.anchor):pi
-        const options=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6].map(i=>fit(at(d.p,a+i*pi/6,232),46))
-        const target=options.find(q=>dist(q,d.anchor)<=240 && dist(q,d.p)>=210 &&
+        const options=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6].map(i=>fit(at(d.p,a+i*pi/6,run),46))
+        const target=options.find(q=>dist(q,d.anchor)<=240 && dist(q,d.p)>=run-12 &&
           (Math.abs(q.x-d.owner.x)>140 || q.y>d.owner.y+72))
           ??options.sort((x,y)=>dist(x,d.anchor)-dist(y,d.anchor))[0]
         d.target={...target,r:40}
         d.greens=d.second?4:3
       }
-      d.go('green',d.second?.64:.82,'channel','GO',()=>{
+      d.go('green',go,'channel','GO',()=>{
         if(--d.greens) return d.begin('b')
         release(d)
         ring(d.target,d.cage,'#ff455a')
@@ -218,7 +222,7 @@
     },
     b(d) {
       let fined=false
-      d.go('stop',d.second?.62:.8,'windup','STOP',()=>d.begin('a'),()=>{
+      d.go('stop',d.second?.9:1.05,'windup','STOP',()=>d.begin('a'),()=>{
         if(fined||!d.p.walked) return
         fined=true
         penalty(d,.4)
