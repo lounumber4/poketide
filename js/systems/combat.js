@@ -44,6 +44,8 @@ G.Combat = (() => {
     const move=(e.guard || e.bark) && shot && !shot.orb?{...m,from:Math.atan2(-shot.vy,-shot.vx)}:m
     const dealt=e.hurt(n,color(m),e.x-pl.x,e.y-pl.y,m.knock,
       e.recruit==='mirrors' && shot?{...move,mirrorVolley:shot.mirrorVolley??={}}:move,crit)
+    const duel=e.encounter
+    if(dealt>0 && duel && duel===G.Game.st.encounter) duel.plan.onHit?.(duel,m,shot)
     if(pl.burst) G.BossItems.onHit(pl,e,dealt,shot,m)
     if(m.kind==='sword' && m.evolved && !m.ultHits && dealt>0) G.Signatures.ward(pl)
     if(m.drain) {

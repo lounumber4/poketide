@@ -73,7 +73,7 @@ G.Enemy = class {
     }
     this.vx+=u*knock
     this.vy+=v*knock
-    if(this.signature && this.dex===231 && credit && n>0) n*=G.BossLegends.weakness(move)
+    if(this.signature && !this.encounter && this.dex===231 && credit && n>0) n*=G.BossLegends.weakness(move)
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
     const net=this.signature?G.BossCombat.mitigate(this,incoming,ultHits):G.Tactics.protect(this,incoming)
     const dealt=Math.min(this.hp,net)

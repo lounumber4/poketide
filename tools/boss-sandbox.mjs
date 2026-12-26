@@ -28,12 +28,14 @@ export async function challenge(batch) {
         b.hurt(1)
         for(let j=0;j<48;j++) g.frameStep(1/60,[0,0])
         const d=b.encounter
-        if(d) {
+        if(!d) throw Error('missing encounter '+dex)
+        {
           // Encounter plans use the canvas instead of a HUD caption.
           // Running east through the landing can force a formation reset.
           const first=({223:'ranks',216:'record',219:'lunge',226:'breaker',215:'pall',224:'foam',
             225:'names',217:'choice',229:'read',230:'race',69:'flush',218:'pollen',
-            10:'graft',63:'trample',222:'rake'})[dex]
+            10:'graft',63:'trample',222:'rake',228:'bow',221:'knot',113:'rail',
+            114:'prism',231:'belt'})[dex]
           if(first) for(let j=0;j<240 && d.stage.name!==first;j++) g.frameStep(1/60,[0,0])
           const c=$('#field').getContext('2d'),text=c.fillText,rect=c.roundRect
           const labels=[],lanes=[],radii=[],arc=c.arc
@@ -70,12 +72,13 @@ export async function challenge(batch) {
             dex===10 ? d.stage.name==='graft'&&radii.includes(32)&&d.bodies.length===3 :
             dex===63 ? d.stage.name==='trample'&&radii.includes(22)&&d.course.length===3 :
             dex===222 ? d.stage.name==='rake'&&radii.includes(228)&&radii.includes(19) :
+            dex===228 ? d.stage.name==='bow'&&radii.includes(34)&&d.bodies.length===2 :
+            dex===221 ? d.stage.name==='knot'&&radii.includes(13)&&d.knots===1 :
+            dex===113 ? d.stage.name==='rail'&&radii.includes(38)&&d.rails.length===2 :
+            dex===114 ? d.stage.name==='prism'&&radii.includes(31)&&d.row.length===3 :
+            dex===231 ? d.stage.name==='belt'&&radii.includes(212)&&d.belt.gaps.length===2 :
             dex===227 && labels.includes('GO')
           if($('.boss-cue').textContent || !valid) throw Error('canvas cue '+dex+' '+d.stage.name+' '+labels+' '+lanes)
-        } else {
-          g.draw()
-          const cue=$('.boss-cue')
-          if(!cue.textContent || cue.scrollWidth>cue.clientWidth+1) throw Error('cue '+cue.textContent)
         }
         b.die(null,true)
         for(let j=0;j<52;j++) g.frameStep(1/60,[0,0])

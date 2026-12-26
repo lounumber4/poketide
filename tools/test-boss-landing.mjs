@@ -22,7 +22,7 @@ function scenarios() {
   }
   try {
     // Keep the legacy three-second crater scenarios on their original clock.
-    const shoals=[24,30,37,43,216,219,226]
+    const shoals=[24,30,37,43,216,219,226,228]
     for(const id of shoals) G.Encounters.disabled.add(id)
     let p=start()
     p.moves=[G.Moves.instance('rimewake')]
@@ -134,7 +134,7 @@ function scenarios() {
       frames(1)
       const warning=game.st.landing
       check(warning.slot===i && !game.st.victory,'pending slot '+i)
-      const seconds=warning.duration??3
+      const seconds=warning.duration
       const escape=warning.dex===11?()=>p.x<76?east:idle:east
       for(let j=1;j<Math.round(seconds*60);j++) frames(1,typeof escape==='function'?escape():escape)
       check(!live().length && !game.st.victory && game.st.landing===warning,'pending win')
@@ -164,7 +164,8 @@ function scenarios() {
     frames(1)
     check(!game.st.victory && live().length===1,'old boss still counts')
     p=start(4)
-    game.st.time=slots[4].at+58
+    // Even the shortest final warning should straddle the overtime boundary.
+    game.st.time=slots[4].at+59
     frames(1)
     check(game.st.landing && !game.st.victory,'late arrival')
     game.st.time=slots[4].at+60

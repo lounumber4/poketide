@@ -57,8 +57,9 @@ function phase(d) {
   if(!d.owner.exposed) assert.equal(stage(d),'phase2_burst')
 }
 const generated=JSON.parse(readFileSync('content/encounters.json'))
-assert.deepEqual(Object.keys(G.EncounterProfiles),['10','11','17','24','30','37','43','50','56','63','69','215','216','217','218','219','220','222','223','224','225','226','227','229','230'])
-assert.equal(Object.keys(G.Bosses).filter(k=>!E.profile(+k)).length,5)
+assert.equal(Object.keys(G.Bosses).length,30)
+assert.deepEqual(Object.keys(G.EncounterProfiles),Object.keys(G.Bosses))
+for(const [id,b] of Object.entries(G.Bosses)) assert.equal(E.profile(+id).plan,b.encounter)
 assert.equal(new Set(generated.map(b=>b.musicProfile.motifSequence.join())).size,5)
 for(const [id,name,time,n,bpm,key,a,b] of specs) {
   const profile=E.profile(id)
@@ -117,7 +118,7 @@ for(const [id,name,time,n,bpm,key,a,b] of specs) {
     }
   }
 }
-console.log('PASS Plains | 10 run/practice encounters, 5 profiles, 5 legacy plans, 5 rewards, 5 practice rematches')
+console.log('PASS Plains | 10 run/practice encounters, 5 profiles, 0 legacy plans, 5 rewards, 5 practice rematches')
 
 for(const id of [220,227,11]) {
   let wall,foe
@@ -533,7 +534,8 @@ function openings() {
   assert.equal(m.force,1540)
   for (const w of [.74,.82,.94,1.05,1.1,1.5,2.8]) assert.equal(G.Tactics.windup(w),w/6)
   console.log('PASS 4.3.3 | Selkie force 1540, windup 0s and seven 1/6 warning checks')
-  const bosses=new Set();let draws=0,legacy=0,byId={}
+  const byId={}
+  let draws=0
   for(const [i,plane] of G.Regions.ALL.entries()){
     for(const [slot,pool] of G.Enemies.enemies[plane.id].bosses.entries()){
       for(const id of pool){
@@ -546,27 +548,22 @@ function openings() {
         G.Spawner.drawBoss=()=>id
         try {g.tick(dt,idle)} finally {G.Spawner.drawBoss=draw}
         assert.equal(st.landing.dex,id)
-        const isNew=specs.some(([dex])=>dex===id)||[10,24,30,37,43,50,56,63,69,215,216,217,218,219,222,224,225,226,229,230].includes(id)
-        assert.equal(!!st.encounter,isNew)
-        if(!isNew) assert(Math.abs(st.landing.at-st.time-3)<1e-6)
-        const n=Math.round((st.landing.duration??3)*60)
+        assert.equal(st.landing.encounter,st.encounter)
+        assert.equal(st.encounter.profile.plan,G.Bosses[id].encounter)
+        const n=Math.round(st.landing.duration*60)
         for(let frame=0;frame<n;frame++) g.tick(dt,idle)
         const e=G.EnemyMgr.list.find(e=>e.boss&&e.dex===id)
         assert(e&&!st.landing)
         for(let frame=0;frame<240;frame++) g.tick(dt,idle)
         assert(Number.isFinite(e.hp+e.x+e.y)&&!e.dead)
-        if(!isNew) {legacy++;bosses.add(id)}
-        else {
-          assert(e.encounter.owner===e)
-          byId[id]=(byId[id]||0)+1
-        }
+        assert(e.encounter.owner===e)
+        byId[id]=(byId[id]||0)+1
         draws++
       }
     }
   }
-  assert.equal(bosses.size,5)
-  assert.deepEqual(byId,{10:6,11:4,17:6,24:4,30:6,37:4,43:6,50:4,56:6,63:4,69:6,215:2,216:3,217:2,218:3,219:3,220:3,222:2,223:2,224:2,225:2,226:2,227:3,229:3,230:2})
-  console.log('PASS scheduled openings |',draws,'slots,',legacy,'legacy across',bosses.size,'bosses. Migrated',byId)
+  assert.deepEqual(byId,{10:6,11:4,17:6,24:4,30:6,37:4,43:6,50:4,56:6,63:4,69:6,113:10,114:10,215:2,216:3,217:2,218:3,219:3,220:3,221:10,222:2,223:2,224:2,225:2,226:2,227:3,228:15,229:3,230:2,231:5})
+  console.log('PASS scheduled openings |',draws,'slots, 30/30 encounters, 0 legacy fallbacks',byId)
 }
 openings()
 

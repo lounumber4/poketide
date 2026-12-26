@@ -304,7 +304,10 @@ G.Encounters=(()=>{
   }
   function preview(site,p,now) {
     const data=profile(site.dex),plan=data&&plans.get(data.plan)
-    if(!plan) return
+    if(!plan) {
+      if(disabled.has(site.dex)) return
+      throw Error('Missing encounter plan for boss '+site.dex)
+    }
     const duration=data.warning
     const center=fit(p,plan.pad??154)
     Object.assign(site,center,{start:now,at:now+duration,duration,center,clearance:404,r:404,bossLanding:true})

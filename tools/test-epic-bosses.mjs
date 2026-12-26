@@ -127,13 +127,16 @@ function scenarios() {
   const older=Spawner.boss(G.getCreature(69),-185,0,3)
   foes.list.push(older)
   frames(1)
-  check(st.landing && live().length===1 && st.spawnPace===.30,'overlap')
-  frames(180,east)
+  const duel=st.encounter
+  check(st.landing.encounter===duel && live().length===1 && st.spawnPace===0 &&
+    st.spawnLocks.has(duel.id) && older.yieldBoss===duel.id,'overlap')
+  frames(Math.round(st.landing.duration*60),east)
   const titan=live()[1]
-  check(titan && st.score==='titan1','final layer')
+  const theme='boss-'+duel.dex+'-'+duel.id+'-'
+  check(titan===duel.owner && st.score===theme+'1','final layer')
   titan.hp=titan.maxHp/2;titan.hurt(50)
   frames(1)
-  check(st.score==='titan2','final rage')
+  check(st.score===theme+'2','final rage')
   for(const e of [older,titan]) {
     e.pressure=0;e.hp=1;e.hurt(100)
     e.die('#fff',true)

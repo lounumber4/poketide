@@ -236,7 +236,8 @@ G.Bosses = {
       "shockwave",
       "gravity",
       "rails"
-    ]
+    ],
+    "encounter": "wandering-axis"
   },
   "114": {
     "dex": 114,
@@ -252,7 +253,8 @@ G.Bosses = {
       "resonance",
       "cosmic",
       "pillars"
-    ]
+    ],
+    "encounter": "last-sky"
   },
   "215": {
     "dex": 215,
@@ -371,7 +373,8 @@ G.Bosses = {
       "reverseScript",
       "quietThunder",
       "copperFork"
-    ]
+    ],
+    "encounter": "broken-sky"
   },
   "222": {
     "dex": 222,
@@ -487,7 +490,8 @@ G.Bosses = {
     "phase2": [
       "lastInvitation",
       "briarBanquet"
-    ]
+    ],
+    "encounter": "crooked-feast"
   },
   "229": {
     "dex": 229,
@@ -537,6 +541,7 @@ G.Bosses = {
       "eclipseTurn",
       "fallingNorth",
       "hollowOrbit"
-    ]
+    ],
+    "encounter": "between-suns"
   }
 };

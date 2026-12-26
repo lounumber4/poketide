@@ -217,7 +217,8 @@
       "shockwave",
       "gravity",
       "rails"
-    ]
+    ],
+    "encounter": "wandering-axis"
   },
   {
     "dex": 114,
@@ -233,7 +234,8 @@
       "resonance",
       "cosmic",
       "pillars"
-    ]
+    ],
+    "encounter": "last-sky"
   },
   {
     "dex": 215,
@@ -352,7 +354,8 @@
       "reverseScript",
       "quietThunder",
       "copperFork"
-    ]
+    ],
+    "encounter": "broken-sky"
   },
   {
     "dex": 222,
@@ -468,7 +471,8 @@
     "phase2": [
       "lastInvitation",
       "briarBanquet"
-    ]
+    ],
+    "encounter": "crooked-feast"
   },
   {
     "dex": 229,
@@ -518,6 +522,7 @@
       "eclipseTurn",
       "fallingNorth",
       "hollowOrbit"
-    ]
+    ],
+    "encounter": "between-suns"
   }
 ]

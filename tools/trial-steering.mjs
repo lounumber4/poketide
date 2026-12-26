@@ -7,6 +7,40 @@ export function evade(G,p,st,axis) {
     const {at,angle,dist,mix,closest}=G.Encounters
     const s=duel.stage.name
     const toward=(q,r=9)=>dist(p,q)<=r?[0,0]:G.U.norm(q.x-p.x,q.y-p.y)
+    if(duel.dex===228) {
+      if(s==='bow') return toward(duel.course)
+      if(duel.cut||s==='gap') return toward(duel.anchor)
+    }
+    if(duel.dex===221) {
+      if(s==='knot') {
+        const a=duel.direction??(p.x>duel.anchor.x?Math.PI:0)
+        const sign=duel.stroke>=42?-1:1
+        return [sign*Math.cos(a),sign*Math.sin(a)]
+      }
+      if(s==='script') return toward(at(duel.queue[0],duel.heading+Math.PI/2,100))
+      if(s!=='exposed') return toward(duel.anchor)
+    }
+    if(duel.dex===113) {
+      if(s==='tilt'||s==='mass')
+        return toward(duel.charged?(duel.second?duel.wells[1-duel.push]:duel.anchor):duel.wells[duel.push])
+      return toward(duel.anchor)
+    }
+    if(duel.dex===114) {
+      if(s==='enter'||s==='rain') return toward(duel.pads[1])
+      if(s==='prism') return toward(duel.pads[duel.choices[0]])
+      if(s==='starfall'&&duel.progress<duel.row.length)
+        return toward(duel.pads.find((q,i)=>!duel.row.includes(i)))
+    }
+    if(duel.dex===231) {
+      if(s==='return'||s==='outward') return toward(at(duel.anchor,duel.belt.gaps[0],110),3)
+      if(s==='eclipse') return toward(duel.saved?at(duel.saved,angle(duel.saved,duel.owner),48):duel.lost)
+      if(s!=='exposed'&&s!=='relocate') {
+        const [a,b]=duel.moons
+        const q=a.y<=b.y?a:b
+        if(s==='enter'||s==='deposit') return toward(q)
+        return toward(at(duel.anchor,angle(duel.anchor,q),104),3)
+      }
+    }
     if(duel.dex===69) {
       const lead=duel.bodies[duel.leader]
       if(lead&&['ready','split','recover','flush','claim','pursuit','gap','alpha','plunge'].includes(s)) {

@@ -119,14 +119,9 @@ G.Bestiary=(()=>{
         const slot=G.Enemies.enemies[a.plane.id].bosses.findIndex(ids=>ids.includes(c.dex))
         e=G.Spawner.boss(c,x,y,slot)
         e.resize(2)
-        if(G.Encounters.profile(c.dex)) {
-          p.x=p.y=0
-          G.Game.st.landing=G.BossCombat.warn(c,slot,p,0)
-          e.pending=true
-        } else {
-          e.nextFigure=0
-          G.BossLegends.stalk(e)
-        }
+        p.x=p.y=0
+        G.Game.st.landing=G.BossCombat.warn(c,slot,p,0)
+        e.pending=true
       } else {
         e=G.Spawner.foe(c,x,y,G.Enemies.TIERS[3],true)
         e.resize(1.15)

@@ -201,7 +201,7 @@ export function load(){
   rows('bosses',bosses,(b,check)=>{
     const c=creatures.find(c=>c.dex===b.dex)
     check(c?.boss&&b.color===c.colors[0],'boss and color')
-    if(b.encounter) check(slug(b.encounter)&&encounters.some(p=>p.dex===b.dex && p.plan===b.encounter),'encounter plan')
+    check(slug(b.encounter)&&encounters.some(p=>p.dex===b.dex && p.plan===b.encounter),'encounter plan')
     if(b.weight!==undefined) check(positive(b.weight),'encounter weight')
     if(b.timing) {
       const t=b.timing

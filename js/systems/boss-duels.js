@@ -129,7 +129,7 @@ G.BossDuels=(()=>{
   }
   function sky() {return G.Game.st.sky??={knots:0,travel:0}}
   function kill(q,p) {
-    const b=G.EnemyMgr.list.find(o=>o.signature && o.dex===221 && live(o))
+    const b=G.EnemyMgr.list.find(o=>o.signature && !o.encounter && o.dex===221 && live(o))
     if(!b || dist(q,p)>85) return
     const s=sky()
     s.knots=Math.min(3,s.knots+1)

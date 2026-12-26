@@ -303,7 +303,8 @@ function fixture() {
     check(boss.ascended && !st.firstClear && st.score==='omen' && game.active &&
       st.rewards.length===1 && st.bankedXp>0,'echo holds XP and loot')
     frames(90)
-    check(st.landing && st.score==='omen','echo arrival')
+    check(st.landing?.encounter===st.encounter &&
+      st.score==='boss-'+st.landing.dex+'-'+st.encounter.id+'-enter','echo arrival')
     game.surrender()
     check(!st.rewards.length && !st.bankedXp && !Audio.inspect().music,'quit cancels')
     fresh()

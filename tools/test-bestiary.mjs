@@ -32,7 +32,8 @@ for(const [index,plane] of planes.entries()) {
     matchups++
     g.practice(plane,heroes[index],G.getCreature(dex))
     const {target}=g.st.arena
-    if(G.Encounters.profile(dex)) {
+    if(target.boss) {
+      assert.equal(g.st.encounter.profile,G.Encounters.profile(dex))
       assert.equal(enemies.list.length,0)
       assert.equal(g.st.landing.dex,dex)
       assert(target.pending)
@@ -46,6 +47,7 @@ for(const [index,plane] of planes.entries()) {
     g.player.invuln=100
     g.player.signature.t=100
     step(540)
+    if(target.boss) assert.equal(target.encounter.owner,target)
     assert(Number.isFinite(target.x+target.y+target.hp+target.damage))
     assert.equal(g.st.peakDepth,1)
     assert.equal(g.st.boss,0)
@@ -132,7 +134,8 @@ for(const [i,plane] of planes.entries()) {
 }
 console.log('PASS Bestiary | bounded dry floor, no ambient hazards, depth, waves, landings or chests past 11 minutes')
 
-for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,222],[1,231],[4,231]]) {
+for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,222],
+  [1,228],[1,221],[1,113],[1,114],[1,231],[4,231]]) {
   const c=G.getCreature(dex),plane=planes[index]
   g.practice(plane,heroes[1],c)
   const a=g.st.arena,base=a.target
@@ -207,6 +210,8 @@ assert.deepEqual(G.DB.snapshot(),initial)
 assert.deepEqual([...storage.keys()],[B.key])
 const loaded=harness().G.Bestiary
 assert.equal(loaded.total(231),6)
+for(const id of [228,221,113,114]) assert.equal(loaded.total(id),3)
+assert.equal(loaded.planeTotal(planes[1]),15)
 assert.equal(loaded.total(175),3)
 for(const id of [69,218,10,63,222]) assert.equal(loaded.total(id),3)
 assert.equal(loaded.planeTotal(planes[4]),18)
