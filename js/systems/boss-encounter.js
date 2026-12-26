@@ -243,7 +243,7 @@ G.BossEncounter = (() => {
     const [name,figure]=figures[e.dex],rage=e.phase===2
     const angle=Math.atan2(pl.y-e.y,pl.x-e.x),cos=Math.cos(angle),sin=Math.sin(angle)
     const point=(x,y)=>({x:pl.x+cos*x-sin*y,y:pl.y+sin*x+cos*y})
-    const marks=[],wind=rage?1.45:1.8
+    const marks=[],wind=e.signature.timing?.figure[e.phase-1]??(rage?1.45:1.8)
     const orb=(x,y,r,effect)=>marks.push({...point(x,y),r,effect})
     const lane=(x,y,u,v,r,effect)=>marks.push({...point(x,y),to:point(u,v),r,effect})
     const ray=(a,l,h,r,effect)=>lane(Math.cos(a)*l,Math.sin(a)*l,Math.cos(a)*h,Math.sin(a)*h,r,effect)

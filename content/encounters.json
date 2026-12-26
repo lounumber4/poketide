@@ -94,8 +94,7 @@
     "plan": "high-gale",
     "tags": [
       "multi-body",
-      "hover",
-      "teleport"
+      "hover"
     ],
     "bodyCount": 2,
     "warning": 1.7,
@@ -165,17 +164,17 @@
         "recipe": "N1900/380 + sin 950>410/290"
       },
       "a": {
-        "action": "Pin Feather",
+        "action": "Crosswind Dive",
         "label": "quill",
         "recipe": "tri 1340>230/105"
       },
       "b": {
-        "action": "Blind Side",
+        "action": "Storm Eye",
         "label": "wing slice",
         "recipe": "N4200/235 + saw 310>88/170"
       },
       "phase2": {
-        "action": "Reverse Migration",
+        "action": "Gale Force",
         "label": "backdraft",
         "recipe": "N780/290 + sin 430>1320/210"
       }
@@ -267,9 +266,14 @@
         "recipe": "saw 144>62/520 + N630/380"
       },
       "phase2": {
-        "action": "Inside Out",
+        "action": "Inversion",
         "label": "inversion",
         "recipe": "tri 105>420/330 + N1700/70"
+      },
+      "wrong": {
+        "action": "False Key",
+        "label": "buzzer",
+        "recipe": "sqr 152>73/195 + saw 141>68/200"
       }
     }
   },
@@ -349,14 +353,14 @@
         "recipe": "tri 293>122/125 + @160 tri 370>148/125"
       },
       "a": {
-        "action": "Pay in Silence",
-        "label": "hush",
-        "recipe": "N960/240 + sin 780>390/210"
-      },
-      "b": {
-        "action": "Permission to Pass",
+        "action": "Green Light",
         "label": "leave",
         "recipe": "sqr 352>704/130"
+      },
+      "b": {
+        "action": "Red Light",
+        "label": "hush",
+        "recipe": "N960/240 + sin 780>390/210"
       },
       "phase2": {
         "action": "Dissent",
@@ -370,14 +374,13 @@
     "plan": "halo",
     "tags": [
       "friendly-fire",
-      "hover",
-      "stationary"
+      "hover"
     ],
     "bodyCount": 1,
     "warning": 2.6,
     "gaps": [
-      1.25,
-      0.6
+      0.12,
+      0.12
     ],
     "exposed": 2,
     "musicProfile": {

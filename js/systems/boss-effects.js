@@ -363,14 +363,9 @@ G.BossEffects = (() => {
   function pose(d,b) {
     let state=d.poseState,k=d.k
     const s=d.stage
-    if(d.dex===17 && (s.name==='blink'||s.name==='flight')) {
-      if(b===d.bodies[d.turn]) state='hover'
-      else if(s.name==='flight' && s.elapsed<.2) {state='teleport_in';k=s.elapsed/.2}
-      else if(state==='teleport_out') k=1-d.remaining/.16
-    }
     if(d.dex===223 && state==='charge' &&
         (b===d.bodies[d.leader])!==(s.name==='charge')) state='idle'
-    if(['charge','channel'].includes(state)&&s.elapsed<.12 && s.name!=='keys' && s.name!=='hand') state='cast'
+    if(['charge','channel'].includes(state)&&s.elapsed<.12 && s.name!=='keys') state='cast'
     const p={sx:1,sy:1,lean:0,recoil:0,state}
     const dir=b.anim.lastFlip?-1:1
     switch(state) {
@@ -379,8 +374,6 @@ G.BossEffects = (() => {
       case 'windup':p.sx+=.12*k;p.sy-=.14*k;p.sample=.45*k;break
       case 'cast':p.sy=1.12;p.recoil=-6*dir;p.sample=.45+.35*clamp(s.elapsed/.12);break
       case 'charge':p.lean=dir*.21;p.sample=.8+.19*k;break
-      case 'teleport_out':p.sx=1-.8*clamp(k);break
-      case 'teleport_in':p.sx=.2+.8*k;break
       case 'channel':p.sy=1.04+.02*Math.sin(d.clock*8);break
       case 'exposed':p.sy=1-.22*clamp(d.remaining/.18);p.lean=-.13;break
       case 'phase2_burst':p.sx=p.sy=1+.14*Math.sin(k*Math.PI);break
@@ -395,7 +388,7 @@ G.BossEffects = (() => {
     const rise=lift(d)
     c.save()
     if(d.parked) c.globalAlpha*=.5
-    else if(list.length>1) {
+    else if(list.length>1 && d.dex!==17) {
       c.beginPath()
       for(const b of list) c.lineTo(b.x,b.y)
       c.closePath()

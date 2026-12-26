@@ -202,6 +202,13 @@ export function load(){
     check(c?.boss&&b.color===c.colors[0],'boss and color')
     if(b.encounter) check(slug(b.encounter)&&encounters.some(p=>p.dex===b.dex && p.plan===b.encounter),'encounter plan')
     if(b.weight!==undefined) check(positive(b.weight),'encounter weight')
+    if(b.timing) {
+      const t=b.timing
+      check(positive(t.opening)&&positive(t.interval)&&positive(t.volleyInterval),'cast timing')
+      for(const key of ['wind','figure','pursuit'])
+        check(list(t[key],positive)&&t[key].length===2&&t[key][1]<t[key][0],'timing.'+key)
+      check(t.wind[1]>=.8&&t.figure[1]>=.8,'minimum telegraph')
+    }
     for(const key of ['hpMult','damageMult','pursuitMult'])
       if(b[key]!==undefined) check(range(b[key],.5,2),key)
     check(b.threshold===.5,'threshold')

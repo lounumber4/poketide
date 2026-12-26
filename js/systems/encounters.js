@@ -82,8 +82,7 @@ G.Encounters=(()=>{
     d.stage=null
     d.generation++
     d.plan.dispose?.(d)
-    d.hold=d.protect=0
-    d.cage=d.push=null
+    d.cage=null
     G.Audio.cancelBoss(d.id)
     if(st.encounter!==d) return
     st.encounter=null
@@ -158,7 +157,7 @@ G.Encounters=(()=>{
       st.serial=(st.serial||0)+1
       Object.assign(this,{id:st.serial,st,site,p,profile,plan,dex:site.dex,clock:0,index:0,generation:0,
         radius:404,anchor:pos(site),phase:1,bodies:[],lock:profile.tags.includes('spawn-lock')||!!plan.wipe,
-        hover:profile.tags.includes('hover'),far:0,protect:0,hold:0})
+        hover:profile.tags.includes('hover'),far:0})
     }
     // All linked feet share damage equally. Compute the combined meter
     // from their current fractions without granting extra encounter HP.
@@ -173,16 +172,15 @@ G.Encounters=(()=>{
     }
     get rest(){return this.hover?'hover':'idle'}
     get second(){return this.phase===2}
-    get first(){return this.second && this.plan.reverse?'b':'a'}
     get elapsed(){return this.owner?this.stage.elapsed:this.st.time-this.site.start}
     get k(){return G.U.clamp(this.elapsed/this.stage.duration,0,1)}
     get remaining(){return Math.max(0,this.stage.duration-this.elapsed)}
     pose(state) {this.poseState=state}
-    sound(cue,impact=false) {
-      G.Audio.playBossSfx(this.dex,cue,{owner:this.id,generation:this.generation,eventId:this.index,
+    sound(cue,impact=false,eventId=this.index) {
+      G.Audio.playBossSfx(this.dex,cue,{owner:this.id,generation:this.generation,eventId,
         impact,x:this.owner?.x??this.site.x,run:this.st})
     }
-    go(name,duration,pose,call,end,tick,zones=0) {
+    go(name,duration,pose,call='',end,tick,zones=0) {
       this.stage={name,duration,elapsed:0,call,end,tick,zones}
       this.pose(pose)
       this.generation++
@@ -208,7 +206,7 @@ G.Encounters=(()=>{
       if(!this.stage || this.stage.name==='enter') this.ready()
     }
     ready() {
-      const start=()=>this.begin(this.first)
+      const start=()=>this.begin('a')
       if(this.bodies.length>1) this.go('split',.32,'split',this.plan.ready,()=>this.go('ready',.58,this.rest,this.plan.ready,start))
       else this.go('ready',.9,this.rest,this.plan.ready,start)
     }
@@ -228,10 +226,10 @@ G.Encounters=(()=>{
     solve() {
       this.owner.exposed=true
       this.plan.solve?.(this)
-      this.go('exposed',this.profile.exposed,'exposed','EXPOSED +50%',()=>{
+      this.go('exposed',this.profile.exposed,'exposed','',()=>{
         this.owner.exposed=false
         if(this.pending) this.burst()
-        else this.go('recover',.5,this.rest,'',()=>this.begin(this.first))
+        else this.go('recover',.5,this.rest,'',()=>this.begin('a'))
       })
       this.sound('break')
     }
@@ -240,15 +238,13 @@ G.Encounters=(()=>{
       if(this.second || e.dead || e.hp>e.maxHp*.5) return
       this.phase=e.phase=2
       e.rageAt=e.age
-      this.push=null
-      if(this.parked||e.exposed) this.pending=true
+      if(this.parked||e.exposed||this.stage.name==='relocate') this.pending=true
       else this.burst()
     }
     burst() {
       this.pending=false
-      this.hold=0
       this.plan.transform?.(this)
-      this.go('phase2_burst',.75,'phase2_burst',this.profile.sfxProfile.phase2.action.toUpperCase(),()=>this.begin(this.first))
+      this.go('phase2_burst',.75,'phase2_burst','',()=>this.begin('a'))
       this.sound('phase2')
     }
     hit(light=false,landing=false) {
@@ -266,11 +262,11 @@ G.Encounters=(()=>{
       this.owner.exposed=false
       this.plan.dispose?.(this)
       this.aim=null
-      this.anchor=fit(this.p,154)
+      this.anchor=fit(this.p,this.plan.pad??154)
       Object.assign(this.site,this.anchor)
       acquire(this)
       this.points=this.plan.layout(this)
-      this.go('relocate',1.6,'enter','NEW POSITION',()=>{
+      this.go('relocate',1.6,'enter','',()=>{
         this.place()
         this.plan.restore?.(this)
         if(this.pending) this.burst()
@@ -280,21 +276,13 @@ G.Encounters=(()=>{
     update(dt) {
       if(this.parked||this.ended||!this.stage) return
       this.clock+=dt
-      this.protect=Math.max(0,this.protect-dt)
-      this.hold=this.hold>dt+1e-9?this.hold-dt:0
       if(this.owner) {
         const away=dist(this.p,this.anchor)>350&&this.bodies.every(b=>dist(this.p,b)>350)
         this.far=away?this.far+dt:0
         if(this.far>=1.25&&!this.owner.exposed&&this.stage.name!=='relocate') return this.relocate()
-        if(this.push) {
-          const delta=Math.min(dt,this.push.left)
-          const q=at(this.p,this.push.a,300*delta)
-          if(!G.Hazards.zones.some(z=>dist(q,z)<z.r+this.p.r)) G.World.move(this.p,q.x-this.p.x,q.y-this.p.y)
-          if((this.push.left-=delta)<=1e-9) this.push=null
-        }
         for(const b of this.bodies) {
           if(b!==this.owner) b.anim.update(dt)
-          b.anim.dir=G.Sprites.dirFromAngle(this.aim??angle(b,this.p))
+          b.anim.dir=G.Sprites.dirFromAngle(this.aim??this.plan.facing?.(this,b)??angle(b,this.p))
           if(this.clock>=(b.nextSample||0)) {
             const samples=b.trailPoints
             const q=samples.length<3?{}:samples.shift()
@@ -303,7 +291,7 @@ G.Encounters=(()=>{
         }
         if(this.clock>=(this.owner.nextSample||0)) this.owner.nextSample=this.clock+.05
       }
-      this.plan.tick?.(this)
+      this.plan.tick?.(this,dt)
       const s=this.stage
       s.elapsed+=dt
       s.tick?.(this.k,dt)
@@ -327,34 +315,6 @@ G.Encounters=(()=>{
     d.announced=G.Game.active
     return site
   }
-  // Sample voluntary intent before currents, knockback, auto-rush or roots.
-  function input(p,axis,dt) {
-    const len=Math.hypot(...axis)
-    const moving=len>(p.walking?.16:.24)
-    p.switchTime=moving===!!p.walking?0:(p.switchTime||0)+dt
-    if(p.switchTime>=.08) p.walking=moving
-    if(moving) p.heading=Math.atan2(axis[1],axis[0])
-    p.walkX=p.walkY=0
-    const d=G.Game.st.encounter
-    p.noRush=d && (d.hold>0||d.protect>0||d.plan.noRush?.(d))
-    if(p.noRush) {p.rush=null;p.vx=p.vy=0}
-    if(d?.hold>0) return [0,0]
-    return axis
-  }
-  function walked(p,x,y,dt) {
-    p.walkX=p.x-x;p.walkY=p.y-y
-    const t=G.Game.st.time,h=p.footsteps??=[]
-    if(!h.length||t-h.at(-1).t>=1/30-1e-8) {
-      h.push({t,x:p.walkX/(dt||1),y:p.walkY/(dt||1)})
-      if(h.length>61) h.shift()
-    }
-  }
-  function forecast(p) {
-    const h=p.footsteps?.filter(q=>G.Game.st.time-q.t<=.25)
-    if(!h?.length) return pos(p)
-    const x=h.reduce((v,q)=>v+q.x,0)/h.length,y=h.reduce((v,q)=>v+q.y,0)/h.length
-    return fit(at(p,Math.atan2(y,x),Math.min(96,Math.hypot(x,y)*.55)),44)
-  }
   return {register:(name,plan)=>plans.set(name,plan),profile,disabled,preview,park,resume,dispose,reset,contain,
-    closest,ordinary,wipe,input,walked,forecast,pos,at,angle,mix,dist,fit}
+    closest,ordinary,wipe,pos,at,angle,mix,dist,fit}
 })()

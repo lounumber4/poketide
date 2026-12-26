@@ -8,9 +8,9 @@ const {Game:g,Spawner:S,EnemyMgr:M,Encounters:E,Audio:A}=G
 G.Input={reset(){}}
 const specs=[
   [223,'Standards at Dawn',2.1,3,126,'D Mixolydian','ranks','lance'],
-  [17,'Wind Trade',1.7,2,148,'A Lydian','pin','blink'],
-  [220,'Nine Teeth Close',2.4,1,92,'E Phrygian','keys','bolt'],
-  [227,'The First Toll',1.8,1,108,'B Dorian','hand','boot'],
+  [17,'Wind Trade',1.7,2,148,'A Lydian','swoop','eye'],
+  [220,'Nine Teeth Close',2.4,1,92,'E Phrygian','keys','blast'],
+  [227,'The First Toll',1.8,1,108,'B Dorian','green','stop'],
   [11,'Day Without Shadows',2.6,1,84,'C Ionian','inner','outer']
 ]
 const idle=[0,0],dt=1/60
@@ -77,7 +77,8 @@ for(const [id,name,time,n,bpm,key,a,b] of specs) {
     assert.equal(d.bodies.length,n)
     if(n>1) {
       assert.equal(d.poseState,'split')
-      assert.equal(new Set(d.bodies.map(e=>e.roleBadge)).size,n)
+      if(id===223) assert.equal(new Set(d.bodies.map(e=>e.roleBadge)).size,n)
+      else assert(d.bodies.every(b=>!b.roleBadge))
       const foot=d.bodies.at(-1)
       const hp=d.owner.hp
       assert.equal(M.queryCircle(foot.x,foot.y,1)[0],foot)
@@ -88,17 +89,12 @@ for(const [id,name,time,n,bpm,key,a,b] of specs) {
       assert(!G.Projectiles.nearest(M.list,p.x,p.y,1e4,new Set([foot])))
     }
     until(d,a)
-    assert(d.stage.call)
+    assert.equal(d.stage.call,id===227?'GO':'')
     until(d,b)
-    if(id===17) {
-      frames(73)
-      assert.equal(d.poseState,'teleport_out')
-      until(d,'flight')
-      assert.equal(G.BossEffects.pose(d,d.bodies[1-d.turn]).state,'teleport_in')
-    }
+    assert.equal(d.stage.call,id===227?'STOP':'')
     phase(d)
     frames(44);assert.equal(stage(d),'phase2_burst')
-    frames(1);assert.equal(stage(d),id===227?b:a)
+    frames(1);assert.equal(stage(d),a)
     const e=d.owner,body=d.bodies.at(-1),k=p.kills
     e.hp=1;e.pressure=0
     body.hurt(200);body.hurt(200)
@@ -166,80 +162,227 @@ for(const i of [-1,0,1]) {
   else assert(p.hp<hp&&hp-p.hp<=.18*p.maxHp+.001)
 }
 console.log('PASS courts | obstacles, hazards, spawn holds, restoration, uncredited wipe, elite & boss immunity, both refuges')
+// Use real damage, no regeneration and no random dodges for penalty checks.
+function vulnerable(p) {
+  p.invuln=p.S.dodge=p.S.regen=0
+  p.hp=p.maxHp
+}
+const loss=p=>(p.maxHp-p.hp)/p.maxHp
+const stepTo=(p,q)=>{Object.assign(p,E.pos(q));frames(1)}
+for(const sign of [-1,1]) for(const safe of [false,true]) {
+  const d=arrive(223,true),p=d.p
+  land(d)
+  if(sign===-1) phase(d)
+  until(d,'ranks')
+  assert.equal(d.lanes.length,2)
+  assert(!d.lanes.some(l=>G.Combat.segment(l.from,l.to,{...E.mix(d.center.from,d.center.to,.5),r:p.r},l.width)))
+  vulnerable(p)
+  Object.assign(p,E.mix(d.center.from,d.center.to,.5))
+  until(d,'gap');close(loss(p),0)
+  p.x=d.anchor.x-sign*75
+  until(d,'lance')
+  const cut=d.lance.to.x
+  assert.equal(d.lance.sign,sign)
+  close((cut-p.x)*sign,60)
+  frames(30,[safe?sign:-sign,0])
+  close(d.lance.to.x,cut)
+  until(d,'charge')
+  const lead=d.bodies[d.leader],x=lead.x
+  frames(10);assert((lead.x-x)*sign>45)
+  until(d,safe?'exposed':'gap')
+  if(safe) {
+    close(loss(p),0);assert(d.bodies.every(b=>b.exposed));close(d.remaining,1.8)
+  } else assert(loss(p)>.35)
+  if(d.second) assert.notEqual(d.leader,0)
+}
 {
   const d=arrive(223,true)
-  land(d);phase(d);until(d,'ranks');until(d,'gap')
-  Object.assign(d.p,E.mix(d.bodies[0],d.flags[0],.6))
-  until(d,'lance')
-  d.p.x+=70
-  until(d,'exposed')
-  assert.notEqual(d.leader,0)
-  assert(d.bodies.every(b=>b.exposed))
-  close(d.stage.duration,1.8)
+  land(d);until(d,'ranks')
+  vulnerable(d.p)
+  Object.assign(d.p,E.mix(d.lanes[0].from,d.lanes[0].to,.5))
+  until(d,'gap');assert(loss(d.p)>0)
 }
-{
-  const d=arrive(17,true)
-  land(d);until(d,'gap')
-  const first=d.patch
-  close(first.until-d.clock,3.5)
-  frames(209)
-  assert(stage(d)==='pin'&&d.patch===first&&d.pin!==first)
-  frames(1);assert(!d.patch)
-  phase(d);until(d,'reverse')
-  assert(!d.patch)
-  close(d.remaining,1.2)
+console.log('PASS Goldwind | corridor vs ribbons, both committed lance sides, sweeps, heavy hit, crown pass and exposure')
+
+for(const second of [false,true]) for(const safe of [false,true]) {
+  const d=arrive(17,true),p=d.p
+  land(d);if(second) phase(d)
+  until(d,'swoop')
+  assert(!('pin' in d || 'patch' in d || 'perch' in d))
+  close(d.remaining,second?.9:1.25)
+  assert.equal(d.lanes.length,2)
+  for(const [i,l] of d.lanes.entries()) {
+    close(E.dist(E.mix(l.from,l.to,.5),d.cross),0)
+    assert((l.from.x-l.to.x)*(i?1:-1)>0)
+  }
+  const pocket=E.at(d.cross,0,116)
+  assert(d.lanes.every(l=>!G.Combat.segment(l.from,l.to,{...pocket,r:p.r},l.width)))
+  vulnerable(p)
+  if(safe) Object.assign(p,pocket)
+  until(d,'dive')
+  close(d.remaining,second?.4:.56)
+  for(const [i,b] of d.bodies.entries()) close(E.dist(b,d.lanes[i].from),0)
+  frames(8)
+  for(const [i,b] of d.bodies.entries()) {
+    assert.equal(G.BossEffects.pose(d,b).state,'charge')
+    close(E.dist(b,E.mix(d.lanes[i].from,d.lanes[i].to,d.k)),0)
+  }
+  until(d,'gap')
+  for(const [i,b] of d.bodies.entries()) close(E.dist(b,d.lanes[i].to),0)
+  assert.equal(loss(p)>0,!safe)
+  until(d,'eye')
+  close(d.eye.r,second?60:82)
+  vulnerable(p)
+  Object.assign(p,E.at(d.eye,0,safe?d.eye.r-2:d.eye.r+2))
+  until(d,'gust')
+  frames(15);assert(d.bodies.every(b=>E.dist(b,d.eye)>d.eye.r))
+  until(d,safe?'exposed':'gap')
+  assert.equal(loss(p)>0,!safe)
+  if(safe) close(d.remaining,1.3)
+  until(d,'swoop')
 }
-{
-  const d=arrive(17,true)
-  land(d);phase(d);until(d,'flight')
-  Object.assign(d.p,d.perch)
-  frames(1);assert.equal(stage(d),'exposed')
-  close(d.stage.duration,1.3)
-  frames(80);assert.notEqual(stage(d),'reverse')
-}
-{
-  const d=arrive(220,true),p=d.p
-  land(d);assert.equal(stage(d),'clasp')
-  const x=p.x
-  p.invuln=0
-  frames(27,[1,0]);close(p.x,x);close(p.hp,p.maxHp)
-  p.hover=true;G.World.move(p,600,0)
-  close(E.dist(p,d.anchor),204-p.r)
-  for(const order of [[1,2],[2,1]]) {
-    until(d,'keys')
-    assert.deepEqual(d.order,order)
-    Object.assign(p,E.pos(d.plates[order[1]-1]));frames(1);assert.equal(d.progress,0)
-    for(const n of order) {Object.assign(p,E.pos(d.plates[n-1]));frames(1)}
-    assert.equal(d.progress,2)
-    until(d,'exposed')
-    if(order[0]===1) {phase(d);assert(d.pending);until(d,'phase2_burst')}
+console.log('PASS High Gale | two crossing swept bodies, refuge, storm eye boundary, exposure, faster dives and tighter second phase')
+
+function checkPlates(d) {
+  assert.deepEqual(d.plates.map(f=>f.n),[1,2,3])
+  for(const [i,f] of d.plates.entries()) {
+    assert(E.dist(f,d.anchor)+f.r<=d.cage)
+    if(f.n===d.order[0]) assert(E.dist(f,d.p)>=90)
+    assert(G.World.floor(f.x,f.y))
+    for(const q of d.plates.slice(i+1)) assert(E.dist(f,q)>=263)
   }
 }
 {
-  const d=arrive(227,true)
-  land(d);until(d,'hand')
-  d.p.vx=610
-  frames(81)
-  assert(d.paidTax)
-  until(d,'boot')
-  d.p.vy=-800
-  frames(8)
-  close(d.distance,0)
-  frames(48,[0,-1])
-  until(d,'exposed')
-  phase(d);until(d,'boot')
-  frames(98,[0,-1]);until(d,'hand');until(d,'stamp')
-  close(d.stamp.r,48);close(E.dist(d.stamp,d.p),68)
+  const d=arrive(220,true),p=d.p
+  land(d)
+  p.hover=true;G.World.move(p,600,0)
+  close(E.dist(p,d.anchor),204-p.r)
+  for(const order of [[1,2,3],[3,2,1],[1,2,3]]) {
+    until(d,'keys')
+    checkPlates(d)
+    assert.deepEqual(d.order,order)
+    assert.equal(d.stage.call,order[0]===3?'REVERSE':'')
+    assert(!d.shelter)
+    const bad=d.plates[order[2]-1],sounds=[]
+    stepTo(p,d.anchor)
+    const sound=d.sound
+    d.sound=(...args)=>sounds.push(args)
+    vulnerable(p)
+    stepTo(p,bad)
+    assert.equal(d.progress,0);assert(loss(p)>.15&&bad.errorUntil>d.clock)
+    assert.equal(sounds[0][0],'wrong')
+    const after=p.hp
+    frames(36);close(p.hp,after);assert.equal(sounds.length,1)
+    d.sound=sound
+    for(const [i,n] of order.entries()) {
+      assert(!d.shelter)
+      stepTo(p,d.plates[n-1]);assert.equal(d.progress,i+1)
+      if(i===0) {
+        stepTo(p,d.anchor);stepTo(p,d.plates[n-1])
+        assert.equal(d.progress,1);assert(p.hp<after)
+      }
+    }
+    assert.equal(stage(d),'blast')
+    assert(d.shelter && E.dist(d.shelter,p)<d.shelter.r)
+    vulnerable(p)
+    until(d,'exposed');close(loss(p),0);close(d.remaining,2.1)
+    if(!d.second) {phase(d);assert(d.pending);until(d,'phase2_burst')}
+  }
+}
+for(const complete of [true,false]) {
+  const d=arrive(220,true)
+  land(d);until(d,'keys')
+  for(const f of d.plates.slice(0,complete?3:2)) stepTo(d.p,f)
+  until(d,'blast')
+  assert.equal(!!d.shelter,complete)
+  vulnerable(d.p)
+  stepTo(d.p,d.anchor)
+  until(d,'gap')
+  assert(loss(d.p)>.4&&!d.owner.exposed)
+}
+console.log('PASS Nine Locks | 263 minimum separation, hover cage, wrong/repeated entries, buzzer, reverse and normal cycles, shelter, timeout')
+
+for(const second of [false,true]) {
+  const d=arrive(227,true),p=d.p
+  land(d);if(second) phase(d)
+  until(d,'green')
+  const q=d.target
+  assert.equal(d.stage.call,'GO')
+  assert(E.dist(p,q)>=210&&G.World.floor(q.x,q.y))
+  close(d.remaining,second?.64:.82)
+  vulnerable(p)
+  while(stage(d)==='green') frames(1,G.U.norm(q.x-p.x,q.y-p.y))
+  assert.equal(stage(d),'stop');assert.equal(d.stage.call,'STOP')
+  close(d.remaining,second?.62:.8)
+  p.vx=610
+  until(d,'green')
+  close(loss(p),0);assert.equal(d.target,q)
+  for(let i=0;i<140 && !d.owner.exposed;i++)
+    frames(1,stage(d)==='green'?G.U.norm(q.x-p.x,q.y-p.y):idle)
+  assert.equal(stage(d),'exposed')
+  close(d.remaining,1.65);close(loss(p),0)
+  assert(!d.target)
+  until(d,'stop')
+  vulnerable(p)
+  frames(1,[1,0]);assert(loss(p)>.3)
+  const hp=p.hp
+  frames(35,[1,0]);close(p.hp,hp)
+  until(d,'green');until(d,'stop')
+  vulnerable(p)
+  stepTo(p,d.target)
+  assert(!d.owner.exposed)
+  until(d,'green');frames(1);assert(d.owner.exposed)
 }
 {
-  const d=arrive(11,true)
-  land(d);phase(d);until(d,'inner')
-  Object.assign(d.p,E.pos(d.shards[0]));frames(1)
-  assert.equal(d.locked,2)
-  until(d,'outer');d.p.x=d.anchor.x+180
-  until(d,'exposed')
-  close(d.stage.duration,2)
+  const d=arrive(227,true)
+  land(d);until(d,'green')
+  vulnerable(d.p)
+  until(d,'toll')
+  assert(loss(d.p)>.4&&!d.owner.exposed)
+  until(d,'green');assert(d.target)
 }
+console.log('PASS Four Winds | reachable goal, repeated stop lights, voluntary movement only, one heavy fine per red, toll, exposure and tempo')
+
+for(const second of [false,true]) {
+  const d=arrive(11,true),p=d.p
+  land(d);if(second) phase(d)
+  until(d,'inner');vulnerable(p)
+  const start=E.pos(d.owner)
+  for(const s of ['inner','outer','inner','outer']) {
+    until(d,s)
+    close(d.remaining,(s==='inner'?1.12:1.18)-(second?.16:0))
+    assert(d.remaining<(s==='inner'?1.55:1.3))
+    const t=d.clock
+    while(stage(d)===s) {
+      const last=E.pos(d.owner)
+      Object.assign(p,E.at(d.owner,0,s==='inner'?48:170))
+      frames(1)
+      assert(E.dist(last,d.owner)<=46*dt+.001)
+    }
+    assert.equal(stage(d),'gap');close(d.remaining,.12)
+    assert(d.clock-t+d.remaining<1.32)
+    close(loss(p),0)
+  }
+  assert(E.dist(start,d.owner)>28)
+  until(d,'inner')
+  while(stage(d)==='inner') stepTo(p,E.at(d.owner,0,124))
+  assert(loss(p)>0)
+  until(d,'outer');vulnerable(p)
+  while(stage(d)==='outer') stepTo(p,d.owner)
+  assert(loss(p)>0)
+}
+{
+  const d=arrive(11),p=d.p
+  land(d);until(d,'inner');vulnerable(p)
+  stepTo(p,E.at(d.owner,0,d.limit-3));close(loss(p),0)
+  stepTo(p,E.at(d.owner,0,d.limit+2))
+  assert.equal(stage(d),'relocate')
+  assert(loss(p)>.5);close(E.dist(p,d.anchor),0)
+  const hp=p.hp
+  until(d,'ready');close(p.hp,hp)
+  close(E.dist(p,d.owner),0)
+}
+console.log('PASS Halo | continuous inner/outer alternation, moving hit boundaries, phase speedup and heavy single relocation penalty')
 {
   const first=arrive(220)
   land(first)
@@ -254,10 +397,9 @@ console.log('PASS courts | obstacles, hazards, spawn holds, restoration, uncredi
   g.surrender()
   assert(!st.spawnLocks.size&&!st.encounter)
 }
-console.log('PASS counterplay | pennant, return interrupt, clasp, hover cage, both orders, voluntary tax & boot, rear stamp, shard, echo cleanup')
+console.log('PASS handoff | parking, resumption and surrender')
 
-// Sample the animator at real transition boundaries, including interrupting
-// the birds' pending return and holding an entire frame under freeze.
+// Sample the animator at real transition boundaries and during freeze.
 {
   const seen=new Set()
   const sample=d=>{
@@ -281,38 +423,20 @@ console.log('PASS counterplay | pennant, return interrupt, clasp, hover cage, bo
   phase(trio);sample(trio)
   const twins=arrive(17,true)
   land(twins);until(twins,'ready');sample(twins)
-  until(twins,'blink');frames(75);sample(twins)
-  until(twins,'flight');sample(twins)
-  Object.assign(twins.p,twins.perch)
-  frames(1);sample(twins)
+  until(twins,'swoop');sample(twins)
+  until(twins,'dive');sample(twins)
+  until(twins,'eye');Object.assign(twins.p,E.pos(twins.eye))
+  until(twins,'exposed');sample(twins)
   const vault=arrive(220,true)
   land(vault);until(vault,'keys');sample(vault)
-  assert.deepEqual([...seen].sort(),['enter','idle','hover','windup','cast','charge','teleport_out','teleport_in',
+  assert.deepEqual([...seen].sort(),['enter','idle','hover','windup','cast','charge',
     'channel','exposed','phase2_burst','split'].sort())
-}
-// A wrong command has its own full warning. A neutral command with residual
-// velocity never contributes to the boot distance.
-{
-  const d=arrive(227,true)
-  land(d);until(d,'hand')
-  frames(81,[1,0])
-  assert.equal(stage(d),'tax');close(d.remaining,1.1)
-  until(d,'boot')
-  frames(96)
-  assert.equal(stage(d),'stamp');close(d.remaining,1.15)
 }
 {
   const d=arrive(11,true)
   d.p.hp=1;d.p.invuln=0;d.p.S.regen=0
   land(d)
   assert(!d.p.dead);close(d.p.hp,1)
-  d.p.invuln=500
-  phase(d)
-  until(d,'echoTell');close(d.remaining,1.25)
-  until(d,'echoWave')
-  const radius=d.wave
-  frames(12)
-  close(radius-d.wave,29)
 }
 {
   const d=arrive(223,false,(p,st)=>{
@@ -348,7 +472,57 @@ console.log('PASS counterplay | pennant, return interrupt, clasp, hover cage, bo
   assert.equal(shot.hits.size,1)
   close(d.health().hp,hp)
 }
-console.log('PASS motion | 12 pose states, freeze, failed commands, nonlethal arrival, return wave, 120-foe wards and piercing deduplication')
+console.log('PASS motion | 10 pose states, freeze, nonlethal arrival, 120-foe wards and piercing deduplication')
+
+// Check actual scheduled marks and cooldowns, including delayed volleys.
+{
+  const C=G.BossCombat
+  const fast={24:'Azure Sphinx Sovereign',30:'Cloudwake Djinn'}
+  for(const c of G.DEX.filter(c=>c.boss)) for(const phase of [1,2]) {
+    const {p}=start(),quick=!!fast[c.dex],rage=phase===2
+    const fresh=()=>{
+      const e=S.boss(c,p.x+155,p.y,0)
+      close(e.cool,quick?1.05:1.65)
+      e.phase=phase
+      return e
+    }
+    const b=fresh()
+    assert.equal(!!b.signature.timing,quick)
+    b.nextFigure=0;C.cast(b,p)
+    const wind=quick?(rage?1.25:1.4):(rage?1.45:1.8)
+    close(b.figure.wind,wind);close(b.cool,wind)
+    for(const f of b.marks) {close(f.wind,wind);close(f.t,-wind)}
+    if(!quick) continue
+    assert.equal(c.name,fast[c.dex])
+    p.invuln=999
+    C.update(b,p,wind-.01);assert(!b.exposed)
+    C.update(b,p,.02);assert(b.exposed)
+    close(b.recovery,1.5);close(b.cool,rage?1.56:1.82)
+    const cycle=b.signature['phase'+phase]
+    for(const [i,pattern] of cycle.entries()) {
+      const e=fresh()
+      e.index=i
+      C.cast(e,p)
+      assert.equal(e.pattern,pattern)
+      const interval={runes:.12,mandala:.18,lightning:.18,cyclone:.16}[pattern]??0
+      const warning=rage?.8:.84
+      assert(e.marks.length>0)
+      for(const [j,f] of e.marks.entries()) {
+        close(f.wind,warning)
+        close(-f.t,warning+j*interval)
+      }
+      close(e.cool,warning+2*interval);close(e.lock,e.cool)
+      C.update(e,p,warning-.01)
+      assert(e.marks.every(f=>f.t<0&&!f.fired))
+      C.update(e,p,.02)
+      assert(e.marks.some(f=>f.fired)||e.marks.length<3)
+      for(let j=0;!e.exposed&&j<240;j++) C.update(e,p,dt)
+      assert(e.exposed)
+      close(e.cool,rage?1.56:1.82)
+    }
+  }
+}
+console.log('PASS Shoals | #24 and #30 openings, both phases, signature and all attack warnings, intervals, recovery, 28 default clocks')
 
 // Force every legal roll once, including visitors. Only the draw is stubbed.
 function openings() {
@@ -410,31 +584,33 @@ function playThrough() {
       return r<range?idle:[x/r,y/r]
     }
     const nearest=()=>G.Encounters.closest(d.owner,p.x,p.y)
+    let outward=1
     function steer() {
       const s=d.stage.name
       switch(id) {
         case 223:
           if(s==='exposed') return target(nearest(),36)
-          if(s==='gap'&&d.cue==='a'||s==='ribbons'&&d.k>.71)
-            return target(G.Encounters.mix(d.bodies[d.leader],d.flags[0],.51))
+          if(s==='lance'||s==='charge') return target(G.Encounters.at(d.lance.to,0,52*d.lance.sign))
+          if(s==='ranks'||s==='ribbons') return target(G.Encounters.mix(d.center.from,d.center.to,.5))
           return d.owner?target(d.anchor):idle
         case 17:
-          if(s==='enter') return target({x:0,y:80})
-          if(s==='blink'||s==='flight') return target(d.perch)
+          if(s==='enter') return idle
+          if(s==='swoop'||s==='dive') return target(G.Encounters.at(d.cross,0,d.cross.x>0?-110:110))
+          if(s==='eye'||s==='gust') return target(d.eye)
           return target(nearest(),60)
         case 220:
-          if(s==='enter') return target(d.mats[0])
-          if(s==='keys'&&d.progress!==2) return target(d.plates[d.order[d.progress]-1])
-          if(d.progress===2&&s!=='keys') return target(d.anchor)
+          if(s==='keys') return target(d.plates[d.order[d.progress]-1])
+          if(s==='exposed') return target(d.anchor,32)
           return idle
         case 227:
-          if(['ready','recover','gap','exposed'].includes(s)) return target(d.owner,28)
-          if(s==='boot'&&d.distance<64) return [Math.cos(d.heading),Math.sin(d.heading)]
+          if(s==='green') return target(d.target)
+          if(['recover','exposed'].includes(s)) return target(d.owner,28)
           return idle
         case 11:
           if(s==='enter') return target(d.refuges[1])
-          if(['outer','wave','echoTell','echoWave'].includes(s)) return target({x:172,y:0})
-          return target({x:26,y:0})
+          if(s==='inner'&&d.k===0) outward=d.owner.x>0?-1:1
+          const outer=s==='outer'||s==='gap'&&d.cue==='b'
+          return target(G.Encounters.at(d.owner,0,outward*(outer?156:54)))
       }
     }
     for(let frame=0;!a.result&&frame<60*660;frame++) {
@@ -516,6 +692,13 @@ function audioChecks() {
         assert.equal(A.inspect().voices,voices)
         assert(voices&&voices<=48)
       }
+      if(id===220) {
+        advance(.3)
+        d.begin('a')
+        stepTo(d.p,d.plates[2])
+        assert.equal(A.inspect().lastCue.cue,'wrong')
+        assert.match(A.inspect().lastCue.recipe,/^sqr /)
+      }
       const gen=current().generation
       phase(d)
       assert.equal(A.inspect().lastCue.cue,'phase2')
@@ -562,7 +745,7 @@ function audioChecks() {
     assert(!A.playBossSfx(227,'a'))
     assert.equal(A.inspect().voices+A.inspect().musicVoices,0)
     assert(sources.every(v=>v.disconnected))
-    console.log('PASS audio | 20 synthesized cues, 5 fanfares, deck ramps, phase tempo and root, 3 reward screens, pause, mute, 0 connected sources')
+    console.log('PASS audio | 20 synthesized cues plus plate buzzer, 5 fanfares, deck ramps, phase tempo and root, 3 reward screens, pause, mute, 0 connected sources')
   } finally {
     g.active=false
     delete globalThis.window
@@ -596,13 +779,22 @@ function scenes() {
     calls=[];paths=[]
     g.draw()
     const s=d.stage,call=calls.find(o=>o.t===s.call)
-    check(call,'missing '+s.call)
     const w=c.canvas.width,h=c.canvas.height
-    check(call.x>call.width/2&&call.x+call.width/2<w&&call.y>20&&call.y<h-20,'clipped text')
-    check(call.size*innerWidth/w>=17,'text too small')
-    const moves=document.querySelector('#moves')
-    if(moves && innerWidth<=580)
-      check(moves.getBoundingClientRect().bottom<(call.y-call.size)*innerHeight/h,'Moves button overlaps solution')
+    if([11,17,223].includes(d.dex)) {
+      check(!s.call,'unexpected callout')
+      const words=/DODGE|BAIT|BANNER|LANCE|STAND|AISLE|SHARD|SWAP|PIN|PERCH|WATCH|HALO|CORRIDOR|EXIT THE|NEW POSITION/
+      check(!calls.some(o=>words.test(o.t)),'instruction text on canvas')
+      const hud=document.querySelector('.boss-cue')
+      if(hud&&d.owner&&!d.owner.exposed) check(!hud.textContent,'instruction in HUD')
+    }
+    if(s.call) {
+      check(call,'missing '+s.call)
+      check(call.x>call.width/2&&call.x+call.width/2<w&&call.y>20&&call.y<h-20,'clipped text')
+      check(call.size*innerWidth/w>=17,'text too small')
+      const moves=document.querySelector('#moves')
+      if(moves && innerWidth<=580)
+        check(moves.getBoundingClientRect().bottom<(call.y-call.size)*innerHeight/h,'Moves button overlaps signal')
+    }
     const bars=document.querySelectorAll('.boss-hud,.arena-foe .arena-bar')
     check(bars.length===1,'duplicate or missing bar')
     if(d.owner) check(Math.abs(parseFloat(bars[0].style.getPropertyValue('--life'))-d.owner.hp/d.owner.maxHp*100)<.001,'life')
@@ -610,11 +802,19 @@ function scenes() {
     if(s.name==='enter') check(has(39),'arrival footprints')
     if(d.dex===11&&s.name==='enter') check(paths.filter(p=>p.key==='arc'&&p.r===54).length>=2,'shelters')
     if(s.name==='keys') check(has(32)&&[1,2,3].every(n=>calls.some(o=>o.t===n)),'plates')
-    if(s.name==='hand') check(has(74),'release timer')
-    if(s.name==='pin') check(has(42),'patch')
-    if(s.name==='ranks') check(paths.some(p=>p.key==='roundRect'&&p.y!=null&&p.r>300),'parallel lanes')
-    if(d.bodies.length>1) for(const b of d.bodies) check(calls.some(o=>o.t===b.roleBadge),'role badge')
-    check(paths.length>5,'floor cues')
+    if(s.name==='blast') check(d.shelter&&has(d.shelter.r),'shelter')
+    if(s.name==='green'||s.name==='stop') check(has(62)&&has(40),'traffic light and goal')
+    if(s.name==='swoop'||s.name==='dive') {
+      check(paths.filter(p=>p.key==='roundRect'&&p.r>400).length>=2,'crossing lanes')
+      check(has(34),'safe pocket')
+    }
+    if(s.name==='eye'||s.name==='gust') check(has(d.eye.r),'storm eye')
+    if(s.name==='ranks') check(paths.some(p=>p.key==='roundRect'&&p.r>300),'parallel lanes')
+    if(s.name==='lance'||s.name==='charge') check(paths.filter(p=>p.key==='lineTo').length>50,'sweep and side arrows')
+    if(s.name==='inner'||s.name==='outer') check(has(d.limit)&&has(s.name==='inner'?d.inner:d.outer),'moving rings')
+    if(d.dex===223) for(const b of d.bodies) check(calls.some(o=>o.t===b.roleBadge),'role badge')
+    if(s.name==='enter'&&d.plan.radius) check(has(d.plan.radius),'court boundary')
+    if(s.name==='phase2_burst') check(paths.filter(p=>p.key==='arc').length>=6,'burst arcs')
     return s.call
   }
   function open(id,practice,reduced) {
@@ -632,9 +832,28 @@ function scenes() {
   }
   function seek(name,shift=false) {
     if(shift) {d.owner.hp=d.owner.maxHp*.5;d.owner.hurt(1)}
-    for(let i=0;d.stage.name!==name && i<700;i++) g.tick(1/60,[0,0])
+    const tick=()=>{
+      const s=d.stage.name,p=d.p
+      let axis=[0,0]
+      if(s==='keys' && name==='blast') {
+        const q=d.plates[d.order[d.progress]-1]
+        axis=G.U.norm(q.x-p.x,q.y-p.y)
+      }
+      if(d.dex===220 && s==='phase2_burst' && G.Encounters.dist(p,d.anchor)>8)
+        axis=G.U.norm(d.anchor.x-p.x,d.anchor.y-p.y)
+      if(s==='green' && d.k<.38) axis=G.U.norm(d.target.x-p.x,d.target.y-p.y)
+      if(s==='swoop' && d.k<.34) axis=[-1,0]
+      if(s==='enter'&&d.dex===11&&p.x<d.anchor.x+68) axis=[1,0]
+      if(s==='outer'&&G.Encounters.dist(p,d.owner)<168) axis=[1,0]
+      if(s==='inner'&&G.Encounters.dist(p,d.owner)>66) axis=G.U.norm(d.owner.x-p.x,d.owner.y-p.y)
+      g.tick(1/60,axis)
+    }
+    for(let i=0;d.stage.name!==name && i<700;i++) tick()
     check(d.stage.name===name,'expected '+name)
     if(d.bodies.length>1 && !d.second) d.bodies.at(-1).hurt(12)
+    const k={swoop:.72,eye:.63,outer:.65,ranks:.64,lance:.65,charge:.5,dive:.26}[name]??.28
+    while(d.stage.name===name && d.k<k) tick()
+    check(d.stage.name===name,'skipped sample')
     return render()
   }
   return {open,seek,render}
@@ -652,19 +871,25 @@ await browser(async({evaluate:ev,send})=>{
       const shot=async name=>{
         if(!capture) return
         const {data}=await send('Page.captureScreenshot',{format:'png'})
-        writeFileSync('artifacts/plains/'+[width,practice?'practice':'run',id,name].join('-')+'.png',Buffer.from(data,'base64'))
+        const png=Buffer.from(data,'base64')
+        assert.equal(png.readUInt32BE(16),width)
+        assert.equal(png.readUInt32BE(20),height)
+        writeFileSync('artifacts/plains/'+[width,practice?'practice':'run',id,name].join('-')+'.png',png)
       }
       seen.add(await ev('plains.open('+[id,practice,practice].join(',')+')'))
       await shot('arrival')
-      for(const name of [a,...(id===223?['gap']:[]),b,'phase2_burst',id===227?b:a]) {
-        seen.add(await ev('plains.seek("'+name+'",'+(name==='phase2_burst')+')'))
-        if(name===a) await shot(name+seen.size)
+      const stages=id===17?[a,'dive',b,'gust']:id===223?[a,b,'charge']:[a,b]
+      for(const name of stages) {
+        seen.add(await ev('plains.seek("'+name+'")'))
+        await shot(name)
       }
+      await ev('plains.seek("phase2_burst",true)')
+      seen.add(await ev('plains.seek("'+a+'")'))
+      await shot(id===220?'reverse':a+'-phase2')
       await ev('G.Game.st.encounter.owner.die(null,true);G.Game.draw()')
     }
-    for(const label of ['BAIT INTO BANNER','DODGE CORRIDOR','WATCH THE SWAP','DODGE PIN','STEP 1 -> 2',
-      'REVERSE 2 -> 1','STOP MOVING','MOVE FORWARD','STAND IN HALO']) assert(seen.has(label),label)
-    console.log('PASS',width+'x'+height,'| 10 run/practice scenes, normal and reduced motion, 9 solution cues, visible geometry and owner HP')
+    assert.deepEqual([...seen].sort(),['','GO','REVERSE','STOP'])
+    console.log('PASS',width+'x'+height,'| 10 run/practice scenes, normal and reduced motion, wordless telegraphs, GO/STOP/REVERSE, visible geometry and owner HP')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

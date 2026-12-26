@@ -3,6 +3,7 @@
 // kills, invulnerability, cooldown resets, or damage injected by the pilot.
 import assert from 'node:assert/strict'
 import {harness} from './m4-harness.mjs'
+import {evade} from './trial-steering.mjs'
 
 const {G,start}=harness()
 const {Spawner:S,EnemyMgr:M,Game:g,BossCombat:C,Moves}=G
@@ -52,7 +53,9 @@ function play(c,slot,depth,hero) {
     const a=Math.atan2(p.y-b.y,p.x-b.x)
     const d=Math.hypot(b.x-p.x,b.y-p.y)
     const dir=a+Math.PI/2+G.U.clamp((d-Math.min(185,p.signature.range*.76))/55,-1.15,1.15)
-    g.tick(dt,[Math.cos(dir),Math.sin(dir)])
+    const orbit=[Math.cos(dir),Math.sin(dir)]
+    // A fixed orbit ignores stop lights, plates and changing safe zones.
+    g.tick(dt,st.encounter?evade(G,p,st,orbit):orbit)
     assert(C.zones()<=3,id)
     for(const o of [p,...M.list]) assert(Number.isFinite(o.hp+o.maxHp+o.x+o.y+o.vx+o.vy),id)
     for(const q of G.Projectiles.all()) assert(Number.isFinite(q.x+q.y+q.vx+q.vy+q.life),id)

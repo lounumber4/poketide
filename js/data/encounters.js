@@ -5,14 +5,13 @@ G.EncounterProfiles = {
     "plan": "halo",
     "tags": [
       "friendly-fire",
-      "hover",
-      "stationary"
+      "hover"
     ],
     "bodyCount": 1,
     "warning": 2.6,
     "gaps": [
-      1.25,
-      0.6
+      0.12,
+      0.12
     ],
     "exposed": 2,
     "musicProfile": {
@@ -97,8 +96,7 @@ G.EncounterProfiles = {
     "plan": "high-gale",
     "tags": [
       "multi-body",
-      "hover",
-      "teleport"
+      "hover"
     ],
     "bodyCount": 2,
     "warning": 1.7,
@@ -168,17 +166,17 @@ G.EncounterProfiles = {
         "recipe": "N1900/380 + sin 950>410/290"
       },
       "a": {
-        "action": G.L('text.4d399c44f8'),
+        "action": G.L('text.1a19700040'),
         "label": G.L('text.4e4fbf3e3d'),
         "recipe": "tri 1340>230/105"
       },
       "b": {
-        "action": G.L('text.c799031647'),
+        "action": G.L('text.e3e8bab370'),
         "label": G.L('text.3f96a85b73'),
         "recipe": "N4200/235 + saw 310>88/170"
       },
       "phase2": {
-        "action": G.L('text.d0aa20c243'),
+        "action": G.L('text.2dfd100859'),
         "label": G.L('text.c3587647fe'),
         "recipe": "N780/290 + sin 430>1320/210"
       }
@@ -270,9 +268,14 @@ G.EncounterProfiles = {
         "recipe": "saw 144>62/520 + N630/380"
       },
       "phase2": {
-        "action": G.L('text.43d1bac094'),
+        "action": G.L('text.9cd2bd97c2'),
         "label": G.L('text.6b348594e0'),
         "recipe": "tri 105>420/330 + N1700/70"
+      },
+      "wrong": {
+        "action": G.L('text.f97c903751'),
+        "label": G.L('text.5ad93d5ff1'),
+        "recipe": "sqr 152>73/195 + saw 141>68/200"
       }
     }
   },
@@ -442,14 +445,14 @@ G.EncounterProfiles = {
         "recipe": "tri 293>122/125 + @160 tri 370>148/125"
       },
       "a": {
-        "action": G.L('text.12715d9cac'),
-        "label": G.L('text.1f21e30bfd'),
-        "recipe": "N960/240 + sin 780>390/210"
-      },
-      "b": {
-        "action": G.L('text.5db01b9b33'),
+        "action": G.L('text.df084448b5'),
         "label": G.L('text.31aed9e37e'),
         "recipe": "sqr 352>704/130"
+      },
+      "b": {
+        "action": G.L('text.6b38cf8d91'),
+        "label": G.L('text.1f21e30bfd'),
+        "recipe": "N960/240 + sin 780>390/210"
       },
       "phase2": {
         "action": G.L('text.bafacc798f'),

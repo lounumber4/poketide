@@ -313,6 +313,7 @@ G.Game = (() => {
     G.BossRiteArt.ground(c,st)
     G.FX.drawImpacts(c)
     c.restore()
+    if(st.encounter) G.PlainsArt.ground(c,st.encounter,x,y,w,h)
     for(const e of G.EnemyMgr.list) e.draw(c)
     if(pl.rush) G.Combat.drawRush(c,pl)
     for(const f of st.falls) G.BossEffects.fall(c,f)

@@ -95,7 +95,7 @@ function scenarios() {
       names.add(name)
       check(e.marks.length>0 && e.marks.every(f=>f.t===-wind && f.power===.86),'telegraph '+name)
       const locked=e.marks.map(f=>[f.x,f.y,f.to?.x,f.to?.y])
-      close(wind,phase===1?1.8:1.45)
+      close(wind,[24,30].includes(c.dex)?(phase===1?1.4:1.25):(phase===1?1.8:1.45))
       check(Math.hypot(exit.x,exit.y)<=96 && !e.marks.some(f=>enc.covers(f,exit)),'exit '+name)
       p.chill=2
       p.invuln=0

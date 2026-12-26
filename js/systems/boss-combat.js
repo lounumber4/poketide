@@ -15,7 +15,8 @@ G.BossCombat = (() => {
     return {c,dex:c.dex,slot,signature,accent:G.U.TYPE_COLOR[signature.color.toLowerCase()]}
   }
   function init(e,slot) {
-    Object.assign(e,identity(e.c,slot),{phase:1,index:0,cool:1.65,age:0,contactAt:0,
+    const boss=identity(e.c,slot)
+    Object.assign(e,boss,{phase:1,index:0,cool:boss.signature.timing?.opening??1.65,age:0,contactAt:0,
       lock:0,marks:[],trail:1,pressure:0})
   }
   function landingSpot(pl) {
@@ -237,7 +238,8 @@ G.BossCombat = (() => {
   }
   function mark(e,from,r,opts={}) {
     if(zones(e)>=3) return
-    const wind=Math.max(.84,opts.wind??(e.phase===2?.88:1.06))
+    const timing=e.signature.timing
+    const wind=Math.max(timing ? .8 : .84,opts.wind??timing?.wind[e.phase-1]??(e.phase===2?.88:1.06))
     const f={...point(from),r,power:.86,...opts,wind,t:-wind-(opts.delay||0)}
     e.marks.push(f)
     return f
@@ -323,17 +325,17 @@ G.BossCombat = (() => {
     feathers(e,pl,a){beams(e,a,2,.24,32)},
     vortex(e){wave(e,240,{effect:'push'}); volley(e,0,10,TAU,{turn:.8})},
     twinDive(e,pl){dive(e,pl,{chain:2})},
-    runes(e,pl,a){beams(e,a,3,.32,26,{interval:.19})},
+    runes(e,pl,a){beams(e,a,3,.32,26,{interval:e.signature.timing.interval})},
     frostNova(e){wave(e,235,{effect:'frost'}); volley(e,0,9,TAU,{effect:'frost'})},
     mandala(e,pl,a){
-      for(let i=0;i<3;i++) volley(e,a+i*TAU/32,8,TAU,{delay:i*.28,turn:.36,speed:130})
+      for(let i=0;i<3;i++) volley(e,a+i*TAU/32,8,TAU,{delay:i*e.signature.timing.volleyInterval,turn:.36,speed:130})
     },
     lightning(e,pl){
       for(let i=0;i<3;i++) mark(e,{x:pl.x+(pl.motion?.x||0)*i*.33,y:pl.y+(pl.motion?.y||0)*i*.33},
-        48,{fall:true,delay:i*.28})
+        48,{fall:true,delay:i*e.signature.timing.interval})
     },
     cyclone(e,pl,a){
-      for(let i=0;i<3;i++) volley(e,a+i*.43,5,TAU,{delay:i*.25,turn:.7})
+      for(let i=0;i<3;i++) volley(e,a+i*.43,5,TAU,{delay:i*e.signature.timing.volleyInterval,turn:.7})
     },
     tempest(e,pl,a){
       for(const side of [-1,1]) mark(e,step(pl,a+Math.PI/2,side*49),74,{fall:true,duration:1.1})
@@ -441,7 +443,7 @@ G.BossCombat = (() => {
     e.shield=e.regen=e.vx=e.vy=0
     e.lock=e.recovery=1.5
     // Vorskai needs time to close after stalking. Keep the faster second cycle.
-    const pursuit=e.dex===229 ? (e.phase===2 ? 1 : 1.2) : (e.phase===2 ? .16 : .82)
+    const pursuit=e.signature.timing?.pursuit[e.phase-1]??(e.dex===229 ? (e.phase===2 ? 1 : 1.2) : (e.phase===2 ? .16 : .82))
     e.cool=Math.max(e.cool,e.recovery+pursuit)
     clearShots(e)
     if(e.figure) G.Audio.detonate()

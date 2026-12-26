@@ -144,8 +144,7 @@ G.Player = class {
   }
   hurt(n,source,origin=source,cap=Infinity) {
     const d=G.Game.st.encounter
-    if(d && origin!==d.owner && origin!==d.site && (d.hold>0||d.protect>0||d.stage?.name==='hand'||
-      (d.lock&&G.Encounters.dist(this,d.anchor)<=d.radius))) return false
+    if(d?.lock && origin!==d.owner && origin!==d.site && G.Encounters.dist(this,d.anchor)<=d.radius) return false
     if(G.Wilderness.protected(this,origin)) return false
     if(this.invuln>0 || this.dead) return false
     if(G.BossItems.absorb(this)) return false
@@ -214,7 +213,9 @@ G.Player = class {
       else this.armorBreak-=dt
     }
     const d=G.Game.st.encounter
-    const [dx,dy]=G.Encounters.input(this,axis,dt), terrain=G.Hazards.movement(this,dt)
+    const [dx,dy]=axis, terrain=G.Hazards.movement(this,dt)
+    this.noRush=d?.plan.noRush?.(d)
+    if(this.noRush) {this.rush=null;this.vx=this.vy=0}
     const slow=Math.min(this.chill>0?.68:1,terrain?.speed??1)
     const vx=this.vx+(terrain?.x??0),vy=this.vy+(terrain?.y??0)
     this.chill=Math.max(0,this.chill-dt)
@@ -238,22 +239,14 @@ G.Player = class {
     else if(this.rush) G.Combat.stepRush(this,dt,slow,vx,vy)
     else {
       const speed=Math.min(slow,G.Environment.speed(this))*G.BossRites.clockRate(this)
-      let step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed*(this.burst?.boost>0?1.4:1)
+      const step=this.creature.spd*this.S.spd*1.68*speed*G.DevMode.values.playerSpeed*(this.burst?.boost>0?1.4:1)
       let blocked
       if(d) {
-        if(d.patch && G.Encounters.dist(this,d.patch)<=42+this.r) step*=.75
-        if(d.stage.name==='runway') {
-          const onPath=G.Combat.segment(d.runway.from,d.runway.to,this,44)
-          const along=dx*Math.cos(d.heading)+dy*Math.sin(d.heading)
-          if(onPath&&along>.84&&!d.spent) {
-            d.boost=true
-            step*=2
-          } else if(d.boost) d.spent=true
-        }
+        // Red light only judges voluntary travel, never a current or knockback.
         const start=G.Encounters.pos(this)
         blocked=G.World.move(this,step*dx*dt,step*dy*dt,dx||dy)
-        G.Encounters.walked(this,start.x,start.y,dt)
-        if(!d.hold && (vx||vy)) G.World.move(this,vx*dt,vy*dt)
+        this.walked=G.Encounters.dist(start,this)
+        if(vx||vy) G.World.move(this,vx*dt,vy*dt)
       } else blocked=G.World.move(this,(step*dx+vx)*dt,(step*dy+vy)*dt,dx||dy)
       if(blocked && !this.bumpTime && (dx||dy) && (this.x-x)*dx+(this.y-y)*dy<step*dt*.15) {
         this.bumpTime=.42

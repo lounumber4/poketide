@@ -27,9 +27,35 @@ export async function challenge(batch) {
         b.hp=b.maxHp*.45
         b.hurt(1)
         for(let j=0;j<48;j++) g.frameStep(1/60,[0,0])
-        g.draw()
-        const cue=$('.boss-cue')
-        if(!cue.textContent || cue.scrollWidth>cue.clientWidth+1) throw Error('cue '+cue.textContent)
+        const d=b.encounter
+        if(d) {
+          // The three Plains challenges use the canvas instead of a HUD caption.
+          // Running east through the landing can force a formation reset.
+          if(dex===223) for(let j=0;j<240 && d.stage.name!=='ranks';j++) g.frameStep(1/60,[0,0])
+          const c=$('#field').getContext('2d'),text=c.fillText,rect=c.roundRect
+          const labels=[],lanes=[]
+          const visible=(x,y,half)=>{
+            const q=new DOMPoint(x,y).matrixTransform(c.getTransform())
+            return q.x>=half && q.x<c.canvas.width-half && q.y>0 && q.y<c.canvas.height
+          }
+          c.fillText=function(t,x,y,...args) {
+            if(visible(x,y,c.measureText(t).width*c.getTransform().a/2)) labels.push(t)
+            return text.call(c,t,x,y,...args)
+          }
+          c.roundRect=function(x,y,w,h,...args) {
+            if(w>300 && visible(x+w/2,y+h/2,0)) lanes.push(h)
+            return rect.call(c,x,y,w,h,...args)
+          }
+          try {g.draw()} finally {c.fillText=text;c.roundRect=rect}
+          const valid=dex===223 ? lanes.includes(90)&&lanes.filter(h=>h===38).length===2 :
+            dex===220 ? ['REVERSE',1,2,3].every(t=>labels.includes(t)) :
+            dex===227 && labels.includes('GO')
+          if($('.boss-cue').textContent || !valid) throw Error('canvas cue '+dex+' '+d.stage.name+' '+labels+' '+lanes)
+        } else {
+          g.draw()
+          const cue=$('.boss-cue')
+          if(!cue.textContent || cue.scrollWidth>cue.clientWidth+1) throw Error('cue '+cue.textContent)
+        }
         b.die(null,true)
         for(let j=0;j<52;j++) g.frameStep(1/60,[0,0])
         g.draw()

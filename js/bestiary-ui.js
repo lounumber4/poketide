@@ -300,9 +300,10 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
       m.bar.style.setProperty('--life',Math.max(0,unit.hp/unit.maxHp)*100+'%')
       text(m.note,note)
     }
-    const cue=game.st.landing?.encounter?.profile.sfxProfile.enter.action??e.encounter?.stage?.call??(e.boss?(e.exposed?'Exposed · +50% damage':e.figure?.name||G.BossRites.cue(e)):
+    const cue=game.st.landing?.encounter?.profile.sfxProfile.enter.action??(e.boss?(e.exposed?'Exposed · +50% damage':e.figure?.name||G.BossRites.cue(e)):
       e.dead && !a.result?'Reanimating…':'')
-    read(ui.enemy,e.bodies?e.encounter.health():e,e.c.name,(e.boss?'Phase '+(e.phase===2?'II':'I')+' · ':'')+(cue||tag(e.c)))
+    const detail=cue||(e.encounter?'':tag(e.c))
+    read(ui.enemy,e.bodies?e.encounter.health():e,e.c.name,[e.boss&&'Phase '+(e.phase===2?'II':'I'),detail].filter(Boolean).join(' · '))
     read(ui.hero,p,short(a.hero)+' · Lv. '+p.level,(p.signature.evolved?'✦ ':'T'+p.signature.lvl+' · ')+
       p.signature.name+'  ·  Ult '+Math.floor(p.ultimate.charge*100)+'%')
     text(ui.streak,'Streak '+a.streak+'  ·  +'+a.streak*10+'%')

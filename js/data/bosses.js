@@ -54,6 +54,23 @@ G.Bosses = {
     "name": G.L('text.a951024532'),
     "color": "U",
     "threshold": 0.5,
+    "timing": {
+      "opening": 1.05,
+      "wind": [
+        0.84,
+        0.8
+      ],
+      "figure": [
+        1.4,
+        1.25
+      ],
+      "pursuit": [
+        0.32,
+        0.06
+      ],
+      "interval": 0.12,
+      "volleyInterval": 0.18
+    },
     "phase1": [
       "runes",
       "frostNova"
@@ -69,6 +86,23 @@ G.Bosses = {
     "name": G.L('text.dd64ad0b01'),
     "color": "U",
     "threshold": 0.5,
+    "timing": {
+      "opening": 1.05,
+      "wind": [
+        0.84,
+        0.8
+      ],
+      "figure": [
+        1.4,
+        1.25
+      ],
+      "pursuit": [
+        0.32,
+        0.06
+      ],
+      "interval": 0.18,
+      "volleyInterval": 0.16
+    },
     "phase1": [
       "lightning",
       "cyclone"
