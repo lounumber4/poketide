@@ -28,7 +28,8 @@ export function load(){
   }
   const {colors,guilds}=read('colors'), creatures=read('creatures'), spells=read('spells')
   const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes'), bosses=read('bosses')
-  const encounters=read('encounters')
+  const shoals=read('boss-encounters')
+  const encounters=read('encounters').concat(shoals)
   const champions=read('champions'),foes=read('foes')
   const {planes,startOpen,unlockLevels,waves}=world
   function require(ok,file,id,field) {
@@ -217,7 +218,7 @@ export function load(){
   })
   require(unique(encounters.map(p=>p.dex)),'encounters','root','unique dex')
   for(const p of encounters) {
-    const check=(ok,key)=>require(ok,'encounters',p.dex,key)
+    const check=(ok,key)=>require(ok,shoals.includes(p)?'boss-encounters':'encounters',p.dex,key)
     check(slug(p.plan)&&bosses.some(b=>b.dex===p.dex && b.encounter===p.plan),'owner')
     check(int(p.bodyCount,1,3)&&list(p.tags,slug)&&positive(p.warning)&&positive(p.exposed)&&list(p.gaps,positive)&&p.gaps.length===2,'timeline')
     const m=p.musicProfile,s=m.synth,shift=m.phase2

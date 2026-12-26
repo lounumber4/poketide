@@ -258,7 +258,8 @@ G.PlainsArt=(()=>{
     c.save()
     c.globalAlpha=G.Settings.get('dangerOpacity')
     c.lineJoin='round'
-    drawPlan[d.profile.plan](c,d,d.stage.name,{x,y,w,h})
+    const paint=d.plan.art?.ground??drawPlan[d.profile.plan]
+    paint(c,d,d.stage.name,{x,y,w,h})
     c.restore()
   }
   function draw(c,d,x,y,w,h) {
@@ -297,6 +298,7 @@ G.PlainsArt=(()=>{
       }
     }
     if(s.name==='green'||s.name==='stop') signal(c,d,s.name)
+    d.plan.art?.draw(c,d,s.name)
     const p=d.p
     if(dist(p,d.anchor)>Math.min(w,h)*.44 && !d.lock && !s.zones) {
       const a=angle(p,d.anchor)
@@ -370,5 +372,5 @@ G.PlainsArt=(()=>{
     }
     c.restore()
   }
-  return {ground,draw,badge,attachment}
+  return {ground,draw,badge,attachment,edge,disk,arrow,lane,glow,chevron}
 })()

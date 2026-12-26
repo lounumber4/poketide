@@ -139,6 +139,12 @@ function simulation(tuned) {
   set({bossRate:4})
   eq(st.landing.at,due+warning,'landing unchanged')
   eq(enc.dueAt(st,1),tuned?102.975:194.6,'next interval')
+  // End the random opening duel before jumping to the final wave. A live
+  // duel suppresses the horde completely, even after retiming the schedule.
+  enc.spawnStep(st,.01)
+  eq(st.spawnPace,st.landing.encounter?.lock?0:.32,'opening warning pace')
+  G.Encounters.reset(st)
+  st.landing=null
   st.time=enc.lastAt(st)
   enc.spawnStep(st,.01)
   eq(st.spawnPace,.30,'final slowdown')

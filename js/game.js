@@ -267,7 +267,7 @@ G.Game = (() => {
   }
   function viewport(width=globalThis.innerWidth||900,height=globalThis.innerHeight||570) {
     if(st?.arena) return G.ArenaFloor.viewport(width,height)
-    const scale=st?.encounter?Math.max(.58,Math.min(width/1050,height/785)):
+    const scale=st?.encounter?Math.max(.58,Math.min(width/1050,height/(st.encounter.plan.framing?.height??785))):
       Math.max(.58,Math.min(width/900,height/570))
     return {w:Math.round(width/scale),h:Math.round(height/scale)}
   }
@@ -315,6 +315,8 @@ G.Game = (() => {
     c.restore()
     if(st.encounter) G.PlainsArt.ground(c,st.encounter,x,y,w,h)
     for(const e of G.EnemyMgr.list) e.draw(c)
+    // Keep narrow playable openings above large sprites, below the runner.
+    st.encounter?.plan.art?.front(c,st.encounter)
     if(pl.rush) G.Combat.drawRush(c,pl)
     for(const f of st.falls) G.BossEffects.fall(c,f)
     pl.draw(c)

@@ -270,6 +270,7 @@ G.Spawner = {
     // Resolve against the final positions for this step. The new boss gets
     // its first movement, cast and contact checks on subsequent steps.
     const site=st.landing
+    if(site?.encounter) site.encounter.plan.approach?.(site.encounter)
     if(site && t+1e-9>=site.at && !pl.dead) {
       st.landing=null
       // Bound even a no-kill kite. Retire only an earlier endless boss,

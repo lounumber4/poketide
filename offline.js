@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="31507d86373c0822"
+self.contentVersion="4854ed0b9e29db74"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1780,6 +1780,7 @@ self.gameFiles=[
   "js/systems/boss-plains.js?v=m50",
   "js/systems/boss-rite-art.js?v=m42",
   "js/systems/boss-rites.js?v=m42",
+  "js/systems/boss-shoals.js?v=m50",
   "js/systems/boss-trials.js?v=m42",
   "js/systems/brine.js?v=m4",
   "js/systems/cairns.js?v=m42",
@@ -1808,6 +1809,7 @@ self.gameFiles=[
   "js/systems/realm.js",
   "js/systems/run-items.js?v=m41",
   "js/systems/sanctum.js",
+  "js/systems/shoals-art.js?v=m50",
   "js/systems/shoals.js?v=m41",
   "js/systems/signature-art.js?v=m41",
   "js/systems/signatures.js?v=m41",

@@ -128,10 +128,10 @@ G.Signatures = (() => {
     const damage=m.evolved?320:[160,200,250][m.lvl-1]
     return m.kind==='breath'?{damage:damage/2,radius:145,hits:3,blast:92}:{damage,radius:245,hits:1}
   }
-  function ultimate(p,m,dt,hit) {
+  function ultimate(p,m,dt,hit,truce) {
     const u=p.ultimate
     if(u.flare && (u.flare.life-=dt)<=0) u.flare=null
-    if(u.charge<1 || u.flare) return
+    if(truce || u.charge<1 || u.flare) return
     const target=nearest(p,245)
     if(!target) return
     u.charge=0
@@ -352,13 +352,13 @@ G.Signatures = (() => {
     }
     return !target.dead && s.time<1.24
   }
-  function tick(p,spell,m,dt,hit,attackDt=dt) {
+  function tick(p,spell,m,dt,hit,attackDt=dt,truce=false) {
     tickTrails(p,dt,hit)
-    ultimate(p,m,dt,hit)
+    ultimate(p,m,dt,hit,truce)
     if(m.kind==='scythe') harvest(p,m,dt,hit)
-    spell.t-=attackDt
+    if(!truce) spell.t-=attackDt
     if(!p.cast) {
-      if(spell.t>0) return
+      if(truce || spell.t>0) return
       p.cast=start(p,m)
       if(!p.cast) return
       spell.t=m.cd

@@ -213,14 +213,17 @@ G.Combat = (() => {
     // Advance work remaining, never bake water drag into a move or cooldown.
     // Time already spent winding up is preserved on every shoreline crossing.
     const attackDt=dt*(pl.attackRate??1)*G.BossItems.haste(pl)
+    const duel=G.Game.st.encounter
+    const truce=duel?.truce
     pl.attackClock=(pl.attackClock??0)+attackDt
     let dash
     for(const spell of pl.moves) {
       const m=G.Stats.moveFor(pl,spell)
       if(pl.creature.signature?.id===m.id) {
-        G.Signatures.tick(pl,spell,m,dt,hit,attackDt)
+        G.Signatures.tick(pl,spell,m,dt,hit,attackDt,truce)
         continue
       }
+      if(truce) continue
       if(m.kind==='dash' && G.Game.st.puzzle) continue
       if(m.kind==='orbit') {
         if(spell.version!==m){
@@ -251,7 +254,7 @@ G.Combat = (() => {
     const shots=G.Projectiles.all()
     for(let i=shots.length-1;i>=0;i--){
       const p=shots[i]
-      if(G.Cairns.cover(p) || (!p.friendly && G.BossItems.intercept(pl,p))) {
+      if(G.Cairns.cover(p) || (!p.friendly && (duel?.plan.intercept?.(duel,p) || G.BossItems.intercept(pl,p)))) {
         shots.splice(i,1)
         continue
       }
@@ -272,6 +275,11 @@ G.Combat = (() => {
           p.hitLog.set(e.owner||e,pl.attackClock+p.rehit)
         } else if(p.hits.has(e.owner||e)) continue
         else p.hits.add(e.owner||e)
+        if(!p.orb && e.encounter===duel && duel?.plan.parry?.(duel,e)) {
+          G.FX.impact.ring(e.x,e.y,8,42,'#fff6df',.2,3)
+          shots.splice(i,1)
+          break
+        }
         // Resolve the incoming velocity before procs, piercing and lifesteal.
         if(e.shell && !p.orb && G.Peaks.reflect(e,p,pl)) break
         if(p.m.kind==='longbow') G.Signatures.arrowHit(pl,p,e)

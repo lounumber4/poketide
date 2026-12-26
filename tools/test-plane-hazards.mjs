@@ -139,7 +139,7 @@ function scenarios() {
 
     // Exercise the legacy Plains landing, which retains sand and both world
     // bars. The new court clears hazards and has a single owner meter.
-    for(const dex of [17,223]) G.Encounters.disabled.add(dex)
+    for(const dex of [17,30,223]) G.Encounters.disabled.add(dex)
     // Trigger the real encounter clock mid-grab, then try another grab.
     for(const key of ['g','b']) {
       p=start()
@@ -204,7 +204,7 @@ function scenarios() {
     frames(65)
     frames(1,east)
     check(game.st.landing && p.sandTime>0 && h.aftermath[0].elapsed>1,'left the patch during countdown')
-    for(const dex of [17,223]) G.Encounters.disabled.delete(dex)
+    for(const dex of [17,30,223]) G.Encounters.disabled.delete(dex)
     close(p.motion.x,speed)
     p=start()
     hit(p,'w')

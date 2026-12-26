@@ -51,6 +51,7 @@ G.Bosses = {
   },
   "24": {
     "dex": 24,
+    "encounter": "glass-sea",
     "name": G.L('text.a951024532'),
     "color": "U",
     "threshold": 0.5,
@@ -83,6 +84,7 @@ G.Bosses = {
   },
   "30": {
     "dex": 30,
+    "encounter": "squall",
     "name": G.L('text.dd64ad0b01'),
     "color": "U",
     "threshold": 0.5,
@@ -263,6 +265,7 @@ G.Bosses = {
   },
   "216": {
     "dex": 216,
+    "encounter": "borrowed-hours",
     "name": G.L('text.58d7bba7d1'),
     "color": "U",
     "threshold": 0.5,
@@ -311,6 +314,7 @@ G.Bosses = {
   },
   "219": {
     "dex": 219,
+    "encounter": "second-shore",
     "name": G.L('text.4155295085'),
     "color": "U",
     "threshold": 0.5,
@@ -425,6 +429,7 @@ G.Bosses = {
   },
   "226": {
     "dex": 226,
+    "encounter": "whitecaps",
     "name": G.L('text.99694ee380'),
     "color": "U",
     "threshold": 0.5,

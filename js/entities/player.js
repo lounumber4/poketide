@@ -216,7 +216,7 @@ G.Player = class {
     const [dx,dy]=axis, terrain=G.Hazards.movement(this,dt)
     this.noRush=d?.plan.noRush?.(d)
     if(this.noRush) {this.rush=null;this.vx=this.vy=0}
-    const slow=Math.min(this.chill>0?.68:1,terrain?.speed??1)
+    const slow=Math.min(this.chill>0?.68:1,terrain?.speed??1,d?.plan.speed?.(d)??1)
     const vx=this.vx+(terrain?.x??0),vy=this.vy+(terrain?.y??0)
     this.chill=Math.max(0,this.chill-dt)
     if(this.venom>0){

@@ -31,6 +31,8 @@ function scenarios() {
     UI.resume()
   }
   G.Audio.unlock()
+  // This fixture checks the legacy crater, music and overlapping figure rules.
+  for(const id of [24,30,216,219,226]) G.Encounters.disabled.add(id)
   let p=start()
   frames(1)
   const site=game.st.landing

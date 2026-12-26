@@ -77,7 +77,7 @@ G.Shoals=(()=>{
     const ring=s.ring=G.Enemies.RINGS.findLastIndex(r=>depth>=r.from)
     for(let i=0;i<4;i++) s.weights[i]+=(Number(i===ring)-s.weights[i])*Math.min(1,dt*2.5)
     s.rise=4*Math.round(s.weights[1]*2+s.weights[2]*3+s.weights[3]*4)
-    if(!ring || st.landing || st.echo) return clear(st)
+    if(!ring || st.landing || st.echo || st.encounter) return clear(st)
     s.next=Math.min(periods[ring],s.next)-dt
     if(s.next<=0) {
       surge(st,p)

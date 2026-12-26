@@ -808,7 +808,7 @@ G.UI = (() => {
     box.classList.toggle('enraged',focus.phase===2)
     box.classList.toggle('exposed',!!focus.exposed)
     const rite=G.BossRites.cue(focus)
-    const attack=focus.encounter?(site?focus.encounter.profile.sfxProfile.enter.action:focus.exposed?'EXPOSED +50%':''):focus.age-focus.rageAt<(rite?.55:1.5)?'FRENZY':
+    const attack=focus.encounter?.plan.wordless?'':focus.encounter?(site?focus.encounter.profile.sfxProfile.enter.action:focus.exposed?'EXPOSED +50%':''):focus.age-focus.rageAt<(rite?.55:1.5)?'FRENZY':
       focus.exposed?'EXPOSED +50% DAMAGE':focus.figure?.name.toUpperCase()||rite
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':

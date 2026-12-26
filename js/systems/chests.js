@@ -219,7 +219,7 @@ G.Chests = (() => {
   }
   function update(pl,st,moving=false) {
     const dist=Math.hypot(pl.x,pl.y),zone=zoneForDistance(dist)
-    if(zone.from>currentZone.from && st.time>=nextCallout) {
+    if(!st.encounter?.plan.wordless && zone.from>currentZone.from && st.time>=nextCallout) {
       const loot=lootLabel(scaleForDistance(dist))
       G.FX.callout(pl.x,pl.y-pl.bodyH-12,(zone.name+' · '+loot+' Loot').toUpperCase(),zone.color)
       nextCallout=st.time+3
@@ -231,7 +231,7 @@ G.Chests = (() => {
     if(G.BossEncounter.locked(st)) {
       if(!ch.lockUntil || st.time>=ch.lockUntil+1) {
         ch.lockUntil=st.time+1.4
-        G.Audio.locked()
+        if(!st.encounter?.plan.wordless) G.Audio.locked()
       }
       return
     }
@@ -339,6 +339,7 @@ G.Chests = (() => {
     return x>22 && x<w-22 && y>52 && y<h-6
   }
   function draw(c,pl,cost,time) {
+    if(G.Game.st.encounter?.plan.wordless) return
     const t=G.Settings.get('reduceMotion')?0:time
     const locked=G.BossEncounter.locked(G.Game.st)
     const ready=!locked && pl.gold>=cost,pinged=time<pingUntil?nearest(pl):null

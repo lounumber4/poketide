@@ -146,6 +146,7 @@ G.Encounters=(()=>{
   function contain(p) {
     const d=G.Game.st?.encounter
     if(!d?.cage||p!==d.p) return false
+    if(d.plan.contain) return d.plan.contain(d)
     const r=d.cage-p.r
     if(dist(p,d.anchor)<=r) return false
     Object.assign(p,at(d.anchor,angle(d.anchor,p),r))
@@ -208,7 +209,7 @@ G.Encounters=(()=>{
     ready() {
       const start=()=>this.begin('a')
       if(this.bodies.length>1) this.go('split',.32,'split',this.plan.ready,()=>this.go('ready',.58,this.rest,this.plan.ready,start))
-      else this.go('ready',.9,this.rest,this.plan.ready,start)
+      else this.go('ready',this.owner.signature.timing?.opening??.9,this.rest,this.plan.ready,start)
     }
     begin(cue) {
       this.cue=cue
@@ -310,6 +311,7 @@ G.Encounters=(()=>{
     site.preview=d.points.map(q=>({...q,anim:new G.Sprites.Animator(G.Sprites.bossKey(site.dex),
       (d.st.arena?2:3)*[0,1,.74,.62][data.bodyCount])}))
     d.go('enter',duration,'enter',plan.call)
+    plan.preview?.(d)
     acquire(d)
     d.sound('enter')
     d.announced=G.Game.active

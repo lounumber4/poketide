@@ -50,6 +50,7 @@
   },
   {
     "dex": 24,
+    "encounter": "glass-sea",
     "name": "Oracle of the Glass Sea",
     "color": "U",
     "threshold": 0.5,
@@ -73,6 +74,7 @@
   },
   {
     "dex": 30,
+    "encounter": "squall",
     "name": "Voice of the Squall",
     "color": "U",
     "threshold": 0.5,
@@ -244,6 +246,7 @@
   },
   {
     "dex": 216,
+    "encounter": "borrowed-hours",
     "name": "Keeper of Borrowed Hours",
     "color": "U",
     "threshold": 0.5,
@@ -292,6 +295,7 @@
   },
   {
     "dex": 219,
+    "encounter": "second-shore",
     "name": "Blade of the Second Shore",
     "color": "U",
     "threshold": 0.5,
@@ -406,6 +410,7 @@
   },
   {
     "dex": 226,
+    "encounter": "whitecaps",
     "name": "King Below the Whitecaps",
     "color": "U",
     "threshold": 0.5,

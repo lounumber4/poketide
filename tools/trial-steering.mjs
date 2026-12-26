@@ -1,13 +1,55 @@
 // Shared player input for browser and headless trials. No writes to game state.
 export function evade(G,p,st,axis) {
-  // The Plains encounters use floor shapes instead of legacy boss marks.
+  // Encounter plans use floor shapes instead of legacy boss marks.
   // Read only the current telegraph and steer with the same axes as a player.
   const duel=st.encounter
   if(duel) {
     const {at,angle,dist,mix,closest}=G.Encounters
     const s=duel.stage.name
     const toward=(q,r=9)=>dist(p,q)<=r?[0,0]:G.U.norm(q.x-p.x,q.y-p.y)
-    if(s==='enter') return duel.refuges?toward(duel.refuges[1]):axis
+    if(s==='enter') return duel.refuges?toward(duel.refuges[1]):duel.plan.wordless?[0,0]:axis
+    if(duel.dex===30) {
+      if(s==='squall'||s==='gust') {
+        const l=duel.gust,mid=mix(l.from,l.to,.5)
+        if(s==='gust'&&dist(l.from,duel.head)>156) return toward(mix(l.from,duel.tail.to,.7))
+        return toward({x:mid.x,y:mid.y+(mid.y>duel.anchor.y?-84:84)})
+      }
+      if(s==='gap'&&duel.cue==='a') return toward(mix(duel.tail.from,duel.tail.to,.5))
+      if(s==='bolt'&&!duel.bent) {
+        if(duel.gustUntil>duel.clock) return toward(duel.owner)
+        return toward(at(mix(duel.bolt.from,duel.bolt.to,.5),angle(duel.bolt.from,duel.bolt.to)+Math.PI/2,81))
+      }
+      if(s==='return') return toward(duel.eye)
+    }
+    if(duel.dex===216) {
+      if(s==='thread') return toward(mix(duel.pin,duel.owner,.5))
+      if(s==='record') return toward(duel.owner,45)
+      if(['rewind','vanish','replay'].includes(s)) {
+        if(duel.second) return toward(duel.fold)
+        const end=duel.path.at(-1)
+        return toward(at(end,angle(duel.path[0],end)+Math.PI/2,80))
+      }
+    }
+    if(duel.dex===219) {
+      if(s==='lunge'||s==='thrust') return toward(at(mix(duel.lanes[0].from,duel.lanes[0].to,.5),0,111))
+      if((s==='gap'&&duel.cue==='a')||s==='exchange') return toward(mix(duel.rail.from,duel.rail.to,.5))
+    }
+    if(duel.dex===24) {
+      if(s==='mirror') return toward(duel.nextPatch??duel.patch)
+      if(s==='answer'&&duel.rays.length) {
+        const l=duel.rays[0]
+        return toward(at(mix(l.from,l.to,.45),angle(l.from,l.to)+Math.PI/2,86))
+      }
+    }
+    if(duel.dex===226) {
+      if(s==='wave'&&duel.crossed&&(!duel.second||duel.wallSign<0)||s==='gap'&&duel.cue==='a') {
+        const wet=[0,1,2].filter(i=>duel.flood[i]>duel.clock)
+          .map(i=>at(duel.anchor,0,(i-1)*84)).sort((a,b)=>dist(a,p)-dist(b,p))
+        return toward(wet[0]??duel.owner)
+      }
+      if(['breaker','wave','undertow'].includes(s)) return toward({x:duel.gapX,y:duel.anchor.y-duel.wallSign*46})
+      if(s==='breach'||s==='submerge') return toward(at(duel.breach,angle(duel.breach,duel.anchor),94))
+    }
     if(s==='green') return toward(duel.target)
     if(s==='stop') return [0,0]
     if(s==='keys') return toward(duel.plates[duel.order[duel.progress]-1])
@@ -20,7 +62,10 @@ export function evade(G,p,st,axis) {
     if(s==='ranks'||s==='ribbons') return toward(mix(duel.center.from,duel.center.to,.5))
     if(s==='swoop'||s==='dive') return toward(at(duel.cross,0,duel.cross.x>duel.anchor.x?-116:116))
     if(s==='eye'||s==='gust') return toward(duel.eye)
-    if(duel.owner) return toward(closest(duel.owner,p.x,p.y),55)
+    // In open fights the horde keeps moving even when the boss is exposed.
+    // Fall through to normal crowd avoidance until the approach clears.
+    const crowded=!duel.lock && s==='exposed' && G.EnemyMgr.queryCircle(p.x,p.y,96).some(e=>!e.boss)
+    if(duel.owner&&!crowded) return toward(closest(duel.owner,p.x,p.y),55)
   }
   // Steer using visible bodies and telegraphs. Stay within weapon range,
   // favour the existing orbit, and give an imminent landing priority.

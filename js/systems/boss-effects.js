@@ -62,6 +62,14 @@ G.BossEffects = (() => {
   // Frame the upper half of the sprite, while keeping movement centred
   // on the player. Never chase a boss that has left the immediate fight.
   function track(st,pl,dt) {
+    // Keep the court stationary while dodging. Reserve headroom under the
+    // boss meter for hovering sprites and stop following a distant court.
+    const duel=st.encounter
+    if(duel?.plan.framing) {
+      st.panX=G.U.clamp(duel.anchor.x-pl.x,-128,128)
+      st.panY=G.U.clamp(duel.anchor.y-pl.y-duel.plan.framing.offset,-218,136)
+      return
+    }
     if(reduced()) {
       st.panX=st.panY=0
       return
@@ -363,6 +371,11 @@ G.BossEffects = (() => {
   function pose(d,b) {
     let state=d.poseState,k=d.k
     const s=d.stage
+    if(d.blink?.body===b) {
+      const t=d.clock-d.blink.at
+      if(t<0) {state='teleport_out';k=clamp(1+t/.16)}
+      else if(t<.2) {state='teleport_in';k=t/.2}
+    }
     if(d.dex===223 && state==='charge' &&
         (b===d.bodies[d.leader])!==(s.name==='charge')) state='idle'
     if(['charge','channel'].includes(state)&&s.elapsed<.12 && s.name!=='keys') state='cast'
@@ -374,6 +387,8 @@ G.BossEffects = (() => {
       case 'windup':p.sx+=.12*k;p.sy-=.14*k;p.sample=.45*k;break
       case 'cast':p.sy=1.12;p.recoil=-6*dir;p.sample=.45+.35*clamp(s.elapsed/.12);break
       case 'charge':p.lean=dir*.21;p.sample=.8+.19*k;break
+      case 'teleport_out':p.sx=1-.8*k;break
+      case 'teleport_in':p.sx=.2+.8*k;break
       case 'channel':p.sy=1.04+.02*Math.sin(d.clock*8);break
       case 'exposed':p.sy=1-.22*clamp(d.remaining/.18);p.lean=-.13;break
       case 'phase2_burst':p.sx=p.sy=1+.14*Math.sin(k*Math.PI);break
@@ -388,7 +403,7 @@ G.BossEffects = (() => {
     const rise=lift(d)
     c.save()
     if(d.parked) c.globalAlpha*=.5
-    else if(list.length>1 && d.dex!==17) {
+    else if(list.length>1 && d.dex!==17 && !d.plan.art) {
       c.beginPath()
       for(const b of list) c.lineTo(b.x,b.y)
       c.closePath()
@@ -419,7 +434,7 @@ G.BossEffects = (() => {
         c.restore()
       }
       b.anim.draw(c,b.x,b.y-rise,{pose:p,flash:b.flash>0||p?.state==='cast'&&d.stage.elapsed<.09,softFlash:true})
-      if(!d.parked) G.PlainsArt.attachment(c,d,b,p,rise)
+      if(!d.parked) (d.plan.art??G.PlainsArt).attachment(c,d,b,p,rise)
       if(b.roleBadge) G.PlainsArt.badge(c,b.roleBadge,b.x,b.y+26,b===list[d.leader]?gold:light)
     }
     c.restore()

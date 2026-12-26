@@ -21,6 +21,9 @@ function scenarios() {
     return p
   }
   try {
+    // Keep the legacy three-second crater scenarios on their original clock.
+    const shoals=[24,30,216,219,226]
+    for(const id of shoals) G.Encounters.disabled.add(id)
     let p=start()
     p.moves=[G.Moves.instance('rimewake')]
     frames(1)
@@ -125,6 +128,7 @@ function scenarios() {
     frames(1)
     check(live().length===1 && p.hp===p.maxHp,'outside after resume')
 
+    for(const id of shoals) G.Encounters.disabled.delete(id)
     for(const plane of G.Regions.ALL) for(const [i,slot] of slots.entries()) {
       p=start(i,plane)
       frames(1)
@@ -205,6 +209,7 @@ function scenarios() {
     close(diver.marks[0].r,diver.r)
 
     // Find a real pocket of walkable terrain with no long cardinal exit.
+    for(const id of shoals) G.Encounters.disabled.add(id)
     p=start(0,G.Regions.BY.tides,9)
     let found=false
     for(let x=0;x<100 && !found;x++) for(let y=8;y<100;y++){
