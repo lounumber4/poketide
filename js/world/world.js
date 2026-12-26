@@ -23,8 +23,21 @@ G.World = (() => {
   }
   function openArena(site) {
     G.Routes.open(site)
-    G.Environment.clearThreats()
+    // Temporarily lift plane blockers without changing the seeded map.
+    if(site.encounter) G.Environment.suspendCourt(site.encounter)
+    else G.Environment.clearThreats()
     cache.clear()
+  }
+  function closeArena(id,p) {
+    G.Environment.restoreCourt(id)
+    G.Routes.close(id)
+    cache.clear()
+    // A suppressed obstacle may reappear under grounded feet.
+    if(p.hover||floor(p.x,p.y)) return
+    for(let r=8;r<=448;r+=8) for(let i=0;i<32;i++) {
+      const q=G.Encounters.at(p,i*Math.PI/16,r)
+      if(floor(q.x,q.y)) {Object.assign(p,q);return}
+    }
   }
   // Ease a grazing player toward a passable corner. Check both legs of
   // the turn so even a diagonal gap between two solids stays closed.
@@ -49,6 +62,7 @@ G.World = (() => {
       else if(!steering || !slide(unit,'x',dx,dy)) blocked=true
       if (unit.hover || floor(unit.x,unit.y+dy)) unit.y+=dy
       else if(!steering || !slide(unit,'y',dy,dx)) blocked=true
+      if(G.Game.st?.encounter && G.Encounters.contain(unit)) blocked=true
     }
     if(arena && G.Game.st?.arena && G.ArenaFloor.contain(unit,G.Game.st.arena.bounds)) return true
     return blocked
@@ -105,6 +119,8 @@ G.World = (() => {
       visible.push(...entry.props)
     }
     for(const p of visible) {
+      const d=G.Game.st?.encounter
+      if(d && G.U.dist(p.x+p.sprite.width,p.y+p.sprite.height*2,d.anchor.x,d.anchor.y)<d.radius+36) continue
       if(plane.id==='tides' && p.sprite.width>=32) continue
       if(p.sprite.width===64) {
         c.fillStyle='#100d193f'
@@ -156,5 +172,5 @@ G.World = (() => {
     }
     c.restore()
   }
-  return {reset,move,floor,openArena,draw,ambient,landmark,get seed(){return seed}}
+  return {reset,move,floor,openArena,closeArena,draw,ambient,landmark,get seed(){return seed}}
 })()

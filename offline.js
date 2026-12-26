@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="ec9523de46705f37"
+self.contentVersion="128b2effad52538d"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1737,6 +1737,7 @@ self.gameFiles=[
   "js/data/champions.js?v=m41",
   "js/data/changelog.js",
   "js/data/creatures.js?v=m42",
+  "js/data/encounters.js?v=m50",
   "js/data/enemies.js?v=m42",
   "js/data/evolutions.js?v=m42",
   "js/data/guilds.js",
@@ -1776,6 +1777,7 @@ self.gameFiles=[
   "js/systems/boss-item-art.js?v=m42",
   "js/systems/boss-items.js?v=m42",
   "js/systems/boss-legends.js?v=m42",
+  "js/systems/boss-plains.js?v=m50",
   "js/systems/boss-rite-art.js?v=m42",
   "js/systems/boss-rites.js?v=m42",
   "js/systems/boss-trials.js?v=m42",
@@ -1787,6 +1789,7 @@ self.gameFiles=[
   "js/systems/combat.js?v=m41",
   "js/systems/duel-art.js?v=m42",
   "js/systems/economy.js?v=m43",
+  "js/systems/encounters.js?v=m50",
   "js/systems/enemy-mechanics.js?v=m4",
   "js/systems/environment.js?v=m41",
   "js/systems/fen.js?v=m43",
@@ -1800,6 +1803,7 @@ self.gameFiles=[
   "js/systems/levelup.js?v=m43",
   "js/systems/miniboss.js?v=m43",
   "js/systems/peaks.js?v=m4",
+  "js/systems/plains-art.js?v=m50",
   "js/systems/plains.js?v=m4",
   "js/systems/realm.js",
   "js/systems/run-items.js?v=m41",

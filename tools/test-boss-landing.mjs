@@ -130,13 +130,16 @@ function scenarios() {
       frames(1)
       const warning=game.st.landing
       check(warning.slot===i && !game.st.victory,'pending slot '+i)
-      frames(179,east)
+      const seconds=warning.duration??3
+      const escape=warning.dex===11?()=>p.x<76?east:idle:east
+      for(let j=1;j<Math.round(seconds*60);j++) frames(1,typeof escape==='function'?escape():escape)
       check(!live().length && !game.st.victory && game.st.landing===warning,'pending win')
-      frames(1,east)
+      frames(1,warning.dex===11?idle:east)
       const [e]=live()
-      check(e.slot===i && e.x===0 && e.y===0 && !game.st.victory &&
+      const anchor=e.encounter?.anchor??e
+      check(e.slot===i && anchor.x===0 && anchor.y===0 && !game.st.victory &&
         G.Enemies.enemies[plane.id].bosses[i].includes(e.dex),'fixed spot and local pool')
-      close(game.st.time,slot.at+3)
+      close(game.st.time,slot.at+seconds)
       close(p.hp,p.maxHp)
     }
     p=start(3)

@@ -29,7 +29,8 @@ G.Bosses = {
       "judgment",
       "cross",
       "bastion"
-    ]
+    ],
+    "encounter": "halo"
   },
   "17": {
     "dex": 17,
@@ -45,7 +46,8 @@ G.Bosses = {
       "twinDive",
       "feathers",
       "twinDive"
-    ]
+    ],
+    "encounter": "high-gale"
   },
   "24": {
     "dex": 24,
@@ -303,7 +305,8 @@ G.Bosses = {
       "countermarch",
       "procession",
       "lockwheel"
-    ]
+    ],
+    "encounter": "nine-locks"
   },
   "221": {
     "dex": 221,
@@ -352,7 +355,8 @@ G.Bosses = {
       "joiningDay",
       "processionalLance",
       "raiseColors"
-    ]
+    ],
+    "encounter": "goldwind"
   },
   "224": {
     "dex": 224,
@@ -415,7 +419,8 @@ G.Bosses = {
       "secondWitness",
       "narrowAppeal",
       "firstWrit"
-    ]
+    ],
+    "encounter": "four-winds"
   },
   "228": {
     "dex": 228,

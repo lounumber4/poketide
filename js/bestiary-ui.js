@@ -13,6 +13,8 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     fuse:'Death burst',summon:'Raises guards',reanimate:'Returns after death',
     shockwave:'Expanding ring',rootline:'Root snare',flank:'Flanking rush'}
   function tag(c) {
+    const plan=c.boss&&G.Encounters.profile(c.dex)
+    if(plan) return plan.sfxProfile.a.action+' · '+plan.sfxProfile.b.action
     const moves=c.boss?G.Bosses[c.dex].phase1:c.mechanics?.map(m=>m.kind)
     if(!moves) return tags[c.role]
     return moves.slice(0,2).map(s=>tags[s]||s.replace(/([A-Z])/g,' $1').replaceAll('-',' ')
@@ -298,9 +300,9 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
       m.bar.style.setProperty('--life',Math.max(0,unit.hp/unit.maxHp)*100+'%')
       text(m.note,note)
     }
-    const cue=e.boss?(e.exposed?'Exposed · +50% damage':e.figure?.name||G.BossRites.cue(e)):
-      e.dead && !a.result?'Reanimating…':''
-    read(ui.enemy,e,e.c.name,(e.boss?'Phase '+(e.phase===2?'II':'I')+' · ':'')+(cue||tag(e.c)))
+    const cue=game.st.landing?.encounter?.profile.sfxProfile.enter.action??e.encounter?.stage?.call??(e.boss?(e.exposed?'Exposed · +50% damage':e.figure?.name||G.BossRites.cue(e)):
+      e.dead && !a.result?'Reanimating…':'')
+    read(ui.enemy,e.bodies?e.encounter.health():e,e.c.name,(e.boss?'Phase '+(e.phase===2?'II':'I')+' · ':'')+(cue||tag(e.c)))
     read(ui.hero,p,short(a.hero)+' · Lv. '+p.level,(p.signature.evolved?'✦ ':'T'+p.signature.lvl+' · ')+
       p.signature.name+'  ·  Ult '+Math.floor(p.ultimate.charge*100)+'%')
     text(ui.streak,'Streak '+a.streak+'  ·  +'+a.streak*10+'%')

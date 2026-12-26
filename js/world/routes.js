@@ -123,8 +123,13 @@ G.Routes = (()=>{
     return blocks
   }
   function open(site) {
+    if(site.encounterId) close(site.encounterId)
     if(arenas.length>=32) arenas.shift()
-    arenas.push({x:site.x,y:site.y,r:site.r+118})
+    arenas.push({x:site.x,y:site.y,r:site.r+(site.encounterId?24:118),id:site.encounterId})
+  }
+  function close(id) {
+    const i=arenas.findIndex(a=>a.id===id)
+    if(i>=0) arenas.splice(i,1)
   }
 
   // Distance to the nearest island in a jittered lattice, in world units.
@@ -145,5 +150,5 @@ G.Routes = (()=>{
     const {distance,rock}=shelf(x,y)
     return distance+level<=0?(rock?'outcrop':'sandbar'):distance+level<=55?'shallow':'deep'
   }
-  return {reset,obstacle,nearby,open,cleared,water,tide,shelf}
+  return {reset,obstacle,nearby,open,close,cleared,water,tide,shelf}
 })()

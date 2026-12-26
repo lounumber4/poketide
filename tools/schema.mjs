@@ -28,6 +28,7 @@ export function load(){
   }
   const {colors,guilds}=read('colors'), creatures=read('creatures'), spells=read('spells')
   const artifacts=read('artifacts'), upgrades=read('upgrades'), world=read('planes'), bosses=read('bosses')
+  const encounters=read('encounters')
   const champions=read('champions'),foes=read('foes')
   const {planes,startOpen,unlockLevels,waves}=world
   function require(ok,file,id,field) {
@@ -199,6 +200,7 @@ export function load(){
   rows('bosses',bosses,(b,check)=>{
     const c=creatures.find(c=>c.dex===b.dex)
     check(c?.boss&&b.color===c.colors[0],'boss and color')
+    if(b.encounter) check(slug(b.encounter)&&encounters.some(p=>p.dex===b.dex && p.plan===b.encounter),'encounter plan')
     if(b.weight!==undefined) check(positive(b.weight),'encounter weight')
     for(const key of ['hpMult','damageMult','pursuitMult'])
       if(b[key]!==undefined) check(range(b[key],.5,2),key)
@@ -206,6 +208,27 @@ export function load(){
     for(const k of ['phase1','phase2']) check(list(b[k],text)&&new Set(b[k]).size>=2,k)
     check(b.phase2.some(id=>!b.phase1.includes(id)),'phase change')
   })
+  require(unique(encounters.map(p=>p.dex)),'encounters','root','unique dex')
+  for(const p of encounters) {
+    const check=(ok,key)=>require(ok,'encounters',p.dex,key)
+    check(slug(p.plan)&&bosses.some(b=>b.dex===p.dex && b.encounter===p.plan),'owner')
+    check(int(p.bodyCount,1,3)&&list(p.tags,slug)&&positive(p.warning)&&positive(p.exposed)&&list(p.gaps,positive)&&p.gaps.length===2,'timeline')
+    const m=p.musicProfile,s=m.synth,shift=m.phase2
+    const degrees=(a,n,rest=false)=>list(a,x=>int(x,0,24)||(rest&&x===null))&&a.length===n
+    check(positive(m.bpm)&&text(m.keyMode)&&int(m.rootMidi,48,84)&&m.stepsPerBar===8&&
+      list(m.scale,x=>int(x,0,11))&&m.scale.every((x,i)=>i?x>m.scale[i-1]:!x),'pitch')
+    check(degrees(m.motifSequence,8,true)&&degrees(m.bassPattern,4)&&degrees(m.sting,3)&&
+      degrees(m.arp,3)&&/^[KTS.hH]{8}$/.test(m.drumPattern),'score')
+    check([s.lead,s.bass].every(t=>['square','triangle','sine','sawtooth','pulse'].includes(t))&&
+      positive(s.lowpassHz)&&Number.isFinite(s.detuneCents),'synth')
+    check(['third','fifth','octave'].includes(shift.layer)&&shift.doubleTime==='hats'&&
+      int(shift.transpose,-12,12)&&positive(shift.bpmDelta),'phase two')
+    for(const cue of ['enter','a','b','phase2']) {
+      const v=p.sfxProfile[cue]
+      check(text(v?.action)&&text(v.label)&&v.recipe.split(' + ').every(r=>
+        /^(?:@[0-9]+ )?(?:N|(?:sin|tri|sqr|saw) [0-9]+>)[0-9]+\/[0-9]+$/.test(r)),cue)
+    }
+  }
   require(bosses.length===creatures.filter(c=>c.boss).length,'bosses','root','coverage')
   for(const id of ids.slice(0,5)) require(creatures.some(c=>c.starter&&c.colors[0]===id),'creatures',id,'starter')
   for(const p of planes) require(creatures.some(c=>c.planes.includes(p.id)),'planes',p.id,'summoning pool')
@@ -284,5 +307,5 @@ export function load(){
       check(c.art.box.length===4&&c.art.box.every(x=>int(x,0,48))&&c.art.box[3]===45,'foot bounds')
     } else check(int(c.ring,0,3),'regular ring')
   })
-  return {colors,guilds,creatures,foes,champions,spells,artifacts,upgrades,world,bosses}
+  return {colors,guilds,creatures,foes,champions,spells,artifacts,upgrades,world,bosses,encounters}
 }

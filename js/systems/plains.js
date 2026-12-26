@@ -6,7 +6,7 @@ G.Plains=(()=>{
   const depth=p=>G.Chests.depthLevel(Math.hypot(p.x,p.y))
   function split(st,p,a,mason=false) {
     const sky=st.plains
-    if(!sky?.ring || st.landing || sky.paths.length>=2) return
+    if(!sky?.ring || st.landing || st.encounter || sky.paths.length>=2) return
     const count=mason?4:2+sky.ring*2
     const path={age:0,mason,segments:[],planeHazard:true,key:'W',x:p.x,y:p.y}
     const point=i=>{
@@ -26,7 +26,7 @@ G.Plains=(()=>{
     sky.ring=ring
     const k=Math.min(1,dt*2.4)
     for(let i=0;i<4;i++) sky.weights[i]+=(Number(i===ring)-sky.weights[i])*k
-    if(st.landing || st.echo) {
+    if(st.landing || st.encounter || st.echo) {
       sky.paths.length=0
       sky.next=4
       sky.flare=null

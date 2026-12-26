@@ -59,7 +59,7 @@ G.RunUI = ({element,button,hud}) => {
   }
   function coach(st) {
     // Leave the defeat banner clear and keep new achievements queued.
-    if(st.falls.length) {
+    if(st.falls.length || st.encounter) {
       notice.hidden=true
       lastNotice=null
       return

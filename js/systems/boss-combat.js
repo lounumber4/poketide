@@ -38,6 +38,7 @@ G.BossCombat = (() => {
   // Count every reserved shape, including delayed volleys and moving bodies.
   // A landing has priority if Dev Mode advances the schedule mid-cast.
   function reserved(b) {
+    if(b.encounter) return b.encounter.stage?.zones||0
     const ground=b.exposed && b.figure?b.figure.marks.length:0
     return ground+(b.pools?.length||0)+b.marks.length+Number(!!b.dash)
   }
@@ -49,6 +50,9 @@ G.BossCombat = (() => {
     return n
   }
   function warn(c,slot,pl,now) {
+    G.Encounters.park(G.Game.st)
+    const arrival=G.Encounters.preview(identity(c,slot),pl,now)
+    if(arrival) return arrival
     if(zones()>=3) {
       const caster=G.EnemyMgr.list.find(b=>!b.dead && b.marks?.length)
       if(caster) {
@@ -71,6 +75,7 @@ G.BossCombat = (() => {
     return {...identity(c,slot),...landingSpot(pl),at:now+countdown,r:radius,bossLanding:true}
   }
   function land(site,e,pl) {
+    if(site.encounter) return site.encounter.enter(e)
     // Environmental kills play the normal death animation without player
     // rewards or on-kill blasts. Other bosses are immune, even in overlaps.
     for(const foe of G.EnemyMgr.list)
@@ -87,9 +92,10 @@ G.BossCombat = (() => {
     G.FX.hostile.sparks(e.x,e.y,'#ffb251',36,550)
     G.Audio.detonate()
   }
-  const remaining=(site,now)=>G.U.clamp(site.at-now,0,countdown)
-  const seconds=(site,now)=>Math.ceil(remaining(site,now)-1e-9)
+  const remaining=(site,now)=>G.U.clamp(site.at-now,0,site.duration??countdown)
+  const seconds=(site,now)=>site.encounter?remaining(site,now).toFixed(1):Math.ceil(remaining(site,now)-1e-9)
   function shadow(c,site,now) {
+    if(site.encounter) return
     const k=1-remaining(site,now)/countdown, r=site.r
     c.save()
     c.translate(site.x,site.y)
@@ -101,6 +107,7 @@ G.BossCombat = (() => {
     c.restore()
   }
   function warning(c,site,now,pl) {
+    if(site.encounter) return
     const k=1-remaining(site,now)/countdown, r=site.r
     c.save()
     c.translate(site.x,site.y)
@@ -151,6 +158,8 @@ G.BossCombat = (() => {
     G.Audio.bossEntrance(e.slot===4)
   }
   function shift(e,pl) {
+    if(e.encounter) return e.encounter.shift()
+    if(e.yieldBoss) {if(e.hp<=e.maxHp*.5) e.phase=2;return}
     if(e.phase!==1 || e.hp>e.maxHp*e.signature.threshold) return
     e.phase=2
     e.stalking=false
@@ -207,7 +216,8 @@ G.BossCombat = (() => {
     }
     G.FX.ring(e.x,e.y,12,144,e.accent,.65,5)
     G.FX.shake(7,e.x-G.Game.player.x,e.y-G.Game.player.y)
-    G.Audio.bossDefeat(e.slot===4)
+    if(e.encounter?.parked || st.encounter) G.Audio.rite(e.dex,'fall')
+    else G.Audio.bossDefeat(e.slot===4)
   }
   function strike(e,pl,damage,effect) {
     if(!pl.hurt(damage,null,e)) return
@@ -397,6 +407,7 @@ G.BossCombat = (() => {
     resonance(e){wave(e,310);wave(e,230,{delay:.83});volley(e,0,12,TAU,{delay:.42})}
   }
   function cast(e,pl) {
+    if(e.encounter||e.yieldBoss) return
     if(e.attacking || e.exposed || zones(e)>=3) {
       e.cool=.15
       return
@@ -438,6 +449,12 @@ G.BossCombat = (() => {
   }
   function update(e,pl,dt) {
     e.age+=dt
+    if(e.encounter) {
+      e.pressure*=Math.exp(-1.15*dt)
+      e.trail=G.U.damp(e.trail,e.hp/e.maxHp,2.3,dt)
+      e.encounter.update(dt)
+      return
+    }
     if(e.exposed) {
       G.BossEncounter.terrain(e,pl,dt)
       if((e.recovery-=dt)<=1e-9) {
@@ -535,7 +552,7 @@ G.BossCombat = (() => {
   function draw(c) {
     c.save()
     for(const e of G.EnemyMgr.list){
-      if(!e.signature || e.dead) continue
+      if(!e.signature || e.dead || e.encounter) continue
       G.BossEncounter.terrainArt(c,e)
       for(const f of e.marks){
         if(f.t < -f.wind || f.rite) continue

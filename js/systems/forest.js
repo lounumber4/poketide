@@ -245,7 +245,7 @@ G.Forest=(()=>{
     for(const o of list()) if(o.flank?.owner===e) o.flank=null
   }
   function tick(st,p,dt) {
-    const s=state(st),clear=st.landing||st.echo
+    const s=state(st),clear=st.landing||st.echo||st.encounter
     G.Grove.tick(s,st,p,dt)
     if(clear) {
       s.fields.length=0

@@ -178,6 +178,14 @@ G.BossDuels=(()=>{
     }
   }
   function block(o) {
+    if(o.pennant) {
+      const d=o.pennant
+      o.pennant=null
+      if(d.clock<d.wardUntil&&!d.ended) {
+        G.FX.hostile.ring(o.x,o.y,7,32,'#ffdf74',.25,3)
+        return true
+      }
+    }
     if(!o.sunWard) return false
     o.sunWard=false
     o.sunReady=G.Game.st.time+3

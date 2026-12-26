@@ -32,7 +32,11 @@ for(const [index,plane] of planes.entries()) {
     matchups++
     g.practice(plane,heroes[index],G.getCreature(dex))
     const {target}=g.st.arena
-    assert.equal(enemies.list.length,1)
+    if(G.Encounters.profile(dex)) {
+      assert.equal(enemies.list.length,0)
+      assert.equal(g.st.landing.dex,dex)
+      assert(target.pending)
+    } else assert.equal(enemies.list.length,1)
     assert.equal(target.dex,dex)
     assert.equal(target.boss,!!target.c.boss)
     assert.equal(target.miniBoss,!!target.c.miniBoss)

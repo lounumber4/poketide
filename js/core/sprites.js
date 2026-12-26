@@ -369,8 +369,9 @@ G.Sprites = (() => {
         if (s && this.scope) requested.add(s);
         return s;
       };
-      let m = animMeta(this.dex, this.cur, this.foil);
-      let s = getSheet(this.cur);
+      const action = opts.pose?.sample != null && this.cur !== 'Faint' ? 'Attack' : this.cur;
+      let m = animMeta(this.dex, action, this.foil);
+      let s = getSheet(action);
       const current = s;
       if (!s || !s.ready) {
         // Use an already loaded Idle sheet while the requested animation loads.
@@ -387,7 +388,12 @@ G.Sprites = (() => {
         this.borrowedSheets = requested;
       }
       const skipFlash = s?.name === 'Hurt' && this.frame === 0 && G.Settings.get('reduceMotion');
-      const frame = s === current ? (skipFlash ? 1 : this.frame) : 0;
+      let frame = s === current ? (skipFlash ? 1 : this.frame) : 0;
+      if (m && s === current && action === 'Attack' && opts.pose?.sample != null) {
+        let time = opts.pose.sample * m.d.reduce((sum, v) => sum + v, 0);
+        frame = 0;
+        while (frame < m.n - 1 && time >= m.d[frame]) time -= m.d[frame++];
+      }
       if (!m || !s || !s.ready) {
         // Fallback sphere when an asset is missing.
         const k = PX * this.scale;
@@ -405,6 +411,12 @@ G.Sprites = (() => {
       // Transform the foot anchor once for colour, silhouette and both flash layers.
       ctx.save();
       ctx.translate(Math.round(x), Math.round(y));
+      if (opts.pose) {
+        const {sx, sy, lean, recoil} = opts.pose;
+        ctx.translate(recoil, 0);
+        ctx.rotate(lean);
+        ctx.scale(sx, sy);
+      }
       if (flipX) ctx.scale(-1, 1);
       const k = PX * this.drawScale;
       const dx = -m.ax * k, dy = -m.ay * k;
@@ -437,7 +449,7 @@ G.Sprites = (() => {
         const flash = opts.flash && s.name !== 'Hurt' && s.name !== 'Faint' && !G.Settings.get('reduceMotion');
         if (!flash || opts.softFlash) ctx.drawImage(s.img, sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
         if (flash) {
-          if (opts.softFlash) ctx.globalAlpha = prev * alpha * 0.55;
+          if (opts.softFlash) ctx.globalAlpha = prev * alpha * (opts.pose ? 0.28 : 0.55);
           ctx.drawImage(white(s.img), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
         }
       }

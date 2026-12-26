@@ -31,6 +31,12 @@ G.BossEncounter = (() => {
     // Thin the crowd during late boss fights.
     const pace=st.time+1e-9>=lastAt(st) ? .30 : .32
     st.spawnPace=st.lastBossTime==null?1:G.U.lerp(pace,1,G.U.clamp((st.time-st.lastBossTime)/5,0,1))
+    if(st.spawnLocks?.size) st.spawnPace=0
+    else if(st.spawnResume!=null) {
+      const k=G.U.clamp((st.time-st.spawnResume)/5,0,1)
+      st.spawnPace=Math.min(st.spawnPace,k)
+      if(k===1) delete st.spawnResume
+    }
     // nextFlank is an absolute game time. Postpone only its unelapsed
     // portion, so a camp never accumulates a queue of missed spawns.
     if(st.nextFlank>st.time-dt) st.nextFlank+=dt*(1-st.spawnPace)

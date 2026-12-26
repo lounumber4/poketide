@@ -20,7 +20,18 @@ G.Hazards = (() => {
     ambient=6.2
     nextDodge=0
   }
+  function clearCourt(d) {
+    for(const list of [zones,aftermath]) for(let i=list.length-1;i>=0;i--) {
+      const z=list[i]
+      if(G.U.dist(z.x,z.y,d.anchor.x,d.anchor.y)<=d.radius+z.r) list.splice(i,1)
+    }
+    if(d.p.snag) release(d.p)
+    d.p.sandTime=0
+    resetAnchor(d.p)
+  }
   function zone(pl,x,y,r,dmg,key,wind=1.3,types) {
+    const d=G.Game.st.encounter
+    if(d && G.U.dist(x,y,d.anchor.x,d.anchor.y)<=d.radius+r) return
     zones.push({x,y,r,dmg,key,wind,types,age:0,theme:themes[key]||hostile,planeHazard:!!key,
       entered:G.U.dist2(x,y,pl.x,pl.y)<=r*r})
     G.Audio.warning()
@@ -119,6 +130,7 @@ G.Hazards = (() => {
       G.FX.sparks(pl.x,pl.y,'#9fffe1',6,110)
     }
     // Monster casts use the same warning renderer as environmental zones.
+    if(st.encounter) {resetAnchor(pl);return}
     if(pl.dead || st.arena) return
     if(G.U.dist2(pl.x,pl.y,anchor.x,anchor.y)>56**2) resetAnchor(pl)
     else campTime+=dt
@@ -173,5 +185,5 @@ G.Hazards = (() => {
     for(const z of aftermath) if(z.key==='w') G.HazardArt.rim(c,z)
     for(const z of zones) if(!z.planeHazard) G.HazardArt.rim(c,z)
   }
-  return {clear,update,zone,ground,draw,lane,movement,themes,zones,aftermath,get campTime(){return campTime}}
+  return {clear,clearCourt,update,zone,ground,draw,lane,movement,themes,zones,aftermath,get campTime(){return campTime}}
 })()

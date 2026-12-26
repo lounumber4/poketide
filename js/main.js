@@ -807,17 +807,18 @@ G.UI = (() => {
     box.classList.toggle('countdown',!!site)
     box.classList.toggle('enraged',focus.phase===2)
     box.classList.toggle('exposed',!!focus.exposed)
-    const rite=G.BossRites.cue(focus)
-    const attack=focus.age-focus.rageAt<(rite?.55:1.5)?'FRENZY':
+    const rite=focus.encounter?.stage?.call||G.BossRites.cue(focus)
+    const attack=focus.encounter?(site?focus.encounter.profile.sfxProfile.enter.action:focus.pattern||rite):focus.age-focus.rageAt<(rite?.55:1.5)?'FRENZY':
       focus.exposed?'EXPOSED +50% DAMAGE':focus.figure?.name.toUpperCase()||rite
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
       focus.ascended?'ASCENDED · '+(focus.wave-G.Enemies.BOSS_SLOTS.length):
       focus.phase===2?'PHASE II':'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
-    const numbers=phone && !site?Math.ceil(focus.hp)+' / '+Math.ceil(focus.maxHp):''
+    const total=focus.bodies?focus.encounter.health():focus
+    const numbers=phone && !site?Math.ceil(total.hp)+' / '+Math.ceil(total.maxHp):''
     if(health.textContent!==numbers) health.textContent=numbers
-    const hp=site?G.BossCombat.remaining(site,game.st.time)/G.BossCombat.countdown:focus.hp/focus.maxHp
+    const hp=site?G.BossCombat.remaining(site,game.st.time)/(site.duration??G.BossCombat.countdown):total.hp/total.maxHp
     box.style.setProperty('--life',100*hp+'%')
     box.style.setProperty('--trail',100*Math.max(hp,focus.trail||0)+'%')
   }

@@ -105,8 +105,10 @@ G.Projectiles = (() => {
 
   function nearest(enemies, x, y, maxDist, exclude) {
     let best = null, bd = maxDist * maxDist;
-    for (const e of enemies) {
-      if (e.dead || e.submerged || exclude?.has(e)) continue;
+    for (const owner of enemies) {
+      if(owner.dead || owner.submerged || owner.yielding || exclude?.has(owner)) continue
+      if(owner.bodies && exclude && owner.bodies.some(b=>exclude.has(b))) continue
+      const e=owner.bodies?G.Encounters.closest(owner,x,y):owner
       const d = G.U.dist2(x, y, e.x, e.y);
       if (d < bd) { bd = d; best = e; }
     }

@@ -119,14 +119,20 @@ G.Bestiary=(()=>{
         const slot=G.Enemies.enemies[a.plane.id].bosses.findIndex(ids=>ids.includes(c.dex))
         e=G.Spawner.boss(c,x,y,slot)
         e.resize(2)
-        e.nextFigure=0
-        G.BossLegends.stalk(e)
+        if(G.Encounters.profile(c.dex)) {
+          p.x=p.y=0
+          G.Game.st.landing=G.BossCombat.warn(c,slot,p,0)
+          e.pending=true
+        } else {
+          e.nextFigure=0
+          G.BossLegends.stalk(e)
+        }
       } else {
         e=G.Spawner.foe(c,x,y,G.Enemies.TIERS[3],true)
         e.resize(1.15)
         if(e.role==='tank') {e.maxHp*=1.4;e.speed*=.8}
       }
-      G.EnemyMgr.list.push(e)
+      if(!e.pending) G.EnemyMgr.list.push(e)
     }
     const k=multiplier(a.streak)
     e.hp=e.maxHp*=k
@@ -151,13 +157,14 @@ G.Bestiary=(()=>{
   }
   function loss(a) {
     if(a.result==='loss') return
+    G.Encounters.reset(G.Game.st)
     a.streak=0
     a.result='loss'
     a.delay=1.2
   }
   function tick(dt,axis,p,st) {
     const a=st.arena
-    G.Audio.update(st.plane) // Keep the plane score through boss fights and rematches.
+    if(a.delay) G.Audio.update(st.plane)
     if(p.dead || p.hp<=0) loss(a)
     if(a.delay) {
       if((a.delay-=dt)<=1e-9) return G.Game.restartDuel(a.result!=='loss')
@@ -181,6 +188,7 @@ G.Bestiary=(()=>{
     if(!p.dead) G.Spawner.update(dt,p,st)
     if(!p.dead) G.Combat.tick(dt,p)
     G.FX.tick(dt)
+    G.Audio.update(st.plane,st.encounter?st:undefined)
     // Scripted charges and teleports can bypass ordinary walking collision.
     for(const unit of [p,...G.EnemyMgr.list]) G.ArenaFloor.contain(unit,a.bounds)
     if(p.dead || p.hp<=0) loss(a)

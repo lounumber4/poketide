@@ -89,9 +89,9 @@ G.Combat = (() => {
   }
   function sweepRush(pl,from) {
     const {m,dx,dy,hits}=pl.rush
-    for(const e of G.EnemyMgr.list) {
-      if(e.dead || e.submerged || hits.has(e) || !segment(from,pl,e,m.width)) continue
-      hits.add(e)
+    for(const e of G.EnemyMgr.queryCircle(pl.x,pl.y,m.width+8,b=>segment(from,pl,b,m.width))) {
+      if(hits.has(e.owner||e)) continue
+      hits.add(e.owner||e)
       // Keep the true impact bearing for shields. Only the impulse follows
       // the charge, splitting enemies on the centerline to either side.
       const offset=(e.y-pl.y)*dx-(e.x-pl.x)*dy
@@ -138,7 +138,7 @@ G.Combat = (() => {
       case 'beam': {
         const q={x:pl.x+r*Math.cos(a),y:pl.y+r*Math.sin(a)}
         weapon.line(pl.x,pl.y-16,q.x,q.y-16,col,m.width)
-        for(const e of near(pl,r+m.width)) if(segment(pl,q,e,m.width)) hit(pl,e,m)
+        for(const e of G.EnemyMgr.queryCircle(pl.x,pl.y,r+m.width,b=>segment(pl,q,b,m.width))) hit(pl,e,m)
         break
       }
       case 'chain': {
@@ -147,16 +147,15 @@ G.Combat = (() => {
         while(to && struck.size<m.count) {
           weapon.line(from.x,from.y-18,to.x,to.y-18,col,8)
           hit(pl,to,m,.85**struck.size)
-          struck.add(to)
+          struck.add(to.owner||to)
           from=to
-          to=near(from,r).filter(e=>!struck.has(e)).sort((u,v)=>distance(u,from)-distance(v,from))[0]
+          to=near(from,r).filter(e=>!struck.has(e.owner||e)).sort((u,v)=>distance(u,from)-distance(v,from))[0]
         }
         break
       }
       case 'melee': case 'aura':
-        for(const e of near(pl,r)){
-          if(m.kind==='aura'||Math.cos(angle(pl,e)-a)>=Math.cos(Math.min(TAU,m.arc)/2)) hit(pl,e,m)
-        }
+        for(const e of G.EnemyMgr.queryCircle(pl.x,pl.y,r,b=>
+          m.kind==='aura'||Math.cos(angle(pl,b)-a)>=Math.cos(Math.min(TAU,m.arc)/2))) hit(pl,e,m)
         weapon.ring(pl.x,pl.y,8,r,col)
         break
       case 'buff':
@@ -177,6 +176,9 @@ G.Combat = (() => {
     }
     spell.t=m.cd
     if(!pl.anim.busy()) pl.anim.play('Attack')
+  }
+  function clearHostile() {
+    for(let i=fields.length-1;i>=0;i--) if(!fields[i].m) fields.splice(i,1)
   }
   function danger(x,y,r,dmg,origin) {
     const wind=G.Tactics.windup(.85)
@@ -232,7 +234,7 @@ G.Combat = (() => {
         continue
       }
       if((spell.t-=attackDt)>0) continue
-      if(m.kind==='dash' && (pl.rush || G.Game.st.time<pl.rushReady)) continue
+      if(m.kind==='dash' && (pl.noRush || pl.rush || G.Game.st.time<pl.rushReady)) continue
       const reach=m.kind==='meteor'?360*pl.S.range:m.life?m.life*m.speed:m.kind==='boomerang'?m.radius:430*pl.S.range
       const target=nearest(pl,reach)
       if(!['buff','aura','mine','turret','trail','nova'].includes(m.kind) && !target) continue
@@ -266,10 +268,10 @@ G.Combat = (() => {
         if(e.recruit==='tablets' && e.darkUntil>e.leader.age) continue
         if(!p.orb && (G.BossDuels.deflect(e) || G.BossLegends.transmute(e,p))) {shots.splice(i,1);break}
         if(p.orb){
-          if((p.hitLog.get(e)??-1)>pl.attackClock) continue
-          p.hitLog.set(e,pl.attackClock+p.rehit)
-        } else if(p.hits.has(e)) continue
-        else p.hits.add(e)
+          if((p.hitLog.get(e.owner||e)??-1)>pl.attackClock) continue
+          p.hitLog.set(e.owner||e,pl.attackClock+p.rehit)
+        } else if(p.hits.has(e.owner||e)) continue
+        else p.hits.add(e.owner||e)
         // Resolve the incoming velocity before procs, piercing and lifesteal.
         if(e.shell && !p.orb && G.Peaks.reflect(e,p,pl)) break
         if(p.m.kind==='longbow') G.Signatures.arrowHit(pl,p,e)
@@ -360,6 +362,6 @@ G.Combat = (() => {
       c.restore()
     }
   }
-  return {tick,stepRush,drawRush,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,activation,clear:()=>fields.length=0,
+  return {tick,stepRush,drawRush,drawTrails,drawWeapon,drawDanger,drawHostileShots,clearHostile,danger,segment,activation,clear:()=>fields.length=0,
     get fieldCount(){return fields.length}}
 })()

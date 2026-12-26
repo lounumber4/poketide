@@ -10,6 +10,7 @@ G.Game = (() => {
   const canvas=document.querySelector('#field'), c=canvas.getContext('2d')
   let pl,st,active=false
   function clearCombat() {
+    G.Encounters.reset(st)
     if(pl) G.BossItems.clear(pl)
     G.EnemyMgr.list=[]
     G.Projectiles.clear()
@@ -45,6 +46,7 @@ G.Game = (() => {
   }
   function practice(plane,hero,monster) {
     active=false
+    G.Encounters.reset(st)
     const arena=G.Bestiary.create(plane,hero,monster)
     G.World.reset(plane,undefined,true)
     restartDuel(false,arena)
@@ -93,6 +95,7 @@ G.Game = (() => {
     G.BossItems.clear(pl)
     pl.rush=null
     st.over=true
+    G.Encounters.reset(st)
     st.remains.length=0
     st.hearts.length=0
     st.landing=st.echo=st.puzzle=null
@@ -177,6 +180,14 @@ G.Game = (() => {
   }
   function tick(dt,axis) {
     if(!active || G.DevMode.paused) return
+    if(dt>1/60+1e-9 && (st.encounter || (!st.arena && st.time+dt>=G.BossEncounter.dueAt(st,st.boss)))) {
+      while(dt>1e-9 && active) {
+        const step=Math.min(dt,1/60)
+        tick(step,axis)
+        dt-=step
+      }
+      return
+    }
     if(st.arena) return G.Bestiary.tick(dt,axis,pl,st)
     if(pl.dead || pl.hp<=0) return finish()
     const moving=axis[0] || axis[1]
@@ -184,6 +195,7 @@ G.Game = (() => {
     if(!escaping && offerReward()) return
     st.time+=dt
     aftermath(dt)
+    G.Spawner.schedule(dt,pl,st)
     pl.update(dt,axis)
     trackDepth(G.Chests.depthLevel(Math.hypot(pl.x,pl.y)),dt)
     G.Environment.update(dt,pl,st)
@@ -255,7 +267,8 @@ G.Game = (() => {
   }
   function viewport(width=globalThis.innerWidth||900,height=globalThis.innerHeight||570) {
     if(st?.arena) return G.ArenaFloor.viewport(width,height)
-    const scale=Math.max(.58,Math.min(width/900,height/570))
+    const scale=st?.encounter?Math.max(.58,Math.min(width/1050,height/785)):
+      Math.max(.58,Math.min(width/900,height/570))
     return {w:Math.round(width/scale),h:Math.round(height/scale)}
   }
   function draw() {
@@ -308,7 +321,7 @@ G.Game = (() => {
     if(pl.snag) G.HazardArt.bind(c,pl)
     if(!st.demo) {
       G.UI.hud()
-      if(!arena && !st.puzzle && !st.falls.length) G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
+      if(!arena && !st.puzzle && !st.falls.length && !st.encounter) G.Chests.drawCompass(c,x,y,w,h,pl,cost,st.time)
     }
     if(!arena) G.BossEffects.banner(c,st,pl,w,h)
     // Critical boundaries and airborne threats get the last combat pass.
@@ -320,6 +333,7 @@ G.Game = (() => {
     c.restore()
     G.FX.drawLabels(c)
     if(!arena) G.MiniBoss.labels(c,x,y,w,h,st)
+    if(st.encounter) G.PlainsArt.draw(c,st.encounter,x,y,w,h)
   }
   function groundWarnings() {
     for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)

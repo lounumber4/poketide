@@ -5,7 +5,30 @@ G.Environment=(()=>{
   const key=(x,y)=>Math.floor(x/32)+','+Math.floor(y/32)
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
   let plane,rain,shift,cycle,fade,trapDelay,drain,pulse,ambience,treeScan,cut
+  let suspended
+  function suspendCourt(d) {
+    restoreCourt(d.id)
+    const inside=o=>distance(o,d.anchor)<=d.radius+Math.max(32,o.r||0)
+    suspended={id:d.id,walls:[...walls].filter(([,w])=>inside(w)),groups:[]}
+    for(const [key] of suspended.walls) walls.delete(key)
+    for(const list of [traps,embers,lashes]) {
+      const removed=[]
+      for(let i=list.length-1;i>=0;i--) if(inside(list[i])) removed.push(...list.splice(i,1))
+      suspended.groups.push({list,removed})
+    }
+  }
+  function restoreCourt(id) {
+    if(!suspended||suspended.id!==id) return
+    for(const [key,w] of suspended.walls) walls.set(key,w)
+    // Restart their warnings so an expiring trap cannot hit on exit.
+    for(const {list,removed} of suspended.groups) for(const t of removed.reverse()) {
+      t.age=0;t.armed=false;t.solid=false
+      list.push(t)
+    }
+    suspended=null
+  }
   function clearThreats() {
+    suspended=null
     walls.clear()
     traps.length=embers.length=lashes.length=0
     rain=2.9
@@ -285,6 +308,6 @@ G.Environment=(()=>{
       case 'wilds': grove(dt,p,depth);cut=Math.max(0,cut-dt);break
     }
   }
-  return {reset,clearThreats,blocked,death,update,chop,speed,water,walls,traps,embers,lashes,effects,
+  return {reset,suspendCourt,restoreCourt,clearThreats,blocked,death,update,chop,speed,water,walls,traps,embers,lashes,effects,
     get remaining(){return fade}}
 })()

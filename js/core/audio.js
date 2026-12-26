@@ -5,20 +5,22 @@ G.Audio = (() => {
   const last=new Map(),bed=new Set(),effects=new Set(),paws=new Map()
   let pressure
   function silence(voices) {
-    for(const voice of voices) voice.stop()
+    for(const voice of voices) cancel(voice)
     voices.clear()
   }
   function sync() {
     if(!ctx) return
     const sound=get('sound')
-    const music=sound && (G.Game?.active || G.UI?.choosingReward) ? get('musicVolume') : 0
+    const music=sound && !globalThis.document?.hidden && (G.Game?.active || G.UI?.choosingReward) ? get('musicVolume') : 0
     sfxGain.gain.value=sound?get('sfxVolume'):0
     musicGain.gain.value=music
     if(!music) {
-      silence(bed)
+      stopDecks()
       beat=next=0
     }
-    if(!sfxGain.gain.value || !G.Game?.active) silence(effects)
+    if(!sfxGain.gain.value || !G.Game?.active || globalThis.document?.hidden) silence(effects)
+    const d=G.Game?.st?.encounter
+    if(G.Game?.active && d && !d.owner && !d.announced) {d.announced=true;d.sound('enter')}
   }
   function unlock() {
     if(typeof window==='undefined' || typeof AudioContext==='undefined' ||
@@ -34,15 +36,16 @@ G.Audio = (() => {
       musicGain=ctx.createGain()
       sfxGain.connect(master)
       musicGain.connect(master)
-      filter=ctx.createBiquadFilter()
-      filter.type='lowpass'
-      filter.Q.value=.35
-      filter.connect(musicGain)
+      ctx.addEventListener?.('statechange',()=>{
+        if(ctx.state==='suspended') {stopDecks();silence(effects)}
+        else sync()
+      })
       sync()
     }
     if(ctx.state==='suspended') ctx.resume().catch(()=>{})
   }
   if(typeof window!=='undefined' && window.addEventListener) {
+    window.document?.addEventListener?.('visibilitychange',sync)
     for(const event of ['pointerdown','keydown']) window.addEventListener(event,unlock,{capture:true})
   }
   function ready(kind,gap) {
@@ -50,22 +53,236 @@ G.Audio = (() => {
     last.set(kind,ctx.currentTime)
     return true
   }
-  function note(hz,length,volume,type='sine',delay=0,end=hz,attack=.009,bus=sfxGain) {
-    if(!ctx || (bus!==filter && (!sfxGain.gain.value || effects.size>=limit)) || !(volume>0 && hz>0 && length>0)) return
-    const osc=ctx.createOscillator(),env=ctx.createGain(),t=ctx.currentTime+delay
-    osc.type=type
-    osc.frequency.setValueAtTime(hz,t)
-    if(end!==hz) osc.frequency.exponentialRampToValueAtTime(end,t+length)
+  // Sources carry their routing and generation. A cancelled delayed note must
+  // never become audible when the user unmutes or resumes the game.
+  const scores=new Map(),gates=new Map()
+  let deck,tail,pumpId,generation=0,lastCue,peak=0
+  const fade=.16
+  function cancel(source,at=ctx.currentTime) {
+    if(source.cancelled) return
+    source.cancelled=true
+    source.stop(at)
+    if(at<=ctx.currentTime) source.onended?.()
+  }
+  function voice({kind='sfx',bus=sfxGain,owner,deck:d,pan,priority=0},t,hz,end,length,volume,type,attack,band) {
+    const music=kind==='music',voices=music?bed:effects
+    if(!ctx||!(volume>0&&length>0)||(!music&&!sfxGain.gain.value)) return
+    const max=music?(tail?24:16):limit
+    if(voices.size>=max) {
+      const victim=[...voices].find(v=>v.priority<priority)||
+        (music && !d?.music && voices.values().next().value)
+      if(!victim) return
+      cancel(victim)
+    }
+    const nodes=[],source=band?ctx.createBufferSource():ctx.createOscillator(),env=ctx.createGain()
+    nodes.push(source,env)
+    if(band) {
+      source.buffer=noiseBuffer()
+      const f=ctx.createBiquadFilter()
+      nodes.push(f)
+      f.type='bandpass';f.frequency.value=band;f.Q.value=1.2
+      source.connect(f).connect(env)
+    } else {
+      source.type=type==='pulse'?'square':type
+      source.frequency.setValueAtTime(hz,t)
+      if(end!==hz) source.frequency.exponentialRampToValueAtTime(end,t+length)
+      source.connect(env)
+    }
     env.gain.setValueAtTime(0,t)
     env.gain.linearRampToValueAtTime(volume,t+Math.min(attack,length*.4))
     env.gain.exponentialRampToValueAtTime(.0001,t+length)
-    osc.connect(env).connect(bus)
-    const voices=bus===filter?bed:effects
-    voices.add(osc)
-    if(bus===filter) osc.envelope=env.gain
-    osc.onended=()=>voices.delete(osc)
-    osc.start(t)
-    osc.stop(t+length)
+    if(pan && ctx.createStereoPanner) {
+      const stereo=ctx.createStereoPanner()
+      stereo.pan.value=Math.max(-.65,Math.min(.65,pan))
+      nodes.push(stereo)
+      env.connect(stereo).connect(bus)
+    } else env.connect(bus)
+    Object.assign(source,{priority,owner,starts:t,generation:d?.generation})
+    if(music) source.envelope=env.gain
+    voices.add(source)
+    source.onended=()=>{
+      voices.delete(source)
+      for(const n of nodes) n.disconnect()
+      source.onended=null
+      if(d?.retired && ![...bed].some(v=>v.generation===d.generation)) disconnect(d)
+    }
+    source.start(t)
+    source.stop(t+length+.005)
+    if(music) peak=Math.max(peak,voices.size)
+    return source
+  }
+  function note(hz,length,volume,type='sine',delay=0,end=hz,attack=.009,route=sfxGain) {
+    if(!ctx||hz<=0) return
+    return voice(route?.kind==='music'?route:{bus:route},ctx.currentTime+delay,hz,end,length,volume,type,attack)
+  }
+  function cancelBoss(owner) {
+    for(const source of effects) if(source.owner===owner) cancel(source)
+    gates.delete(owner)
+  }
+  const waves={tri:'triangle',sin:'sine',saw:'sawtooth',sqr:'square'}
+  function playBossSfx(bossId,cue,context={}) {
+    if(!ctx||ctx.state==='suspended'||globalThis.document?.hidden||!G.Game?.active||!get('sound')||!sfxGain.gain.value) return
+    const {owner=bossId,run,eventId,impact,x}=context
+    if(run && (run!==G.Game.st||run.encounter?.id!==owner||run.encounter.generation!==context.generation)) return
+    const recipe=cue==='break'?'tri 620>930/160':G.EncounterProfiles[bossId]?.sfxProfile[cue]?.recipe
+    if(!recipe) return
+    const now=ctx.currentTime,token=[cue,eventId,context.generation,!!impact].join('/')
+    let gate=gates.get(owner)
+    if(!gate) gates.set(owner,gate={tokens:new Set(),last:-1,impact:-1})
+    if(impact&&now-gate.impact<.1 || eventId!=null&&gate.tokens.has(token) ||
+       eventId==null&&gate.lastCue===cue&&now-gate.last<.1) return
+    if(gate.tokens.size>=32) gate.tokens.delete(gate.tokens.values().next().value)
+    gate.tokens.add(token)
+    gate.last=now;gate.lastCue=cue
+    if(impact) gate.impact=now
+    const layers=recipe.split(' + ').map(part=>{
+      const [,delay,type,start,end,band,length]=part.match(/^(?:@(\d+) )?(?:(tri|sin|saw|sqr) (\d+)>(\d+)|N(\d+))\/(\d+)$/)
+      return {delay:(+delay||0)/1000,type:waves[type],start:+start,end:+end,band:+band,length:+length/1000}
+    })
+    const transients=impact?[{...layers.find(l=>l.type),length:.1},{band:layers.find(l=>l.band)?.band||1800,length:.07}]:layers
+    for(const l of transients) {
+      const gain=l.band?.075:['square','sawtooth'].includes(l.type)?.027:.055
+      const f=impact?.5:1,pan=x==null?0:(x-G.Game.player.x)/400
+      voice({owner,priority:impact?2:3,pan},now+(impact?0:l.delay),l.start*f,l.end*f,l.length,
+        gain*(impact?.55:1),l.type,Math.min(.006,l.length/4),l.band)
+    }
+    if(deck && !impact) {
+      const a=deck.duck.gain
+      a.cancelScheduledValues(now)
+      a.setValueAtTime(.708,now)
+      a.linearRampToValueAtTime(1,now+.18)
+    }
+    return lastCue={bossId,cue,owner,impact:!!impact,recipe}
+  }
+  function compile(dex,phase) {
+    const key=dex+'-'+phase
+    if(scores.has(key)) return scores.get(key)
+    const m=G.EncounterProfiles[dex].musicProfile,{scale,synth,stepsPerBar:n}=m
+    const shift=phase===2?m.phase2:null,L=scale.length
+    const root=m.rootMidi+(shift?.transpose||0),bpm=m.bpm+(shift?.bpmDelta||0)
+    const pitch=(i,o=0)=>440*2**((root+12*(o+Math.floor(i/L))+scale[(i%L+L)%L]-69)/12)
+    const layer={octave:L,third:2,fifth:4}[shift?.layer]
+    const steps=Array.from({length:4*n},(_,i)=>{
+      const j=i%n,bar=Math.floor(i/n),bass=m.bassPattern[bar]
+      const a=m.motifSequence[(j+(bar===1?2:0))%n]
+      const lead=a!=null&&!(bar===3&&j>=6)
+      const arp=bar===3?(j===6?m.arp:[]):[1,3,6].includes(j)?[m.arp[[1,3,6].indexOf(j)]]:[]
+      return {lead:lead&&pitch(a),harmony:lead&&layer&&pitch(a+layer),
+        bass:j%4===0&&pitch(bass,j?-1:-2),bounce:!!j,arp:arp.map(v=>pitch(bass+v,-1)),stab:bar===3,
+        drum:m.drumPattern[j]}
+    })
+    const result={bpm,root,step:30/bpm,synth,steps,sting:m.sting.map(i=>pitch(i)),
+      cut:synth.lowpassHz*(shift?1.25:1),hats:!!shift?.doubleTime,kit:pitch(0)/330}
+    scores.set(key,result)
+    return result
+  }
+  function disconnect(d) {
+    for(const n of d.nodes) n.disconnect()
+    d.nodes.length=0
+    if(tail===d) tail=null
+  }
+  function retire(d,t,fast=false) {
+    const now=ctx.currentTime,until=t+(fast?.012:fade)
+    const a=d.gain.gain
+    d.retired=true
+    if(a.cancelAndHoldAtTime) a.cancelAndHoldAtTime(t)
+    else {
+      a.cancelScheduledValues(t)
+      a.setValueAtTime(Math.min(1,Math.max(0,(t-d.start)/fade)),t)
+    }
+    a.linearRampToValueAtTime(0,until)
+    for(const s of bed) if(s.generation===d.generation) {
+      if(s.starts>=t) cancel(s,now)
+      else s.stop(until+.005)
+    }
+    if(![...bed].some(v=>v.generation===d.generation)) disconnect(d)
+  }
+  function stopDecks() {
+    clearInterval(pumpId)
+    pumpId=null
+    if(deck?.d && !deck.sting) deck.d.musicStep=deck.index
+    silence(bed)
+    if(deck) disconnect(deck)
+    if(tail) disconnect(tail)
+    deck=tail=filter=score=null
+  }
+  function handoff(key,t,cut,d,arriving=false) {
+    const now=ctx.currentTime
+    if(tail) retire(tail,now,true)
+    tail=deck
+    if(tail) retire(tail,t)
+    const gain=ctx.createGain(),duck=ctx.createGain(),low=ctx.createBiquadFilter()
+    gain.gain.setValueAtTime(0,t)
+    gain.gain.linearRampToValueAtTime(1,t+fade)
+    low.type='lowpass'
+    low.Q.value=.55
+    low.frequency.value=Math.min(cut,ctx.sampleRate*.45)
+    low.connect(duck).connect(gain).connect(musicGain)
+    deck={key,d,sting:arriving,generation:++generation,start:t,next:t,index:d?.musicStep||0,
+      gain,duck,low,nodes:[low,gain,duck],lanes:{}}
+    filter={kind:'music',bus:low,deck,priority:3}
+    for(const lane of ['lead','bass','arp','kit','noise']) {
+      const node=ctx.createGain()
+      deck.lanes[lane]=node
+      deck.nodes.push(node)
+      node.connect(lane==='noise'?duck:low)
+    }
+  }
+  function pulse(b,t) {
+    const m=b.music,{step,synth}=m
+    const {lead,harmony,bass,bounce,arp,stab,drum}=m.steps[b.index%32]
+    function sound(lane,priority,type,f,vol,len,attack,end=f,delay=0,band=0) {
+      voice({kind:'music',bus:b.lanes[lane],deck:b,owner:b.d.id,priority},t+delay,f,end,len,vol,type,attack,band)
+    }
+    if(lead) {
+      sound('lead',4,synth.lead,lead,.04,1.6*step,.005)
+      if(harmony) sound('lead',3,synth.lead,harmony,.018,1.6*step,.005)
+      sound('lead',0,synth.lead,lead*2**(synth.detuneCents/1200),.012,1.6*step,.005)
+    }
+    if(bass) sound('bass',4,synth.bass,bass,.054,(bounce?1.5:3.7)*step,.012)
+    for(const f of arp) sound('arp',2,synth.lead,f,.018,(stab?1.2:.9)*step,.003)
+    const band=Math.max(.65,Math.min(1.35,m.cut/2200))
+    const hiss=(hz,len,delay=0)=>sound('noise',delay?1:3,null,0,.065,len,.003,0,delay,hz*band)
+    if(drum==='K') sound('kit',3,'sine',142*m.kit,.065,.18,.003,42*m.kit)
+    if(drum==='T') sound('kit',3,'triangle',185*m.kit,.065,.14,.003,76*m.kit)
+    if(drum==='S') {hiss(1900,.105);sound('kit',3,'sine',174*m.kit,.065,.06,.003)}
+    if(drum==='h'||drum==='H') hiss(6400,drum==='h'?.042:.125)
+    if(m.hats) hiss(6400,.042,step/2)
+  }
+  function pump() {
+    if(!deck?.music||deck.sting) return
+    if(ctx.state==='suspended'||!musicGain.gain.value||(!G.Game.active&&!G.UI?.choosingReward)) return stopDecks()
+    const now=ctx.currentTime,b=deck,step=b.music.step
+    if(now-b.next>step) {
+      const skip=Math.ceil((now-b.next)/step)
+      b.index+=skip
+      b.next+=skip*step
+    }
+    while(b.next<now+.1) {
+      pulse(b,b.next)
+      b.next+=step
+      b.d.musicStep=b.index=(b.index+1)%32
+    }
+  }
+  function bossScore(d) {
+    const arriving=!d.owner,phase=d.phase
+    const key='boss-'+d.dex+'-'+d.id+'-'+(arriving?'enter':phase)
+    if(deck?.key===key && deck.d===d) return
+    const m=compile(d.dex,phase)
+    const same=deck?.d===d && !deck.sting
+    const at=same?Math.max(ctx.currentTime,deck.next):ctx.currentTime+.03
+    handoff(key,at,m.cut,d,arriving)
+    deck.music=m
+    d.st.score=score=key
+    if(arriving) {
+      if(!d.stingPlayed) {
+        d.stingPlayed=true
+        m.sting.forEach((hz,i)=>voice(filter,at+[0,.11,.23][i],hz,hz,.22,.048,m.synth.lead,.005))
+      }
+    } else {
+      pump()
+      pumpId??=setInterval(pump,25)
+    }
   }
   function tone(hz,length=.16,volume=.035,type='sine') {
     note(hz,length,volume,type)
@@ -151,7 +368,9 @@ G.Audio = (() => {
   function hit(color='c',crit=false) {return play(color,crit?'crit':'hit')}
   function cue(event) {return play('c',event)}
   function inspect() {
-    return {last:latest && {...latest},voices:effects.size,limit,
+    return {last:latest && {...latest},voices:effects.size,limit,lastCue,musicVoices:bed.size,peak,
+      decks:[tail,deck].filter(Boolean).map(b=>({key:b.key,bpm:b.music?.bpm,root:b.music?.root,
+        step:b.index,generation:b.generation,start:b.start,retired:!!b.retired})),fade,pumping:pumpId!=null,
       sfx:sfxGain?.gain.value||0,music:musicGain?.gain.value||0}
   }
   const cues={ward:[440,660],frost:[988,1319],burn:[247,147],
@@ -286,8 +505,7 @@ G.Audio = (() => {
 
   // A short, filtered noise envelope gives natural textures without samples.
   let noise
-  function wash(cut,length,volume,attack=.02) {
-    if(!sfxGain.gain.value || effects.size>=limit) return
+  function noiseBuffer() {
     if(!noise) {
       noise=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate)
       const data=noise.getChannelData(0)
@@ -297,19 +515,10 @@ G.Audio = (() => {
         data[i]=h/2147483648
       }
     }
-    const source=ctx.createBufferSource(),band=ctx.createBiquadFilter(),gain=ctx.createGain()
-    const now=ctx.currentTime
-    source.buffer=noise
-    band.type='bandpass'
-    band.frequency.value=cut
-    gain.gain.setValueAtTime(0,now)
-    gain.gain.linearRampToValueAtTime(volume,now+attack)
-    gain.gain.exponentialRampToValueAtTime(.0001,now+length)
-    source.connect(band).connect(gain).connect(sfxGain)
-    effects.add(source)
-    source.onended=()=>effects.delete(source)
-    source.start(now)
-    source.stop(now+length)
+    return noise
+  }
+  function wash(cut,length,volume,attack=.02) {
+    if(ctx) voice({},ctx.currentTime,0,0,length,volume,null,attack,cut)
   }
   const sounds={
     wind(){wash(590,1.94,.055,.72)},
@@ -409,18 +618,12 @@ G.Audio = (() => {
   }
   function switchTheme(theme,st,rage=false) {
     if(score===theme && (!st || st.score===theme)) return
-    // Release the old score without cutting a waveform at full amplitude.
-    for(const voice of bed) {
-      if(!voice.envelope.cancelAndHoldAtTime) {voice.stop();continue}
-      voice.envelope.cancelAndHoldAtTime(ctx.currentTime)
-      voice.envelope.linearRampToValueAtTime(0,ctx.currentTime+.085)
-      voice.stop(ctx.currentTime+.09)
-    }
-    bed.clear()
+    clearInterval(pumpId)
+    pumpId=null
+    handoff(theme,ctx.currentTime,theme.cut??(rage?1700:1100))
     if(st) st.score=theme
     score=theme
     beat=next=0
-    filter.frequency.value=score.cut??(rage?1700:1100)
   }
   // Route the game's victory phrases through the score, independent of the
   // combat voice cap. Simultaneous kills share a sting and one Titan layer.
@@ -440,9 +643,11 @@ G.Audio = (() => {
   }
   function update(plane,st,pausedDt=0) {
     if(!ctx || !musicGain.gain.value || !plane?.music) return
-    const live=st && G.EnemyMgr.list.filter(e=>e.boss&&!e.dead)
+    if(st?.encounter && (st.landing || !st.falls.length || score!=='coda' ||
+        st.falls.every(f=>f.age>=.64))) return bossScore(st.encounter)
+    const live=st && G.EnemyMgr.list.filter(e=>e.boss&&!e.dead&&!e.encounter?.parked)
     const final=live?.some(e=>e.slot===4),rage=live?.some(e=>e.phase===2)
-    const theme=st?.falls.length?'coda':st?.landing?'omen':
+    const theme=st?.falls.some(f=>!f.boss?.encounter?.parked)?'coda':st?.landing?'omen':
       live?.length?(final?'titan':'march')+(rage?2:1):st?.echo?'omen':themes[plane.music]
     if(!theme) return
     switchTheme(theme,st,rage)
@@ -469,7 +674,7 @@ G.Audio = (() => {
     phraseStep(plane.music,beat++)
     next=now+score.step
   }
-  return {unlock,sync,tone,update,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,rite,
+  return {unlock,sync,tone,update,playBossSfx,cancelBoss,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,rite,
     warning,detonate,compass,locked,cue,inspect,profile,unleash,
     heal:boss=>{
       if(ready('heal',.09)) phrase(boss?[659,988,1319]:[659,988],.075,.38,.033,'sine')

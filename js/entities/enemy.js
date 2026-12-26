@@ -5,7 +5,16 @@ const ENEMY_XP_MULT = .25
 G.EnemyMgr = {
   list:[],
   all(){return this.list},
-  queryCircle(x,y,r){return this.list.filter(e=>!e.dead && !e.submerged && G.U.dist2(x,y,e.x,e.y)<=(r+e.r)**2)}
+  // Resolve the closest eligible foot once per owner, before rolling procs.
+  queryCircle(x,y,r,eligible){
+    const result=[]
+    for(const e of this.list) {
+      if(e.dead||e.submerged||e.yielding) continue
+      const b=e.bodies?G.Encounters.closest(e,x,y,eligible):e
+      if(b && G.U.dist2(x,y,b.x,b.y)<=(r+b.r)**2 && (e.bodies||!eligible||eligible(e))) result.push(b)
+    }
+    return result
+  }
 }
 
 G.Enemy = class {
@@ -44,10 +53,10 @@ G.Enemy = class {
     this.bodyH=G.Sprites.bodyHeight(key,scale)
   }
   hurt(n,color,dx=0,dy=0,knock=0,move={},crit=false) {
-    if(this.dead || this.submerged) return 0
+    if(this.dead || this.submerged || this.pending || this.yielding) return 0
     const {credit=true,ultHits=0}=move
     if(n>0 && (G.BossDuels.block(this) || G.BossDuels.deflect(this))) return 0
-    if(this.fixture) knock=0
+    if(this.fixture || this.encounter) knock=0
     if(this.recruit && (G.BossRites.shared(this)&2)) n*=.68
     if(this.openBark) n*=1.35
     if(this.guard) n=G.Solar.mitigate(this,n,dx,dy,move)
@@ -85,7 +94,8 @@ G.Enemy = class {
       pl.dmgDealt+=dealt
       if(pl.ultimate) G.Signatures.charge(pl,dealt)
     }
-    this.flash=.09
+    if(!this.encounter) this.flash=.09
+    else if(this.age>=(this.tintAt||0)) {this.flash=.07;this.tintAt=this.age+.25}
     if(this.hp>0) {
       if(this.signature) G.BossCombat.shift(this,pl)
       else this.anim.play('Hurt')
@@ -102,7 +112,8 @@ G.Enemy = class {
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
     this.anim.play('Faint',{hold:true})
     if(this.solar || this.standard || this.c.enemyOnly) G.Solar.leave(this,G.Game.st)
-    if(this.signature) G.BossRites.dismiss(this,G.Game.st)
+    if(this.encounter) G.Encounters.dispose(this)
+    else if(this.signature) G.BossRites.dismiss(this,G.Game.st)
     if(this.carrier || this.recruit) return
     if(this.standard || this.outrider || this.grave) return
     if(credit && !this.boss) {
@@ -144,12 +155,13 @@ G.Enemy = class {
   shoot(a,n) {
     for(let i=0;i<n;i++) {
       const angle=a+(i-(n-1)/2)*.32
-      G.Projectiles.spawn({x:this.x,y:this.y,types:this.types,friendly:false,vx:440*Math.cos(angle),
+      G.Projectiles.spawn({x:this.x,y:this.y,source:this,types:this.types,friendly:false,vx:440*Math.cos(angle),
         vy:440*Math.sin(angle),r:6,life:1.07,color:G.Danger.crimson,dmg:this.damage*.8})
     }
   }
   special(pl,d,a) {
     const x=this.x,y=this.y
+    if(this.encounter) return
     this.anim.play('Attack')
     if(this.signature) return G.BossCombat.cast(this,pl)
     switch(this.role) {
@@ -171,6 +183,7 @@ G.Enemy = class {
   update(dt,pl) {
     if(!this.falling) this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
+    if(this.yielding||this.yieldBoss) return
     if(this.fixture) {
       this.stun=Math.max(0,this.stun-dt)
       this.flash=Math.max(0,this.flash-dt)
@@ -206,6 +219,7 @@ G.Enemy = class {
     if(this.affix) G.Tactics.affix(this,dt,pl)
     if(this.broken>0 && (this.broken-=dt)<=0) {this.broken=0;this.ward=null}
     if(this.signature) G.BossCombat.update(this,pl,dt)
+    if(this.encounter) return
     const dx=pl.x-this.x,dy=pl.y-this.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx)
     this.anim.dir=G.Sprites.dirFromAngle(this.shell?.a??this.bark?.a??a)
     if(this.c.mechanics && G.EnemyMechanics.update(this,pl,dt,d)) return
@@ -292,6 +306,7 @@ G.Enemy = class {
     }
   }
   rise() {
+    if(this.encounter) return G.BossEffects.lift(this.encounter)
     if(this.intent?.lift) return this.intent.lift
     if(this.lift) return Math.min(16,this.lift*32)
     if(this.intent?.pounce && this.intent.progress) return 34*Math.sin(Math.PI*this.intent.progress)
@@ -329,7 +344,8 @@ G.Enemy = class {
   }
   drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
-    if(this.submerged || this.falling) return
+    if(this.submerged || this.falling || this.yielding) return
+    if(this.encounter && !this.dead) return G.BossEffects.actors(c,this.encounter)
     if(this.recruit==='oozes') {if(!this.dead) G.TrialArt.ooze(c,this);return}
     if(this.crafted) {if(!this.dead) G.LegendArt.prop(c,this);return}
     if(this.fixture) {if(!this.dead) G.DuelArt.prop(c,this);return}

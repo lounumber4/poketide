@@ -91,11 +91,11 @@ G.BossItems=(()=>{
   const is=(p,key)=>p.burst?.item.key===key
   const enemyRate=p=>is(p,'axis')?.5:1
   const distance=(e,p)=>Math.hypot(e.x-p.x,e.y-p.y)
-  const valid=e=>!e.dead && !e.retired && !e.submerged && e.hp>0
+  const valid=e=>!e.yielding && !e.dead && !e.retired && !e.submerged && e.hp>0
   const near=(p,r)=>G.EnemyMgr.queryCircle(p.x,p.y,r).filter(valid)
   function visible(p) {
     const {w,h}=G.Game.viewport(),st=G.Game.st
-    return G.EnemyMgr.list.filter(e=>valid(e) && Math.abs(e.x-p.x-(st.panX||0))<=w/2+e.r &&
+    return G.EnemyMgr.queryCircle(p.x,p.y,Infinity,e=>valid(e) && Math.abs(e.x-p.x-(st.panX||0))<=w/2+e.r &&
       Math.abs(e.y-p.y-(st.panY||0))<=h/2+e.r)
   }
   // Resolve through the normal mitigation and credit path. Secondary hits
@@ -177,7 +177,7 @@ G.BossItems=(()=>{
     }
     if(key==='solar') {
       trace(b,'wave',e,e,53)
-      for(const foe of near(e,53)) if(foe!==e) strike(p,foe,.32)
+      for(const foe of near(e,53)) if((foe.owner||foe)!==(e.owner||e)) strike(p,foe,.32)
     } else if(key==='fang' || (key==='prism' && shot && !shot.orb)) {
       if(key==='fang') p.drain(dealt*.06)
       const now=G.Game.st.time
@@ -475,8 +475,9 @@ G.BossItems=(()=>{
     if(!q) return
     const start={x:q.x,y:q.y},d=1040*Math.min(q.left,dt)
     q.x+=q.dx*d;q.y+=q.dy*d
-    for(const o of G.EnemyMgr.list) if(valid(o) && !q.hit.has(o) && G.Combat.segment(start,q,o,18)) {
-      q.hit.add(o)
+    for(const o of G.EnemyMgr.queryCircle(q.x,q.y,d+18,e=>valid(e)&&G.Combat.segment(start,q,e,18))) {
+      if(q.hit.has(o.owner||o)) continue
+      q.hit.add(o.owner||o)
       strike(p,o,3.2)
       G.FX.sparks(o.x,o.y-20,b.item.color,5,125)
     }

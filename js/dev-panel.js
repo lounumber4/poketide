@@ -46,7 +46,7 @@ G.DevPanel = (() => {
     const interval=(slot>=G.Enemies.BOSS_SLOTS.length?G.BossEncounter.cadence:G.Enemies.BOSS_SLOTS[0].at)/dev.values.bossRate
     const remaining=running && st.landing?'Landing in '+Math.ceil(st.landing.at-st.time)+'s':
       'Next warning in '+Math.ceil(due-(running?st.time:0))+'s'
-    rows.bossRate.note.textContent='Every '+fmt(interval)+'s · '+remaining+' · '+G.BossCombat.countdown+'s warning'
+    rows.bossRate.note.textContent='Every '+fmt(interval)+'s · '+remaining+' · '+(st?.landing?.duration??G.BossCombat.countdown)+'s warning'
     const rates=G.Chests.growthPerLevel(running?Math.hypot(pl.x,pl.y):0)
     const outer=G.Chests.growthPerLevel(Infinity)
     for(const key of ['depthStats','depthXp']) {
@@ -225,7 +225,7 @@ G.DevPanel = (() => {
       if(!dev.enabled || !st?.devSandbox || st.over || G.UI.screen!=='run' || !G.Bosses[dex] ||
         st.falls.length || G.BossEncounter.locked(st)) return
       st.landing=G.BossCombat.warn(G.getCreature(dex),Math.min(st.boss,4),player,st.time)
-      G.World.openArena(st.landing)
+      if(!st.landing.encounter) G.World.openArena(st.landing)
       toggle()
     }
     exitButton=button(leave,'Exit Dev Mode','dev-exit',exit)

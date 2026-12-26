@@ -67,6 +67,7 @@ G.Spawner = {
     return e
   },
   spawn(x,y,tier,minor=false){
+    if(G.Game.st.spawnLocks?.size) return
     const list=G.EnemyMgr.list
     if(list.length>=120) return
     const c=this.species(x,y)
@@ -107,6 +108,7 @@ G.Spawner = {
     return wave
   },
   minion(owner,x,y){
+    if(G.Game.st.spawnLocks?.size) return
     const list=G.EnemyMgr.list
     if(list.length>=120) return
     const e=new G.Enemy(this.species(x,y),x,y,{
@@ -120,6 +122,7 @@ G.Spawner = {
     return e
   },
   summon(owner,dex,x,y){
+    if(G.Game.st.spawnLocks?.size) return
     if(G.EnemyMgr.list.length>=120) return
     if(owner.miniBoss && G.Game.st.plane.id==='bog' && !G.Fen.room()) return
     const t=G.Game.st.time
@@ -154,7 +157,7 @@ G.Spawner = {
       const size=2*radius*.83
       for(let i=0;i<list.length;i++) {
         const a=list[i]
-        if(a.dead || a.submerged) continue
+        if(a.dead || a.submerged || a.yielding) continue
         let c=cell(a,size)
         // Insert only after resolving earlier bodies. Visit low bits first
         // so each push sees exactly the positions left by the previous pair.
@@ -200,14 +203,15 @@ G.Spawner = {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
     G.BossRites.expire(st)
     const enemyDt=dt*G.BossItems.enemyRate(pl)
-    if(!st.arena) G.Formations.update(enemyDt,pl,st,tier)
+    if(!st.arena && !st.spawnLocks?.size) G.Formations.update(enemyDt,pl,st,tier)
     G.Tactics.fields(enemyDt,pl,st)
     if(!st.arena) this.populate(dt,pl,st,tier)
     this.advance(enemyDt,pl,st)
   },
   populate(dt,pl,st,tier) {
     const t=st.time
-    if((st.spawn-=G.BossEncounter.spawnStep(st,dt))<=0) {
+    const elapsed=G.BossEncounter.spawnStep(st,dt)
+    if(st.spawnPace && (st.spawn-=elapsed)<=0) {
       const rate=t<180?1.8+t/180:t<540?2.8+2*(t-180)/360:4.8+2*Math.min(1,(t-540)/360)
       const scale=G.Chests.scaleForDistance(Math.hypot(pl.x,pl.y))
       st.spawn=1/(rate*scale.spawnRateMult)
@@ -220,6 +224,12 @@ G.Spawner = {
         st.nextFlank=t+7
       }
     }
+    this.schedule(dt,pl,st)
+    if(!st.spawnLocks?.size) G.MiniBoss.update(st,pl,tier)
+  },
+  schedule(dt,pl,st) {
+    const t=st.time
+    if(!st.landing && st.encounter && !st.encounter.owner) G.Encounters.park(st)
     const due=st.echo?.at??G.BossEncounter.dueAt(st,st.boss)
     if(!st.landing && t+1e-9>=due) {
       const pools=G.Enemies.enemies[st.plane.id].bosses
@@ -229,7 +239,7 @@ G.Spawner = {
       const start=Math.max(due,t-dt)
       st.landing=G.BossCombat.warn(G.getCreature(this.drawBoss(pool)),Math.min(index,pools.length-1),pl,start)
       st.landing.wave=wave
-      G.World.openArena(st.landing)
+      if(!st.landing.encounter) G.World.openArena(st.landing)
       if(st.echo) st.echo=null
       else {
         st.boss++
@@ -239,13 +249,14 @@ G.Spawner = {
         }
       }
     }
-    G.MiniBoss.update(st,pl,tier)
   },
   advance(enemyDt,pl,st) {
     const t=st.time
     G.EnemyMechanics.fields(st,pl,enemyDt)
     const list=G.EnemyMgr.list
-    for(const e of list) e.update(enemyDt,pl)
+    const active=st.encounter?.owner
+    if(active) active.update(enemyDt,pl)
+    for(const e of list) if(e!==active) e.update(enemyDt,pl)
     // Separate overlapping bodies after movement. Keep the bounded crowd around the player.
     this.separate(list)
     G.EnemyMgr.list=list.filter(e=>{
@@ -268,14 +279,16 @@ G.Spawner = {
         const oldest=live.find(o=>o.ascended)
         if(oldest) {
           oldest.dead=true
-          G.BossRites.dismiss(oldest,st)
+          if(oldest.encounter) G.Encounters.dispose(oldest)
+          else G.BossRites.dismiss(oldest,st)
           G.EnemyMgr.list.splice(G.EnemyMgr.list.indexOf(oldest),1)
         }
       }
-      const e=this.boss(site.c,site.x,site.y,site.wave?site.wave-1:site.slot)
+      const e=st.arena?.target??this.boss(site.c,site.x,site.y,site.wave?site.wave-1:site.slot)
       G.BossCombat.land(site,e,pl)
       G.EnemyMgr.list.push(e)
     }
+    if(st.parked?.length) G.Encounters.resume(st)
     // Check the pre-cull list so the final banner also clears its recipients,
     // even when it leaves view or is crushed by this frame’s landing.
     if(list.some(o=>o.recruit==='banners')) G.BossDuels.gifts()

@@ -70,11 +70,8 @@ G.Signatures = (() => {
       if(f.life<=0) {p.trails.splice(i,1);continue}
       if((f.next-=dt)>0) continue
       f.next+=f.kind==='vine'?.12:.36
-      for(const e of G.EnemyMgr.list) {
-        if(e.dead || e.submerged) continue
-        if(f.path) {
-          if(!f.path.some((q,j)=>j && G.Combat.segment(f.path[j-1],q,e,f.width))) continue
-        } else if(!inside(f,e,f.a,f.m)) continue
+      const covers=e=>f.path?f.path.some((q,j)=>j && G.Combat.segment(f.path[j-1],q,e,f.width)):inside(f,e,f.a,f.m)
+      for(const e of G.EnemyMgr.queryCircle(p.x,p.y,Infinity,covers)) {
         if(f.kind==='vine') control(e,'root',.42)
         else hit(p,e,{...f.m,indirect:true},.48)
       }
@@ -186,8 +183,7 @@ G.Signatures = (() => {
     while(s.ticks<count && s.time>=delay+s.ticks*interval) {
       if(!m.evolved || !s.ticks) s.aim=breathAim(p,m)
       const a=s.a=s.aim+sweep*(s.ticks*2/(count-1)-1)
-      for(const e of near(p,m.range))
-        if(inside(p,e,a,m)) hit(p,e,m)
+      for(const e of G.EnemyMgr.queryCircle(p.x,p.y,m.range,b=>inside(p,b,a,m))) hit(p,e,m)
       if(m.evolved && s.ticks%2===0) {
         trail(p,'magma',1.35,{path:[{x:p.x,y:p.y},within(p,a,m.range)],width:38,m})
       } else if(!m.evolved && m.lvl>=2 && s.ticks===count-1) {
@@ -226,7 +222,7 @@ G.Signatures = (() => {
     p.guardTime=Math.max(0,p.guardTime-dt)
     p.sunShield=Math.max(0,p.sunShield-dt)
     p.wardCooldown=Math.max(0,p.wardCooldown-dt)
-    if(p.creature.signature.kind!=='channel' || p.guardTime || p.steering==null ||
+    if(p.noRush || p.creature.signature.kind!=='channel' || p.guardTime || p.steering==null ||
        p.snag || p.rush || !nearest(p,72)) return
     const distance=reach(p,p.steering,96)
     if(distance<48) return
@@ -295,12 +291,14 @@ G.Signatures = (() => {
     // The blade takes 210 ms to cross the sector. A moving foe can only
     // be caught once, even if knockback keeps it on the cutting edge.
     const edge=Math.min(1,(time-.24)/.21)*m.arc
-    for(const e of G.EnemyMgr.queryCircle(p.x,p.y,m.range)) {
-      if(s.hit.has(e)) continue
+    function crossed(e) {
       const offset=angle(p,e)-a
       const pos=Math.atan2(Math.sin(offset),Math.cos(offset))+m.arc/2
-      if(pos<0 || pos>edge) continue
-      s.hit.add(e)
+      return pos>=0 && pos<=edge
+    }
+    for(const e of G.EnemyMgr.queryCircle(p.x,p.y,m.range,crossed)) {
+      if(s.hit.has(e.owner||e)) continue
+      s.hit.add(e.owner||e)
       hit(p,e,m)
     }
   }
@@ -326,10 +324,9 @@ G.Signatures = (() => {
       G.Audio.cast(m,spin?'sunwheel':reverse?'backhand':'cast')
       const cut={...m,range:m.sweepRange,knock:m.knock*(spin?m.spinKnock:1)}
       const tip=!spin && m.thrustWidth && within(p,a,m.range)
-      for(const e of near(p,tip?m.range:cut.range)) {
-        if(spin || inside(p,e,a,cut) || (tip && G.Combat.segment(p,tip,e,m.thrustWidth)))
-          hit(p,e,cut,reverse && !spin?m.backhand:1)
-      }
+      const covers=e=>spin || inside(p,e,a,cut) || (tip && G.Combat.segment(p,tip,e,m.thrustWidth))
+      for(const e of G.EnemyMgr.queryCircle(p.x,p.y,tip?m.range:cut.range,covers))
+        hit(p,e,cut,reverse && !spin?m.backhand:1)
       if(m.evolved) swordWave(p,m,a)
     }
     s.swing.progress=(s.time-s.swing.at)/beat
@@ -340,7 +337,7 @@ G.Signatures = (() => {
     if(target.dead || target.submerged || dist(p,target)>m.range) return false
     const targets=[target]
     if(m.lvl>1) {
-      const extra=near(p,m.range).filter(e=>e!==target)
+      const extra=near(p,m.range).filter(e=>(e.owner||e)!==(target.owner||target))
       const origin=m.evolved?p:target
       extra.sort((a,b)=>dist(origin,a)-dist(origin,b))
       targets.push(...extra.slice(0,m.evolved?2:1))

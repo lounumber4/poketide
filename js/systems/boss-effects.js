@@ -6,6 +6,7 @@ G.BossEffects = (() => {
   const hue=e=>e.exposed?'#8fffe7':e.phase===2?'#ff745a':e.slot===4?'#b499ff':e.accent
   function focus(st,pl) {
     if(st.landing) return st.landing
+    if(st.encounter?.owner) return st.encounter.owner
     let best,score=Infinity
     for(const e of G.EnemyMgr.list) if(e.signature && !e.dead) {
       const d=e.age<2.6?e.age-3:G.U.dist(e.x,e.y,pl.x,pl.y)
@@ -56,7 +57,7 @@ G.BossEffects = (() => {
   }
   function tremor(st) {
     if(!st.landing || reduced()) return 0
-    return (1-G.BossCombat.remaining(st.landing,st.time)/3)*2.6
+    return (1-G.BossCombat.remaining(st.landing,st.time)/(st.landing.duration??3))*(st.encounter?.75:2.6)
   }
   // Frame the upper half of the sprite, while keeping movement centred
   // on the player. Never chase a boss that has left the immediate fight.
@@ -66,6 +67,12 @@ G.BossEffects = (() => {
       return
     }
     const e=focus(st,pl)||st.falls[0]?.boss
+    if(st.encounter) {
+      const q=st.encounter.anchor
+      st.panX=G.U.damp(st.panX||0,G.U.clamp((q.x-pl.x)*.52,-124,124),7,dt)
+      st.panY=G.U.damp(st.panY||0,G.U.clamp((q.y-pl.y)*.52-56,-132,98),7,dt)
+      return
+    }
     let x=0,y=0
     if(e) {
       const dx=e.x-pl.x,dy=e.y-pl.y
@@ -85,7 +92,7 @@ G.BossEffects = (() => {
   function ground(c,st,pl,x,y,w,h) {
     const e=focus(st,pl)||st.falls[0]?.boss
     if(!e) return
-    const site=st.landing,k=site?1-G.BossCombat.remaining(site,st.time)/3:0
+    const site=st.landing,k=site?1-G.BossCombat.remaining(site,st.time)/(site.duration??3):0
     const t=reduced()?0:st.time,col=site?G.Danger.crimson:hue(e),final=e.slot===4
     c.save()
     const shade=c.createRadialGradient(pl.x,pl.y,55,pl.x,pl.y,Math.hypot(w,h)*.53)
@@ -129,7 +136,7 @@ G.BossEffects = (() => {
       }
       c.restore()
     }
-    if(site) {
+    if(site&&!site.encounter) {
       c.translate(site.x,site.y)
       glow(c,0,0,238,col+'70')
       seal(c,168,t*.45,col,12)
@@ -292,7 +299,7 @@ G.BossEffects = (() => {
   }
   function banner(c,st,pl,w,h) {
     const fall=st.falls[0],e=fall?.boss||focus(st,pl)
-    if(!e || st.landing) return
+    if(!e || st.landing || st.encounter) return
     const rage=!fall && e.phase===2
     const age=fall?fall.age:rage?e.age-e.rageAt:e.age
     const duration=fall?fall.duration:rage?1.5:1.85
@@ -349,5 +356,80 @@ G.BossEffects = (() => {
     label(line,31,fall||rage?'700 25px Pixel':'800 21px Text',accent)
     c.restore()
   }
-  return {ground,aura,banner,fall,focus,hue,chest,tremor,track,glyph}
+  function lift(d) {
+    if(!d.hover||d.owner?.exposed) return 0
+    return reduced()?12:12+4*Math.sin(d.clock*4)
+  }
+  function pose(d,b) {
+    let state=d.poseState,k=d.k
+    const s=d.stage
+    if(d.dex===17 && (s.name==='blink'||s.name==='flight')) {
+      if(b===d.bodies[d.turn]) state='hover'
+      else if(s.name==='flight' && s.elapsed<.2) {state='teleport_in';k=s.elapsed/.2}
+      else if(state==='teleport_out') k=1-d.remaining/.16
+    }
+    if(d.dex===223 && state==='charge' &&
+        (b===d.bodies[d.leader])!==(s.name==='charge')) state='idle'
+    if(['charge','channel'].includes(state)&&s.elapsed<.12 && s.name!=='keys' && s.name!=='hand') state='cast'
+    const p={sx:1,sy:1,lean:0,recoil:0,state}
+    const dir=b.anim.lastFlip?-1:1
+    switch(state) {
+      case 'enter':p.sx=p.sy=.72+.28*k;break
+      case 'idle':p.sy+=Math.sin(d.clock*3)*.02;break
+      case 'windup':p.sx+=.12*k;p.sy-=.14*k;p.sample=.45*k;break
+      case 'cast':p.sy=1.12;p.recoil=-6*dir;p.sample=.45+.35*clamp(s.elapsed/.12);break
+      case 'charge':p.lean=dir*.21;p.sample=.8+.19*k;break
+      case 'teleport_out':p.sx=1-.8*clamp(k);break
+      case 'teleport_in':p.sx=.2+.8*k;break
+      case 'channel':p.sy=1.04+.02*Math.sin(d.clock*8);break
+      case 'exposed':p.sy=1-.22*clamp(d.remaining/.18);p.lean=-.13;break
+      case 'phase2_burst':p.sx=p.sy=1+.14*Math.sin(k*Math.PI);break
+      case 'split':p.sx=.68+.32*k;break
+    }
+    if(reduced()) {p.lean=p.recoil=0;p.sx=1;p.sy=state==='exposed'?.78:1}
+    return p
+  }
+  function actors(c,d) {
+    if(d.ended) return
+    const list=d.parked?[d.owner]:d.bodies
+    const rise=lift(d)
+    c.save()
+    if(d.parked) c.globalAlpha*=.5
+    else if(list.length>1) {
+      c.beginPath()
+      for(const b of list) c.lineTo(b.x,b.y)
+      c.closePath()
+      c.setLineDash([3,7]);c.strokeStyle='#ffe9a9';c.lineWidth=2;c.stroke();c.setLineDash([])
+    }
+    for(const b of list) {
+      const p=d.parked?null:pose(d,b)
+      const col=hue(b)
+      G.Sprites.drawShadow(c,b.dex,b.x,b.y,b.scale*(rise?.75:1))
+      if(!d.parked) {
+        c.save()
+        c.globalAlpha*=G.Settings.get('effectOpacity')
+        if(!reduced() && p.state==='charge') for(const [i,q] of b.trailPoints.entries())
+          b.anim.draw(c,q.x,q.y-rise,{pose:p,alpha:(i+1)*.11})
+        if(!reduced() && p.state==='split') {
+          const q=G.Encounters.mix(d.anchor,b,d.k)
+          b.anim.draw(c,q.x,q.y-rise,{alpha:.46,silhouette:true})
+        }
+        c.translate(b.x,b.y)
+        if(d.second || b.exposed) arc(c,b.r+9,col,4,.1,tau-.45)
+        if(p.state==='phase2_burst') arc(c,b.r+78*(reduced()?1:d.k),gold,6)
+        if(['windup','cast','channel'].includes(p.state)) {
+          c.translate(0,-b.bodyH*.48-rise)
+          const k=p.state==='windup'?d.k:1
+          arc(c,b.r+12,col,p.state==='cast'?9:4,-tau/4,tau*(k-.25))
+          gem(c,(b.r+12)*Math.sin(tau*k),-(b.r+12)*Math.cos(tau*k),7,light)
+        }
+        c.restore()
+      }
+      b.anim.draw(c,b.x,b.y-rise,{pose:p,flash:b.flash>0||p?.state==='cast'&&d.stage.elapsed<.09,softFlash:true})
+      if(!d.parked) G.PlainsArt.attachment(c,d,b,p,rise)
+      if(b.roleBadge) G.PlainsArt.badge(c,b.roleBadge,b.x,b.y+26,b===list[d.leader]?gold:light)
+    }
+    c.restore()
+  }
+  return {actors,lift,pose,ground,aura,banner,fall,focus,hue,chest,tremor,track,glyph}
 })()

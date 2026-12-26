@@ -134,9 +134,10 @@ function simulation(tuned) {
   st.time=due
   spawn.update(.01,p,st)
   eq(st.spawnPace,.32,'horde slowdown')
-  eq(st.landing.at,due+3,'first warning')
+  const warning=G.EncounterProfiles[st.landing.dex]?.warning??3
+  eq(st.landing.at,due+warning,'first warning')
   set({bossRate:4})
-  eq(st.landing.at,due+3,'landing unchanged')
+  eq(st.landing.at,due+warning,'landing unchanged')
   eq(enc.dueAt(st,1),tuned?102.975:194.6,'next interval')
   st.time=enc.lastAt(st)
   enc.spawnStep(st,.01)

@@ -28,7 +28,8 @@
       "judgment",
       "cross",
       "bastion"
-    ]
+    ],
+    "encounter": "halo"
   },
   {
     "dex": 17,
@@ -44,7 +45,8 @@
       "twinDive",
       "feathers",
       "twinDive"
-    ]
+    ],
+    "encounter": "high-gale"
   },
   {
     "dex": 24,
@@ -302,7 +304,8 @@
       "countermarch",
       "procession",
       "lockwheel"
-    ]
+    ],
+    "encounter": "nine-locks"
   },
   {
     "dex": 221,
@@ -351,7 +354,8 @@
       "joiningDay",
       "processionalLance",
       "raiseColors"
-    ]
+    ],
+    "encounter": "goldwind"
   },
   {
     "dex": 224,
@@ -414,7 +418,8 @@
       "secondWitness",
       "narrowAppeal",
       "firstWrit"
-    ]
+    ],
+    "encounter": "four-winds"
   },
   {
     "dex": 228,
