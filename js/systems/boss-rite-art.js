@@ -133,7 +133,7 @@ G.BossRiteArt=(()=>{
     G.DuelArt.ground(c,st)
     const t=reduced()?0:st.time
     for(const g of st.remains) skull(c,g,false)
-    for(const e of G.EnemyMgr.list) if(e.signature && !e.dead) {
+    for(const e of G.EnemyMgr.list) if(e.signature && !e.dead && !e.encounter) {
       if(e.dex>=228) {G.LegendArt.ground(c,e,t);continue}
       if(e.dex>=224) {G.TrialArt.ground(c,e,t);continue}
       if(e.dex===218 && e.retinue?.length) {

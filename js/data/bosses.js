@@ -117,6 +117,7 @@ G.Bosses = {
   },
   "37": {
     "dex": 37,
+    "encounter": "drowned-court",
     "name": G.L('text.e8703dd30a'),
     "color": "B",
     "threshold": 0.5,
@@ -134,6 +135,7 @@ G.Bosses = {
   },
   "43": {
     "dex": 43,
+    "encounter": "last-lantern",
     "name": G.L('text.b2d01564b4'),
     "color": "B",
     "threshold": 0.5,
@@ -249,6 +251,7 @@ G.Bosses = {
   },
   "215": {
     "dex": 215,
+    "encounter": "ash-bell",
     "name": G.L('text.bd924f98c8'),
     "color": "B",
     "threshold": 0.5,
@@ -398,6 +401,7 @@ G.Bosses = {
   },
   "224": {
     "dex": 224,
+    "encounter": "ninth-mire",
     "name": G.L('text.39a7d8d48e'),
     "color": "B",
     "threshold": 0.5,
@@ -414,6 +418,7 @@ G.Bosses = {
   },
   "225": {
     "dex": 225,
+    "encounter": "unpaid-names",
     "name": G.L('text.f85a758834'),
     "color": "B",
     "threshold": 0.5,

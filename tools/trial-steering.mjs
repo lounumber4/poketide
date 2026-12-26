@@ -7,6 +7,45 @@ export function evade(G,p,st,axis) {
     const {at,angle,dist,mix,closest}=G.Encounters
     const s=duel.stage.name
     const toward=(q,r=9)=>dist(p,q)<=r?[0,0]:G.U.norm(q.x-p.x,q.y-p.y)
+    if(duel.dex===43) {
+      if(['enter','split','ready','wick'].includes(s)&&!duel.lamp) return toward(duel.knot)
+      if(s==='siphon'||s==='procession') {
+        const l=duel.ray,q=mix(l.from,l.to,.5)
+        if(duel.lamp) return toward(q)
+        const a=angle(l.from,l.to)+Math.PI/2
+        return toward([at(q,a,87),at(q,a,-87)].sort((a,b)=>dist(a,p)-dist(b,p))[0])
+      }
+    }
+    if(duel.dex===224&&duel.cage) {
+      if(duel.stains) return toward(duel.tap)
+      if(s==='foam'||s==='culture') return toward(at(duel.anchor,duel.slope,-44))
+      if(s==='fusion'||s==='boil'||s==='pulse') return toward(duel.owner,54)
+    }
+    if(duel.dex===37) {
+      if(s==='offer') {
+        if(duel.second) return toward(duel.knot)
+        const q=duel.seats.find(q=>!q.cut)
+        if(q) return toward(mix(duel.owner,q,.53))
+      }
+      if(s==='dividend'&&!duel.mobile) {
+        const targets=duel.shadows.map(l=>at(l.from,l.a,28))
+        return toward(targets.sort((a,b)=>dist(p,a)-dist(p,b))[0])
+      }
+    }
+    if(duel.dex===215) {
+      if(['enter','ready','pall'].includes(s)) return toward(duel.shelter??duel.thread?.to??duel.graves[0])
+      if(s==='toll'&&duel.shelter) return toward(duel.shelter)
+      if(s==='echo') return toward(duel.shelter??at(duel.anchor,-Math.PI/2,150))
+    }
+    if(duel.dex===225) {
+      if(s==='names') {
+        if(duel.second&&duel.loose) return toward(duel.chains.find(l=>l.cut).to)
+        const l=duel.chains.find(l=>!l.cut)
+        if(l) return toward(mix(l.from,l.to,.64))
+      }
+      if(s==='cleave') return toward(at(duel.anchor,duel.arc+Math.PI,78))
+      if(s==='swing') return toward(mix(duel.loose.from,duel.loose.to,.55))
+    }
     if(s==='enter') return duel.refuges?toward(duel.refuges[1]):duel.plan.wordless?[0,0]:axis
     if(duel.dex===30) {
       if(s==='squall'||s==='gust') {

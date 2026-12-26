@@ -103,7 +103,7 @@ G.BossTrials=(()=>{
   function claim(o) {
     let total=0,nearest,d=Infinity
     for(const b of G.EnemyMgr.list) {
-      if(b.dex!==225 || !b.signature || !live(b)) continue
+      if(b.dex!==225 || !b.signature || b.encounter || !live(b)) continue
       total+=(b.beads?.length||0)+(b.charges||0)
       const gap=dist(b,o)
       if(gap<d) {nearest=b;d=gap}

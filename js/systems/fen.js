@@ -14,7 +14,7 @@ G.Fen=(()=>{
     list().filter(o=>alive(o) && (o.leader?.miniBoss || o.returned)).length<caps.adds
   const state=st=>st.fen??={corpses:[],returns:[],fields:[],vents:[],next:3,weights:[1,0,0,0],turn:0}
   const safe=()=>G.Wilderness.guards({key:'b'})
-  const guarded=st=>st.landing || st.echo
+  const guarded=st=>st.landing || st.echo || st.encounter
   function field(s,e,spec) {
     if(s.fields.length>=caps.fields) return
     const z={...at(e),owner:e,key:'b',age:0,next:0,...spec}

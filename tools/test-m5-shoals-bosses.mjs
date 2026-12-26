@@ -75,7 +75,7 @@ function shift(d) {
   step()
 }
 const put=(p,q)=>Object.assign(p,E.pos(q))
-const profiles=JSON.parse(readFileSync('content/boss-encounters.json'))
+const profiles=JSON.parse(readFileSync('content/boss-encounters.json')).filter(p=>specs.some(([id])=>id===p.dex))
 assert.equal(profiles.length,5)
 assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,5)
 assert.equal(new Set(profiles.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,20)

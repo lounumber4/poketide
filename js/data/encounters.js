@@ -366,6 +366,284 @@ G.EncounterProfiles = {
       }
     }
   },
+  "37": {
+    "dex": 37,
+    "plan": "drowned-court",
+    "tags": [
+      "friendly-fire",
+      "hover",
+      "stationary",
+      "spawn-lock"
+    ],
+    "bodyCount": 1,
+    "warning": 2.3,
+    "gaps": [
+      0.34,
+      0.48
+    ],
+    "exposed": 2,
+    "musicProfile": {
+      "bpm": 78,
+      "keyMode": "D harmonic minor",
+      "rootMidi": 62,
+      "scale": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        11
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        5,
+        4,
+        3
+      ],
+      "motifSequence": [
+        6,
+        null,
+        null,
+        0,
+        4,
+        null,
+        2,
+        null
+      ],
+      "arp": [
+        0,
+        4,
+        6
+      ],
+      "drumPattern": "K.T..S.T",
+      "synth": {
+        "lead": "sawtooth",
+        "bass": "sine",
+        "lowpassHz": 1030,
+        "detuneCents": 10
+      },
+      "sting": [
+        0,
+        6,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 15,
+        "transpose": 1,
+        "layer": "octave",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": G.L('text.8f328c8d54'),
+        "label": G.L('text.508f389b46'),
+        "recipe": "N325/515 + saw 76>207/440"
+      },
+      "a": {
+        "action": G.L('text.990d978caf'),
+        "label": G.L('text.22bedc26bd'),
+        "recipe": "tri 463>116/310 + N1190/95"
+      },
+      "b": {
+        "action": G.L('text.dde10cf469'),
+        "label": G.L('text.86a83d3070'),
+        "recipe": "sqr 192>64/150 + N2550/134"
+      },
+      "phase2": {
+        "action": G.L('text.ba5f48c29c'),
+        "label": G.L('text.d0a07cb48e'),
+        "recipe": "sin 97>388/285 + N4110/85"
+      }
+    }
+  },
+  "43": {
+    "dex": 43,
+    "plan": "last-lantern",
+    "tags": [
+      "multi-body",
+      "spawn-lock",
+      "hover",
+      "teleport"
+    ],
+    "bodyCount": 2,
+    "warning": 1.85,
+    "gaps": [
+      0.36,
+      0.44
+    ],
+    "exposed": 1.55,
+    "musicProfile": {
+      "bpm": 88,
+      "keyMode": "F# Phrygian",
+      "rootMidi": 66,
+      "scale": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        1,
+        6,
+        4
+      ],
+      "motifSequence": [
+        1,
+        0,
+        null,
+        null,
+        4,
+        null,
+        6,
+        1
+      ],
+      "arp": [
+        0,
+        1,
+        5
+      ],
+      "drumPattern": "T...K.hT",
+      "synth": {
+        "lead": "sine",
+        "bass": "sawtooth",
+        "lowpassHz": 1920,
+        "detuneCents": 12
+      },
+      "sting": [
+        0,
+        5,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 9,
+        "transpose": -1,
+        "layer": "third",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": G.L('text.cd978b6c84'),
+        "label": G.L('text.8549c4ffd7'),
+        "recipe": "sin 972>243/430 + N3140/110"
+      },
+      "a": {
+        "action": G.L('text.4f274d2cc8'),
+        "label": G.L('text.947e0d0452'),
+        "recipe": "saw 275>65/435"
+      },
+      "b": {
+        "action": G.L('text.5ec8ab76b6'),
+        "label": G.L('text.eef9fbaa5d'),
+        "recipe": "tri 515>1030/145 + N2250/75"
+      },
+      "phase2": {
+        "action": G.L('text.33450c5fd0'),
+        "label": G.L('text.12de97713c'),
+        "recipe": "sin 218>872/350 + @125 tri 325>162/235"
+      }
+    }
+  },
+  "215": {
+    "dex": 215,
+    "plan": "ash-bell",
+    "tags": [
+      "hover",
+      "teleport",
+      "spawn-lock"
+    ],
+    "bodyCount": 1,
+    "warning": 2.45,
+    "gaps": [
+      0.22,
+      0.52
+    ],
+    "exposed": 1.85,
+    "musicProfile": {
+      "bpm": 90,
+      "keyMode": "Ab Aeolian",
+      "rootMidi": 68,
+      "scale": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        3,
+        6,
+        5
+      ],
+      "motifSequence": [
+        4,
+        null,
+        null,
+        null,
+        2,
+        6,
+        1,
+        null
+      ],
+      "arp": [
+        0,
+        4,
+        2
+      ],
+      "drumPattern": "K...T..h",
+      "synth": {
+        "lead": "sine",
+        "bass": "triangle",
+        "lowpassHz": 1300,
+        "detuneCents": 16
+      },
+      "sting": [
+        0,
+        2,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 10,
+        "transpose": -2,
+        "layer": "fifth",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": G.L('text.db7c193a64'),
+        "label": G.L('text.0a5521a048'),
+        "recipe": "sin 148>145/740 + sin 403>389/570"
+      },
+      "a": {
+        "action": G.L('text.0edc41233b'),
+        "label": G.L('text.13ffe6129e'),
+        "recipe": "N540/300 + tri 160>72/155"
+      },
+      "b": {
+        "action": G.L('text.63c3e3c38f'),
+        "label": G.L('text.3cc82b6704'),
+        "recipe": "sin 296>281/615 + tri 797>680/375"
+      },
+      "phase2": {
+        "action": G.L('text.d86e1279e9'),
+        "label": G.L('text.cf22a4ad4b'),
+        "recipe": "saw 188>47/410 + N720/175"
+      }
+    }
+  },
   "216": {
     "dex": 216,
     "plan": "borrowed-hours",
@@ -735,6 +1013,188 @@ G.EncounterProfiles = {
         "action": G.L('text.800935bf73'),
         "label": G.L('text.0b09e4a0c8'),
         "recipe": "sqr 440>880/170 + N2800/55"
+      }
+    }
+  },
+  "224": {
+    "dex": 224,
+    "plan": "ninth-mire",
+    "tags": [
+      "arena-cage",
+      "spawn-lock"
+    ],
+    "bodyCount": 1,
+    "warning": 2.15,
+    "gaps": [
+      0.32,
+      0.48
+    ],
+    "exposed": 1.4,
+    "musicProfile": {
+      "bpm": 118,
+      "keyMode": "G Dorian",
+      "rootMidi": 67,
+      "scale": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        5,
+        2,
+        1
+      ],
+      "motifSequence": [
+        null,
+        2,
+        4,
+        null,
+        3,
+        2,
+        null,
+        0
+      ],
+      "arp": [
+        0,
+        3,
+        2
+      ],
+      "drumPattern": ".ThK.TKh",
+      "synth": {
+        "lead": "sine",
+        "bass": "triangle",
+        "lowpassHz": 2450,
+        "detuneCents": 14
+      },
+      "sting": [
+        0,
+        2,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 8,
+        "transpose": 3,
+        "layer": "fifth",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": G.L('text.ed8417ee69'),
+        "label": G.L('text.03c988f582'),
+        "recipe": "N690/410 + sin 135>460/205"
+      },
+      "a": {
+        "action": G.L('text.41c3f7bd3f'),
+        "label": G.L('text.8f2e7cd784'),
+        "recipe": "sin 172>654/160 + @100 sin 146>510/190"
+      },
+      "b": {
+        "action": G.L('text.09f73f0c5e'),
+        "label": G.L('text.807a11e7b9'),
+        "recipe": "N2100/315 + tri 418>98/180"
+      },
+      "phase2": {
+        "action": G.L('text.54aa47884c'),
+        "label": G.L('text.2d839b542c'),
+        "recipe": "sin 314>1256/285 + N3340/235"
+      }
+    }
+  },
+  "225": {
+    "dex": 225,
+    "plan": "unpaid-names",
+    "tags": [
+      "arena-cage",
+      "spawn-lock"
+    ],
+    "bodyCount": 1,
+    "warning": 2.05,
+    "gaps": [
+      0.26,
+      0.4
+    ],
+    "exposed": 1.75,
+    "musicProfile": {
+      "bpm": 116,
+      "keyMode": "A Phrygian",
+      "rootMidi": 69,
+      "scale": [
+        0,
+        1,
+        3,
+        5,
+        7,
+        8,
+        10
+      ],
+      "stepsPerBar": 8,
+      "bassPattern": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "motifSequence": [
+        null,
+        4,
+        4,
+        1,
+        0,
+        null,
+        5,
+        2
+      ],
+      "arp": [
+        0,
+        4,
+        1
+      ],
+      "drumPattern": ".TK.hS.T",
+      "synth": {
+        "lead": "sawtooth",
+        "bass": "triangle",
+        "lowpassHz": 1440,
+        "detuneCents": 5
+      },
+      "sting": [
+        0,
+        1,
+        7
+      ],
+      "phase2": {
+        "bpmDelta": 12,
+        "transpose": 0,
+        "layer": "third",
+        "doubleTime": "hats"
+      }
+    },
+    "sfxProfile": {
+      "enter": {
+        "action": G.L('text.1dc30b04f6'),
+        "label": G.L('text.e52ec7a1e9'),
+        "recipe": "sqr 311>152/175 + N3370/140"
+      },
+      "a": {
+        "action": G.L('text.b947321e87'),
+        "label": G.L('text.237a4713b1'),
+        "recipe": "tri 463>695/180"
+      },
+      "b": {
+        "action": G.L('text.3476f16589'),
+        "label": G.L('text.ca20728d35'),
+        "recipe": "saw 248>68/280 + N1810/240"
+      },
+      "phase2": {
+        "action": G.L('text.c27becc30d'),
+        "label": G.L('text.8dfa30e024'),
+        "recipe": "sin 578>289/220 + @140 sin 289>578/250"
       }
     }
   },

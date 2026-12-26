@@ -31,10 +31,10 @@ export async function challenge(batch) {
         if(d) {
           // Encounter plans use the canvas instead of a HUD caption.
           // Running east through the landing can force a formation reset.
-          const first=({223:'ranks',216:'record',219:'lunge',226:'breaker'})[dex]
+          const first=({223:'ranks',216:'record',219:'lunge',226:'breaker',215:'pall',224:'foam',225:'names'})[dex]
           if(first) for(let j=0;j<240 && d.stage.name!==first;j++) g.frameStep(1/60,[0,0])
           const c=$('#field').getContext('2d'),text=c.fillText,rect=c.roundRect
-          const labels=[],lanes=[]
+          const labels=[],lanes=[],radii=[],arc=c.arc
           const visible=(x,y,half)=>{
             const q=new DOMPoint(x,y).matrixTransform(c.getTransform())
             return q.x>=half && q.x<c.canvas.width-half && q.y>0 && q.y<c.canvas.height
@@ -47,12 +47,19 @@ export async function challenge(batch) {
             if(w>300 && visible(x+w/2,y+h/2,0)) lanes.push(h)
             return rect.call(c,x,y,w,h,...args)
           }
-          try {g.draw()} finally {c.fillText=text;c.roundRect=rect}
+          c.arc=function(x,y,r,...args) {
+            if(visible(x,y,0)) radii.push(r)
+            return arc.call(c,x,y,r,...args)
+          }
+          try {g.draw()} finally {c.fillText=text;c.roundRect=rect;c.arc=arc}
           const valid=dex===223 ? lanes.includes(90)&&lanes.filter(h=>h===38).length===2 :
             dex===220 ? ['REVERSE',1,2,3].every(t=>labels.includes(t)) :
             dex===216 ? d.stage.name==='record' && d.path.length>0 :
             dex===219 ? d.stage.name==='lunge' && lanes.filter(h=>h===44).length===2 :
             dex===226 ? d.stage.name==='breaker' && lanes.includes(360) :
+            dex===215 ? d.stage.name==='pall' && radii.includes(38) :
+            dex===224 ? d.stage.name==='foam' && radii.includes(218)&&radii.includes(32) :
+            dex===225 ? d.stage.name==='names' && radii.includes(210)&&radii.includes(15) :
             dex===227 && labels.includes('GO')
           if($('.boss-cue').textContent || !valid) throw Error('canvas cue '+dex+' '+d.stage.name+' '+labels+' '+lanes)
         } else {

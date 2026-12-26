@@ -42,7 +42,8 @@ G.Encounters=(()=>{
   }
   function holdCrowd(d) {
     for(const e of G.EnemyMgr.list) {
-      if(e.dead||e.boss||e.fixture||e.recruit||e.standard||e.grave) continue
+      if(e.dead||e.boss) continue
+      if(!d.plan.holdOnWarning&&(e.fixture||e.recruit||e.standard||e.grave)) continue
       if(dist(e,d.anchor)<d.radius+44) Object.assign(e,at(d.anchor,angle(d.anchor,e),d.radius+45))
       e.yielding=d.id
       e.intent=e.rush=e.wind=null
@@ -74,7 +75,9 @@ G.Encounters=(()=>{
     st.formation=null
     st.enemyFields.length=0
     p.snag=null
-    if(!d.plan.wipe||d.owner) holdCrowd(d)
+    // A selective wipe snapshots its victims before the warning. Keep
+    // everyone else out of play until release, including during the inhale.
+    if(!d.plan.wipe||d.plan.holdOnWarning||d.owner) holdCrowd(d)
     G.Combat.clearHostile()
   }
   function release(d) {

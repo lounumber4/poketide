@@ -22,7 +22,7 @@ function scenarios() {
   }
   try {
     // Keep the legacy three-second crater scenarios on their original clock.
-    const shoals=[24,30,216,219,226]
+    const shoals=[24,30,37,43,216,219,226]
     for(const id of shoals) G.Encounters.disabled.add(id)
     let p=start()
     p.moves=[G.Moves.instance('rimewake')]

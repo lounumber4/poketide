@@ -8,6 +8,13 @@ import {challenge} from './boss-sandbox.mjs'
 const {G,start}=harness()
 const {BossCombat:C,BossItems:B,EnemyMgr:M,Spawner:S}=G
 const dt=1/60,ids=[224,225,226,227]
+// These two overlap fixtures exercise the legacy three-mark preemption
+// path. The browser challenge below uses the live M5 plans.
+function crater(id,p,st) {
+  G.Encounters.disabled.add(id)
+  try {return C.warn(G.getCreature(id),2,p,st.time)}
+  finally {G.Encounters.disabled.delete(id)}
+}
 const close=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' vs '+b)
 const active=()=>M.list.filter(e=>!e.dead && !e.retired)
 const oozes=()=>active().filter(e=>e.recruit==='oozes')
@@ -125,7 +132,7 @@ function fight(id) {
   for(const o of [b,...others]) C.cast(o,p)
   step(170)
   assert.equal(active().flatMap(o=>o.pools||[]).length,2)
-  st.landing=C.warn(G.getCreature(225),2,p,st.time)
+  st.landing=crater(225,p,st)
   limits(st);st.landing=null
   for(const o of [b,...others]) o.pools=[]
   for(const o of [b,...others]) {o.index=1;C.cast(o,p)}
@@ -360,7 +367,7 @@ console.log('PASS Yseldra | idle, raw steering, right-angle appeal, locked headi
     assert(!o.marks.length)
   }
   assert.equal(C.zones(),3)
-  st.landing=C.warn(G.getCreature(224),2,p,st.time)
+  st.landing=crater(224,p,st)
   assert.equal(C.zones(),3)
   step(30)
   st.landing=null
