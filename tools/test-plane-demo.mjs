@@ -4,13 +4,13 @@ import {readFileSync} from 'node:fs'
 import {browser} from './browser.mjs'
 import {harness} from './m4-harness.mjs'
 
-const release='6c06f141bb200bc354ce19d59bb4ac7c30bc44cb'
+const release='893971e27c787e12d1f4e0b260e96aee91c75317'
 const protectedPaths=['README.md','LICENSE','NOTICE','CREDITS.md','THIRD_PARTY','assets/fonts']
 const git=(...args)=>execFileSync('git',['--no-optional-locks',...args],{windowsHide:true,maxBuffer:16*1024**2})
 const files=git('ls-tree','-r','--name-only','-z',release,'--',...protectedPaths).toString().split('\0').filter(Boolean)
 assert.equal(files.length,43)
 for(const path of files) assert(git('show',release+':'+path).equals(readFileSync(path)),path)
-console.log('PASS 43/43 protected files byte-identical to ManaTide 4.3')
+console.log('PASS 43/43 protected files byte-identical to ManaTide 4.3.1 ('+release.slice(0,8)+')')
 
 const storage=new Map()
 Object.defineProperty(globalThis,'localStorage',{value:{
@@ -127,14 +127,19 @@ for(const c of G.STARTERS) for(const plane of Regions.ALL) {
       if((st.plains?.paths||st.peaks?.vents||st.shoals?.lanes||st.fen?.vents||st.forest?.marks).length)
         observed.add('outer')
     }
-    if(id==='wild' && G.Realm.isWilderness(G.Chests.depthLevel(p.x)) && G.Chests.active.some(ch=>ch.sealed))
-      observed.add('cross')
+    if(id==='wild') {
+      const center=p.x+st.panX,chest=G.Chests.active.at(-1),boss=G.EnemyMgr.list[0]
+      // The narrowest demo viewport spans 380 world units.
+      assert(boss.x-boss.bodyH/2>=center-190 && chest.x+40<=center+190,'Depth framing')
+      if(G.Realm.isWilderness(G.Chests.depthLevel(p.x)) && chest.sealed) observed.add('cross')
+    }
   }
   function expect(...events) {
     for(const event of events) assert(observed.has(event),c.slug+' / '+plane.id+' missing '+event)
   }
-  for(const id of ids) {
+  for(const [index,id] of ids.entries()) {
     assert.equal(d.beat.id,id)
+    assert.equal(d.section.id,index<5?'abilities':'plane')
     if(['attack','upgrade','evolve'].includes(id)) {
       const p=game.player,initial=[...G.EnemyMgr.list]
       assert.equal(!!p.signature.evolved,id==='evolve')
@@ -154,6 +159,8 @@ for(const c of G.STARTERS) for(const plane of Regions.ALL) {
       if(id==='upgrade' && c.slug==='kaelis') expect('spin')
       if(id==='upgrade' && c.slug==='vhalrik') expect('souls')
     } else if(id==='move' || id==='ult') {
+      for(let i=0;i<900;i++) tick(id)
+      assert(d.waiting && !d.fired)
       for(let attempt=0;attempt<2;attempt++) {
         observed.clear()
         assert(d.waiting)
@@ -180,21 +187,25 @@ for(const c of G.STARTERS) for(const plane of Regions.ALL) {
         } else if(id==='outer') expect('outer','foe')
         else expect('cross')
       }
+      for(let i=0;i<180;i++) tick(id)
     }
+    assert.equal(d.confirmed.size,index)
     d.next()
+    assert(d.confirmed.has(index))
   }
   assert(d.done)
   assert.deepEqual(DB.save,before)
   assert.equal(syncs,writes)
   clean(c.dex,plane)
 }
-console.log('PASS 25 combinations | 15s on each attack, Tier 3 and evolution, continuous hits and respawns, bounded pools')
-console.log('PASS no auto-advance | movement and ult twice, three plane loops, full HP, zero save or sync changes')
+console.log('PASS 25 combinations | 15s on every beat, 0 auto-advances, continuous hits and respawns, bounded pools')
+console.log('PASS confirmations | movement and ult twice, three plane loops, full HP, zero save or sync changes')
 
 // Exercise the real picker, button handlers, keyboard and run launch in a
 // signed-in browser. Keep the first-frame checks in one JS task, before RAF.
 function fixture(ids) {
   const $=s=>document.querySelector(s)
+  const all=s=>[...document.querySelectorAll(s)]
   const check=(ok,msg)=>{if(!ok) throw Error(msg+' at '+innerWidth+'×'+innerHeight)}
   const {Game:game,UI,DB}=G
   for(const plane of G.Regions.ALL) DB.save.bestDepthByPlane[plane.id]=20
@@ -223,27 +234,64 @@ function fixture(ids) {
     cleanRun()
   }
   function matrix(hero) {
+    const {slug}=G.STARTERS[hero]
+    const movement=slug==='rhogar'?'Dash':slug==='ilyrien'?'Blink':'Move'
+    const labels=['Attack','Tier 3','Evolution',movement,'Ultimate','Terrain','Outer','Depth']
     for(let plane=0;plane<5;plane++) {
       open(hero,plane)
       const before=JSON.stringify(DB.save)
-      const steps=[...document.querySelectorAll('.demo-steps button')]
-      check(steps.length===ids.length && !$('.demo progress'),'step controls')
+      const tabs=all('.demo-sections button')
+      check(tabs.length===2 && tabs[0].textContent.includes('Champion Abilities') &&
+        tabs[1].textContent.includes('Plane Mechanics') && !$('.demo progress'),'section controls')
+      const tabWidth=tabs[0].getBoundingClientRect().width
+      const confirmed=new Set()
       function selected(id) {
-        check(game.st.demo?.beat.id===id && $('[aria-current=step]')?.dataset.step===id,'select '+id)
-        check(!$('#demo-next').disabled,'Next always available')
-        for(const b of document.querySelectorAll('.demo button:not([hidden])')) {
+        const kit=ids.indexOf(id)<5,offset=kit?0:5
+        const steps=all('.demo-steps button')
+        check(tabs[0].ariaPressed===String(kit) && tabs[1].ariaPressed===String(!kit),'active section '+id)
+        check(tabs[0].getBoundingClientRect().width===tabWidth,'tabs moved on '+id)
+        check(steps.length===(kit?5:3) && steps.every((b,i)=>b.dataset.step===ids[offset+i] &&
+          b.textContent===labels[offset+i] && b.classList.contains('confirmed')===confirmed.has(b.dataset.step)),
+          'labels and confirmations on '+id)
+        const active=all('.demo-steps [aria-current=step]')
+        check(game.st.demo?.beat.id===id && active.length===1 && active[0].dataset.step===id,'select '+id)
+        const next=$('#demo-next')
+        const label=id==='ult'?'Plane Mechanics':id==='wild'?'Start Run':kit?'Next Ability':'Next Mechanic'
+        check(!next.disabled && next.textContent===label,'advance from '+id)
+        for(const row of [tabs,steps]) {
+          const boxes=row.map(b=>b.getBoundingClientRect())
+          check(boxes.every((r,i)=>r.top===boxes[0].top && (!i || boxes[i-1].right<=r.left)),
+            'single row without overlap on '+id)
+        }
+        const bar=$('.demo-bar').getBoundingClientRect(),card=$('.demo-card').getBoundingClientRect()
+        check(card.top-bar.bottom>=Math.min(140,innerHeight*.35),'battlefield covered on '+id)
+        for(const b of all('.demo button:not([hidden])')) {
           const r=b.getBoundingClientRect()
           check(r.left>=0 && r.top>=0 && r.right<=innerWidth && r.bottom<=innerHeight &&
-            r.width>=44 && r.height>=36 && b.scrollWidth<=b.clientWidth+1 &&
+            r.width>=44 && r.height>=36 && b.scrollWidth<=b.clientWidth+1 && b.scrollHeight<=b.clientHeight+1 &&
             b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)),id+' control '+b.textContent)
         }
       }
-      for(const i of [1,2,3,4,5,6,7,0]) {
-        steps[i].click()
-        selected(ids[i])
+      // Browsing either section preserves its place but never confirms a step.
+      function jump(button,id) {
+        button.click()
+        selected(id)
       }
+      selected('attack')
+      for(const id of ids.slice(1,5)) jump($('[data-step='+id+']'),id)
+      jump(tabs[1],'terrain')
+      jump($('[data-step=outer]'),'outer')
+      jump($('[data-step=wild]'),'wild')
+      jump(tabs[0],'ult')
+      jump(tabs[1],'wild')
+      jump(tabs[0],'ult')
+      jump($('[data-step=attack]'),'attack')
       for(const id of ids) {
         selected(id)
+        if(id==='terrain') {
+          jump(tabs[0],'ult')
+          jump(tabs[1],'terrain')
+        }
         if(id==='move' || id==='ult') {
           for(let attempt=0;attempt<2;attempt++) {
             $('#demo-fire').click()
@@ -253,11 +301,9 @@ function fixture(ids) {
             selected(id)
           }
         }
-        if(id==='wild') {
-          check($('#demo-next').textContent==='Start Run','final label')
-          check(JSON.stringify(DB.save)===before,'demo changed the save')
-        }
+        if(id==='wild') check(JSON.stringify(DB.save)===before,'demo changed the save')
         $('#demo-next').click()
+        confirmed.add(id)
       }
       cleanRun()
     }
@@ -266,7 +312,7 @@ function fixture(ids) {
 }
 await browser(async({evaluate:ev,send,api,wait})=>{
   await ev('window.demoTest=('+fixture+')('+JSON.stringify(ids)+');document.fonts.ready.then(()=>true)')
-  for(const [width,height] of [[1280,800],[390,844],[844,390]]) {
+  for(const [width,height] of [[1280,800],[390,844],[375,667],[844,390]]) {
     const mobile=width<1000
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile})
     await send('Emulation.setTouchEmulationEnabled',{enabled:mobile})
@@ -288,9 +334,13 @@ await browser(async({evaluate:ev,send,api,wait})=>{
       } else for(const type of ['mousePressed','mouseReleased'])
         await send('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
     }
-    await wait(mobile?900:11000)
+    await wait(mobile?900:15000)
     assert(await ev('G.Game.st.demo.beat.id==="attack" && G.Game.player.dmgDealt>0'))
     await press('[data-step=evolve]')
+    assert.equal(await ev('G.Game.st.demo.beat.id'),'evolve')
+    await press('button[data-section=plane]')
+    assert.equal(await ev('G.Game.st.demo.beat.id'),'terrain')
+    await press('button[data-section=abilities]')
     assert.equal(await ev('G.Game.st.demo.beat.id'),'evolve')
     await press('[data-step=attack]')
     assert.equal(await ev('G.Game.st.demo.beat.id'),'attack')
@@ -312,10 +362,15 @@ await browser(async({evaluate:ev,send,api,wait})=>{
       if(code==='KeyF') assert(await ev('G.Game.st.demo.fired'))
     }
     assert.equal(await ev('G.Game.st.demo.beat.id'),'terrain')
-    await wait(900)
+    await wait(mobile?900:15000)
+    assert.equal(await ev('G.Game.st.demo.beat.id'),'terrain')
+    await press('#demo-next')
+    assert.equal(await ev('G.Game.st.demo.beat.id'),'outer')
+    await press('#demo-next')
+    assert.equal(await ev('G.Game.st.demo.beat.id'),'wild')
     assert.deepEqual(api.calls.slice(start).filter(c=>c.method!=='GET'),[])
     await press('#demo-skip')
     assert(await ev('G.UI.screen==="run" && G.Game.player.hp===G.Game.player.maxHp'))
-    console.log('PASS',width+'x'+height,'| 25 combos, clickable steps, revisit, Next, Start Run, frame-one Skip/Esc, 0 demo API writes')
+    console.log('PASS',width+'x'+height,'| 25 combos, single rows of 5 / 3, tabs, confirmations, full-HP Start Run, frame-one Skip/Esc, 0 demo API writes')
   }
 })

@@ -192,6 +192,8 @@ G.PlaneDemo=(()=>{
   function wilderness(p,st) {
     const boundary=G.Realm.threshold*G.Chests.levelSize
     p.x=boundary-62
+    // Frame the wider boss on the left and the smaller chest on the right.
+    st.panX=boundary-12-p.x
     G.World.openArena({x:boundary,y:0,r:150})
     const x=boundary+94
     G.Chests.active.push({x,y:28,dist:Math.hypot(x,28),sealed:true,tier:G.Chests.zoneForDistance(x)})
@@ -221,29 +223,39 @@ G.PlaneDemo=(()=>{
         {title:'Blink',text:'Move near a foe to blink in your travel direction every 5s.',action:'Blink',key:'D'}:
         {title:'Dodge',text:'Step out of the circle. Standing still draws more hazards.',action:'Move',key:'D'}
       const depth=G.Enemies.RINGS[2].from
-      this.beats=[
+      const abilities=[
         {id:'attack',step:'Attack',label:'Auto attack',title:m.name,text:kit.attack,hint:kit.trait},
         {id:'upgrade',label:'Tier 3',title:kit.upgrade,text:kit.effect,hint:m.name+'  ·  Tier 3'},
-        {id:'evolve',label:'Evolution',title:m.evolution.name,text:kit.evolution,
+        {id:'evolve',headroom:224,label:'Evolution',title:m.evolution.name,text:kit.evolution,
           hint:'Tier 3 + '+c.relics[0].name+' · Boss chest 2+'},
         {id:'move',resetAfter:1.1,step:move.action,label:'Movement',...move},
-        {id:'ult',resetAfter:1.45,label:'Ultimate',title:c.ultimate.name,text:c.ultimate.desc,action:'Ultimate',key:'F'},
+        {id:'ult',resetAfter:1.45,label:'Ultimate',title:c.ultimate.name,text:c.ultimate.desc,action:'Ultimate',key:'F'}
+      ]
+      const mechanics=[
         {id:'terrain',resetAfter:3.85,label:'Terrain',title:route.terrain,text:route.tip,hint:plane.blessing.name+' · '+plane.blessing.desc},
         {id:'outer',resetAfter:3.5,step:'Outer',label:'Depth Lv. '+depth,title:G.getCreature(route.foe).name,text:route.warning,
           hint:'Move outward for tougher foes and richer rewards.'},
-        {id:'wild',resetAfter:3.8,step:'Depth',label:'Depth & rewards',title:'Wilderness · '+G.Realm.label,
+        {id:'wild',resetAfter:3.8,headroom:196,step:'Depth',label:'Depth & rewards',title:'Wilderness · '+G.Realm.label,
           text:'Spend Soul Orbs at chests. Stop to solve sealed ones. Bosses drop free chests.'}
       ]
+      this.beats=[...abilities,...mechanics]
+      this.sections=[
+        {id:'abilities',label:'Champion Abilities',start:0,end:abilities.length},
+        {id:'plane',label:'Plane Mechanics',start:abilities.length,end:this.beats.length}
+      ]
+      this.confirmed=new Set()
       this.select(0)
     }
     get beat(){return this.beats[this.index]}
+    get section(){return this.sections.find(s=>this.index<s.end)}
     viewport() {
-      // Center the actors in the space left by the two control panels.
+      // Allow extra height for the boss and stacked evolution callouts.
       const {top,bottom}=this.stage||{top:0,bottom:innerHeight}
+      const above=this.beat.headroom??166,below=114
       const scale=Math.min(innerWidth/380,innerHeight/410,Math.max(innerWidth/690,innerHeight/680),
-        Math.max(.55,(bottom-top)/210))
+        Math.max(.5,(bottom-top)/(above+below)))
       const w=Math.round(innerWidth/scale),h=Math.round(innerHeight/scale)
-      return {w,h,panY:(innerHeight-top-bottom)/(2*scale)-22}
+      return {w,h,panY:(innerHeight-top-bottom)/(2*scale)+(below-above)/2}
     }
     finish() {
       if(this.done || G.Game.st.demo!==this) return
@@ -255,12 +267,16 @@ G.PlaneDemo=(()=>{
       this.launch()
     }
     next() {
+      if(this.done) return
+      this.confirmed.add(this.index)
       if(this.index===this.beats.length-1) return this.finish()
       this.select(this.index+1)
     }
     select(index) {
       if(this.done || !this.beats[index] || this.index===index) return
       this.index=index
+      // Browsing remembers a position in each section without confirming it.
+      this.section.current=index
       this.fired=false
       this.restart()
     }
@@ -312,7 +328,10 @@ G.PlaneDemo=(()=>{
       if(id==='terrain') axis=walk(p,this.plane.id,t)
       if(id==='move' && !this.dash && t<(p.signature.kind==='channel'?.12:.59)) axis=this.direction
       if(id==='wild' && p.x<G.Realm.threshold*G.Chests.levelSize+10) axis=[.46,0]
+      const previousX=p.x
       p.update(dt,axis)
+      // Keep the Depth camera fixed while the champion crosses the boundary.
+      if(id==='wild') st.panX+=previousX-p.x
       if(id==='terrain') {
         G.Environment.update(dt,p,st,axis)
         if(st.plane.id==='plains' || st.plane.id==='bog') G.Hazards.update(dt,p,st)

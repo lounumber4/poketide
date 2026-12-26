@@ -1,24 +1,34 @@
 G.DemoUI=({element,button,icon,main})=>{
-  let demo,card,art,caption,title,description,reading,action,next,steps,number,status,observer
+  let demo,card,art,caption,title,description,reading,action,next,tabs,selector,steps,status,observer
   function mount(session) {
     demo=session
     main.replaceChildren()
     main.className='demo'
     const bar=element('div',main,null,'demo-bar')
-    const track=element('div',bar,null,'demo-track')
-    const name=element('strong',track,'Plane & Kit Demo')
-    icon(name,'best')
-    number=element('b',track)
-    status=element('span',track,null,'demo-status')
+    const sections=element('div',bar,null,'demo-sections')
+    sections.setAttribute('role','group')
+    sections.setAttribute('aria-label','Plane & Kit Demo')
+    tabs=demo.sections.map((section,i)=>{
+      const tab=button(sections,null,()=>advance(section.current??section.start))
+      tab.dataset.section=section.id
+      tab.setAttribute('aria-controls','demo-steps')
+      element('b',tab,i+1)
+      tab.append(section.label)
+      return tab
+    })
+    status=element('span',bar,null,'demo-status')
     const skipButton=button(bar,'Skip Demo',skip,'demo-skip')
     skipButton.setAttribute('aria-keyshortcuts','Escape')
     element('kbd',skipButton,'Esc')
 
-    const selector=element('div',bar,null,'demo-steps')
+    selector=element('div',bar,null,'demo-steps')
+    selector.id='demo-steps'
     selector.setAttribute('role','group')
-    selector.setAttribute('aria-label','Demo steps')
+    const icons={attack:demo.hero.signature.kind,upgrade:'up',evolve:'summon',move:'dash',
+      ult:'nova',terrain:'trail',outer:'skull',wild:'relic'}
     steps=demo.beats.map((beat,i)=>{
       const b=button(selector,beat.step||beat.label,()=>advance(i))
+      icon(b,icons[beat.id])
       b.dataset.step=beat.id
       b.title=beat.title
       return b
@@ -39,7 +49,7 @@ G.DemoUI=({element,button,icon,main})=>{
     next.setAttribute('aria-keyshortcuts','N')
     // A fast steering swipe can suppress the browser's next synthetic
     // click. Accept a release on the same button and prevent a second click.
-    for(const b of [skipButton,...steps,action,next]) b.addEventListener('touchend',e=>{
+    for(const b of [skipButton,...tabs,...steps,action,next]) b.addEventListener('touchend',e=>{
       if(!e.cancelable || e.changedTouches.length!==1) return
       const {clientX,clientY}=e.changedTouches[0]
       e.preventDefault()
@@ -55,16 +65,25 @@ G.DemoUI=({element,button,icon,main})=>{
     G.Game.draw()
   }
   function show() {
-    const {beat,index,beats,hero,plane}=demo
-    const kit=index<beats.findIndex(b=>b.id==='terrain')
+    const {beat,index,beats,hero,plane,section,confirmed}=demo
+    const kit=section.id==='abilities'
     const last=index===beats.length-1
     main.dataset.beat=beat.id
-    number.textContent=(index+1)+' / '+beats.length
-    steps.forEach((b,i)=>b.setAttribute('aria-current',i===index?'step':'false'))
-    status.textContent=beat.action?'Repeat anytime':last?'Looping until Start Run':'Looping until Next'
+    if(selector.dataset.section!==section.id) {
+      selector.dataset.section=section.id
+      selector.setAttribute('aria-label',section.label)
+      selector.replaceChildren(...steps.slice(section.start,section.end))
+      tabs.forEach(tab=>tab.setAttribute('aria-pressed',tab.dataset.section===section.id))
+    }
+    steps.forEach((b,i)=>{
+      b.setAttribute('aria-current',i===index?'step':'false')
+      b.classList.toggle('confirmed',confirmed.has(i))
+      b.setAttribute('aria-label',b.textContent+(confirmed.has(i)?', confirmed':''))
+    })
+    status.textContent=beat.action?'Repeat anytime':last?'Looping until Start':'Looping until Next'
     card.style.setProperty('--accent',G.U.TYPE_COLOR[(kit?hero.colors[0]:plane.color).toLowerCase()])
     art.src=kit?G.Sprites.portraitSrc(hero.dex):'assets/regions/'+plane.id+'.png'
-    caption.textContent=(kit?'I · '+hero.name:'II · '+plane.name)+'  /  '+beat.label
+    caption.textContent=(kit?hero.name:plane.name)+'  /  '+beat.label
     title.textContent=beat.title
     description.textContent=beat.text
     action.hidden=!beat.action
@@ -73,7 +92,9 @@ G.DemoUI=({element,button,icon,main})=>{
       element('kbd',action,beat.key)
       action.setAttribute('aria-keyshortcuts',beat.key)
     }
-    next.textContent=last?'Start Run':kit && beat.id!=='ult'?'Next Ability':'Next'
+    if(last) next.textContent='Start Run'
+    else if(index===section.end-1) next.textContent=demo.sections[1].label
+    else next.textContent=kit?'Next Ability':'Next Mechanic'
     update()
   }
   function update() {
