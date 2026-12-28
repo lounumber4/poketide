@@ -16,8 +16,20 @@ for(const [hero,champion] of G.STARTERS.entries()) {
   assert.deepEqual(positions(empty)[0],['Signature','T1','T2','A','B','T3','Evo'])
   const pool=Moves.poolFor(p.creature).filter(d=>!d.tiers)
   const lane=name=>pool.filter(d=>Moves.slot(d)===name)
-  for(const name of Moves.slots)
-    assert.equal(empty.find(t=>t.name===name).cells.length,lane(name).length+5)
+  for(const name of Moves.slots) {
+    const slots=empty.find(t=>t.name===name).cells
+    assert.equal(slots.length,lane(name).length+5)
+    for(const [i,d] of lane(name).entries()) {
+      assert.equal(slots[i].detail.name,d.name)
+      assert.equal(slots[i].detail.effect,d.desc)
+      for(const [rank,step] of d.ladder.entries()) assert.equal(slots.at(-5+rank).detail.options[i][1],step.t)
+      assert(slots.at(-1).detail.options[i][0].includes(d.ascended.name))
+    }
+  }
+  for(const c of cells(empty).filter(c=>!c.owned)) {
+    assert(c.detail.name && c.detail.unlock && (c.detail.effect || c.detail.options.length))
+    assert(!c.row && !c.detail.apply)
+  }
   assert.equal(empty.at(-1).cells.length,6)
   const expected=positions(empty)
   function check(offers) {
@@ -41,6 +53,10 @@ for(const [hero,champion] of G.STARTERS.entries()) {
   const skills=tree=>tree.find(t=>t.name===name).cells
   assert.equal(skills(check([first]))[index].row,first)
   first.apply()
+  const future=skills(check([])).slice(-5)
+  assert.equal(future[0].detail.effect,Moves.BY_ID[first.id].ladder[0].t)
+  assert.equal(future.at(-1).detail.name,Moves.BY_ID[first.id].ascended.name)
+  assert.match(future.at(-1).detail.unlock,/rank 5/)
   for(let rank=2;rank<=6;rank++) {
     p.levelUp()
     const offers=LevelUp.offer(p)
@@ -89,12 +105,12 @@ for(const [hero,champion] of G.STARTERS.entries()) {
 }
 
 // Use the production modal and catalog. Keep the same support skill through
-// three real draws so a mystery becomes an offer, then a check, in place.
+// three real draws so a locked rank becomes an offer, then a check, in place.
 async function checkBoard() {
   const {Game:game,UI,LevelUp}=G
   const all=q=>[...document.querySelectorAll(q)]
   const one=q=>document.querySelector(q)
-  const phone=innerWidth<=768
+  const phone=innerWidth<=900
   G.DB.replace({onboardingSeen:true,settings:{sound:false,sfxVolume:0,musicVolume:0}})
   await document.fonts.ready
   for(const hero of G.STARTERS) {
@@ -132,16 +148,21 @@ async function checkBoard() {
       geometry()
       const tiles=rows.map((_,i)=>one('.choice[aria-keyshortcuts="'+(i+1)+'"]'))
       const next=tiles[rows.findIndex(r=>r.id===skill)]
-      const locked=one('button.tree-slot')
-      check(locked.disabled,'unavailable tile enabled')
+      if(phone) check(one('.selected strong').textContent===rows[0].title,'initial preview')
+      else check(!one('.offer-detail'),'persistent detail')
+      const locked=one('.tree-node.locked')
+      check(locked.getAttribute('aria-disabled')==='true' && !locked.hasAttribute('aria-keyshortcuts'),'unavailable tile enabled')
+      if(!phone) locked.focus()
       locked.click()
-      one('.taken summary').click()
-      check(one('.taken[open]') && UI.screen==='levelup','inspection')
+      check(one('.offer-detail.locked .offer-unlock') && !one('.offer-pick') && UI.screen==='levelup','locked inspection')
+      const owned=one('.tree-node.taken')
+      if(phone) owned.click()
+      else owned.focus()
+      check(one('.offer-detail.taken .offer-effect') && !one('.offer-pick') && UI.screen==='levelup','owned inspection')
       geometry()
-      one('.taken[open] summary').click()
+      owned.blur()
       if(phone) {
         const title=()=>one('.selected strong').textContent
-        check(title()===rows[0].title,'initial preview')
         for(const [i,tile] of tiles.entries()) {
           tile.click()
           tile.click()
@@ -159,6 +180,7 @@ async function checkBoard() {
 }
 
 await browser(async({send,evaluate,api})=>{
+  await send('Emulation.setFocusEmulationEnabled',{enabled:true})
   for(const [width,height] of [[1280,800],[390,844],[360,740],[375,667]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<768})
     await evaluate('('+checkBoard+')()')

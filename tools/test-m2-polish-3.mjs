@@ -237,11 +237,19 @@ function fixture() {
           finally {Math.random=random}
         }
         UI.level(choices)
-        const locked=[...document.querySelectorAll('.upgrade-tree .mystery')]
-        check(locked.length && locked.every(el=>el.innerHTML==='?' && el.attributes.length===1),'mystery nodes')
-        const html=$('main').outerHTML
-        check(!html.includes(m.def.evolution.name),'evolution spoiler')
-        if(lv<6) check(!html.includes(m.def.tiers[2].desc),'T3 spoiler')
+        const locked=[...document.querySelectorAll('.upgrade-tree .tree-node.locked')]
+        check(locked.length && locked.every(el=>el.ariaDisabled==='true' && !el.ariaKeyShortcuts),'locked nodes')
+        check(!$('.offer-detail'),'idle tooltip')
+        const evo=$('[aria-label=Signature] .tree-slot:last-child .locked')
+        evo.focus()
+        check($('.offer-detail.locked strong').textContent===m.def.evolution.name && !$('.offer-pick'),'evolution preview')
+        if(lv<6) {
+          const tier=$('[aria-label=Signature] [data-slot="5"] .locked')
+          tier.focus()
+          tier.click()
+          check($('.offer-effect').textContent===m.def.tiers[2].desc &&
+            $('.offer-unlock').textContent.includes('champion Lv 5') && UI.screen==='levelup','T3 preview')
+        }
         const linked=[...document.querySelectorAll('.upgrade-tree kbd')].flatMap(el=>el.innerText.split(' / '))
         check(choices.every((_,j)=>linked.includes(String(j+1))),'tree links')
         $('.choice').click()
@@ -355,6 +363,7 @@ function fixture() {
 }
 
 await browser(async({send,evaluate:ev,wait})=>{
+  await send('Emulation.setFocusEmulationEnabled',{enabled:true})
   const size=(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<=580})
   async function capture(name) {
     await wait(150)

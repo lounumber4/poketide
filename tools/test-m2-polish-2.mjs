@@ -28,6 +28,12 @@ function fixture() {
     EnemyMgr.list.push(e)
     return e
   }
+  // A staged encounter clears the hazards this legacy warning fixture measures.
+  function landing() {
+    G.Encounters.disabled.add(10)
+    try {return G.BossCombat.warn(G.getCreature(10),0,p,st.time)}
+    finally {G.Encounters.disabled.delete(10)}
+  }
   function hazards() {
     const c=document.createElement('canvas').getContext('2d')
     let arcs=[],blits=0
@@ -63,7 +69,7 @@ function fixture() {
     h.draw(c)
     check(arcs.includes(62) && arcs.includes(56),'zoner warning')
     arcs=[]
-    const site=G.BossCombat.warn(G.getCreature(10),0,p,st.time)
+    const site=landing()
     G.BossCombat.warning(c,site,st.time,p)
     check(arcs.includes(site.r) && arcs.includes(site.r-8),'boss countdown')
     arcs=[]
@@ -189,7 +195,7 @@ function fixture() {
     h.update(0,p,st)
     h.zone(p,-120,80,60,10)
     Combat.danger(60,35,55,5)
-    st.landing=G.BossCombat.warn(G.getCreature(10),0,p,st.time)
+    st.landing=landing()
     FX.damage(p,9)
     const c=$('#field').getContext('2d')
     const alpha={},undo=[]
@@ -309,27 +315,27 @@ function fixture() {
     const tree=$('.upgrade-tree')
     check(tree.querySelector('.tree-root') && tree.querySelectorAll('.tree-track').length>=6 &&
       tree.querySelectorAll('.active .tree-node.choice').length===choices.length,'missing paths')
-    const mystery=[...tree.querySelectorAll('.mystery')]
-    check(tree.querySelector('.taken.tree-node') && mystery.length>0,'missing owned or locked nodes')
-    check(mystery.every(el=>el.innerHTML==='?' && el.attributes.length===1 && el.className==='tree-node mystery'),'leak in mystery')
+    const locked=[...tree.querySelectorAll('.tree-node.locked')]
+    check(tree.querySelector('.taken.tree-node') && locked.length>0,'missing owned or locked nodes')
+    check(locked.every(el=>el.ariaDisabled==='true' && !el.ariaKeyShortcuts),'selectable locked tile')
     const links=[...tree.querySelectorAll('.tree-node kbd')].flatMap(k=>k.textContent.split(' / '))
     check(choices.every((_,i)=>links.includes(String(i+1))),'unlinked offers '+links)
-    const future=[m.def.evolution,...m.def.branches.filter(b=>b!==m.branch && !choices.some(c=>c.branch===b)),
-      ...p.creature.relics.filter(r=>!p.stacks(r.id) && !choices.some(c=>c.item?.id===r.id))]
-    for(const def of G.Spells) {
-      const a=p.moves.find(x=>x.id===def.id)
-      if(!a && !choices.some(c=>c.id===def.id)) future.push(def)
-      if(!a?.ascended && !choices.some(c=>c.title===def.ascended.name)) future.push(def.ascended)
-    }
-    const html=$('main').outerHTML
-    for(const name of future.flatMap(a=>[a.name,a.desc,a.t]).filter(Boolean))
-      check(!html.includes(name),'spoiler '+name)
-    for(let i=m.lvl;i<3;i++) if(!choices.some(c=>c.after===m.def.tiers[i].desc))
-      check(!html.includes(m.def.tiers[i].desc),'future tier')
+    const phone=innerWidth<=900
+    check(!tree.innerText.includes(m.def.evolution.name),'future details visible before inspection')
+    const evo=tree.querySelector('[aria-label=Signature] .tree-slot:last-child .locked')
+    if(phone) evo.click()
+    else evo.focus()
+    const detail=tree.querySelector('.offer-detail.locked')
+    check(detail.querySelector('strong').textContent===m.def.evolution.name &&
+      detail.querySelector('.offer-effect').textContent===G.LevelUp.evolutionText(p) &&
+      detail.querySelector('.offer-unlock').textContent.includes(p.creature.relics[0].name),'evolution preview')
+    check(!tree.querySelector('.offer-pick') && UI.screen==='levelup' && !m.evolved,'evolution claim')
+    if(phone) tree.querySelector('.choice[aria-keyshortcuts="1"]').click()
+    else evo.blur()
     check($('main').scrollWidth<=innerWidth && $('.levelup section').scrollWidth<=$('.levelup section').clientWidth+1,'horizontal clipping')
     if(innerWidth>1000) check($('.levelup section').scrollHeight<=innerHeight,'desktop fit')
   }
-  function spoilers() {
+  function previews() {
     for(let i=0;i<5;i++) {
       start(i)
       for(let step=0;step<4;step++) {
@@ -387,10 +393,11 @@ function fixture() {
     check(t.includes(m.name+' + '+p.moves[1].name) && t.includes('21s') && t.includes('0.18s'),'shield synergy')
     $('#close-moves').click()
   }
-  return {scene,hazards,audio,routing,slider,opacity,spoilers,bounds,inspect,otherPair}
+  return {scene,hazards,audio,routing,slider,opacity,previews,bounds,inspect,otherPair}
 }
 
 await browser(async({send,evaluate:ev,wait})=>{
+  await send('Emulation.setFocusEmulationEnabled',{enabled:true})
   const setup=async()=>ev('window.polish=('+fixture+')();true')
   const until=async expr=>{
     for(let i=0;i<100;i++) {
@@ -480,13 +487,16 @@ await browser(async({send,evaluate:ev,wait})=>{
     await ev('polish.otherPair()')
     await until('G.Game.active')
     console.log('PASS '+device+' HUD, live stats, synergies, pause and dismiss')
-    await ev('polish.spoilers()')
+    await ev('polish.previews()')
     await ev("polish.scene('level')")
     await capture('levelup-tree-'+device)
-    if(phone) await tap('.choice',true)
+    if(phone) {
+      await tap('.choice[aria-keyshortcuts="1"]',true)
+      await tap('.offer-pick',true)
+    }
     else await key('1','Digit1')
     await until('G.Game.active && !!G.Game.player.signature.branch')
-    console.log('PASS '+device+' mystery nodes, all 5 champions, rerolls, numbered and touch selection')
+    console.log('PASS '+device+' locked previews, all 5 champions, rerolls, numbered and touch selection')
   }
   await ev(`history.pushState(null,'','/?dev=1');G.DevMode.checkLocation();polish.scene('hud')`)
   await ev('polish.bounds()')

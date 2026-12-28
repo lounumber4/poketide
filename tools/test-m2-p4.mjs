@@ -315,9 +315,9 @@ function fixture() {
     UI.level()
     const categories=[...document.querySelectorAll('.choice')].map(b=>b.dataset.category)
     check(categories.includes(['','SKILL','BRANCH','ULTIMATE'][stage]),'card selection')
-    if(stage!==2) check($('.offer-detail[data-category="RELIC"] .trade')?.textContent==='Pairs with Signature for Evolution','synergy')
     if(stage===2) check(!categories.includes('MILESTONE') && categories.filter(c=>c==='SKILL').length===2 &&
-      [...document.querySelectorAll('[data-category="BRANCH"] .trade')].every(b=>b.textContent.includes('Cost ')),'branch trade-offs')
+      categories.filter(c=>c==='BRANCH').length===2,'two branch offers')
+    else check(categories.includes('RELIC'),'paired relic offer')
   }
   function queued() {
     fresh(0,2)
@@ -363,9 +363,17 @@ function fit() {
   const main=document.querySelector('main')
   if(main.scrollWidth>innerWidth || main.scrollHeight>innerHeight)
     throw Error(main.className+' overflow '+main.scrollWidth+'×'+main.scrollHeight)
-  for(const b of main.querySelectorAll('.grid button,.offer-detail')) {
-    if(b.matches('.offer-detail') && innerWidth===390)
-      main.querySelector('.choice[aria-keyshortcuts="'+b.querySelector('.offer-number').textContent+'"]').click()
+  for(const tile of main.querySelectorAll('.grid button,.tree-node.choice')) {
+    let b=tile
+    if(tile.matches('.choice')) {
+      if(innerWidth===390) tile.click()
+      else tile.focus()
+      b=main.querySelector('.offer-detail')
+      if(b.dataset.category==='RELIC' && b.querySelector('.trade')?.textContent!=='Pairs with Signature for Evolution')
+        throw Error('missing synergy')
+      if(b.dataset.category==='BRANCH' && !b.querySelector('.trade')?.textContent.includes('Cost '))
+        throw Error('missing branch cost')
+    }
     if(!b.dataset.category || !b.querySelector('.before')?.textContent ||
       !b.querySelector('.after')?.textContent || !b.textContent.includes('→') || !b.offsetWidth) throw Error(b.innerText)
     for(const e of [b,...b.querySelectorAll('*')]) {
@@ -378,6 +386,7 @@ function fit() {
 }
 
 await browser(async({evaluate:ev,send,wait})=>{
+  await send('Emulation.setFocusEmulationEnabled',{enabled:true})
   const size=(width,height)=>send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600})
   async function capture(name,w=1280,h=800) {
     if(!output) return

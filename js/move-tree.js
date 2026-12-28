@@ -204,38 +204,57 @@ G.MoveTree=(()=>{
   // The catalog defines the coordinates. An offer can light an existing
   // socket, but never inserts, removes or moves one. Keep draw order for keys.
   const supportLanes=[...G.Moves.slots].sort()
+  const trainingIcons={hp:'heart',dmg:'sword',spd:'dash',atkSpd:'chain',armor:'buff',regen:'aura'}
   function layout(p,choices) {
     const m=p.signature,tracks=[]
     function track(name,mark,subtitle,note) {
       const cells=[]
       tracks.push({name,mark,subtitle,note,cells})
-      return (label,owned,row)=>cells.push({label,owned,row})
+      // Detail is descriptive only. A real draw is the sole source of a claim.
+      return (label,detail,held,row)=>cells.push({label,detail,owned:held && detail,row})
     }
-    const owned=(name,effect,count)=>({name,effect,count})
+    const notDrawn='Not offered this level.'
+    const requires=(text,ready)=>'Requires '+text+'.'+(ready?' '+notDrawn:'')
     if(m) {
       const sig=track('Signature',m.kind,m.name)
-      const tier=i=>sig('T'+i,i<=m.lvl && owned(m.def.name,m.def.tiers[i-1].desc),
-        i===m.lvl+1 && choices.find(r=>r.category==='MILESTONE'))
+      const tier=i=>sig('T'+i,{
+        name:m.def.name,rank:'Lv '+i,effect:m.def.tiers[i-1].desc,
+        stats:i>1?'+15% signature damage':null,
+        unlock:i===3?requires('Signature Lv 2 and champion Lv 5',m.lvl>=2 && p.level>=5):
+          requires('champion Lv 2',p.level>=2)
+      },i<=m.lvl,i===m.lvl+1 && choices.find(r=>r.category==='MILESTONE'))
       tier(1)
       tier(2)
-      for(const [i,b] of m.def.branches.entries())
-        sig(i?'B':'A',m.branch===b && owned(b.name,b.t),choices.find(r=>r.branch===b))
+      for(const [i,b] of m.def.branches.entries()) {
+        const label=i?'B':'A'
+        sig(label,{name:b.name,rank:'Branch '+label,mark:'branch',effect:b.desc,stats:b.t,
+          unlock:m.branch?'Already chose '+m.branch.name+'.':requires('Signature Lv 2',m.lvl>=2)},
+          m.branch===b,choices.find(r=>r.branch===b))
+      }
       tier(3)
-      sig('Evo',m.evolved && owned(m.name,G.LevelUp.evolutionText(p,true)))
+      const pair=G.Items.BY[p.creature.relics[0].id]
+      sig('Evo',{name:m.def.evolution.name,rank:'Evolution',effect:G.LevelUp.evolutionText(p),
+        stats:'+20% signature damage',
+        unlock:'Requires Signature Lv 3 and '+pair.name+' at the second boss chest or later.'},m.evolved)
 
       const items=Object.entries(p.items).map(([id,n])=>G.Items.BY[id].name+(n>1?' ×'+n:''))
       const relic=track('Relics','relic',items.length+' / 4 held',items.join(' · ')||'No relics equipped')
       for(const {id} of p.creature.relics) {
         const it=G.Items.BY[id]
-        relic(it.paired?'Pair':'II',p.stacks(id) && owned(it.name,it.desc),choices.find(r=>r.item?.id===id))
+        relic(it.paired?'Pair':'II',{name:it.name,rank:it.paired?'Paired':'Champion',effect:it.desc,
+          stats:it.paired?'Pairs with Signature for Evolution':null,
+          unlock:!G.RunItems.canAdd(p,it)?'Requires an open relic slot.':
+            it.paired?notDrawn:requires('Signature Lv 3 for a level-up offer',m.lvl===3)},
+          p.stacks(id),choices.find(r=>r.item?.id===id))
       }
       const u=p.ultimate,ult=track('Ultimate','mastery',u.name,u.desc+(u.quick?' · +50% charge':''))
-      ult('1',owned(u.name,u.desc))
-      ult('2',u.quick && owned(u.name,'+50% charge per damage dealt'),choices.find(r=>r.category==='ULTIMATE'))
+      ult('1',{name:u.name,rank:'Lv 1',effect:u.desc},true)
+      ult('2',{name:u.name,rank:'Lv 2',effect:u.desc,stats:'+50% charge per damage dealt',
+        unlock:requires('Signature Lv 3',m.lvl===3)},u.quick,choices.find(r=>r.category==='ULTIMATE'))
     }
 
-    // Multiple new skills can roll for one lane. Each has its own rank-one
-    // socket, followed by the shared ranks of the single skill learned there.
+    // Starter sockets have fixed identities. While the lane is empty, show
+    // the possible effects at each shared rank without assuming a pick.
     const pool=G.Moves.poolFor(p.creature).filter(d=>!d.tiers)
     for(const lane of m?supportLanes:[1,2,3,4]) {
       const a=m?p.moves.find(x=>G.Moves.slot(x)===lane):p.moves[lane-1]
@@ -244,17 +263,31 @@ G.MoveTree=(()=>{
       const defs=m?pool.filter(d=>G.Moves.slot(d)===lane):pool
       for(const [i,def] of defs.entries()) {
         const row=!a && (m || lane===p.moves.length+1) && choices.find(r=>r.id===def.id)
-        skill('1'+String.fromCharCode(65+i),a?.id===def.id && owned(def.name,def.desc),row)
+        const unlock=p.banned.has(def.id)?'Banned for this run.':a?'Lane filled by '+a.name+'.':
+          !m && lane>p.moves.length+1?'Fill the previous spell slot first.':notDrawn
+        skill('1'+String.fromCharCode(65+i),{name:def.name,rank:'Rank 1',mark:def.kind,effect:def.desc,unlock},
+          a?.id===def.id,row)
       }
       const next=a && choices.find(r=>r.id===a.id)
-      for(let i=2;i<=5;i++) skill(String(i),a?.lvl>=i && owned(a.def.name,a.def.ladder[i-2].t),
-        a?.lvl===i-1 && next)
-      skill('Asc',a?.ascended && owned(a.name,G.LevelUp.ascension(a.def)),a?.lvl===5 && next)
+      for(let i=2;i<=6;i++) {
+        const asc=i===6,rank=asc?'Ascension':'Rank '+i
+        const effect=d=>asc?G.LevelUp.ascension(d):d.ladder[i-2].t
+        const detail=a?{
+          name:asc?a.def.ascended.name:a.def.name,rank,mark:a.kind,effect:effect(a.def),
+          unlock:p.banned.has(a.id)?'Banned for this run.':requires(a.def.name+' rank '+(i-1),a.lvl===i-1)
+        }:{
+          name:asc?'Ascend a skill':'Upgrade a skill',rank,
+          unlock:'Learn a skill in this lane first.'+(i>2?' Requires rank '+(i-1)+'.':''),
+          options:defs.map(d=>[asc?d.name+' → '+d.ascended.name:d.name,effect(d)])
+        }
+        skill(asc?'Asc':String(i),detail,asc?a?.ascended:a?.lvl>=i,a?.lvl===i-1 && next)
+      }
     }
     const training=track('Training','up')
-    for(const {name,effect,count} of G.LevelUp.training(p,true)) {
+    for(const {name,effect,count,mods} of G.LevelUp.training(p,true)) {
       const row=choices.find(r=>r.mods && r.title===name)
-      training(name,count && owned(name,effect+' per rank',count),row)
+      training(name,{name,count,effect:effect+' per rank',rank:count?'Rank '+count:'Stat boost',
+        mark:trainingIcons[Object.keys(mods)[0]],unlock:'Offered when there are spare upgrade slots.'},count,row)
     }
     return tracks
   }
@@ -355,12 +388,22 @@ G.MoveTree=(()=>{
     draw()
   }
 
-  const trainingIcons={hp:'heart',dmg:'sword',spd:'dash',atkSpd:'chain',armor:'buff',regen:'aura'}
-  function offerIcon(row,mark) {
-    if(row.branch) return 'branch'
-    if(row.id) return G.Moves.BY_ID[row.id].kind
-    if(row.mods) return trainingIcons[Object.keys(row.mods)[0]]||mark
-    return mark
+  // Prefer a side that leaves the other gold tiles visible. When neither
+  // side does, try below and above, keeping the header clear where possible.
+  function position(sheet,node,board) {
+    const r=node.getBoundingClientRect(),{width:w,height:h}=sheet.getBoundingClientRect()
+    const gap=12,edge=10
+    const maxX=innerWidth-w-edge,maxY=innerHeight-h-edge
+    const top=board.getBoundingClientRect().top,minY=top<=maxY?Math.max(edge,top):edge
+    const x=G.U.clamp((r.left+r.right-w)/2,edge,maxX)
+    const y=G.U.clamp((r.top+r.bottom-h)/2,minY,maxY)
+    const placements=[[r.right+gap,y],[r.left-gap-w,y],[x,r.bottom+gap],[x,r.top-gap-h]]
+      .filter(([l,t])=>l>=edge && l<=maxX && t>=minY && t<=maxY)
+    const offers=[...board.querySelectorAll('.choice')].map(b=>b.getBoundingClientRect())
+    const clear=([l,t])=>offers.every(b=>b.right<=l || b.left>=l+w || b.bottom<=t || b.top>=t+h)
+    const [left,above]=placements.find(clear)||placements[0]||[x,y]
+    sheet.style.left=Math.round(left)+'px'
+    sheet.style.top=Math.round(above)+'px'
   }
 
   function progress(panel,p,choices,{element,icon,button,select,banning}) {
@@ -376,26 +419,84 @@ G.MoveTree=(()=>{
     const intro=element('div',root,null,'tree-key')
     element('span',intro,'✓ Owned','taken')
     element('span',intro,'✦ Available','offered')
-    element('span',intro,'? Unavailable')
-    element('span',root,banning?'Tap a spell to ban':'Tap a gold tile to preview','tree-hint')
+    icon(element('span',intro,'Locked'),'lock')
+    element('span',root,banning?'Tap a spell to ban':'Tap a tile to preview','tree-hint')
+    const actions=element('div',root,null,'tree-actions')
 
-    const compact=matchMedia('(max-width: 900px)')
     const paths=layout(p,choices)
     const board=element('div',tree,null,'tree-board')
     const sheet=element('div',tree,null,'tree-sheet')
-    sheet.setAttribute('aria-live','polite')
-    element('h3',sheet,banning?'Ban a spell':'Choose an upgrade')
-    const cards=choices.map(()=>element('div',sheet,null,'offer-detail'))
-    sheet.dataset.count=cards.length
-    const tiles=[]
-    let selected
-    function updateSelection() {
-      tiles.forEach((tile,j)=>{
-        if(compact.matches) tile.setAttribute('aria-pressed',selected===j)
-        else tile.removeAttribute('aria-pressed')
-        cards[j].classList.toggle('selected',selected===j)
-      })
+    sheet.id='upgrade-preview'
+    sheet.hidden=true
+    const compact=matchMedia('(max-width: 900px), (hover: none), (pointer: coarse)')
+    let touch,active
+    function hide() {
+      active?.node.removeAttribute('aria-describedby')
+      active?.node.removeAttribute('aria-pressed')
+      active=null
+      sheet.hidden=true
+      sheet.replaceChildren()
     }
+    function show(c) {
+      if(!c || active===c) return
+      hide()
+      active=c
+      const {node,detail,row,available,owned,mark,lane,key}=c
+      if(touch) node.setAttribute('aria-pressed','true')
+      else node.setAttribute('aria-describedby',sheet.id)
+      const state=available?'offered':owned?'taken':'locked'
+      const info=element('div',sheet,null,'offer-detail selected '+state)
+      const heading=element('div',info,null,'offer-label')
+      icon(heading,mark)
+      const title=element('div',heading)
+      const [rank,values]=available?preview(p,row):[detail.rank,[]]
+      element('small',title,[lane,row?.branch?detail.rank:rank].filter(Boolean).join(' · '),'offer-rank')
+      const name=available?row.title:detail.name
+      if(name) element('strong',title,name,name.length>20?'long-title':'')
+      if(available) {
+        info.dataset.category=row.category
+        element('span',heading,key,'offer-number')
+      } else {
+        const status=element('span',heading,owned?'✓ Owned':'Locked','offer-status')
+        if(!owned) icon(status,'lock')
+      }
+
+      const effect=available?(row.category==='ULTIMATE'?row.hint:row.after):detail.effect
+      if(effect) element('div',info,effect,'offer-effect')
+      if(available) {
+        const change=element('div',info,null,'change')
+        for(const [stat,from,to] of values) {
+          const value=element('span',change,stat+' ')
+          if(from==='None') value.className='initial'
+          element('b',value,from,'before')
+          element('i',value,' → ')
+          element('b',value,to,'after')
+        }
+        if(row.branch) element('span',info,'Cost '+row.hint.split(' · ')[1],'trade')
+        if(row.item && row.hint) element('span',info,row.hint,'trade')
+        if(touch) {
+          const pick=button(info,banning?'Ban Spell':'Choose Upgrade',()=>{
+            if(touch && active===c) select(row)
+          },null,'offer-pick')
+          pick.setAttribute('aria-label',pick.textContent+' · '+row.title)
+          pick.setAttribute('aria-keyshortcuts',key)
+        }
+      } else {
+        if(detail.stats) element('div',info,detail.stats,'offer-stats')
+        if(!owned) element('div',info,row?'Only spells can be banned.':detail.unlock,'offer-unlock')
+        if(detail.options) {
+          const list=element('div',info,null,'offer-options')
+          for(const [name,text] of detail.options) {
+            const line=element('div',list)
+            element('b',line,name+' ')
+            element('span',line,text)
+          }
+        }
+      }
+      sheet.hidden=false
+      if(!touch) position(sheet,node,board)
+    }
+
     for(const t of paths) {
       const lane=t.lane=element('div',board,null,'tree-track')
       lane.setAttribute('role','group')
@@ -407,79 +508,66 @@ G.MoveTree=(()=>{
       const fork=t.fork=element('div',lane,null,'tree-fork')
       if(t.note) element('span',lane,t.note,'track-note')
       for(const [index,c] of t.cells.entries()) {
-        const {label,owned,row}=c
-        const cell=c.slot=element(row || owned?'div':'button',fork,null,'tree-slot')
+        const {label,owned,row,detail}=c
+        const cell=c.slot=element('div',fork,null,'tree-slot')
         cell.dataset.slot=index+1
-        if(row) {
-          const i=choices.indexOf(row),info=cards[i]
-          const mark=offerIcon(row,t.mark)
-          const b=tiles[i]=button(cell,null,()=>{
-            if(!compact.matches) return select(row)
-            tree.querySelector('details[open]')?.removeAttribute('open')
-            selected=i
-            updateSelection()
-          },null,'tree-node offered choice')
-          b.dataset.category=info.dataset.category=row.category
-          b.setAttribute('aria-keyshortcuts',i+1)
-          b.setAttribute('aria-label',(i+1)+' · '+row.title)
-          b.disabled=banning&&!row.id
-          c.available=!b.disabled
-          if(c.available) lane.classList.add('active')
+        c.lane=t.name
+        c.mark=detail.mark||t.mark
+        c.available=!!row && (!banning || !!row.id)
+        if(c.available) {
+          lane.classList.add('active')
+          const b=c.node=button(cell,null,()=>touch?show(c):select(row),null,'tree-node offered choice')
+          b.dataset.category=row.category
+          c.key=choices.indexOf(row)+1
+          b.setAttribute('aria-keyshortcuts',c.key)
+          b.setAttribute('aria-label',c.key+' · '+row.title)
           const badge=element('span',b,null,'node-badge')
-          icon(badge,mark)
-          element('kbd',badge,i+1)
+          icon(badge,c.mark)
+          element('kbd',badge,c.key)
           if(owned) element('span',badge,'✓','owned-mark')
-
-          const [rank,values]=preview(p,row)
-          const heading=element('div',info,null,'offer-label')
-          icon(heading,mark)
-          const title=element('div',heading)
-          element('small',title,t.name+' · '+(row.branch?'Branch '+label:rank),'offer-rank')
-          element('strong',title,row.title,row.title.length>20?'long-title':'')
-          element('span',heading,i+1,'offer-number')
-          const effect=row.category==='ULTIMATE'?row.hint:row.after
-          const text=element('div',info,effect,'offer-effect')
-          if(row.branch) element('span',text,' · Cost '+row.hint.split(' · ')[1],'trade')
-          const change=element('div',info,null,'change')
-          for(const [stat,from,to] of values) {
-            const value=element('span',change,stat+' ')
-            if(from==='None') value.className='initial'
-            element('b',value,from,'before')
-            element('i',value,' → ')
-            element('b',value,to,'after')
-          }
-          if(row.item && row.hint) element('span',info,row.hint,'trade')
-          const pick=button(info,banning?'Ban Spell':'Choose Upgrade',()=>select(row),null,'offer-pick')
-          pick.setAttribute('aria-label',pick.textContent+' · '+row.title)
-          pick.setAttribute('aria-keyshortcuts',i+1)
-          pick.disabled=b.disabled
-          // On desktop the corresponding tile and card highlight together.
-          for(const [a,other] of [[b,info],[info,b]]) {
-            a.onpointerenter=()=>other.classList.add('linked')
-            a.onpointerleave=()=>other.classList.remove('linked')
-          }
-        } else if(owned) {
-          const node=element('details',cell,null,'tree-node taken')
-          node.name='owned-upgrade'
-          const summary=element('summary',node)
-          element('span',summary,'✓')
-          element('span',summary,owned.name+' · '+(owned.count?'×'+owned.count:label),'node-name')
-          const detail=element('div',node,null,'owned-facts')
-          element('b',detail,summary.lastChild.textContent)
-          element('span',detail,owned.effect)
         } else {
-          // Keep mystery markup free of names, icons and future definitions.
-          const slot=t.name==='Training'?index+1:label
-          cell.disabled=true
-          cell.setAttribute('aria-disabled','true')
-          cell.setAttribute('aria-label',t.name+' '+slot+' unavailable')
-          element('span',cell,'?','tree-node mystery')
+          // Focusable for inspection, with no route to select() or a shortcut.
+          const b=c.node=element('button',cell,null,'tree-node '+(owned?'taken':'locked'))
+          b.setAttribute('aria-disabled','true')
+          b.setAttribute('aria-label',[t.name,detail.rank,owned?'Owned':'Locked',detail.name].join(' · '))
+          const badge=element('span',b,null,'node-badge')
+          if(owned) badge.textContent='✓'
+          else if(label==='Evo' || label==='Asc') badge.textContent='✦'
+          else if(/^(T?\d|A|B)$/.test(label)) badge.textContent=label
+          else icon(badge,c.mark)
+          b.onclick=()=>{if(touch) show(c)}
         }
+        const b=c.node
+        b.onpointerenter=e=>{
+          if(e.pointerType==='mouse') {
+            syncMode(false)
+            if(!touch) show(c)
+          }
+        }
+        b.onpointerleave=()=>{if(!touch && active===c) hide()}
+        b.onfocus=()=>{if(!touch || b.matches(':focus-visible')) show(c)}
+        b.onblur=()=>{if(!touch && active===c) hide()}
       }
       arrange(t)
     }
-    selected=tiles.findIndex(b=>!b.disabled)
-    connect(tree,root,board,paths,updateSelection)
+    const first=paths.flatMap(t=>t.cells).filter(c=>c.available).sort((a,b)=>a.key-b.key)[0]
+    // A hybrid laptop can switch from mouse to touch without resizing.
+    let tapped=false
+    function syncMode(usingTouch=tapped) {
+      tapped=usingTouch
+      const next=compact.matches || tapped
+      if(next!==touch) {
+        hide()
+        touch=next
+        tree.classList.toggle('touch',touch)
+        sheet.setAttribute('role',touch?'region':'tooltip')
+        sheet.setAttribute('aria-live',touch?'polite':'off')
+        if(touch) show(first)
+      } else if(active && !touch) position(sheet,active.node,board)
+    }
+    board.onpointerdown=e=>syncMode(e.pointerType==='touch')
+    connect(tree,root,board,paths,syncMode)
+    return actions
   }
   return {live,progress,layout}
 })()

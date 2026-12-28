@@ -157,6 +157,11 @@ function fixture() {
     inspect()
     return choices.map(c=>[c.category,c.id,c.title])
   }
+  function preview(tile) {
+    if(innerWidth===390) tile.click()
+    else tile.focus()
+    return $('.offer-detail')
+  }
   function inspect() {
     const panel=$('.levelup section'),tree=$('.upgrade-tree')
     check(panel.scrollWidth<=panel.clientWidth+1 && $('main').scrollWidth<=innerWidth,'horizontal overflow')
@@ -164,19 +169,14 @@ function fixture() {
     check(tree.querySelector('.tree-root img') && tree.textContent.includes(p.creature.name),'champion root')
     const phone=innerWidth===390
     check(panel.scrollHeight<=panel.clientHeight && tree.scrollHeight<=tree.clientHeight,'vertical overflow')
-    check(all('.offer-detail').filter(e=>e.offsetWidth).length===(phone?1:choices.length),'visible cards')
-    const locked=all('.tree-node.mystery')
-    check(locked.length && locked.every(e=>e.innerHTML==='?' && e.attributes.length===1 && e.className==='tree-node mystery'),'leaked mystery')
-    const hidden=[]
-    for(const def of G.Spells) {
-      const move=p.moves.find(a=>a.id===def.id)
-      if(!move && !choices.some(r=>r.id===def.id)) hidden.push(def)
-      if(!move?.ascended && !choices.some(r=>r.title===def.ascended.name)) hidden.push(def.ascended)
-    }
-    for(let j=m.lvl;j<3;j++) if(!choices.some(c=>c.after===m.def.tiers[j].desc)) hidden.push(m.def.tiers[j])
-    for(const future of [...hidden,m.def.evolution,...m.def.branches.filter(b=>b!==m.branch&&!choices.some(c=>c.branch===b)),
-      ...p.creature.relics.filter(r=>!p.stacks(r.id)&&!choices.some(c=>c.item?.id===r.id))])
-      for(const t of [future.name,future.desc,future.t]) if(t) check(!panel.outerHTML.includes(t),'spoiler '+t)
+    check(all('.offer-detail').length===(phone?1:0),'idle preview count')
+    const locked=all('.tree-node.locked')
+    check(locked.length && locked.every(e=>e.ariaDisabled==='true' && !e.ariaKeyShortcuts),'claimable locked node')
+    const evo=$('[aria-label=Signature] .tree-slot:last-child .tree-node')
+    check(!tree.innerText.includes(m.def.evolution.name),'idle future details')
+    preview(evo)
+    check($('.offer-detail.locked strong').textContent===m.def.evolution.name &&
+      $('.offer-unlock').innerText.includes(p.creature.relics[0].name) && !$('.offer-pick'),'locked evolution')
     check(!/NaN|undefined/.test(tree.outerHTML),'bad tree preview')
     for(const tail of all('.tree-crown .tree-tail')) {
       const link=getComputedStyle(tail,'::after')
@@ -192,7 +192,7 @@ function fixture() {
     }),'root disconnected')
     for(const [i,c] of choices.entries()) {
       const b=tree.querySelector('.tree-track.active .tree-fork button[aria-keyshortcuts="'+(i+1)+'"]')
-      const card=all('.offer-detail')[i]
+      const card=preview(b)
       check(b && b.getAttribute('aria-label').includes(c.title) && b.querySelector('kbd').textContent===String(i+1),'wrong offer')
       check(card.querySelector('strong').textContent===c.title && card.querySelector('.offer-number').textContent===String(i+1),'wrong detail')
       for(const q of ['small','.offer-rank','.offer-effect','.before','.after']) check(card.querySelector(q)?.textContent,q+' '+card.innerText)
@@ -215,6 +215,8 @@ function fixture() {
         return Math.abs(a.y+rect.top-r.top-r.height/2)<2 && Math.abs(a.x+rect.left-r.left-r.width/2)<2
       }),'gold path missing '+c.title)
     }
+    if(phone) preview($('.choice[aria-keyshortcuts="1"]'))
+    else document.activeElement.blur()
   }
   function picked(i) {
     const c=choices[i-1]
@@ -224,7 +226,7 @@ function fixture() {
     if(i===1) check(m.lvl===2 && p.moves.length===1,'tier')
     else check(a?.lvl===1 && m.lvl===1 && p.moves.length===2,'wrong spell')
     UI.level()
-    check(all('.taken summary').some(e=>e.innerText.includes(c.title)),'missing owned state')
+    check(all('.tree-node.taken').some(e=>e.getAttribute('aria-label').includes(c.title)),'missing owned state')
   }
   function variants() {
     function pick(selector) {
@@ -248,7 +250,7 @@ function fixture() {
       show()
       check(all('.choice[data-category=BRANCH]').length===2 && !m.branch,'fork preview')
       if(m.kind==='sword') {
-        const [keen,great]=all('.offer-detail[data-category=BRANCH] .change')
+        const [keen,great]=all('.choice[data-category=BRANCH]').map(b=>preview(b).querySelector('.change'))
         check(m.id==='kaelis-sword' && keen.textContent.includes('Thrust reach') &&
           great.textContent.includes('Knockback') && [keen,great].every(c=>c.textContent.includes('Arc')),
           'sword trade-offs')
@@ -374,6 +376,7 @@ function fixture() {
 }
 
 await browser(async({evaluate:ev,send,wait})=>{
+  await send('Emulation.setFocusEmulationEnabled',{enabled:true})
   assert(await ev("document.querySelector('#auth-credits').click();document.querySelector('dialog#credits').open"))
   await ev("document.querySelector('dialog#credits').close();G.Auth.register({email:'wave7@example.test',password:'fixture-only'}).then(()=>G.UI.menu())")
   assert.deepEqual(await ev('[...document.querySelectorAll(".menu nav button")].filter(e=>e.offsetWidth).map(e=>e.id)'),['leaderboards','mastery','settings','credits'])
@@ -437,5 +440,5 @@ await browser(async({evaluate:ev,send,wait})=>{
   await point(3,true)
   await ev('wave7.variants();wave7.checkRings();wave7.scene(true)')
   await shot('shoals-breath-phone')
-  console.log('PASS tree, paths, mysteries, click, shortcuts, tap, reroll, boss lock, evolution, live panel, HUD × 5 × 2')
+  console.log('PASS tree, paths, locked previews, click, shortcuts, tap, reroll, boss lock, evolution, live panel, HUD × 5 × 2')
 },{signedOut:true})

@@ -281,6 +281,7 @@ function effects() {
 }
 for(const [width,height,device] of [[1280,800,'desktop'],[390,844,'phone']]) {
   await browser(async({send,evaluate,wait})=>{
+    await send('Emulation.setFocusEmulationEnabled',{enabled:true})
     const run=(fn,arg)=>evaluate('('+fn+')('+JSON.stringify(arg)+')')
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600})
     await send('Emulation.setTouchEmulationEnabled',{enabled:width<600})
@@ -308,19 +309,36 @@ for(const [width,height,device] of [[1280,800,'desktop'],[390,844,'phone']]) {
     }
     await run(scene,'tree')
     for(let i=0;i<50 && !await evaluate('!!document.querySelector(".tree-lines path.active")');i++) await wait(20)
-    const html=await run(()=>{
+    const {html,details,evolution}=await run(()=>{
       const panel=document.querySelector('.levelup section')
       const all=s=>[...panel.querySelectorAll(s)]
       for(const el of [panel,...all('.choice,.tree-fork,.upgrade-tree')]) {
         const r=el.getBoundingClientRect()
         if(el.scrollWidth>el.clientWidth+1 || r.left<0 || r.right>innerWidth+1) throw Error('overflow '+el.className)
       }
-      if(all('.tree-node.mystery').some(e=>e.innerHTML!=='?' || e.attributes.length!==1)) throw Error('locked slot leak')
-      if(all('.choice[data-category=BRANCH]').length!==2 || all('.tree-lines path.active').length<4) throw Error('broken fork')
-      return panel.outerHTML
+      const locked=all('.tree-node.locked')
+      if(!locked.length || locked.some(e=>e.ariaDisabled!=='true' || e.ariaKeyShortcuts)) throw Error('selectable locked slot')
+      const branches=all('.choice[data-category=BRANCH]')
+      if(branches.length!==2 || all('.tree-lines path.active').length<4) throw Error('broken fork')
+      const html=panel.innerText
+      function preview(node) {
+        if(innerWidth<=900) node.click()
+        else node.focus()
+        return panel.querySelector('.offer-detail').innerText
+      }
+      const details=[panel.querySelector('[aria-label=Signature] .taken'),...branches].map(preview).join(' ')
+      const evolution=preview(panel.querySelector('[aria-label=Signature] .tree-slot:last-child .locked'))
+      if(panel.querySelector('.offer-pick') || G.UI.screen!=='levelup') throw Error('locked evolution selectable')
+      if(innerWidth<=900) preview(branches[0])
+      else document.activeElement.blur()
+      return {html,details,evolution}
     })
-    for(const key of ['Dawnblade','Keen Edge','Solar Greatsword','Thrust reach','Knockback','Arc','Cooldown']) assert(html.includes(key),key)
-    assert.doesNotMatch(html,stale)
+    for(const key of ['Dawnblade','Keen Edge','Solar Greatsword','Thrust reach','Knockback','Arc','Cooldown']) assert((html+details).includes(key),key)
+    assert.doesNotMatch(html+details+evolution,stale)
+    assert.match(evolution,/Dawnbreaker/)
+    assert.match(evolution,/Radiant Sword Wave/)
+    assert.match(evolution,/Dawn Clasp/)
+    assert.match(evolution,/Locked/)
     assert.doesNotMatch(html,/Dawnbreaker|Sunwheel Cleave|Radiant Sword Wave|NaN|undefined/)
     await capture(send,'tree-'+device,width,height)
     const branch=device==='phone'?1:0

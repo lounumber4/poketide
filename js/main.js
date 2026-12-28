@@ -1021,10 +1021,20 @@ G.UI = (() => {
       toast.timer=setTimeout(()=>toast.remove(),1100)
       return
     }
-    if(!G.UI.choosingReward || !/^[1-9]$/.test(e.key) || e.repeat ||
-       e.ctrlKey || e.altKey || e.metaKey || credits.open) return
-    if(screen==='levelup') main.querySelector('.offer-pick[aria-keyshortcuts="'+e.key+'"]')?.click()
-    else main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
+    if(!G.UI.choosingReward || e.ctrlKey || e.altKey || e.metaKey || credits.open) return
+    if(screen==='levelup' && /^Arrow(Up|Down|Left|Right)$/.test(e.key)) {
+      e.preventDefault()
+      const tiles=[...main.querySelectorAll('.tree-node.choice')].sort((a,b)=>a.ariaKeyShortcuts-b.ariaKeyShortcuts)
+      const i=tiles.indexOf(document.activeElement),step=/Up|Left/.test(e.key)?-1:1
+      tiles[i<0?0:(i+step+tiles.length)%tiles.length]?.focus()
+      return
+    }
+    if(!/^[1-9]$/.test(e.key) || e.repeat) return
+    if(screen==='levelup') {
+      const tile=main.querySelector('.choice[aria-keyshortcuts="'+e.key+'"]')
+      tile?.click()
+      tile?.closest('.touch')?.querySelector('.offer-pick[aria-keyshortcuts="'+e.key+'"]')?.click()
+    } else main.querySelectorAll('.grid button')[Number(e.key)-1]?.click()
   })
   function relicIcon(b,item) {
     if(item.owner) icon(element('div',b,null,'sigil'),'relic')
@@ -1071,8 +1081,7 @@ G.UI = (() => {
       if(banning) {pl.banned.add(row.id); pl.bans--; level()}
       else {row.apply(); resume()}
     }
-    G.MoveTree.progress(panel,pl,choices,{element,icon,button,select,banning})
-    const actions=element('div',panel,null,'tree-actions')
+    const actions=G.MoveTree.progress(panel,pl,choices,{element,icon,button,select,banning})
     if(pl.rerolls) button(actions,'Reroll · '+pl.rerolls,()=>{
       if(ready()) {pl.rerolls--;level(G.LevelUp.offer(pl,true))}
     })

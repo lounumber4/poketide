@@ -100,7 +100,7 @@ G.LevelUp = (() => {
     return stats.flatMap(([name,effect,mods])=>{
       const [key]=Object.keys(mods)
       const count=Math.round((pl.mods.cards[key]||0)/mods[key])
-      return count || includeEmpty?[{name,count,effect}]:[]
+      return count || includeEmpty?[{name,count,effect,mods}]:[]
     })
   }
   function evolutionText(pl,brief=false) {
