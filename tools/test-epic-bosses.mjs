@@ -122,14 +122,23 @@ function scenarios() {
   check(names.size===30,'distinct signatures')
 
   // Multiple deaths in one tick must not lose or duplicate either reward.
-  p=start(4)
-  const st=game.st
-  const older=Spawner.boss(G.getCreature(69),-185,0,3)
-  foes.list.push(older)
-  frames(1)
-  const duel=st.encounter
-  check(st.landing.encounter===duel && live().length===1 && st.spawnPace===0 &&
-    st.spawnLocks.has(duel.id) && older.yieldBoss===duel.id,'overlap')
+  // The final slot can draw either Titan. Both suspend the older caster,
+  // but Firmament needs live spawns to feed its inhale.
+  function overlap(id) {
+    const player=start(4),st=game.st
+    const older=Spawner.boss(G.getCreature(69),-185,0,3)
+    foes.list.push(older)
+    const draw=Spawner.drawBoss
+    Spawner.drawBoss=pool=>{check(pool.includes(id),'final pool '+id);return id}
+    try {frames(1)} finally {Spawner.drawBoss=draw}
+    const duel=st.encounter
+    check(st.landing.encounter===duel && live().length===1 && older.yieldBoss===duel.id,'overlap '+id)
+    check(st.spawnPace===(id===114?1:0) && !!st.spawnLocks?.has(duel.id)===(id===113),'crowd '+id)
+    return {player,st,older,duel}
+  }
+  overlap(114)
+  const {player,st,older,duel}=overlap(113)
+  p=player
   frames(Math.round(st.landing.duration*60),east)
   const titan=live()[1]
   const theme='boss-'+duel.dex+'-'+duel.id+'-'

@@ -27,30 +27,31 @@ G.RunUI = ({element,button,hud}) => {
     points=element('span',hud,null,'run-points')
     update(st)
   }
-  function bossItem(p) {
-    const burst=p.burst,item=burst?.item||p.heldBossItem
+  function bossItem(p,row=actions) {
+    const special=G.BossItems.special(),burst=!special && p.burst,item=special||burst?.item||p.heldBossItem
     if(!item) {
       chip?.remove()
       chip=null
       return
     }
-    if(chip?.item!==item) {
+    if(chip?.item!==item || chip.player!==p || !chip.isConnected) {
       chip?.remove()
-      const b=chip=button(actions,null,()=>{
+      const b=chip=button(row,null,()=>{
         if(b.isConnected && p===G.Game.player && G.BossItems.activate()) bossItem(p)
       },'boss-item')
       b.item=item
+      b.player=p
       b.setAttribute('aria-keyshortcuts','E')
       b.style.setProperty('--gem',item.color)
       const image=element('canvas',b)
       image.width=image.height=48
       G.BossItemArt.icon(image.getContext('2d'),item)
       element('strong',b,item.name)
-      element('span',b,item.label+' · '+item.seconds+'s')
+      element('span',b,special?item.label:item.label+' · '+item.seconds+'s')
       element('kbd',b,'E')
       b.title='Rare · '+item.name+' · Press E or tap to unleash'
     }
-    const disabled=!!burst || !!G.Game.st.puzzle
+    const disabled=!!burst || !!G.Game.st.puzzle || (!!special && ['ashes','relocate'].includes(G.Game.st.encounter.stage.name))
     if(chip.disabled!==disabled) chip.disabled=disabled
     chip.classList.toggle('active',!!burst)
     const timer=burst?(Math.ceil(burst.left*10)/10).toFixed(1)+'s':'E'
@@ -160,5 +161,5 @@ G.RunUI = ({element,button,hud}) => {
     coach(st)
     puzzle(st)
   }
-  return {mount,update}
+  return {mount,update,bossItem}
 }

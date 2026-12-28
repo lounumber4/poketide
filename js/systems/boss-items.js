@@ -40,10 +40,35 @@ G.BossItems=(()=>{
     p.heldBossItem=item
     p.bossItemNotice=true
   }
+  // Fight-local priority over the ordinary inventory, even during a buff.
+  const sunburst={key:'solar',name:'Sunburst',label:'Scorch nearby · once',color:'#ffce4d',radius:302}
+  function special() {
+    return G.Game.st?.encounter?.sunburst?sunburst:null
+  }
+  function ignite(p,d) {
+    if(d.stage.name==='ashes' || d.stage.name==='relocate') return false
+    d.sunburst=false
+    const {radius:r,color}=sunburst
+    for(const e of near(p,r)) {
+      const n=Math.max(285*p.atk,d.baseHp*.14)
+      e.hurt(n,color,0,0,0,{area:true,kind:'sunburst',type:'r'})
+      G.FX.sparks(e.x,e.y,'#ff8037',14,206)
+    }
+    G.Audio.unleash(494)
+    G.FX.callout(p.x,p.y-p.bodyH,'SUNBURST',color)
+    for(let i=0;i<12;i++) {
+      const a=i*Math.PI/6
+      G.FX.impact.line(p.x,p.y,p.x+r*Math.cos(a),p.y+r*Math.sin(a),color,10)
+    }
+    G.FX.sparks(p.x,p.y,'#ffcb4a',32,315)
+    return true
+  }
   function activate() {
     const {player:p,st,active}=G.Game
-    if(!active || G.UI.screen!=='run' || !p?.heldBossItem || p.burst || st.over || st.puzzle ||
+    if(!active || !['run','arena'].includes(G.UI.screen) || st.over || st.puzzle ||
        p.dead || p.hp<=0 || document.querySelector('dialog[open],#dev-panel:not([hidden])')) return false
+    if(special()) return ignite(p,st.encounter)
+    if(!p.heldBossItem || p.burst) return false
     const item=p.heldBossItem
     p.heldBossItem=null
     p.bossItemNotice=false
@@ -527,5 +552,5 @@ G.BossItems=(()=>{
     }
     if((p.burst.left-=dt)<1e-8) clear(p,false)
   }
-  return {lure,intercept,tooth,haste,onSlab,items,give,activate,clear,is,enemyRate,visible,absorb,onHit,onKill,tick,advance}
+  return {lure,intercept,tooth,haste,onSlab,items,give,special,activate,clear,is,enemyRate,visible,absorb,onHit,onKill,tick,advance}
 })()

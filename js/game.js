@@ -301,7 +301,6 @@ G.Game = (() => {
     const danger=G.Settings.get('dangerOpacity')
     c.save()
     c.globalAlpha=danger
-    if(st.landing) G.BossCombat.shadow(c,st.landing,st.time)
     G.Hazards.ground(c)
     if(!arena) G.Scenery.ground(c)
     c.restore()
@@ -314,10 +313,9 @@ G.Game = (() => {
     G.BossRiteArt.ground(c,st)
     G.FX.drawImpacts(c)
     c.restore()
-    if(st.encounter) G.PlainsArt.ground(c,st.encounter,x,y,w,h)
     for(const e of G.EnemyMgr.list) e.draw(c)
     // Keep narrow playable openings above large sprites, below the runner.
-    st.encounter?.plan.art?.front(c,st.encounter)
+    if(st.encounter) G.PlainsArt.front(c,st.encounter)
     if(pl.rush) G.Combat.drawRush(c,pl)
     for(const f of st.falls) G.BossEffects.fall(c,f)
     pl.draw(c)
@@ -346,8 +344,6 @@ G.Game = (() => {
     G.Combat.drawDanger(c)
     G.Hazards.draw(c)
     if(!st.arena) G.Scenery.danger(c)
-    G.BossCombat.draw(c)
-    if(st.landing) G.BossCombat.warning(c,st.landing,st.time,pl)
   }
   // Only the display clock dilates. Every system still receives the same
   // simulation delta, including movement, cooldowns and the landing timer.

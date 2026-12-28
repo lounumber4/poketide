@@ -321,7 +321,7 @@ G.BossLegends=(()=>{
         break
       }
       case 'rail':
-        G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,'#ff9158',f.r*2)
+        G.FX.hostile.sparks(f.x,f.y,'#ff9158',10,134)
         if(G.Combat.segment(f,f.to,p,f.r*2)) hit(e,p,f.gun?.walking?.65:.9)
         break
       case 'weld':

@@ -158,7 +158,7 @@ G.Audio = (() => {
     const key=dex+'-'+phase
     if(scores.has(key)) return scores.get(key)
     const m=G.EncounterProfiles[dex].musicProfile,{scale,synth,stepsPerBar:n}=m
-    const shift=phase===2?m.phase2:null,L=scale.length
+    const shift=phase>=2?m.phase2:null,L=scale.length
     const root=m.rootMidi+(shift?.transpose||0),bpm=m.bpm+(shift?.bpmDelta||0)
     const pitch=(i,o=0)=>440*2**((root+12*(o+Math.floor(i/L))+scale[(i%L+L)%L]-69)/12)
     const layer={octave:L,third:2,fifth:4}[shift?.layer]

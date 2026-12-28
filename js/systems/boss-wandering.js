@@ -138,41 +138,6 @@
     }
   })
 
-  // Firmament Titan. Stars strike in a staggered line before a shower of
-  // parallel sky pillars. All five colors remain on the titan's crown.
-  function prism(d) {d.fence=radius(d,218)}
-  function court(d) {
-    prism(d)
-    d.cage=d.fence
-    E.contain(d.p)
-  }
-  register('last-sky',{
-    layout:d=>[at(d.anchor,up,118)],preview:prism,
-    enter:court,transform:court,dispose:prism,
-    tick(d,dt) {
-      if(['ready','rain','gap','recover'].includes(d.stage.name)) {
-        const q=at(d.points[0],0,112*Math.sin(d.clock*1.7))
-        move(d.owner,mix(d.owner,q,Math.min(1,dt*5)))
-      }
-    },
-    a(d) {
-      const p=d.p
-      const sign=p.x>d.anchor.x?-1:1
-      const drops=(d.second?[-1,0,1]:[0,1]).map(i=>A.blast(at(p,0,i*128*sign),54))
-      A.attack(d,'rain',d.second?.88:1.06,drops,{end(){
-        A.attack(d,'comet',.85,[A.blast(d.p,60)])
-      }})
-    },
-    b(d) {
-      const p=d.p,a=d.second?pi/4:pi/2
-      const pillars=(d.second?[-1,0,1]:[0,1]).map(i=>{
-        const q=at(p,a+pi/2,i*148)
-        return A.line(at(q,a,-330),at(q,a,330),70)
-      })
-      A.attack(d,'starfall',d.second?.94:1.12,pillars,{pose:'channel'})
-    }
-  })
-
   // Othruun. Two lunar gaps are always open. The identical bearings and
   // radii feed art and collision, including a graze on a gap's radial lip.
   function moons(d) {
@@ -216,8 +181,8 @@
           b.spent=true
           d.hit()
         }
-      },1)
-    },null,1)
+      })
+    })
   }
   register('between-suns',{
     wipe:true,layout:d=>[at(d.anchor,up,70)],preview:moons,

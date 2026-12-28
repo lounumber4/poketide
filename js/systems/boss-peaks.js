@@ -1,4 +1,4 @@
-// Cinderfang Peaks. Each tell publishes the geometry used for its hit test.
+// Cinderfang Peaks. Attack motion drives both art and contact.
 // Only encounter-owned stages advance motion, resolve impacts or grant breaks.
 ;(()=>{
   const E=G.Encounters,{at,angle,dist,fit,mix,pos}=E
@@ -6,7 +6,6 @@
   const move=(o,q)=>Object.assign(o,pos(q))
   const line=(from,to,width)=>({from:pos(from),to:pos(to),width})
   const on=(q,l)=>G.Combat.segment(l.from,l.to,q,l.width)
-  const ring=(q,r,col='#67ffdb')=>G.FX.impact.ring(q.x,q.y,6,r,col,.32,4)
   const impact=d=>d.sound(d.cue||'enter',true)
   const above=d=>[at(d.anchor,up,90)]
   function register(name,plan) {
@@ -34,58 +33,6 @@
     })
   }
   const A=G.EncounterActions
-  function nest(d) {
-    d.rimUntil=0
-    d.flank=0
-  }
-  register('solar-forge',{
-    layout:d=>sides.map(i=>({x:d.anchor.x+116*i,y:d.anchor.y-50})),
-    enter(d) {
-      nest(d)
-      for(const b of d.bodies) move(b,d.anchor)
-      d.rimUntil=d.clock+.82
-      impact(d)
-    },
-    restore:nest,transform:nest,dispose:nest,
-    tick(d,dt) {
-      const s=d.stage.name
-      if(d.clock<d.rimUntil&&Math.abs(d.p.x-d.anchor.x)>35&&
-        Math.abs(dist(d.p,d.anchor)-128)<=14+d.p.r) {
-        d.rimUntil=0
-        d.hit(true,true)
-      }
-      if(s==='split') {
-        for(const [i,b] of d.bodies.entries()) move(b,mix(d.anchor,d.points[i],d.k))
-      } else if(['ready','recover','gap','phase2_burst'].includes(s)) {
-        for(const [i,b] of d.bodies.entries()) {
-          const q=at(d.points[i],up,32*sides[i]*Math.sin(3*d.clock))
-          move(b,mix(b,q,Math.min(1,dt*6)))
-        }
-      }
-    },
-    a(d) {
-      // The birds rake the floor together, then one folds its wings and dives.
-      const p=d.p
-      const flares=[0,108*sides[d.flank]]
-      if(d.second) flares.push(-flares[1])
-      A.attack(d,'flare',d.second?.84:1,flares.map(x=>A.blast(at(p,0,x),46)))
-    },
-    b(d) {
-      const dive=again=>{
-        const body=d.bodies[d.flank]
-        d.flank=1-d.flank
-        const to=fit(at(d.p,angle(body,d.p),82),64)
-        A.attack(d,'dive',d.second?.74:.92,[A.line(body,to,54,body)],{
-          flight:'swoop',duration:.34,end:hit=>{
-            if(again) dive(false)
-            else A.punish(d,hit)
-          }
-        })
-      }
-      dive(d.second)
-    }
-  })
-
   function hunt(d) {d.blink=null}
   register('ember-hunt',{
     framing:{height:1060,offset:50},
@@ -102,7 +49,7 @@
         const last=pos(b)
         move(b,mix(l.from,l.to,k))
         if(G.Combat.segment(last,b,d.p,l.width)) {d.hit(true,true);d.ready()}
-      },1)
+      })
     },
     restore:hunt,transform:hunt,dispose:hunt,
     tick(d,dt) {
@@ -128,7 +75,14 @@
     }
   })
 
-  // The original four-arm landing keeps its safe center and shove.
+  function rubble(d,k) {
+    d.rocks=[]
+    for(let i=0;i<4;i++) {
+      const a=i*pi/2,q=at(d.anchor,a,48+252*k)
+      for(const side of [-1,0,1]) d.rocks.push({...at(q,a+pi/2,side*18),a,r:18})
+    }
+  }
+  // Only used to select ordinary enemies displaced before the arrival.
   function fault(d,q) {
     const r=dist(q,d.anchor)
     return r>48&&r<=300+q.r&&Math.min(Math.abs(q.x-d.anchor.x),Math.abs(q.y-d.anchor.y))<=32+q.r
@@ -141,7 +95,7 @@
     d.nextScorch=0
   }
   // The encounter ledger restarts on A/B. Carry fire grace across that
-  // boundary too, including a patch under the next warning.
+  // boundary too, including a patch under the next windup.
   function singe(d) {
     if(d.clock<d.nextScorch) return
     d.nextScorch=d.clock+.9
@@ -164,7 +118,7 @@
     return sides.some(i=>G.Combat.segment(o,at(o,a+i*d.jet,d.range),q,0))
   }
   // Sweep toward the open shoulder, so that side gets the most time
-  // to escape. If both are obstructed, extend the locked warning.
+  // to escape. If both are obstructed, extend the windup.
   function breathWind(d) {
     const p=d.p,b=d.st.arena?.bounds
     function room(sign) {
@@ -205,9 +159,9 @@
             coal=scorchMark(d)
             d.heat.push(coal)
           }
-        },1)
-      },null,1)
-    },track,1)
+        })
+      })
+    },track)
   }
   function strafe(d) {
     const o=d.owner
@@ -225,7 +179,7 @@
       impact(d)
       d.go('strafe',.62,'charge','',()=>{
         impact(d)
-        for(const q of embers) ring(q,q.r,'#ff455a')
+        for(const q of embers) A.burst(d,q,q.r,'fire')
         if(embers.some(q=>dist(q,p)<=q.r+p.r)) {scorched=true;singe(d)}
         d.heat=embers.map(q=>({...q,until:d.clock+2.45}))
         d.embers=[]
@@ -233,12 +187,12 @@
           d.trail=null
           if(scorched) d.gap()
           else d.solve()
-        },burn,3)
+        },burn)
       },k=>{
         move(o,mix(trail.from,trail.to,k))
         burn()
-      },3)
-    },null,3)
+      })
+    })
   }
   register('deep-furnace',{
     wipe:true,layout:above,
@@ -246,14 +200,16 @@
     enter(d) {
       crush(d)
       let spent=false
+      rubble(d,0)
       d.go('shock',.65,'charge','',()=>d.ready(),k=>{
         const p=d.p
-        if(spent||!fault(d,p)||Math.abs(dist(p,d.anchor)-(48+252*k))>p.r+20) return
+        rubble(d,k)
+        if(spent||!d.rocks.some(q=>dist(p,q)<=p.r+q.r)) return
         spent=true
         if(!d.hit(false,true)) return
         const x=p.x-d.anchor.x,y=p.y-d.anchor.y
         d.shove={a:Math.abs(x)<Math.abs(y)?(x<0?pi:0):(y<0?up:-up),left:.24}
-      },1)
+      })
     },
     restore:settle,transform:settle,dispose:settle,
     solve(d) {
@@ -269,12 +225,9 @@
       if(d.rain&&d.clock>=d.rain.at) {
         const q=d.rain
         d.heat.push({...q,until:d.clock+2.45})
-        ring(q,q.r,'#ff455a')
+        A.burst(d,q,q.r,'fire')
         d.rain=null
       }
-      const s=d.stage.name
-      if(!['embers','strafe','afterburn','shock'].includes(s))
-        d.stage.zones=d.heat.length+(d.aim!=null?1:0)+(d.rain?1:0)
       if(d.heat.some(q=>dist(q,d.p)<=q.r+d.p.r)) singe(d)
       if(d.shove) {
         const delta=at({x:0,y:0},d.shove.a,66*Math.min(dt,d.shove.left)/.24)
@@ -296,8 +249,6 @@
     preview(d) {mint(d);mark(d,e=>d.bombs.some(q=>dist(e,q)<=52+e.r))},
     enter(d) {
       crush(d)
-      for(const q of d.bombs) ring(q,52,'#ff5269')
-      if(d.bombs.some(q=>dist(q,d.p)<=52+d.p.r)) d.hit(true,true)
     },
     restore:mint,transform:mint,dispose:mint,
     a(d) {

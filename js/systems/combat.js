@@ -12,7 +12,7 @@ G.Combat = (() => {
   const activation=m=>m.drain?{...m,drainHits:{count:0}}:m
   const tint={crit:'#88ff53',deathtouch:'#e6a0ff',frost:'#90f5ff',burn:'#ffae61',poison:'#aff988',stun:'#ffd891'}
   function hit(pl,e,m,k=1,shot=null) {
-    if(e.dead || e.submerged) return
+    if(e.dead || e.ash || e.sealed || e.submerged) return
     // A ward or a dark plate also stops status, drain and on-hit procs.
     if(G.BossDuels.block(e) || G.BossDuels.deflect(e)) return
     const s=pl.S, crit=Math.random()<s.crit+.05

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {harness} from './m4-harness.mjs'
+import {watchBossArt} from './boss-attack-check.mjs'
 import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
+// Continuous encounters have their own combat and render suite in test-m5-boss-rewrites.
 const specs=[
-  [56,154,'E Mixolydian',10,2,'flare','dive','flare',1.35],
   [229,166,'F# Aeolian',6,-1,'bracket','pounce','hounds',1.6],
   [50,98,'C Phrygian',18,0,'breath','embers','strafe',1.9],
   [217,142,'Bb harmonic minor',11,3,'cross','scythe','ring',1.7],
@@ -21,7 +22,7 @@ const stage=d=>d.stage?.name
 function step(axis=idle) {
   const d=g.st.encounter
   if(d) {
-    assert(!d.stage.call && d.stage.zones<=3)
+    assert(!d.stage.call && !d.stage.zones)
     for(const b of d.owner?d.bodies:d.site.preview) {
       const p=G.BossEffects.pose(d,b)
       assert(p.sx>0&&p.sy>0&&Number.isFinite(p.lean+p.recoil))
@@ -63,7 +64,7 @@ function land(d) {
   assert(!M.list.some(e=>e.boss))
   step()
   assert.equal(M.list.filter(e=>e.boss).length,1)
-  assert.equal(d.bodies.length,d.dex===56?2:1)
+  assert.equal(d.bodies.length,1)
 }
 function shift(d) {
   d.owner.hp=d.owner.maxHp*.5
@@ -78,9 +79,9 @@ const put=(p,q)=>Object.assign(p,E.pos(q))
 
 const profiles=JSON.parse(readFileSync('content/boss-encounters.json'))
 const peaks=profiles.filter(p=>specs.some(([id])=>id===p.dex))
-assert.equal(peaks.length,5)
+assert.equal(peaks.length,4)
 assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,profiles.length)
-assert.equal(new Set(peaks.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,20)
+assert.equal(new Set(peaks.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,16)
 for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
   const profile=E.profile(id),m=profile.musicProfile
   assert.deepEqual(profile,peaks.find(p=>p.dex===id))
@@ -158,59 +159,18 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     }
   }
 }
-console.log('PASS Peaks | 5 scheduled runs + 5 rematches, locked courts, hazards restored, bounded hits, single rewards')
+console.log('PASS Peaks | 4 scheduled runs + 4 rematches, locked courts, hazards restored, bounded hits, single rewards')
 
-// Catch the two moving entrances with one HP left. The rim and the
-// initial stride can graze once but never kill or steal movement speed.
-for(const id of [56,229]) {
-  const d=enter(id),{p}=d
+{
+  const d=enter(229),{p}=d
   const speed=p.S.spd
-  if(id===56) put(p,E.at(d.anchor,0,128))
   p.hp=1
   p.invuln=0
   land(d);frames(26)
   assert(!p.dead&&p.hp===1&&p.S.spd===speed)
-  assert(id===56?d.rimUntil===0:stage(d)==='ready'&&E.dist(d.owner,d.stride.to)>60)
+  assert(stage(d)==='ready'&&E.dist(d.owner,d.stride.to)>60)
 }
 
-// Flares commit to the snapshot and the two divers still share a meter.
-// Phase change must cancel the old volley before a piercing hit lands.
-{
-  const d=enter(56),{p}=d
-  land(d);until(d,'flare')
-  const marks=d.stage.marks
-  assert.equal(marks.length,2)
-  frames(26,[0,1])
-  assert(!marks.some(m=>G.EncounterActions.covers(m,p)))
-  until(d,'dive')
-  const l=d.stage.marks[0]
-  assert.equal(l.body,d.owner)
-  put(p,E.at(l.from,E.angle(l.from,l.to)+Math.PI/2,82))
-  until(d,'exposed')
-  assert(d.bodies.every(b=>b.exposed))
-  close(d.remaining,1.35)
-  close(E.dist(l.body,l.to),0)
-  until(d,'flare')
-  shift(d)
-  assert(stage(d)==='flare'&&d.stage.marks.length===3&&!d.stage.marks.includes(marks[0]))
-  const [a,b]=d.bodies
-  const hp=a.hp
-  a.hurt(10)
-  assert(b.hp<hp)
-  const q=P.spawn({...E.pos(b),life:2,r:6,pierce:4,hits:new Set(),
-    m:{dmg:10,kind:'projectile',type:'w',burn:1,knock:0}})
-  G.Combat.tick(0,p)
-  const after=a.hp
-  assert(after<hp-10&&a.scorch===1)
-  put(q,a);G.Combat.tick(0,p)
-  assert(q.hits.size===1&&a.hp===after&&b.hp===after)
-  close(d.health().hp,after)
-  until(d,'dive')
-  const first=d.stage.marks[0].body
-  until(d,'swoop');until(d,'dive')
-  assert.notEqual(d.stage.marks[0].body,first)
-  assert(!d.fuses&&!d.cold)
-}
 // No turn or collar input. Both the pack and the blink pounce commit
 // to the published capsule even if the runner turns during windup.
 for(const second of [false,true]) {
@@ -296,7 +256,7 @@ for(const id of [50,217,230]) {
   }
   until(d,'embers')
   const l=structuredClone(d.trail)
-  assert(d.embers.length===2&&d.stage.zones===3)
+  assert(d.embers.length===2&&d.trail&&!d.stage.zones)
   put(p,E.at(d.anchor,Math.PI/2,130))
   until(d,'strafe')
   frames(18)
@@ -436,8 +396,12 @@ for(const second of [false,true]) {
   st.landing=G.BossCombat.warn(G.getCreature(56),1,p,st.time)
   const next=st.encounter
   assert(d.parked&&!d.stage)
-  until(next,'flare')
-  next.bodies[1].die(null,true)
+  until(next,'flight')
+  next.owner.die(null,true)
+  until(next,'twins')
+  for(const bird of next.bodies) bird.die(null,true)
+  until(next,'rings')
+  next.owner.die(null,true)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
   close(d.owner.hp,hp)
@@ -447,8 +411,8 @@ for(const second of [false,true]) {
   assert(!st.encounter&&!st.spawnLocks.size)
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
-  'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Peaks counterplay | twin dives, hounds, lingering flame, double toll, hammer and rivets, handoff, 12 poses')
+  'teleport_in','channel','exposed','phase2_burst'].sort())
+console.log('PASS Peaks counterplay | hounds, lingering flame, double toll, hammer and rivets, handoff, 11 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -463,7 +427,7 @@ console.log('PASS Peaks counterplay | twin dives, hounds, lingering flame, doubl
     g.leavePractice()
   }
 }
-console.log('PASS 25/25 movement-only practice wins')
+console.log('PASS 20/20 movement-only practice wins')
 
 // Real Canvas and Web Audio. browser.mjs launches Chrome headless and muted
 // and fails the test on page errors, console warnings and network failures.
@@ -475,8 +439,8 @@ function scenes() {
   Settings.set('sfxVolume',.4)
   A.unlock()
   const c=document.querySelector('#field').getContext('2d')
-  const text=c.fillText,arc=c.arc,rect=c.roundRect
-  let d,paths=[],labels=[],audio=[],firstDeck
+  const text=c.fillText
+  let d,labels=[],audio=[],firstDeck
   const play=A.playBossSfx
   A.playBossSfx=(...args)=>{
     const result=play(...args)
@@ -485,14 +449,11 @@ function scenes() {
   }
   const check=(ok,msg)=>{if(!ok) throw Error([d?.dex,d?.stage?.name,msg].join(' '))}
   c.fillText=function(t,...args) {labels.push(String(t));return text.call(c,t,...args)}
-  for(const [kind,fn] of Object.entries({arc,rect})) c[kind==='rect'?'roundRect':'arc']=function(x,y,r,...args) {
-    const q=new DOMPoint(x,y).matrixTransform(this.getTransform())
-    paths.push({kind,r,h:args[0],x:q.x,y:q.y})
-    return fn.call(this,x,y,r,...args)
-  }
   function render() {
-    labels=[];paths=[]
+    labels=[]
+    const n=window.attacks.frames
     g.draw()
+    check(window.attacks.frames===n+1,'missing attack pass')
     const s=d.stage.name,w=c.canvas.width,h=c.canvas.height
     const hud=document.querySelector('.boss-cue')
     check(!d.stage.call&&!hud?.textContent,'unexpected HUD cue')
@@ -501,33 +462,16 @@ function scenes() {
     check(bars.length===1,'owner meter')
     const life=parseFloat(bars[0].style.getPropertyValue('--life'))
     if(d.owner) check(Math.abs(life-100*d.owner.hp/d.owner.maxHp)<.001,'owner HP')
-    const visible=q=>q.x>=0&&q.x<w&&q.y>=0&&q.y<h
-    const disks=r=>paths.filter(q=>q.kind==='arc'&&q.r===r&&visible(q)).length
-    const lanes=r=>paths.filter(q=>q.kind==='rect'&&q.h===r&&visible(q)).length
     if(d.owner) for(const b of d.bodies) {
       const x=b.x-(d.st.arena?0:d.p.x)-(d.st.panX||0)+w/2
       const y=b.y-(d.st.arena?-40:d.p.y)-(d.st.panY||0)+h/2
       check(x>b.r&&x<w-b.r&&y<h&&y>b.bodyH,'clipped body')
       if(!d.st.arena) check((y-b.bodyH-12)*innerHeight/h>=bars[0].getBoundingClientRect().bottom,'boss behind HUD')
     }
-    if(s==='enter') check(disks(39)>=d.points.length,'arrival')
-    if(s==='enter'&&d.dex===56) check(disks(142)>=2&&disks(62),'open sun')
-    if(s==='enter'&&d.dex===50) check(disks(48),'cold center')
-    if(s==='enter'&&d.dex===217) check(disks(52)===2&&!d.star,'landing bombs')
-    if(s==='enter'&&d.dex===230) check(lanes(48)===2,'belts')
-    if(s==='flare') check(disks(46)===(d.second?3:2),'wing flares')
-    if(s==='dive') check(lanes(54)&&d.stage.marks[0].body,'dive')
-    if(s==='bracket'||s==='hounds') check(lanes(36)===(d.second?3:2),'hound pack')
-    if(s==='pounce') check(lanes(56),'pounce')
-    if(s==='breath'||s==='blaze') check(disks(d.range),'cone')
-    if(s==='embers'||s==='strafe') check(disks(44)>=2&&lanes(48),'ember pair and fire trail')
-    if(s==='afterburn') check(lanes(48)&&!d.embers.length,'fire trail')
-    if(s==='afterburn') check(disks(44)>=2&&d.heat.length===2,'burning pools')
-    if(s==='cross') check(lanes(48)===2,'cross')
-    if(s==='ring') check(disks(176)&&disks(92),'double toll')
-    if(s==='scythe') check(disks(206),'locked scythe')
-    if(s==='hammer') check(disks(78),'hammer')
-    if(s==='rail'||s==='rivet') check(lanes(44)===(d.second?3:2),'rivet lanes')
+    if(s==='blaze') check(Number.isFinite(d.stream),'active jet')
+    if(s==='afterburn') check(d.heat.length===2&&d.trail,'burning trail')
+    if(s==='scythe') check(d.stage.weapons.blades.length===1,'swinging scythe')
+    if(s==='rivet'||s==='hounds') check(d.stage.weapons.shots.every(l=>l.head),'flying shots')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -563,8 +507,6 @@ function scenes() {
         return render()
       }
       let axis=[0,0]
-      if(d.dex===56&&s==='split'&&d.owner.hp===d.owner.maxHp) d.bodies[1].hurt(85)
-      if(d.dex===56&&s==='ready') axis=[.85,.52]
       if(d.dex===229&&d.second) {
         if(s==='phase2_burst') axis=[-1,0]
         if(s==='bracket'&&d.k<.3) axis=[0,1]
@@ -613,6 +555,7 @@ function scenes() {
 const capture=process.argv.includes('--capture')
 if(capture) mkdirSync('artifacts/peaks',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
+  await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.peaks=('+scenes.toString()+')()')
   await ev('G.Sprites.preload([1001,...[56,229,50,217,230].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
@@ -638,7 +581,7 @@ await browser(async({send,evaluate:ev})=>{
       await shot(next+'-phase2')
       await ev('peaks.finish()')
     }
-    console.log('PASS',width+'x'+height,'| 10 run/practice renders, both phases, 20 SFX, chest/swap/level music, wordless floor, single HP bar')
+    console.log('PASS',width+'x'+height,'| 8 run/practice renders, both phases, 16 SFX, chest/swap/level music, weapon art, single HP bar')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
+import {evade} from './trial-steering.mjs'
 import {harness} from './m4-harness.mjs'
+import {watchBossArt} from './boss-attack-check.mjs'
 import {browser} from './browser.mjs'
 
 const {G,start}=harness()
@@ -10,7 +12,7 @@ const specs=[
   [223,'Standards at Dawn',2.1,3,126,'D Mixolydian','ranks','lance'],
   [17,'Wind Trade',1.7,2,148,'A Lydian','swoop','eye'],
   [220,'Nine Teeth Close',2.4,1,92,'E Phrygian','keys','blast'],
-  [227,'The First Toll',1.8,1,108,'B Dorian','green','stop'],
+  [227,'The First Toll',1.8,1,108,'B Dorian','gales','gavel'],
   [11,'Day Without Shadows',2.6,1,84,'C Ionian','inner','outer']
 ]
 const idle=[0,0],dt=1/60
@@ -90,9 +92,9 @@ for(const [id,name,time,n,bpm,key,a,b] of specs) {
       assert(!G.Projectiles.nearest(M.list,p.x,p.y,1e4,new Set([foot])))
     }
     until(d,a)
-    assert.equal(d.stage.call,id===227?'GO':'')
+    assert.equal(d.stage.call,'')
     until(d,b)
-    assert.equal(d.stage.call,id===227?'STOP':'')
+    assert.equal(d.stage.call,'')
     phase(d)
     frames(44);assert.equal(stage(d),'phase2_burst')
     frames(1);assert.equal(stage(d),a)
@@ -159,10 +161,9 @@ for(const i of [-1,0,1]) {
   assert.equal(d.wiped,1)
   assert.equal(st.runScore,score)
   assert.equal(st.drops.length+p.kills+p.gold+st.hearts.length,0)
-  if(i) close(p.hp,hp)
-  else assert(p.hp<hp&&hp-p.hp<=.18*p.maxHp+.001)
+  close(p.hp,hp)
 }
-console.log('PASS courts | obstacles, hazards, spawn holds, restoration, uncredited wipe, elite & boss immunity, both refuges')
+console.log('PASS courts | obstacles, hazards, spawn holds, restoration, uncredited wipe, elite & boss immunity, harmless arrival')
 // Use real damage, no regeneration and no random dodges for penalty checks.
 function vulnerable(p) {
   p.invuln=p.S.dodge=p.S.regen=0
@@ -185,7 +186,7 @@ for(const sign of [-1,1]) for(const safe of [false,true]) {
   const cut=d.lance.to.x
   assert.equal(d.lance.sign,sign)
   close((cut-p.x)*sign,60)
-  frames(30,[safe?sign:-sign,0])
+  frames(30,safe?[0,1]:idle)
   close(d.lance.to.x,cut)
   until(d,'charge')
   const lead=d.bodies[d.leader],x=lead.x
@@ -193,7 +194,7 @@ for(const sign of [-1,1]) for(const safe of [false,true]) {
   until(d,safe?'exposed':'gap')
   if(safe) {
     close(loss(p),0);assert(d.bodies.every(b=>b.exposed));close(d.remaining,1.8)
-  } else assert(loss(p)>.35)
+  } else assert(loss(p)>0)
   if(d.second) assert.notEqual(d.leader,0)
 }
 {
@@ -203,7 +204,7 @@ for(const sign of [-1,1]) for(const safe of [false,true]) {
   Object.assign(d.p,E.mix(d.lanes[0].from,d.lanes[0].to,.5))
   until(d,'gap');assert(loss(d.p)>0)
 }
-console.log('PASS Goldwind | corridor vs ribbons, both committed lance sides, sweeps, heavy hit, crown pass and exposure')
+console.log('PASS Goldwind | corridor vs ribbons, both lance directions, contact, crown pass and exposure')
 
 for(const second of [false,true]) for(const safe of [false,true]) {
   const d=arrive(17,true),p=d.p
@@ -232,17 +233,16 @@ for(const second of [false,true]) for(const safe of [false,true]) {
   for(const [i,b] of d.bodies.entries()) close(E.dist(b,d.lanes[i].to),0)
   assert.equal(loss(p)>0,!safe)
   until(d,'eye')
-  close(d.eye.r,second?60:82)
   vulnerable(p)
-  Object.assign(p,E.at(d.eye,0,safe?d.eye.r-2:d.eye.r+2))
   until(d,'gust')
-  frames(15);assert(d.bodies.every(b=>E.dist(b,d.eye)>d.eye.r))
-  until(d,safe?'exposed':'gap')
+  Object.assign(p,safe?E.at(d.eye,0,-198):E.pos(d.bodies[0]))
+  frames(5)
   assert.equal(loss(p)>0,!safe)
+  until(d,safe?'exposed':'gap')
   if(safe) close(d.remaining,1.3)
   until(d,'swoop')
 }
-console.log('PASS High Gale | two crossing swept bodies, refuge, storm eye boundary, exposure, faster dives and tighter second phase')
+console.log('PASS High Gale | two crossing swept bodies, outside orbit dodge, talon contact, exposure, faster dives and tighter second phase')
 
 function checkPlates(d) {
   assert.deepEqual(d.plates.map(f=>f.n),[1,2,3])
@@ -263,135 +263,96 @@ function checkPlates(d) {
     checkPlates(d)
     assert.deepEqual(d.order,order)
     assert.equal(d.stage.call,order[0]===3?'REVERSE':'')
-    assert(!d.shelter)
     const bad=d.plates[order[2]-1],sounds=[]
     stepTo(p,d.anchor)
     const sound=d.sound
     d.sound=(...args)=>sounds.push(args)
     vulnerable(p)
     stepTo(p,bad)
-    assert.equal(d.progress,0);assert(loss(p)>.15&&bad.errorUntil>d.clock)
+    assert.equal(d.progress,0);assert(loss(p)===0&&bad.errorUntil>d.clock)
     assert.equal(sounds[0][0],'wrong')
     const after=p.hp
     frames(36);close(p.hp,after);assert.equal(sounds.length,1)
     d.sound=sound
     for(const [i,n] of order.entries()) {
-      assert(!d.shelter)
       stepTo(p,d.plates[n-1]);assert.equal(d.progress,i+1)
       if(i===0) {
         stepTo(p,d.anchor);stepTo(p,d.plates[n-1])
-        assert.equal(d.progress,1);assert(p.hp<after)
+        assert.equal(d.progress,1);close(p.hp,after)
       }
     }
     assert.equal(stage(d),'blast')
-    assert(d.shelter && E.dist(d.shelter,p)<d.shelter.r)
+    assert(d.plates.every(f=>f.pressed))
+    const bolts=d.stage.weapons.shots
+    assert(bolts.some(l=>l.stop>0)&&bolts.some(l=>l.stop==null))
+    const f=d.plates[order.at(-1)-1]
+    Object.assign(p,E.at(f,E.angle(d.owner,f),18))
     vulnerable(p)
     until(d,'exposed');close(loss(p),0);close(d.remaining,2.1)
     if(!d.second) {phase(d);assert(d.pending);until(d,'phase2_burst')}
   }
 }
-for(const complete of [true,false]) {
+{
   const d=arrive(220,true)
-  land(d);until(d,'keys')
-  for(const f of d.plates.slice(0,complete?3:2)) stepTo(d.p,f)
-  until(d,'blast')
-  assert.equal(!!d.shelter,complete)
+  land(d);until(d,'blast')
+  assert(!d.plates.some(f=>f.pressed))
+  const l=d.stage.weapons.shots[0]
   vulnerable(d.p)
-  stepTo(d.p,d.anchor)
+  stepTo(d.p,E.mix(l.from,l.to,.54))
+  until(d,'deadbolts')
+  frames(5);close(loss(d.p),0)
+  assert(l.head&&E.dist(l.from,l.head)>0)
   until(d,'gap')
-  assert(loss(d.p)>.4&&!d.owner.exposed)
+  assert(loss(d.p)>0&&!d.owner.exposed)
 }
-console.log('PASS Nine Locks | 263 minimum separation, hover cage, wrong/repeated entries, buzzer, reverse and normal cycles, shelter, timeout')
+console.log('PASS Nine Locks | three solid shields, reverse and normal orders, stopped and unblocked bolts')
 
 for(const second of [false,true]) {
   const d=arrive(227,true),p=d.p
   land(d);if(second) phase(d)
-  until(d,'green')
-  const q=d.target
-  assert.equal(d.stage.call,'GO')
-  assert(E.dist(p,q)>=(second?180:212)&&G.World.floor(q.x,q.y))
-  close(d.remaining,second?1.25:1.5)
-  const slowest=Math.min(...G.STARTERS.map(h=>h.spd))*1.68
-  assert(E.dist(p,q)-q.r<=slowest*(d.remaining-.33))
-  frames(44) // A late start still gets another GO at the same goal.
+  until(d,'gales')
+  const shots=d.stage.weapons.shots
+  assert.equal(shots.length,second?5:3)
+  assert(!d.target&&!d.stage.call)
+  until(d,'crosswind')
+  frames(8)
+  const shot=shots[Math.floor(shots.length/2)]
+  assert(E.dist(shot.head,shot.from)>25)
   vulnerable(p)
-  while(stage(d)==='green') frames(1,G.U.norm(q.x-p.x,q.y-p.y))
-  assert.equal(stage(d),'stop');assert.equal(d.stage.call,'STOP')
-  close(d.remaining,second?.9:1.05)
-  p.vx=610
-  until(d,'green')
-  close(loss(p),0);assert.equal(d.target,q)
-  for(let i=0;i<140 && !d.owner.exposed;i++)
-    frames(1,stage(d)==='green'?G.U.norm(q.x-p.x,q.y-p.y):idle)
-  assert.equal(stage(d),'exposed')
-  close(d.remaining,1.65);close(loss(p),0)
-  assert(!d.target)
-  until(d,'green')
-  const goal=d.target
-  frames(18)
-  while(stage(d)==='green') frames(1,G.U.norm(goal.x-p.x,goal.y-p.y))
-  assert.equal(stage(d),'exposed')
-  until(d,'stop')
+  stepTo(p,shot.head)
+  assert(loss(p)>0)
+  until(d,'gavel')
   vulnerable(p)
-  frames(1,[1,0]);assert(loss(p)>.3)
-  const hp=p.hp
-  frames(35,[1,0]);close(p.hp,hp)
-  until(d,'green');until(d,'stop')
-  vulnerable(p)
-  stepTo(p,d.target)
-  assert(!d.owner.exposed)
-  until(d,'green');frames(1);assert(d.owner.exposed)
+  const h=d.stage.weapons.drops[0]
+  assert.equal(E.dist(h,p),0)
+  frames(1,[1,0]);close(loss(p),0)
+  Object.assign(p,E.at(h,Math.PI,95))
+  until(d,'exposed')
+  close(loss(p),0)
 }
-{
-  const d=arrive(227,true)
-  land(d);until(d,'green')
-  vulnerable(d.p)
-  until(d,'toll')
-  assert(loss(d.p)>.4&&!d.owner.exposed)
-  until(d,'green');assert(d.target)
-}
-console.log('PASS Four Winds | reachable goal, repeated stop lights, voluntary movement only, one heavy fine per red, toll, exposure and tempo')
+console.log('PASS Four Winds | moving hammers, no movement penalty, falling gavel, exposure')
 
-for(const second of [false,true]) {
+for(const second of [false,true]) for(const dodge of [false,true]) {
   const d=arrive(11,true),p=d.p
   land(d);if(second) phase(d)
-  until(d,'inner');vulnerable(p)
-  const start=E.pos(d.owner)
-  for(const s of ['inner','outer','inner','outer']) {
-    until(d,s)
-    close(d.remaining,(s==='inner'?1.12:1.18)-(second?.16:0))
-    assert(d.remaining<(s==='inner'?1.55:1.3))
-    const t=d.clock
-    while(stage(d)===s) {
-      const last=E.pos(d.owner)
-      Object.assign(p,E.at(d.owner,0,s==='inner'?48:170))
-      frames(1)
-      assert(E.dist(last,d.owner)<=46*dt+.001)
-    }
-    assert.equal(stage(d),'gap');close(d.remaining,.12)
-    assert(d.clock-t+d.remaining<1.32)
-    close(loss(p),0)
+  for(const [wind,flight] of [['inner','sunrays'],['outer','halos']]) {
+    until(d,wind)
+    const rays=d.stage.weapons.shots
+    assert(rays.every(l=>!l.head))
+    vulnerable(p)
+    const i=wind==='inner'?0:rays.findIndex(l=>Math.sin(E.angle(l.from,l.to))>.55)
+    const a=E.angle(rays[i].from,rays[i].to)
+    const b=E.angle(rays[i+1].from,rays[i+1].to)
+    const gap=a+Math.atan2(Math.sin(b-a),Math.cos(b-a))/2
+    Object.assign(p,E.at(d.owner,dodge?gap:a,142))
+    until(d,flight)
+    frames(8);close(loss(p),0)
+    assert(rays.every(l=>l.head&&E.dist(l.from,l.head)>12))
+    until(d,'gap')
+    assert.equal(loss(p)>0,!dodge)
   }
-  assert(E.dist(start,d.owner)>28)
-  until(d,'inner')
-  while(stage(d)==='inner') stepTo(p,E.at(d.owner,0,124))
-  assert(loss(p)>0)
-  until(d,'outer');vulnerable(p)
-  while(stage(d)==='outer') stepTo(p,d.owner)
-  assert(loss(p)>0)
 }
-{
-  const d=arrive(11),p=d.p
-  land(d);until(d,'inner');vulnerable(p)
-  stepTo(p,E.at(d.owner,0,d.limit-3));close(loss(p),0)
-  stepTo(p,E.at(d.owner,0,d.limit+2))
-  assert.equal(stage(d),'relocate')
-  assert(loss(p)>.5);close(E.dist(p,d.anchor),0)
-  const hp=p.hp
-  until(d,'ready');close(p.hp,hp)
-  close(E.dist(p,d.owner),0)
-}
-console.log('PASS Halo | continuous inner/outer alternation, moving hit boundaries, phase speedup and heavy single relocation penalty')
+console.log('PASS Halo | real rays and halos, gaps between shots, both tempos')
 {
   const first=arrive(220)
   land(first)
@@ -584,42 +545,8 @@ function playThrough() {
   for(const [id] of specs) for(const hero of G.STARTERS) {
     g.practice(G.Regions.BY.plains,hero,G.getCreature(id))
     const {st,player:p}=g,d=st.encounter,a=st.arena
-    const target=(q,range=8)=>{
-      const x=q.x-p.x,y=q.y-p.y,r=Math.hypot(x,y)
-      return r<range?idle:[x/r,y/r]
-    }
-    const nearest=()=>G.Encounters.closest(d.owner,p.x,p.y)
-    let outward=1
-    function steer() {
-      const s=d.stage.name
-      switch(id) {
-        case 223:
-          if(s==='exposed') return target(nearest(),36)
-          if(s==='lance'||s==='charge') return target(G.Encounters.at(d.lance.to,0,52*d.lance.sign))
-          if(s==='ranks'||s==='ribbons') return target(G.Encounters.mix(d.center.from,d.center.to,.5))
-          return d.owner?target(d.anchor):idle
-        case 17:
-          if(s==='enter') return idle
-          if(s==='swoop'||s==='dive') return target(G.Encounters.at(d.cross,0,d.cross.x>0?-110:110))
-          if(s==='eye'||s==='gust') return target(d.eye)
-          return target(nearest(),60)
-        case 220:
-          if(s==='keys') return target(d.plates[d.order[d.progress]-1])
-          if(s==='exposed') return target(d.anchor,32)
-          return idle
-        case 227:
-          if(s==='green') return target(d.target)
-          if(['recover','exposed'].includes(s)) return target(d.owner,28)
-          return idle
-        case 11:
-          if(s==='enter') return target(d.refuges[1])
-          if(s==='inner'&&d.k===0) outward=d.owner.x>0?-1:1
-          const outer=s==='outer'||s==='gap'&&d.cue==='b'
-          return target(G.Encounters.at(d.owner,0,outward*(outer?156:54)))
-      }
-    }
     for(let frame=0;!a.result&&frame<60*660;frame++) {
-      g.tick(dt,steer())
+      g.tick(dt,evade(G,p,st,idle))
       assert([a.target.hp,p.hp,p.x,p.y].every(Number.isFinite))
     }
     assert.equal(a.result,'win',hero.name+' vs '+id+' after '+st.time+'s')
@@ -767,8 +694,8 @@ function scenes() {
   g.frameStep=()=>{}
   for(const [k,v] of Object.entries({sound:false,sfxVolume:0,musicVolume:0})) G.Settings.set(k,v)
   const c=document.querySelector('#field').getContext('2d')
-  const text=c.fillText,arc=c.arc,rect=c.roundRect,line=c.lineTo
-  let calls=[],paths=[],d
+  const text=c.fillText
+  let calls=[],d
   const check=(ok,msg)=>{if(!ok) throw Error(d?.dex+' '+d?.stage?.name+' '+msg)}
   const points=(x,y)=>new DOMPoint(x,y).matrixTransform(c.getTransform())
   c.fillText=function(t,x,y,...args) {
@@ -776,14 +703,14 @@ function scenes() {
     calls.push({t,x:p.x,y:p.y,width:c.measureText(t).width*m.a,size:parseFloat(c.font.match(/[\d.]+px/)?.[0])*m.a})
     return text.call(c,t,x,y,...args)
   }
-  for(const [key,fn] of Object.entries({arc,roundRect:rect,lineTo:line})) c[key]=function(x,y,...args) {
-    if(key!=='lineTo'||paths.length<4000) paths.push({key,...G.Encounters.pos(points(x,y)),r:args[0]})
-    return fn.call(c,x,y,...args)
-  }
   function render() {
-    calls=[];paths=[]
+    calls=[]
+    const n=window.attacks.frames
     g.draw()
-    const s=d.stage,call=calls.find(o=>o.t===s.call)
+    check(window.attacks.frames===n+1,'missing attack pass')
+    const s=d.stage
+    const caption=[s.call,d.remaining.toFixed(1)].filter(Boolean).join('  ')
+    const call=calls.find(o=>o.t===caption)
     const w=c.canvas.width,h=c.canvas.height
     if([11,17,223].includes(d.dex)) {
       check(!s.call,'unexpected callout')
@@ -792,8 +719,8 @@ function scenes() {
       const hud=document.querySelector('.boss-cue')
       if(hud&&d.owner&&!d.owner.exposed) check(!hud.textContent,'instruction in HUD')
     }
-    if(s.call) {
-      check(call,'missing '+s.call)
+    if(s.name==='keys') {
+      check(call,'missing '+caption)
       check(call.x>call.width/2&&call.x+call.width/2<w&&call.y>20&&call.y<h-20,'clipped text')
       check(call.size*innerWidth/w>=17,'text too small')
       const moves=document.querySelector('#moves')
@@ -803,23 +730,13 @@ function scenes() {
     const bars=document.querySelectorAll('.boss-hud,.arena-foe .arena-bar')
     check(bars.length===1,'duplicate or missing bar')
     if(d.owner) check(Math.abs(parseFloat(bars[0].style.getPropertyValue('--life'))-d.owner.hp/d.owner.maxHp*100)<.001,'life')
-    const has=r=>paths.some(p=>p.key==='arc'&&p.r===r&&p.x>0&&p.x<w&&p.y>0&&p.y<h)
-    if(s.name==='enter') check(has(39),'arrival footprints')
-    if(d.dex===11&&s.name==='enter') check(paths.filter(p=>p.key==='arc'&&p.r===54).length>=2,'shelters')
-    if(s.name==='keys') check(has(32)&&[1,2,3].every(n=>calls.some(o=>o.t===n)),'plates')
-    if(s.name==='blast') check(d.shelter&&has(d.shelter.r),'shelter')
-    if(s.name==='green'||s.name==='stop') check(has(62)&&has(40),'traffic light and goal')
-    if(s.name==='swoop'||s.name==='dive') {
-      check(paths.filter(p=>p.key==='roundRect'&&p.r>400).length>=2,'crossing lanes')
-      check(has(34),'safe pocket')
-    }
-    if(s.name==='eye'||s.name==='gust') check(has(d.eye.r),'storm eye')
-    if(s.name==='ranks') check(paths.some(p=>p.key==='roundRect'&&p.r>300),'parallel lanes')
-    if(s.name==='lance'||s.name==='charge') check(paths.filter(p=>p.key==='lineTo').length>50,'sweep and side arrows')
-    if(s.name==='inner'||s.name==='outer') check(has(d.limit)&&has(s.name==='inner'?d.inner:d.outer),'moving rings')
+    if(s.name==='keys') check([1,2,3].every(n=>calls.some(o=>o.t===n)),'solid plates')
+    if(s.name==='blast') check(s.weapons.shots.some(l=>l.stop>0),'cover')
+    if(s.name==='dive'||s.name==='gust') check(d.bodies.every(b=>b.trailPoints.length),'talon trails')
+    if(s.name==='charge') check(d.lance&&d.k>0,'lance')
+    if(['sunrays','halos','crosswind','deadbolts'].includes(s.name))
+      check(s.weapons.shots.every(l=>l.head),'moving shots')
     if(d.dex===223) for(const b of d.bodies) check(calls.some(o=>o.t===b.roleBadge),'role badge')
-    if(s.name==='enter'&&d.plan.radius) check(has(d.plan.radius),'court boundary')
-    if(s.name==='phase2_burst') check(paths.filter(p=>p.key==='arc').length>=6,'burst arcs')
     return s.call
   }
   function open(id,practice,reduced) {
@@ -840,13 +757,12 @@ function scenes() {
     const tick=()=>{
       const s=d.stage.name,p=d.p
       let axis=[0,0]
-      if(s==='keys' && name==='blast') {
+      if(s==='keys' && ['blast','deadbolts'].includes(name)) {
         const q=d.plates[d.order[d.progress]-1]
         axis=G.U.norm(q.x-p.x,q.y-p.y)
       }
       if(d.dex===220 && s==='phase2_burst' && G.Encounters.dist(p,d.anchor)>8)
         axis=G.U.norm(d.anchor.x-p.x,d.anchor.y-p.y)
-      if(s==='green' && d.k<.38) axis=G.U.norm(d.target.x-p.x,d.target.y-p.y)
       if(s==='swoop' && d.k<.34) axis=[-1,0]
       if(s==='enter'&&d.dex===11&&p.x<d.anchor.x+68) axis=[1,0]
       if(s==='outer'&&G.Encounters.dist(p,d.owner)<168) axis=[1,0]
@@ -866,6 +782,7 @@ function scenes() {
 const capture=process.argv.includes('--capture')
 if(capture) mkdirSync('artifacts/plains',{recursive:true})
 await browser(async({evaluate:ev,send})=>{
+  await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.plains=('+scenes.toString()+')()')
   await ev('G.Sprites.preload([223,17,220,227,11].map(id=>G.Sprites.bossKey(id)))')
   for(const width of [1280,390]) {
@@ -883,7 +800,7 @@ await browser(async({evaluate:ev,send})=>{
       }
       seen.add(await ev('plains.open('+[id,practice,practice].join(',')+')'))
       await shot('arrival')
-      const stages=id===17?[a,'dive',b,'gust']:id===223?[a,b,'charge']:[a,b]
+      const stages=id===17?[a,'dive',b,'gust']:id===223?[a,b,'charge']:id===11?[a,'sunrays',b,'halos']:id===227?[a,'crosswind',b]:[a,b,'deadbolts']
       for(const name of stages) {
         seen.add(await ev('plains.seek("'+name+'")'))
         await shot(name)
@@ -893,8 +810,8 @@ await browser(async({evaluate:ev,send})=>{
       await shot(id===220?'reverse':a+'-phase2')
       await ev('G.Game.st.encounter.owner.die(null,true);G.Game.draw()')
     }
-    assert.deepEqual([...seen].sort(),['','GO','REVERSE','STOP'])
-    console.log('PASS',width+'x'+height,'| 10 run/practice scenes, normal and reduced motion, wordless telegraphs, GO/STOP/REVERSE, visible geometry and owner HP')
+    assert.deepEqual([...seen].sort(),['','REVERSE'])
+    console.log('PASS',width+'x'+height,'| 10 run/practice scenes, normal and reduced motion, physical attacks, REVERSE, cover and owner HP')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

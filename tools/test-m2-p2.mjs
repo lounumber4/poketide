@@ -33,8 +33,8 @@ async function layers() {
     Hazards.aftermath.push({x:0,y:180,r:60,planeHazard:true,key:'w',elapsed:.25,theme:Hazards.themes.w})
     Combat.danger(-230,-80,42,10)
     Combat.danger(200,-100,22,10,{x:-100,y:-100})
-    // The original crater coexists with the hostile shots and ground
-    // hazards whose draw order this fixture checks.
+    // Even a forced legacy arrival must not paint a warning over the
+    // ordinary foe and plane hazard passes.
     G.Encounters.disabled.add(10)
     try {st.landing=BossCombat.warn(G.getCreature(10),3,{x:-300,y:0,hover:true},st.time-1)}
     finally {G.Encounters.disabled.delete(10)}
@@ -60,8 +60,8 @@ async function layers() {
       for(const [obj,key,tag] of [
         [FX,'draw','proc'],[Combat,'drawTrails','trail'],[Combat,'drawWeapon','weapon'],
         [foe,'draw','foe'],[boss,'draw','boss'],[p,'draw','player'],[foe,'drawWarning','charge'],
-        [Combat,'drawDanger','area'],[Hazards,'draw','hazard'],[BossCombat,'draw','tell'],
-        [BossCombat,'warning','landing'],[Combat,'drawHostileShots','shot'],[FX,'drawLabels','feedback']
+        [Combat,'drawDanger','area'],[Hazards,'draw','hazard'],
+        [Combat,'drawHostileShots','shot'],[FX,'drawLabels','feedback']
       ]) observe(obj,key,(draw,args)=>{
         pass=tag==='weapon'?(args[1]?'main':'extra'):tag
         draw(...args)
@@ -76,13 +76,14 @@ async function layers() {
       const has=(tag,op,alpha,color)=>log.some(([t,k,a,s])=>
         t===tag && k===op && Math.abs(a-alpha)<1e-6 && (!color || s===color))
       const order=[...new Set(log.map(row=>row[0]))].join()
-      check(order==='trail,proc,extra,main,foe,boss,player,charge,area,hazard,tell,landing,shot,feedback',order)
+      check(!BossCombat.draw&&!BossCombat.warning&&!G.PlainsArt.ground,'boss floor overlay')
+      check(order==='trail,proc,extra,main,foe,boss,player,charge,area,hazard,shot,feedback',order)
       check(has('proc','stroke',opacity*.45,'#73cfa1') && has('proc','fillRect',opacity*.45,'#61cafe'),'procs')
       check(has('trail','drawImage',opacity*.45) && has('extra','drawImage',opacity*.7),'trail and orbit')
       check(has('main','stroke',opacity,'#77bedf'),'main attack')
       for(const actor of ['foe','boss','player']) check(has(actor,'drawImage',1),actor+' opacity')
       check(has('foe','fillRect',1,'#fff3ce') && has('foe','fillRect',1,'#f34c65'),'wound and trail')
-      for(const tag of ['charge','area','hazard','tell','landing','shot'])
+      for(const tag of ['charge','area','hazard','shot'])
         check(has(tag,'stroke',1,'#ffb020') && has(tag,'stroke',1,'#180b21'),tag+' border on '+plane.id)
       check(has('hazard','stroke',1,'#c84bff') && has('shot','fill',1,'#ff3b4f'),'hostile palette')
       check(has('feedback','fillText',1) && document.querySelector('.xp-bank').innerText.includes('40'),'feedback')

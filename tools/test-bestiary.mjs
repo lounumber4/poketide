@@ -138,7 +138,7 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,
   [1,228],[1,221],[1,113],[1,114],[1,231],[4,231]]) {
   const c=G.getCreature(dex),plane=planes[index]
   g.practice(plane,heroes[1],c)
-  const a=g.st.arena,base=a.target
+  const a=g.st.arena,base=a.target,fullHp=base.maxHp
   const n=B.total(dex),local=B.planeTotal(plane)
   function land() {
     if(!a.target.pending) return
@@ -155,6 +155,17 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,
   assert.equal(B.total(ally.dex),allyTotal)
   for(let streak=1;streak<=3;streak++) {
     const e=a.target
+    if(dex===56) {
+      g.player.invuln=g.player.signature.t=500
+      assert.equal(e.maxHp,fullHp*(1+.1*(streak-1))*.2)
+      e.die(null,true)
+      step(75)
+      assert.equal(e.bodies.length,2)
+      for(const bird of e.bodies) bird.die(null,true)
+      step(75)
+      assert.equal(e.maxHp,fullHp*(1+.1*(streak-1))*.5)
+      assert.equal(a.streak,streak-1)
+    }
     e.die(null,true)
     e.die(null,true)
     assert.equal(B.total(dex),n+streak)
@@ -170,7 +181,7 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,
     step(1)
     assert.notEqual(a.target,e)
     assert.equal(a.target.dex,dex)
-    assert.equal(a.target.hp,base.maxHp*(1+.1*streak))
+    assert.equal(a.target.hp,fullHp*(1+.1*streak))
     assert.equal(a.target.damage,base.damage*(1+.1*streak))
     land()
     assert.equal(enemies.list.length,1)
@@ -179,7 +190,7 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,
   a.build=B.edit(a.hero,a.build,'max')
   g.restartDuel()
   const previous=g.player
-  assert.equal(a.target.maxHp,base.maxHp*1.3)
+  assert.equal(a.target.maxHp,fullHp*1.3)
   G.Projectiles.spawn({friendly:false,x:0,y:0})
   G.Hazards.zone(previous,0,0,100,1,null,1)
   g.st.foeZones=[{}]
@@ -196,7 +207,7 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,
   assert.equal(g.player.level,B.maxLevel)
   assert.equal(g.player.hp,previous.maxHp)
   assert.equal(a.streak,0)
-  assert.equal(a.target.maxHp,base.maxHp)
+  assert.equal(a.target.maxHp,fullHp)
   assert.equal(a.target.damage,base.damage)
   assert.equal(B.total(dex),n+3)
   assert(!g.st.foeZones && !g.st.cairns)

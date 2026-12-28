@@ -167,12 +167,12 @@ G.EncounterProfiles = {
         "recipe": "sin 196>784/580 + N5800/210"
       },
       "a": {
-        "action": G.L('text.17d518c1e9'),
+        "action": G.L('text.e2357b2357'),
         "label": G.L('text.fe5d2a7e62'),
         "recipe": "tri 884>221/440"
       },
       "b": {
-        "action": G.L('text.290c877416'),
+        "action": G.L('text.c61bbc7324'),
         "label": G.L('text.9779803012'),
         "recipe": "saw 132>528/360 + N1260/260"
       },
@@ -263,7 +263,7 @@ G.EncounterProfiles = {
         "recipe": "tri 1340>230/105"
       },
       "b": {
-        "action": G.L('text.e3e8bab370'),
+        "action": G.L('text.773f271338'),
         "label": G.L('text.3f96a85b73'),
         "recipe": "N4200/235 + saw 310>88/170"
       },
@@ -741,25 +741,25 @@ G.EncounterProfiles = {
     "dex": 56,
     "plan": "solar-forge",
     "tags": [
-      "multi-body",
       "hover",
-      "spawn-lock"
+      "spawn-lock",
+      "rebirth"
     ],
-    "bodyCount": 2,
-    "warning": 1.65,
+    "bodyCount": 1,
+    "warning": 1.15,
     "gaps": [
       0.28,
       0.48
     ],
     "exposed": 1.35,
     "musicProfile": {
-      "bpm": 154,
-      "keyMode": "E Mixolydian",
-      "rootMidi": 64,
+      "bpm": 144,
+      "keyMode": "D Dorian",
+      "rootMidi": 62,
       "scale": [
         0,
         2,
-        4,
+        3,
         5,
         7,
         9,
@@ -768,63 +768,63 @@ G.EncounterProfiles = {
       "stepsPerBar": 8,
       "bassPattern": [
         0,
-        4,
+        5,
         3,
-        6
+        4
       ],
       "motifSequence": [
-        0,
-        2,
         4,
         null,
-        2,
-        4,
+        7,
         6,
-        null
+        5,
+        2,
+        null,
+        3
       ],
       "arp": [
-        2,
+        0,
         4,
-        6
+        7
       ],
-      "drumPattern": "KhThKh.S",
+      "drumPattern": "K.hTK.Sh",
       "synth": {
-        "lead": "sawtooth",
-        "bass": "square",
-        "lowpassHz": 3200,
-        "detuneCents": 8
+        "lead": "triangle",
+        "bass": "sine",
+        "lowpassHz": 2380,
+        "detuneCents": 4
       },
       "sting": [
         0,
-        6,
-        7
+        4,
+        9
       ],
       "phase2": {
-        "bpmDelta": 10,
-        "transpose": 2,
-        "layer": "octave",
+        "bpmDelta": 14,
+        "transpose": 0,
+        "layer": "fifth",
         "doubleTime": "hats"
       }
     },
     "sfxProfile": {
       "enter": {
-        "action": G.L('text.9412c33281'),
-        "label": G.L('text.cbb4919b3d'),
+        "action": G.L('text.f086d2ce72'),
+        "label": G.L('text.2036d807e1'),
         "recipe": "tri 405>1215/280 + N3280/100"
       },
       "a": {
-        "action": G.L('text.e145421244'),
-        "label": G.L('text.eef9fbaa5d'),
+        "action": G.L('text.3ddfe844ee'),
+        "label": G.L('text.366dd08ea9'),
         "recipe": "N5120/330 + saw 320>155/170"
       },
       "b": {
-        "action": G.L('text.d1ec66a68d'),
-        "label": G.L('text.bddaa7880d'),
+        "action": G.L('text.348df31c83'),
+        "label": G.L('text.28b88fb7a2'),
         "recipe": "saw 748>84/220"
       },
       "phase2": {
-        "action": G.L('text.77e6f57c93'),
-        "label": G.L('text.54bf3dc2c4'),
+        "action": G.L('text.a8cab43602'),
+        "label": G.L('text.a40d34c0fb'),
         "recipe": "sin 142>852/310 + N4120/160"
       }
     }
@@ -1109,12 +1109,11 @@ G.EncounterProfiles = {
     "dex": 114,
     "plan": "last-sky",
     "tags": [
-      "spawn-lock",
       "hover",
-      "arena-cage"
+      "inhale"
     ],
     "bodyCount": 1,
-    "warning": 2.1,
+    "warning": 1.25,
     "gaps": [
       0.22,
       0.52
@@ -1176,23 +1175,23 @@ G.EncounterProfiles = {
     },
     "sfxProfile": {
       "enter": {
-        "action": G.L('text.107772c197'),
-        "label": G.L('text.49a2fc4a47'),
+        "action": G.L('text.483b393678'),
+        "label": G.L('text.849f910c78'),
         "recipe": "sin 523>1046/320 + @90 tri 658>1316/290"
       },
       "a": {
-        "action": G.L('text.90bee4123c'),
-        "label": G.L('text.a7afddb682'),
+        "action": G.L('text.22b3695ed7'),
+        "label": G.L('text.04ed71507f'),
         "recipe": "sin 392>588/170"
       },
       "b": {
-        "action": G.L('text.7dbc2dddcb'),
-        "label": G.L('text.91c38fc743'),
+        "action": G.L('text.b5222301b9'),
+        "label": G.L('text.3369eebedc'),
         "recipe": "tri 784>196/345 + N4170/165"
       },
       "phase2": {
-        "action": G.L('text.df528d3330'),
-        "label": G.L('text.89f0efa175'),
+        "action": G.L('text.8897662778'),
+        "label": G.L('text.f49b7ea70d'),
         "recipe": "sqr 330>660/205 + N3450/92"
       }
     }
@@ -2036,12 +2035,12 @@ G.EncounterProfiles = {
       "spawn-lock"
     ],
     "bodyCount": 1,
-    "warning": 2.15,
+    "warning": 1.25,
     "gaps": [
       0.32,
       0.48
     ],
-    "exposed": 1.4,
+    "exposed": 6,
     "musicProfile": {
       "bpm": 118,
       "keyMode": "G Dorian",
@@ -2098,23 +2097,23 @@ G.EncounterProfiles = {
     },
     "sfxProfile": {
       "enter": {
-        "action": G.L('text.ed8417ee69'),
-        "label": G.L('text.03c988f582'),
+        "action": G.L('text.7d5e1fcd52'),
+        "label": G.L('text.96149d7a2a'),
         "recipe": "N690/410 + sin 135>460/205"
       },
       "a": {
-        "action": G.L('text.41c3f7bd3f'),
-        "label": G.L('text.8f2e7cd784'),
+        "action": G.L('text.0077bc8833'),
+        "label": G.L('text.76ed4558c7'),
         "recipe": "sin 172>654/160 + @100 sin 146>510/190"
       },
       "b": {
-        "action": G.L('text.09f73f0c5e'),
-        "label": G.L('text.807a11e7b9'),
+        "action": G.L('text.031992db15'),
+        "label": G.L('text.5f61d1aed7'),
         "recipe": "N2100/315 + tri 418>98/180"
       },
       "phase2": {
-        "action": G.L('text.54aa47884c'),
-        "label": G.L('text.2d839b542c'),
+        "action": G.L('text.37aab62291'),
+        "label": G.L('text.b3de756fbe'),
         "recipe": "sin 314>1256/285 + N3340/235"
       }
     }
@@ -2123,11 +2122,10 @@ G.EncounterProfiles = {
     "dex": 225,
     "plan": "unpaid-names",
     "tags": [
-      "arena-cage",
-      "spawn-lock"
+      "friendly-fire"
     ],
     "bodyCount": 1,
-    "warning": 2.05,
+    "warning": 1.15,
     "gaps": [
       0.26,
       0.4
@@ -2189,23 +2187,23 @@ G.EncounterProfiles = {
     },
     "sfxProfile": {
       "enter": {
-        "action": G.L('text.1dc30b04f6'),
-        "label": G.L('text.e52ec7a1e9'),
+        "action": G.L('text.c347a4d570'),
+        "label": G.L('text.1d651e1b62'),
         "recipe": "sqr 311>152/175 + N3370/140"
       },
       "a": {
-        "action": G.L('text.b947321e87'),
-        "label": G.L('text.237a4713b1'),
+        "action": G.L('text.5fea9b354b'),
+        "label": G.L('text.079e9217df'),
         "recipe": "tri 463>695/180"
       },
       "b": {
-        "action": G.L('text.3476f16589'),
-        "label": G.L('text.ca20728d35'),
+        "action": G.L('text.4d3b3df0c7'),
+        "label": G.L('text.014e83b1f4'),
         "recipe": "saw 248>68/280 + N1810/240"
       },
       "phase2": {
-        "action": G.L('text.c27becc30d'),
-        "label": G.L('text.8dfa30e024'),
+        "action": G.L('text.c60c33de9b'),
+        "label": G.L('text.3ea010f380'),
         "recipe": "sin 578>289/220 + @140 sin 289>578/250"
       }
     }
@@ -2379,12 +2377,12 @@ G.EncounterProfiles = {
         "recipe": "tri 293>122/125 + @160 tri 370>148/125"
       },
       "a": {
-        "action": G.L('text.df084448b5'),
+        "action": G.L('text.2d3d7b1f88'),
         "label": G.L('text.31aed9e37e'),
         "recipe": "sqr 352>704/130"
       },
       "b": {
-        "action": G.L('text.6b38cf8d91'),
+        "action": G.L('text.6eefad49f7'),
         "label": G.L('text.1f21e30bfd'),
         "recipe": "N960/240 + sin 780>390/210"
       },

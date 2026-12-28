@@ -1,16 +1,9 @@
-// Sunlit Plains. Shared geometry drives both the warning and the hit test.
+// Sunlit Plains. Only moving bodies, weapons and projectiles hit.
 ;(()=>{
   const {register,pos,angle,at,dist,mix,fit,ordinary,wipe}=G.Encounters
   const pi=Math.PI,half=pi/2
   const line=(from,to,width)=>({from,to,width})
   const move=(b,q)=>Object.assign(b,pos(q))
-  const ring=(p,r,col='#ffe68c')=>G.FX.impact.ring(p.x,p.y,8,r,col,.32,4)
-  // Each discrete penalty uses the normal player defenses and hit grace.
-  function penalty(d,fraction) {
-    const loss=d.p.maxHp*fraction
-    d.p.hurt(loss,null,d.owner,loss)
-    ring(d.p,75,'#ff455a')
-  }
   function sweep(d,b,l,k) {
     const old=pos(b)
     move(b,mix(l.from,l.to,k))
@@ -60,37 +53,36 @@
         d.go('ribbons',1,'charge','',()=>{
           d.aim=null
           d.gap()
-        },k=>wings.forEach((b,i)=>sweep(d,b,d.lanes[i],k)),2)
-      },k=>wings.forEach((b,i)=>move(b,mix(d.flags[i],d.lanes[i].from,k))),2)
+        },k=>wings.forEach((b,i)=>sweep(d,b,d.lanes[i],k)))
+      },k=>wings.forEach((b,i)=>move(b,mix(d.flags[i],d.lanes[i].from,k))))
     },
     b(d) {
-      // Commit the entire half-plane, including the player's current feet.
-      // Sweeping inward guarantees room on the chosen side even at an edge.
       const sign=d.p.x>d.anchor.x?-1:1
       const lead=d.bodies[d.leader],start=pos(lead)
       const to={x:d.p.x+sign*60,y:d.p.y}
       const from=fit(at(to,0,-sign*300),16)
-      d.lance={from,to,sign}
+      d.lance={from,to,sign,width:46}
       d.aim=sign>0?0:pi
       d.go('lance',d.second?.95:1.15,'windup','',()=>{
         release(d)
-        d.go('charge',.36,'charge','',()=>{
+        let caught=false
+        d.go('charge',.59,'charge','',()=>{
           d.aim=null
-          const safe=(d.p.x-to.x)*sign>=0
-          if(!safe) penalty(d,.46)
           if(d.second) {
             d.leader=(d.leader+1)%3
             d.bodies.forEach((b,i)=>b.roleBadge=i===d.leader?'CROWN':'WING '+(i+1))
           }
-          if(safe) {strip(d);d.solve()}
+          if(!caught) {strip(d);d.solve()}
           else d.gap()
-        },k=>move(lead,mix(from,to,k)),1)
-      },k=>move(lead,mix(start,from,k)),1)
+        },k=>{
+          const old=pos(lead)
+          move(lead,mix(from,to,k))
+          if(!caught&&G.Combat.segment(old,lead,d.p,d.lance.width)) {caught=true;d.hit()}
+        })
+      },k=>move(lead,mix(start,from,k)))
     }
   })
 
-  // Both birds fly continuously, moving to the heads of their own lanes
-  // during the tell. The eye is a protected disk for the entire gust.
   function flyIn(d,starts) {
     const from=d.bodies.map(pos)
     return k=>d.bodies.forEach((b,i)=>move(b,mix(from[i],starts[i],Math.min(1,k*1.6))))
@@ -110,35 +102,31 @@
       d.go('swoop',d.second?.9:1.25,'windup','',()=>{
         release(d)
         d.go('dive',d.second?.4:.56,'charge','',()=>d.gap(),
-          k=>d.bodies.forEach((b,i)=>sweep(d,b,d.lanes[i],k)),2)
-      },flyIn(d,d.lanes.map(l=>l.from)),2)
+          k=>d.bodies.forEach((b,i)=>sweep(d,b,d.lanes[i],k)))
+      },flyIn(d,d.lanes.map(l=>l.from)))
     },
     b(d) {
-      d.eye={...fit(at(d.p,angle(d.p,d.anchor),100),90),r:d.second?60:82}
-      const orbit=(i,k)=>at(d.eye,pi*(i+k),d.eye.r+40+44*(1-k))
-      d.go('eye',d.second?1.05:1.35,'windup','',()=>{
+      // The flock banks around a fixed point. Either side of the
+      // moving talons remains passable, including outside the orbit.
+      d.eye=fit(at(d.p,angle(d.p,d.anchor),92),100)
+      const orbit=(i,k)=>fit(at(d.eye,pi*(i+k),120-38*k),18)
+      d.go('eye',d.second?.82:1,'windup','',()=>{
         release(d)
-        let missed=false
-        d.go('gust',.6,'charge','',()=>{
-          if(missed) d.gap()
-          else d.solve()
-        },k=>{
-          d.bodies.forEach((b,i)=>move(b,fit(orbit(i,k),12)))
-          if(dist(d.p,d.eye)>d.eye.r) {missed=true;d.hit()}
-        },1)
-      },flyIn(d,d.bodies.map((_,i)=>fit(orbit(i,0),12))),1)
+        let caught=false
+        d.go('gust',d.second?.89:1.12,'charge','',()=>{
+          G.EncounterActions.punish(d,caught)
+        },k=>d.bodies.forEach((b,i)=>{
+          const old=pos(b)
+          move(b,orbit(i,k))
+          if(!caught&&G.Combat.segment(old,b,d.p,50)) {caught=true;d.hit()}
+        }))
+      },flyIn(d,d.bodies.map((_,i)=>orbit(i,0))))
     }
   })
 
   function cage(d) {
     d.cage=d.plan.radius
     G.Encounters.contain(d.p)
-  }
-  function vaultBlast(d) {
-    release(d)
-    ring(d.anchor,d.cage,'#ff455a')
-    if(d.shelter && dist(d.p,d.shelter)<=d.shelter.r) d.solve()
-    else {penalty(d,.5);d.gap()}
   }
   register('nine-locks',{
     pad:184,radius:204,layout:d=>[at(d.anchor,-half,30)],
@@ -149,7 +137,6 @@
       const reverse=d.second && d.round%2===0
       d.order=reverse?[3,2,1]:[1,2,3]
       d.progress=0
-      d.shelter=null
       // Two upper plates flank the sprite. A 152-unit circumradius keeps
       // all three chords above 263, including on the smallest practice floor.
       const turn=2*pi/3
@@ -165,105 +152,75 @@
           if(over&&!f.over) {
             if(f.n!==d.order[d.progress]) {
               f.errorUntil=d.clock+.4
-              penalty(d,.2)
+              G.FX.sparks(f.x,f.y,'#ffc659',7,70)
               d.sound('wrong',false,++d.errors)
             } else {
               f.pressed=true
-              ring(f,f.r)
-              if(++d.progress===3) {
-                d.shelter={...pos(f),r:62}
-                return d.begin('b')
-              }
+              G.FX.sparks(f.x,f.y,'#fff5ad',9,90)
+              if(++d.progress===3) return d.begin('b')
             }
           }
           f.over=over
         }
-      },1)
+      })
     },
     b(d) {
-      d.go('blast',d.shelter?1.15:.35,'windup','',()=>vaultBlast(d),null,1)
+      // Engaged locks become actual barriers. Each bolt stops at
+      // the first slab it meets, leaving cover behind it.
+      const A=G.EncounterActions,o=d.owner,n=d.second?14:11
+      const bolts=A.fan(o,angle(o,d.p)+(n-1)*pi/n,n,2*pi/n,250,24,26)
+      for(const l of bolts) {
+        let reach=dist(l.from,l.to)
+        const a=angle(l.from,l.to)
+        for(const f of d.plates) {
+          if(!f.pressed) continue
+          const u=angle(l.from,f)-a,r=dist(f,l.from)
+          const x=r*Math.cos(u),y=r*Math.sin(u),w=f.r+l.width/2
+          if(x>0&&Math.abs(y)<w) reach=Math.min(reach,x-Math.sqrt(w*w-y*y))
+        }
+        if(reach<dist(l.from,l.to)) l.stop=reach
+      }
+      A.attack(d,'blast',.74,bolts,{flight:'deadbolts',duration:1.1})
     }
   })
 
-  function endRace(d) {d.target=null}
   register('four-winds',{
     radius:282,layout:d=>[fit(at(d.anchor,0,144),48)],
     enter:cage,restore:cage,noRush:()=>true,
-    transform:endRace,dispose:endRace,
     a(d) {
-      const go=d.second?1.25:1.5
-      if(!d.target) {
-        // Leave at least a third of a second to react before walking.
-        const speed=d.p.creature.spd*d.p.S.spd*1.68*G.DevMode.values.playerSpeed
-        const run=Math.min(d.second?192:224,40+speed*(go-.34)*(d.p.chill>0?.68:1))
-        // Race back across the clear court. Pick a bearing with enough
-        // runway on either practice aspect ratio and away from the boss.
-        const a=dist(d.p,d.anchor)>1?angle(d.p,d.anchor):pi
-        const options=[0,1,-1,2,-2,3,-3,4,-4,5,-5,6].map(i=>fit(at(d.p,a+i*pi/6,run),46))
-        const target=options.find(q=>dist(q,d.anchor)<=240 && dist(q,d.p)>=run-12 &&
-          (Math.abs(q.x-d.owner.x)>140 || q.y>d.owner.y+72))
-          ??options.sort((x,y)=>dist(x,d.anchor)-dist(y,d.anchor))[0]
-        d.target={...target,r:40}
-        d.greens=d.second?4:3
-      }
-      d.go('green',go,'channel','GO',()=>{
-        if(--d.greens) return d.begin('b')
-        release(d)
-        ring(d.target,d.cage,'#ff455a')
-        penalty(d,.5)
-        endRace(d)
-        d.go('toll',.65,'cast','',()=>d.begin('a'))
-      },()=>{
-        if(dist(d.p,d.target)>d.target.r) return
-        ring(d.target,72,'#67ffdb')
-        endRace(d)
-        d.solve()
-      },1)
+      const A=G.EncounterActions,o=d.owner
+      A.attack(d,'gales',.72,A.fan(o,angle(o,d.p),d.second?5:3,.61,440,28,42),{
+        flight:'crosswind',duration:1.47
+      })
     },
     b(d) {
-      let fined=false
-      d.go('stop',d.second?.9:1.05,'windup','STOP',()=>d.begin('a'),()=>{
-        if(fined||!d.p.walked) return
-        fined=true
-        penalty(d,.4)
-      },1)
+      const A=G.EncounterActions,p=pos(d.p)
+      const hammers=[A.blast(p,54)]
+      if(d.second) hammers.push(A.blast(at(p,angle(d.owner,p)+half,130),48))
+      A.attack(d,'gavel',1.06,hammers)
     }
   })
 
-  // The center is the angel's live foot position. Limit its drift so that
-  // even the outside edge stays on the cleared floor in a run.
-  function choir(d,inner) {
-    const duration=(inner?1.12:1.18)-(d.second?.16:0)
-    d.go(inner?'inner':'outer',duration,'windup','',()=>{
-      release(d)
-      const r=dist(d.p,d.owner)
-      if(inner?r>d.inner:r<d.outer) d.hit()
-      ring(d.owner,inner?d.inner:d.outer)
-      d.gap()
-    },null,1)
+  function choir(d,outer) {
+    const A=G.EncounterActions,o=d.owner,a=angle(o,d.p)
+    const count=outer?(d.second?12:10):(d.second?5:3)
+    const rays=outer?A.fan(o,a,count,2*pi/count,342,30,54):A.fan(o,a,count,.66,380,20,40)
+    A.attack(d,outer?'outer':'inner',d.second?.61:.8,rays,{
+      flight:outer?'halos':'sunrays',duration:d.second?1.06:1.24,end:()=>d.gap()
+    })
   }
   register('halo',{
     wipe:true,pad:132,noRush:()=>true,
-    layout(d) {
-      d.inner=82;d.outer=138;d.limit=228
-      d.refuges=[-1,1].map(i=>at(d.anchor,0,i*76))
-      return [pos(d.anchor)]
-    },
+    layout:d=>[at(d.anchor,-half,105)],
     enter(d) {
       d.sound('enter',true)
       d.wiped=wipe()
-      if(!d.refuges.some(q=>dist(q,d.p)<=54)) d.hit(false,true)
-      d.curtain=d.clock
     },
-    a:d=>choir(d,true),
-    b:d=>choir(d,false),
+    a:d=>choir(d,false),
+    b:d=>choir(d,true),
     tick(d,dt) {
-      if(!d.owner || d.stage.name==='relocate') return
-      if(dist(d.p,d.owner)>d.limit) {
-        penalty(d,.62)
-        return d.relocate()
-      }
-      const q=at(d.p,d.clock*1.4,44)
+      if(!d.owner || d.stage.name==='relocate'||d.stage.weapons) return
+      const q=at(d.p,d.clock*1.4,110)
       const goal=dist(q,d.anchor)<=136?q:at(d.anchor,angle(d.anchor,q),136)
       const speed=d.second?46:36
       move(d.owner,fit(mix(d.owner,goal,Math.min(1,speed*dt/Math.max(46,dist(d.owner,goal)))),40))

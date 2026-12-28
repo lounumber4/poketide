@@ -70,8 +70,7 @@ function fixture() {
     check(arcs.includes(62) && arcs.includes(56),'zoner warning')
     arcs=[]
     const site=landing()
-    G.BossCombat.warning(c,site,st.time,p)
-    check(arcs.includes(site.r) && arcs.includes(site.r-8),'boss countdown')
+    check(site && !G.BossCombat.warning && !G.BossCombat.shadow,'no boss landing overlay')
     arcs=[]
     env.death({role:'bomber',x:p.x,y:p.y})
     G.Scenery.ground(c);G.Scenery.danger(c)
@@ -200,7 +199,7 @@ function fixture() {
     const c=$('#field').getContext('2d')
     const alpha={},undo=[]
     for(const [obj,key] of [[Combat,'drawDanger'],[G.HazardArt,'paint'],[h,'draw'],[G.SignatureArt,'arrow'],
-      [G.BossCombat,'warning'],[p,'draw'],[FX,'drawLabels'],[FX,'draw'],[G.Scenery,'ground']]) {
+      [p,'draw'],[FX,'drawLabels'],[FX,'draw'],[G.Scenery,'ground']]) {
       const old=obj[key]
       obj[key]=function(...args) {alpha[obj===p?'sprite':obj===FX && key==='draw'?'particles':key]=c.globalAlpha;return old.apply(this,args)}
       undo.push(()=>obj[key]=old)
@@ -210,7 +209,7 @@ function fixture() {
       for(const [danger,attack] of [[73,47],[19,47],[19,89]]) {
         slider('dangerOpacity',danger)
         slider('effectOpacity',attack)
-        for(const key of ['ground','draw','paint','drawDanger','warning']) close(alpha[key],danger/100)
+        for(const key of ['ground','draw','paint','drawDanger']) close(alpha[key],danger/100)
         close(alpha.arrow,attack/100)
         close(alpha.particles,attack*.0045)
         close(alpha.sprite,1);close(alpha.drawLabels,1)

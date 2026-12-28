@@ -562,12 +562,12 @@
       "spawn-lock"
     ],
     "bodyCount": 1,
-    "warning": 2.15,
+    "warning": 1.25,
     "gaps": [
       0.32,
       0.48
     ],
-    "exposed": 1.4,
+    "exposed": 6,
     "musicProfile": {
       "bpm": 118,
       "keyMode": "G Dorian",
@@ -624,23 +624,23 @@
     },
     "sfxProfile": {
       "enter": {
-        "action": "The Ninth Pour",
-        "label": "pour",
+        "action": "Rising Mire",
+        "label": "rising mire",
         "recipe": "N690/410 + sin 135>460/205"
       },
       "a": {
-        "action": "Mother Culture",
-        "label": "culture",
+        "action": "Seal the Cauldron",
+        "label": "seal the cauldron",
         "recipe": "sin 172>654/160 + @100 sin 146>510/190"
       },
       "b": {
-        "action": "Bitter Finish",
-        "label": "boil",
+        "action": "Shatter the Rim",
+        "label": "shatter the rim",
         "recipe": "N2100/315 + tri 418>98/180"
       },
       "phase2": {
-        "action": "Sour Tide",
-        "label": "rinse",
+        "action": "Boiling Mire",
+        "label": "boiling mire",
         "recipe": "sin 314>1256/285 + N3340/235"
       }
     }
@@ -834,11 +834,10 @@
     "dex": 225,
     "plan": "unpaid-names",
     "tags": [
-      "arena-cage",
-      "spawn-lock"
+      "friendly-fire"
     ],
     "bodyCount": 1,
-    "warning": 2.05,
+    "warning": 1.15,
     "gaps": [
       0.26,
       0.4
@@ -900,23 +899,23 @@
     },
     "sfxProfile": {
       "enter": {
-        "action": "The Price of Passage",
-        "label": "debt",
+        "action": "Reaper’s Reach",
+        "label": "reaper’s reach",
         "recipe": "sqr 311>152/175 + N3370/140"
       },
       "a": {
-        "action": "Roll of Names",
-        "label": "names",
+        "action": "Harvest Arc",
+        "label": "harvest arc",
         "recipe": "tri 463>695/180"
       },
       "b": {
-        "action": "Final Account",
-        "label": "account",
+        "action": "Scythe Whirl",
+        "label": "scythe whirl",
         "recipe": "saw 248>68/280 + N1810/240"
       },
       "phase2": {
-        "action": "Counterweight",
-        "label": "balance",
+        "action": "Reaping Wind",
+        "label": "reaping wind",
         "recipe": "sin 578>289/220 + @140 sin 289>578/250"
       }
     }
@@ -925,25 +924,25 @@
     "dex": 56,
     "plan": "solar-forge",
     "tags": [
-      "multi-body",
       "hover",
-      "spawn-lock"
+      "spawn-lock",
+      "rebirth"
     ],
-    "bodyCount": 2,
-    "warning": 1.65,
+    "bodyCount": 1,
+    "warning": 1.15,
     "gaps": [
       0.28,
       0.48
     ],
     "exposed": 1.35,
     "musicProfile": {
-      "bpm": 154,
-      "keyMode": "E Mixolydian",
-      "rootMidi": 64,
+      "bpm": 144,
+      "keyMode": "D Dorian",
+      "rootMidi": 62,
       "scale": [
         0,
         2,
-        4,
+        3,
         5,
         7,
         9,
@@ -952,63 +951,63 @@
       "stepsPerBar": 8,
       "bassPattern": [
         0,
-        4,
+        5,
         3,
-        6
+        4
       ],
       "motifSequence": [
-        0,
-        2,
         4,
         null,
-        2,
-        4,
+        7,
         6,
-        null
+        5,
+        2,
+        null,
+        3
       ],
       "arp": [
-        2,
+        0,
         4,
-        6
+        7
       ],
-      "drumPattern": "KhThKh.S",
+      "drumPattern": "K.hTK.Sh",
       "synth": {
-        "lead": "sawtooth",
-        "bass": "square",
-        "lowpassHz": 3200,
-        "detuneCents": 8
+        "lead": "triangle",
+        "bass": "sine",
+        "lowpassHz": 2380,
+        "detuneCents": 4
       },
       "sting": [
         0,
-        6,
-        7
+        4,
+        9
       ],
       "phase2": {
-        "bpmDelta": 10,
-        "transpose": 2,
-        "layer": "octave",
+        "bpmDelta": 14,
+        "transpose": 0,
+        "layer": "fifth",
         "doubleTime": "hats"
       }
     },
     "sfxProfile": {
       "enter": {
-        "action": "One Egg, Two Suns",
-        "label": "hatch",
+        "action": "A Spark Takes Wing",
+        "label": "a spark takes wing",
         "recipe": "tri 405>1215/280 + N3280/100"
       },
       "a": {
-        "action": "Fuse Flight",
-        "label": "wick",
+        "action": "Talon Flight",
+        "label": "talon flight",
         "recipe": "N5120/330 + saw 320>155/170"
       },
       "b": {
-        "action": "Ash Relay",
-        "label": "ash dive",
+        "action": "Firestorm",
+        "label": "firestorm",
         "recipe": "saw 748>84/220"
       },
       "phase2": {
-        "action": "False Sunrise",
-        "label": "sunrise",
+        "action": "Twin Suns",
+        "label": "twin suns",
         "recipe": "sin 142>852/310 + N4120/160"
       }
     }
@@ -2121,12 +2120,11 @@
     "dex": 114,
     "plan": "last-sky",
     "tags": [
-      "spawn-lock",
       "hover",
-      "arena-cage"
+      "inhale"
     ],
     "bodyCount": 1,
-    "warning": 2.1,
+    "warning": 1.25,
     "gaps": [
       0.22,
       0.52
@@ -2188,23 +2186,23 @@
     },
     "sfxProfile": {
       "enter": {
-        "action": "Pentagon of Rain",
-        "label": "prism rain",
+        "action": "Cloudbreaker",
+        "label": "cloudbreaker",
         "recipe": "sin 523>1046/320 + @90 tri 658>1316/290"
       },
       "a": {
-        "action": "Read the Sky",
-        "label": "read",
+        "action": "Hailfire",
+        "label": "hailfire",
         "recipe": "sin 392>588/170"
       },
       "b": {
-        "action": "Spend the Sky",
-        "label": "spend",
+        "action": "Sky Sweep",
+        "label": "sky sweep",
         "recipe": "tri 784>196/345 + N4170/165"
       },
       "phase2": {
-        "action": "The Missing Color",
-        "label": "hollow",
+        "action": "Meteor Gale",
+        "label": "meteor gale",
         "recipe": "sqr 330>660/205 + N3450/92"
       }
     }

@@ -10,6 +10,11 @@ G.EnemyMgr = {
     const result=[]
     for(const e of this.list) {
       if(e.dead||e.submerged||e.yielding) continue
+      // Independent parts (a twin or breakable wall) each take area hits.
+      if(e.targets) {
+        for(const b of e.targets) if(!b.dead && !b.ash && G.U.dist2(x,y,b.x,b.y)<=(r+b.r)**2 && (!eligible||eligible(b))) result.push(b)
+        continue
+      }
       const b=e.bodies?G.Encounters.closest(e,x,y,eligible):e
       if(b && G.U.dist2(x,y,b.x,b.y)<=(r+b.r)**2 && (e.bodies||!eligible||eligible(e))) result.push(b)
     }
@@ -53,7 +58,7 @@ G.Enemy = class {
     this.bodyH=G.Sprites.bodyHeight(key,scale)
   }
   hurt(n,color,dx=0,dy=0,knock=0,move={},crit=false) {
-    if(this.dead || this.submerged || this.pending || this.yielding) return 0
+    if(this.dead || this.ash || this.sealed || this.submerged || this.pending || this.yielding) return 0
     const {credit=true,ultHits=0}=move
     if(n>0 && (G.BossDuels.block(this) || G.BossDuels.deflect(this))) return 0
     if(this.fixture || this.encounter) knock=0
@@ -75,7 +80,7 @@ G.Enemy = class {
     this.vy+=v*knock
     if(this.signature && !this.encounter && this.dex===231 && credit && n>0) n*=G.BossLegends.weakness(move)
     const incoming=n*(this.shield>0 ? .5 : 1)*(this.poison?pl.S.decay:1)
-    const net=this.signature?G.BossCombat.mitigate(this,incoming,ultHits):G.Tactics.protect(this,incoming)
+    const net=move.kind==='sunburst'?n:this.signature?G.BossCombat.mitigate(this,incoming,ultHits):G.Tactics.protect(this,incoming)
     const dealt=Math.min(this.hp,net)
     if(this.c.mechanics?.[0].interrupt) G.Fen.interrupt(this,dealt)
     // Keep the leading edge across a volley, including same-frame pellets.
@@ -106,7 +111,7 @@ G.Enemy = class {
     return dealt
   }
   die(color,credit,overkill=0) {
-    if(this.dead) return
+    if(this.dead || this.ash || this.sealed || this.encounter?.plan.rebirth?.(this.encounter,this)) return
     this.hp=0
     this.dead=true
     G.FX.sparks(this.x,this.y-this.bodyH*.45,color||G.U.TYPE_COLOR[this.types[0]],this.boss?28:10,this.boss?370:185)
@@ -180,6 +185,16 @@ G.Enemy = class {
       case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage,null,G.Tactics.windup(1.3),this.types,this.c.name); break
     }
   }
+  statuses(dt,pl) {
+    for(const key of ['flash','stun','slow','shield','burn','poison','root','freeze']) this[key]=Math.max(0,this[key]-dt)
+    // Hold during the hit flash, then drain a full bar in 0.4 seconds.
+    if(!this.flash && this.trailHp>this.hp) this.trailHp=Math.max(this.hp,this.trailHp-dt*this.maxHp*2.5)
+    if((this.dot-=dt)<=0) {
+      this.dot=.5
+      const dmg=(this.burn?this.scorch*3*pl.S.burnPower:0)+(this.poison?this.venom*2*pl.S.poisonPower:0)
+      if(dmg) this.hurt(dmg*Math.sqrt(pl.atk),null,0,0,0,{dot:true})
+    }
+  }
   update(dt,pl) {
     if(!this.falling) this.anim.update(dt)
     if(this.dead) { this.fade=(this.fade||0)+dt; return }
@@ -193,15 +208,8 @@ G.Enemy = class {
     if(this.guard || this.solar || this.station || this.reflected || this.lift)
       G.Solar.tick(this,dt,G.Game.st,pl)
     if(this.rally) G.EnemyMechanics.expire(this,dt)
-    for(const key of ['flash','stun','slow','shield','burn','poison','root','freeze']) this[key]=Math.max(0,this[key]-dt)
-    // Hold during the hit flash, then drain a full bar in 0.4 seconds.
-    if(!this.flash && this.trailHp>this.hp) this.trailHp=Math.max(this.hp,this.trailHp-dt*this.maxHp*2.5)
-    if((this.dot-=dt)<=0) {
-      this.dot=.5
-      const dmg=(this.burn?this.scorch*3*pl.S.burnPower:0)+(this.poison?this.venom*2*pl.S.poisonPower:0)
-      if(dmg) this.hurt(dmg*Math.sqrt(pl.atk),null,0,0,0,{dot:true})
-      if(this.dead) return
-    }
+    this.statuses(dt,pl)
+    if(this.dead) return
     if(this.rising>0 && (this.rising-=dt)>0) return
     if(this.outrider || this.grave) return
     if(this.standard) {

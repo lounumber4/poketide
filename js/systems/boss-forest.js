@@ -6,7 +6,6 @@
   const move=(o,q)=>Object.assign(o,pos(q))
   const line=(from,to,width)=>({from:pos(from),to:pos(to),width})
   const on=(q,l)=>G.Combat.segment(l.from,l.to,q,l.width)
-  const ring=(p,r,col='#67ffdb')=>G.FX.impact.ring(p.x,p.y,5,r,col,.32,4)
   const impact=d=>d.sound(d.cue||'enter',true)
   function register(name,plan) {
     E.register(name,{art:G.ForestArt,framing:{height:936,offset:72},wordless:true,
@@ -50,21 +49,22 @@
     const finish=()=>{
       d.lanes=[]
       if(caught) d.gap()
-      else {ring(target,68);d.solve()}
+      else d.solve()
     }
     function dive() {
       const from=pos(lead)
       d.go('plunge',.26,'charge','',()=>{
         impact(d)
+        A.burst(d,target,54,'stone')
         if(dist(d.p,target)<=54+d.p.r) {caught=true;d.hit()}
         else d.leader=(d.leader+1)%3
         finish()
-      },k=>move(lead,mix(from,target,k)),1)
+      },k=>move(lead,mix(from,target,k)))
     }
     d.go('claim',1.12,'windup','',()=>{
       impact(d)
       d.go('pursuit',.44,'charge','',()=>{
-        if(d.second) d.go('alpha',.92,'windup','',dive,null,1)
+        if(d.second) d.go('alpha',.92,'windup','',dive)
         else finish()
       },k=>{
         for(const l of d.lanes) {
@@ -76,8 +76,8 @@
             d.hit()
           }
         }
-      },2)
-    },null,2)
+      })
+    })
   }
   register('first-hunt',{
     wipe:true,
@@ -85,14 +85,12 @@
     preview(d) {pack(d);mark(d,e=>d.points.some(q=>dist(e,q)<=46+e.r))},
     enter(d) {
       crush(d)
-      for(const q of d.points) ring(q,46,'#ff5269')
-      if(d.points.some(q=>dist(d.p,q)<=46+d.p.r)) d.hit(true,true)
     },
     restore:pack,dispose:pack,transform:alpha,
     tick(d,dt) {
       const s=d.stage.name
       // Recoil out of the shared impact so all three silhouettes survive
-      // the collision and the third landing disk is easy to read.
+      // the collision and the last dive is easy to read.
       if(s==='alpha'||s==='exposed') {
         for(const [i,b] of d.bodies.entries()) {
           if(s==='alpha'&&i===d.leader) continue
@@ -107,19 +105,11 @@
       d.bait=pos(d.anchor)
       const origin=d.bodies[d.leader]
       const a=angle(origin,d.bait)
-      d.howl={from:pos(origin),a,r:210,half:pi/3}
-      d.go('flush',1.08,'windup','',()=>{
-        const inside=q=>dist(q,origin)<=210+q.r&&Math.cos(angle(origin,q)-a)>=.5
-        impact(d)
-        if(inside(d.p)) {
-          d.hit()
-          push(d.p,angle(d.p,d.anchor),Math.min(38,dist(d.p,d.anchor)))
-        }
-        for(const e of G.EnemyMgr.list) if(E.ordinary(e)&&inside(e))
-          move(e,at(e,angle(e,d.bait),Math.min(95,dist(e,d.bait))))
-        d.howl=null
+      const fangs=A.fan(origin,a,d.second?7:5,d.second?.33:.46,228,26)
+      A.attack(d,'flush',1.21,fangs,{end:hit=>{
+        if(hit) push(d.p,angle(d.p,d.anchor),Math.min(38,dist(d.p,d.anchor)))
         d.gap()
-      },null,1)
+      }})
     },
     b:claim
   })
@@ -268,13 +258,13 @@
             move(b,mix(l.from,l.to,k))
             sweep(l,last,b)
           }
-        },legs.length)
+        })
       },k=>{
         const last=pos(o)
         move(o,mix(main.from,main.to,k))
         sweep(main,last,o)
-      },1)
-    },null,d.course.length)
+      })
+    })
   }
   function prints(d) {
     // Erupt back along the locked tracks, at most three live prints.
@@ -282,7 +272,7 @@
     d.prints.forEach((q,i)=>q.at=wind+i*stride)
     let caught=false
     // Follow the quake back toward the runner while the prints erupt.
-    // Only the red prints can hit on the return.
+    // Each boulder breaks on contact with the ground.
     const start=pos(d.owner),near=fit(at(d.p,angle(d.p,start),74),60)
     function stumble() {
       if(caught) return d.gap()
@@ -295,10 +285,10 @@
       for(const q of d.prints) if(!q.spent&&d.elapsed>=q.at) {
         q.spent=true
         impact(d)
-        ring(q,52,'#ff5269')
+        A.burst(d,q,52,'stone')
         if(dist(q,d.p)<=52+d.p.r) {caught=true;d.hit()}
       }
-    },Math.min(3,d.prints.length))
+    })
     d.wind=wind
   }
   register('earthquake',{
@@ -312,7 +302,7 @@
           caught=true
           if(d.hit(false,true)) push(d.p,0,48)
         }
-      },2)
+      })
     },
     restore:stampede,transform:stampede,dispose:stampede,
     a:trample,b:prints

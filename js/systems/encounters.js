@@ -35,6 +35,7 @@ G.Encounters=(()=>{
     if(!e.bodies||e.encounter.parked) return !eligible||eligible(e)?e:null
     let best=null,d=Infinity
     for(const b of e.bodies) {
+      if(b.ash) continue
       const n=G.U.dist2(x,y,b.x,b.y)
       if(n<d && (!eligible||eligible(b))) {best=b;d=n}
     }
@@ -67,8 +68,10 @@ G.Encounters=(()=>{
       e.cool=.9
       for(const q of G.Projectiles.all()) if(q.boss===e) q.life=0
     }
-    G.World.openArena(d.site)
-    G.Hazards.clearCourt(d)
+    if(!d.plan.openWorld) {
+      G.World.openArena(d.site)
+      G.Hazards.clearCourt(d)
+    }
     if(!d.lock) return
     ;(st.spawnLocks??=new Set()).add(d.id)
     st.spawn=Math.max(0,st.spawn)
@@ -82,6 +85,7 @@ G.Encounters=(()=>{
   }
   function release(d) {
     const {st,p}=d
+    d.debris=[]
     d.stage=null
     d.generation++
     d.plan.dispose?.(d)
@@ -91,7 +95,7 @@ G.Encounters=(()=>{
     st.encounter=null
     p.noRush=false
     for(const e of G.EnemyMgr.list) if(e.yieldBoss===d.id) delete e.yieldBoss
-    G.World.closeArena(d.id,p)
+    if(!d.plan.openWorld) G.World.closeArena(d.id,p)
     if(st.spawnLocks?.delete(d.id) && !st.spawnLocks.size) {
       for(const e of G.EnemyMgr.list) if(e.yielding===d.id) delete e.yielding
       st.spawnResume=st.time
@@ -128,7 +132,7 @@ G.Encounters=(()=>{
     if(!d.parked) release(d)
     else d.st.parked=d.st.parked.filter(a=>a!==d)
     for(const b of d.bodies) b.anim.dispose()
-    e.bodies=null
+    e.bodies=e.targets=null
     d.bodies=[]
   }
   function reset(st) {
@@ -166,6 +170,7 @@ G.Encounters=(()=>{
     // All linked feet share damage equally. Compute the combined meter
     // from their current fractions without granting extra encounter HP.
     health() {
+      if(this.plan.health) return this.plan.health(this)
       const n=this.bodies.length
       let hp=0,maxHp=0
       for(const b of this.bodies) if(!b.dead) {
@@ -184,8 +189,8 @@ G.Encounters=(()=>{
       G.Audio.playBossSfx(this.dex,cue,{owner:this.id,generation:this.generation,eventId,
         impact,x:this.owner?.x??this.site.x,run:this.st})
     }
-    go(name,duration,pose,call='',end,tick,zones=0) {
-      this.stage={name,duration,elapsed:0,call,end,tick,zones}
+    go(name,duration,pose,call='',end,tick) {
+      this.stage={name,duration,elapsed:0,call,end,tick}
       this.pose(pose)
       this.generation++
     }
@@ -238,6 +243,7 @@ G.Encounters=(()=>{
       this.sound('break')
     }
     shift() {
+      if(this.plan.shift) return this.plan.shift(this)
       const e=this.owner
       if(this.second || e.dead || e.hp>e.maxHp*.5) return
       this.phase=e.phase=2
@@ -263,6 +269,7 @@ G.Encounters=(()=>{
     }
     relocate() {
       this.far=0
+      this.debris=[]
       this.owner.exposed=false
       this.plan.dispose?.(this)
       this.aim=null
@@ -273,6 +280,7 @@ G.Encounters=(()=>{
       this.go('relocate',1.6,'enter','',()=>{
         this.place()
         this.plan.restore?.(this)
+        if(this.stage.name!=='relocate') return
         if(this.pending) this.burst()
         else this.ready()
       })
@@ -280,8 +288,9 @@ G.Encounters=(()=>{
     update(dt) {
       if(this.parked||this.ended||!this.stage) return
       this.clock+=dt
+      if(this.debris?.length) this.debris=this.debris.filter(q=>this.clock-q.at<.29)
       if(this.owner) {
-        const away=dist(this.p,this.anchor)>350&&this.bodies.every(b=>dist(this.p,b)>350)
+        const away=!this.plan.roaming && dist(this.p,this.anchor)>350&&this.bodies.every(b=>dist(this.p,b)>350)
         this.far=away?this.far+dt:0
         if(this.far>=1.25&&!this.owner.exposed&&this.stage.name!=='relocate') return this.relocate()
         for(const b of this.bodies) {
@@ -295,7 +304,8 @@ G.Encounters=(()=>{
         }
         if(this.clock>=(this.owner.nextSample||0)) this.owner.nextSample=this.clock+.05
       }
-      this.plan.tick?.(this,dt)
+      if(this.stage.name!=='relocate') this.plan.tick?.(this,dt)
+      if(!this.stage) return
       const s=this.stage
       s.elapsed+=dt
       s.tick?.(this.k,dt)

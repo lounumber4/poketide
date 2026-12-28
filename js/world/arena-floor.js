@@ -16,21 +16,10 @@ G.ArenaFloor=(()=>{
     }
     return unit.x!==x || unit.y!==y
   }
-  function draw(c,a,x,y,w,h) {
+  function draw(c,a) {
     const {x:rx,y:ry}=a.bounds
-    const ink=G.U.TYPE_COLOR[a.plane.color.toLowerCase()]
+    const ink='#c1ab87'
     c.save()
-    const shade=c.createRadialGradient(0,0,ry*.4,0,0,Math.hypot(rx,ry)*1.28)
-    shade.addColorStop(0,'#120e2000')
-    shade.addColorStop(.75,'#130c2033')
-    shade.addColorStop(1,'#090513dc')
-    c.fillStyle=shade
-    c.fillRect(x,y,w,h)
-    c.beginPath()
-    c.rect(x,y,w,h)
-    c.roundRect(-rx,-ry,2*rx,2*ry,24)
-    c.fillStyle='#100b1db0'
-    c.fill('evenodd')
     function line(color,width=1.5) {
       c.strokeStyle=color
       c.lineWidth=width
@@ -58,27 +47,6 @@ G.ArenaFloor=(()=>{
       for(const d of [-46,46]) c.fillRect(d-2,-2,5,5)
       c.restore()
     }
-    c.globalAlpha=.29
-    for(const radius of [89,96,121]) {
-      c.beginPath()
-      c.arc(0,0,radius,0,Math.PI*2)
-      line('#fff2bc',radius===89?3:1.5)
-    }
-    for(let i=0;i<16;i++) {
-      c.rotate(Math.PI/8)
-      c.save()
-      c.translate(0,108)
-      diamond(i%4?4:8,i%4?7:26)
-      c.fillStyle='#fff1c0';c.fill()
-      c.restore()
-    }
-    diamond(58,58);line('#fff2bc',2)
-    c.beginPath()
-    for(let i=0;i<16;i++) {
-      const r=i%2?13:i%4?33:64,t=i*Math.PI/8
-      c.lineTo(r*Math.cos(t),r*Math.sin(t))
-    }
-    c.closePath();c.fill()
     c.restore()
   }
   return {draw,viewport,bounds,contain}

@@ -65,6 +65,11 @@ G.BossEffects = (() => {
     // Keep the court stationary while dodging. Reserve headroom under the
     // boss meter for hovering sprites and stop following a distant court.
     const duel=st.encounter
+    if(duel?.plan.roaming) {
+      st.panX=0
+      st.panY=G.U.damp(st.panY||0,-duel.plan.framing.offset,8,dt)
+      return
+    }
     if(duel?.plan.framing) {
       st.panX=G.U.clamp(duel.anchor.x-pl.x,-128,128)
       st.panY=G.U.clamp(duel.anchor.y-pl.y-duel.plan.framing.offset,-218,136)
@@ -100,17 +105,9 @@ G.BossEffects = (() => {
   function ground(c,st,pl,x,y,w,h) {
     const e=focus(st,pl)||st.falls[0]?.boss
     if(!e) return
-    const site=st.landing,k=site?1-G.BossCombat.remaining(site,st.time)/(site.duration??3):0
+    const site=st.landing
     const t=reduced()?0:st.time,col=site?G.Danger.crimson:hue(e),final=e.slot===4
     c.save()
-    const shade=c.createRadialGradient(pl.x,pl.y,55,pl.x,pl.y,Math.hypot(w,h)*.53)
-    shade.addColorStop(0,'#0c07242b')
-    shade.addColorStop(.58,col+'19')
-    shade.addColorStop(1,'#060417de')
-    rect(c,x,y,w,h,shade)
-    rect(c,x,y,w,h,G.Colors.find(a=>a.id===st.plane.color).palette.dark+(site?'88':'48'))
-    c.globalAlpha=site ? .15+.5*k : final ? .32 : .18
-    rect(c,x,y,w,h,'#080318')
     c.globalAlpha=G.Settings.get('dangerOpacity')
     for(const b of G.EnemyMgr.list) if(!b.dead && b.crater) {
       const {x:u,y:v}=b.crater
@@ -144,18 +141,6 @@ G.BossEffects = (() => {
       }
       c.restore()
     }
-    if(site&&!site.encounter) {
-      c.translate(site.x,site.y)
-      glow(c,0,0,238,col+'70')
-      seal(c,168,t*.45,col,12)
-      if(final) seal(c,214,-t*.33,gold,8)
-      for(let i=0;i<24;i++) {
-        const a=tau*i/24+t*.5,u=Math.cos(a)*137,v=Math.sin(a)*137
-        const length=(35+92*k)*(1+.32*Math.sin(2*t+i))*(final?1.6:1)
-        rect(c,u,v-length,4,length,col+'44')
-        gem(c,u,v-length,5,col)
-      }
-    }
     c.restore()
   }
   function aura(c,e) {
@@ -184,15 +169,6 @@ G.BossEffects = (() => {
       c.restore()
     }
     if(e.flash>0 && !reduced()) glow(c,0,-40,96,'#ffeba852')
-    c.scale(1,.6)
-    arc(c,r+9,ink,6);arc(c,r+9,col,3)
-    if(rage || casting || e.exposed) {
-      arc(c,r+17,col,2)
-      for(let i=0;i<12;i++) {
-        const a=t+i*tau/12
-        gem(c,Math.cos(a)*(r+17),Math.sin(a)*(r+17),7,col)
-      }
-    }
     c.restore()
   }
   const glyphs={10:'leaf',11:'star',17:'claw',24:'shard',30:'bolt',37:'shadow',43:'crescent',
@@ -371,6 +347,7 @@ G.BossEffects = (() => {
   function pose(d,b) {
     let state=d.poseState,k=d.k
     const s=d.stage
+    if(d.pass?.age<0) k=clamp(1+d.pass.age/d.pass.wind)
     if(d.blink?.body===b) {
       const t=d.clock-d.blink.at
       if(t<0) {state='teleport_out';k=clamp(1+t/.16)}
@@ -379,7 +356,7 @@ G.BossEffects = (() => {
     if(d.dex===223 && state==='charge' &&
         (b===d.bodies[d.leader])!==(s.name==='charge')) state='idle'
     if(['charge','channel'].includes(state)&&s.elapsed<.12 && s.name!=='keys') state='cast'
-    const p={sx:1,sy:1,lean:0,recoil:0,state}
+    const p={sx:1,sy:1,lean:0,recoil:0,state,k}
     const dir=b.anim.lastFlip?-1:1
     switch(state) {
       case 'enter':p.sx=p.sy=.72+.28*k;break
@@ -394,6 +371,16 @@ G.BossEffects = (() => {
       case 'phase2_burst':p.sx=p.sy=1+.14*Math.sin(k*Math.PI);break
       case 'split':p.sx=.68+.32*k;break
     }
+    if(d.lunge && b===d.owner) {
+      p.state='charge'
+      p.lean=.17*dir
+      p.sample=.82
+    }
+    if(d.struck && !reduced()) {
+      p.sx=.76+.24*Math.abs(Math.cos(d.blade))
+      p.lean=.12*Math.cos(d.blade)
+      p.sample=.68+.24*Math.sin(d.blade)
+    }
     if(reduced()) {p.lean=p.recoil=0;p.sx=1;p.sy=state==='exposed'?.78:1}
     return p
   }
@@ -403,13 +390,8 @@ G.BossEffects = (() => {
     const rise=lift(d)
     c.save()
     if(d.parked) c.globalAlpha*=.5
-    else if(list.length>1 && d.dex!==17 && !d.plan.art) {
-      c.beginPath()
-      for(const b of list) c.lineTo(b.x,b.y)
-      c.closePath()
-      c.setLineDash([3,7]);c.strokeStyle='#ffe9a9';c.lineWidth=2;c.stroke();c.setLineDash([])
-    }
     for(const b of list) {
+      if(b.ash) continue
       const p=d.parked?null:pose(d,b)
       const col=hue(b)
       G.Sprites.drawShadow(c,b.dex,b.x,b.y,b.scale*(rise?.75:1))
@@ -423,13 +405,11 @@ G.BossEffects = (() => {
           b.anim.draw(c,q.x,q.y-rise,{alpha:.46,silhouette:true})
         }
         c.translate(b.x,b.y)
-        if(d.second || b.exposed) arc(c,b.r+9,col,4,.1,tau-.45)
-        if(p.state==='phase2_burst') arc(c,b.r+78*(reduced()?1:d.k),gold,6)
-        if(['windup','cast','channel'].includes(p.state)) {
-          c.translate(0,-b.bodyH*.48-rise)
-          const k=p.state==='windup'?d.k:1
-          arc(c,b.r+12,col,p.state==='cast'?9:4,-tau/4,tau*(k-.25))
-          gem(c,(b.r+12)*Math.sin(tau*k),-(b.r+12)*Math.cos(tau*k),7,light)
+        if(['windup','cast','channel','phase2_burst','exposed'].includes(p.state)) {
+          const k=p.state==='windup'?p.k:1
+          const h=b.bodyH
+          glow(c,0,-h*.5-rise,h*(.42+.36*k),col+'a4')
+          for(const i of [-1,1]) gem(c,i*h*.36,-h*(.47+.24*k)-rise,5+3*k,light)
         }
         c.restore()
       }

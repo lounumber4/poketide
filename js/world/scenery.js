@@ -21,7 +21,7 @@ G.Scenery=(()=>{
     const height=new Int16Array(n*n),rock=new Uint8Array(n*n),pattern=new Uint8Array(n*n)
     for(let j=0,k=0;j<n;j++) for(let i=0;i<n;i++,k++) {
       const u=x+i*4+2,v=y+j*4+2,s=G.Routes.shelf(u,v)
-      height[k]=G.Routes.cleared(u,v)?-100:round(s.distance)
+      height[k]=round(s.distance)
       rock[k]=s.rock
       pattern[k]=G.U.hash(Math.floor(u/13),v,seed)*255
     }

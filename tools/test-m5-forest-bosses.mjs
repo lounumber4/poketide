@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {harness} from './m4-harness.mjs'
+import {watchBossArt} from './boss-attack-check.mjs'
 import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
@@ -21,7 +22,7 @@ const stage=d=>d.stage?.name
 function step(axis=idle) {
   const d=g.st.encounter
   if(d) {
-    assert(!d.stage.call && d.stage.zones<=3)
+    assert(!d.stage.call && !d.stage.zones)
     for(const b of d.owner?d.bodies:d.site.preview) {
       const p=G.BossEffects.pose(d,b)
       assert(p.sx>0&&p.sy>0&&Number.isFinite(p.lean+p.recoil))
@@ -383,8 +384,8 @@ function scenes() {
   Settings.set('sfxVolume',.4)
   A.unlock()
   const c=document.querySelector('#field').getContext('2d')
-  const text=c.fillText,arc=c.arc,rect=c.roundRect
-  let d,paths=[],labels=[],audio=[],firstDeck
+  const text=c.fillText
+  let d,labels=[],audio=[],firstDeck
   const play=A.playBossSfx
   A.playBossSfx=(...args)=>{
     const result=play(...args)
@@ -393,14 +394,11 @@ function scenes() {
   }
   const check=(ok,msg)=>{if(!ok) throw Error([d?.dex,d?.stage?.name,msg].join(' '))}
   c.fillText=function(t,...args) {labels.push(String(t));return text.call(c,t,...args)}
-  for(const [kind,fn] of Object.entries({arc,rect})) c[kind==='rect'?'roundRect':'arc']=function(x,y,r,...args) {
-    const q=new DOMPoint(x,y).matrixTransform(this.getTransform())
-    paths.push({kind,r,h:args[0],x:q.x,y:q.y})
-    return fn.call(this,x,y,r,...args)
-  }
   function render() {
-    labels=[];paths=[]
+    labels=[]
+    const n=window.attacks.frames
     g.draw()
+    check(window.attacks.frames===n+1,'missing attack pass')
     const s=d.stage.name,w=c.canvas.width,h=c.canvas.height
     const hud=document.querySelector('.boss-cue')
     check(!d.stage.call&&!hud?.textContent,'unexpected HUD cue')
@@ -409,32 +407,16 @@ function scenes() {
     check(bars.length===1,'owner meter')
     const life=parseFloat(bars[0].style.getPropertyValue('--life'))
     if(d.owner) check(Math.abs(life-100*d.owner.hp/d.owner.maxHp)<.001,'owner HP')
-    const visible=q=>q.x>=0&&q.x<w&&q.y>=0&&q.y<h
-    const disks=r=>paths.filter(q=>q.kind==='arc'&&q.r===r&&visible(q)).length
-    const lanes=r=>paths.filter(q=>q.kind==='rect'&&q.h===r&&visible(q)).length
     if(d.owner) for(const b of d.bodies) {
       const x=b.x-(d.st.arena?0:d.p.x)-(d.st.panX||0)+w/2
       const y=b.y-(d.st.arena?-40:d.p.y)-(d.st.panY||0)+h/2
       check(x>b.r&&x<w-b.r&&y<h&&y>b.bodyH,'clipped body')
       if(!d.st.arena) check((y-b.bodyH-12)*innerHeight/h>=bars[0].getBoundingClientRect().bottom,'boss behind HUD')
     }
-    if(s==='enter') check(disks(39)>=d.points.length,'arrival')
-    if(s==='enter'&&d.dex===69) check(disks(46)===3,'hunting patches')
-    if(s==='enter'&&d.dex===63) check(lanes(84)===2&&lanes(78),'stampede')
-    if(s==='flush') check(disks(210),'howl')
-    if(s==='claim') check(lanes(40)===2&&disks(29),'converging lanes')
-    if(s==='alpha') check(disks(54),'third hunter')
-    if(s==='bloom') check(disks(48)===(d.second?3:2),'blossoms')
-    if(s==='sickle'||s==='harvest') check(lanes(38)===2,'scissors')
-    const boundary=r=>Math.min(r,(d.st.arena?.bounds.y??Infinity)-12)
-    if(d.dex===10) check(disks(boundary(226)),'thorn fence')
-    if(s==='bite') check(lanes(42)===(d.second?3:2),'snapping heads')
-    if(s==='seed') check(disks(54),'sprout')
-    if(s==='trample') check(lanes(90)===(d.second?3:2)&&!d.pad,'fork')
-    if(s==='afterstep') check(disks(52)>0&&disks(52)<=3,'backward steps')
-    if(d.dex===222) check(disks(boundary(228))&&!d.walls,'open court')
-    if(s==='rake') check(disks(194),'rake')
-    if(s==='roll'||s==='avalanche') check(lanes(60)===(d.second?3:2),'boulders')
+    if(s==='flush') check(d.stage.weapons.shots.length===(d.second?7:5),'flying fangs')
+    if(s==='rake') check(d.stage.weapons.blades.length===1,'stone rake')
+    if(s==='seed'||s==='bloom') check(d.stage.weapons.drops.length>0,'descending payload')
+    if(s==='afterstep') check(d.prints.some(q=>!q.spent),'falling rocks')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -512,6 +494,7 @@ function scenes() {
 const capture=process.argv.includes('--capture')
 if(capture) mkdirSync('artifacts/m5-forest',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
+  await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.forest=('+scenes.toString()+')()')
   await ev('G.Sprites.preload([1001,...[69,218,10,63,222].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
@@ -539,7 +522,7 @@ await browser(async({send,evaluate:ev})=>{
       await shot(next+'-phase2')
       await ev('forest.finish()')
     }
-    console.log('PASS',width+'x'+height,'| 10 run/practice renders, both phases, 20 SFX, chest/swap/level music, wordless floor, single HP bar')
+    console.log('PASS',width+'x'+height,'| 10 run/practice renders, both phases, 20 SFX, chest/swap/level music, weapon art, single HP bar')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

@@ -313,7 +313,7 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     const cue=game.st.landing?.encounter?.profile.sfxProfile.enter.action??(e.boss?(e.exposed?'Exposed · +50% damage':e.figure?.name||G.BossRites.cue(e)):
       e.dead && !a.result?'Reanimating…':'')
     const detail=game.st.encounter?.plan.wordless?'':cue||(e.encounter?'':tag(e.c))
-    read(ui.enemy,e.bodies?e.encounter.health():e,e.c.name,[e.boss&&'Phase '+(e.phase===2?'II':'I'),detail].filter(Boolean).join(' · '))
+    read(ui.enemy,e.bodies?e.encounter.health():e,e.c.name,[e.boss&&'Phase '+(e.phase===3?'III':e.phase===2?'II':'I'),detail].filter(Boolean).join(' · '))
     const air=100-Math.floor(p.drowning*100)
     const wet=p.drowning>0||p.water==='deep'
     ui.hero.note.style.color=wet?(air<=30?'#ffd37a':'#91f6ec'):''

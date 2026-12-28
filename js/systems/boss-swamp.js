@@ -1,12 +1,11 @@
-// Dreadmire Swamp. Each stage owns its warning, collision and payoff.
-// Floor geometry is also the renderer contract. No timers outlive a stage.
+// Dreadmire Swamp. All weapons and pickups belong to one stage.
 ;(()=>{
   const E=G.Encounters,{at,angle,dist,fit,mix,pos}=E
   const pi=Math.PI,up=-pi/2,sides=[-1,1]
   const line=(a,b,width)=>({from:pos(a),to:pos(b),width})
-  const on=(p,l)=>G.Combat.segment(l.from,l.to,p,l.width)
+  const A=G.EncounterActions
   const move=(p,q)=>Object.assign(p,pos(q))
-  const ring=(q,r,col='#67ffdb')=>G.FX.impact.ring(q.x,q.y,7,r,col,.32,4)
+  const sparks=q=>G.FX.sparks(q.x,q.y,'#ffd991',11,90)
   const impact=d=>d.sound(d.cue,true)
   const above=d=>[at(d.anchor,up,86)]
   function register(name,plan) {
@@ -23,7 +22,7 @@
     })
   }
 
-  // The mint knot grants one lamp. A blocked siphon spends it before
+  // Collect the loose lantern for one charge. A blocked siphon spends it before
   // either damage or healing can be booked to the shared owner.
   function lanterns(d) {
     d.lead=0
@@ -33,7 +32,7 @@
   function light(d) {
     if(!d.lamp&&d.p.walked&&dist(d.p,d.knot)<=30) {
       d.lamp=true
-      ring(d.p,44)
+      sparks(d.p)
     }
   }
   function drain(d,hit) {
@@ -42,13 +41,13 @@
     d.lamp=false
     if(hit) {
       if(lit) {
-        for(const b of d.bodies) ring(b,50)
+        for(const b of d.bodies) sparks(b)
         return d.solve()
       }
       if(d.hit()) {
         const b=d.owner
         b.hp=Math.min(b.maxHp,b.hp+.01*b.maxHp)
-        ring(b,48,'#ff5269')
+        sparks(b)
       }
     }
     d.gap()
@@ -56,12 +55,12 @@
   function procession(d) {
     const l=d.ray
     d.bead=l.from
-    d.go('procession',dist(l.from,l.to)/120,'charge','',()=>drain(d,false),k=>{
+    d.go('procession',dist(l.from,l.to)/(d.second?120:215),'charge','',()=>drain(d,false),k=>{
       const old=d.bead
       d.bead=mix(l.from,l.to,k)
-      if(d.lamp&&dist(d.p,d.knot)<=30 || G.Combat.segment(old,d.bead,d.p,l.width))
+      if(G.Combat.segment(old,d.bead,d.p,l.width))
         drain(d,true)
-    },1)
+    })
   }
   register('last-lantern',{
     layout:d=>sides.map(i=>({x:d.anchor.x+120*i,y:d.anchor.y-56})),
@@ -100,39 +99,27 @@
         }
         other.trailPoints.length=0
         d.left=d.bodies[0].x<d.bodies[1].x?0:1
-        d.go('siphon',d.second?1.02:1.1,'windup','',()=>{
-          if(d.second) return procession(d)
-          const l=d.ray
-          G.FX.impact.line(l.from.x,l.from.y,l.to.x,l.to.y,'#fff4cf',l.width)
-          drain(d,on(d.p,l))
-        },()=>{
-          if(d.second&&d.lamp&&dist(d.p,d.knot)<=30) drain(d,true)
-        },1)
+        d.go('siphon',d.second?1.02:1.1,'windup','',()=>procession(d))
       })
     },
     b(d) {
       const a=dist(d.p,d.anchor)>50?angle(d.p,d.anchor):d.p.steering??up
       d.knot=fit(at(d.p,a,62),98)
       d.flanks=sides.map(i=>line(at(d.knot,a+pi/2,36*i),at(d.knot,a+pi/2,90*i),16))
-      d.go('wick',1.42,'channel','',()=>{
-        impact(d)
-        if(dist(d.p,d.knot)>36&&d.flanks.some(l=>on(d.p,l))) d.hit(true)
-        d.gap()
-      },()=>light(d),2)
+      d.go('wick',1.42,'channel','',()=>d.gap(),k=>{
+        light(d)
+        for(const l of d.flanks) {
+          const old=l.head??l.to
+          l.head=mix(l.to,l.from,k)
+          if(!l.hit&&G.Combat.segment(old,l.head,d.p,l.width)) {l.hit=true;d.hit(true)}
+        }
+      })
     }
   })
 
-  // The expanding crest is a countdown. The entire red band lands at
-  // once, leaving both the eye and the far side open for the dodge.
   function shock(d,origin,inner,outer,seconds,end) {
-    const q=d.wave={...pos(origin),inner,outer}
-    d.go('shockwave',seconds,'channel','',()=>{
-      impact(d)
-      ring(q,outer,'#ff455a')
-      const r=dist(d.p,q),hit=r+d.p.r>=inner && r-d.p.r<=outer
-      if(hit) d.hit()
-      end(hit)
-    },null,1)
+    d.wave={...pos(origin),inner,outer}
+    A.attack(d,'shockwave',seconds,[A.blast(origin,outer,inner)],{pose:'channel',end})
   }
   function punish(d,hit) {
     if(hit) d.gap()
@@ -143,46 +130,8 @@
       const q=at(d.p,a+pi/2,spacing*i)
       return line(at(q,a,-268),at(q,a,268),width)
     })
-    d.go(name,seconds,'windup','',()=>{
-      impact(d)
-      for(const l of lanes) G.FX.impact.line(l.from.x,l.from.y,l.to.x,l.to.y,'#ff455a',l.width)
-      if(lanes.some(l=>on(d.p,l))) d.hit()
-      end()
-    },null,lanes.length)
+    A.attack(d,name,seconds,lanes,{end})
   }
-  register('ninth-mire',{
-    layout:above,
-    enter(d) {d.cage=218;E.contain(d.p)},
-    tick(d,dt) {
-      if(['ready','gap','recover'].includes(d.stage.name)) {
-        const q=at(d.points[0],0,96*Math.sin(d.clock*1.5))
-        move(d.owner,mix(d.owner,q,Math.min(1,dt*4)))
-      }
-    },
-    a(d) {
-      const home=pos(d.owner),q=d.slam={...fit(d.p,52),r:78}
-      d.go('slam',d.second?.96:1.16,'windup','',()=>{
-        impact(d)
-        ring(q,q.r,'#ff455a')
-        if(dist(q,d.p)<=q.r+d.p.r) d.hit()
-        shock(d,q,98,170,d.second?.9:1.04,()=>d.gap())
-      },k=>move(d.owner,mix(home,q,Math.max(0,k*4-3))),1)
-    },
-    b(d) {
-      sweep(d,'tendrils',d.second?pi*.32:0,58,130,d.second?.9:1.04,()=>{
-        const a=angle(d.p,d.anchor)+pi/2
-        const pools=d.pulses=(d.second?[-1,0,1]:[0,1]).map(i=>({...at(d.p,a,124*i),r:46}))
-        d.go('pulse',d.second?.82:.98,'windup','',()=>{
-          impact(d)
-          for(const q of pools) ring(q,q.r,'#ff455a')
-          const hit=pools.some(q=>dist(q,d.p)<=q.r+d.p.r)
-          if(hit) d.hit()
-          punish(d,hit)
-        },null,pools.length)
-      })
-    }
-  })
-
   // Grave nodes are targetable, lootless and driven solely by this stage.
   // Only the nova's disk destroys survivors. The others fade on the reset.
   function clearCourt(d) {
@@ -193,15 +142,15 @@
     const q=d.nova={...pos(d.p),r:106}
     d.go('nova',d.second?1.04:1.2,'windup','',()=>{
       impact(d)
-      ring(q,q.r,'#ff455a')
+      A.burst(d,q,q.r,'nova')
       for(const {body} of d.rushes) if(!body.dead&&dist(q,body)<=q.r+body.r) {
-        ring(body,42)
+        sparks(body)
         body.die('#67ffdb',false)
       }
       const hit=dist(q,d.p)<=q.r+d.p.r
       if(hit) d.hit()
       punish(d,hit)
-    },null,1)
+    })
   }
   register('drowned-court',{
     wipe:true,layout:above,
@@ -243,13 +192,13 @@
             move(l.body,mix(l.from,l.to,k))
             if(G.Combat.segment(old,l.body,p,l.width)) d.hit()
           }
-        },rushes.length)
-      },null,rushes.length)
+        })
+      })
     }
   })
 
   // Orsaveth sends a line of pallbearers, then rings the bell. The
-  // apparitions are the moving heads of the marked lanes, never targets.
+  // apparitions are moving spirits, never targets.
   register('ash-bell',{
     layout:above,
     preview(d) {
@@ -281,43 +230,6 @@
           A.attack(d,'echo',d.second?.82:.96,[A.blast(o,182,88)],{pose:'channel'})
         }})
       })
-    }
-  })
-
-  register('unpaid-names',{
-    layout:above,
-    enter(d) {d.cage=210;E.contain(d.p)},
-    facing(d) {
-      if(['lunge','dash'].includes(d.stage.name)) return angle(d.strike.from,d.strike.to)
-      if(d.stage.name==='cleave') return d.arc
-    },
-    a(d) {
-      const o=d.owner,a=angle(o,d.p)
-      let to=at(d.p,a,92)
-      if(dist(to,d.anchor)>160) to=at(d.anchor,angle(d.anchor,to),160)
-      const l=d.strike=line(o,fit(to,o.r),56)
-      d.go('lunge',d.second?.64:.78,'windup','',()=>{
-        impact(d)
-        d.go('dash',.3,'charge','',()=>d.gap(),k=>{
-          const old=pos(o)
-          move(o,mix(l.from,l.to,k))
-          if(G.Combat.segment(old,o,d.p,l.width)) d.hit()
-        },1)
-      },null,1)
-    },
-    b(d) {
-      d.arc=angle(d.owner,d.p)
-      d.half=d.second?1.18:1.04
-      d.reach=164
-      d.go('cleave',d.second?.94:1.12,'windup','',()=>{
-        impact(d)
-        const o=d.owner,p=d.p
-        const inside=dist(o,p)<=d.reach+p.r&&Math.cos(angle(o,p)-d.arc)>=Math.cos(d.half)
-        const edge=sides.some(i=>G.Combat.segment(o,at(o,d.arc+i*d.half,d.reach),p,0))
-        if(inside||edge) d.hit()
-        ring(at(o,d.arc,86),78,'#ff455a')
-        shock(d,o,86,168,d.second?.8:.96,hit=>punish(d,hit))
-      },null,1)
     }
   })
 })()

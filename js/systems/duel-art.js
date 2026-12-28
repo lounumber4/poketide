@@ -24,16 +24,6 @@ G.DuelArt=(()=>{
     c.fillStyle=white;c.fillRect(-r+2,-r+2,r*.75,r*.75)
     c.restore()
   }
-  function lane(c,p,q,w,col,k) {
-    c.save()
-    c.lineCap='round'
-    line(c,p,q,ink,w+6)
-    line(c,p,q,col,w+2)
-    line(c,p,q,'#50263f',w-4)
-    line(c,p,{x:G.U.lerp(p.x,q.x,k),y:G.U.lerp(p.y,q.y,k)},col,w-8)
-    c.setLineDash([11,9]);line(c,p,q,white,3)
-    c.restore()
-  }
   function banner(c,b,sun,t) {
     c.save();c.translate(b.x,b.y)
     c.fillStyle=ink;c.fillRect(-5,-114,10,121);c.fillRect(-15,-5,30,12)
@@ -57,7 +47,6 @@ G.DuelArt=(()=>{
       // The actor is drawn from the original clock, without the foot shadow.
       c.globalAlpha*=o.stun?.36:.78
       e.anim.draw(c,o.x,o.y)
-      c.setLineDash([16,9]);G.FXMarker(c,o.x,o.y,o.r,aqua)
     } else if(o.recruit==='banners') {
       banner(c,o,o.sun,still()?0:e.age)
       c.fillStyle=ink;c.fillRect(o.x-28,o.y+12,56,9)
@@ -66,10 +55,6 @@ G.DuelArt=(()=>{
       const lit=e.wheel?.next===o.number
       c.translate(o.x,o.y)
       if(e.age<o.darkUntil) c.globalAlpha*=.4
-      if(lit) {
-        ring(c,{x:0,y:0},45,white,'#ffcf4760',3)
-        shape(c,'M-10 -56 H10 L0 -43 Z',white)
-      }
       shape(c,'M-30 -26 L0 -35 30 -26 30 5 20 22 0 36 -20 22 -30 5Z',lit?gold:'#977449',ink,5)
       shape(c,'M-23 -21 L0 -28 23 -21 23 3 14 17 0 27 -14 17 -23 3Z',lit?'#943d1f':'#263247',lit?white:gold,3)
       c.font='bold 34px Pixel';c.textAlign='center';c.fillStyle=lit?white:gold
@@ -119,100 +104,6 @@ G.DuelArt=(()=>{
     if(!roller) {c.fillStyle='#7cb451';c.fillRect(-15,-24,18,5);c.fillRect(-12,-20,6,5)}
     c.restore()
   }
-  function contour(c,w,rising) {
-    c.save()
-    if(rising) {c.setLineDash([10,6]);c.strokeStyle=green;c.lineWidth=4}
-    else {c.fillStyle=ink;c.fillRect(w.x-w.rx,w.y-w.ry,w.rx*2,w.ry*2)}
-    if(rising) c.strokeRect(w.x-w.rx,w.y-w.ry,w.rx*2,w.ry*2)
-    for(let i=-1;i<=1;i++) {
-      const p={x:w.x+(w.rx===48?i*32:0),y:w.y+(w.ry===48?i*32:0)}
-      if(rising) jewel(c,p,green,6)
-      else {rock(c,p);rock(c,{x:p.x,y:p.y-18})}
-    }
-    c.restore()
-  }
-  function mark(c,e,f,t) {
-    const k=Math.max(0,Math.min(1,1+f.t/f.wind)),kind=f.rite
-    if(!kind) return
-    c.save()
-    if(f.t < -f.wind) c.globalAlpha*=.48
-    if(f.to && kind!=='join') {
-      const col=tones[kind]||({wake:aqua,glass:'#acfaff',lance:gold,scree:'#deb375'})[kind]
-      lane(c,f,f.to,2*f.r,col,k)
-      if(kind==='scree') for(let i=0;i<15;i++) {
-        const x=G.U.lerp(f.x,f.to.x,i/15),y=G.U.lerp(f.y,f.to.y,i/15)
-        c.fillStyle=i%2?'#d69759':'#ffe69c'
-        c.fillRect(x,y-(still()?29:(t*72+i*17)%54)-7,6+i%3,7)
-      }
-    } else if(kind==='step' || kind==='colors' || kind==='root' || tones[kind]) {
-      const col=tones[kind]||(kind==='step'?aqua:kind==='root'?green:gold)
-      ring(c,f,f.r,ink,col+'35',7);ring(c,f,f.r,col)
-      ring(c,f,f.r-6,white,null,3,tau*k)
-      c.translate(f.x,f.y)
-      if(kind==='step') {
-        c.rotate(.6)
-        for(const i of [-1,1]) {c.fillStyle=white;c.fillRect(i*8-4,-11+i*4,8,13);c.fillRect(i*8-4,5+i*4,8,5)}
-      } else if(kind==='colors') {
-        c.globalAlpha*=.45
-        banner(c,{x:0,y:0},f.sun,t)
-      } else if(kind==='thunder') shape(c,'M-4 -29 H18 L4 -6 H16 L-14 31 -4 4 H-18Z',white)
-      else for(let i=0;i<10;i++) {c.rotate(tau/10);jewel(c,{x:f.r-14,y:0},col,5)}
-    } else if(kind==='wheel') {
-      const a=f.ray??f.a
-      c.beginPath();c.moveTo(f.x,f.y);c.arc(f.x,f.y,f.r,f.a,f.a+f.dir*tau/4,f.dir<0);c.closePath()
-      c.fillStyle='#ff6a3333';c.fill();c.strokeStyle=gold;c.lineWidth=3;c.stroke()
-      lane(c,f,point(f,a,f.r),30,'#ffa047',k)
-    } else if(kind==='reverse') {
-      c.translate(e.x,e.y-29)
-      c.scale(1,-(e.wheel?.dir||1))
-      c.rotate(k*tau/6)
-      for(let i=0;i<6;i++) {
-        c.rotate(tau/6)
-        shape(c,'M141 -22 H156 V0 H168 L149 25 130 0 H141Z',gold)
-      }
-    } else if(kind==='mend') {
-      for(const o of G.BossDuels.owned(e)) {
-        line(c,o,e,ink,8);line(c,o,e,gold,4)
-        jewel(c,{x:G.U.lerp(o.x,e.x,k),y:G.U.lerp(o.y,e.y,k)},white,8)
-      }
-    } else if(kind==='ridge') contour(c,f.w,true)
-    else if(kind==='join') {
-      line(c,f,f.to,ink,23);line(c,f,f.to,gold,18)
-      line(c,f,f.to,white,8)
-      jewel(c,{x:G.U.lerp(f.x,f.to.x,k),y:G.U.lerp(f.y,f.to.y,k)},aqua)
-    }
-    c.restore()
-  }
-  function ground(c,st) {
-    const t=still()?0:st.time
-    c.save()
-    if(st.cairns) {
-      for(const w of st.cairns.walls) contour(c,w,false)
-      if(st.cairns.roller) rock(c,st.cairns.roller,true)
-    }
-    for(const e of G.EnemyMgr.list) if(e.signature && e.dex>=219 && e.dex<=223 && !e.dead) {
-      if(e.dex===219) for(let i=0;i<3;i++) {
-        c.beginPath();c.ellipse(e.x,e.y,70+i*18+t%1*15,18+i*6+t%1*6,0,0,tau)
-        c.lineWidth=3;c.strokeStyle=i===2?'#99eaff80':aqua;c.stroke()
-      }
-      if(e.wheel) {
-        c.beginPath();c.ellipse(e.x,e.y-29,165,141,0,0,tau)
-        c.strokeStyle=ink;c.lineWidth=6;c.stroke()
-        c.strokeStyle=gold;c.lineWidth=3;c.stroke()
-        for(let i=0;i<24;i++) {
-          const a=e.wheel.a+tau*i/24
-          jewel(c,{x:e.x+165*Math.cos(a),y:e.y-29+141*Math.sin(a)},gold,4)
-        }
-      }
-      if(e.dex===223) for(const b of G.BossDuels.owned(e)) {
-        const col=b.sun?gold:aqua
-        ring(c,b,132,ink,col+'24',6);ring(c,b,132,col)
-        c.setLineDash([8,10]);ring(c,b,123,col,null,2);c.setLineDash([])
-      }
-      for(const f of e.marks) mark(c,e,f,t)
-    }
-    c.restore()
-  }
   function collapse(c,e,k,y) {
     c.save()
     if(e.dex===219) {
@@ -245,5 +136,5 @@ G.DuelArt=(()=>{
     }
     c.restore()
   }
-  return {ground,prop,badge,banner,collapse}
+  return {prop,badge,banner,collapse}
 })()

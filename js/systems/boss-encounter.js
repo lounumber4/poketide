@@ -31,7 +31,8 @@ G.BossEncounter = (() => {
     // Thin the crowd during late boss fights.
     const pace=st.time+1e-9>=lastAt(st) ? .30 : .32
     st.spawnPace=st.lastBossTime==null?1:G.U.lerp(pace,1,G.U.clamp((st.time-st.lastBossTime)/5,0,1))
-    if(st.spawnLocks?.size) st.spawnPace=0
+    if(st.encounter?.plan.openWorld) st.spawnPace=1
+    else if(st.spawnLocks?.size) st.spawnPace=0
     else if(st.spawnResume!=null) {
       const k=G.U.clamp((st.time-st.spawnResume)/5,0,1)
       st.spawnPace=Math.min(st.spawnPace,k)
@@ -43,6 +44,7 @@ G.BossEncounter = (() => {
     return dt*st.spawnPace
   }
   function retreat(e,site,speed) {
+    if(site.encounter?.plan.openWorld) return speed
     const dx=e.x-site.x,dy=e.y-site.y,d=Math.hypot(dx,dy)
     if(d<site.r+70 && !e.boss && !e.rush) {
       const push=e.speed*1.35/(d||1)
@@ -263,7 +265,6 @@ G.BossEncounter = (() => {
     G.Audio.warning()
   }
   // Only stamped shapes affect the ground, and only for this recovery.
-  const terrainColors={ice:'#c5faff',flood:'#4ccfff',briar:'#84dc6b',fissure:'#ffc066'}
   function terrain(e,p,dt) {
     if(!e.exposed || !e.figure || G.Wilderness.guards(e)) return
     for(const f of e.figure.marks) {
@@ -275,26 +276,5 @@ G.BossEncounter = (() => {
       if(['briar','flood','fissure'].includes(f.effect)) p.chill=Math.max(p.chill,.15)
     }
   }
-  function terrainArt(c,e) {
-    if(!e.figure) return
-    const {exit,marks}=e.figure
-    if(e.dex===11 && !e.exposed) {
-      c.beginPath();c.arc(exit.x,exit.y,15,0,tau)
-      c.fillStyle='#fff7ac69';c.fill()
-      G.Danger.outline(c,'#fffdd7',3)
-      c.fillRect(exit.x-3,exit.y-59,6,56)
-    }
-    if(!e.exposed) return
-    for(const f of marks) {
-      const color=terrainColors[f.effect]
-      if(!color) continue
-      c.save()
-      c.lineCap='round'
-      c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.to?.x??f.x,f.to?.y??f.y)
-      c.lineWidth=f.r*2;c.strokeStyle=color+'55';c.stroke()
-      c.setLineDash([7,7]);c.lineWidth=5;c.strokeStyle=color;c.stroke()
-      c.restore()
-    }
-  }
-  return {cadence,dueAt,lastAt,locked,retime,spawnStep,retreat,cast,terrain,terrainArt,figures,covers}
+  return {cadence,dueAt,lastAt,locked,retime,spawnStep,retreat,cast,terrain,figures,covers}
 })()

@@ -815,6 +815,7 @@ G.UI = (() => {
       focus.exposed?'EXPOSED +50% DAMAGE':focus.figure?.name.toUpperCase()||rite
     if(cue.textContent!==attack) cue.textContent=attack
     const label=site?'BOSS ARRIVAL · '+G.BossCombat.seconds(site,game.st.time)+'s':
+      focus.encounter?.stage?.name==='ashes'?'REBIRTH':focus.phase===3?'PHASE III':
       focus.ascended?'ASCENDED · '+(focus.wave-G.Enemies.BOSS_SLOTS.length):
       focus.phase===2?'PHASE II':'PHASE I'
     if(badge.textContent!==label) badge.textContent=label
@@ -827,7 +828,10 @@ G.UI = (() => {
   }
   function updateHud() {
     if(!game.active && !G.DevMode.paused) return
-    if(game.st?.arena) return arenaUI.update()
+    if(game.st?.arena) {
+      runUI.bossItem(game.player,hud)
+      return arenaUI.update()
+    }
     const p=game.player
     const box=$('.vitals')
     const title=p.creature.name+' · Lv '+p.level
@@ -986,16 +990,16 @@ G.UI = (() => {
     if(screen==='demo') return demoUI.keydown(e)
     if(!e.repeat && (e.code==='Space' || e.key===' ' || e.key==='Enter') &&
        !e.ctrlKey && !e.altKey && !e.metaKey && dismissTips()) return e.preventDefault()
+    if(e.code==='KeyE' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
+       !e.target.matches?.('input,textarea,[contenteditable]')) {
+      if(G.BossItems.activate()) updateHud()
+      return
+    }
     if(game.st?.arena) {
       if(e.code==='KeyP' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey) {
         e.preventDefault()
         escape()
       }
-      return
-    }
-    if(e.code==='KeyE' && !e.repeat && !e.ctrlKey && !e.altKey && !e.metaKey &&
-       !e.target.matches?.('input,textarea,[contenteditable]')) {
-      if(G.BossItems.activate()) updateHud()
       return
     }
     if(game.active && screen==='run' && /^[1-5]$/.test(e.key) && !e.repeat &&

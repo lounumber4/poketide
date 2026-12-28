@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {harness} from './m4-harness.mjs'
+import {watchBossArt} from './boss-attack-check.mjs'
 import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
@@ -21,7 +22,7 @@ const stage=d=>d.stage?.name
 function step(axis=idle) {
   const d=g.st.encounter
   if(d) {
-    assert(!d.stage.call && d.stage.zones<=3)
+    assert(!d.stage.call && !d.stage.zones)
     for(const b of d.owner?d.bodies:d.site.preview) {
       const p=G.BossEffects.pose(d,b)
       assert(p.sx>0&&p.sy>0&&Number.isFinite(p.lean+p.recoil))
@@ -187,10 +188,12 @@ console.log('PASS punishment and handoff | five bounded strikes, no duplicate pa
   p.invuln=0
   put(p,E.at(l.from,Math.PI/2,82))
   until(d,'gap')
-  put(p,E.mix(l.from,l.to,.5));step(east)
+  assert(d.feather);put(p,d.feather);step(east)
   assert(d.gustUntil>d.clock)
   until(d,'bolt')
-  step(east)
+  until(d,'spark')
+  assert(!d.bent)
+  frames(38)
   assert(d.bent&&!d.gustUntil)
   until(d,'exposed')
   close(p.hp,p.maxHp)
@@ -210,8 +213,11 @@ console.log('PASS punishment and handoff | five bounded strikes, no duplicate pa
   v.p.invuln=0
   put(v.p,v.head);step()
   assert(v.p.hp<v.p.maxHp&&E.dist(v.head,v.p)>36)
+  until(v,'spark')
+  put(v.p,E.at(v.owner,E.angle(v.owner,v.p)+Math.PI/2,96))
   until(v,'return')
-  put(v.p,v.eye)
+  const dir=E.angle(v.owner,v.p)
+  put(v.p,E.at(v.owner,dir+(Math.cos(dir)>0?1:-1)*Math.PI/2,95))
   const hp=v.p.hp
   until(v,'gap')
   close(v.p.hp,hp)
@@ -308,7 +314,8 @@ for(const orbit of [false,true]) {
   const lanes=structuredClone(d.lanes)
   assert.equal(lanes.length,2)
   frames(22,east)
-  assert.deepEqual(d.lanes,lanes)
+  assert.deepEqual(d.lanes.map(({from,to,width})=>({from,to,width})),lanes)
+  assert(d.lanes.every(l=>l.head&&E.dist(l.head,l.from)>0))
   until(d,'exposed')
   close(E.dist(home,d.owner),0)
   close(d.p.hp,d.p.maxHp)
@@ -321,39 +328,21 @@ for(const orbit of [false,true]) {
   assert(d.p.hp<d.p.maxHp)
   assert(P.all().every(q=>q.friendly))
 }
-// Exercise both clocks with a long flooded lane. The normal court lock must
-// still reject ambient damage while allowing the encounter's own drowning.
+// Both the body and the splash travel to the locked breach. Moving
+// away from it avoids the impact without a flooded floor or breath tax.
 for(const practice of [true,false]) {
   const d=enter(226,practice),{p}=d
   land(d)
-  put(p,E.at(d.anchor,0,116))
-  const cues=[],sound=G.Audio.environment
-  G.Audio.environment=key=>cues.push(key)
-  try {
-    frames(60)
-    close(p.drowning,.2);close(p.submersion,.5)
-    assert.equal(p.water,'deep')
-    put(p,d.anchor);frames(12)
-    close(p.drowning,.04)
-    frames(5);close(p.drowning,0);close(p.submersion,0)
-    // Keep the wave from draining the test strip while sampling 6 seconds.
-    d.go('ready',8,'hover')
-    d.flood[2]=d.clock+7
-    put(p,E.at(d.anchor,0,116))
-    p.invuln=0
-    assert(!p.hurt(10,null,{planeHazard:true,sourceName:'Drowning'}))
-    frames(209);assert(!cues.includes('heartbeat'))
-    frames(2);assert(cues.includes('heartbeat'))
-    frames(88);close(p.hp,p.maxHp)
-    frames(2)
-    close(p.drowning,1)
-    const damage=Math.max(8,p.maxHp*.04)*G.Stats.taken(p.S)
-    close(p.maxHp-p.hp,damage)
-    assert.equal(p.lastDamageSource,'Drowning')
-    frames(60);close(p.maxHp-p.hp,damage*2)
-    d.owner.die(null,true)
-    assert(!p.drowning&&!p.submersion&&!p.wake&&!d.flood&&p.water!=='deep')
-  } finally {G.Audio.environment=sound}
+  until(d,'breach')
+  assert(!d.flood&&!d.plan.water)
+  const target=E.pos(d.breach)
+  until(d,'submerge')
+  const home=E.pos(d.owner)
+  frames(20)
+  assert(E.dist(home,d.owner)>8&&E.dist(target,d.owner)<E.dist(home,target))
+  put(p,target);p.invuln=0
+  until(d,'gap')
+  assert(p.hp<p.maxHp && !p.drowning)
 }
 for(const sign of [-1,1]) {
   const d=enter(226),p=d.p
@@ -362,30 +351,23 @@ for(const sign of [-1,1]) {
   put(p,E.at(d.anchor,0,300*sign))
   E.contain(p)
   close(Math.abs(p.x-d.anchor.x),174-p.r)
-  d.flood[1+sign]=d.clock+8
   shift(d)
   for(const wall of ['breaker','undertow']) {
     assert.equal(stage(d),wall)
-    assert(d.flood[d.gate]<=d.clock)
     frames(24)
     while(stage(d)===wall) step(Math.abs(d.gapX-p.x)>3?[Math.sign(d.gapX-p.x),0]:idle)
     assert(Math.abs(p.x-d.gapX)<=42-p.r)
     while(stage(d)==='wave') step()
     close(p.hp,p.maxHp)
   }
-  const wet=d.flood.findIndex(v=>v>d.clock)
-  assert(wet>=0&&d.flood.some(v=>v<=d.clock))
-  put(p,E.at(d.anchor,0,(wet-1)*116))
   until(d,'breach')
-  const old=d.flow
-  assert(d.drain)
   put(p,E.at(p,Math.PI/2,102))
   until(d,'exposed')
-  assert(d.flow===-old&&d.flood[wet]===0)
+  close(p.hp,p.maxHp)
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS counterplay | gust catch, sweeps, wave bands, piercing, parry, crossing volleys, breath in both modes, both chilled gates, 12 poses')
+console.log('PASS counterplay | gust catch, sweeps, flying shards, piercing, parry, crossing volleys, breach in both modes, both chilled gates, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -412,8 +394,8 @@ function scenes() {
   Settings.set('sfxVolume',.4)
   A.unlock()
   const c=document.querySelector('#field').getContext('2d')
-  const text=c.fillText,arc=c.arc,rect=c.roundRect
-  let d,paths=[],labels=[],audio=[]
+  const text=c.fillText
+  let d,labels=[],audio=[]
   const play=A.playBossSfx
   A.playBossSfx=(...args)=>{
     const result=play(...args)
@@ -422,15 +404,11 @@ function scenes() {
   }
   const check=(ok,msg)=>{if(!ok) throw Error([d?.dex,d?.stage?.name,msg].join(' '))}
   c.fillText=function(t,...args) {labels.push(String(t));return text.call(c,t,...args)}
-  for(const [kind,fn] of Object.entries({arc,rect})) c[kind==='rect'?'roundRect':'arc']=function(x,y,r,...args) {
-    const q=new DOMPoint(x,y).matrixTransform(this.getTransform())
-    const mid=kind==='rect'&&new DOMPoint(x+r/2,y+args[0]/2).matrixTransform(this.getTransform())
-    paths.push({kind,r,h:args[0],x:q.x,y:q.y,mid})
-    return fn.call(this,x,y,r,...args)
-  }
   function render() {
-    labels=[];paths=[]
+    labels=[]
+    const n=window.attacks.frames
     g.draw()
+    check(window.attacks.frames===n+1,'missing attack pass')
     const s=d.stage.name,w=c.canvas.width,h=c.canvas.height
     const hud=document.querySelector('.boss-cue')
     check(!d.stage.call&&!hud?.textContent,'unexpected HUD cue')
@@ -443,31 +421,11 @@ function scenes() {
       const top=(d.owner.y-d.owner.bodyH-12-d.p.y-d.st.panY+h/2)*innerHeight/h
       check(top>=bars[0].getBoundingClientRect().bottom,'boss hidden behind HUD')
     }
-    const visible=q=>q.x>=0&&q.x<w&&q.y>=0&&q.y<h
-    const disks=r=>paths.filter(q=>q.kind==='arc'&&q.r===r&&visible(q)).length
-    const lanes=r=>paths.filter(q=>q.kind==='rect'&&q.h===r&&visible(q)).length
-    if(s==='enter') check(disks(39)>=d.points.length,'arrival')
-    if(s==='squall'||s==='gust') check(lanes(74),'crosswind')
-    if(s==='bolt') check(lanes(46),'bolt')
-    if(s==='return') check(disks(56),'calm eye')
-    // The outer cap can extend past the portrait view. Check the center
-    // of the painted capsule, where the player actually has to dodge.
-    const stripes=width=>paths.filter(q=>q.mid&&q.h===width&&visible(q.mid)).length
-    if(s==='cleave'||s==='arcane'||s==='sweep') check(stripes(d.sweep.width),'sweeping lane')
-    if(s==='surge'||s==='volley') check(stripes(d.lanes[0].width)===d.lanes.length,'locked volley')
-    if(s==='crash') check(disks(d.wave.inner)&&disks(d.wave.outer),'wave band')
-    if(s==='lunge') check(lanes(44)===d.lanes.length,'sword lanes')
-    if(s==='exchange') check(lanes(16)===3,'blade fan')
-    if(s==='breaker'||s==='wave'||s==='undertow') {
-      const box=paths.find(q=>q.kind==='rect'&&q.r===348&&q.h===360)
-      check(box&&box.x>=0&&box.x+348<w&&box.y>0&&box.y+360<h,'clipped court')
-      check(Math.abs(d.gapX-d.anchor.x)+42<=174,'clipped gap')
-    }
-    if(s==='wave'&&!d.second) {
-      const meter=document.querySelector(d.st.arena?'.arena-self':'.breath')
-      check(d.p.drowning>0&&d.p.submersion>0&&meter.innerText.includes('Breath '+(100-Math.floor(d.p.drowning*100))+'%'),'flooded breath HUD')
-    }
-    if(s==='breach') check(disks(62),'breach')
+    if(s==='wave') check(Math.abs(d.gapX-d.anchor.x)+42<=174&&!d.flood,'open wave')
+    if(s==='spark') check(d.bolt.head,'flying spark')
+    if(s==='surge'||s==='volley') check(d.lanes.every(l=>l.head),'flying shards')
+    if(s==='crash') check(d.stage.weapons.shots.length>8,'clock fragments')
+    if(s==='blades') check(d.blades.every(l=>l.tip),'flying blades')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -525,6 +483,7 @@ function scenes() {
 const capture=process.argv.includes('--capture')
 if(capture) mkdirSync('artifacts/shoals',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
+  await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.shoals=('+scenes.toString()+')()')
   await ev('G.Sprites.preload([1001,...[30,216,219,24,226].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
@@ -539,7 +498,7 @@ await browser(async({send,evaluate:ev})=>{
         assert.equal(png.readUInt32BE(20),height)
         writeFileSync('artifacts/shoals/'+[width,practice?'practice':'run',id,name].join('-')+'.png',png)
       }
-      const stages=id===30?[a,'gust',b]:id===216?[a,'sweep',b,'crash']:id===226?[a,'wave',b]:[a,b]
+      const stages=id===30?[a,'gust',b,'spark']:id===216?[a,'sweep',b,'crash']:id===226?[a,'wave',b,'submerge']:id===219?[a,b,'blades']:[a,b]
       for(const s of stages) {
         await ev('shoals.seek("'+s+'")')
         if(s!==a||id===24||id===219) await shot(s)
@@ -554,7 +513,7 @@ await browser(async({send,evaluate:ev})=>{
       }
       await ev('shoals.finish()')
     }
-    console.log('PASS',width+'x'+height,'| 10 run/practice renders, two phases, 20 synthesized cues, wordless floor and single HP bar')
+    console.log('PASS',width+'x'+height,'| 10 run/practice renders, two phases, 20 synthesized cues, weapon art and single HP bar')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

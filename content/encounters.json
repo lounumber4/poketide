@@ -169,7 +169,7 @@
         "recipe": "tri 1340>230/105"
       },
       "b": {
-        "action": "Storm Eye",
+        "action": "Banking Talons",
         "label": "wing slice",
         "recipe": "N4200/235 + saw 310>88/170"
       },
@@ -353,12 +353,12 @@
         "recipe": "tri 293>122/125 + @160 tri 370>148/125"
       },
       "a": {
-        "action": "Green Light",
+        "action": "Crosswind Hammers",
         "label": "leave",
         "recipe": "sqr 352>704/130"
       },
       "b": {
-        "action": "Red Light",
+        "action": "Falling Gavel",
         "label": "hush",
         "recipe": "N960/240 + sin 780>390/210"
       },
@@ -444,12 +444,12 @@
         "recipe": "sin 196>784/580 + N5800/210"
       },
       "a": {
-        "action": "Inner Choir",
+        "action": "Sunray Choir",
         "label": "choir in",
         "recipe": "tri 884>221/440"
       },
       "b": {
-        "action": "Outer Choir",
+        "action": "Halo Choir",
         "label": "choir out",
         "recipe": "saw 132>528/360 + N1260/260"
       },

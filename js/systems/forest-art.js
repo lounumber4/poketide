@@ -1,8 +1,6 @@
-// Forest floor. Hatched crimson is a damaging footprint, gold counts down,
-// and a double mint rim marks clear ground.
 G.ForestArt=(()=>{
   const {at,angle,dist,mix}=G.Encounters
-  const {edge,disk,lane,chevron}=G.PlainsArt
+  const {edge}=G.PlainsArt
   const pi=Math.PI,tau=2*pi,up=-pi/2,sides=[-1,1],zero={x:0,y:0}
   const ink='#0b1b29',pine='#104b42',leaf='#88d63d',mint='#67ffdb',gold='#ffcf54'
   const white='#fffbe1',red='#ff455a',clay='#ae5936',slate='#53657b',stone='#b6c5be'
@@ -21,27 +19,6 @@ G.ForestArt=(()=>{
   function dot(c,q,r,col,rim=white,w=2) {
     c.beginPath();c.arc(q.x,q.y,r,0,tau);fill(c,col,rim,w)
   }
-  function hatch(c,q,r) {
-    c.save()
-    c.fillStyle='#f8294e60';c.fill();edge(c,red,4);c.clip()
-    c.beginPath()
-    for(let x=-2*r;x<=2*r;x+=20) {
-      c.moveTo(q.x+x-r,q.y+r);c.lineTo(q.x+x+r,q.y-r)
-    }
-    c.strokeStyle='#ff976e91';c.lineWidth=5;c.stroke()
-    c.restore()
-  }
-  function blast(c,q,r,k) {
-    c.beginPath();c.arc(q.x,q.y,r,0,tau);hatch(c,q,r)
-    disk(c,q,r+6,white,k)
-  }
-  function warn(c,l,k,size=10) {
-    lane(c,l)
-    const a=angle(l.from,l.to)
-    const n=Math.max(2,Math.floor(dist(l.from,l.to)/46))
-    for(let i=1;i<=n;i++) chevron(c,mix(l.from,l.to,i/(n+1)),a,white,size)
-    if(k!=null) disk(c,l.to,l.width/2+4,gold,k)
-  }
   function frond(c,q,a,r,col=leaf) {
     c.save();c.translate(q.x,q.y);c.rotate(a)
     c.beginPath();c.moveTo(0,0)
@@ -53,7 +30,6 @@ G.ForestArt=(()=>{
     c.restore()
   }
   function fence(c,o,r,slabs=false) {
-    disk(c,o,r,slabs?stone:leaf)
     c.save();c.translate(o.x,o.y)
     for(let i=0;i<36;i++) {
       c.rotate(tau/36)
@@ -66,57 +42,9 @@ G.ForestArt=(()=>{
     }
     c.restore()
   }
-  function pack(c,d,s) {
-    if(s==='enter') for(const q of d.points) blast(c,q,46,d.k)
-    if(s==='flush') {
-      const {from:o,a,r,half:h}=d.howl
-      c.beginPath();c.moveTo(o.x,o.y);c.arc(o.x,o.y,r,a-h,a+h);c.closePath()
-      hatch(c,o,r)
-      c.beginPath();c.arc(o.x,o.y,r*d.k,a-h,a+h);edge(c,gold,4)
-      for(const i of sides) {
-        chevron(c,at(o,a+(h+.21)*i,112),a+i*pi/2,mint,12)
-        for(let j=0;j<4;j++) frond(c,at(o,a+i*h,74+37*j),a+i*.32,18)
-      }
-    }
-    if(s==='claim'||s==='pursuit') {
-      for(const l of d.lanes) warn(c,l)
-      const q=d.bait
-      disk(c,q,29,gold,s==='claim'?d.k:1)
-      dot(c,q,8,red)
-      for(const i of sides) chevron(c,at(q,pi/2,i*47),i*pi/2,mint)
-    }
-    if(s==='alpha'||s==='plunge') blast(c,d.bait,54,s==='alpha'?d.k:1)
-  }
   function hex(c,q,r,col,rim) {
     path(c,Array.from({length:6},(_,i)=>at(q,up+i*pi/3,r)))
     c.closePath();fill(c,col,rim,3)
-  }
-  function orchard(c,d,s) {
-    G.EncounterActions.draw(c,d,(c,q,a)=>{
-      frond(c,q,a+pi/2,20,gold)
-      frond(c,q,a-pi/2,20,gold)
-      dot(c,q,8,red)
-    })
-    if(s==='bloom') for(const q of d.stage.marks) {
-      for(let j=0;j<6;j++) dot(c,at(q,j*pi/3+time(d)*2,13),5,gold,white,1)
-      dot(c,q,7,red)
-    }
-  }
-  function briar(c,d,s) {
-    fence(c,d.anchor,d.fence)
-    G.EncounterActions.draw(c,d)
-    if(s==='seed') for(const [i,q] of d.stage.marks.entries()) {
-      const v=mix(d.bodies[i],q,d.k)
-      v.y-=60*Math.sin(pi*d.k)
-      dot(c,v,10,clay,leaf)
-      for(const j of sides) frond(c,v,up+j*.8,14)
-    }
-  }
-  function stump(c,q) {
-    dot(c,q,22,clay,gold)
-    dot(c,q,13,'#703920',gold,1.5)
-    dot(c,q,4,gold,gold,1)
-    frond(c,at(q,up,15),-.67,18)
   }
   function dust(c,q,t) {
     for(let j=0;j<5;j++) {
@@ -125,89 +53,18 @@ G.ForestArt=(()=>{
     }
     dot(c,q,20,'#f7b151',white)
   }
-  function print(c,q,col) {
-    c.save();c.translate(q.x,q.y)
-    dot(c,{x:0,y:6},10,col,white)
-    for(let i=-1;i<=1;i++) {
-      c.beginPath()
-      c.ellipse(11*i,Math.abs(i)*6-12,4,8,.35*i,0,tau);fill(c,col,white,1.5)
-    }
-    c.restore()
-  }
-  function monarch(c,d,s) {
-    if(s==='enter'||s==='columns') {
-      for(const l of d.columns) {
-        warn(c,l,s==='enter'?d.k:1)
-        if(s==='columns') dust(c,mix(l.from,l.to,d.k),time(d))
-      }
-      lane(c,{from:at(d.anchor,0,-160),to:at(d.anchor,0,160),width:78},mint)
-      return
-    }
-    if(['trample','rush','fork'].includes(s)) {
-      for(const [i,l] of d.course.entries()) {
-        if(s==='fork'&&!i) continue
-        const head=s==='rush'&&!i||s==='fork'?(l.echo?d.dust:d.owner):l.from
-        warn(c,{...l,from:head},s==='trample'?d.k:1,l.echo?7:14)
-        if(l.echo) {
-          c.setLineDash([4,10]);stroke(c,head,l.to,gold,3);c.setLineDash([])
-        }
-      }
-      if(d.dust) dust(c,d.dust,time(d))
-    }
-    if(s!=='afterstep'&&s!=='exposed') for(const q of d.stumps) stump(c,q)
-    if(s==='afterstep') for(const q of d.prints) {
-      if(q.spent) continue
-      const k=G.U.clamp(1-(q.at-d.elapsed)/d.wind,0,1)
-      if(k) {
-        blast(c,q,52,k)
-        print(c,q,red)
-      }
-    }
-  }
   function block(c,x,y,w,h,col,rim) {
     c.beginPath();c.roundRect(x,y,w,h,4);fill(c,col,rim)
   }
-  function cairn(c,d) {
-    fence(c,d.anchor,d.fence,true)
-    G.EncounterActions.draw(c,d,(c,q)=>{
-      dot(c,q,29,slate,red,4)
-      c.save();c.translate(q.x,q.y);c.rotate(time(d)*9)
-      path(c,[{x:-17,y:-24},{x:4,y:-14},{x:18,y:-17},{x:8,y:4},{x:-12,y:8}])
-      c.closePath();c.fillStyle=stone;c.fill()
-      stroke(c,{x:-9,y:15},{x:12,y:10},ink,3)
-      c.restore()
-    })
-  }
-  const painters={69:pack,218:orchard,10:briar,63:monarch,222:cairn}
-  function ground(c,d,s,{x,y,w,h}) {
-    const o=d.anchor
-    c.lineJoin=c.lineCap='round'
-    const shade=c.createRadialGradient(o.x,o.y,42,o.x,o.y,457)
-    shade.addColorStop(0,'#08212442');shade.addColorStop(.62,'#081b2885');shade.addColorStop(1,'#061127be')
-    c.fillStyle=shade;c.fillRect(x,y,w,h)
-    if(s==='relocate') return
-    if(d.st.arena) {
-      const b=d.st.arena.bounds
-      c.beginPath();c.rect(-b.x,-b.y,b.x*2,b.y*2);c.clip()
-    }
-    if(!d.profile.tags.includes('arena-cage')) {
-      c.save();c.globalAlpha*=.45
-      c.beginPath();c.arc(o.x,o.y,264,0,tau);c.strokeStyle=leaf;c.lineWidth=2;c.stroke()
-      c.setLineDash([3,14]);c.beginPath();c.arc(o.x,o.y,270,0,tau);c.lineWidth=5;c.stroke()
-      c.setLineDash([])
-      for(let j=0;j<16;j++) for(const i of sides) {
-        const a=j*pi/8
-        frond(c,at(o,a,264),a+i*1.1,23)
-      }
-      c.restore()
-    }
-    painters[d.dex](c,d,s)
-  }
-  function front() {}
-  function draw(c,d,s) {
-    if(s==='exposed') {
-      const q=d.owner
-      for(const i of sides) frond(c,at(q,0,i*12),i<0?pi-.33:.33,28,mint)
+  function front(c,d,s) {
+    if(d.cage) fence(c,d.anchor,d.cage,d.dex===222)
+    if(d.dex!==63) return
+    if(s==='columns') for(const l of d.columns)
+      G.StrikeArt.shot(c,mix(l.from,l.to,d.k),0,42,'stone',time(d))
+    if(s==='fork'&&d.dust) dust(c,d.dust,time(d))
+    if(s==='afterstep') for(const q of d.prints) {
+      const k=1-(q.at-d.elapsed)/d.wind
+      if(!q.spent&&k>=0) G.StrikeArt.drop(c,{...q,r:52},k,'stone',time(d))
     }
   }
   function attachment(c,d,b,p,rise) {
@@ -256,5 +113,5 @@ G.ForestArt=(()=>{
     }
     c.restore()
   }
-  return {ground,front,draw,attachment}
+  return {front,attachment}
 })()

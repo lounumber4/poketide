@@ -297,7 +297,7 @@ G.BossDuels=(()=>{
     if(f.fired) return
     if(k==='step') exchange(e,f.swap)
     if(k==='wake') {
-      G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,'#81eaff',32)
+      G.FX.hostile.sparks(f.x,f.y,'#81eaff',9,116)
       if(G.Combat.segment(f,f.to,p,2*f.r)) G.BossCombat.strike(e,p,e.damage*.93,'frost')
     }
     if(k==='glass' && G.Projectiles.all().filter(q=>q.splinter && q.life>0).length<6) {
@@ -315,8 +315,7 @@ G.BossDuels=(()=>{
     }
     if(['thunder','ice','ember'].includes(k)) {
       const col=k==='thunder'?'#99baff':k==='ice'?'#acffff':'#ff874d'
-      if(f.to) G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,col,2*f.r)
-      else G.FX.impact.ring(f.x,f.y,5,f.r,col,.4,8)
+      G.FX.hostile.sparks(f.x,f.y,col,10,130)
       if(G.BossEncounter.covers(f,p)) G.BossCombat.strike(e,p,e.damage*.82,k==='ice'?'frost':'push')
     }
     if(e.dex===222) G.Cairns.fire(e,p,f)

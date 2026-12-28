@@ -1,15 +1,16 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {harness} from './m4-harness.mjs'
+import {watchBossArt} from './boss-attack-check.mjs'
 import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 import {challenge} from './boss-sandbox.mjs'
 
+// Continuous encounters have their own combat and render suite in test-m5-boss-rewrites.
 const specs=[
   [228,124,'Ab Lydian',12,1,'skewer','banquet','thrust',1.8],
   [221,138,'C whole tone',10,-2,'thunder','splitSky','splitSky',1.55],
   [113,100,'Bb Locrian',14,1,'rail','mass','pivot',2.05],
-  [114,130,'C Lydian',12,5,'rain','starfall','comet',2.3],
   [231,76,'C# Locrian',18,-1,'belt','eclipse','outward',2.4]
 ]
 const {G,start}=harness()
@@ -22,7 +23,7 @@ const stage=d=>d.stage?.name
 function step(axis=idle) {
   const d=g.st.encounter
   if(d) {
-    assert(!d.stage.call && d.stage.zones<=3)
+    assert(!d.stage.call && !d.stage.zones)
     for(const b of d.owner?d.bodies:d.site.preview) {
       const p=G.BossEffects.pose(d,b)
       assert(p.sx>0&&p.sy>0&&Number.isFinite(p.lean+p.recoil))
@@ -81,9 +82,9 @@ const profiles=['encounters','boss-encounters'].flatMap(name=>JSON.parse(readFil
 assert.equal(profiles.length,30)
 assert.equal(new Set(profiles.map(p=>p.plan)).size,30)
 const visitors=profiles.filter(p=>specs.some(([id])=>id===p.dex))
-assert.equal(visitors.length,5)
+assert.equal(visitors.length,4)
 assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,profiles.length)
-assert.equal(new Set(visitors.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,20)
+assert.equal(new Set(visitors.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,16)
 for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
   const profile=E.profile(id),m=profile.musicProfile
   assert.deepEqual(profile,visitors.find(p=>p.dex===id))
@@ -160,7 +161,7 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     }
   }
 }
-console.log('PASS Wandering | 5 scheduled runs + 5 rematches, locked courts, hazards restored, bounded hits, single rewards')
+console.log('PASS Wandering | 4 scheduled runs + 4 rematches, locked courts, hazards restored, bounded hits, single rewards')
 
 function ordinary(q) {
   const e=new G.Enemy(G.getCreature(38),q.x,q.y,{hp:100,spd:100,dmg:6,xp:80})
@@ -266,31 +267,6 @@ for(const second of [false,true]) {
   g.leavePractice()
 }
 
-// The next comet targets the runner, independent of spell color. A
-// straight step between the pillars is enough to expose the titan.
-for(const second of [false,true]) {
-  const d=duel(114,'rain'),{p}=d
-  if(second) shift(d)
-  assert(!d.pads&&!d.choices&&d.cage)
-  const drops=d.stage.marks
-  assert.equal(drops.length,second?3:2)
-  const hp=d.owner.hp
-  shot(d,'w');shot(d,'r');step()
-  assert(d.owner.hp<hp&&drops===d.stage.marks)
-  put(p,E.at(d.anchor,Math.PI/2,100))
-  until(d,'comet')
-  close(E.dist(d.stage.marks[0],p),0)
-  until(d,'starfall')
-  const lanes=d.stage.marks
-  assert.equal(lanes.length,second?3:2)
-  const a=E.angle(lanes[0].from,lanes[0].to)
-  put(p,E.at(p,a-Math.PI/2,74))
-  p.invuln=0
-  solve(d)
-  close(p.hp,p.maxHp)
-  g.leavePractice()
-}
-
 // The entrance still consumes only ordinary creatures without credit.
 // Both lunar apertures stay open on both passes without a deposit.
 {
@@ -361,7 +337,7 @@ for(const inside of [true,false]) {
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Wandering | skewers, lightning, gravity, starfall, eclipses, handoff, 12 poses')
+console.log('PASS Wandering | skewers, lightning, gravity, eclipses, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -376,8 +352,8 @@ console.log('PASS Wandering | skewers, lightning, gravity, starfall, eclipses, h
     g.leavePractice()
   }
 }
-console.log('PASS 25/25 movement-only practice wins')
-await challenge(specs.map(row=>row[0]))
+console.log('PASS 20/20 movement-only practice wins')
+await challenge([...specs.map(row=>row[0]),114])
 
 // Real Canvas and Web Audio. browser.mjs launches Chrome headless and muted
 // and fails the test on page errors, console warnings and network failures.
@@ -389,8 +365,8 @@ function scenes() {
   Settings.set('sfxVolume',.4)
   A.unlock()
   const c=document.querySelector('#field').getContext('2d')
-  const text=c.fillText,arc=c.arc,rect=c.roundRect
-  let d,paths=[],labels=[],audio=[],firstDeck
+  const text=c.fillText
+  let d,labels=[],audio=[],firstDeck
   const play=A.playBossSfx
   A.playBossSfx=(...args)=>{
     const result=play(...args)
@@ -399,14 +375,11 @@ function scenes() {
   }
   const check=(ok,msg)=>{if(!ok) throw Error([d?.dex,d?.stage?.name,msg].join(' '))}
   c.fillText=function(t,...args) {labels.push(String(t));return text.call(c,t,...args)}
-  for(const [kind,fn] of Object.entries({arc,rect})) c[kind==='rect'?'roundRect':'arc']=function(x,y,r,...args) {
-    const q=new DOMPoint(x,y).matrixTransform(this.getTransform())
-    paths.push({kind,r,h:args[0],end:args[1],x:q.x,y:q.y})
-    return fn.call(this,x,y,r,...args)
-  }
   function render() {
-    labels=[];paths=[]
+    labels=[]
+    const n=window.attacks.frames
     g.draw()
+    check(window.attacks.frames===n+1,'missing attack pass')
     const s=d.stage.name,w=c.canvas.width,h=c.canvas.height
     const hud=document.querySelector('.boss-cue')
     check(!d.stage.call&&!hud?.textContent,'unexpected HUD cue')
@@ -415,36 +388,15 @@ function scenes() {
     check(bars.length===1,'owner meter')
     const life=parseFloat(bars[0].style.getPropertyValue('--life'))
     if(d.owner) check(Math.abs(life-100*d.owner.hp/d.owner.maxHp)<.001,'owner HP')
-    const visible=q=>q.x>=0&&q.x<w&&q.y>=0&&q.y<h
-    const disks=r=>paths.filter(q=>q.kind==='arc'&&q.r===r&&visible(q)).length
-    const lanes=r=>paths.filter(q=>q.kind==='rect'&&q.h===r&&visible(q)).length
     if(d.owner) for(const b of d.bodies) {
       const x=b.x-(d.st.arena?0:d.p.x)-(d.st.panX||0)+w/2
       const y=b.y-(d.st.arena?-40:d.p.y)-(d.st.panY||0)+h/2
       check(x>b.r&&x<w-b.r&&y<h&&y>b.bodyH,'clipped body')
       if(!d.st.arena) check((y-b.bodyH-12)*innerHeight/h>=bars[0].getBoundingClientRect().bottom,'boss behind HUD')
     }
-    if(s==='enter') check(disks(39)>=d.points.length,'arrival')
-    if(s==='skewer'||s==='thrust') check(lanes(42)===2&&d.bodies.length===2,'twin blades')
-    if(s==='banquet') check(disks(184),'knife arc')
-    if(s==='thunder') check(disks(52),'lightning')
-    if(s==='splitSky') check(lanes(40)===2,'frost cross')
-    if(d.dex===113) check(disks(24)>=2,'binary stars')
-    if(s==='rail') check(lanes(48)===2,'twin rails')
-    if(s==='mass') check(disks(82),'collapse')
-    if(s==='rain') check(disks(54)===(d.second?3:2),'skyfall')
-    if(s==='comet') check(disks(60),'comet')
-    if(s==='starfall') check(lanes(70)===(d.second?3:2),'pillars')
-    if(s==='belt'||s==='outward') {
-      const b=d.belt
-      const arcs=paths.filter(q=>q.kind==='arc'&&q.r===b.r&&visible(q))
-      check(arcs.length===b.gaps.length,'gap count')
-      for(const [i,a] of arcs.entries()) {
-        check(Math.abs(2*b.r*Math.sin((a.end-a.h)/2)-82)<.0001,'gap width')
-        check(Math.abs((a.h+a.end)/2-b.gaps[i])<.0001,'gap bearing')
-      }
-    }
-    if(s==='eclipse') check(disks(82)&&disks(26),'eclipse')
+    if(s==='banquet') check(d.stage.weapons.blades.length===1,'knife')
+    if(s==='thunder'||s==='mass'||s==='eclipse') check(d.stage.weapons.drops.length,'payload')
+    if(s==='belt'||s==='outward') check(Math.abs(2*d.belt.r*Math.sin(d.belt.half)-82)<.001,'moon chain opening')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -522,6 +474,7 @@ function scenes() {
 const capture=process.argv.includes('--capture')
 if(capture) mkdirSync('artifacts/m5-wandering',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
+  await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.wandering=('+scenes.toString()+')()')
   await ev('G.Sprites.preload([1001,...[228,221,113,114,231].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
@@ -549,7 +502,7 @@ await browser(async({send,evaluate:ev})=>{
       await shot(next+'-phase2')
       await ev('wandering.finish()')
     }
-    console.log('PASS',width+'x'+height,'| 10 run/practice renders, both phases, 20 SFX, chest/swap/level music, wordless floor, single HP bar')
+    console.log('PASS',width+'x'+height,'| 8 run/practice renders, both phases, 16 SFX, chest/swap/level music, weapon art, single HP bar')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

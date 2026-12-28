@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {harness} from './m4-harness.mjs'
+import {watchBossArt} from './boss-attack-check.mjs'
 import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
+// Continuous encounters have their own combat and render suite in test-m5-boss-rewrites.
 const specs=[
   [43,88,'F# Phrygian',9,-1,'siphon','wick','procession',1.55],
-  [224,118,'G Dorian',8,3,'slam','tendrils','pulse',1.4],
   [37,78,'D harmonic minor',15,1,'lances','raise','nova',2],
   [215,90,'Ab Aeolian',10,-2,'pall','toll','echo',1.85],
-  [225,116,'A Phrygian',12,0,'lunge','cleave','shockwave',1.75]
 ]
 const {G,start}=harness()
 const {Game:g,Encounters:E,Spawner:S,EnemyMgr:M,Projectiles:P}=G
@@ -21,7 +21,7 @@ const stage=d=>d.stage?.name
 function step(axis=idle) {
   const d=g.st.encounter
   if(d) {
-    assert(!d.stage.call && d.stage.zones<=3)
+    assert(!d.stage.call && !d.stage.zones)
     for(const b of d.owner?d.bodies:d.site.preview) {
       const p=G.BossEffects.pose(d,b)
       assert(p.sx>0&&p.sy>0&&Number.isFinite(p.lean+p.recoil))
@@ -77,16 +77,16 @@ const put=(p,q)=>Object.assign(p,E.pos(q))
 
 const profiles=JSON.parse(readFileSync('content/boss-encounters.json'))
 const swamp=profiles.filter(p=>specs.some(([id])=>id===p.dex))
-assert.equal(swamp.length,5)
+assert.equal(swamp.length,3)
 assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,profiles.length)
-assert.equal(new Set(swamp.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,20)
+assert.equal(new Set(swamp.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,12)
 for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
   const profile=E.profile(id),m=profile.musicProfile
   assert.deepEqual(profile,swamp.find(p=>p.dex===id))
   assert.deepEqual([m.bpm,m.keyMode,m.phase2.bpmDelta,m.phase2.transpose],[bpm,key,delta,transpose])
   close(profile.exposed,exposed)
   assert.equal(profile.tags.includes('friendly-fire'),id===37)
-  assert.equal(profile.tags.includes('arena-cage'),[224,225].includes(id))
+  assert.equal(profile.tags.includes('arena-cage'),false)
   for(const practice of [false,true]) {
     let foe,wall,trap
     const d=enter(id,practice,(p,st)=>{
@@ -131,7 +131,7 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     shift(d)
     until(d,a)
     until(d,b)
-    if(id===225||id===215) until(d,next)
+    if(id===215) until(d,next)
     assert(!st.fen.vents.length&&!st.fen.fields.length&&!st.fen.returns.length)
     assert(!G.Hazards.zones.length&&!G.Hazards.campTime&&st.spawnLocks.size===1)
     const e=d.owner,f=d.bodies.at(-1)
@@ -163,7 +163,7 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     }
   }
 }
-console.log('PASS Swamp | 5 scheduled runs + 5 rematches, locked courts, hazards restored, bounded hits, single rewards')
+console.log('PASS Swamp | 3 scheduled runs + 3 rematches, locked courts, hazards restored, bounded hits, single rewards')
 
 // Pierce both cages with one projectile. One shield charge then blocks
 // the siphon completely, with neither healing nor damage on either side.
@@ -192,6 +192,9 @@ console.log('PASS Swamp | 5 scheduled runs + 5 rematches, locked courts, hazards
   shift(d)
   until(d,'siphon')
   put(p,d.knot);step()
+  assert(d.lamp)
+  until(d,'procession')
+  until(d,'exposed')
   assert(!d.lamp&&stage(d)==='exposed')
 }
 {
@@ -212,29 +215,6 @@ console.log('PASS Swamp | 5 scheduled runs + 5 rematches, locked courts, hazards
   assert(G.BossItems.activate())
   step()
   assert(!p.venom)
-}
-for(const second of [false,true]) {
-  const d=enter(224),p=d.p
-  land(d)
-  if(second) shift(d)
-  until(d,'slam')
-  const q=E.pos(d.slam)
-  put(p,E.at(d.anchor,0,300));E.contain(p)
-  close(E.dist(p,d.anchor),218-p.r)
-  p.invuln=0
-  until(d,'shockwave')
-  close(E.dist(q,d.slam),0)
-  close(E.dist(q,d.wave),0)
-  put(p,E.at(q,0,d.wave.inner-p.r-1))
-  until(d,'tendrils')
-  assert.equal(d.lanes.length,second?3:2)
-  const [a,b]=d.lanes
-  put(p,E.mix(E.mix(a.from,a.to,.5),E.mix(b.from,b.to,.5),.5))
-  until(d,'pulse')
-  assert.equal(d.pulses.length,second?3:2)
-  put(p,d.anchor)
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
 }
 // The opening harvest still spares bystanders. A final-frame weapon kill
 // and a nova kill of the other grave both remain lootless.
@@ -274,6 +254,7 @@ for(const second of [false,true]) {
   const d=enter(37),p=d.p
   land(d);shift(d)
   assert.equal(d.lanes.length,3)
+  put(p,E.at(p,0,55))
   until(d,'shockwave')
   put(p,E.at(d.wave,0,d.wave.inner+p.r))
   p.invuln=0
@@ -292,7 +273,7 @@ for(const second of [false,true]) {
   d.owner.die(null,true)
   assert(c.body.dead&&!d.rushes.length)
 }
-// Marching ghosts occupy only their red lanes. The first bell locks
+// Marching ghosts collide only at their current position. The first bell locks
 // its center once, then the empty center becomes safe for the echo.
 for(const second of [false,true]) {
   const d=enter(215),{p}=d
@@ -325,36 +306,17 @@ for(const second of [false,true]) {
 }
 {
   const d=enter(215)
-  land(d);until(d,'echo')
+  land(d);until(d,'toll')
+  put(d.p,E.at(d.stage.marks[0],0,142))
+  until(d,'echo')
   put(d.p,E.at(d.stage.marks[0],0,142))
   d.p.invuln=0;until(d,'gap')
   assert(d.p.hp<d.p.maxHp)
 }
-for(const second of [false,true]) {
-  const d=enter(225),p=d.p
-  land(d)
-  if(second) shift(d)
-  until(d,'lunge')
-  const l=structuredClone(d.strike)
-  assert(d.cage===210&&!d.weights&&!d.chains)
-  put(p,E.at(d.anchor,0,300));E.contain(p)
-  close(E.dist(p,d.anchor),210-p.r)
-  p.invuln=0
-  until(d,'dash')
-  assert.deepEqual(d.strike,l)
-  until(d,'cleave')
-  close(E.dist(d.owner,l.to),0)
-  const arc=d.arc
-  put(p,E.at(d.owner,arc+Math.PI,60))
-  until(d,'shockwave')
-  close(d.arc,arc)
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
-}
 {
   const d=enter(224,false),{p,st}=d
   land(d)
-  until(d,'pulse')
+  until(d,'cauldron')
   const hp=d.owner.hp
   st.landing=G.BossCombat.warn(G.getCreature(43),1,p,st.time)
   const next=st.encounter
@@ -364,14 +326,14 @@ for(const second of [false,true]) {
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
   close(d.owner.hp,hp)
-  until(d,'slam')
-  assert(d.cage===218&&d.slam.r===78)
+  until(d,'cauldron')
+  assert(d.cage===128&&d.wall.length===12)
   g.surrender()
   assert(!st.encounter&&!st.spawnLocks.size&&!d.cage)
 }
-assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
+assert.deepEqual([...poses].sort(),['enter','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS counterplay | shared siphon, Cork, shockwaves, nova friendly fire, bearers and bell echo, dash and cleave, handoff, 12 poses')
+console.log('PASS counterplay | shared siphon, Cork, shockwaves, nova friendly fire, bearers and bell echo, handoff, 11 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -386,7 +348,7 @@ console.log('PASS counterplay | shared siphon, Cork, shockwaves, nova friendly f
     g.leavePractice()
   }
 }
-console.log('PASS 25/25 movement-only practice wins')
+console.log('PASS 15/15 movement-only practice wins')
 
 // Real Canvas and Web Audio. browser.mjs launches Chrome headless and muted
 // and fails the test on page errors, console warnings and network failures.
@@ -398,8 +360,8 @@ function scenes() {
   Settings.set('sfxVolume',.4)
   A.unlock()
   const c=document.querySelector('#field').getContext('2d')
-  const text=c.fillText,arc=c.arc,rect=c.roundRect
-  let d,paths=[],labels=[],audio=[],firstDeck
+  const text=c.fillText
+  let d,labels=[],audio=[],firstDeck
   const play=A.playBossSfx
   A.playBossSfx=(...args)=>{
     const result=play(...args)
@@ -408,15 +370,11 @@ function scenes() {
   }
   const check=(ok,msg)=>{if(!ok) throw Error([d?.dex,d?.stage?.name,msg].join(' '))}
   c.fillText=function(t,...args) {labels.push(String(t));return text.call(c,t,...args)}
-  for(const [kind,fn] of Object.entries({arc,rect})) c[kind==='rect'?'roundRect':'arc']=function(x,y,r,...args) {
-    const q=new DOMPoint(x,y).matrixTransform(this.getTransform())
-    const mid=kind==='rect'&&new DOMPoint(x+r/2,y+args[0]/2).matrixTransform(this.getTransform())
-    paths.push({kind,r,h:args[0],x:q.x,y:q.y,mid})
-    return fn.call(this,x,y,r,...args)
-  }
   function render() {
-    labels=[];paths=[]
+    labels=[]
+    const n=window.attacks.frames
     g.draw()
+    check(window.attacks.frames===n+1,'missing attack pass')
     const s=d.stage.name,w=c.canvas.width,h=c.canvas.height
     const hud=document.querySelector('.boss-cue')
     check(!d.stage.call&&!hud?.textContent,'unexpected HUD cue')
@@ -425,31 +383,16 @@ function scenes() {
     check(bars.length===1,'owner meter')
     const life=parseFloat(bars[0].style.getPropertyValue('--life'))
     if(d.owner) check(Math.abs(life-100*d.owner.hp/d.owner.maxHp)<.001,'owner HP')
-    const visible=q=>q.x>=0&&q.x<w&&q.y>=0&&q.y<h
-    const disks=r=>paths.filter(q=>q.kind==='arc'&&q.r===r&&visible(q)).length
-    const lanes=r=>paths.filter(q=>q.kind==='rect'&&q.h===r&&visible(q)).length
     if(d.owner) for(const b of d.bodies) {
       const x=b.x-(d.st.arena?0:d.p.x)-(d.st.panX||0)+w/2
       const y=b.y-(d.st.arena?-40:d.p.y)-(d.st.panY||0)+h/2
       check(x>b.r&&x<w-b.r&&y<h&&y>b.bodyH,'clipped body')
       if(!d.st.arena) check((y-b.bodyH-12)*innerHeight/h>=bars[0].getBoundingClientRect().bottom,'boss behind HUD')
     }
-    if(s==='enter') check(disks(39)>=d.points.length,'arrival')
-    if(s==='siphon'||s==='procession') check(lanes(40),'lantern ray')
-    if(s==='wick') check(lanes(16)===2&&disks(30),'knot and flanks')
-    if(d.cage) check(paths.some(q=>q.kind==='arc'&&q.r===d.cage&&
-      q.x-q.r>=0&&q.x+q.r<=w&&q.y-q.r>=0&&q.y+q.r<=h),'clipped rim')
-    if(s==='slam') check(disks(d.slam.r),'slam')
-    if(s==='pulse') check(disks(46)>=d.pulses.length,'pulse')
-    if(s==='shockwave') check(disks(d.wave.inner)&&disks(d.wave.outer),'shockwave')
-    if(s==='lances'||s==='tendrils') check(paths.filter(q=>q.mid&&q.h===d.lanes[0].width&&visible(q.mid)).length===d.lanes.length,'sweep')
-    if(s==='raise'||s==='rush') check(lanes(38)===d.rushes.length,'undead')
-    if(s==='nova') check(disks(d.nova.r),'soul nova')
-    if(s==='pall'||s==='march') check(lanes(46)===(d.second?3:2),'bearer lanes')
-    if(s==='toll') check(disks(66),'bell strike')
-    if(s==='echo') check(disks(182)&&disks(88),'echo band')
-    if(s==='lunge') check(lanes(56),'lunge')
-    if(s==='cleave') check(disks(d.reach),'scythe')
+    if(s==='procession') check(d.bead,'moving siphon')
+    if(s==='lances') check(d.lanes.every(l=>l.head),'flying lances')
+    if(s==='rush') check(d.rushes.every(l=>l.body.grave),'undead charge')
+    if(s==='echo') check(d.stage.weapons.shots.length>8,'echo fragments')
     const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
     check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
     check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
@@ -489,9 +432,7 @@ function scenes() {
         if(s==='split'&&d.owner.hp===d.owner.maxHp) d.bodies[1].hurt(85)
         if(s==='siphon'&&d.k<.34) axis=d.second?[0,1]:[1,0]
       }
-      if(d.dex===224&&s==='slam'&&d.k<.23) axis=[0,1]
       if(d.dex===37&&s==='raise'&&!d.second&&d.k>.66) axis=[0,1]
-      if(d.dex===225&&s==='gap'&&d.cue==='a') axis=[1,0]
       g.tick(1/60,axis)
     }
     check(false,'missed '+name)
@@ -535,6 +476,7 @@ function scenes() {
 const capture=process.argv.includes('--capture')
 if(capture) mkdirSync('artifacts/swamp',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
+  await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.swamp=('+scenes.toString()+')()')
   await ev('G.Sprites.preload([1001,...[43,224,37,215,225].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
@@ -549,18 +491,18 @@ await browser(async({send,evaluate:ev})=>{
         assert.equal(png.readUInt32BE(20),height)
         writeFileSync('artifacts/swamp/'+[width,practice?'practice':'run',id,name].join('-')+'.png',png)
       }
-      const stages=({43:[a,b],224:[a,'shockwave',b,'pulse'],37:[a,'shockwave',b,'rush','nova'],215:[a,'march',b,'echo'],225:[a,'dash',b,'shockwave']})[id]
+      const stages=({43:[a,b],37:[a,'shockwave',b,'rush','nova'],215:[a,'march',b,'echo']})[id]
       for(const s of stages) {
         await ev('swamp.seek("'+s+'")')
-        if(s!==a||id!==224) await shot(s)
+        await shot(s)
       }
       await ev('swamp.seek("phase2_burst",.38,true)')
       const next=specs.find(row=>row[0]===id)[7]
-      await ev('swamp.seek("'+next+'",'+(id===224?.36:.62)+')')
+      await ev('swamp.seek("'+next+'",'+.62+')')
       await shot(next+'-phase2')
       await ev('swamp.finish()')
     }
-    console.log('PASS',width+'x'+height,'| 10 run/practice renders, both phases, 20 SFX, chest/swap/level music, wordless floor, single HP bar')
+    console.log('PASS',width+'x'+height,'| 6 run/practice renders, both phases, 12 SFX, chest/swap/level music, weapon art, single HP bar')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

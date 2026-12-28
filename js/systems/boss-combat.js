@@ -39,12 +39,13 @@ G.BossCombat = (() => {
   // Count every reserved shape, including delayed volleys and moving bodies.
   // A landing has priority if Dev Mode advances the schedule mid-cast.
   function reserved(b) {
-    if(b.encounter) return b.encounter.stage?.zones||0
+    if(b.encounter) return 0
     const ground=b.exposed && b.figure?b.figure.marks.length:0
     return ground+(b.pools?.length||0)+b.marks.length+Number(!!b.dash)
   }
   function zones(owner) {
-    let n=G.Game.st.landing?1:0
+    const site=G.Game.st.landing
+    let n=site&&!site.encounter?1:0
     for(const b of G.EnemyMgr.list) if(b!==owner && !b.dead && b.signature)
       n+=reserved(b)
     if(owner) n+=reserved(owner)
@@ -88,56 +89,11 @@ G.BossCombat = (() => {
     G.BossLegends.stalk(e)
     G.Game.st.impact=.07
     enter(e)
-    G.FX.impact.ring(e.x,e.y,e.r,site.r,light,.32,9)
-    G.FX.impact.ring(e.x,e.y,site.r,site.r+36,crimson,.48,6)
     G.FX.hostile.sparks(e.x,e.y,'#ffb251',36,550)
     G.Audio.detonate()
   }
   const remaining=(site,now)=>G.U.clamp(site.at-now,0,site.duration??countdown)
   const seconds=(site,now)=>site.encounter?remaining(site,now).toFixed(1):Math.ceil(remaining(site,now)-1e-9)
-  function shadow(c,site,now) {
-    if(site.encounter) return
-    const k=1-remaining(site,now)/countdown, r=site.r
-    c.save()
-    c.translate(site.x,site.y)
-    c.beginPath();c.arc(0,0,r,0,TAU)
-    c.fillStyle=crimson+'52';c.fill()
-    const size=r*(.23+.58*k*k)
-    c.beginPath();c.ellipse(0,0,size,size*.53,0,0,TAU)
-    c.fillStyle='#080312';c.globalAlpha*=.35+.56*k;c.fill()
-    c.restore()
-  }
-  function warning(c,site,now,pl) {
-    if(site.encounter) return
-    const k=1-remaining(site,now)/countdown, r=site.r
-    c.save()
-    c.translate(site.x,site.y)
-    // The outer line is the hit boundary. The gold arc counts up to impact.
-    c.beginPath();c.arc(0,0,r,0,TAU)
-    G.Danger.outline(c,amber,6)
-    c.beginPath();c.arc(0,0,r-8,-TAU/4,TAU*(k-.25))
-    G.Danger.outline(c,light,4)
-    for(let i=0;i<24;i++) {
-      c.rotate(TAU/24)
-      if(i%3) {
-        c.fillStyle=amber;c.fillRect(-2,r-17,4,6)
-      } else {
-        c.beginPath()
-        c.moveTo(-11,r+10);c.lineTo(0,r-7);c.lineTo(11,r+10)
-        c.lineTo(0,r+6);c.closePath()
-        c.strokeStyle='#250d1c';c.lineWidth=4;c.stroke()
-        c.fillStyle=crimson;c.fill()
-      }
-    }
-    // Keep the numeral clear of the player's sprite and feet.
-    c.translate(0,pl.y>site.y+38?-90:90)
-    c.beginPath();c.arc(0,0,30,0,TAU)
-    c.fillStyle='#240c20';c.fill()
-    c.lineWidth=4;c.strokeStyle=amber;c.stroke()
-    c.font='700 46px Pixel';c.textAlign='center'
-    c.fillStyle='#fff4cd';c.fillText(seconds(site,now),0,15)
-    c.restore()
-  }
   // Diminishing returns for clustered hits. One large strike and many pellets
   // of the same total strength spend the same amount of the burst allowance.
   function mitigate(e,n,ultHits=0) {
@@ -148,13 +104,12 @@ G.BossCombat = (() => {
       return -budget*Math.expm1(-n/budget)*(e.exposed?1.5:1)
     }
     // Braskenne needs time to assemble the battery even against burst builds.
-    const capacity=e.maxHp*allowance[e.slot]*(e.dex===230 ? .86 : 1)
+    const capacity=(e.encounter?.baseHp??e.maxHp)*allowance[e.slot]*(e.dex===230 ? .86 : 1)
     const dealt=(capacity-e.pressure)*-Math.expm1(-n/capacity)
     e.pressure+=dealt
     return dealt*(e.exposed?1.5:1)
   }
   function enter(e) {
-    G.FX.hostile.ring(e.x,e.y,18,radius,e.accent,.8,5)
     G.FX.shake(6,e.x-G.Game.player.x,e.y-G.Game.player.y)
     G.Audio.bossEntrance(e.slot===4)
   }
@@ -177,9 +132,7 @@ G.BossCombat = (() => {
     e.dash=null
     e.lock=0
     e.marching=e.dex===63
-    G.FX.hostile.ring(e.x,e.y,15,135,e.accent,.55,6)
     G.FX.shake(7,e.x-pl.x,e.y-pl.y)
-    if(!G.Settings.get('reduceMotion')) G.FX.hostile.ring(e.x,e.y,40,270,'#ff9562',.72,4)
     G.Audio.bossPhase()
     if(e.exposed) {
       e.lock=e.cool=e.recovery
@@ -215,7 +168,7 @@ G.BossCombat = (() => {
         vx:Math.cos(i*TAU/10)*850,vy:Math.sin(i*TAU/10)*850})
       if(i%3===0) G.FX.sheet(p.x,p.y-38,'s3-boss-firework')
     }
-    G.FX.ring(e.x,e.y,12,144,e.accent,.65,5)
+    G.FX.sparks(e.x,e.y,e.accent,16,144)
     G.FX.shake(7,e.x-G.Game.player.x,e.y-G.Game.player.y)
     if(e.encounter?.parked || st.encounter) G.Audio.rite(e.dex,'fall')
     else G.Audio.bossDefeat(e.slot===4)
@@ -379,7 +332,6 @@ G.BossCombat = (() => {
       mark(e,e,108,{fire:()=>{
         for(const wolf of G.EnemyMgr.list) if(wolf.leader===e && !wolf.howled){
           wolf.speed=Math.min(365,wolf.speed*1.3); wolf.howled=true
-          G.FX.hostile.ring(wolf.x,wolf.y,4,35,e.accent)
         }
       }})
       reinforcements(e,true)
@@ -512,9 +464,7 @@ G.BossCombat = (() => {
           const ally=G.Spawner.summon(e,67,f.x,f.y)
           if(ally) ally.speed*=.78
         }
-        // The moving sprite already shows a dive. Keep its trace thin.
-        if(f.to) G.FX.impact.line(f.x,f.y,f.to.x,f.to.y,crimson,f.power?f.r*2:6)
-        else if(!f.wave) G.FX.impact.ring(f.x,f.y,6,f.r,crimson,.34,4)
+        G.FX.hostile.sparks(f.x,f.y,'#ffd475',8,125)
       }
       if(f.drift) {f.x+=f.drift.x*dt;f.y+=f.drift.y*dt}
       if(f.power && !(f.wave && f.hit)){
@@ -551,62 +501,6 @@ G.BossCombat = (() => {
     c.fillStyle=e.figure?G.BossEffects.hue(e):'#fff2cc';c.fillText(text,e.x,y+h+21)
     c.restore()
   }
-  function draw(c) {
-    c.save()
-    for(const e of G.EnemyMgr.list){
-      if(!e.signature || e.dead || e.encounter) continue
-      G.BossEncounter.terrainArt(c,e)
-      for(const f of e.marks){
-        if(f.t < -f.wind || f.rite) continue
-        const k=1+Math.min(f.t,0)/f.wind
-        c.save()
-        c.translate(f.x,f.y)
-        if(f.to){
-          c.rotate(angle(f,f.to))
-          const w=dist(f,f.to)
-          // Include the round end caps of the swept body or beam.
-          c.beginPath(); c.roundRect(-f.r,-f.r,w+2*f.r,f.r*2,f.r)
-          c.fillStyle=crimson+'38'; c.fill()
-          G.Danger.outline(c)
-          c.clip()
-          c.fillStyle=crimson+'55'; c.fillRect(-f.r,-f.r,(w+2*f.r)*k,f.r*2)
-          c.fillStyle=light; c.fillRect(0,-1,w*k,2)
-          if(f.figure) G.BossEffects.glyph(c,e,w*k,0,k,0)
-        } else {
-          const r=f.wave && f.t>=0?f.r*f.t/f.duration:f.r
-          c.beginPath()
-          if(f.span){
-            c.moveTo(0,0);c.arc(0,0,r,f.aim-f.span/2,f.aim+f.span/2);c.closePath()
-          } else {
-            c.arc(0,0,r,0,TAU)
-            if(f.inner){c.moveTo(f.inner,0);c.arc(0,0,f.inner,0,TAU,true)}
-          }
-          const moving=f.wave && f.t>=0
-          G.Danger.outline(c,amber,moving?14:3)
-          if(moving) {
-            c.strokeStyle=crimson; c.lineWidth=8; c.stroke()
-          } else {
-            c.fillStyle=crimson+(f.t<0?'26':'54');c.fill()
-            c.save();c.clip()
-            c.fillStyle=crimson+'36'; c.beginPath(); c.arc(0,0,r*k,0,TAU); c.fill()
-            c.restore()
-          }
-          if(!f.span && f.t<0) {
-            c.beginPath(); c.arc(0,0,r-6,-TAU/4,TAU*(k-.25))
-            G.Danger.outline(c,light,2)
-          }
-          if(f.figure) G.BossEffects.glyph(c,e,0,0,k,TAU/4)
-          else if(f.fall && f.t<0) {
-            c.fillStyle=amber
-            c.fillRect(-2,-(1-k)*130-20,4,20)
-            c.fillRect(-5,-(1-k)*130-8,10,6)
-          }
-        }
-        c.restore()
-      }
-    }
-    c.restore()
-  }
-  return {mark,recover,init,zones,warn,land,shadow,warning,seconds,remaining,countdown,mitigate,enter,shift,cast,update,
-    speed,strike,draw,aura,health,reward,patterns}
+  return {mark,recover,init,zones,warn,land,seconds,remaining,countdown,mitigate,enter,shift,cast,update,
+    speed,strike,aura,health,reward,patterns}
 })()

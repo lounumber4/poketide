@@ -119,8 +119,6 @@ G.World = (() => {
       visible.push(...entry.props)
     }
     for(const p of visible) {
-      const d=G.Game.st?.encounter
-      if(d && G.U.dist(p.x+p.sprite.width,p.y+p.sprite.height*2,d.anchor.x,d.anchor.y)<d.radius+36) continue
       if(plane.id==='tides' && p.sprite.width>=32) continue
       if(p.sprite.width===64) {
         c.fillStyle='#100d193f'

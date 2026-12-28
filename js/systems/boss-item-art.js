@@ -51,14 +51,21 @@ G.BossItemArt=(()=>{
   function arc(c,x,y,r,from=0,to=tau) {
     c.beginPath();c.arc(x,y,r,from,to);c.stroke()
   }
-  function impact(c,f,col,still) {
+  function impact(c,f,col,still,duel) {
     if(f.kind==='ice') col='#e2fbff'
     if(f.kind==='ember') col='#ff8148'
     const k=f.age/.4,t=still?1:k
     c.save()
     c.globalAlpha*=Math.min(1,(1-k)*1.6)
     c.strokeStyle=col;c.lineWidth=still?2:4
-    if(f.r) arc(c,f.u,f.v,Math.max(1,f.r*(.12+.88*t)))
+    if(f.r) {
+      const reach=Math.max(1,f.r*(.12+.88*t))
+      if(!duel) arc(c,f.u,f.v,reach)
+      else for(let i=0;i<9;i++) {
+        const a=i*tau/9
+        c.fillStyle=col;c.fillRect(f.u+Math.cos(a)*reach-2,f.v+Math.sin(a)*reach-2,5,5)
+      }
+    }
     if(f.kind==='mask') {
       for(let i=0;i<7;i++) {
         const a=i*tau/7
@@ -73,12 +80,18 @@ G.BossItemArt=(()=>{
       } else if(f.kind==='seal') {
         for(let i=0;i<4;i++) {
           c.rotate(tau/4)
-          arc(c,0,0,45+t*32,.08,1.45)
+          if(!duel) arc(c,0,0,45+t*32,.08,1.45)
           c.beginPath();c.moveTo(26,23);c.lineTo(37,29);c.lineTo(34,37);c.lineTo(55,47);c.stroke()
         }
       } else if(f.kind==='notch') {
-        for(const r of [164,177]) arc(c,0,0,r,-1.04,-1.04+2.08*t)
-        c.setLineDash([8,6]);c.lineWidth=3;arc(c,0,0,195,-1.04,1.04)
+        if(duel) {
+          c.rotate(-1.04+2.08*t)
+          c.beginPath();c.moveTo(14,0);c.lineTo(193,0)
+          c.lineWidth=6;c.strokeStyle='#fff6dc';c.stroke()
+        } else {
+          for(const r of [164,177]) arc(c,0,0,r,-1.04,-1.04+2.08*t)
+          c.setLineDash([8,6]);c.lineWidth=3;arc(c,0,0,195,-1.04,1.04)
+        }
       } else {
         c.strokeStyle='#f6ffff'
         for(const side of [-1,1]) {
@@ -133,7 +146,10 @@ G.BossItemArt=(()=>{
     c.save()
     c.globalAlpha*=G.Settings.get('effectOpacity')*(still?.64:.92)
     c.lineJoin='round'
-    for(const f of art) impact(c,f,col,still)
+    // A carried reward can still be active when the next boss arrives.
+    // Keep the item and its effects visible without a second floor display.
+    const duel=!!G.Game.st.encounter
+    for(const f of art) impact(c,f,col,still,duel)
     if(key==='wick') for(const e of G.BossItems.visible(p)) {
       const y=e.y-e.bodyH-12
       sigil(c,item,e.x,y,.65)
@@ -146,7 +162,9 @@ G.BossItemArt=(()=>{
     for(const q of prints||[]) {
       c.save();c.globalAlpha*=Math.min(1,q.left*3)
       c.translate(q.x,q.y);c.rotate(q.a+tau/4)
-      c.fillStyle='#e6442a66';c.beginPath();c.arc(0,0,41,0,tau);c.fill()
+      if(!duel) {
+        c.fillStyle='#e6442a66';c.beginPath();c.arc(0,0,41,0,tau);c.fill()
+      }
       sigil(c,item,0,0,2)
       c.restore()
     }
@@ -167,14 +185,18 @@ G.BossItemArt=(()=>{
     }
     if(p.burst.flag) {
       const f=p.burst.flag
-      c.strokeStyle=col;c.lineWidth=3;arc(c,f.x,f.y,110)
-      c.setLineDash([6,7]);arc(c,f.x,f.y,102);c.setLineDash([])
+      if(!duel) {
+        c.strokeStyle=col;c.lineWidth=3;arc(c,f.x,f.y,110)
+        c.setLineDash([6,7]);arc(c,f.x,f.y,102);c.setLineDash([])
+      } else if(G.BossItems.haste(p)>1) sigil(c,item,p.x,p.y-p.bodyH-22,1.1)
       G.DuelArt.banner(c,f,true,t)
     }
     c.translate(p.x,p.y)
-    const glow=c.createRadialGradient(0,0,0,0,0,r)
-    glow.addColorStop(0,col+'11');glow.addColorStop(.86,col+'09');glow.addColorStop(1,col+'49')
-    c.fillStyle=glow;c.beginPath();c.arc(0,0,r,0,tau);c.fill()
+    if(!duel) {
+      const glow=c.createRadialGradient(0,0,0,0,0,r)
+      glow.addColorStop(0,col+'11');glow.addColorStop(.86,col+'09');glow.addColorStop(1,col+'49')
+      c.fillStyle=glow;c.beginPath();c.arc(0,0,r,0,tau);c.fill()
+    }
     c.strokeStyle=col;c.lineWidth=2
     if(key==='gale' || key==='fang') {
       c.save()
@@ -186,7 +208,7 @@ G.BossItemArt=(()=>{
       }
       c.restore()
     }
-    if(key==='toll') {
+    if(!duel&&key==='toll') {
       c.fillStyle='#ff9e3022'
       c.beginPath();c.arc(0,0,r,0,tau);c.arc(0,0,r-42,0,tau,true);c.fill()
       arc(c,0,0,r-42)
@@ -206,6 +228,7 @@ G.BossItemArt=(()=>{
       if(key==='axis' || key==='quake') {
         c.lineWidth=4;c.beginPath();c.moveTo(r-10,0);c.lineTo(r+5,0);c.stroke()
       }
+      if(duel) {c.restore();continue}
       c.lineWidth=key==='cinder'?6:2
       arc(c,0,0,r,0,tau/n*.86)
       if(i%2===0) {

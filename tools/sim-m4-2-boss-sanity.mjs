@@ -58,8 +58,12 @@ function play(c,slot,depth,hero) {
     // Validate the geometry used by the pilot, including moving lane heads.
     const stage=st.encounter?.stage
     if(stage?.marks) {
-      assert.equal(stage.zones,stage.marks.length,id)
-      assert(stage.zones>0&&stage.zones<=3&&!stage.call,id)
+      assert(stage.marks.length>0&&stage.weapons&&!stage.call,id)
+      for(const q of stage.weapons.shots) {
+        const head=q.head??q.from
+        assert(q.width>0 && Number.isFinite(head.x+head.y),id)
+      }
+      for(const blade of stage.weapons.blades) assert(G.Encounters.dist(blade.from,blade.to)>0,id)
       for(const m of stage.marks) {
         if(m.from) {
           assert(m.width>0&&Number.isFinite(m.from.x+m.from.y+m.to.x+m.to.y),id)
@@ -80,7 +84,7 @@ function play(c,slot,depth,hero) {
   }
   assert(b.dead || p.dead,'timeout '+id+' hp '+b.hp)
   if(b.dead) {
-    assert.equal(b.phase,2,id)
+    assert.equal(b.phase,c.dex===56?3:2,id)
     assert.equal(p.heldBossItem,G.BossItems.items[c.dex],id)
     assert.equal(st.bossesSlain,1,id)
     assert(!G.BossEncounter.locked(st) && st.falls.length===1,id)
