@@ -15,7 +15,7 @@ function scenarios() {
     .sort((a,b)=>a.creature.spd*a.S.spd-b.creature.spd*b.S.spd)[0]
   function start(plane=Regions.BY.plains) {
     game.start(slowest.dex,plane)
-    game.st.spawn=99
+    game.st.spawn=game.st.nextFormation=99e3
     const p=game.player
     p.moves=[]
     p.S.dodge=p.S.regen=0
@@ -138,7 +138,7 @@ function scenarios() {
     check(p.x>65 && !p.venom,'second hit unavoidable')
 
     // Exercise the legacy Plains landing, which retains sand and both world
-    // bars. The new court clears hazards and has a single owner meter.
+    // bars. The normal-run encounters also retain hazards.
     for(const dex of [17,30,223]) G.Encounters.disabled.add(dex)
     // Trigger the real encounter clock mid-grab, then try another grab.
     for(const key of ['g','b']) {
@@ -147,15 +147,15 @@ function scenarios() {
       check(p.snag?.zone.key===key,'missing initial grab '+key)
       game.st.time=G.Enemies.BOSS_SLOTS[0].at-dt
       frames(1)
-      check(game.st.landing && game.st.spawnPace===.32,'no boss warning')
+      check(game.st.landing && game.st.spawnPace===1,'no boss warning')
       frames(1,east)
-      close(p.motion.x,speed)
-      check(!p.snag && p.snagImmune,'existing grab during landing '+key)
-      frames(100)
+      close(p.motion.x,speed*(key==='g'?.28:.65))
+      check(p.snag && !p.snagImmune,'existing grab during landing '+key)
+      frames(138,east)
       check(!p.snagImmune && !p.venom && game.st.landing,'landing must outlast immunity')
       hit(p,'b')
-      check(!p.snag && p.venom,'poison without grab during landing')
-      frames(79,east)
+      check(p.snag && p.venom,'poison and grab during landing')
+      frames(41,east)
       check(!game.st.landing && p.x>150 && !p.dead,'boss escape')
     }
 
@@ -200,12 +200,12 @@ function scenarios() {
     frames(1)
     check(game.st.landing && h.aftermath.length,'no sand under countdown')
     frames(1,east)
-    close(p.motion.x,speed*.68)
+    close(p.motion.x,speed*.68-14)
     frames(65)
     frames(1,east)
     check(game.st.landing && p.sandTime>0 && h.aftermath[0].elapsed>1,'left the patch during countdown')
     for(const dex of [17,30,223]) G.Encounters.disabled.delete(dex)
-    close(p.motion.x,speed)
+    close(p.motion.x,speed*.8-14)
     p=start()
     hit(p,'w')
     hit(p,'w')

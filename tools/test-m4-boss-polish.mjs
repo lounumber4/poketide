@@ -35,11 +35,10 @@ function simulate(i,depth,duels,lifetime) {
         st.landing={end:st.time+15+(st.boss>5 && (st.boss-5)%3===0?4:0)}
       }
       if(st.time>=st.landing?.end) st.landing=null
-      enc.spawnStep(st,.1)
     }
     const hunter=H.update(st,p,G.Enemies.TIERS.findLastIndex(t=>t.from<=st.time))
     if(!hunter) continue
-    assert(!H.blocked(st) && EnemyMgr.list.length<=H.cap(depth))
+    assert(EnemyMgr.list.length<=H.cap(depth))
     times.push(st.time)
   }
   return times
@@ -78,7 +77,7 @@ for(const [i,plane] of G.Regions.ALL.entries()) {
     for(let j=1;j<clear.length;j++) close(clear[j]-clear[j-1],b.interval*.8)
     assert(Math.abs(clear.length/b.counts[0]-1.25)<.015)
     const counts=[clear.length,simulate(i,b.depth,true,12).length,simulate(i,b.depth,true,50).length]
-    assert.deepEqual(counts,[[102,79,61],[132,119,119],[166,123,123]][tier])
+    assert.deepEqual(counts,[[102,102,72],[132,132,132],[166,166,166]][tier])
     console.log('PASS',plane.id,'depth',b.depth,'open/duels/slow',b.counts,'->',counts,'HP',b.hp,'->',b.hp*1.4)
   }
 }

@@ -5,7 +5,7 @@ import {chromium} from 'playwright-core'
 import {serve} from './serve.mjs'
 import {mockApi} from './mock-api.mjs'
 
-const output=resolve('artifacts/m5-upgrade-hover')
+const output=resolve(process.env.MANATIDE_ARTIFACTS||'artifacts','m5-upgrade-hover')
 mkdirSync(output,{recursive:true})
 const api=mockApi(),server=await serve(0,api)
 const origin='http://manatide.localhost:'+server.address().port

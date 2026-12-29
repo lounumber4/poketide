@@ -42,7 +42,7 @@ function enter(id,practice=true,setup=()=>{}) {
     const {p,st}=start(3,5,0,0)
     const slot=G.Enemies.enemies.peaks.bosses.findIndex(pool=>pool.includes(id))
     assert(slot>=0)
-    Object.assign(st,{time:G.BossEncounter.dueAt(st,slot)-dt,boss:slot,spawn:999,nextFormation:999})
+    Object.assign(st,{time:G.BossEncounter.dueAt(st,slot)-dt,boss:slot,spawn:999,nextFormation:999,nextHunt:999})
     p.signature.t=500
     setup(p,st)
     const draw=S.drawBoss
@@ -54,8 +54,8 @@ function enter(id,practice=true,setup=()=>{}) {
   p.S.dodge=p.S.regen=0
   const d=st.encounter
   assert(d&&st.landing.encounterId===d.id&&d.dex===id)
-  assert(st.spawnLocks.has(d.id)&&d.lock)
-  assert.equal(!!d.plan.wipe,[50,217,230].includes(id))
+  assert(!st.spawnLocks?.size && !d.lock)
+  assert.equal(!!d.plan.clearNearby,id===50)
   return d
 }
 function land(d) {
@@ -87,8 +87,8 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
   assert.deepEqual(profile,peaks.find(p=>p.dex===id))
   assert.deepEqual([m.bpm,m.keyMode,m.phase2.bpmDelta,m.phase2.transpose],[bpm,key,delta,transpose])
   close(profile.exposed,exposed)
-  assert.equal(profile.tags.includes('friendly-fire'),[50,217,230].includes(id))
-  assert.equal(profile.tags.includes('spawn-lock'),true)
+  assert.equal(profile.tags.includes('friendly-fire'),id===50)
+  assert.equal(profile.tags.includes('spawn-lock'),false)
   for(const practice of [false,true]) {
     let foe,wall,trap,ember
     const d=enter(id,practice,(p,st)=>{
@@ -103,36 +103,38 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
       G.Hazards.zone(p,p.x,p.y,72,22,'r')
       G.Peaks.tick(st,p,dt)
       st.peaks.next=0
-      st.peaks.fields.push({owner:foe})
     })
     const {p,st}=d
-    assert(!G.Hazards.zones.length&&!S.spawn(0,0,0))
+    assert.equal(G.Hazards.zones.length,practice?0:1)
     if(foe) {
-      assert(foe.yielding&&E.dist(foe,p)>404&&G.World.floor(wall.x,wall.y))
-      assert(!G.Environment.traps.includes(trap)&&!G.Environment.embers.includes(ember))
+      assert(!foe.yielding&&E.dist(foe,p)<120&&!G.World.floor(wall.x,wall.y))
+      assert(G.Environment.traps.includes(trap)&&G.Environment.embers.includes(ember))
     }
     const left=d.remaining
     g.active=false;frames(10);close(d.remaining,left);g.active=true
     land(d)
-    assert(!S.minion(d.owner,0,0)&&!S.summon(d.owner,177,0,0))
+    if(!practice) assert(S.minion(d.owner,p.x+240,p.y)&&S.summon(d.owner,177,p.x-240,p.y))
     until(d,a)
-    p.invuln=0
-    for(let j=0;j<360&&p.hp===p.maxHp;j++) step()
-    const loss=(p.maxHp-p.hp)/p.maxHp
-    assert(loss>.1&&loss<=.32+1e-8,id+' idle damage '+loss)
-    const hp=p.hp
-    frames(35);close(p.hp,hp)
-    p.invuln=500
+    // Isolate boss damage from live enemy contact and plane hazards.
+    if(practice) {
+      p.invuln=0
+      for(let j=0;j<360&&p.hp===p.maxHp;j++) step()
+      const loss=(p.maxHp-p.hp)/p.maxHp
+      assert(loss>.1&&loss<=.32+1e-8,id+' idle damage '+loss)
+      const hp=p.hp
+      frames(35);close(p.hp,hp)
+      p.invuln=500
+    }
     until(d,b)
     if(id===230) until(d,'gap')
     shift(d)
     until(d,next)
-    assert(!st.peaks.vents.length&&!st.peaks.fields.length)
-    assert(!G.Hazards.zones.length&&!G.Hazards.campTime&&st.spawnLocks.size===1)
+    assert(!st.spawnLocks?.size && st.spawnPace===1)
+    if(practice) assert(!G.Hazards.zones.length && !G.Hazards.campTime)
     const e=d.owner,f=d.bodies.at(-1)
     e.hp=1;e.pressure=0
     f.hurt(200);f.hurt(200)
-    assert(d.ended&&!st.encounter&&!d.stage&&!st.spawnLocks.size&&!d.bodies.length)
+    assert(d.ended&&!st.encounter&&!d.stage&&!st.spawnLocks?.size&&!d.bodies.length)
     if(practice) {
       assert.equal(st.arena.result,'win')
       assert.equal(st.arena.streak,1)
@@ -142,15 +144,15 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
       g.leavePractice()
     } else {
       assert(!foe.dead&&!foe.yielding&&!G.World.floor(wall.x,wall.y))
-      assert(G.Environment.traps.includes(trap)&&!trap.armed&&!trap.age)
-      assert(G.Environment.embers.includes(ember)&&!ember.age)
+      assert(!G.Environment.traps.includes(trap) && trap.age>=trap.life)
+      assert(ember.age>.8)
       assert.equal(st.bossesSlain,1)
       assert.equal(st.falls.length,1)
       assert.equal(p.kills,1)
       assert.equal(p.heldBossItem,G.BossItems.items[id])
       assert(S.spawn(0,0,0))
       G.Hazards.zone(p,p.x,p.y,55,12,'r')
-      assert.equal(G.Hazards.zones.length,1)
+      assert(G.Hazards.zones.length>=1)
       st.peaks.next=0
       step()
       assert(st.peaks.vents.length)
@@ -159,7 +161,7 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     }
   }
 }
-console.log('PASS Peaks | 4 scheduled runs + 4 rematches, locked courts, hazards restored, bounded hits, single rewards')
+console.log('PASS Peaks | 4 scheduled runs + 4 rematches, live terrain and hazards, bounded hits, single rewards')
 
 {
   const d=enter(229),{p}=d
@@ -206,11 +208,11 @@ function ordinary(q) {
   M.list.push(e)
   return e
 }
-// Snapshots must spare bystanders and elites, with no XP, gold, or corpse.
+// Impacts must spare bystanders and elites, with no XP, gold, or corpse.
 for(const id of [50,217,230]) {
   let victims=[],elite,safe
   const d=enter(id,false,p=>{
-    const q=id===217?E.at(p,7*Math.PI/6,96):E.at(p,0,120)
+    const q=id===50?E.at(p,-Math.PI/2,90):id===217?E.at(p,7*Math.PI/6,96):E.at(p,0,120)
     for(let i=0;i<(id===230?5:1);i++) victims.push(ordinary(q))
     elite=ordinary(q);elite.elite=true
     safe=ordinary(E.at(p,Math.PI/4,140))
@@ -219,9 +221,8 @@ for(const id of [50,217,230]) {
   const {p,st}=d,gold=p.gold
   p.invuln=0
   land(d)
-  assert.equal(d.wiped,victims.length)
-  assert(victims.every(e=>e.dead)&&!elite.dead&&!safe.dead)
-  assert(!p.kills&&!st.drops.length&&!st.remains.length&&!P.all().some(q=>!q.friendly))
+  assert(victims.every(e=>!!e.dead===(id===50))&&!elite.dead&&!safe.dead)
+  assert(!p.kills&&!st.drops.length&&!st.remains.length&&P.all().some(q=>!q.friendly))
   close(p.gold,gold)
   if(id===230) assert.equal(d.belts.length,2)
   if(id===50) until(d,'ready')
@@ -239,11 +240,12 @@ for(const id of [50,217,230]) {
   const a=d.aim
   put(p,E.at(d.owner,a+1.4,96))
   const foe=ordinary(E.at(d.owner,a,86)),hp=p.hp
+  foe.freeze=20
   until(d,'blaze')
   close(d.aim,a)
   const start=d.stream
   frames(44)
-  assert(foe.dead&&!p.kills)
+  assert(!foe.dead&&!p.kills)
   assert(Math.abs(start-d.stream)>.25&&Math.abs(d.stream-a)+d.jet<=d.half)
   close(p.hp,hp)
   // Phase two fires three successive cones before the flight.
@@ -380,15 +382,16 @@ for(const second of [false,true]) {
   const target=ordinary(E.mix(l.from,l.to,.38))
   put(p,E.at(l.from,0,55))
   const safe=ordinary(p),o=E.pos(d.owner)
+  safe.freeze=target.freeze=20
   p.invuln=0
   until(d,'rivet')
   assert(!target.dead)
   until(d,'exposed')
-  assert(target.dead&&!safe.dead&&!p.kills)
+  assert(!target.dead&&!safe.dead&&!p.kills)
   close(p.hp,p.maxHp)
   close(E.dist(d.owner,o),0)
 }
-// An incoming wave cancels a committed attack and leases the arena once.
+// An incoming wave cancels a committed attack without clearing the plane.
 {
   const d=enter(230,false),{p,st}=d
   land(d);until(d,'rail')
@@ -403,12 +406,12 @@ for(const second of [false,true]) {
   until(next,'rings')
   next.owner.die(null,true)
   step()
-  assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
+  assert(st.encounter===d&&stage(d)==='relocate'&&!st.spawnLocks?.size)
   close(d.owner.hp,hp)
   until(d,'hammer')
   assert.equal(d.stage.marks.length,1)
   g.surrender()
-  assert(!st.encounter&&!st.spawnLocks.size)
+  assert(!st.encounter&&!st.spawnLocks?.size)
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst'].sort())
@@ -462,12 +465,11 @@ function scenes() {
     check(bars.length===1,'owner meter')
     const life=parseFloat(bars[0].style.getPropertyValue('--life'))
     if(d.owner) check(Math.abs(life-100*d.owner.hp/d.owner.maxHp)<.001,'owner HP')
-    if(d.owner) for(const b of d.bodies) {
-      const x=b.x-(d.st.arena?0:d.p.x)-(d.st.panX||0)+w/2
-      const y=b.y-(d.st.arena?-40:d.p.y)-(d.st.panY||0)+h/2
-      check(x>b.r&&x<w-b.r&&y<h&&y>b.bodyH,'clipped body')
-      if(!d.st.arena) check((y-b.bodyH-12)*innerHeight/h>=bars[0].getBoundingClientRect().bottom,'boss behind HUD')
+    if(d.owner && d.st.arena) for(const b of d.bodies) {
+      const x=b.x+w/2,y=b.y+40+h/2
+      check(x>b.r&&x<w-b.r&&y<h&&y>b.bodyH,'clipped practice body')
     }
+    if(!d.st.arena) check(!d.st.panX&&!d.st.panY,'unexpected camera pan')
     if(s==='blaze') check(Number.isFinite(d.stream),'active jet')
     if(s==='afterburn') check(d.heat.length===2&&d.trail,'burning trail')
     if(s==='scythe') check(d.stage.weapons.blades.length===1,'swinging scythe')
@@ -530,7 +532,7 @@ function scenes() {
     }
     d.owner.die(null,true)
     g.draw()
-    check(!g.st.encounter&&!g.st.spawnLocks.size,'release')
+    check(!g.st.encounter&&!g.st.spawnLocks?.size,'release')
     if(!st.arena) {
       for(let j=0;j<180&&g.active;j++) g.tick(1/60,[0,0])
       function reward(screen) {

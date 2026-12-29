@@ -55,53 +55,6 @@ G.BossEffects = (() => {
     }
     c.restore()
   }
-  function tremor(st) {
-    if(!st.landing || reduced()) return 0
-    return (1-G.BossCombat.remaining(st.landing,st.time)/(st.landing.duration??3))*(st.encounter?.75:2.6)
-  }
-  // Frame the upper half of the sprite, while keeping movement centred
-  // on the player. Never chase a boss that has left the immediate fight.
-  function track(st,pl,dt) {
-    // Keep the court stationary while dodging. Reserve headroom under the
-    // boss meter for hovering sprites and stop following a distant court.
-    const duel=st.encounter
-    if(duel?.plan.roaming) {
-      st.panX=0
-      st.panY=G.U.damp(st.panY||0,-duel.plan.framing.offset,8,dt)
-      return
-    }
-    if(duel?.plan.framing) {
-      st.panX=G.U.clamp(duel.anchor.x-pl.x,-128,128)
-      st.panY=G.U.clamp(duel.anchor.y-pl.y-duel.plan.framing.offset,-218,136)
-      return
-    }
-    if(reduced()) {
-      st.panX=st.panY=0
-      return
-    }
-    const e=focus(st,pl)||st.falls[0]?.boss
-    if(st.encounter) {
-      const q=st.encounter.anchor
-      st.panX=G.U.damp(st.panX||0,G.U.clamp((q.x-pl.x)*.52,-124,124),7,dt)
-      st.panY=G.U.damp(st.panY||0,G.U.clamp((q.y-pl.y)*.52-56,-132,98),7,dt)
-      return
-    }
-    let x=0,y=0
-    if(e) {
-      const dx=e.x-pl.x,dy=e.y-pl.y
-      if(st.landing) {
-        x=G.U.clamp(dx*.65,-125,125)
-        y=G.U.clamp(dy*.85,-130,115)
-      } else {
-        const k=clamp((560-Math.hypot(dx,dy))/200)
-        x=G.U.clamp(dx*.35,-95,95)*k
-        y=G.U.clamp((dy-e.bodyH*.55)*.52,-100,68)*k
-      }
-    }
-    const rate=st.landing?11:5
-    st.panX=G.U.damp(st.panX||0,x,rate,dt)
-    st.panY=G.U.damp(st.panY||0,y,rate,dt)
-  }
   function ground(c,st,pl,x,y,w,h) {
     const e=focus(st,pl)||st.falls[0]?.boss
     if(!e) return
@@ -419,5 +372,5 @@ G.BossEffects = (() => {
     }
     c.restore()
   }
-  return {actors,lift,pose,ground,aura,banner,fall,focus,hue,chest,tremor,track,glyph}
+  return {actors,lift,pose,ground,aura,banner,fall,focus,hue,chest,glyph}
 })()

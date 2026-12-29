@@ -9,7 +9,7 @@
   const impact=d=>d.sound(d.cue,true)
   const above=d=>[at(d.anchor,up,86)]
   function register(name,plan) {
-    E.register(name,{art:G.SwampArt,framing:{height:946,offset:86},wordless:true,holdOnWarning:true,
+    E.register(name,{art:G.SwampArt,wordless:true,
       noRush:()=>true,pad:186,restore:plan.enter,...plan})
   }
   function blink(d,body,to,end) {
@@ -153,17 +153,8 @@
     })
   }
   register('drowned-court',{
-    wipe:true,layout:above,
-    preview(d) {
-      const nearby=G.EnemyMgr.list.filter(e=>E.ordinary(e)&&dist(e,d.anchor)<=320)
-        .sort((a,b)=>dist(a,d.anchor)-dist(b,d.anchor))
-      d.meal=nearby.slice(0,6).map(e=>({e,from:pos(e)}))
-    },
-    enter(d) {
-      d.wiped=E.wipe(e=>d.meal.some(v=>v.e===e))
-      d.meal=[]
-      d.sound('enter',true)
-    },
+    clearNearby:{radius:112,color:'#cb94ff'},layout:above,
+    enter(d) {d.sound('enter',true)},
     restore:clearCourt,dispose:clearCourt,transform:clearCourt,
     a(d) {
       clearCourt(d)

@@ -67,7 +67,6 @@ G.Spawner = {
     return e
   },
   spawn(x,y,tier,minor=false){
-    if(G.Game.st.spawnLocks?.size) return
     const list=G.EnemyMgr.list
     if(list.length>=120) return
     const c=this.species(x,y)
@@ -108,7 +107,6 @@ G.Spawner = {
     return wave
   },
   minion(owner,x,y){
-    if(G.Game.st.spawnLocks?.size) return
     const list=G.EnemyMgr.list
     if(list.length>=120) return
     const e=new G.Enemy(this.species(x,y),x,y,{
@@ -122,7 +120,6 @@ G.Spawner = {
     return e
   },
   summon(owner,dex,x,y){
-    if(G.Game.st.spawnLocks?.size) return
     if(G.EnemyMgr.list.length>=120) return
     if(owner.miniBoss && G.Game.st.plane.id==='bog' && !G.Fen.room()) return
     const t=G.Game.st.time
@@ -203,15 +200,14 @@ G.Spawner = {
     const t=st.time, tier=G.Enemies.TIERS.findLastIndex(k=>k.from<=t)
     G.BossRites.expire(st)
     const enemyDt=dt*G.BossItems.enemyRate(pl)
-    if(!st.arena && !st.spawnLocks?.size) G.Formations.update(enemyDt,pl,st,tier)
+    if(!st.arena) G.Formations.update(enemyDt,pl,st,tier)
     G.Tactics.fields(enemyDt,pl,st)
     if(!st.arena) this.populate(dt,pl,st,tier)
     this.advance(enemyDt,pl,st)
   },
   populate(dt,pl,st,tier) {
     const t=st.time
-    const elapsed=G.BossEncounter.spawnStep(st,dt)
-    if(st.spawnPace && (st.spawn-=elapsed)<=0) {
+    if((st.spawn-=dt*st.spawnPace)<=0) {
       const rate=t<180?1.8+t/180:t<540?2.8+2*(t-180)/360:4.8+2*Math.min(1,(t-540)/360)
       const scale=G.Chests.scaleForDistance(Math.hypot(pl.x,pl.y))
       st.spawn=1/(rate*scale.spawnRateMult)
@@ -225,7 +221,7 @@ G.Spawner = {
       }
     }
     this.schedule(dt,pl,st)
-    if(!st.spawnLocks?.size) G.MiniBoss.update(st,pl,tier)
+    G.MiniBoss.update(st,pl,tier)
   },
   schedule(dt,pl,st) {
     const t=st.time
@@ -239,7 +235,6 @@ G.Spawner = {
       const start=Math.max(due,t-dt)
       st.landing=G.BossCombat.warn(G.getCreature(this.drawBoss(pool)),Math.min(index,pools.length-1),pl,start)
       st.landing.wave=wave
-      if(!st.landing.encounter) G.World.openArena(st.landing)
       if(st.echo) st.echo=null
       else {
         st.boss++
@@ -291,7 +286,7 @@ G.Spawner = {
     }
     if(st.parked?.length) G.Encounters.resume(st)
     // Check the pre-cull list so the final banner also clears its recipients,
-    // even when it leaves view or is crushed by this frame’s landing.
+    // even when it leaves view.
     if(list.some(o=>o.recruit==='banners')) G.BossDuels.gifts()
   }
 }

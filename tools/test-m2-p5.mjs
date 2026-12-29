@@ -70,12 +70,12 @@ function fixture() {
       far+=Routes.nearby(52000,0,900).length
       // Place the player beside a real wall before committing a boss landing.
       Object.assign(p,{x:179,y:0})
+      const walls=Routes.nearby(p.x,p.y,300)
       st.time=G.Enemies.BOSS_SLOTS[0].at-dt
       frames(1)
       const site=st.landing
       check(site && World.floor(site.x,site.y) && !env.walls.size,'blocked landing')
-      for(let x=-200;x<=200;x+=8) for(let y=-200;y<=200;y+=8)
-        if(x*x+y*y<=200**2) check(World.floor(site.x+x,site.y+y),'arena space')
+      check(walls.every(w=>!World.floor(w.x,w.y)),'landing erased obstacles')
       game.active=false
     }
     check(far>near,'deep terrain')
@@ -185,7 +185,7 @@ function fixture() {
     check([...env.walls.values()].some(w=>w.hp && w.x===Math.floor(p.x/32)*32+16),'rotating gates')
     st.time=G.Enemies.BOSS_SLOTS[0].at-dt
     frames(1)
-    check(!env.walls.size && st.landing,'grove releases arena')
+    check(env.walls.size && st.landing,'grove walls stay active')
     for(const [hero,c] of G.STARTERS.entries()) {
       start('wilds',722,hero)
       environment(245)
@@ -329,7 +329,7 @@ await browser(async({evaluate:ev,send,wait})=>{
     count+=stats.count
     console.log('PASS '+id+' |',stats)
   }
-  console.log('PASS navigation | 25 maps, '+count+' connected chests, spawn and landing clearances')
+  console.log('PASS navigation | 25 maps, '+count+' connected chests, spawn and persistent terrain')
   for(const [device,width,height] of [['desktop',1280,800],['phone',390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:device==='phone'})
     const rows=await ev('p5.graph()')

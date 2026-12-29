@@ -360,8 +360,9 @@ for(const level of [1,2,3,4,5,6,7,8,9,10,12]) {
   const hp=p.hp
   step(1.1)
   assert.equal(p.hp<hp,i>1)
+  const vents=s.vents.length
   st.landing={};step(dt)
-  assert(!s.vents.length)
+  assert.equal(s.vents.length,vents)
 }
 {
   const {p,s,st,spawn,cast,step}=fight(174)
@@ -376,7 +377,7 @@ for(const level of [1,2,3,4,5,6,7,8,9,10,12]) {
   assert(p.hp===p.maxHp && !p.chill && p.vx===0)
   assert(s.returns.length && s.fields.length && s.vents.length)
   st.landing={};step(dt)
-  assert(!s.returns.length && !s.fields.length && !s.vents.length && !live().some(o=>o.grave))
+  assert(s.returns.length && s.fields.length && s.vents.length && live().some(o=>o.grave))
 }
 {
   const {spawn,step,s,e}=fight(167)

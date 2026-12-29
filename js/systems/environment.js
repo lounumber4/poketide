@@ -5,30 +5,7 @@ G.Environment=(()=>{
   const key=(x,y)=>Math.floor(x/32)+','+Math.floor(y/32)
   const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
   let plane,rain,shift,cycle,fade,trapDelay,drain,pulse,ambience,treeScan,cut
-  let suspended
-  function suspendCourt(d) {
-    restoreCourt(d.id)
-    const inside=o=>distance(o,d.anchor)<=d.radius+Math.max(32,o.r||0)
-    suspended={id:d.id,walls:[...walls].filter(([,w])=>inside(w)),groups:[]}
-    for(const [key] of suspended.walls) walls.delete(key)
-    for(const list of [traps,embers,lashes]) {
-      const removed=[]
-      for(let i=list.length-1;i>=0;i--) if(inside(list[i])) removed.push(...list.splice(i,1))
-      suspended.groups.push({list,removed})
-    }
-  }
-  function restoreCourt(id) {
-    if(!suspended||suspended.id!==id) return
-    for(const [key,w] of suspended.walls) walls.set(key,w)
-    // Restart their warnings so an expiring trap cannot hit on exit.
-    for(const {list,removed} of suspended.groups) for(const t of removed.reverse()) {
-      t.age=0;t.armed=false;t.solid=false
-      list.push(t)
-    }
-    suspended=null
-  }
   function clearThreats() {
-    suspended=null
     walls.clear()
     traps.length=embers.length=lashes.length=0
     rain=2.9
@@ -54,7 +31,7 @@ G.Environment=(()=>{
     return G.Routes.water(p.x,p.y,G.Routes.tide(G.Game.st.time))
   }
   function speed(p) {
-    if(G.Game.st.landing || G.Wilderness.guards({planeHazard:true}) || (plane.id==='tides' && G.Game.st.echo)) return 1
+    if(G.Wilderness.guards({planeHazard:true})) return 1
     // Flooded courts supply their own lane speed and gate travel budget.
     if(G.Game.st.encounter?.plan.water) return 1
     const zone=plane.id==='tides' && !G.BossItems.is(p,'tide')?water(p):null
@@ -66,7 +43,7 @@ G.Environment=(()=>{
     const zone=water(p),was=p.water
     p.water=zone
     if(wet(zone) && was!==zone) G.Audio.environment('wade')
-    // Protection and landing grace refill air at the dry-ground rate.
+    // Protection refills air at the dry-ground rate.
     const rate=G.Shoals.safe(st) || G.BossItems.is(p,'tide')?-.8:zone==='deep'?1/5:zone==='shallow'?1/16:-.8
     p.drowning=G.U.clamp(p.drowning+dt*rate,0,1)
     if(p.drowning>=.7 && (pulse-=dt)<=0) {
@@ -233,7 +210,7 @@ G.Environment=(()=>{
   function death(e) {
     const st=G.Game.st
     const burst=e.role==='bomber'
-    if(e.boss || e.caller || traps.length>=3 || (!burst && trapDelay>0) || G.BossEncounter.locked(st)) return
+    if(e.boss || e.caller || traps.length>=3 || (!burst && trapDelay>0)) return
     const role=burst?5:e.elite?4:['tank','shielder'].includes(e.role)?0:
       ['ranged','beamer','zoner','fan','summoner'].includes(e.role)?1:
       ['charger','jumper'].includes(e.role)?3:2
@@ -304,7 +281,6 @@ G.Environment=(()=>{
   function update(dt,p,st) {
     if(plane.id==='tides') G.Shoals.tick(st,p,dt)
     if(plane.id==='tides'||st.encounter?.plan.water) breathe(dt,p,st)
-    if(G.BossEncounter.locked(st)) return
     updateTraps(dt,p)
     if((ambience-=dt)<=0) {
       ambience=6.5
@@ -317,6 +293,6 @@ G.Environment=(()=>{
       case 'wilds': grove(dt,p,depth);cut=Math.max(0,cut-dt);break
     }
   }
-  return {reset,suspendCourt,restoreCourt,clearThreats,blocked,death,update,breathe,clearBreath,chop,speed,water,walls,traps,embers,lashes,effects,
+  return {reset,clearThreats,blocked,death,update,breathe,clearBreath,chop,speed,water,walls,traps,embers,lashes,effects,
     get remaining(){return fade}}
 })()

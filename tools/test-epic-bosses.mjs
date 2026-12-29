@@ -10,7 +10,7 @@ function scenarios() {
   function start(slot=0) {
     game.start(9,G.Regions.BY.tides)
     const p=game.player
-    Object.assign(game.st,{time:G.Enemies.BOSS_SLOTS[slot].at-dt,boss:slot,spawn:999})
+    Object.assign(game.st,{time:G.Enemies.BOSS_SLOTS[slot].at-dt,boss:slot,spawn:999,nextFormation:999})
     p.S.dodge=0
     p.moves=[]
     p.invuln=500
@@ -36,11 +36,12 @@ function scenarios() {
   let p=start()
   frames(1)
   const site=game.st.landing
-  close(site.r,150);close(site.at,100.3);close(game.st.spawnPace,.32)
+  close(site.r,150);close(site.at,100.3);close(game.st.spawnPace,1)
   check(game.st.score==='omen','music transition')
   const grunt=Spawner.spawn(58,0,0,true)
-  frames(24)
-  check(grunt.x>58,'retreat')
+  grunt.role='chase'
+  frames(5)
+  check(grunt.x<58,'retreat')
   stop()
   start()
   for(const reduced of [false,true]) {
@@ -133,7 +134,7 @@ function scenarios() {
     try {frames(1)} finally {Spawner.drawBoss=draw}
     const duel=st.encounter
     check(st.landing.encounter===duel && live().length===1 && older.yieldBoss===duel.id,'overlap '+id)
-    check(st.spawnPace===(id===114?1:0) && !!st.spawnLocks?.has(duel.id)===(id===113),'crowd '+id)
+    check(st.spawnPace===1 && !st.spawnLocks?.size,'crowd '+id)
     return {player,st,older,duel}
   }
   overlap(114)
@@ -224,12 +225,12 @@ function spawns() {
     st.time=185;st.spawn=0
     foes.list.push(boss)
     run(3600)
-    const slowed=times.length
-    check(slowed/normal>=.3 && slowed/normal<=.35,'spawn ratio '+slowed+'/'+normal)
+    const during=times.length
+    check(during===normal,'spawn ratio '+during+'/'+normal)
     const summoner=Spawner.foe(G.getCreature(12),75,0,G.Enemies.TIERS[0])
     Object.assign(summoner,{role:'summoner',cool:1,speed:0})
-    for(let i=0;i<180;i++) summoner.update(dt,p)
-    check(times.length===slowed,'summoner unaffected')
+    for(let i=0;i<55;i++) summoner.update(dt,p)
+    check(times.length===during,'summoner unaffected')
     for(let i=0;i<12;i++) summoner.update(dt,p)
     check(summoner.wind>0,'summoner channel')
     for(let i=0;i<64;i++) summoner.update(dt,p)
@@ -243,13 +244,13 @@ function spawns() {
     other.update=()=>{}
     foes.list=[other]
     run(360)
-    check(st.spawnPace===.32,'second boss')
+    check(st.spawnPace===1,'second boss')
     foes.list=[]
     times.length=0
     run(150)
-    check(Math.abs(st.spawnPace-.66)<1e-6,'ramp midpoint')
+    check(st.spawnPace===1,'post-boss pace')
     run(151)
-    check(st.spawnPace===1 && times.length>6 && times.length<14,'five second ramp')
+    check(st.spawnPace===1 && times.length>=14 && times.length<=16,'five seconds after release')
     check(times.every((t,i)=>!i || t-times[i-1]>.29),'catch-up flood')
     times.length=0
     run(600)
@@ -257,19 +258,18 @@ function spawns() {
     // spawner rounds each interval up to the next simulation tick.
     check(times.length>=28 && times.length<=30,'normal pace restored')
     check(times.slice(1).every((t,i)=>t-times[i]<.36),'normal intervals')
-    // Camping adds another spawn on a seven-second clock. That clock
-    // should now take about 22 seconds per flank.
+    // Camping keeps its usual seven-second flank clock.
     G.Hazards.update(3.1,p,st)
     foes.list=[boss];times.length=0
     run(1800)
     const flanks=times.filter((t,i)=>t===times[i-1])
-    check(flanks.length===2 && flanks[1]-flanks[0]>=21,'camp flank')
-    return {normal,slowed,flanks:flanks.length}
+    check(flanks.length===5 && flanks.slice(1).every((t,i)=>t-flanks[i]>=7 && t-flanks[i]<7.5),'camp flank')
+    return {normal,during,flanks:flanks.length}
   } finally {Spawner.spawn=spawn;game.active=false}
 }
 
 await browser(async({evaluate})=>{
   console.log('PASS epic bosses | '+await evaluate('('+scenarios+')()')+
     ' escapes, exposure, score layers, menus, motion, restart, defeat, double chest and endless')
-  console.log('PASS spawns | clocks, overlap, ramp and minions',await evaluate('('+spawns+')()'))
+  console.log('PASS spawns | clocks, overlap, full pace and minions',await evaluate('('+spawns+')()'))
 })

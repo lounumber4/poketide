@@ -89,13 +89,14 @@ for(const depth of [2,3,6,7,9,10,12]) {
   for(const boss of [0,5,12]) {
     st.boss=boss
     st.time=G.BossEncounter.dueAt(st,boss)-8
-    assert(!H.update(st,p,0))
+    st.nextHunt=0
+    assert(H.update(st,p,0))
+    EnemyMgr.list=[]
   }
-  st.time=40;st.boss=0
-  st.landing={};assert(!H.update(st,p,0));st.landing=null
-  st.echo={};assert(!H.update(st,p,0));st.echo=null
-  st.lastBossTime=37;assert(!H.update(st,p,0));st.lastBossTime=33
-  assert(H.update(st,p,0))
+  st.time=40;st.boss=0;st.nextHunt=0
+  st.landing={};assert(H.update(st,p,0));st.landing=null
+  st.nextHunt=0
+  st.echo={};assert(H.update(st,p,0));st.echo=null
   assert(!H.update(st,p,0))
   assert.equal(st.nextHunt,67.2)
 }
@@ -108,7 +109,7 @@ for(const depth of [2,3,6,7,9,10,12]) {
   for(let n=0;n<4;n++) for(const e of pair) e.update(dt,p)
   assert(pair[1].intent && pair[1].intent.age<=4*dt)
 }
-console.log('PASS levels 2–12, 1/2/3 caps, retreat, cadence and scripted/endless/echo blackout')
+console.log('PASS levels 2–12, 1/2/3 caps, retreat, cadence and scripted/endless/echo continuity')
 
 for(const [i,dex] of pilots.entries()) {
   const {p,st}=start(i)
@@ -132,9 +133,9 @@ for(const [i,dex] of pilots.entries()) {
   assert.equal(e.intent,shape)
   st.landing={x:p.x,y:p.y,r:150}
   e.update(dt,p)
-  assert(!e.intent)
+  assert.equal(e.intent,shape)
 }
-console.log('PASS all five edge entries hunt, warn, lock aim and yield to landing')
+console.log('PASS all five edge entries hunt, warn, lock aim and continue through landing')
 
 function fight(i,d=135) {
   const {p,st}=start(i,3)

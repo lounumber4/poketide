@@ -5,7 +5,6 @@ G.EncounterProfiles = {
     "plan": "briar-pass",
     "tags": [
       "multi-body",
-      "spawn-lock",
       "arena-cage"
     ],
     "bodyCount": 3,
@@ -96,7 +95,6 @@ G.EncounterProfiles = {
     "dex": 11,
     "plan": "halo",
     "tags": [
-      "friendly-fire",
       "hover"
     ],
     "bodyCount": 1,
@@ -280,8 +278,7 @@ G.EncounterProfiles = {
     "tags": [
       "hover",
       "stationary",
-      "time-rule-warp",
-      "spawn-lock"
+      "time-rule-warp"
     ],
     "bodyCount": 1,
     "warning": 2.35,
@@ -371,8 +368,7 @@ G.EncounterProfiles = {
     "plan": "squall",
     "tags": [
       "hover",
-      "teleport",
-      "spawn-lock"
+      "teleport"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -464,8 +460,7 @@ G.EncounterProfiles = {
     "tags": [
       "friendly-fire",
       "hover",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 2.3,
@@ -556,7 +551,6 @@ G.EncounterProfiles = {
     "plan": "last-lantern",
     "tags": [
       "multi-body",
-      "spawn-lock",
       "hover",
       "teleport"
     ],
@@ -650,8 +644,7 @@ G.EncounterProfiles = {
     "tags": [
       "friendly-fire",
       "hover",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 1.85,
@@ -742,7 +735,6 @@ G.EncounterProfiles = {
     "plan": "solar-forge",
     "tags": [
       "hover",
-      "spawn-lock",
       "rebirth"
     ],
     "bodyCount": 1,
@@ -833,8 +825,7 @@ G.EncounterProfiles = {
     "dex": 63,
     "plan": "earthquake",
     "tags": [
-      "friendly-fire",
-      "spawn-lock"
+      "friendly-fire"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -924,9 +915,7 @@ G.EncounterProfiles = {
     "dex": 69,
     "plan": "first-hunt",
     "tags": [
-      "multi-body",
-      "friendly-fire",
-      "spawn-lock"
+      "multi-body"
     ],
     "bodyCount": 3,
     "warning": 1.5,
@@ -1018,8 +1007,7 @@ G.EncounterProfiles = {
     "tags": [
       "hover",
       "stationary",
-      "time-rule-warp",
-      "spawn-lock"
+      "time-rule-warp"
     ],
     "bodyCount": 1,
     "warning": 1.9,
@@ -1201,8 +1189,7 @@ G.EncounterProfiles = {
     "plan": "ash-bell",
     "tags": [
       "hover",
-      "teleport",
-      "spawn-lock"
+      "teleport"
     ],
     "bodyCount": 1,
     "warning": 2.45,
@@ -1292,7 +1279,6 @@ G.EncounterProfiles = {
     "dex": 216,
     "plan": "borrowed-hours",
     "tags": [
-      "spawn-lock",
       "time-rule-warp",
       "teleport",
       "hover"
@@ -1385,9 +1371,7 @@ G.EncounterProfiles = {
     "dex": 217,
     "plan": "toll",
     "tags": [
-      "friendly-fire",
-      "teleport",
-      "spawn-lock"
+      "teleport"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -1477,8 +1461,7 @@ G.EncounterProfiles = {
     "dex": 218,
     "plan": "orchard",
     "tags": [
-      "hover",
-      "spawn-lock"
+      "hover"
     ],
     "bodyCount": 1,
     "warning": 1.6,
@@ -1569,7 +1552,6 @@ G.EncounterProfiles = {
     "plan": "second-shore",
     "tags": [
       "multi-body",
-      "spawn-lock",
       "teleport"
     ],
     "bodyCount": 2,
@@ -1660,7 +1642,6 @@ G.EncounterProfiles = {
     "dex": 220,
     "plan": "nine-locks",
     "tags": [
-      "spawn-lock",
       "arena-cage",
       "stationary"
     ],
@@ -1759,8 +1740,7 @@ G.EncounterProfiles = {
     "tags": [
       "hover",
       "teleport",
-      "time-rule-warp",
-      "spawn-lock"
+      "time-rule-warp"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -1850,8 +1830,7 @@ G.EncounterProfiles = {
     "plan": "walking-cairn",
     "tags": [
       "arena-cage",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 1.8,
@@ -2031,8 +2010,7 @@ G.EncounterProfiles = {
     "dex": 224,
     "plan": "ninth-mire",
     "tags": [
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 1,
     "warning": 1.25,
@@ -2214,8 +2192,7 @@ G.EncounterProfiles = {
     "tags": [
       "hover",
       "teleport",
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 1,
     "warning": 2.5,
@@ -2305,7 +2282,6 @@ G.EncounterProfiles = {
     "dex": 227,
     "plan": "four-winds",
     "tags": [
-      "spawn-lock",
       "hover",
       "time-rule-warp"
     ],
@@ -2399,8 +2375,7 @@ G.EncounterProfiles = {
     "tags": [
       "multi-body",
       "teleport",
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 2,
     "warning": 1.8,
@@ -2490,7 +2465,6 @@ G.EncounterProfiles = {
     "dex": 229,
     "plan": "ember-hunt",
     "tags": [
-      "spawn-lock",
       "teleport"
     ],
     "bodyCount": 1,
@@ -2581,9 +2555,7 @@ G.EncounterProfiles = {
     "dex": 230,
     "plan": "unfinished-wars",
     "tags": [
-      "friendly-fire",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 1.8,
@@ -2673,10 +2645,8 @@ G.EncounterProfiles = {
     "dex": 231,
     "plan": "between-suns",
     "tags": [
-      "friendly-fire",
       "hover",
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 1,
     "warning": 2.25,

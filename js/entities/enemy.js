@@ -213,17 +213,13 @@ G.Enemy = class {
     if(this.rising>0 && (this.rising-=dt)>0) return
     if(this.outrider || this.grave) return
     if(this.standard) {
-      if(G.Game.st.landing) this.die(null,false)
-      else if(!this.freeze && (this.cool-=dt)<=0) {
+      if(!this.freeze && (this.cool-=dt)<=0) {
         G.EnemyMechanics.rally(this,this.standard)
         this.cool=.45
       }
       return
     }
-    if(this.freeze) {
-      if(G.Game.st.landing && this.intent) G.EnemyMechanics.update(this,pl,dt,Infinity)
-      return
-    }
+    if(this.freeze) return
     if(this.affix) G.Tactics.affix(this,dt,pl)
     if(this.broken>0 && (this.broken-=dt)<=0) {this.broken=0;this.ward=null}
     if(this.signature) G.BossCombat.update(this,pl,dt)
@@ -248,7 +244,6 @@ G.Enemy = class {
     else if(slot) speed=Math.min(Math.abs(speed)+50,4*Math.hypot(slot.x-this.x,slot.y-this.y))
     if(this.flank) speed=Math.min(365,speed*1.28)
     if(this.signature) speed=G.BossCombat.speed(this,speed,d)
-    else if(G.Game.st.landing) speed=G.BossEncounter.retreat(this,G.Game.st.landing,speed)
     // Scale the final steering velocity, including ranged backsteps and boss
     // pursuit. Impulses and timed attacks keep their original paths and clocks.
     speed=G.U.clamp(speed,-480,480)*G.DevMode.values.enemySpeed
@@ -256,8 +251,7 @@ G.Enemy = class {
     if(G.BossItems.onSlab(pl,this)) speed*=.55
     if(aura?.snare && d<=aura.radius+this.r) speed*=1-aura.snare
     if(this.root || this.stun || this.wind>0) speed=0
-    const castDt=this.role==='summoner' && !this.boss?dt*(G.Game.st.spawnPace??1):dt
-    if(!this.c.mechanics && !this.wind && !this.rush && !this.march && (this.cool-=castDt)<=0 && !this.attacking && !this.exposed && d<(this.signature?390:320)){
+    if(!this.c.mechanics && !this.wind && !this.rush && !this.march && (this.cool-=dt)<=0 && !this.attacking && !this.exposed && d<(this.signature?390:320)){
       this.cool=this.cast
       if(!this.signature && (this.role==='ranged'||this.role==='fan'))
         this.cool=G.U.clamp(this.cast*.72,2.3,3.2)
@@ -276,11 +270,9 @@ G.Enemy = class {
       this.y+=step*this.charge[1]
     } else if(this.march && !this.root && !this.stun) {
       const m=this.march
-      if(!G.Game.st.landing) {
-        this.x+=m.dx*m.speed*dt*G.DevMode.values.enemySpeed
-        this.y+=m.dy*m.speed*dt*G.DevMode.values.enemySpeed
-      }
-      if((m.left-=dt)<=0 || G.Game.st.landing) this.march=null
+      this.x+=m.dx*m.speed*dt*G.DevMode.values.enemySpeed
+      this.y+=m.dy*m.speed*dt*G.DevMode.values.enemySpeed
+      if((m.left-=dt)<=0) this.march=null
     } else if(!this.root && !this.rush) {
       const ox=this.x,oy=this.y
       let blocked=false
@@ -302,7 +294,7 @@ G.Enemy = class {
       this.chargePush=0
       this.hover=this.c.hovering
     }
-    if(!this.dead && !this.dash && !(this.miniBoss && G.Game.st.landing) &&
+    if(!this.dead && !this.dash &&
        (!this.signature || (this.lock<=0 && !this.exposed && this.age>=this.contactAt)) &&
        G.U.dist2(this.x,this.y,pl.x,pl.y)<(pl.r+this.r)**2 &&
        pl.hurt(this.damage,this) && !this.boss && !this.rush && !this.wind) {

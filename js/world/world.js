@@ -23,21 +23,8 @@ G.World = (() => {
   }
   function openArena(site) {
     G.Routes.open(site)
-    // Temporarily lift plane blockers without changing the seeded map.
-    if(site.encounter) G.Environment.suspendCourt(site.encounter)
-    else G.Environment.clearThreats()
+    G.Environment.clearThreats()
     cache.clear()
-  }
-  function closeArena(id,p) {
-    G.Environment.restoreCourt(id)
-    G.Routes.close(id)
-    cache.clear()
-    // A suppressed obstacle may reappear under grounded feet.
-    if(p.hover||floor(p.x,p.y)) return
-    for(let r=8;r<=448;r+=8) for(let i=0;i<32;i++) {
-      const q=G.Encounters.at(p,i*Math.PI/16,r)
-      if(floor(q.x,q.y)) {Object.assign(p,q);return}
-    }
   }
   // Ease a grazing player toward a passable corner. Check both legs of
   // the turn so even a diagonal gap between two solids stays closed.
@@ -170,5 +157,5 @@ G.World = (() => {
     }
     c.restore()
   }
-  return {reset,move,floor,openArena,closeArena,draw,ambient,landmark,get seed(){return seed}}
+  return {reset,move,floor,openArena,draw,ambient,landmark,get seed(){return seed}}
 })()

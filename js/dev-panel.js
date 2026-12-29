@@ -225,7 +225,6 @@ G.DevPanel = (() => {
       if(!dev.enabled || !st?.devSandbox || st.over || G.UI.screen!=='run' || !G.Bosses[dex] ||
         st.falls.length || G.BossEncounter.locked(st)) return
       st.landing=G.BossCombat.warn(G.getCreature(dex),Math.min(st.boss,4),player,st.time)
-      if(!st.landing.encounter) G.World.openArena(st.landing)
       toggle()
     }
     exitButton=button(leave,'Exit Dev Mode','dev-exit',exit)

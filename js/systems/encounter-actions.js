@@ -1,7 +1,7 @@
 // A stage owns both its trajectories and its live weapons. Changing stages
 // retires them in one operation, even on a mid-swing phase change.
 G.EncounterActions=(()=>{
-  const {pos,at,angle,dist,mix,wipe}=G.Encounters
+  const {pos,at,angle,dist,mix}=G.Encounters
   const line=(a,b,width,body)=>({from:pos(a),to:pos(b),width,body})
   const blast=(o,r,inner=0)=>({...pos(o),r,inner})
   const arc=(o,a,half,r)=>({...blast(o,r),a,half})
@@ -41,7 +41,6 @@ G.EncounterActions=(()=>{
     const finish=hit=>end?end(hit):d.cue==='b'?punish(d,hit):d.gap()
     let hit=false
     function contact(test) {
-      if(d.plan.wipe) wipe(test)
       if(!hit && test(d.p)) {
         hit=true
         d.hit(light)

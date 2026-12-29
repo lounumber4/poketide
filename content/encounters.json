@@ -184,7 +184,6 @@
     "dex": 220,
     "plan": "nine-locks",
     "tags": [
-      "spawn-lock",
       "arena-cage",
       "stationary"
     ],
@@ -281,7 +280,6 @@
     "dex": 227,
     "plan": "four-winds",
     "tags": [
-      "spawn-lock",
       "hover",
       "time-rule-warp"
     ],
@@ -373,7 +371,6 @@
     "dex": 11,
     "plan": "halo",
     "tags": [
-      "friendly-fire",
       "hover"
     ],
     "bodyCount": 1,

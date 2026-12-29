@@ -371,7 +371,6 @@ function fixture() {
       b.anim.update(.18)
       st.falls[0].age=.4
       G.FX.tick(.25)
-      G.BossEffects.track(st,p,.45)
     } else if(ult) {
       for(const [x,y,dex] of [[-184,64,12],[-64,163,13],[130,98,51],[185,-36,68],[30,-125,25]])
         foe(x,y,dex)

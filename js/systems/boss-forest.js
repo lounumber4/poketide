@@ -1,4 +1,4 @@
-// Elderwood Forest. The arena lease, damage budget, phase handoff and
+// Elderwood Forest. The damage budget, phase handoff and
 // shared bodies belong to Encounters. Props never enter the enemy list.
 ;(()=>{
   const E=G.Encounters,{at,angle,dist,fit,mix,pos}=E
@@ -8,17 +8,8 @@
   const on=(q,l)=>G.Combat.segment(l.from,l.to,q,l.width)
   const impact=d=>d.sound(d.cue||'enter',true)
   function register(name,plan) {
-    E.register(name,{art:G.ForestArt,framing:{height:936,offset:72},wordless:true,
-      pad:186,holdOnWarning:true,noRush:()=>true,restore:plan.enter,...plan})
-  }
-  // Preserve warning-time footprints before the crowd is moved aside.
-  function mark(d,test) {
-    d.marked=new Set(G.EnemyMgr.list.filter(e=>E.ordinary(e)&&test(e)))
-  }
-  function crush(d) {
-    E.wipe(e=>d.marked.has(e)&&e.yielding===d.id)
-    d.marked.clear()
-    impact(d)
+    E.register(name,{art:G.ForestArt,wordless:true,
+      pad:186,noRush:()=>true,restore:plan.enter,...plan})
   }
   function push(p,a,n) {
     G.World.move(p,Math.cos(a)*n,Math.sin(a)*n)
@@ -70,7 +61,6 @@
         for(const l of d.lanes) {
           const last=pos(l.body)
           move(l.body,mix(l.from,target,k))
-          E.wipe(e=>G.Combat.segment(last,l.body,e,l.width))
           if(!caught&&G.Combat.segment(last,l.body,d.p,l.width)) {
             caught=true
             d.hit()
@@ -80,12 +70,8 @@
     })
   }
   register('first-hunt',{
-    wipe:true,
     layout:d=>[at(d.anchor,up,138),...sides.map(i=>({x:d.anchor.x+143*i,y:d.anchor.y+76}))],
-    preview(d) {pack(d);mark(d,e=>d.points.some(q=>dist(e,q)<=46+e.r))},
-    enter(d) {
-      crush(d)
-    },
+    preview:pack,enter:impact,
     restore:pack,dispose:pack,transform:alpha,
     tick(d,dt) {
       const s=d.stage.name
@@ -240,7 +226,6 @@
       let hit=false
       function sweep(l,from,to) {
         const r=line(from,to,l.width)
-        E.wipe(e=>on(e,r))
         if(!hit&&on(d.p,r)) {hit=true;d.hit()}
       }
       function finish() {
@@ -292,10 +277,10 @@
     d.wind=wind
   }
   register('earthquake',{
-    wipe:true,layout:d=>[at(d.anchor,0,-160)],
-    preview(d) {stampede(d);mark(d,e=>d.columns.some(l=>on(e,l)))},
+    clearNearby:{radius:106,color:'#ffd682'},layout:d=>[at(d.anchor,0,-160)],
+    preview:stampede,
     enter(d) {
-      crush(d)
+      impact(d)
       let caught=false
       d.go('columns',.9,'channel','',()=>d.ready(),k=>{
         if(!caught&&d.columns.some(l=>dist(d.p,mix(l.from,l.to,k))<=42+d.p.r)) {

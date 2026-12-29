@@ -14,7 +14,6 @@ G.Fen=(()=>{
     list().filter(o=>alive(o) && (o.leader?.miniBoss || o.returned)).length<caps.adds
   const state=st=>st.fen??={corpses:[],returns:[],fields:[],vents:[],next:3,weights:[1,0,0,0],turn:0}
   const safe=()=>G.Wilderness.guards({key:'b'})
-  const guarded=st=>st.landing || st.echo || st.encounter
   function field(s,e,spec) {
     if(s.fields.length>=caps.fields) return
     const z={...at(e),owner:e,key:'b',age:0,next:0,...spec}
@@ -30,7 +29,6 @@ G.Fen=(()=>{
   }
   function death(e,excess,claimed=false) {
     const st=G.Game.st
-    if(guarded(st)) return
     const s=state(st)
     if(e.miniBoss) return dismiss(s,e)
     const spec=e.c.mechanics?.[0],kind=spec?.kind
@@ -271,12 +269,6 @@ G.Fen=(()=>{
   function tick(st,p,dt) {
     const s=state(st)
     G.Bog.tick(st,p,dt)
-    if(guarded(st)) {
-      for(const z of s.fields) if(z.node) z.node.dead=true
-      for(const e of list()) e.horn=null
-      s.returns.length=s.fields.length=s.corpses.length=0
-      return
-    }
     for(const e of list()) if(e.horn && (e.horn.age+=dt)>=e.horn.life) e.horn=null
     s.corpses=s.corpses.filter(z=>(z.age+=dt)<7)
     s.returns=s.returns.filter(z=>{

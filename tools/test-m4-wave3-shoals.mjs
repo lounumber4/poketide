@@ -324,7 +324,7 @@ function tiles() {
   st.time+=10.1
   close(p.attackRate,.64)
   st.landing={}
-  close(p.attackRate,1)
+  close(p.attackRate,.64)
 }
 for(const [i,level] of [2,5,8,12].entries()) {
   const {p,st}=start(1,level)
@@ -360,7 +360,7 @@ for(const [i,level] of [2,5,8,12].entries()) {
   step(1)
   assert(p.vx*z.dx<0 && sea.undertow(sky,p) && p.attackRate===.64)
   st.landing={};step(1)
-  assert(!sky.lanes.length && p.attackRate===1)
+  assert(sky.lanes.includes(z) && p.attackRate===.64)
 }
 {
   const {p,e,st}=fight(141)
@@ -369,14 +369,14 @@ for(const [i,level] of [2,5,8,12].entries()) {
   p.stripArmor(2)
   st.landing={}
   M.fields(st,p,dt);e.update(dt,p)
-  assert(!shots.all().length && !e.intent && !e.submerged && !p.armorBreak)
+  assert(shots.all().length && e.intent && e.submerged && p.armorBreak)
 }
 {
   const {p,st,cast}=fight(143)
   st.wards.U=st.time+5;st.warded=true
   cast('breaker');M.fields(st,p,.1)
   assert(!p.vx && p.hp===p.maxHp)
-  st.landing={};M.fields(st,p,dt);assert(!st.foeZones.length)
+  st.landing={};M.fields(st,p,dt);assert(st.foeZones.length)
 }
 console.log('PASS four climates, flood levels, surge, undertow, seam, ward, landing, flyers, waders and swimmers')
 
@@ -415,7 +415,7 @@ for(const ordinary of [false,true]) {
     if(mode==='landing') {st.warded=false;st.landing={}}
     const before=m.t
     G.Combat.tick(step,p)
-    close(before-m.t,step*(mode==='wet'?.64:1))
+    close(before-m.t,step*(mode==='wet'||mode==='landing'?.64:1))
   }
   if(!ordinary) {
     st.landing=null

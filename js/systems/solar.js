@@ -71,7 +71,6 @@ G.Solar=(()=>{
     const link=o.solar
     o.solar=null
     if(o.guard?.owner===link.owner && link.renew) o.guard=null
-    if(st.landing || st.echo) return
     // A mirror can redirect its own tether or intercept a severed neighbour.
     const mirror=link.redirect && !link.owner.dead?link.owner:
       allies(o,180).find(a=>a.c.mechanics?.[0].redirect && !a.reflected)
@@ -84,14 +83,14 @@ G.Solar=(()=>{
   }
   function tick(o,dt,st,p) {
     if(o.reflected) o.reflected=Math.max(0,o.reflected-dt)
-    if(o.lift) o.lift=st.landing?0:Math.max(0,o.lift-dt)
+    if(o.lift) o.lift=Math.max(0,o.lift-dt)
     for(const key of ['guard','station']) {
       const b=o[key]
-      if(b && ((b.left-=dt)<=0 || b.owner.dead || b.owner.retired || st.landing)) o[key]=null
+      if(b && ((b.left-=dt)<=0 || b.owner.dead || b.owner.retired)) o[key]=null
     }
     const l=o.solar
     if(!l) return
-    if((l.left-=dt)<=0 || l.owner.dead || l.owner.retired || dist(l.owner,o)>l.range || st.landing) breakLink(o,st)
+    if((l.left-=dt)<=0 || l.owner.dead || l.owner.retired || dist(l.owner,o)>l.range) breakLink(o,st)
     else if(l.renew && (l.next-=dt)<=0) {
       shield(o,angle(o,p),l.renew+.1,l.owner)
       l.next=l.renew

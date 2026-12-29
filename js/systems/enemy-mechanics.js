@@ -139,12 +139,7 @@ G.EnemyMechanics=(()=>{
     if(st.plane.id==='bog') G.Fen.tick(st,p,dt)
     if(st.plane.id==='peaks') G.Peaks.tick(st,p,dt)
     if(st.plane.id==='wilds') G.Forest.tick(st,p,dt)
-    if(st.plane.id==='tides' && (st.landing || st.echo)) {
-      G.Shoals.clear(st)
-      G.Brine.clear(p)
-    }
     if(st.reflections) {
-      if(st.landing || st.echo) st.reflections.length=0
       st.reflections=st.reflections.filter(f=>{
         if((f.age+=dt)<f.wind) return true
         flash(st,p,f,f.damage)
@@ -153,7 +148,6 @@ G.EnemyMechanics=(()=>{
     }
     const zones=st.foeZones
     if(!zones) return
-    if(st.landing || st.echo) zones.length=0
     let pulled=false
     for(let i=zones.length-1;i>=0;i--) {
       const f=zones[i]
@@ -290,18 +284,6 @@ G.EnemyMechanics=(()=>{
   }
   function update(e,p,dt,d) {
     const st=G.Game.st
-    if(st.landing || st.echo || G.BossEncounter.dueAt(st,st.boss)-st.time<2) {
-      if(e.intent?.partner) e.intent.partner.dead=true
-      e.intent=null
-      e.huntDelay=0
-      e.submerged=false
-      e.combo=null
-      if(e.c.mechanics.some(m=>m.tidal) || G.Fen.handles(e) || G.Peaks.handles(e) || G.Forest.handles(e)) e.turn=0
-      e.lit=null
-      e.rest=0
-      e.cool=Math.max(e.cool,1.5)
-      return false
-    }
     if(e.huntDelay>0) e.huntDelay-=dt
     if(!e.intent) {
       const spec=e.c.mechanics[e.turn??0]

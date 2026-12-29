@@ -4,8 +4,7 @@
     "plan": "squall",
     "tags": [
       "hover",
-      "teleport",
-      "spawn-lock"
+      "teleport"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -95,7 +94,6 @@
     "dex": 216,
     "plan": "borrowed-hours",
     "tags": [
-      "spawn-lock",
       "time-rule-warp",
       "teleport",
       "hover"
@@ -189,7 +187,6 @@
     "plan": "second-shore",
     "tags": [
       "multi-body",
-      "spawn-lock",
       "teleport"
     ],
     "bodyCount": 2,
@@ -282,8 +279,7 @@
     "tags": [
       "hover",
       "stationary",
-      "time-rule-warp",
-      "spawn-lock"
+      "time-rule-warp"
     ],
     "bodyCount": 1,
     "warning": 2.35,
@@ -374,8 +370,7 @@
     "tags": [
       "hover",
       "teleport",
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 1,
     "warning": 2.5,
@@ -466,7 +461,6 @@
     "plan": "last-lantern",
     "tags": [
       "multi-body",
-      "spawn-lock",
       "hover",
       "teleport"
     ],
@@ -558,8 +552,7 @@
     "dex": 224,
     "plan": "ninth-mire",
     "tags": [
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 1,
     "warning": 1.25,
@@ -651,8 +644,7 @@
     "tags": [
       "friendly-fire",
       "hover",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 2.3,
@@ -743,8 +735,7 @@
     "plan": "ash-bell",
     "tags": [
       "hover",
-      "teleport",
-      "spawn-lock"
+      "teleport"
     ],
     "bodyCount": 1,
     "warning": 2.45,
@@ -925,7 +916,6 @@
     "plan": "solar-forge",
     "tags": [
       "hover",
-      "spawn-lock",
       "rebirth"
     ],
     "bodyCount": 1,
@@ -1016,7 +1006,6 @@
     "dex": 229,
     "plan": "ember-hunt",
     "tags": [
-      "spawn-lock",
       "teleport"
     ],
     "bodyCount": 1,
@@ -1109,8 +1098,7 @@
     "tags": [
       "friendly-fire",
       "hover",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 1.85,
@@ -1200,9 +1188,7 @@
     "dex": 217,
     "plan": "toll",
     "tags": [
-      "friendly-fire",
-      "teleport",
-      "spawn-lock"
+      "teleport"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -1292,9 +1278,7 @@
     "dex": 230,
     "plan": "unfinished-wars",
     "tags": [
-      "friendly-fire",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 1.8,
@@ -1384,9 +1368,7 @@
     "dex": 69,
     "plan": "first-hunt",
     "tags": [
-      "multi-body",
-      "friendly-fire",
-      "spawn-lock"
+      "multi-body"
     ],
     "bodyCount": 3,
     "warning": 1.5,
@@ -1476,8 +1458,7 @@
     "dex": 218,
     "plan": "orchard",
     "tags": [
-      "hover",
-      "spawn-lock"
+      "hover"
     ],
     "bodyCount": 1,
     "warning": 1.6,
@@ -1568,7 +1549,6 @@
     "plan": "briar-pass",
     "tags": [
       "multi-body",
-      "spawn-lock",
       "arena-cage"
     ],
     "bodyCount": 3,
@@ -1659,8 +1639,7 @@
     "dex": 63,
     "plan": "earthquake",
     "tags": [
-      "friendly-fire",
-      "spawn-lock"
+      "friendly-fire"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -1751,8 +1730,7 @@
     "plan": "walking-cairn",
     "tags": [
       "arena-cage",
-      "stationary",
-      "spawn-lock"
+      "stationary"
     ],
     "bodyCount": 1,
     "warning": 1.8,
@@ -1844,8 +1822,7 @@
     "tags": [
       "multi-body",
       "teleport",
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 2,
     "warning": 1.8,
@@ -1937,8 +1914,7 @@
     "tags": [
       "hover",
       "teleport",
-      "time-rule-warp",
-      "spawn-lock"
+      "time-rule-warp"
     ],
     "bodyCount": 1,
     "warning": 1.65,
@@ -2029,8 +2005,7 @@
     "tags": [
       "hover",
       "stationary",
-      "time-rule-warp",
-      "spawn-lock"
+      "time-rule-warp"
     ],
     "bodyCount": 1,
     "warning": 1.9,
@@ -2211,10 +2186,8 @@
     "dex": 231,
     "plan": "between-suns",
     "tags": [
-      "friendly-fire",
       "hover",
-      "arena-cage",
-      "spawn-lock"
+      "arena-cage"
     ],
     "bodyCount": 1,
     "warning": 2.25,

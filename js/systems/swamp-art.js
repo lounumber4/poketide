@@ -1,5 +1,5 @@
 G.SwampArt=(()=>{
-  const {at,angle,dist,mix}=G.Encounters
+  const {at,angle,dist}=G.Encounters
   const {edge}=G.PlainsArt
   const ink='#130d25',white='#fff8d6',mint='#67ffdb',red='#ff455a'
   const gold='#ffce61',brass='#be6a32',violet='#c08aff'
@@ -71,7 +71,6 @@ G.SwampArt=(()=>{
     if(s==='nova') G.StrikeArt.drop(c,d.nova,d.k,'nova',time(d))
     if(s==='raise'||s==='rush') for(const l of d.rushes)
       if(!l.body.dead) skull(c,l.body)
-    if(s==='enter') for(const q of d.meal??[]) skull(c,mix(q.from,d.points[0],d.k))
   }
   function attachment(c,d,b,p,rise) {
     const h=b.bodyH,side=b.anim.lastFlip?-1:1,t=time(d)

@@ -18,7 +18,7 @@ G.Game = (() => {
     G.FX.clear()
   }
   function battle(plane) {
-    return {plane,remains:[],peakDepth:1,time:0,spawn:0,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
+    return {plane,remains:[],peakDepth:1,time:0,spawn:0,spawnPace:1,boss:0,bossChests:0,landing:null,drops:[],hearts:[],rewards:[],falls:[],impact:0,
       enemyFields:[],formationCount:0,nextFormation:31,grants:0,bankedXp:0,orbs:0}
   }
   // A rehearsal uses the same renderer and transient pools, but never arms
@@ -214,7 +214,6 @@ G.Game = (() => {
     }
     if(pl.dead) return finish()
     G.FX.tick(dt)
-    G.BossEffects.track(st,pl,dt)
     G.Audio.update(st.plane,st)
     const locked=G.BossEncounter.locked(st)
     collect(dt,locked)
@@ -268,8 +267,7 @@ G.Game = (() => {
   }
   function viewport(width=globalThis.innerWidth||900,height=globalThis.innerHeight||570) {
     if(st?.arena) return G.ArenaFloor.viewport(width,height)
-    const scale=st?.encounter?Math.max(.58,Math.min(width/1050,height/(st.encounter.plan.framing?.height??785))):
-      Math.max(.58,Math.min(width/900,height/570))
+    const scale=Math.max(.58,Math.min(width/900,height/570))
     return {w:Math.round(width/scale),h:Math.round(height/scale)}
   }
   function draw() {
@@ -278,11 +276,10 @@ G.Game = (() => {
     if(canvas.width!==w||canvas.height!==h) {canvas.width=w; canvas.height=h}
     c.imageSmoothingEnabled=false
     const [dx,dy]=G.FX.offset()
-    const tremor=G.BossEffects.tremor(st)
     const {arena}=st
     if(arena) arena.bounds=G.ArenaFloor.bounds({w,h})
-    const x=Math.round((arena?0:pl.x)-w/2+(st.panX||0)+dx+tremor*Math.sin(st.time*42))
-    const y=Math.round((arena?-40:pl.y)-h/2+panY+dy+tremor*Math.cos(st.time*36))
+    const x=Math.round((arena?0:pl.x)-w/2+(st.panX||0)+dx)
+    const y=Math.round((arena?-40:pl.y)-h/2+panY+dy)
     c.setTransform(1,0,0,1,-x,-y)
     G.World.draw(c,x,y,w,h)
     G.Plains.light(c,st,pl,x,y,w,h)

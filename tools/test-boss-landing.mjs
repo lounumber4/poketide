@@ -14,7 +14,7 @@ function scenarios() {
   Math.random=()=>roll??((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296)
   function start(slot=0,plane=G.Regions.BY.tides,dex=3) {
     game.start(dex,plane)
-    Object.assign(game.st,{time:slots[slot].at-dt,boss:slot,spawn:99})
+    Object.assign(game.st,{time:slots[slot].at-dt,boss:slot,spawn:99,nextFormation:999,nextHunt:999})
     const p=game.player
     p.moves=[]
     p.S.dodge=0
@@ -44,7 +44,7 @@ function scenarios() {
     frames(1)
     close(game.st.time,slots[0].at+3)
     check(!game.st.landing && live().length===1 && live()[0].age===0,'exact impact')
-    check(G.FX.offset().some(v=>v!==0),'missing shake')
+    check(!game.st.panX && !game.st.panY,'landing pan')
     frames(35,east)
     close(p.hp,p.maxHp*.46)
     check(hits===1 && live()[0].age>0 && live()[0].x!==0,'single hit then normal movement')
@@ -68,11 +68,11 @@ function scenarios() {
     frames(179)
     check(enemies.list.every(e=>e.hp===e.maxHp),'foe hit early')
     frames(1)
-    check([normal,elite,minion].every(e=>e.dead && !e.hp && e.anim.cur==='Faint'),'missed crush')
+    check([normal,elite,minion].every(e=>!e.dead && e.hp===e.maxHp && !e.yielding),'crushed by landing')
     check(outside.hp===outside.maxHp && old.hp===old.maxHp && live().length===2,'splash outside or boss hit')
     check(!p.gold && !p.earned && !p.xp && !p.kills && !p.dmgDealt && !game.st.drops.length &&
       G.DB.save.stats.totalKills===before,'environmental payout')
-    check(!normal.hurt(100) && !p.kills,'double credit')
+    check(normal.hurt(1)>0 && !p.kills,'untargetable after landing')
     outside.hurt(outside.maxHp*3)
     close(p.gold+p.earned,outside.goldDrop*p.S.gold/1.5)
     check(p.kills===1 && game.st.drops.length===1,'normal kill credit')

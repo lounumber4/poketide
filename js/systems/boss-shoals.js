@@ -8,13 +8,12 @@
   const wind=d=>d.owner.signature.timing.wind[d.phase-1]
   const impact=d=>d.sound(d.cue,true)
   const above=d=>[at(d.anchor,up,d.st.arena?92:112)]
-  const framing={height:946,offset:98}
   function clear(d) {
     d.blink=d.feather=null
     d.gustUntil=d.streamUntil=0
   }
   function register(name,plan) {
-    E.register(name,{art:G.ShoalsArt,framing,wordless:true,noRush:()=>true,dispose:clear,transform:clear,...plan})
+    E.register(name,{art:G.ShoalsArt,wordless:true,noRush:()=>true,dispose:clear,transform:clear,...plan})
   }
   // A phase change cancels the blink before the body moves.
   function blink(d,body,q) {

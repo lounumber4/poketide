@@ -11,15 +11,15 @@ G.Encounters=(()=>{
   const ordinary=e=>!e.dead && !e.submerged && !e.boss && !e.miniBoss && !e.elite &&
     !e.leader && !e.caller && !e.recruit && !e.returned && !e.fixture && !e.standard &&
     !e.carrier && !e.grave && !e.outrider && !e.summon
-  function wipe(test=ordinary) {
-    const victims=new Set(G.EnemyMgr.list.filter(e=>ordinary(e)&&test(e)))
-    for(const e of victims) {
-      e.intent=null
-      e.die('#fff5ba',false)
+  // Resolve at touchdown only. Relocation, handoffs and rebirth never replay it.
+  function clearNearby(boss,{radius,color}) {
+    const {x,y}=boss
+    G.FX.impact.ring(x,y,18,radius,color,.45,9)
+    G.FX.impact.ring(x,y,10,radius-8,'#fff4d5',.45,3)
+    G.FX.sparks(x,y,color,16,radius*3)
+    for(const e of G.EnemyMgr.list) {
+      if(ordinary(e) && dist(e,boss)<=radius) e.die(color,false)
     }
-    for(const shot of G.Projectiles.all())
-      if(!shot.friendly && victims.has(shot.source||shot.owner)) shot.life=0
-    return victims.size
   }
   // Actor-local geometry and art, owner-local combat properties. Every write
   // to a status from a weapon, item or proc goes straight to the owner.
@@ -41,20 +41,8 @@ G.Encounters=(()=>{
     }
     return best
   }
-  function holdCrowd(d) {
-    for(const e of G.EnemyMgr.list) {
-      if(e.dead||e.boss) continue
-      if(!d.plan.holdOnWarning&&(e.fixture||e.recruit||e.standard||e.grave)) continue
-      if(dist(e,d.anchor)<d.radius+44) Object.assign(e,at(d.anchor,angle(d.anchor,e),d.radius+45))
-      e.yielding=d.id
-      e.intent=e.rush=e.wind=null
-      e.vx=e.vy=0
-    }
-    for(const q of G.Projectiles.all()) if(!q.friendly && !q.boss) q.life=0
-  }
   function acquire(d) {
-    const {st,p}=d
-    st.encounter=d
+    d.st.encounter=d
     // A displaced legacy caster stays targetable but cannot spend the new
     // foreground's three-zone budget. Start a fresh tell after handoff.
     for(const e of G.EnemyMgr.list) if(e.signature&&!e.dead&&!e.encounter) {
@@ -66,22 +54,7 @@ G.Encounters=(()=>{
       e.exposed=e.attacking=false
       e.shotTime=e.lock=0
       e.cool=.9
-      for(const q of G.Projectiles.all()) if(q.boss===e) q.life=0
     }
-    if(!d.plan.openWorld) {
-      G.World.openArena(d.site)
-      G.Hazards.clearCourt(d)
-    }
-    if(!d.lock) return
-    ;(st.spawnLocks??=new Set()).add(d.id)
-    st.spawn=Math.max(0,st.spawn)
-    st.formation=null
-    st.enemyFields.length=0
-    p.snag=null
-    // A selective wipe snapshots its victims before the warning. Keep
-    // everyone else out of play until release, including during the inhale.
-    if(!d.plan.wipe||d.plan.holdOnWarning||d.owner) holdCrowd(d)
-    G.Combat.clearHostile()
   }
   function release(d) {
     const {st,p}=d
@@ -95,13 +68,6 @@ G.Encounters=(()=>{
     st.encounter=null
     p.noRush=false
     for(const e of G.EnemyMgr.list) if(e.yieldBoss===d.id) delete e.yieldBoss
-    if(!d.plan.openWorld) G.World.closeArena(d.id,p)
-    if(st.spawnLocks?.delete(d.id) && !st.spawnLocks.size) {
-      for(const e of G.EnemyMgr.list) if(e.yielding===d.id) delete e.yielding
-      st.spawnResume=st.time
-      st.nextFlank=Math.max(st.nextFlank||0,st.time+5)
-      st.nextFormation=Math.max(st.nextFormation,st.time+5)
-    }
   }
   function park(st) {
     const d=st.encounter
@@ -141,7 +107,6 @@ G.Encounters=(()=>{
     else if(st.encounter) release(st.encounter)
     for(const e of G.EnemyMgr.list) if(e.encounter) dispose(e)
     st.parked=[]
-    st.spawnLocks?.clear()
   }
 
   // Clamp every published destination to the usable practice floor.
@@ -164,7 +129,7 @@ G.Encounters=(()=>{
       const st=G.Game.st
       st.serial=(st.serial||0)+1
       Object.assign(this,{id:st.serial,st,site,p,profile,plan,dex:site.dex,clock:0,index:0,generation:0,
-        radius:404,anchor:pos(site),phase:1,bodies:[],lock:profile.tags.includes('spawn-lock')||!!plan.wipe,
+        anchor:pos(site),phase:1,bodies:[],
         hover:profile.tags.includes('hover'),far:0})
     }
     // All linked feet share damage equally. Compute the combined meter
@@ -211,7 +176,7 @@ G.Encounters=(()=>{
       this.place()
       this.paid=0;this.hitAt=-Infinity
       this.plan.enter(this)
-      if(this.plan.wipe) holdCrowd(this)
+      if(this.plan.clearNearby && !this.st.arena) clearNearby(e,this.plan.clearNearby)
       if(!this.stage || this.stage.name==='enter') this.ready()
     }
     ready() {
@@ -320,7 +285,7 @@ G.Encounters=(()=>{
     }
     const duration=data.warning
     const center=fit(p,plan.pad??154)
-    Object.assign(site,center,{start:now,at:now+duration,duration,center,clearance:404,r:404,bossLanding:true})
+    Object.assign(site,center,{start:now,at:now+duration,duration,center,r:0,bossLanding:true})
     const d=site.encounter=new Encounter(site,p,data,plan)
     site.encounterId=d.id
     d.points=plan.layout(d)
@@ -334,5 +299,5 @@ G.Encounters=(()=>{
     return site
   }
   return {register:(name,plan)=>plans.set(name,plan),profile,disabled,preview,park,resume,dispose,reset,contain,
-    closest,ordinary,wipe,pos,at,angle,mix,dist,fit}
+    closest,ordinary,pos,at,angle,mix,dist,fit}
 })()

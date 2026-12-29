@@ -428,9 +428,11 @@ for(const level of [1,2,3,4,5,6,7,8,9,10,12]) {
   step(1.55)
   assert.equal(p.hp,p.maxHp)
   assert(s.vents.length && s.fields.length && st.foeZones.length && carriers().length)
+  const shield=e.shell,shots=G.Projectiles.all().filter(o=>o.reflection && o.life>0)
   st.landing={};step(dt)
-  assert(!s.vents.length && !s.fields.length && !st.foeZones.length && !carriers().length && !e.shell)
-  assert(!G.Projectiles.all().some(o=>o.reflection && o.life>0))
+  assert(s.vents.length && s.fields.length && st.foeZones.length && carriers().length)
+  assert.equal(e.shell,shield)
+  assert(shots.length && shots.every(o=>o.life>0))
 }
 {
   const {e,p,spawn,step,cast,s}=fight(194)

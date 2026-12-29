@@ -3,7 +3,7 @@
 G.Shoals=(()=>{
   const tau=Math.PI*2
   const swimmers=new Set([25,26,27,31,32,36,80,81,135,136,137,139,141,143,144,145,147,150,151,152,154])
-  const safe=st=>!!(st.landing || st.echo || G.Wilderness.guards({key:'u'}))
+  const safe=()=>!!G.Wilderness.guards({key:'u'})
   const periods=[Infinity,13,9,6.5]
   function wade(unit,dt) {
     const hero=unit===G.Game.player
@@ -77,7 +77,7 @@ G.Shoals=(()=>{
     const ring=s.ring=G.Enemies.RINGS.findLastIndex(r=>depth>=r.from)
     for(let i=0;i<4;i++) s.weights[i]+=(Number(i===ring)-s.weights[i])*Math.min(1,dt*2.5)
     s.rise=4*Math.round(s.weights[1]*2+s.weights[2]*3+s.weights[3]*4)
-    if(!ring || st.landing || st.echo || st.encounter) return clear(st)
+    if(!ring) return clear(st)
     s.next=Math.min(periods[ring],s.next)-dt
     if(s.next<=0) {
       surge(st,p)

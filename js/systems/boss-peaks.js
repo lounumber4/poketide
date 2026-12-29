@@ -9,18 +9,8 @@
   const impact=d=>d.sound(d.cue||'enter',true)
   const above=d=>[at(d.anchor,up,90)]
   function register(name,plan) {
-    E.register(name,{art:G.PeaksArt,framing:{height:968,offset:84},pad:186,wordless:true,
-      holdOnWarning:true,noRush:()=>true,restore:plan.enter,...plan})
-  }
-  // holdCrowd moves the board away before landing. Select by warning-time
-  // feet, then recheck eligibility and ownership when the blow actually lands.
-  function mark(d,test) {
-    d.marked=new Set(G.EnemyMgr.list.filter(e=>E.ordinary(e)&&test(e)))
-  }
-  function crush(d) {
-    d.wiped=E.wipe(e=>d.marked.has(e)&&e.yielding===d.id)
-    d.marked.clear()
-    impact(d)
+    E.register(name,{art:G.PeaksArt,pad:186,wordless:true,
+      noRush:()=>true,restore:plan.enter,...plan})
   }
   function blink(d,to,arrive) {
     const body=d.owner
@@ -35,7 +25,6 @@
   const A=G.EncounterActions
   function hunt(d) {d.blink=null}
   register('ember-hunt',{
-    framing:{height:1060,offset:50},
     layout(d) {
       const q=at(d.anchor,0,48)
       d.stride=line(at(q,0,-80),at(q,0,80),42)
@@ -81,11 +70,6 @@
       const a=i*pi/2,q=at(d.anchor,a,48+252*k)
       for(const side of [-1,0,1]) d.rocks.push({...at(q,a+pi/2,side*18),a,r:18})
     }
-  }
-  // Only used to select ordinary enemies displaced before the arrival.
-  function fault(d,q) {
-    const r=dist(q,d.anchor)
-    return r>48&&r<=300+q.r&&Math.min(Math.abs(q.x-d.anchor.x),Math.abs(q.y-d.anchor.y))<=32+q.r
   }
   function settle(d) {
     d.shove=d.aim=d.trail=d.stream=null
@@ -152,7 +136,6 @@
           else d.gap()
         },k=>{
           sweep(k)
-          E.wipe(e=>burns(d,e))
           if(burns(d,d.p)) singe(d)
           // The footprint fits entirely inside the central sweep.
           if(k>=.5&&!coal) {
@@ -195,10 +178,10 @@
     })
   }
   register('deep-furnace',{
-    wipe:true,layout:above,
-    preview(d) {settle(d);mark(d,e=>fault(d,e))},
+    clearNearby:{radius:132,color:'#ffb342'},layout:above,
+    preview:settle,
     enter(d) {
-      crush(d)
+      impact(d)
       let spent=false
       rubble(d,0)
       d.go('shock',.65,'charge','',()=>d.ready(),k=>{
@@ -245,11 +228,8 @@
     d.blink=null
   }
   register('toll',{
-    wipe:true,layout:d=>[at(d.anchor,up,112)],
-    preview(d) {mint(d);mark(d,e=>d.bombs.some(q=>dist(e,q)<=52+e.r))},
-    enter(d) {
-      crush(d)
-    },
+    layout:d=>[at(d.anchor,up,112)],
+    preview:mint,enter:impact,
     restore:mint,transform:mint,dispose:mint,
     a(d) {
       const q=pos(d.p)
@@ -272,9 +252,9 @@
     d.belts=sides.map(i=>line(at(d.anchor,0,i*226),at(d.anchor,0,i*42),48))
   }
   register('unfinished-wars',{
-    wipe:true,layout:above,
-    preview(d) {foundry(d);mark(d,e=>d.belts.some(l=>on(e,l)))},
-    enter:crush,restore:foundry,dispose:foundry,transform:foundry,
+    layout:above,
+    preview:foundry,
+    enter:impact,restore:foundry,dispose:foundry,transform:foundry,
     a(d) {
       const q=pos(d.p)
       A.attack(d,'hammer',d.second?.94:1.08,[A.blast(q,78)],{end(){

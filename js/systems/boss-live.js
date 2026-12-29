@@ -136,7 +136,7 @@
     })
   }
   E.register('solar-forge',{
-    art,roaming:true,framing:{height:948,offset:95},layout:d=>[at(d.anchor,-.43,184)],
+    art,roaming:true,layout:d=>[at(d.anchor,-.43,184)],
     enter(d) {
       d.baseHp=d.owner.maxHp
       d.baseScale=d.owner.scale*.8
@@ -185,10 +185,7 @@
   function trap(d) {
     const {p,owner:e}=d
     d.anchor=fit(p,134)
-    if(dist(d.site,d.anchor)>0) {
-      Object.assign(d.site,d.anchor)
-      G.World.openArena(d.site)
-    }
+    Object.assign(d.site,d.anchor)
     d.cage=128
     d.fill=0
     d.nextDrain=1
@@ -216,7 +213,7 @@
     })
   }
   E.register('ninth-mire',{
-    art,framing:{height:935,offset:94},layout:d=>[at(d.anchor,-pi/2,158)],pad:134,
+    art,layout:d=>[at(d.anchor,-pi/2,158)],pad:134,
     enter:trap,restore:trap,dispose:release,noRush:d=>!!d.cage,
     shift:rage,
     tick(d,dt) {
@@ -268,7 +265,7 @@
     for(const [o,t] of d.struck) if(t<=d.clock || o.dead) d.struck.delete(o)
   }
   E.register('unpaid-names',{
-    art,roaming:true,framing:{height:865,offset:70},openWorld:true,layout:d=>[at(d.anchor,-1.05,192)],
+    art,roaming:true,layout:d=>[at(d.anchor,-1.05,192)],
     enter:pursue,restore:pursue,
     shift(d) {if(rage(d) && !d.parked) reap(d)},
     facing:d=>d.struck?d.blade:angle(d.owner,d.p),
@@ -359,7 +356,7 @@
     }
   }
   E.register('last-sky',{
-    art,roaming:true,framing:{height:892,offset:76},openWorld:true,layout:d=>[at(d.anchor,-.81,190)],
+    art,roaming:true,layout:d=>[at(d.anchor,-.81,190)],
     enter:sky,restore:sky,dispose:clearSky,
     shift(d) {
       if(!rage(d)) return

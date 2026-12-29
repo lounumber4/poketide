@@ -164,7 +164,7 @@ async function combat(phone) {
   G.FX.clear()
   Object.assign(p,{gold:36,kills:228,xp:68,hp:p.maxHp-27})
   Object.assign(st,{time:318,boss:3,bankedXp:115,spawn:999,nextFormation:360})
-  const boss=Spawner.boss(G.getCreature(50),phone?114:224,phone?46:34,2)
+  const boss=Spawner.boss(G.getCreature(50),phone?44:152,phone?46:112,2)
   Object.assign(boss,{age:15,hp:boss.maxHp/2,trail:.57})
   EnemyMgr.list.push(boss)
   for(const [dex,x,y] of [[44,-242,-40],[58,-175,147],[54,-329,67],[51,phone?-272:-109,phone?205:-115]]) {

@@ -42,7 +42,7 @@ G.Caldera=(()=>{
     const depth=G.Chests.depthLevel(Math.hypot(p.x,p.y))
     const ring=G.Enemies.RINGS.findLastIndex(r=>depth>=r.from)
     for(let i=0;i<4;i++) s.weights[i]+=(Number(i===ring)-s.weights[i])*Math.min(1,dt*2.5)
-    if(ring!==s.ring || !ring || G.BossEncounter.locked(st)) {
+    if(ring!==s.ring || !ring) {
       s.ring=ring
       s.vents.length=0
       s.next=4

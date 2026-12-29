@@ -23,37 +23,6 @@ G.BossEncounter = (() => {
     })
     st.endlessClock={index,time,rate}
   }
-  function spawnStep(st,dt) {
-    const due=dueAt(st,st.boss)
-    if(st.time+1e-9>=due || locked(st)) {
-      st.lastBossTime=st.time
-    }
-    // Thin the crowd during late boss fights.
-    const pace=st.time+1e-9>=lastAt(st) ? .30 : .32
-    st.spawnPace=st.lastBossTime==null?1:G.U.lerp(pace,1,G.U.clamp((st.time-st.lastBossTime)/5,0,1))
-    if(st.encounter?.plan.openWorld) st.spawnPace=1
-    else if(st.spawnLocks?.size) st.spawnPace=0
-    else if(st.spawnResume!=null) {
-      const k=G.U.clamp((st.time-st.spawnResume)/5,0,1)
-      st.spawnPace=Math.min(st.spawnPace,k)
-      if(k===1) delete st.spawnResume
-    }
-    // nextFlank is an absolute game time. Postpone only its unelapsed
-    // portion, so a camp never accumulates a queue of missed spawns.
-    if(st.nextFlank>st.time-dt) st.nextFlank+=dt*(1-st.spawnPace)
-    return dt*st.spawnPace
-  }
-  function retreat(e,site,speed) {
-    if(site.encounter?.plan.openWorld) return speed
-    const dx=e.x-site.x,dy=e.y-site.y,d=Math.hypot(dx,dy)
-    if(d<site.r+70 && !e.boss && !e.rush) {
-      const push=e.speed*1.35/(d||1)
-      e.vx=(d?dx:1)*push
-      e.vy=dy*push
-      return 0
-    }
-    return speed
-  }
 
   // Coordinates relative to the locked target, along the aim and across it.
   // Each figure is one simultaneous strike, even where its strokes intersect.
@@ -276,5 +245,5 @@ G.BossEncounter = (() => {
       if(['briar','flood','fissure'].includes(f.effect)) p.chill=Math.max(p.chill,.15)
     }
   }
-  return {cadence,dueAt,lastAt,locked,retime,spawnStep,retreat,cast,terrain,figures,covers}
+  return {cadence,dueAt,lastAt,locked,retime,cast,terrain,figures,covers}
 })()

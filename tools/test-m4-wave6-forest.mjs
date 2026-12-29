@@ -436,9 +436,11 @@ for(const id of [197,198,199,200,203,205,206,208,211,212,213]) {
   assert(b.submerged && s.fields.length && e.bark && a.flank && s.marks.length)
   st.landing={x:p.x,y:p.y,r:110}
   step(dt)
-  assert(!b.intent && !b.submerged && !e.bark && !a.flank && !s.fields.length && !s.marks.length)
+  assert(b.intent && b.submerged && e.bark && a.flank && s.fields.length && s.marks.length)
   st.landing=null
   st.echo={at:st.time+1}
+  step(dt)
+  assert(s.marks.length)
   step(5)
   assert(!s.marks.length)
 }

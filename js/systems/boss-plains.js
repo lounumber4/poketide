@@ -1,6 +1,6 @@
 // Sunlit Plains. Only moving bodies, weapons and projectiles hit.
 ;(()=>{
-  const {register,pos,angle,at,dist,mix,fit,ordinary,wipe}=G.Encounters
+  const {register,pos,angle,at,dist,mix,fit,ordinary}=G.Encounters
   const pi=Math.PI,half=pi/2
   const line=(from,to,width)=>({from,to,width})
   const move=(b,q)=>Object.assign(b,pos(q))
@@ -210,11 +210,10 @@
     })
   }
   register('halo',{
-    wipe:true,pad:132,noRush:()=>true,
+    pad:132,noRush:()=>true,
     layout:d=>[at(d.anchor,-half,105)],
     enter(d) {
       d.sound('enter',true)
-      d.wiped=wipe()
     },
     a:d=>choir(d,false),
     b:d=>choir(d,true),

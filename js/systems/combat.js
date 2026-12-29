@@ -179,9 +179,6 @@ G.Combat = (() => {
     spell.t=m.cd
     if(!pl.anim.busy()) pl.anim.play('Attack')
   }
-  function clearHostile() {
-    for(let i=fields.length-1;i>=0;i--) if(!fields[i].m) fields.splice(i,1)
-  }
   function danger(x,y,r,dmg,origin) {
     const wind=G.Tactics.windup(.85)
     fields.push({x,y,r,dmg,origin,wind,life:wind,age:0})
@@ -370,6 +367,6 @@ G.Combat = (() => {
       c.restore()
     }
   }
-  return {tick,stepRush,drawRush,drawTrails,drawWeapon,drawDanger,drawHostileShots,clearHostile,danger,segment,activation,clear:()=>fields.length=0,
+  return {tick,stepRush,drawRush,drawTrails,drawWeapon,drawDanger,drawHostileShots,danger,segment,activation,clear:()=>fields.length=0,
     get fieldCount(){return fields.length}}
 })()

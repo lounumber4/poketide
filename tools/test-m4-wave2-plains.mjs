@@ -317,7 +317,7 @@ console.log('PASS 116–134 guard, links, flares, turns, outriders, breakable st
     assert.equal(p.hp<hp,i!==2)
     assert.equal(!!path.damaged,i!==2)
     st.landing={};M.fields(st,p,dt);st.landing=null
-    assert(!sky.paths.length)
+    assert(sky.paths.includes(path))
   }
 }
 {
@@ -338,4 +338,4 @@ console.log('PASS 116–134 guard, links, flares, turns, outriders, breakable st
   H.labels(c,p.x-450,p.y-285,900,570,st)
   assert(rects[1][0]>bear.y)
 }
-console.log('PASS atmosphere interpolation, sequenced damage, dodge, landing reset and raised Bear label')
+console.log('PASS atmosphere interpolation, sequenced damage, dodge, landing continuity and raised Bear label')

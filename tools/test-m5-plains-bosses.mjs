@@ -130,18 +130,18 @@ for(const id of [220,227,11]) {
     G.Hazards.zone(p,p.x,p.y,80,20,'w')
     foe=S.spawn(p.x+90,p.y,0,true);foe.elite=false
   })
-  assert(G.World.floor(wall.x,wall.y))
-  assert(!G.Hazards.zones.length && d.st.spawnLocks.has(d.id))
-  assert(!S.spawn(0,0,0)&&!S.minion(foe,0,0)&&!S.summon(foe,12,0,0))
-  if(id!==11) assert(foe.yielding&&E.dist(foe,d.p)>350)
+  assert(!G.World.floor(wall.x,wall.y))
+  assert(G.Hazards.zones.length && !d.st.spawnLocks?.size)
+  assert(S.spawn(0,0,0)&&S.minion(foe,0,0)&&S.summon(foe,12,0,0))
+  assert(!foe.yielding&&E.dist(foe,d.p)<100)
   land(d)
   frames(210)
-  assert(!G.Hazards.campTime&&!d.st.plains.paths.length&&!G.Hazards.zones.length)
+  assert(G.Hazards.campTime>0 && d.st.spawnPace===1)
   d.owner.die(null,true)
   assert(!G.World.floor(wall.x,wall.y))
   assert(S.spawn(0,0,0))
   G.Hazards.zone(d.p,d.p.x,d.p.y,80,20,'w')
-  assert.equal(G.Hazards.zones.length,1)
+  assert(G.Hazards.zones.length>=1)
 }
 for(const i of [-1,0,1]) {
   let ordinary,elite,other
@@ -149,7 +149,7 @@ for(const i of [-1,0,1]) {
     ordinary=S.spawn(p.x+170,p.y,0,true);ordinary.elite=false
     elite=S.spawn(p.x+125,p.y,0,true);elite.elite=true
     other=S.boss(G.getCreature(30),p.x+280,p.y,0)
-    other.freeze=10
+    ordinary.freeze=elite.freeze=other.freeze=10
     M.list.push(other)
     st.spawn=999
   })
@@ -157,13 +157,12 @@ for(const i of [-1,0,1]) {
   p.invuln=0;p.x+=76*i
   const hp=p.hp,score=st.runScore
   land(d)
-  assert(ordinary.dead&&!elite.dead&&!other.dead,JSON.stringify([i,d.wiped,ordinary.dead,ordinary.retired,ordinary.submerged,elite.dead,other.dead,ordinary.dex]))
-  assert.equal(d.wiped,1)
+  assert(!ordinary.dead&&!ordinary.yielding&&!elite.dead&&!other.dead)
   assert.equal(st.runScore,score)
   assert.equal(st.drops.length+p.kills+p.gold+st.hearts.length,0)
   close(p.hp,hp)
 }
-console.log('PASS courts | obstacles, hazards, spawn holds, restoration, uncredited wipe, elite & boss immunity, harmless arrival')
+console.log('PASS courts | obstacles, hazards, live minions, ordinary, elite & boss survival, harmless arrival')
 // Use real damage, no regeneration and no random dodges for penalty checks.
 function vulnerable(p) {
   p.invuln=p.S.dodge=p.S.regen=0
@@ -365,7 +364,7 @@ console.log('PASS Halo | real rays and halos, gaps between shots, both tempos')
   assert.equal(stage(first),'relocate')
   close(first.owner.hp,hp)
   g.surrender()
-  assert(!st.spawnLocks.size&&!st.encounter)
+  assert(!st.spawnLocks?.size&&!st.encounter)
 }
 console.log('PASS handoff | parking, resumption and surrender')
 
@@ -714,7 +713,7 @@ function scenes() {
     const w=c.canvas.width,h=c.canvas.height
     if([11,17,223].includes(d.dex)) {
       check(!s.call,'unexpected callout')
-      const words=/DODGE|BAIT|BANNER|LANCE|STAND|AISLE|SHARD|SWAP|PIN|PERCH|WATCH|HALO|CORRIDOR|EXIT THE|NEW POSITION/
+      const words=/DODGE(?!D!)|BAIT|BANNER|LANCE|STAND|AISLE|SHARD|SWAP|PIN|PERCH|WATCH|HALO|CORRIDOR|EXIT THE|NEW POSITION/
       check(!calls.some(o=>words.test(o.t)),'instruction text on canvas')
       const hud=document.querySelector('.boss-cue')
       if(hud&&d.owner&&!d.owner.exposed) check(!hud.textContent,'instruction in HUD')

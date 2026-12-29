@@ -110,7 +110,7 @@ function trials(G,render=false) {
   function phoenix(practice) {
     open(56,practice)
     const e=d.owner,scale=e.scale,hp=d.baseHp
-    check(e.maxHp===hp*.2 && d.bodies.length===1 && d.lock,'first bird')
+    check(e.maxHp===hp*.2 && d.bodies.length===1 && !d.lock,'first bird')
     step(42)
     check(!d.lunge && !d.stage.zones && !d.stage.marks,'no windup')
     draw()
@@ -169,7 +169,7 @@ function trials(G,render=false) {
   function mire(practice) {
     open(224,practice)
     const e=d.owner,weak=d.wall.find(o=>o.weak),normal=d.wall.find(o=>!o.weak)
-    check(d.lock && d.cage && !e.hurt(9999),'sealed')
+    check(!d.lock && d.cage && !e.hurt(9999),'sealed')
     step(54);const low=d.fill
     p.invuln=0
     const losses=[]
@@ -246,7 +246,7 @@ function trials(G,render=false) {
     until(()=>!d.meteors.includes(f))
     check(p.hp<p.maxHp,'meteor hit')
     p.invuln=999
-    until(()=>d.pass?.age>=0)
+    until(()=>d.pass && d.pass.age+frame>=0)
     draw()
     const before=p.hp=p.maxHp
     Object.assign(p,E.at(e,E.angle(e,d.pass.to),37))
@@ -302,17 +302,16 @@ for(const [id,index] of cases) {
   G.Game.tick(.3,[1,0])
   assert.equal(paused,d.remaining)
   G.Game.active=true
-  const open=id===225 || id===114
-  assert.equal(!!mob.yielding,!open)
+  assert(!mob.yielding && !st.spawnLocks?.size)
   const full=G.Spawner.boss(d.site.c,d.site.x,d.site.y,slot).maxHp
   while(st.landing) G.Game.tick(1/60,[0,0])
   assert.equal(d.owner.maxHp,id===56?full*.2:full)
-  assert.equal(d.lock,!open)
+  assert(!d.lock)
   const n=G.EnemyMgr.list.length
   st.spawn=0
   G.Game.tick(1/60,[0,0])
-  assert.equal(st.spawnPace,open?1:0)
-  assert.equal(G.EnemyMgr.list.length,n+Number(open))
+  assert.equal(st.spawnPace,1)
+  assert.equal(G.EnemyMgr.list.length,n+1)
   assert(!mob.dead)
   G.Game.surrender()
   assert(!st.encounter && !st.spawnLocks?.size && !mob.yielding)

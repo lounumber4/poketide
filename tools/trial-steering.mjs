@@ -2,7 +2,10 @@
 export function evade(G,p,st,axis) {
   // Dodge committed trajectories with ordinary movement input.
   const duel=st.encounter
-  if(duel) {
+  // In a live run, dodge nearby creatures even during a boss attack.
+  const radius=duel && p.signature.kind==='sword'?96:90
+  const crowd=G.EnemyMgr.queryCircle(p.x,p.y,radius).filter(e=>!e.boss)
+  if(duel && (st.arena || !crowd.length)) {
     const {at,angle,dist,mix,closest}=G.Encounters
     const s=duel.stage.name
     const toward=(q,r=9)=>dist(p,q)<=r?[0,0]:G.U.norm(q.x-p.x,q.y-p.y)
@@ -12,8 +15,8 @@ export function evade(G,p,st,axis) {
       if(duel.dex===56) {
         const ring=duel.storms.find(f=>f.gap!=null)
         if(ring && dist(p,ring)<ring.r+20) return toward(at(ring,ring.gap,ring.r+38))
-        if(duel.phase===2 && !duel.bodies[1].ash && st.arena) {
-          const center={x:-126,y:0}
+        if(duel.phase===2 && !duel.bodies[1].ash) {
+          const center=st.arena?{x:-126,y:0}:at(duel.anchor,Math.PI,126)
           const a=angle(center,p)
           let best=Infinity,goal
           for(let i=0;i<24;i++) {
@@ -30,8 +33,6 @@ export function evade(G,p,st,axis) {
           const a=angle(o,duel.lunge.to)+Math.PI/2
           return toward(at(p,a,Math.cos(angle(o,p)-a)>0?70:-70))
         }
-        if(duel.phase===2 && !duel.bodies[1].ash)
-          return toward(at(duel.bodies[1],st.time*2.1,85))
         return toward(o,85)
       }
       if(duel.dex===225) return toward(o,26)
@@ -186,15 +187,11 @@ export function evade(G,p,st,axis) {
     if(s==='ranks'||s==='ribbons') return toward(mix(duel.center.from,duel.center.to,.5))
     if(s==='swoop'||s==='dive') return toward(at(duel.cross,0,duel.cross.x>duel.anchor.x?-116:116))
     if(s==='eye'||s==='gust') return toward(duel.eye)
-    // In open fights the horde keeps moving even when the boss is exposed.
-    // Fall through to normal crowd avoidance until the approach clears.
-    const crowded=!duel.lock && s==='exposed' && G.EnemyMgr.queryCircle(p.x,p.y,96).some(e=>!e.boss)
-    if(duel.owner&&!crowded) return toward(closest(duel.owner,p.x,p.y),55)
+    if(duel.owner) return toward(closest(duel.owner,p.x,p.y),55)
   }
   // Steer using visible bodies and telegraphs. Stay within weapon range,
   // favour the existing orbit, and give an imminent landing priority.
   const boss=G.EnemyMgr.list.find(e=>e.boss&&!e.dead)
-  const crowd=G.EnemyMgr.queryCircle(p.x,p.y,90).filter(e=>!e.boss)
   if(!boss && !st.landing && !crowd.length) return axis
   const speed=p.creature.spd*p.S.spd*1.68
   const range={scythe:108,breath:154,sword:120,channel:boss?.exposed?125:215,longbow:245}[p.signature.kind]

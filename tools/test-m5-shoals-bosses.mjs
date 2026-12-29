@@ -42,7 +42,7 @@ function enter(id,practice=true,setup=()=>{}) {
     const {p,st}=start(1,2,0,0)
     const slot=G.Enemies.enemies.tides.bosses.findIndex(pool=>pool.includes(id))
     assert(slot>=0)
-    Object.assign(st,{time:G.BossEncounter.dueAt(st,slot)-dt,boss:slot,spawn:999,nextFormation:999})
+    Object.assign(st,{time:G.BossEncounter.dueAt(st,slot)-dt,boss:slot,spawn:999,nextFormation:999,nextHunt:999})
     p.signature.t=500
     setup(p,st)
     const draw=S.drawBoss
@@ -54,7 +54,8 @@ function enter(id,practice=true,setup=()=>{}) {
   p.S.dodge=p.S.regen=0
   const d=st.encounter
   assert(d&&st.landing.encounterId===d.id&&d.dex===id)
-  assert(st.spawnLocks.has(d.id)&&d.lock&&!d.plan.wipe)
+  assert(!st.spawnLocks?.size && !d.lock)
+  assert.equal(!!d.plan.clearNearby,false)
   return d
 }
 function land(d) {
@@ -95,8 +96,8 @@ for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
       st.shoals.next=0
     })
     const {p,st}=d
-    assert(!G.Hazards.zones.length&&!S.spawn(0,0,0))
-    if(foe) assert(foe.yielding&&E.dist(foe,p)>404&&G.World.floor(wall.x,wall.y))
+    assert.equal(G.Hazards.zones.length,practice?0:1)
+    if(foe) assert(!foe.yielding&&E.dist(foe,p)<120&&!G.World.floor(wall.x,wall.y))
     const remaining=d.remaining
     g.active=false;frames(10);close(d.remaining,remaining);g.active=true
     land(d)
@@ -115,12 +116,12 @@ for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
     if(id===30) close(d.remaining,.8)
     if(id===24) close(d.remaining,1)
     if(id===219) close(d.remaining,.6)
-    assert(!st.shoals.lanes.length&&!G.Hazards.zones.length&&!G.Hazards.campTime)
-    assert.equal(st.spawnLocks.size,1)
+    assert(!st.spawnLocks?.size && st.spawnPace===1)
+    if(practice) assert(!G.Hazards.zones.length && !G.Hazards.campTime)
     const e=d.owner,f=d.bodies.at(-1)
     e.hp=1;e.pressure=0
     f.hurt(200);f.hurt(200)
-    assert(d.ended&&!st.encounter&&!d.cage&&!st.spawnLocks.size&&!d.stage)
+    assert(d.ended&&!st.encounter&&!d.cage&&!st.spawnLocks?.size&&!d.stage)
     if(practice) {
       assert.equal(st.arena.result,'win')
       assert.equal(st.arena.streak,1)
@@ -136,13 +137,13 @@ for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
       assert.equal(p.heldBossItem,G.BossItems.items[id])
       assert(S.spawn(0,0,0))
       G.Hazards.zone(p,p.x,p.y,55,12,'u')
-      assert.equal(G.Hazards.zones.length,1)
+      assert(G.Hazards.zones.length>=1)
       frames(165)
       assert.equal(st.bossChests,1)
     }
   }
 }
-console.log('PASS Shoals | 5 scheduled runs and 5 practice rematches, clear courts, timing, resets and single rewards')
+console.log('PASS Shoals | 5 scheduled runs and 5 practice rematches, live terrain, timing, resets and single rewards')
 
 // Let the first attack land without defenses. Overlapping rays, touching
 // blades and a sweeping wave must not charge for the same strike twice.
@@ -165,15 +166,15 @@ for(const [id] of specs) {
   const hp=d.owner.hp
   st.landing=G.BossCombat.warn(G.getCreature(219),1,p,st.time)
   const twins=st.encounter
-  assert(d.parked&&!d.stage&&st.spawnLocks.has(twins.id))
+  assert(d.parked&&!d.stage&&!st.spawnLocks?.size)
   until(twins,'exchange')
   twins.bodies[1].die(null,true)
   step()
-  assert(st.encounter===d&&stage(d)==='relocate'&&st.spawnLocks.has(d.id))
+  assert(st.encounter===d&&stage(d)==='relocate'&&!st.spawnLocks?.size)
   close(d.owner.hp,hp)
   until(d,'arcane')
   g.surrender()
-  assert(!st.encounter&&!st.spawnLocks.size)
+  assert(!st.encounter&&!st.spawnLocks?.size)
 }
 console.log('PASS punishment and handoff | five bounded strikes, no duplicate payment, parked sweep resumes cleanly')
 
@@ -295,17 +296,17 @@ console.log('PASS punishment and handoff | five bounded strikes, no duplicate pa
 }
 for(const orbit of [false,true]) {
   const d=enter(24,false,p=>{
-    for(let i=1;i<=8;i++) P.spawn({x:p.x+i*10,y:p.y,friendly:false,life:10})
+    for(let i=1;i<=8;i++) P.spawn({x:p.x+100+i*10,y:p.y,friendly:false,life:10})
   })
   land(d)
-  assert(!P.all().some(q=>!q.friendly))
+  assert.equal(P.all().filter(q=>!q.friendly).length,8)
   if(orbit) for(let i=0;i<8;i++) P.spawnOrb({owner:d.p,oa:i*Math.PI/4,ospeed:2,orad:86,r:9,
     m:{dmg:.1,kind:'orbit',type:'u',knock:0}})
   until(d,'arcane')
   const home=E.pos(d.owner),l=structuredClone(d.sweep)
   d.p.signature.t=1
   frames(22,[0,1])
-  assert(!d.patch&&!d.truce&&!d.history&&d.p.signature.t<.7)
+  assert(!d.patch&&!d.truce&&!d.history&&d.p.signature.t<=1-22*dt*.64+1e-8)
   d.p.signature.t=500
   until(d,'sweep')
   assert.deepEqual(d.sweep,l)
@@ -318,7 +319,7 @@ for(const orbit of [false,true]) {
   assert(d.lanes.every(l=>l.head&&E.dist(l.head,l.from)>0))
   until(d,'exposed')
   close(E.dist(home,d.owner),0)
-  close(d.p.hp,d.p.maxHp)
+  close(d.paid,0) // Isolate the sweep from normal water damage.
   until(d,'recover');shift(d)
   d.p.invuln=500
   until(d,'volley')
@@ -342,7 +343,7 @@ for(const practice of [true,false]) {
   assert(E.dist(home,d.owner)>8&&E.dist(target,d.owner)<E.dist(home,target))
   put(p,target);p.invuln=0
   until(d,'gap')
-  assert(p.hp<p.maxHp && !p.drowning)
+  assert(p.hp<p.maxHp && (!practice || !p.drowning))
 }
 for(const sign of [-1,1]) {
   const d=enter(226),p=d.p
@@ -417,10 +418,7 @@ function scenes() {
     check(bars.length===1,'owner meter')
     const life=parseFloat(bars[0].style.getPropertyValue('--life'))
     if(d.owner) check(Math.abs(life-100*d.owner.hp/d.owner.maxHp)<.001,'owner HP')
-    if(!d.st.arena&&d.owner&&['squall','gust','surge','volley','wave'].includes(s)) {
-      const top=(d.owner.y-d.owner.bodyH-12-d.p.y-d.st.panY+h/2)*innerHeight/h
-      check(top>=bars[0].getBoundingClientRect().bottom,'boss hidden behind HUD')
-    }
+    if(!d.st.arena) check(!d.st.panX&&!d.st.panY,'unexpected camera pan')
     if(s==='wave') check(Math.abs(d.gapX-d.anchor.x)+42<=174&&!d.flood,'open wave')
     if(s==='spark') check(d.bolt.head,'flying spark')
     if(s==='surge'||s==='volley') check(d.lanes.every(l=>l.head),'flying shards')
@@ -475,7 +473,7 @@ function scenes() {
     check(!A.playBossSfx(d.dex,'a',{owner:d.id,generation:-1,run:d.st}),'stale SFX')
     d.owner.die(null,true)
     g.draw()
-    check(!g.st.encounter&&!g.st.spawnLocks.size,'release')
+    check(!g.st.encounter&&!g.st.spawnLocks?.size,'release')
     return true
   }
   return {open,seek,finish}

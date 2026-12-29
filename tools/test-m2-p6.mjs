@@ -294,7 +294,6 @@ function fixture() {
       boss.update(e,p,.44)
       e.anim.update(.18)
       p.x-=phone?95:119;p.y+=phone?-124:61
-      G.BossEffects.track(st,p,.44)
       st.boss=3
       st.bankedXp=115
       foe(44,-236,-43)

@@ -20,18 +20,7 @@ G.Hazards = (() => {
     ambient=6.2
     nextDodge=0
   }
-  function clearCourt(d) {
-    for(const list of [zones,aftermath]) for(let i=list.length-1;i>=0;i--) {
-      const z=list[i]
-      if(G.U.dist(z.x,z.y,d.anchor.x,d.anchor.y)<=d.radius+z.r) list.splice(i,1)
-    }
-    if(d.p.snag) release(d.p)
-    d.p.sandTime=0
-    resetAnchor(d.p)
-  }
   function zone(pl,x,y,r,dmg,key,wind=1.3,types,sourceName) {
-    const d=G.Game.st.encounter
-    if(d && !d.plan.openWorld && G.U.dist(x,y,d.anchor.x,d.anchor.y)<=d.radius+r) return
     zones.push({x,y,r,dmg,key,wind,types,sourceName,age:0,theme:themes[key]||hostile,planeHazard:!!key,
       entered:G.U.dist2(x,y,pl.x,pl.y)<=r*r})
     G.Audio.warning()
@@ -49,7 +38,7 @@ G.Hazards = (() => {
     }
     G.FX.shake(1.4,dx,dy)
     if(!hit || !pl.hurt(dmg,null,z)) return
-    if(theme.snag && !pl.snag && pl.snagImmune<=1e-9 && !G.Game.st.landing)
+    if(theme.snag && !pl.snag && pl.snagImmune<=1e-9)
       pl.snag={zone:z,left:theme.snag}
     switch(key) {
       case 'u': pl.chill=Math.max(pl.chill,1.1); break
@@ -81,15 +70,15 @@ G.Hazards = (() => {
   }
   function escapeNeeded(pl) {
     // Give back steering before the player reaches another warning, even
-    // if a zoner cast it after our last update. Boss warnings take priority.
-    return G.Game.st.landing || zones.some(z=>G.U.dist2(z.x,z.y,pl.x,pl.y)<=(z.r+pl.r+40)**2)
+    // if a zoner cast it after our last update.
+    return zones.some(z=>G.U.dist2(z.x,z.y,pl.x,pl.y)<=(z.r+pl.r+40)**2)
   }
   // The pull is a local velocity, never added to persistent knockback.
   function movement(pl,dt) {
     pl.snagImmune=Math.max(0,pl.snagImmune-dt)
     if(pl.snag && escapeNeeded(pl)) release(pl)
     const z=pl.snag?.zone || sandAt(pl)
-    if(!z || G.Game.st.landing || G.Wilderness.guards(z)) return
+    if(!z || G.Wilderness.guards(z)) return
     if(pl.snag) {
       pl.snag.left-=dt
       if(pl.snag.left<=1e-9) release(pl)
@@ -130,7 +119,6 @@ G.Hazards = (() => {
       G.FX.sparks(pl.x,pl.y,'#9fffe1',6,110)
     }
     // Monster casts use the same warning renderer as environmental zones.
-    if(st.encounter) {resetAnchor(pl);return}
     if(pl.dead || st.arena) return
     if(G.U.dist2(pl.x,pl.y,anchor.x,anchor.y)>56**2) resetAnchor(pl)
     else campTime+=dt
@@ -185,5 +173,5 @@ G.Hazards = (() => {
     for(const z of aftermath) if(z.key==='w') G.HazardArt.rim(c,z)
     for(const z of zones) if(!z.planeHazard) G.HazardArt.rim(c,z)
   }
-  return {clear,clearCourt,update,zone,ground,draw,lane,movement,themes,zones,aftermath,get campTime(){return campTime}}
+  return {clear,update,zone,ground,draw,lane,movement,themes,zones,aftermath,get campTime(){return campTime}}
 })()

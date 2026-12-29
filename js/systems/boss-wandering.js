@@ -1,4 +1,4 @@
-// The five visitors use the same leased floor on every plane. All props,
+// The five visitors enter the current plane. All props,
 // displacements and pending strikes live on the foreground encounter.
 ;(()=>{
   const E=G.Encounters,{at,angle,dist,mix,pos}=E
@@ -7,8 +7,8 @@
   const impact=d=>d.sound(d.cue||'enter',true)
   const radius=(d,r)=>Math.min(r,(d.st.arena?.bounds.y??Infinity)-12)
   function register(name,plan) {
-    E.register(name,{art:G.WanderingArt,framing:{height:936,offset:68},wordless:true,
-      holdOnWarning:true,pad:186,noRush:()=>true,restore:plan.enter,...plan})
+    E.register(name,{art:G.WanderingArt,wordless:true,
+      pad:186,noRush:()=>true,restore:plan.enter,...plan})
   }
   function drift(p,a,n) {
     if(!G.BossItems.is(p,'keel')) G.World.move(p,n*Math.cos(a),n*Math.sin(a))
@@ -185,8 +185,8 @@
     })
   }
   register('between-suns',{
-    wipe:true,layout:d=>[at(d.anchor,up,70)],preview:moons,
-    enter(d) {resetSky(d);E.wipe();impact(d)},
+    layout:d=>[at(d.anchor,up,70)],preview:moons,
+    enter(d) {resetSky(d);impact(d)},
     restore:resetSky,transform:resetSky,dispose:moons,
     tick(d) {
       if(d.stage.name!=='relocate'&&!d.owner.exposed)

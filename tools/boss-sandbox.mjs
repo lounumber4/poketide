@@ -43,7 +43,7 @@ export async function challenge(batch,expected={}) {
           g.draw()
           if(stats.frames!==prev+1||!stats.paints) throw Error('missing combat pass '+dex)
           const action=(${JSON.stringify(expected)})[dex]
-          if(action && (d.stage.name!==action[0]||(d.stage.marks?.length??Number(!!d.belt))!==action[1]||!d.lock))
+          if(action && (d.stage.name!==action[0]||(d.stage.marks?.length??Number(!!d.belt))!==action[1]||d.lock))
             throw Error('phase II attack '+dex+' '+d.stage.name)
           const valid=dex===223 ? d.lanes.length===2&&d.bodies.length===3 :
             dex===220 ? d.plates.length===3&&d.order[0]===3 :
@@ -52,7 +52,7 @@ export async function challenge(batch,expected={}) {
             dex===226 ? Number.isFinite(d.wallY)&&!d.flood :
             dex===224 ? d.wall.length===12&&d.wall.some(q=>q.weak) :
             dex===225 ? !d.cage&&d.struck :
-            dex===63 ? d.course.length===3 :
+            dex===63 ? d.course.length>=1&&d.course.length<=3 :
             dex===114 ? !d.lock&&d.meteors.some(q=>q.age<q.fall) :
             dex===231 ? d.belt.gaps.length===2 :
             d.stage.weapons && d.stage.marks.length

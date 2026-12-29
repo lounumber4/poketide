@@ -78,10 +78,6 @@ G.BossCombat = (() => {
   }
   function land(site,e,pl) {
     if(site.encounter) return site.encounter.enter(e)
-    // Environmental kills play the normal death animation without player
-    // rewards or on-kill blasts. Other bosses are immune, even in overlaps.
-    for(const foe of G.EnemyMgr.list)
-      if(!foe.dead && !foe.boss && dist(foe,site)<=site.r) foe.die('#ffae52',false)
     if(dist(pl,site)<=site.r) pl.hurt(pl.maxHp*.6,null,site)
     e.contactAt=.9
     e.crater=point(site)
@@ -110,7 +106,6 @@ G.BossCombat = (() => {
     return dealt*(e.exposed?1.5:1)
   }
   function enter(e) {
-    G.FX.shake(6,e.x-G.Game.player.x,e.y-G.Game.player.y)
     G.Audio.bossEntrance(e.slot===4)
   }
   function shift(e,pl) {
@@ -132,7 +127,6 @@ G.BossCombat = (() => {
     e.dash=null
     e.lock=0
     e.marching=e.dex===63
-    G.FX.shake(7,e.x-pl.x,e.y-pl.y)
     G.Audio.bossPhase()
     if(e.exposed) {
       e.lock=e.cool=e.recovery
@@ -169,7 +163,6 @@ G.BossCombat = (() => {
       if(i%3===0) G.FX.sheet(p.x,p.y-38,'s3-boss-firework')
     }
     G.FX.sparks(e.x,e.y,e.accent,16,144)
-    G.FX.shake(7,e.x-G.Game.player.x,e.y-G.Game.player.y)
     if(e.encounter?.parked || st.encounter) G.Audio.rite(e.dex,'fall')
     else G.Audio.bossDefeat(e.slot===4)
   }

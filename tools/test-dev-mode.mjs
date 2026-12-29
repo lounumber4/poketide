@@ -136,21 +136,19 @@ function simulation(tuned) {
   eq(st.boss,0,'before warning')
   st.time=due
   spawn.update(.01,p,st)
-  eq(st.spawnPace,.32,'horde slowdown')
+  eq(st.spawnPace,1,'normal horde pace')
   const warning=G.EncounterProfiles[st.landing.dex]?.warning??3
   eq(st.landing.at,due+warning,'first warning')
   set({bossRate:4})
   eq(st.landing.at,due+warning,'landing unchanged')
   eq(enc.dueAt(st,1),tuned?102.975:194.6,'next interval')
-  // End the random opening duel before jumping to the final wave. A live
-  // duel suppresses the horde completely, even after retiming the schedule.
-  enc.spawnStep(st,.01)
-  eq(st.spawnPace,st.landing.encounter?.lock?0:.32,'opening warning pace')
+  spawn.update(.01,p,st)
+  eq(st.spawnPace,1,'opening warning pace')
   G.Encounters.reset(st)
   st.landing=null
   st.time=enc.lastAt(st)
-  enc.spawnStep(st,.01)
-  eq(st.spawnPace,.30,'final slowdown')
+  spawn.update(.01,p,st)
+  eq(st.spawnPace,1,'normal final pace')
   reset()
   game.active=false
 }

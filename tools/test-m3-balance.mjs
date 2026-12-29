@@ -457,6 +457,7 @@ for(const [i,slot] of slots.entries()){
   st.time=slot.at
   st.boss=i
   st.spawn=10
+  st.nextFormation=Infinity // Isolate the reward and lethal projectile from marching enemies.
   p.moves=[]
   game.tick(1/60,[0,0])
   frames(180,(_,dt)=>game.tick(dt,[1,0]))
@@ -564,7 +565,7 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   G.EnemyMgr.list.push(elite)
   elite.shield=2
   G.BossCombat.land({x:d,y:0,r:150},boss,p)
-  assert(elite.dead && elite.hp===0 && p.kills===1 && st.drops.length===1)
+  assert(!elite.dead && elite.hp===elite.maxHp && p.kills===1 && st.drops.length===1)
   close(p.gold+p.earned,normal.goldDrop*p.S.gold/1.5)
 }
 {

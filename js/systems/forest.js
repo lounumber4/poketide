@@ -122,9 +122,9 @@ G.Forest=(()=>{
     e.bark={a:f.a,left:f.life,arc:f.arc,cap:f.cap,fraction:f.fraction,pods}
   }
   function reflect(e,dealt,dx,dy,move) {
-    const b=e.bark,p=G.Game.player,st=G.Game.st
+    const b=e.bark,p=G.Game.player
     const from=move.from??(dx||dy?Math.atan2(-dy,-dx):angle(e,p))
-    if(st.landing || st.echo || b.cool>0 || Math.cos(from-b.a)<Math.cos(Math.min(tau,b.arc)/2)) return
+    if(b.cool>0 || Math.cos(from-b.a)<Math.cos(Math.min(tau,b.arc)/2)) return
     const dmg=G.EnemyMechanics.hooks.reflect(b,dealt,true)
     // No source contact multiplier, bump or recursive thorns on a return.
     if(p.hurt(dmg,null,e)) {
@@ -245,20 +245,9 @@ G.Forest=(()=>{
     for(const o of list()) if(o.flank?.owner===e) o.flank=null
   }
   function tick(st,p,dt) {
-    const s=state(st),clear=st.landing||st.echo||st.encounter
+    const s=state(st)
     G.Grove.tick(s,st,p,dt)
-    if(clear) {
-      s.fields.length=0
-      p.snag=null
-      if(p.chill<=.25) p.chill=0
-    }
     for(const e of list()) {
-      if(clear) {
-        e.flank=e.bark=null
-        e.openBark=0
-        if(e.intent?.woodland) {e.submerged=false;e.intent=null;e.turn=0}
-        continue
-      }
       const b=e.bark,step=e.flank
       if(b) {
         b.cool=Math.max(0,(b.cool||0)-dt)

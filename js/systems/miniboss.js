@@ -3,10 +3,6 @@
 G.MiniBoss=(()=>{
   const cap=depth=>depth>=G.Realm.threshold?3:depth>=7?2:depth>=3?1:0
   const live=e=>e.miniBoss&&!e.dead
-  function blocked(st) {
-    return G.BossEncounter.locked(st) || G.BossEncounter.dueAt(st,st.boss)-st.time<=10 ||
-      st.time-(st.lastBossTime??-Infinity)<6
-  }
   function spawn(c,x,y,tier,depth) {
     const st=G.Game.st,wave=G.Spawner.wave(tier,st.time)
     const e=G.Spawner.foe(c,x,y,wave,true)
@@ -38,7 +34,7 @@ G.MiniBoss=(()=>{
       if(st.forest) G.Forest.dismiss(st.forest,e)
       list.splice(list.indexOf(e),1)
     }
-    if(!limit || active.length>=limit || st.time+1e-9<(st.nextHunt??32) || blocked(st)) return
+    if(!limit || active.length>=limit || st.time+1e-9<(st.nextHunt??32)) return
     const pool=G.Enemies.enemies[st.plane.id].hunters.map(G.getCreature).filter(c=>depth>=c.minDepth)
     if(!pool.length || list.length>=120) return
     const {w,h}=G.Game.viewport(),sign=Math.random()<.5?-1:1
@@ -145,5 +141,5 @@ G.MiniBoss=(()=>{
       c.restore()
     }
   }
-  return {cap,blocked,spawn,update,reward,ring,labels}
+  return {cap,spawn,update,reward,ring,labels}
 })()

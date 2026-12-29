@@ -26,11 +26,6 @@ G.Formations=(()=>{
     return {id,name:names[id],x:p.x,y:p.y,entries,left:1.4}
   }
   function update(dt,p,st,tier) {
-    if(G.BossEncounter.locked(st) || G.BossEncounter.dueAt(st,st.boss)-st.time<6) {
-      st.formation=null
-      st.nextFormation=Math.max(st.nextFormation,st.time+12)
-      return
-    }
     if(!st.formation && st.time>=st.nextFormation) {
       const id=st.plane.id
       if(id==='tides' && Math.cos(st.time*Math.PI/12)<0) return

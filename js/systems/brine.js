@@ -145,11 +145,6 @@ G.Brine=(()=>{
     }
     return f.progress===1
   }
-  function clear(p) {
-    const shots=G.Projectiles.all()
-    for(let i=shots.length-1;i>=0;i--) if(shots[i].brine) shots.splice(i,1)
-    if(p.armorBreak) p.stripArmor(0)
-  }
   function mirror(c,b) {
     c.save();c.translate(b.x,b.y)
     c.beginPath();c.moveTo(0,-14);c.lineTo(9,0);c.lineTo(0,14);c.lineTo(-9,0);c.closePath()
@@ -244,5 +239,5 @@ G.Brine=(()=>{
     }
     for(const s of G.Projectiles.all()) if(s.brine && !s.bounced) mirror(c,s.bank)
   }
-  return {plan,begin,leap,coversWall:(f,p)=>covers(front(f),p),release,advance,sweep,hit,shot,clear,draw,warning}
+  return {plan,begin,leap,coversWall:(f,p)=>covers(front(f),p),release,advance,sweep,hit,shot,draw,warning}
 })()

@@ -19,7 +19,7 @@ G.Tactics=(()=>{
       case 'Molten': {
         const snare=e.affix==='Rooted'
         e.pulse=snare?4.6:.48
-        if(fields.length>=7 || G.Game.st.landing) break
+        if(fields.length>=7) break
         const at=snare?p:e
         const wind=windup(snare?.94:.48)
         fields.push({x:at.x,y:at.y,types:e.types,sourceName:e.c.name,snare,r:snare?58:22,age:0,wind,
@@ -29,7 +29,6 @@ G.Tactics=(()=>{
     }
   }
   function fields(dt,pl,st) {
-    if(st.landing) st.enemyFields.length=0
     for(let i=st.enemyFields.length-1;i>=0;i--) {
       const f=st.enemyFields[i]
       f.age+=dt
