@@ -81,12 +81,15 @@ export function evade(G,p,st,axis) {
       const a=duel.belt.gaps.slice().sort((a,b)=>Math.cos(angle(duel.anchor,p)-b)-Math.cos(angle(duel.anchor,p)-a))[0]
       return toward(at(duel.anchor,a,dist(duel.anchor,p)<52?0:116),3)
     }
-    if(duel.dex===69) {
-      const lead=duel.bodies[duel.leader]
-      if(lead&&['ready','split','recover','flush','claim','pursuit','gap','alpha','plunge'].includes(s)) {
-        const q=duel.points[duel.leader]
-        return toward(at(q,angle(duel.anchor,q)+Math.PI/2,86))
+    if(duel.dex===69&&duel.owner) {
+      const o=duel.owner
+      if(duel.aim!=null) {
+        const a=duel.aim+Math.PI/2
+        const sign=Math.cos(angle(o,p)-a)>0?1:-1
+        const side=[1,-1].map(i=>at(o,a,sign*i*86))
+        return toward(side.find(q=>G.World.floor(q.x,q.y))??side[0])
       }
+      return toward(o,78)
     }
     if(duel.dex===229&&s==='enter')
       return toward(at(duel.anchor,angle(duel.stride.from,duel.stride.to)+Math.PI/2,78))

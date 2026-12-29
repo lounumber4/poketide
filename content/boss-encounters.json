@@ -1368,13 +1368,13 @@
     "dex": 69,
     "plan": "first-hunt",
     "tags": [
-      "multi-body"
+      "roaming"
     ],
-    "bodyCount": 3,
+    "bodyCount": 1,
     "warning": 1.5,
     "gaps": [
-      0.3,
-      0.52
+      0.85,
+      1.05
     ],
     "exposed": 1.65,
     "musicProfile": {
@@ -1433,18 +1433,18 @@
     },
     "sfxProfile": {
       "enter": {
-        "action": "Call of Three",
+        "action": "Ghost Pack",
         "label": "pack",
         "recipe": "tri 134>286/440 + @110 saw 180>265/310"
       },
       "a": {
-        "action": "Flush",
-        "label": "flush",
+        "action": "Hunting Pounce",
+        "label": "pounce",
         "recipe": "N1250/305 + sin 236>92/250"
       },
       "b": {
-        "action": "Claim",
-        "label": "claim",
+        "action": "Bite",
+        "label": "bite",
         "recipe": "saw 310>64/225 + N620/172"
       },
       "phase2": {

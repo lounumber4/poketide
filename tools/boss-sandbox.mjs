@@ -35,7 +35,7 @@ export async function challenge(batch,expected={}) {
           // Encounter plans use the canvas instead of a HUD caption.
           // Running east through the landing can force a formation reset.
           const first=({227:'gales',220:'keys',223:'ranks',216:'cleave',219:'lunge',226:'breaker',215:'pall',224:'cauldron',
-            225:'whirl',217:'cross',229:'bracket',230:'hammer',69:'flush',218:'bloom',
+            225:'whirl',217:'cross',229:'bracket',230:'hammer',69:'pounce',218:'bloom',
             10:'bite',63:'trample',222:'rake',228:'skewer',221:'thunder',113:'rail',
             114:'hailfire',231:'belt'})[dex]
           if(first) for(let j=0;j<240 && d.stage.name!==first;j++) g.frameStep(1/60,[0,0])
@@ -52,6 +52,7 @@ export async function challenge(batch,expected={}) {
             dex===226 ? Number.isFinite(d.wallY)&&!d.flood :
             dex===224 ? d.wall.length===12&&d.wall.some(q=>q.weak) :
             dex===225 ? !d.cage&&d.struck :
+            dex===69 ? d.wolves.length===3&&d.bodies.length===1&&Number.isFinite(d.aim) :
             dex===63 ? d.course.length>=1&&d.course.length<=3 :
             dex===114 ? !d.lock&&d.meteors.some(q=>q.age<q.fall) :
             dex===231 ? d.belt.gaps.length===2 :

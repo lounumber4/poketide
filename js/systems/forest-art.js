@@ -56,7 +56,28 @@ G.ForestArt=(()=>{
   function block(c,x,y,w,h,col,rim) {
     c.beginPath();c.roundRect(x,y,w,h,4);fill(c,col,rim)
   }
+  function spirit(c,w) {
+    const f=w.dart,coil=f?.age<0?1+f.age/f.wind:0
+    const running=f?.age>=0
+    const pose={sx:1+.19*coil,sy:1-.38*coil,lean:0,recoil:0}
+    if(f) pose.sample=running?.76:.4*coil
+    c.save()
+    c.filter='grayscale(1) brightness(1.75) sepia(1) hue-rotate(150deg) saturate(2.5) drop-shadow(0px 0px 3px #8cecff)'
+    if(running&&!still()) for(const t of [.08,.04]) {
+      const q=at(w,f.aim,-f.speed*Math.min(t,f.age))
+      w.anim.draw(c,q.x,q.y,{pose,alpha:t===.08?.16:.34})
+    }
+    w.anim.draw(c,w.x,w.y,{pose,alpha:f?.97:.79})
+    c.restore()
+  }
   function front(c,d,s) {
+    if(d.dex===69) {
+      for(const w of d.wolves||[]) spirit(c,w)
+      if(s==='snap') {
+        const q=at(d.owner,d.aim,52*Math.sin(d.k*pi))
+        G.VFX.draw(c,'jaws','hostile',q.x,q.y-24,{scale:1.7,frame:d.k>.45?1:0})
+      }
+    }
     if(d.cage) fence(c,d.anchor,d.cage,d.dex===222)
     if(d.dex!==63) return
     if(s==='columns') for(const l of d.columns)
@@ -78,13 +99,9 @@ G.ForestArt=(()=>{
     if(open) c.rotate(.48)
     switch(d.dex) {
       case 69:
-        for(let j=-1;j<=1;j++)
-          frond(c,{x:-h*.21,y:0},pi+j*.54-(wind?k*.4:0),h*.4,open?mint:leaf)
-        if(b===d.bodies[d.leader]) {
-          c.translate(0,-h*.5-10+(s==='flush'?-8*k:0))
-          path(c,[{x:-14,y:3},{x:-20,y:-15},{x:-7,y:-8},{x:0,y:-21},{x:7,y:-8},{x:20,y:-15},{x:14,y:3}])
-          c.closePath();fill(c,col,white,2)
-        }
+        c.translate(0,-h*.4-6+(wind?h*(s==='bite'?-.12:.26)*k:0))
+        path(c,[{x:-14,y:3},{x:-20,y:-15},{x:-7,y:-8},{x:0,y:-21},{x:7,y:-8},{x:20,y:-15},{x:14,y:3}])
+        c.closePath();fill(c,col,white,2)
         break
       case 218:
         for(const i of sides) {

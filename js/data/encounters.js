@@ -915,13 +915,13 @@ G.EncounterProfiles = {
     "dex": 69,
     "plan": "first-hunt",
     "tags": [
-      "multi-body"
+      "roaming"
     ],
-    "bodyCount": 3,
+    "bodyCount": 1,
     "warning": 1.5,
     "gaps": [
-      0.3,
-      0.52
+      0.85,
+      1.05
     ],
     "exposed": 1.65,
     "musicProfile": {
@@ -980,18 +980,18 @@ G.EncounterProfiles = {
     },
     "sfxProfile": {
       "enter": {
-        "action": G.L('text.2c1649c063'),
+        "action": G.L('text.62b4e421d7'),
         "label": G.L('text.6acd621280'),
         "recipe": "tri 134>286/440 + @110 saw 180>265/310"
       },
       "a": {
-        "action": G.L('text.7c936d7c5a'),
-        "label": G.L('text.e4706359fc'),
+        "action": G.L('text.8e5838a385'),
+        "label": G.L('text.513288551a'),
         "recipe": "N1250/305 + sin 236>92/250"
       },
       "b": {
-        "action": G.L('text.dc4e08a408'),
-        "label": G.L('text.013872e31d'),
+        "action": G.L('text.2a0bbdfdfd'),
+        "label": G.L('text.6a20d919ef'),
         "recipe": "saw 310>64/225 + N620/172"
       },
       "phase2": {

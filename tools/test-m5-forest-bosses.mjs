@@ -6,7 +6,7 @@ import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
 const specs=[
-  [69,144,'E Dorian',8,2,'flush','claim','alpha',1.65],
+  [69,144,'E Dorian',8,2,'pounce','bite','leap',1.65],
   [218,136,'B Mixolydian',13,1,'bloom','sickle','harvest',1.6],
   [10,106,'G Phrygian',16,-1,'bite','seed','bite',2],
   [63,120,'D Aeolian',14,2,'trample','afterstep','trample',1.7],
@@ -64,7 +64,8 @@ function land(d) {
   assert(!M.list.some(e=>e.boss))
   step()
   assert.equal(M.list.filter(e=>e.boss).length,1)
-  assert.equal(d.bodies.length,[69,10].includes(d.dex)?3:1)
+  assert.equal(d.bodies.length,d.dex===10?3:1)
+  if(d.dex===69) assert.equal(d.wolves.length,3)
 }
 function shift(d) {
   d.owner.hp=d.owner.maxHp*.5
@@ -173,7 +174,7 @@ function ordinary(q) {
 for(const id of [69,63]) {
   let prey,elite,safe
   const d=enter(id,false,p=>{
-    const q=id===69?E.at(p,-Math.PI/2,138):E.at(p,Math.PI,140)
+    const q=id===69?E.at(p,-.32,154):E.at(p,Math.PI,140)
     prey=ordinary(q)
     elite=ordinary(q);elite.elite=true
     safe=ordinary(E.at(p,0,92))
@@ -187,37 +188,78 @@ for(const id of [69,63]) {
   assert(!p.kills&&!st.drops.length&&!st.remains.length&&P.all().some(q=>!q.friendly))
   close(p.gold,gold)
 }
-// Lure both flankers, then leave the snapshot. One shared break, no
-// phantom kills and only one debit for a shot crossing two bodies.
-{
+// Both attacks commit at the windup. A sidestep beats the leap, but a
+// stationary runner is in reach of the follow-up bite in either phase.
+for(const second of [false,true]) {
   const d=enter(69),{p}=d
-  land(d);until(d,'flush')
+  land(d)
+  if(second) shift(d)
+  until(d,'pounce')
+  assert(d.bodies[0]===d.owner && M.list.length===1 && !d.owner.bodies)
+  const start=E.pos(d.owner),a=d.aim
+  assert.equal(d.poseState,'windup')
+  p.invuln=0
+  put(p,E.at(p,a+Math.PI/2,114))
+  until(d,'leap')
+  close(d.aim,a)
+  close(E.dist(start,d.owner),0)
   until(d,'gap')
-  put(p,E.at(d.anchor,0,42))
-  until(d,'claim')
-  const target=E.pos(p)
-  for(const l of d.lanes) close(E.dist(l.to,target),0)
-  put(p,E.at(d.anchor,-Math.PI/2,78))
-  until(d,'exposed')
-  close(d.remaining,1.65)
-  assert(!p.kills&&d.bodies.every(b=>b.exposed)&&M.list.length===1)
-  const [a,b,c]=d.bodies
-  close(E.dist(b,c),0)
-  const hp=a.hp
-  const shot=P.spawn({...target,life:2,r:6,pierce:4,hits:new Set(),
-    m:{dmg:10,kind:'projectile',type:'w',burn:1,knock:0}})
-  G.Combat.tick(0,p)
-  assert(b.hp<hp&&a.hp===b.hp&&c.hp===a.hp&&a.scorch===1)
-  const after=a.hp
-  put(shot,a);G.Combat.tick(0,p)
-  assert(shot.hits.size===1&&a.hp===after)
-  close(d.health().hp,after)
-  until(d,'recover');shift(d)
-  put(p,E.at(d.anchor,Math.PI/2,145))
-  until(d,'alpha')
-  const lead=d.leader
-  until(d,'exposed')
-  assert.notEqual(lead,d.leader)
+  assert(E.dist(start,d.owner)>60)
+  close(p.hp,p.maxHp)
+  until(d,'bite')
+  assert.equal(d.poseState,'windup')
+  until(d,'snap')
+  close(p.hp,p.maxHp)
+  until(d,'gap')
+  assert(p.hp<p.maxHp&&!p.kills)
+  g.leavePractice()
+  assert(!d.wolves.length&&!d.shove)
+}
+// A committed dart can miss completely. Running into it instead reduces
+// its impulse without taking control away from the player.
+for(const resist of [false,true]) {
+  const d=enter(69),p=d.p
+  land(d)
+  while(!d.wolves.some(w=>w.dart)&&d.clock<2) step()
+  const w=d.wolves.find(w=>w.dart)
+  assert(w&&w.dart.age<0)
+  const a=w.dart.aim+(resist?Math.PI:Math.PI/2)
+  const axis=[Math.cos(a),Math.sin(a)],start=E.pos(p)
+  let impulse=0
+  for(let i=0;i<48;i++) {
+    step(axis)
+    if(d.shove) impulse=d.shove.speed*.16
+  }
+  assert(!w.dart&&!p.noRush&&E.dist(p,start)>105)
+  if(resist) assert(impulse>0&&impulse<=12)
+  else assert.equal(impulse,0)
+  g.leavePractice()
+}
+{
+  const d=enter(69)
+  land(d)
+  const pack=[...d.wolves]
+  for(const second of [false,true]) {
+    if(second) shift(d)
+    const turns=new Set(),participants=new Set()
+    let last
+    for(let i=0;i<600;i++) {
+      step()
+      const active=pack.filter(w=>w.dart)
+      assert(active.length<=1)
+      const w=active[0]
+      if(!w||turns.has(w.dart)) continue
+      if(last) {
+        const interval=d.clock-last
+        assert(interval>=(second?1.52:2.12)&&interval<(second?1.6:2.2))
+      }
+      last=d.clock
+      turns.add(w.dart)
+      participants.add(w)
+    }
+    assert(turns.size>=(second?6:4)&&participants.size===3)
+  }
+  g.leavePractice()
 }
 // No pollen, healing or shield. Blades keep their locked crossing as the
 // player sidesteps and grant the full opening on either side.
@@ -242,6 +284,8 @@ for(const second of [false,true]) {
   close(p.hp,p.maxHp)
   close(d.owner.hp,hp)
   close(d.remaining,1.6)
+  step()
+  assert(d.owner.exposed)
 }
 // Interrupt the two-head snap. The very same actors regroup into the
 // rotated three-way bite. No junction, hedge or automatic heal survives.
@@ -346,8 +390,9 @@ for(const second of [false,true]) {
   st.landing=G.BossCombat.warn(G.getCreature(69),1,p,st.time)
   const next=st.encounter
   assert(d.parked&&!d.stage&&!d.cage)
-  until(next,'flush')
-  next.bodies[1].die(null,true)
+  until(next,'pounce')
+  next.owner.die(null,true)
+  assert(!next.wolves.length)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&!st.spawnLocks?.size)
   close(d.owner.hp,hp)
@@ -358,7 +403,7 @@ for(const second of [false,true]) {
 }
 assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
   'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Forest counterplay | pack collision, sickles, triple bite, blocked fork, boulders, handoff, 12 poses')
+console.log('PASS Forest counterplay | pounce and bite, sickles, triple bite, blocked fork, boulders, handoff, 12 poses')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -413,7 +458,7 @@ function scenes() {
       check(x>b.r&&x<w-b.r&&y<h&&y>b.bodyH,'clipped practice body')
     }
     if(!d.st.arena) check(!d.st.panX&&!d.st.panY,'unexpected camera pan')
-    if(s==='flush') check(d.stage.weapons.shots.length===(d.second?7:5),'flying fangs')
+    if(d.dex===69&&d.owner) check(d.bodies.length===1&&d.wolves.length===3&&!d.stage.marks,'alpha and spirits')
     if(s==='rake') check(d.stage.weapons.blades.length===1,'stone rake')
     if(s==='seed'||s==='bloom') check(d.stage.weapons.drops.length>0,'descending payload')
     if(s==='afterstep') check(d.prints.some(q=>!q.spent),'falling rocks')
@@ -496,7 +541,7 @@ if(capture) mkdirSync('artifacts/m5-forest',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
   await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.forest=('+scenes.toString()+')()')
-  await ev('G.Sprites.preload([1001,...[69,218,10,63,222].map(id=>G.Sprites.bossKey(id))])')
+  await ev('G.Sprites.preload([1001,67,...[69,218,10,63,222].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390})
     for(const practice of [false,true]) for(const [id,,,,,a,b] of specs) {
@@ -507,7 +552,7 @@ await browser(async({send,evaluate:ev})=>{
         const png=Buffer.from(data,'base64')
         assert.equal(png.readUInt32BE(16),width)
         assert.equal(png.readUInt32BE(20),height)
-        const preview=width===1280&&!practice&&id===69&&name==='flush'
+        const preview=width===1280&&!practice&&id===69&&name==='pounce'
         const file=preview?'forest-preview-1280':[width,practice?'practice':'run',id,name].join('-')
         writeFileSync('artifacts/m5-forest/'+file+'.png',png)
       }

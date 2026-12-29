@@ -324,6 +324,13 @@ G.BossEffects = (() => {
       case 'phase2_burst':p.sx=p.sy=1+.14*Math.sin(k*Math.PI);break
       case 'split':p.sx=.68+.32*k;break
     }
+    if(d.dex===69 && state==='windup') {
+      // The short bite rears up. The long pounce compresses down to the feet.
+      const bite=s.name==='bite'
+      p.sx=1+(bite?-.08:.13)*k
+      p.sy=1+(bite?.12:-.26)*k
+      p.recoil=-dir*12*k
+    }
     if(d.lunge && b===d.owner) {
       p.state='charge'
       p.lean=.17*dir
