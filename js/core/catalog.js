@@ -83,12 +83,15 @@
       return true
     }
   }
+  // Spell bonuses define mana directly. Other artifacts may have a theme in content.
+  const artifacts=G.Artifacts.map(it=>({...it,colors:it.stats.typeDmg?
+    Object.keys(it.stats.typeDmg).map(id=>id.toUpperCase()):it.colors??['C']}))
   // Exclusive drops are run-only. Keep them out of the permanent archive.
   const exclusive=G.STARTERS.flatMap(c=>c.relics.map((r,i)=>({...r,owner:c.dex,paired:i===0,
-    rarity:'rare',type:'heirloom',max:1})))
-  G.Items = {LIST:G.Artifacts, BY:by([...G.Artifacts,...exclusive]), RARITIES:['common','uncommon','rare','epic','legendary'],
-    hooks:by(G.Artifacts.filter(i=>i.hook && i.hook!=='revive'),'hook'),
-    revives:G.Artifacts.filter(i=>i.hook==='revive')}
+    colors:c.colors,rarity:'rare',type:'heirloom',max:1})))
+  G.Items = {LIST:artifacts, BY:by([...artifacts,...exclusive]), RARITIES:['common','uncommon','rare','epic','legendary'],
+    hooks:by(artifacts.filter(i=>i.hook && i.hook!=='revive'),'hook'),
+    revives:artifacts.filter(i=>i.hook==='revive')}
   G.Regions = {ALL:G.Planes.planes, BY:by(G.Planes.planes),
     requirement(i) {
       if(i<G.Planes.startOpen || !this.ALL[i]) return null

@@ -34,6 +34,24 @@ G.RunItems = (() => {
       !(pl.creature?.signature && it.hook==='unripe'));
   }
 
+  function colorWeight(pl, it) {
+    const color = pl.creature?.colors?.[0];
+    if (!color || color === 'C' || !it.colors?.length || it.colors[0] === 'C') return 1;
+    if (!it.colors.includes(color)) return .2;
+    return it.colors.length === 1 ? 4 : 2;
+  }
+
+  // Use the original slot draw, after rarity and eligibility have been decided.
+  function pickIndex(pl, items, roll) {
+    const weights = items.map(it => colorWeight(pl, it));
+    let left = roll * weights.reduce((sum, w) => sum + w, 0);
+    for (let i = 0; i < weights.length - 1; i++) {
+      left -= weights[i];
+      if (left < 0) return i;
+    }
+    return weights.length - 1;
+  }
+
   function roll(pl, n, opts = {}) {
     const rng = opts.rng || Math.random;
     // Only relax the ceiling when the entire starter pool is exhausted.
@@ -43,7 +61,7 @@ G.RunItems = (() => {
     for (const it of capped.length ? capped : available) {
       // Check once per menu. Extra slots and rarity fallback cannot bypass this roll.
       if (it.offerChance != null && rng() >= it.offerChance) continue;
-      ranks[R.indexOf(it.rarity)].push(it.id);
+      ranks[R.indexOf(it.rarity)].push(it);
     }
     while (out.length < n && ranks.some(list => list.length)) {
       const want = R.indexOf(rollRarity(pl.luck || 0, opts.boost || 0, rng));
@@ -53,7 +71,8 @@ G.RunItems = (() => {
       for (const ri of order) {
         const list = ranks[ri];
         if (!list.length) continue;
-        out.push(list.splice(Math.floor(rng() * list.length), 1)[0]);
+        const index = G.RunItems.pickIndex(pl, list, rng());
+        out.push(list.splice(index, 1)[0].id);
         break;
       }
     }
@@ -202,5 +221,5 @@ G.RunItems = (() => {
 
   function superK(pl, k) { const n = pl.stacks(hooks.superDmg.id); return k > 1 && n ? 1 + hooks.superDmg.superDmg * n : 1; }
 
-  return { BASE, weights, rollRarity, pool, roll, canAdd, add, sacrifice, rebuild, onHurt, onLethal, tick, onKill, superK, itemHit, unlocked, archived };
+  return { BASE, weights, rollRarity, pool, roll, pickIndex, canAdd, add, sacrifice, rebuild, onHurt, onLethal, tick, onKill, superK, itemHit, unlocked, archived };
 })();

@@ -246,6 +246,8 @@ export function load(){
     if(a.oncePerRun!==undefined) check(a.oncePerRun===true && a.max===1,'oncePerRun')
     if(a.offerChance!==undefined) check(positive(a.offerChance) && a.offerChance<=1,'offerChance')
     check(a.stats && typeof a.stats==='object','stats')
+    if(a.colors!==undefined) check(!a.stats.typeDmg && list(a.colors,id=>ids.includes(id)) &&
+      unique(a.colors) && (a.colors.length===1 || !a.colors.includes('C')),'colors')
     for(const [k,v] of Object.entries(a.stats)) check(k==='typeDmg'?
       Object.entries(v).every(([id,n])=>ids.includes(id.toUpperCase())&&positive(n)):
       statKeys.includes(k)&&Number.isFinite(v),'stats.'+k)

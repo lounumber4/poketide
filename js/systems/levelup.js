@@ -63,6 +63,15 @@ G.LevelUp = (() => {
       return (n>0?'+':'')+n+(flat?'':'%')+' '+(label[k]||k)
     }).join(' · ')
   }
+  function rerollSignature(pl,rows) {
+    const draw=Math.random()*rows.length,row=rows[Math.floor(draw)]
+    if(!row.item) return row
+    // Keep the original chance of a relic slot. Reuse its draw within the
+    // relics so equally weighted heirlooms and subsequent rolls stay identical.
+    const relics=rows.filter(r=>r.item)
+    const roll=(relics.indexOf(row)+draw%1)/relics.length
+    return relics[G.RunItems.pickIndex(pl,relics.map(r=>r.item),roll)]
+  }
   function offer(pl,reroll=false) {
     const rows=G.Moves.poolFor(pl.creature).flatMap(def=>{
       const m=pl.moves.find(x=>x.id===def.id)
@@ -84,7 +93,8 @@ G.LevelUp = (() => {
     const choices=[]
     if(hero && slots && (reroll || pl.level%2===0)) {
       const eligible=signature(pl)
-      choices.push(...(reroll?G.U.pickN(eligible,1):eligible.slice(0,slots)))
+      if(!reroll) choices.push(...eligible.slice(0,slots))
+      else if(eligible.length) choices.push(rerollSignature(pl,eligible))
     }
     const learned=rows.filter(row=>row.owned),ready=learned.filter(row=>row.label==='Ascend')
     const budget=hero?pl.choices:pl.choices-1

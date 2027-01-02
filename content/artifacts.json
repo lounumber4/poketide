@@ -1,6 +1,10 @@
 [
   {
     "id": "phoenix-tithe",
+    "colors": [
+      "R",
+      "W"
+    ],
     "name": "Plume of the Sunforge",
     "type": "artifact",
     "rarity": "legendary",
@@ -66,6 +70,9 @@
   },
   {
     "id": "dawn-aperture",
+    "colors": [
+      "W"
+    ],
     "name": "Dawn Aperture",
     "type": "relic",
     "rarity": "epic",
@@ -79,6 +86,9 @@
   },
   {
     "id": "dusk-aperture",
+    "colors": [
+      "B"
+    ],
     "name": "Dusk Aperture",
     "type": "artifact",
     "rarity": "epic",
@@ -207,6 +217,9 @@
   },
   {
     "id": "vein-chime",
+    "colors": [
+      "B"
+    ],
     "name": "Springwater Chime",
     "type": "enchantment",
     "rarity": "uncommon",
@@ -219,6 +232,9 @@
   },
   {
     "id": "spring-vessel",
+    "colors": [
+      "G"
+    ],
     "name": "Spring Vessel",
     "type": "relic",
     "rarity": "uncommon",
@@ -231,6 +247,9 @@
   },
   {
     "id": "thorn-helm",
+    "colors": [
+      "G"
+    ],
     "name": "Thorn Helm",
     "type": "artifact",
     "rarity": "uncommon",
@@ -317,6 +336,9 @@
   },
   {
     "id": "mist-mantle",
+    "colors": [
+      "U"
+    ],
     "name": "Mist Mantle",
     "type": "enchantment",
     "rarity": "uncommon",
@@ -331,6 +353,9 @@
   },
   {
     "id": "kiln-bead",
+    "colors": [
+      "R"
+    ],
     "name": "Cinder Pendant",
     "type": "relic",
     "rarity": "uncommon",
@@ -343,6 +368,10 @@
   },
   {
     "id": "mire-bead",
+    "colors": [
+      "B",
+      "G"
+    ],
     "name": "Viper Pendant",
     "type": "artifact",
     "rarity": "uncommon",
@@ -355,6 +384,9 @@
   },
   {
     "id": "frost-bead",
+    "colors": [
+      "U"
+    ],
     "name": "Rime Pendant",
     "type": "enchantment",
     "rarity": "uncommon",
@@ -367,6 +399,9 @@
   },
   {
     "id": "mercy-cup",
+    "colors": [
+      "W"
+    ],
     "name": "Mercy Cup",
     "type": "relic",
     "rarity": "uncommon",
@@ -649,6 +684,9 @@
   },
   {
     "id": "oak-heart",
+    "colors": [
+      "G"
+    ],
     "name": "Oak Heart",
     "type": "artifact",
     "rarity": "common",
@@ -851,6 +889,9 @@
   },
   {
     "id": "ash-relay",
+    "colors": [
+      "R"
+    ],
     "name": "Ash Relay",
     "type": "relic",
     "rarity": "epic",
@@ -873,6 +914,9 @@
   },
   {
     "id": "hail-relay",
+    "colors": [
+      "U"
+    ],
     "name": "Hail Relay",
     "type": "artifact",
     "rarity": "epic",
@@ -895,6 +939,9 @@
   },
   {
     "id": "burr-cape",
+    "colors": [
+      "G"
+    ],
     "name": "Mantle of Barbs",
     "type": "enchantment",
     "rarity": "uncommon",

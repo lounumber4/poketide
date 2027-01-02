@@ -2,6 +2,10 @@
 G.Artifacts = [
   {
     "id": "phoenix-tithe",
+    "colors": [
+      "R",
+      "W"
+    ],
     "name": G.L('text.21d325d910'),
     "type": "artifact",
     "rarity": "legendary",
@@ -67,6 +71,9 @@ G.Artifacts = [
   },
   {
     "id": "dawn-aperture",
+    "colors": [
+      "W"
+    ],
     "name": G.L('text.c366e8e1a5'),
     "type": "relic",
     "rarity": "epic",
@@ -80,6 +87,9 @@ G.Artifacts = [
   },
   {
     "id": "dusk-aperture",
+    "colors": [
+      "B"
+    ],
     "name": G.L('text.fab84b6c37'),
     "type": "artifact",
     "rarity": "epic",
@@ -208,6 +218,9 @@ G.Artifacts = [
   },
   {
     "id": "vein-chime",
+    "colors": [
+      "B"
+    ],
     "name": G.L('text.9761d00131'),
     "type": "enchantment",
     "rarity": "uncommon",
@@ -220,6 +233,9 @@ G.Artifacts = [
   },
   {
     "id": "spring-vessel",
+    "colors": [
+      "G"
+    ],
     "name": G.L('text.1ad14bcac1'),
     "type": "relic",
     "rarity": "uncommon",
@@ -232,6 +248,9 @@ G.Artifacts = [
   },
   {
     "id": "thorn-helm",
+    "colors": [
+      "G"
+    ],
     "name": G.L('text.2669d6239d'),
     "type": "artifact",
     "rarity": "uncommon",
@@ -318,6 +337,9 @@ G.Artifacts = [
   },
   {
     "id": "mist-mantle",
+    "colors": [
+      "U"
+    ],
     "name": G.L('text.a9fa5a9162'),
     "type": "enchantment",
     "rarity": "uncommon",
@@ -332,6 +354,9 @@ G.Artifacts = [
   },
   {
     "id": "kiln-bead",
+    "colors": [
+      "R"
+    ],
     "name": G.L('text.8fd3f76e25'),
     "type": "relic",
     "rarity": "uncommon",
@@ -344,6 +369,10 @@ G.Artifacts = [
   },
   {
     "id": "mire-bead",
+    "colors": [
+      "B",
+      "G"
+    ],
     "name": G.L('text.d928947008'),
     "type": "artifact",
     "rarity": "uncommon",
@@ -356,6 +385,9 @@ G.Artifacts = [
   },
   {
     "id": "frost-bead",
+    "colors": [
+      "U"
+    ],
     "name": G.L('text.f4f2294230'),
     "type": "enchantment",
     "rarity": "uncommon",
@@ -368,6 +400,9 @@ G.Artifacts = [
   },
   {
     "id": "mercy-cup",
+    "colors": [
+      "W"
+    ],
     "name": G.L('text.c85af5c7b3'),
     "type": "relic",
     "rarity": "uncommon",
@@ -650,6 +685,9 @@ G.Artifacts = [
   },
   {
     "id": "oak-heart",
+    "colors": [
+      "G"
+    ],
     "name": G.L('text.ad75b8d9ba'),
     "type": "artifact",
     "rarity": "common",
@@ -852,6 +890,9 @@ G.Artifacts = [
   },
   {
     "id": "ash-relay",
+    "colors": [
+      "R"
+    ],
     "name": G.L('text.d1ec66a68d'),
     "type": "relic",
     "rarity": "epic",
@@ -874,6 +915,9 @@ G.Artifacts = [
   },
   {
     "id": "hail-relay",
+    "colors": [
+      "U"
+    ],
     "name": G.L('text.834baa999f'),
     "type": "artifact",
     "rarity": "epic",
@@ -896,6 +940,9 @@ G.Artifacts = [
   },
   {
     "id": "burr-cape",
+    "colors": [
+      "G"
+    ],
     "name": G.L('text.ac710e0bf6'),
     "type": "enchantment",
     "rarity": "uncommon",
