@@ -300,7 +300,7 @@ G.BossEffects = (() => {
   function pose(d,b) {
     let state=d.poseState,k=d.k
     const s=d.stage
-    if(d.pass?.age<0) k=clamp(1+d.pass.age/d.pass.wind)
+    if(d.pass) k=d.pass.age<0?clamp(1+d.pass.age/d.pass.wind):clamp(d.pass.age/d.pass.duration)
     if(d.blink?.body===b) {
       const t=d.clock-d.blink.at
       if(t<0) {state='teleport_out';k=clamp(1+t/.16)}
@@ -308,13 +308,17 @@ G.BossEffects = (() => {
     }
     if(d.dex===223 && state==='charge' &&
         (b===d.bodies[d.leader])!==(s.name==='charge')) state='idle'
-    if(['charge','channel'].includes(state)&&s.elapsed<.12 && s.name!=='keys') state='cast'
+    // Start the pounce trail with the leap, even on a short hop.
+    if(['charge','channel'].includes(state) && s.elapsed<.12 && s.name!=='keys' && s.name!=='leap') state='cast'
     const p={sx:1,sy:1,lean:0,recoil:0,state,k}
-    const dir=b.anim.lastFlip?-1:1
+    const heading=d.pass?G.Encounters.angle(d.pass.from,d.pass.to):
+      d.lunge && b===d.owner?G.Encounters.angle(d.lunge.from,d.lunge.to):
+      d.breach && (s.name==='breach'||s.name==='submerge')?G.Encounters.angle(b,d.breach):d.aim
+    if(heading!=null) p.dir=G.Sprites.dirFromAngle(heading)
+    const dir=heading!=null?Math.cos(heading):b.anim.lastFlip?-1:1
     switch(state) {
       case 'enter':p.sx=p.sy=.72+.28*k;break
       case 'idle':p.sy+=Math.sin(d.clock*3)*.02;break
-      case 'windup':p.sx+=.12*k;p.sy-=.14*k;p.sample=.45*k;break
       case 'cast':p.sy=1.12;p.recoil=-6*dir;p.sample=.45+.35*clamp(s.elapsed/.12);break
       case 'charge':p.lean=dir*.21;p.sample=.8+.19*k;break
       case 'teleport_out':p.sx=1-.8*k;break
@@ -324,12 +328,23 @@ G.BossEffects = (() => {
       case 'phase2_burst':p.sx=p.sy=1+.14*Math.sin(k*Math.PI);break
       case 'split':p.sx=.68+.32*k;break
     }
-    if(d.dex===69 && state==='windup') {
-      // The short bite rears up. The long pounce compresses down to the feet.
-      const bite=s.name==='bite'
-      p.sx=1+(bite?-.08:.13)*k
-      p.sy=1+(bite?.12:-.26)*k
-      p.recoil=-dir*12*k
+    if(state==='windup') {
+      const dive=s.name==='pounce'||s.name==='breach'||!!d.pass
+      const a=heading??G.Encounters.angle(b,d.p)
+      Object.assign(p,G.Tactics.coil(a,k,dive,d.dex===114||d.dex===226))
+      p.recoil*=2
+    }
+    if(d.pass) {
+      // The Titan's feet anchor is below its wings. Fold down over the
+      // shadow on approach, then climb back out as the sweep finishes.
+      const fold=state==='windup'?clamp(k*2):clamp((1-k)*2)
+      p.dip=b.bodyH*.39*(reduced()?1:fold)
+    }
+    if(s.name==='leap') p.sy+=.09*Math.sin(k*Math.PI)
+    if(s.name==='pursue' && !reduced()) {
+      // Continuous walking cadence. The scythe still appears on contact.
+      p.lean=dir*.09
+      p.sy=1+.045*Math.sin(d.clock*13)
     }
     if(d.lunge && b===d.owner) {
       p.state='charge'
@@ -337,11 +352,12 @@ G.BossEffects = (() => {
       p.sample=.82
     }
     if(d.struck && !reduced()) {
+      p.dir=G.Sprites.dirFromAngle(d.blade)
       p.sx=.76+.24*Math.abs(Math.cos(d.blade))
       p.lean=.12*Math.cos(d.blade)
       p.sample=.68+.24*Math.sin(d.blade)
     }
-    if(reduced()) {p.lean=p.recoil=0;p.sx=1;p.sy=state==='exposed'?.78:1}
+    if(reduced() && state!=='windup') {p.lean=p.recoil=0;p.sx=1;p.sy=state==='exposed'?.78:1}
     return p
   }
   function actors(c,d) {
@@ -350,16 +366,20 @@ G.BossEffects = (() => {
     const rise=lift(d)
     c.save()
     if(d.parked) c.globalAlpha*=.5
+    else d.plan.art?.behind?.(c,d)
     for(const b of list) {
       if(b.ash) continue
       const p=d.parked?null:pose(d,b)
-      const col=hue(b)
+      const col=hue(b),height=rise-(p?.dip||0)
       G.Sprites.drawShadow(c,b.dex,b.x,b.y,b.scale*(rise?.75:1))
       if(!d.parked) {
         c.save()
-        c.globalAlpha*=G.Settings.get('effectOpacity')
-        if(!reduced() && p.state==='charge') for(const [i,q] of b.trailPoints.entries())
-          b.anim.draw(c,q.x,q.y-rise,{pose:p,alpha:(i+1)*.11})
+        if(p.state==='windup') G.Tactics.dust(c,b.x,b.y-rise,b.r*1.45,p)
+        c.globalAlpha*=G.Settings.get('dangerOpacity')
+        if(!reduced() && p.state==='charge') for(const [i,q] of b.trailPoints.entries()) {
+          if(Math.hypot(b.x-q.x,b.y-q.y)>2)
+            b.anim.draw(c,q.x,q.y-height,{pose:p,alpha:(i+1)*.11})
+        }
         if(!reduced() && p.state==='split') {
           const q=G.Encounters.mix(d.anchor,b,d.k)
           b.anim.draw(c,q.x,q.y-rise,{alpha:.46,silhouette:true})
@@ -368,14 +388,12 @@ G.BossEffects = (() => {
         if(['windup','cast','channel','phase2_burst','exposed'].includes(p.state)) {
           const k=p.state==='windup'?p.k:1
           const h=b.bodyH
-          glow(c,0,-h*.5-rise,h*(.42+.36*k),col+'a4')
-          for(const i of [-1,1]) gem(c,i*h*.36,-h*(.47+.24*k)-rise,5+3*k,light)
+          glow(c,0,-h*p.sy*.5-height,h*(.42+.36*k),col+'a4')
         }
         c.restore()
       }
-      b.anim.draw(c,b.x,b.y-rise,{pose:p,flash:b.flash>0||p?.state==='cast'&&d.stage.elapsed<.09,softFlash:true})
-      if(!d.parked) (d.plan.art??G.PlainsArt).attachment(c,d,b,p,rise)
-      if(b.roleBadge) G.PlainsArt.badge(c,b.roleBadge,b.x,b.y+26,b===list[d.leader]?gold:light)
+      b.anim.draw(c,b.x,b.y-height,{pose:p,flash:b.flash>0||p?.state==='cast'&&d.stage.elapsed<.09,softFlash:true})
+      if(!d.parked) (d.plan.art??G.PlainsArt).attachment(c,d,b,p,height)
     }
     c.restore()
   }

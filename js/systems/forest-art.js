@@ -59,8 +59,8 @@ G.ForestArt=(()=>{
   function spirit(c,w) {
     const f=w.dart,coil=f?.age<0?1+f.age/f.wind:0
     const running=f?.age>=0
-    const pose={sx:1+.19*coil,sy:1-.38*coil,lean:0,recoil:0}
-    if(f) pose.sample=running?.76:.4*coil
+    const pose=!f?null:running?G.Tactics.charge(f.aim,f.age*f.speed):G.Tactics.coil(f.aim,coil,true,true)
+    if(f && !running) G.Tactics.dust(c,w.x,w.y,18,pose)
     c.save()
     c.filter='grayscale(1) brightness(1.75) sepia(1) hue-rotate(150deg) saturate(2.5) drop-shadow(0px 0px 3px #8cecff)'
     if(running&&!still()) for(const t of [.08,.04]) {
@@ -70,9 +70,15 @@ G.ForestArt=(()=>{
     w.anim.draw(c,w.x,w.y,{pose,alpha:f?.97:.79})
     c.restore()
   }
+  // A passing spirit can cross the alpha's face. Depth-sort idle
+  // flankers by their feet, but always keep an attacking spirit visible.
+  const behindAlpha=(d,w)=>!w.dart && w.y<d.owner.y
+  function behind(c,d) {
+    for(const w of d.wolves||[]) if(behindAlpha(d,w)) spirit(c,w)
+  }
   function front(c,d,s) {
     if(d.dex===69) {
-      for(const w of d.wolves||[]) spirit(c,w)
+      for(const w of d.wolves||[]) if(!behindAlpha(d,w)) spirit(c,w)
       if(s==='snap') {
         const q=at(d.owner,d.aim,52*Math.sin(d.k*pi))
         G.VFX.draw(c,'jaws','hostile',q.x,q.y-24,{scale:1.7,frame:d.k>.45?1:0})
@@ -93,13 +99,15 @@ G.ForestArt=(()=>{
     const wind=p.state==='windup',s=d.stage.name
     const col=open?mint:d.second?'#ff9858':gold
     c.save();c.lineJoin=c.lineCap='round'
-    c.globalAlpha*=G.Settings.get('effectOpacity')
+    c.globalAlpha*=G.Settings.get('dangerOpacity')
     c.translate(b.x,b.y-rise-h*(open?.3:.6))
     c.scale(b.anim.lastFlip?-1:1,1)
     if(open) c.rotate(.48)
     switch(d.dex) {
       case 69:
-        c.translate(0,-h*.4-6+(wind?h*(s==='bite'?-.12:.26)*k:0))
+        // Follow the alpha's head through compression, rear and release.
+        c.translate((p.recoil+Math.sin(p.lean)*h*p.sy)*(b.anim.lastFlip?-1:1)+h*.18,h*(.6-p.sy)+7)
+        c.rotate(p.lean*(b.anim.lastFlip?-1:1))
         path(c,[{x:-14,y:3},{x:-20,y:-15},{x:-7,y:-8},{x:0,y:-21},{x:7,y:-8},{x:20,y:-15},{x:14,y:3}])
         c.closePath();fill(c,col,white,2)
         break
@@ -130,5 +138,5 @@ G.ForestArt=(()=>{
     }
     c.restore()
   }
-  return {front,attachment}
+  return {behind,front,attachment}
 })()

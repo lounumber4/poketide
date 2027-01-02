@@ -1,7 +1,7 @@
 // The simulation supplies all positions and angles. Flame, blades and ash
 // trail the moving actor.
 G.LiveArt=(()=>{
-  const {at,angle,mix}=G.Encounters,{edge,badge,chevron}=G.PlainsArt
+  const {at,angle,mix}=G.Encounters,{edge}=G.PlainsArt
   const pi=Math.PI,tau=pi*2,ink='#23132b',white='#fff9d4',gold='#ffce54',mint='#80fff0'
   const still=()=>G.Settings.get('reduceMotion')
   function path(c,points) {
@@ -85,8 +85,12 @@ G.LiveArt=(()=>{
       if(b.weak) {
         path(c,[at(q,b.a-.12,r-13),at(q,b.a+.03,r-4),at(q,b.a-.055,r+3),at(q,b.a+.1,r+15)])
         edge(c,white,4)
-        chevron(c,at(q,b.a,r-33),b.a,gold,13)
-        badge(c,'BREAK',b.x,b.y-31,gold)
+        // Incandescent fractures spread through the vulnerable stone.
+        const fissure=at(q,b.a,r)
+        for(const side of [-1,1]) {
+          const tip=at(fissure,b.a+side*1.3,14+5*Math.sin(t*8))
+          path(c,[fissure,tip]);edge(c,gold,2)
+        }
       } else {
         arc(c,b,4,0,tau,ink,4);arc(c,b,3,0,tau,gold,3)
       }
@@ -99,6 +103,7 @@ G.LiveArt=(()=>{
     c.save()
     c.translate(q.x,q.y)
     c.rotate(a)
+    c.lineCap='butt'
     const o={x:0,y:0}
     if(!still()) {
       for(let i=0;i<9;i++) {
@@ -121,8 +126,9 @@ G.LiveArt=(()=>{
     c.quadraticCurveTo(d.grip+31,2,r-19,-16)
     c.closePath()
     c.fillStyle='#c296ff';c.fill();edge(c,white,3)
-    arc(c,{x:r-6,y:0},8,0,tau,ink,8)
-    arc(c,{x:r-6,y:0},6,0,tau,mint,6)
+    // Specular edge follows the blade, including its backswing.
+    path(c,[{x:r-11,y:-8},{x:r-5,y:3},{x:r-29,y:6}])
+    c.strokeStyle=white;c.lineWidth=3;c.stroke()
     c.restore()
   }
   function hail(c,d,t) {
@@ -158,9 +164,9 @@ G.LiveArt=(()=>{
   }
   function streak(c,b,l,fire) {
     const a=angle(l.from,l.to),n=Math.min(114,G.Encounters.dist(l.from,b))
-    c.save();c.translate(b.x,b.y);c.rotate(a)
+    c.save();c.translate(b.x,b.y-(fire?b.bodyH*.33:32));c.rotate(a)
     for(const i of [-1,0,1]) {
-      const w=i*l.width*.46
+      const w=i*l.width*.34
       c.beginPath();c.moveTo(-n,w*1.42)
       c.quadraticCurveTo(-n*.37,w*.65,8,w-7)
       c.lineTo(20,w+3);c.lineTo(-n*.4,w+5)
@@ -191,11 +197,10 @@ G.LiveArt=(()=>{
     if(d.phase===2) bar(c,b,b.y+10,76,b===d.owner?gold:'#ff7853')
     if(b!==d.owner) flame(c,at(b,-pi/2,b.bodyH+20),14,d.clock*9)
     if(b===d.owner && d.lunge) {
-      const a=angle(b,d.lunge.to)
-      for(const i of [-1,0,1]) {
-        const q=at(b,a+pi/2,11*i)
-        path(c,[at(q,a,-15),at(q,a+.16,18),at(q,a,21)])
-        edge(c,white,3)
+      const a=angle(d.lunge.from,d.lunge.to)
+      for(const side of [-1,1]) {
+        const q=at(b,a+pi/2,side*b.r*.76)
+        flame(c,{x:q.x,y:q.y-b.bodyH*.38},12,still()?0:d.clock*19+side)
       }
     }
   }

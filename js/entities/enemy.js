@@ -181,8 +181,8 @@ G.Enemy = class {
         G.FX.hostile.ring(x,y,8,110,'#8bf7c6',.55)
         break
       case 'tank': this.shield=2; break
-      case 'beamer': G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y,types:this.types,sourceName:this.c.name}); break
-      case 'zoner': G.Hazards.zone(pl,pl.x,pl.y,62,this.damage,null,G.Tactics.windup(1.3),this.types,this.c.name); break
+      case 'beamer': this.payload=G.Combat.danger(x+Math.cos(a)*345,y+Math.sin(a)*345,22,this.damage,{x,y,types:this.types,sourceName:this.c.name}); break
+      case 'zoner': this.payload=G.Hazards.zone(pl,pl.x,pl.y,62,this.damage,null,G.Tactics.windup(1.3),this.types,this.c.name); break
     }
   }
   statuses(dt,pl) {
@@ -314,7 +314,7 @@ G.Enemy = class {
     return this.dash?.leap?40*Math.sin(Math.PI*this.dash.t/.28):
       this.role==='jumper' && this.rush>0?45*Math.sin(this.rush/.55*Math.PI):0
   }
-  // Airborne sprites clear the waterline. Badges and health bars follow
+  // Airborne sprites clear the waterline. Names and health bars follow
   // the visible head even when the takeoff tile is still deep.
   sink(rise) {
     return rise?0:this.bodyH*this.submersion
@@ -342,7 +342,6 @@ G.Enemy = class {
     c.fillStyle='#ff9e99'
     c.fillRect(x,y,hp,2)
   }
-  drawWarning(c) { G.Tactics.warning(c,this) }
   draw(c) {
     if(this.submerged || this.falling || this.yielding) return
     if(this.encounter && !this.dead) return G.BossEffects.actors(c,this.encounter)
@@ -356,30 +355,21 @@ G.Enemy = class {
       return
     }
     G.Sprites.drawShadow(c,this.miniBoss?this.anim.dex:this.dex,this.x,this.y,this.scale)
-    if(this.miniBoss && !this.dead) G.MiniBoss.ring(c,this)
-    if(this.elite && !this.dead) {
-      G.FXMarker(c,this.x,this.y,this.r+5,'#25132b')
-      G.FXMarker(c,this.x,this.y,this.r+3,'#ffda68')
-    }
     if(this.signature && !this.dead) G.BossCombat.aura(c,this)
     const rise=this.rise()
     const sink=this.sink(rise)
     const emerge=this.recruit==='zombies' && this.rising>0 && !this.dead && !G.Settings.get('reduceMotion')
       ?this.rising*1.8*this.bodyH:0
-    this.anim.draw(c,this.x,this.y-rise,{sink:sink+emerge,gold:this.elite && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
+    G.Tactics.actor(c,this,this.y-rise,{sink:sink+emerge,gold:(this.elite || this.miniBoss) && !this.dead,flash:!this.signature && this.flash>0,color:G.U.TYPE_COLOR[this.types[0]]})
     if(sink) G.Shoals.collar(c,this)
     if(this.recruit && !this.dead) G.BossRiteArt.badge(c,this)
     if(!this.dead && (this.sunWard || this.tailwind || this.signature)) G.DuelArt.badge(c,this)
     if(this.dead) return
-    c.save()
-    c.globalAlpha*=G.Settings.get('dangerOpacity')
-    G.FXMarker(c,this.x,this.y,this.r,G.Danger.crimson)
-    c.restore()
     if(this.signature && this.dex>=228) G.LegendArt.badge(c,this)
     if(this.signature && this.age>=.48) G.BossCombat.health(c,this)
     if(this.shield) G.FXMarker(c,this.x,this.y,this.r+7,'#96deff')
     if(!this.boss && !this.miniBoss) {
-      G.Tactics.badge(c,this,rise)
+      if(this.affix) G.Tactics.affixName(c,this,rise)
       if(this.hp<this.maxHp) this.drawHealth(c,rise)
     }
   }

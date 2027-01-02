@@ -66,8 +66,9 @@ function fixture() {
     check(p.hp<p.maxHp && env.embers[0].elapsed===0,'barrage hit')
     start()
     h.zone(p,60,0,62,10)
+    blits=0
     h.draw(c)
-    check(arcs.includes(62) && arcs.includes(56),'zoner warning')
+    check(!arcs.length && blits===1,'zoner should draw only the falling meteor')
     arcs=[]
     const site=landing()
     check(site && !G.BossCombat.warning && !G.BossCombat.shadow,'no boss landing overlay')

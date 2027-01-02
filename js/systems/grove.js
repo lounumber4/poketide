@@ -1,5 +1,4 @@
-// Forest terrain, lighting and floor cues. All share the simulation clock.
-// A warning keeps its collision boundary at every motion setting.
+// The thorns, buds and spores grow in world space on the hazard clock.
 G.Grove=(()=>{
   const tau=2*Math.PI,period=[0,13,9,6.5]
   const amber='#ffc250',bone='#fff4cd',rose='#ff6177',mint='#87ffd1',lime='#dcf65e'
@@ -126,17 +125,12 @@ G.Grove=(()=>{
     }
     c.restore()
   }
-  function circle(c,q,r,col,width=2,k=1,fill) {
-    c.beginPath();c.arc(q.x,q.y,r,-tau/4,tau*(k-.25))
-    if(fill) {c.fillStyle=fill;c.fill()}
-    G.Danger.outline(c,col,width)
-  }
-  function ring(c,q,k) {
-    const h=q.width/2
-    c.beginPath();c.arc(q.x,q.y,q.r,0,tau)
-    c.strokeStyle='#f54e6250';c.lineWidth=q.width;c.stroke()
-    for(const r of [q.r-h,q.r+h]) circle(c,q,r,rose,2)
-    circle(c,q,q.r,bone,2,k)
+  function thicket(c,q,k,rim=false) {
+    for(let i=0;i<24;i++) {
+      const d=rim?q.r:q.r*Math.sqrt((i+1)/24)
+      const v=offset(q,2.4*i,d)
+      thorn(c,v.x,v.y+4,5+(12+i%7)*k,i%3?lime:amber)
+    }
   }
   function thorn(c,x,y,h,col) {
     c.beginPath();c.moveTo(x-5,y);c.lineTo(x-3,y-h*.6)
@@ -146,23 +140,28 @@ G.Grove=(()=>{
   }
   function root(c,z,k,active=false) {
     const a=Math.atan2(z.to.y-z.y,z.to.x-z.x),length=Math.hypot(z.to.x-z.x,z.to.y-z.y)
-    const col=z.kind==='vine'?lime:z.kind==='bramble'?rose:amber
+    const col=z.kind==='bramble'?rose:z.key==='u'?mint:lime
     c.save();c.translate(z.x,z.y);c.rotate(a)
-    c.beginPath();c.roundRect(-z.r,-z.r,length+z.r*2,2*z.r,z.r)
-    c.fillStyle=active?'#9f362f99':'#43182d76';c.fill()
-    G.Danger.outline(c,col,2)
-    c.clip()
-    c.beginPath();c.moveTo(-z.r,0)
-    for(let u=-z.r;u<=length+z.r;u+=6) c.lineTo(u,4*Math.sin(u*.1))
-    G.Danger.outline(c,active?lime:'#bc8346',4)
-    c.fillStyle=bone;c.fillRect(-z.r,-z.r+3,(length+2*z.r)*k,2)
-    for(let u=5;u<length;u+=28) thorn(c,u,7,active?22:7+11*k,col)
+    // Paired stems twist around one another as their thorns harden.
+    for(const side of [-1,1]) {
+      c.beginPath()
+      for(let u=-z.r*.6;u<=length+z.r*.6;u+=4)
+        c.lineTo(u,side*z.r*.42*Math.sin(u*.066))
+      c.lineWidth=4+6*k;c.strokeStyle='#402333';c.stroke()
+      c.lineWidth-=3;c.strokeStyle=active?'#60982d':'#b6773e';c.stroke()
+      for(let u=0;u<=length+3;u+=19) {
+        const y=side*z.r*.42*Math.sin(u*.066)
+        c.save();c.translate(u,y);c.scale(side,side)
+        thorn(c,0,2,4+(z.r*.68+3)*k,col)
+        c.restore()
+      }
+    }
     c.restore()
   }
   function pod(c,z,k,lit=false) {
-    circle(c,z,z.r,lit?bone:rose,2,1,lit?'#ff98458f':'#47183668')
-    circle(c,z,z.r-5,amber,2,k)
     c.save();c.translate(z.x,z.y)
+    const size=(.34+.66*k)*Math.min(1.6,z.r/24)
+    c.scale(size,size)
     for(let i=0;i<6;i++) {
       c.rotate(tau/6)
       c.beginPath()
@@ -170,22 +169,20 @@ G.Grove=(()=>{
       c.fillStyle=lit?'#fff6ae':'#8ed84b';c.fill()
       c.strokeStyle='#19342a';c.lineWidth=2;c.stroke()
     }
-    circle(c,{x:0,y:0},4+k*6,bone,1.5,1,lit?'#ff532d':'#ec8123')
+    c.beginPath();c.ellipse(0,0,8,10,0,0,tau)
+    c.fillStyle=lit?'#ff532d':'#ec8123';c.fill()
+    c.fillStyle=bone;c.fillRect(-4,-6,4,5)
     c.restore()
   }
   function spores(c,q,k,lit=false) {
-    c.save()
-    c.setLineDash([8,5])
-    circle(c,q,q.r,lit?mint:lime,2,1,lit?'#88efb541':'#4d3a2755')
-    c.setLineDash([])
-    if(!lit) circle(c,q,q.r-6,bone,2,k)
-    for(let i=0;i<19;i++) {
-      const u=offset(q,i*2.4,q.r*(.07+.75*i/19))
+    const t=G.Settings.get('reduceMotion')?0:q.age
+    for(let i=0;i<30;i++) {
+      const u=offset(q,i*2.4+t*.62,q.r*(.63+.37*k)*Math.sqrt((i+1)/30))
+      const y=u.y-4*Math.sin(4*t+i)
       c.fillStyle=i%2?lime:mint
-      c.fillRect(u.x-2,u.y-2,4,4)
-      if(i%4===0) c.fillRect(u.x-1,u.y-4,2,8)
+      c.fillRect(u.x-2,y-2,lit?5:3,lit?5:3)
+      if(i%4===0) c.fillRect(u.x-1,y-4,2,8)
     }
-    c.restore()
   }
   function bark(c,q,k,lit) {
     const a=q.a-q.arc/2
@@ -200,35 +197,15 @@ G.Grove=(()=>{
     }
     c.restore()
   }
-  function warning(c,f,k) {
-    if(f.braceAt) bark(c,f.braceAt,k,false)
-    if(f.route) {
-      for(const l of f.route) {
-        if(f.branches.includes(l)) G.Hazards.lane(c,l.x,l.y,l.a,l.length,2*l.r,k)
-        else {
-          c.save();c.setLineDash([6,7]);c.beginPath();c.moveTo(l.x,l.y)
-          c.lineTo(l.to.x,l.to.y);G.Danger.outline(c,mint,2);c.restore()
-        }
-      }
-    }
-    if(f.tunnel) {
-      c.save();c.setLineDash([4,8]);c.beginPath();c.moveTo(f.tunnel.x,f.tunnel.y)
-      c.lineTo(f.x,f.y);G.Danger.outline(c,amber,4);c.restore()
-    }
+  function sprout(c,e,f,k) {
+    if(f.braceAt && !f.tunnel) bark(c,f.braceAt,k,false)
+    if(f.tunnel && e.submerged) thicket(c,{x:e.x,y:e.y,r:14},.4)
     if(f.vine) root(c,f.vine,k)
-    if(f.kind==='fan') spores(c,f,k)
     if(f.pools && !f.bud && !f.mine && !(f.kind==='herd' && f.progress!=null))
       for(const q of f.pools) pod(c,q,k*.45)
-    if(f.route || f.pools || f.kind==='heartbark') return
-    if(f.branches) for(const z of f.branches) root(c,z,k)
-    else if(f.to) root(c,f,k)
-    else if(f.kind==='seed') pod(c,f,k*.45)
-    else if(f.shape==='annulus') ring(c,f,k)
-    else if(['spores','pipes','hive'].includes(f.kind)) spores(c,f,k)
-    else {
-      circle(c,f,f.r,rose,3,1,'#f9564238')
-      circle(c,f,f.r-6,bone,2,k)
-    }
+    if(f.kind==='seed') pod(c,f,k*.45)
+    if(['spores','pipes','hive','fan','spore-slam'].includes(f.kind)) spores(c,f,k)
+    if(f.kind==='grove-slam') thicket(c,f,k)
   }
   function ground(c,st) {
     c.save()
@@ -236,7 +213,7 @@ G.Grove=(()=>{
     for(const z of s.fields) {
       const k=z.wind?Math.min(1,z.age/z.wind):1
       if(z.kind==='cloud') spores(c,z,k,true)
-      if(z.kind==='rim') ring(c,z,k)
+      if(z.kind==='rim') thicket(c,z,k,true)
       if(z.kind==='vine') root(c,z,k,true)
     }
     for(const z of s.fields) if(z.kind==='pod') pod(c,z,Math.min(1,z.age/z.wind),z.age>=z.wind)
@@ -248,14 +225,8 @@ G.Grove=(()=>{
     for(const e of G.EnemyMgr.list) {
       if(e.dead) continue
       if(e.bark) bark(c,{x:e.x,y:e.y,r:e.r+20,a:e.bark.a,arc:e.bark.arc},1,true)
-      if(e.flank) {
-        const q=e.flank.target
-        c.save();c.setLineDash([4,10])
-        c.beginPath();c.moveTo(e.x,e.y);c.lineTo(q.x,q.y);G.Danger.outline(c,mint,1.5)
-        c.restore()
-      }
     }
     c.restore()
   }
-  return {tick,light,warning,ground}
+  return {tick,light,sprout,ground,root,thicket}
 })()

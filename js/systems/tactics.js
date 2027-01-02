@@ -1,8 +1,8 @@
 // Committed attacks use simulation time and a fixed world bearing. Hostile
 // cues stay in the danger pass even when friendly effects are dimmed.
 G.Tactics=(()=>{
-  const tau=2*Math.PI
   const affixes=['Swift','Molten','Rooted','Warded']
+  const rushSpeed=480,rushTime=.55
   const archers=['ranged','fan']
   // Only enemy telegraphs use this clock. Recovery, active effects, terrain
   // and boss encounters keep their own durations.
@@ -55,7 +55,7 @@ G.Tactics=(()=>{
   function channel(e,a) {
     e.aim=archers.includes(e.role)?G.BossItems.lure(e,a):a
     e.wind=e.windTime=windup(e.role==='summoner'?1.05:archers.includes(e.role)?.74:.82)
-    if(['charger','jumper'].includes(e.role)) e.charge=[Math.cos(a)*480,Math.sin(a)*480]
+    if(['charger','jumper'].includes(e.role)) e.charge=[Math.cos(a)*rushSpeed,Math.sin(a)*rushSpeed]
   }
   function release(e) {
     if(e.role==='summoner') {
@@ -65,90 +65,109 @@ G.Tactics=(()=>{
         G.Spawner.minion(e,e.x+Math.cos(a)*32,e.y+Math.sin(a)*32)
       }
     } else if(archers.includes(e.role)) e.shoot(e.aim,e.role==='fan'?3:1)
-    else e.rush=.55
+    else e.rush=rushTime
   }
-  function warning(c,e) {
-    const k=1-e.wind/e.windTime
-    if(e.role==='summoner') {
-      ring(c,e,47,k,true)
-      return
+  // Read the attack's existing clock. No extra anticipation, timers or RNG.
+  function coil(a,k,dive,cold=false) {
+    const t=G.Settings.get('reduceMotion')?.78:Math.sqrt(k)
+    const pull=Math.cos(a)*t
+    return {state:'windup',k,dir:G.Sprites.dirFromAngle(a),cold,
+      sx:1+(dive?.24:-.09)*t,sy:1+(dive?-.39:.18)*t,
+      lean:-.15*pull,recoil:-5*pull,sample:.38*t,heat:.1+.38*t*t}
+  }
+  function charge(a,travel) {
+    const still=G.Settings.get('reduceMotion')
+    return {state:'charge',dir:G.Sprites.dirFromAngle(a),sample:.76,
+      sx:1.1,sy:.93,lean:still?0:.22*Math.cos(a),recoil:0,
+      trail:still?0:Math.min(32,travel),a}
+  }
+  function pose(e) {
+    if(e.dead) return
+    if(e.rush>0) return charge(e.aim,rushSpeed*(rushTime-e.rush))
+    if(e.wind>0) return coil(e.aim,1-e.wind/e.windTime,!!e.charge)
+    const f=e.intent||e.outrider||e.fuse||e.payload
+    if(!f || f.progress==null && !(f.age+1e-9<f.wind)) return
+    const legs=e.outrider?f.tracks[1]:f.route||f.tracks?.[0]
+    let travel=f.progress?f.progress*f.length:0
+    let a=f.a??(f===e.fuse?Math.PI/2-e.anim.dir*Math.PI/4:Math.atan2(f.y-e.y,f.x-e.x))
+    // Start a fresh trail at each bend. A second rider owns its own path.
+    if(legs) for(const l of legs) {
+      a=l.a
+      if(travel<=l.length) break
+      travel-=l.length
     }
-    if(e.charge) return G.Hazards.lane(c,e.x,e.y,e.aim,264,e.r*2,k)
+    if(f.progress!=null) return f.kind==='wall'?null:charge(a,travel)
+    const dive=!!legs || ['charge','thrust','leap','hop','burrow'].includes(f.kind)
+    return coil(a,G.U.clamp(f.age/f.wind,0,1),dive,!!f.tidal)
+  }
+  function dust(c,x,y,r,p) {
+    if(G.Settings.get('reduceMotion')) return
     c.save()
-    c.translate(e.x,e.y)
-    for(const offset of e.role==='fan'?[-.32,0,.32]:[0]) {
+    c.globalAlpha*=G.Settings.get('dangerOpacity')
+    for(let i=0;i<10;i++) {
+      const t=(p.k*1.4+i*.37)%1
+      const u=(i%2?1:-1)*r*(.36+.84*t)
+      const v=-Math.sin(t*Math.PI)*r*(.32+i%4*.13)
+      c.fillStyle=p.cold?(i%3?'#95edff':'#ebfffe'):(i%3?'#ffb34f':'#fff1a5')
+      c.fillRect(Math.round(x+u),Math.round(y+v),i%3+3,2+i%2)
+    }
+    c.restore()
+  }
+  function actor(c,e,y,opts) {
+    const p=pose(e)
+    if(p?.state==='windup') dust(c,e.x,y,e.r*1.55,p)
+    else if(e.miniBoss && !e.dead) {
+      const k=(G.Game.st.time-e.arrival)/2.6
+      if(k<1) dust(c,e.x,y,e.r*1.2,{k})
+    }
+    if(p?.trail && !e.freeze && !(e.rush && (e.root || e.stun))) for(const k of [1,.5]) {
+      const n=k*p.trail
+      e.anim.draw(c,e.x-n*Math.cos(p.a),y-n*Math.sin(p.a),
+        {pose:p,sink:opts.sink,alpha:(.47-.31*k)*G.Settings.get('dangerOpacity')})
+    }
+    opts.pose=p
+    e.anim.draw(c,e.x,y,opts)
+    if(e.dex===13 && p?.state==='windup') {
+      // Sunfield Knight: the lance tip is 19 pixels ahead of the anchor.
+      const side=e.anim.lastFlip?-1:1
+      const px=G.Sprites.PX*e.anim.drawScale
+      const shine=G.Settings.get('reduceMotion')?7:4+7*p.k
       c.save()
-      c.rotate(e.aim+offset)
-      c.beginPath();c.moveTo(e.r,0);c.lineTo(470,0)
-      G.Danger.outline(c,G.Danger.amber,4)
-      c.lineWidth=2;c.strokeStyle=G.Danger.crimson;c.stroke()
-      const x=18+432*k
-      c.beginPath();c.moveTo(x-8,-5);c.lineTo(x,0);c.lineTo(x-8,5)
-      G.Danger.outline(c,G.Danger.light,3)
+      c.globalAlpha*=G.Settings.get('dangerOpacity')
+      c.translate(e.x+p.recoil,y+opts.sink);c.rotate(p.lean)
+      c.translate(side*19*px*p.sx,-15*px*p.sy)
+      c.rotate(-.32*side)
+      c.fillStyle='#fff9ac'
+      for(let i=0;i<4;i++) {
+        c.rotate(Math.PI/2)
+        c.beginPath();c.moveTo(-2,0);c.lineTo(0,-shine);c.lineTo(2,0);c.fill()
+      }
+      c.fillStyle='#fff';c.fillRect(-2,-2,4,4)
       c.restore()
     }
-    c.restore()
-  }
-  function ring(c,f,r,k,star) {
-    c.save();c.translate(f.x,f.y)
-    c.beginPath();c.arc(0,0,r,0,tau)
-    c.fillStyle=G.Danger.crimson+(k<1?'38':'94');c.fill()
-    G.Danger.outline(c,G.Danger.amber,2)
-    c.beginPath();c.arc(0,0,r-5,-tau/4,tau*(k-.25))
-    G.Danger.outline(c,G.Danger.light,2)
-    if(star) for(let i=0;i<6;i++) {
-      c.rotate(tau/6)
-      c.beginPath();c.moveTo(-5,r-2);c.lineTo(0,r-13);c.lineTo(5,r-2)
-      G.Danger.outline(c,G.Danger.amber,2)
-    }
-    c.restore()
   }
   function ground(c,st) {
     for(const e of G.EnemyMgr.list) if(guarding(e)) {
-      c.beginPath();c.arc(e.x,e.y,102,0,tau)
-      c.fillStyle='#62caff21';c.fill()
-      c.strokeStyle='#a8ecff';c.lineWidth=2;c.stroke()
+      // Show the actual bonds to protected allies, without a floor disc.
+      c.strokeStyle='#a8ecff';c.lineWidth=2
       for(const ally of G.EnemyMgr.list) {
         if(ally.dead || ally.boss || ally.role==='shielder' || G.U.dist2(e.x,e.y,ally.x,ally.y)>102**2) continue
         c.beginPath();c.moveTo(e.x,e.y);c.lineTo(ally.x,ally.y);c.stroke()
       }
     }
-    for(const f of st.enemyFields) ring(c,f,f.r,Math.min(1,f.age/f.wind),f.snare)
+    for(const f of st.enemyFields) {
+      const k=Math.min(1,f.age/f.wind)
+      if(f.snare) G.Grove.thicket(c,f,k)
+      else G.Caldera.pool(c,f,k,k===1)
+    }
   }
-  // Small outlined silhouettes identify the weapon before its first windup.
-  const icons={
-    link:'M-2 -4 L1 -7 Q7 -10 8 -4 L4 0 M-4 0 L-8 4 Q-7 10 -1 7 L2 4 M-4 4 L4 -4',
-    flare:'M-5 0 L0 -5 L5 0 L0 5 Z M0 -9 V-6 M0 6 V9 M-9 0 H-6 M6 0 H9',
-    plant:'M-5 8 V-8 L7 -5 L-5 0',
-    ranged:'M-5 -7 Q6 0 -5 7 Z M-7 0 H8 L4 -3 M8 0 L4 3',
-    charger:'M-7 -5 L-2 0 L-7 5 M0 -5 L5 0 L0 5',
-    summoner:'M0 -8 L6 0 L0 8 L-6 0 Z M-8 0 H8',
-    shielder:'M-6 -6 H6 V0 Q6 5 0 8 Q-6 5 -6 0 Z M0 -6 V6',
-    bomber:'M0 -8 V8 M-8 0 H8 M-5 -5 L5 5 M5 -5 L-5 5'
-  }
-  const paths={}
-  function badge(c,e,rise) {
-    const first=e.c.mechanics?.[0].kind
-    const role=first?({charge:'charger',guard:'shielder',thrust:'shielder',dive:'flare'}[first]||first):
-      e.role==='fan'?'ranged':e.role==='jumper'?'charger':e.role
-    if(!icons[role] && !e.affix) return
+  function affixName(c,e,rise) {
     c.save()
-    c.translate(Math.round(e.x),Math.round(e.headY(rise))-13-(e.hp<e.maxHp && !e.elite?14:0))
-    const w=e.affix?(icons[role]?82:66):22
-    c.beginPath();c.roundRect(-w/2,-11,w,22,6)
-    c.fillStyle='#170d20';c.fill()
-    const col=e.affix?'#ffda61':role==='shielder'?'#a8ecff':'#ffbe73'
-    c.lineWidth=1.5;c.strokeStyle=col;c.stroke()
-    if(e.affix) {
-      c.textAlign='center';c.font='bold 15px Pixel';c.fillStyle=col
-      c.fillText(e.affix.toUpperCase(),icons[role]?10:0,5,58)
-    }
-    if(icons[role]) {
-      c.translate(-w/2+11,0)
-      c.lineWidth=2
-      c.stroke(paths[role]??=new Path2D(icons[role]))
-    }
+    c.textAlign='center';c.font='bold 15px Pixel';c.fillStyle='#ffda61'
+    c.lineWidth=4;c.strokeStyle='#170d20'
+    const name=e.affix.toUpperCase(),y=Math.round(e.headY(rise))-8
+    c.strokeText(name,e.x,y,62);c.fillText(name,e.x,y,62)
     c.restore()
   }
-  return {windup,affixes,affix,fields,protect,channel,release,warning,ground,badge}
+  return {windup,affixes,affix,fields,protect,channel,release,ground,affixName,actor,pose,coil,charge,dust}
 })()

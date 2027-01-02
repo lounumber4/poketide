@@ -470,7 +470,7 @@ for(const level of [1,2,3,4,5,6,7,8,9,10,12]) {
 }
 console.log('PASS ring boundaries, delayed vents, links, lane gaps, Protection from Red, landing and caps')
 
-// Reduced motion can remove spin and the moving sky, never a collision edge.
+// Reduced motion preserves the fissure positions and the caster pose.
 {
   const {e,p,st,s,spawn,step}=fight(192)
   s.next=0;step(dt)
@@ -485,11 +485,13 @@ console.log('PASS ring boundaries, delayed vents, links, lane gaps, Protection f
       return o[k]??(()=>{})
     }})
     G.Caldera.ground(c,st)
-    for(const o of enemies.list) G.Caldera.warning(c,o.intent,.5)
+    for(const o of enemies.list) G.Caldera.cast(c,o.intent,.5)
     return paths
   }
   const full=geometry(false)
-  assert(full.filter(([op])=>op==='roundRect').length>=3)
+  assert(!full.some(([op])=>op==='roundRect'),'capsule overlay')
+  assert(full.filter(([op])=>op==='lineTo').length>30,'missing physical terrain')
+  assert.equal(G.Tactics.pose(e).state,'windup')
   assert.deepEqual(geometry(true),full)
   G.Settings.set('reduceMotion',false)
   for(const level of [8,5,2,5,8,12]) {
@@ -499,4 +501,4 @@ console.log('PASS ring boundaries, delayed vents, links, lane gaps, Protection f
     assert(!s.vents.length)
   }
 }
-console.log('PASS full warning geometry with reduced motion, retreat and re-entry')
+console.log('PASS physical seams and windup with reduced motion, retreat and re-entry')

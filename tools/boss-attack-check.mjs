@@ -2,7 +2,7 @@
 // unrelated terrain, ordinary foes, player spells and the HUD out of it.
 export function watchBossArt() {
   const c=document.querySelector('#field').getContext('2d')
-  let active,hud,item,points=[],arcs=[],rects=[],strokes=0
+  let active,item,points=[],arcs=[],rects=[],strokes=0
   const stats={frames:0,paints:0,shots:0,drops:0,blades:0,stages:{}}
   function check(ok,msg) {
     if(!ok) throw Error([active?.dex,active?.stage?.name,msg].join(' '))
@@ -13,7 +13,6 @@ export function watchBossArt() {
   }
   for(const [obj,key] of [[G.PlainsArt,'front'],[G.PlainsArt,'draw'],[G.BossEffects,'actors'],[G.BossEffects,'ground'],[G.BossItemArt,'draw']]) {
     wrap(obj,key,(run,ctx,d)=>{
-      hud=false
       item=obj===G.BossItemArt
       active=item?G.Game.st.encounter:key==='ground'?d.encounter:d
       try {
@@ -27,10 +26,6 @@ export function watchBossArt() {
       } finally {active=null}
     })
   }
-  wrap(c,'resetTransform',run=>{
-    if(active?.stage.name==='keys') hud=true
-    return run()
-  })
   wrap(c,'beginPath',run=>{
     if(active) {points=[];arcs=[];rects=[]}
     return run()
@@ -64,7 +59,7 @@ export function watchBossArt() {
       if(key.endsWith('Rect')) {
         check(!(size(Math.abs(w),Math.abs(h))&&unsafeColor(style)),'tinted rectangle '+style)
       } else {
-        for(const [u,v] of rects) check(!size(u,v)||hud&&v===34&&['#100c24','#ffcf54'].includes(style),'lane '+u+' x '+v)
+        for(const [u,v] of rects) check(!size(u,v),'lane '+u+' x '+v)
         for(const a of arcs) {
           // Only specific actors at their actual sizes can use large arcs.
           if(a.r<28||a.span<.55) continue

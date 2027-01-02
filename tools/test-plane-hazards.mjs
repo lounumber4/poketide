@@ -39,7 +39,13 @@ function scenarios() {
       arc.apply(this,arguments)
     }
     try { h.draw(c) } finally { c.arc=arc }
-    if(z.planeHazard && z.elapsed==null) {
+    if(z.elapsed==null) {
+      if(!z.planeHazard) {
+        const early=pixels(z,false)
+        z.age=z.wind/2
+        check(pixels(z,false)!==early,'static zoner projectile')
+        z.age=0
+      }
       check(!arcs.length,'pre-impact ring '+z.key)
       return
     }

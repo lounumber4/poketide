@@ -364,6 +364,13 @@ body:has(#field:not([hidden]))::before{content:"";pointer-events:none;position:f
 .boss-hud.titan{border-color:#ffe58a;background:linear-gradient(117deg,#60377c,#120b26 49%,#392254)}
 .boss-hud.countdown small{color:#fff1c9;background:#892e28;padding:3px 7px;outline:1px solid #ff985f;font-variant-numeric:tabular-nums}
 .boss-hud.countdown .boss-track i{display:none}
+@media(min-width:1131px) and (min-height:521px){
+ .boss-hud.overhead{grid-template-columns:auto minmax(0,1fr) auto;padding:8px 18px;gap:14px}
+ .boss-hud.overhead :is(img,.boss-title span){display:none}
+ .boss-hud.overhead .boss-title strong,.boss-hud.overhead small{font-size:.95rem}
+ .boss-hud.overhead .boss-track{grid-column:2;grid-row:1;height:10px}
+ .boss-hud.overhead>small{grid-column:3;grid-row:1}
+}
 .boss-loot section{background:radial-gradient(ellipse at top,#513461,#1c1029 61%,#100d1e);border:3px double #ffda89}
 .boss-loot h2{color:#ffdf8f;margin-bottom:4px}
 .boss-loot .prize{width:156px;display:block;margin:auto}

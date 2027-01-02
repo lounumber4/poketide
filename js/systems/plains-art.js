@@ -6,22 +6,6 @@ G.PlainsArt=(()=>{
     c.lineWidth=width+4;c.strokeStyle=ink;c.stroke()
     c.lineWidth=width;c.strokeStyle=col;c.stroke()
   }
-  function badge(c,text,x,y,col=white,size=17) {
-    c.save()
-    c.font='900 '+size+'px Nunito, sans-serif'
-    c.textAlign='center';c.textBaseline='middle'
-    const width=c.measureText(text).width+20
-    c.beginPath();c.roundRect(x-width/2,y-(size+9)/2,width,size+9,7)
-    c.fillStyle=ink;c.fill()
-    c.strokeStyle=col;c.lineWidth=2;c.stroke()
-    c.fillStyle=col;c.fillText(text,x,y+1)
-    c.restore()
-  }
-  function chevron(c,p,a,col,size=10) {
-    c.save();c.translate(p.x,p.y);c.rotate(a)
-    c.beginPath();c.moveTo(-size,-size);c.lineTo(0,0);c.lineTo(-size,size)
-    edge(c,col,4);c.restore()
-  }
   // Physical limits of the dock and the banquet table. Anchor the
   // stanchions at the actual hard stop, including in practice.
   function rail(c,o,rx,ry,rope) {
@@ -106,7 +90,12 @@ G.PlainsArt=(()=>{
     const scale=Math.min(w/490,h/560,h>w?1.4:1.16)
     const top=h*(d.st.arena?.23:h>w?.293:.234)
     c.save();c.resetTransform();c.translate(w/2,top);c.scale(scale,scale)
-    badge(c,[s.call,d.remaining.toFixed(1)].filter(Boolean).join('  '),0,0,gold,25)
+    // The reverse-order puzzle and its remaining time share plain HUD text.
+    const label=[s.call,d.remaining.toFixed(1)].filter(Boolean).join('  ')
+    c.font='900 25px Nunito, sans-serif'
+    c.textAlign='center';c.textBaseline='middle'
+    c.strokeStyle=ink;c.lineWidth=5;c.strokeText(label,0,0)
+    c.fillStyle=gold;c.fillText(label,0,0)
     c.restore()
   }
   function attachment(c,d,b,p,rise) {
@@ -125,7 +114,7 @@ G.PlainsArt=(()=>{
     const h=b.bodyH,k=p.state==='windup'?d.k:1
     const col=b.exposed?mint:d.second?'#ff9665':gold
     c.save()
-    c.globalAlpha*=G.Settings.get('effectOpacity')
+    c.globalAlpha*=G.Settings.get('dangerOpacity')
     c.translate(b.x,b.y-rise-h*(b.exposed?.32:.71))
     c.scale(b.anim.lastFlip?-1:1,1)
     const swing=G.Settings.get('reduceMotion')?1:k
@@ -165,5 +154,5 @@ G.PlainsArt=(()=>{
     }
     c.restore()
   }
-  return {front,draw,badge,attachment,edge,chevron,rail}
+  return {front,draw,attachment,edge,rail}
 })()

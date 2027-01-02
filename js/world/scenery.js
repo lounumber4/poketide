@@ -277,89 +277,56 @@ G.Scenery=(()=>{
   function ground(c) {
     const reduced=G.Settings.get('reduceMotion')
     for(const z of G.Environment.embers) G.HazardArt.paint(c,z,reduced)
-    for(const l of G.Environment.lashes) if(l.age<=l.wind+.18) {
-      c.beginPath();c.moveTo(l.x,l.y);c.arc(l.x,l.y,l.r,l.angle-l.arc,l.angle+l.arc)
-      c.fillStyle=G.Danger.crimson+'54';c.fill()
-    }
     for(const t of G.Environment.traps) {
-      if(t.armed && !t.solid) {
-        if(t.to) {
-          c.beginPath();c.moveTo(t.x,t.y);c.lineTo(t.to.x,t.to.y)
-          c.strokeStyle=G.Hazards.themes[t.key].color+'80'
-          c.lineWidth=t.r*2;c.lineCap='round';c.stroke();c.lineCap='butt'
-        }
-        if(t.type==='sapling') c.drawImage(sprite('corrupt',0,0,true),t.x-45,t.y-72,90,90)
-        else G.HazardArt.paint(c,{...t,age:t.age%1,wind:1},reduced)
-        continue
-      }
-      if(!t.armed) continue
-      c.fillStyle=ink
-      c.beginPath();c.arc(t.x,t.y,t.r*.78,0,tau);c.fill()
-      c.fillStyle=G.Hazards.themes[t.key].color
-      for(let i=0;i<12;i++) {
-        const a=i*tau/12,d=t.r*(.34+.28*(i%2))
-        c.fillRect(round(t.x+cos(a)*d)-3,round(t.y+sin(a)*d)-3,6,6)
-      }
-      if(t.solid) c.drawImage(sprite(t.type==='standard'?'pillar':'hedge',0,0,false),t.x-60,t.y-96,120,120)
+      c.save()
+      const k=Math.min(1,t.age/t.wind)
+      // The trap survives its caster. Grow the actual obstacle in place
+      // and let the material fade as the last damaging tick expires.
+      c.globalAlpha*=Math.min(1,.45+k, .45+(t.life-t.age)*3)
+      if(t.to) {
+        if(t.key==='r') G.Caldera.seam(c,t,k,t.armed)
+        else if(t.key==='w') dust(c,t,k,reduced)
+        else G.Grove.root(c,t,k,t.armed)
+      } else if(t.solid || !t.armed && t.barrier || t.type==='sapling') {
+        const tree=t.type==='sapling',size=(tree?90:120)*(.4+.6*k)
+        const type=tree?'corrupt':t.type==='standard'?'pillar':'hedge'
+        c.drawImage(sprite(type,0,0,tree),t.x-size/2,t.y-size*.8,size,size)
+      } else if(t.key==='r') G.Caldera.pool(c,t,k,t.armed)
+      else if(t.key==='g'||t.type==='spikes') G.Grove.thicket(c,t,k)
+      else G.HazardArt.paint(c,{...t,age:t.armed?1+(t.age%1)*.2:t.age,wind:t.armed?1:t.wind},reduced)
+      c.restore()
     }
   }
-  function danger(c) {
-    const {crimson,amber,light,violet}=G.Danger
-    c.save()
-    for(const l of G.Environment.lashes) {
-      if(l.age>l.wind+.18) continue
-      const k=Math.min(1,l.age/l.wind)
-      c.save()
-      c.translate(l.x,l.y);c.rotate(l.angle)
-      c.beginPath();c.moveTo(0,0);c.arc(0,0,l.r,-l.arc,l.arc);c.closePath()
-      G.Danger.outline(c,amber,4)
-      c.beginPath();c.arc(0,0,l.r-8,-l.arc,l.arc*(2*k-1))
-      G.Danger.outline(c,light,3)
-      if(l.hit) {
-        const sweep=G.Settings.get('reduceMotion')?0:(l.age-l.wind)/.09-1
-        c.rotate(l.arc*sweep)
-        c.beginPath();c.moveTo(0,0);c.lineTo(65,-13);c.lineTo(123,0)
-        G.Danger.outline(c,crimson,11)
-        c.strokeStyle=light;c.lineWidth=3;c.stroke()
-      }
-      c.restore()
-    }
-    for(const t of G.Environment.traps) {
-      c.save();c.translate(t.x,t.y)
-      c.beginPath()
-      if(t.to) {
-        c.rotate(Math.atan2(t.to.y-t.y,t.to.x-t.x))
-        c.roundRect(-t.r,-t.r,88+2*t.r,2*t.r,t.r)
-      } else if(t.armed) c.arc(0,0,t.r,0,tau)
-      else {
-        // Keep a stationary warning under a fallen foe without a countdown ring.
-        c.moveTo(0,-t.r);c.lineTo(t.r,0);c.lineTo(0,t.r);c.lineTo(-t.r,0);c.closePath()
-      }
-      c.fillStyle=violet+'22';c.fill()
-      G.Danger.outline(c,violet,3)
-      const tint=G.Hazards.themes[t.key].color
-      if(t.to) {
-        for(let x=32;x<=88;x+=18) {
-          c.beginPath();c.moveTo(x-7,-8);c.lineTo(x,0);c.lineTo(x-7,8)
-          G.Danger.outline(c,tint,3)
-        }
-      } else if(t.role===5) {
-        for(let i=0;i<8;i++) {
-          c.rotate(tau/8)
-          c.beginPath();c.moveTo(-6,t.r-9);c.lineTo(0,t.r-24);c.lineTo(6,t.r-9)
-          G.Danger.outline(c,tint,3)
-        }
-      } else if(t.role===1) {
-        c.beginPath();c.moveTo(0,-19);c.lineTo(14,0);c.lineTo(0,19);c.lineTo(-14,0);c.closePath()
-        G.Danger.outline(c,tint,3)
-      }
-      c.restore()
-      if(!t.armed) continue
-      const progress=(t.life-t.age)/(t.life-t.wind)
-      c.beginPath();c.arc(t.x,t.y,t.r-6,-tau/4,tau*(progress-.25))
-      G.Danger.outline(c,amber,2)
+  function dust(c,t,k,reduced) {
+    const a=Math.atan2(t.to.y-t.y,t.to.x-t.x)
+    const n=Math.hypot(t.to.x-t.x,t.to.y-t.y)
+    const time=reduced?0:t.age
+    c.save();c.translate(t.x,t.y);c.rotate(a)
+    for(let i=0;i<48;i++) {
+      const x=(i*43+time*57)%(n+24)-12
+      const y=t.r*.78*sin(i*7+time*3)
+      c.fillStyle=i%3?'#935229bd':'#ffd570'
+      c.fillRect(x,y,4+k*(i%9),3+k*3)
     }
     c.restore()
+  }
+  function danger(c) {
+    for(const l of G.Environment.lashes) {
+      if(l.age>l.wind+.18) continue
+      const k=Math.min(1,l.age/l.wind),still=G.Settings.get('reduceMotion')
+      const turn=l.hit?(still?0:(l.age-l.wind)/.09-1):-k
+      const reach=l.r*(l.hit?1:.32+.32*k)
+      c.save()
+      c.translate(l.x,l.y);c.rotate(l.angle+l.arc*turn)
+      c.lineJoin='round'
+      c.beginPath();c.moveTo(0,0);c.lineTo(reach*.46,-16);c.lineTo(reach,0)
+      c.moveTo(reach*.62,-11);c.lineTo(reach*.78,-25)
+      G.Danger.outline(c,'#8b4f41',12)
+      c.strokeStyle=l.hit?'#ffecb5':'#ffac62';c.lineWidth=3;c.stroke()
+      c.fillStyle='#fff8ae'
+      c.fillRect(reach-5,-5,10,8)
+      c.restore()
+    }
   }
   return {coast,draw,ground,danger}
 })()

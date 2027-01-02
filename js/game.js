@@ -335,7 +335,6 @@ G.Game = (() => {
     if(st.encounter) G.PlainsArt.draw(c,st.encounter,x,y,w,h)
   }
   function groundWarnings() {
-    for(const e of G.EnemyMgr.list) if(!e.dead && e.wind>0) e.drawWarning(c)
     G.Formations.draw(c,st.formation)
     if(!st.fen && !st.peaks && !st.forest) G.EnemyMechanics.draw(c,st)
     G.Combat.drawDanger(c)

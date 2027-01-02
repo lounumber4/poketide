@@ -81,21 +81,29 @@ function fixture() {
     check(far>near,'deep terrain')
     return {count,near,far}
   }
-  function hostile(color) {
-    const c=document.querySelector('#field').getContext('2d'),stroke=c.stroke
+  function hostile(pass) {
+    const c=document.querySelector('#field').getContext('2d')
     const samples=[]
     for(const opacity of [1,.1]) {
       G.Settings.set('effectOpacity',opacity)
-      const events=[]
-      c.stroke=function() {
-        if(this.strokeStyle===color) events.push(this.globalAlpha)
-        stroke.call(this)
+      const events=[],draw=G.Scenery[pass]
+      G.Scenery[pass]=ctx=>{
+        check(ctx===c && ctx.globalAlpha===1,'hostile alpha')
+        const save={}
+        for(const key of ['drawImage','fillRect','stroke','roundRect','arc']) {
+          save[key]=ctx[key]
+          ctx[key]=function(...args) {
+            events.push([key,ctx.globalAlpha])
+            save[key].apply(ctx,args)
+          }
+        }
+        try {draw(ctx)} finally {Object.assign(ctx,save)}
       }
-      try {game.draw()} finally {c.stroke=stroke}
-      check(events.length && events.every(a=>a===1),'hostile alpha')
-      samples.push(events.length)
+      try {game.draw()} finally {G.Scenery[pass]=draw}
+      check(events.length && events.every(([op])=>op!=='roundRect'&&op!=='arc'),'missing art or extra marker')
+      samples.push(JSON.stringify(events))
     }
-    check(samples[0]===samples[1],'opacity altered warnings')
+    check(samples[0]===samples[1],'opacity altered hostile art')
     G.Settings.set('effectOpacity',.8)
   }
   function placeTree() {
@@ -118,7 +126,7 @@ function fixture() {
     placeTree()
     frames(43)
     check(env.lashes.length===1 && p.hp===p.maxHp,'wake and windup')
-    hostile(G.Danger.amber)
+    hostile('danger')
     frames(10)
     check(p.hp<p.maxHp && env.lashes[0].hit,'branch damage')
     start('bog')
@@ -213,7 +221,7 @@ function fixture() {
       check(env.traps.length===1 && t.type===env.effects[plane.id][4],'elite trap throttle')
       environment(30)
       check(!t.armed && p.hp===p.maxHp,'trap warning')
-      hostile(G.Danger.violet)
+      hostile('ground')
       environment(42)
       check(t.armed,'armed')
       environment(170)

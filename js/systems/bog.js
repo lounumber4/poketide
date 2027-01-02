@@ -101,29 +101,30 @@ G.Bog=(()=>{
     }
     c.restore()
   }
-  function ring(c,z,r,color,k=1,width=2) {
-    c.beginPath()
-    c.arc(z.x,z.y,r,-tau/4,tau*(k-.25))
-    G.Danger.outline(c,color,width)
-  }
-  function seal(c,z,color,k,fill=color+'24') {
-    c.beginPath();c.arc(z.x,z.y,z.r,0,tau)
-    c.fillStyle=fill;c.fill()
-    G.Danger.outline(c,color,2)
-    if(k>0) ring(c,z,z.r-5,bone,Math.min(k,1),2.5)
+  function fumes(c,z,k,col) {
+    const t=G.Settings.get('reduceMotion')?0:z.age
+    const r=z.r||30
+    for(let i=0;i<24;i++) {
+      const a=i*2.4,d=r*Math.sqrt((i+1)/25)
+      const x=z.x+Math.cos(a)*d,y=z.y+Math.sin(a)*d
+      const lift=(i*.23+t*.84)%1
+      c.fillStyle='#250b35ac';c.fillRect(x-r*.16,y-4,r*.32,9)
+      c.fillStyle=col
+      c.fillRect(x-2,y-lift*(5+18*k),4,3+i%4)
+    }
   }
   function line(c,a,b,col,r=0) {
-    c.save()
-    c.lineCap='round'
-    c.beginPath();c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)
     if(r) {
-      c.strokeStyle=col+'ae';c.lineWidth=2*r+4;c.stroke()
-      c.strokeStyle='#311942';c.lineWidth=2*r;c.stroke()
-      c.strokeStyle=col+'37';c.stroke()
+      const n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/9)
+      for(let i=0;i<n;i++) {
+        const x=G.U.lerp(a.x,b.x,i/n),y=G.U.lerp(a.y,b.y,i/n)
+        c.fillStyle='#331354b0';c.fillRect(x-7,y-r*.7,16,r*1.4)
+        c.fillStyle=col;c.fillRect(x,y+Math.sin(i*6.97)*r*.83,5,5)
+      }
     }
+    c.beginPath();c.moveTo(a.x,a.y)
+    c.quadraticCurveTo((a.x+b.x)/2,(a.y+b.y)/2-9,b.x,b.y)
     G.Danger.outline(c,col,3)
-    c.setLineDash([5,9]);c.strokeStyle=bone;c.lineWidth=1.5;c.stroke()
-    c.restore()
   }
   function bones(c,z,col=bone) {
     c.save();c.translate(z.x,z.y)
@@ -135,7 +136,7 @@ G.Bog=(()=>{
     }
     c.restore()
   }
-  function marker(c,z) {
+  function headstone(c,z) {
     const {x,y,node}=z
     c.fillStyle='#251c39'
     c.beginPath();c.roundRect(x-13,y-32,26,35,[11,11,1,1]);c.fill()
@@ -145,59 +146,29 @@ G.Bog=(()=>{
     c.fillStyle='#12091b';c.fillRect(x-17,y-43,34,7)
     c.fillStyle=hot;c.fillRect(x-15,y-41,30*node.hp/node.maxHp,3)
   }
-  function warning(c,f,k) {
-    if(f.pools) for(const z of f.pools) seal(c,z,f.kind==='mire'?lime:lilac,k)
-    else if(f.kind==='summon') {
-      ring(c,f,f.r,lilac,k,3)
-      for(const site of f.sites) {
-        seal(c,{...site,r:23},lime,k,'#20132bd1')
-        bones(c,site)
-      }
-    }
-    else if(f.kind==='graves' || f.kind==='shore') {
-      for(const site of f.sites) seal(c,{...site,r:f.r},lilac,k)
-    } else if(f.kind==='thread') line(c,f,f.to,lime,f.r)
-    else if(f.kind==='consume') {
-      if(f.food && !f.food.dead) {
-        line(c,f,f.food,lime);ring(c,f.food,28,bone,k,4)
-      }
-    } else if(f.kind==='drain' || f.kind==='horn') {
-      ring(c,f,f.r,lilac,k)
-      if(f.kind==='drain') line(c,f,G.Game.player,lilac)
-    } else if(f.kind==='drag') {
-      line(c,f.body,f,bone);seal(c,f,hot,k)
-    } else return false
-    return true
+  function cast(c,f,k) {
+    if(f.pools) for(const z of f.pools) fumes(c,{...z,age:f.age},k,lilac)
+    if(f.sites) for(const site of f.sites) bones(c,site)
+    if(['venom','hex','web'].includes(f.kind)) fumes(c,f,k,lime)
+    if(f.kind==='consume' && f.food && !f.food.dead) wisp(c,f.food.x,f.food.y-22*k)
   }
   function vent(c,z) {
-    const k=z.age/z.wind,active=k>=1
-    const col=active?z.ring===3?lilac:lime:hot
-    seal(c,z,col,active?1-(z.age-z.wind)/z.life:k,active?'#250b35c2':'#ad255325')
+    const k=Math.min(1,z.age/z.wind)
+    const t=G.Settings.get('reduceMotion')?0:z.age
+    const col=k<1?hot:z.ring===3?lilac:lime
+    fumes(c,z,k,col)
     c.save();c.translate(z.x,z.y)
-    for(let i=0;i<6;i++) {
-      c.rotate(tau/6)
+    glow(c,0,-4,z.r,col+'88')
+    c.beginPath();c.ellipse(0,10,z.r*.56,10,0,0,tau)
+    c.fillStyle='#170d23';c.fill()
+    for(let i=-2;i<=2;i++) {
+      const x=10*i,top=(4*i*i-12+5*Math.sin(t*7+i))*k-(k===1?22:0)
+      c.fillStyle=i%2?lime:col
       c.beginPath()
-      c.moveTo(-6,z.r+6);c.lineTo(0,z.r-3);c.lineTo(6,z.r+6)
-      G.Danger.outline(c,col,3)
-    }
-    if(active) {
-      const t=G.Settings.get('reduceMotion')?0:z.age
-      glow(c,0,-4,z.r,col+'88')
-      c.beginPath();c.ellipse(0,10,z.r*.56,10,0,0,tau)
-      c.fillStyle='#170d23';c.fill();G.Danger.outline(c,lime,2)
-      for(let i=-2;i<=2;i++) {
-        const x=10*i,top=8*i*i-33+Math.round(5*Math.sin(t*7+i*2))
-        c.fillStyle=i%2?lime:col
-        c.beginPath()
-        c.moveTo(x-7,11);c.lineTo(x-4,top+14);c.lineTo(x-10,top+7)
-        c.lineTo(x+4,top);c.lineTo(x,top+8);c.lineTo(x+7,top+16);c.lineTo(x+4,12)
-        c.closePath();c.fill()
-        c.fillStyle=bone;c.fillRect(x-2,top-6,4,4);c.fillRect(x-2,1,4,9)
-      }
-    } else {
-      c.beginPath();c.moveTo(0,-21);c.lineTo(18,14);c.lineTo(-18,14);c.closePath()
-      c.fillStyle='#2c1228';c.fill();G.Danger.outline(c,hot,2)
-      c.fillStyle=bone;c.fillRect(-2,-10,4,12);c.fillRect(-2,5,4,4)
+      c.moveTo(x-7,11);c.lineTo(x-4,top+14);c.lineTo(x-10,top+7)
+      c.lineTo(x+4,top);c.lineTo(x,top+8);c.lineTo(x+7,top+16);c.lineTo(x+4,12)
+      c.closePath();c.fill()
+      c.fillStyle=bone;c.fillRect(x-2,top-6,4,4);c.fillRect(x-2,1,4,9)
     }
     c.restore()
   }
@@ -211,60 +182,53 @@ G.Bog=(()=>{
       if(z.to) {line(c,z,z.to,z.poison?lime:lilac,z.r);continue}
       if(z.kind==='drain') {
         line(c,z,p,lilac)
-        c.save();c.setLineDash([8,12]);ring(c,z,z.r,'#efbcff',1,1.5);c.restore()
+        fumes(c,z,k,lilac)
         continue
       }
       if(z.kind==='graves') {
         if(z.linked) {
           line(c,z.owner,z,lilac);line(c,z,p,lime)
-          seal(c,z,k>.72?hot:lilac,k)
+          fumes(c,z,k,k>.72?hot:lilac)
         }
-        if(!z.sentry) marker(c,z)
+        if(!z.sentry) headstone(c,z)
         continue
       }
-      if(z.kind==='cairn') {seal(c,z,lime,k);marker(c,z);continue}
-      if(z.poison) {
-        seal(c,z,lime,0,'#58871885')
-        for(let j=0;j<5;j++) {
-          const a=j*2.4,r=z.r*(.26+j*.11)
-          ring(c,{x:z.x+r*Math.cos(a),y:z.y+r*Math.sin(a)},3+j%3,'#d8ff74',1,1)
-        }
-        continue
-      }
+      if(z.kind==='cairn') {fumes(c,z,k,lime);headstone(c,z);continue}
+      if(z.poison) {fumes(c,z,k,lime);continue}
       if(z.kind==='web') {
-        seal(c,z,lilac,0)
         for(let i=0;i<8;i++) {
           const a=tau*i/8
           c.beginPath();c.moveTo(z.x,z.y);c.lineTo(z.x+z.r*Math.cos(a),z.y+z.r*Math.sin(a))
           c.lineWidth=1.5;c.strokeStyle=bone;c.stroke()
         }
-        ring(c,z,z.r*.72,lilac);ring(c,z,z.core,lime)
+        for(const r of [z.r*.72,z.core]) {
+          c.beginPath()
+          for(let i=0;i<=8;i++) c.lineTo(z.x+r*Math.cos(tau*i/8),z.y+r*Math.sin(tau*i/8))
+          c.stroke()
+        }
         if(Math.hypot(z.x-p.x,z.y-p.y)<=z.core) line(c,z,z.owner,lime)
         continue
       }
       if(z.travel) {
-        if(!z.ignited) line(c,z.body,z,bone)
         bones(c,z.body,z.ignited?hot:bone)
       }
       const explosive=z.kind==='blast' || z.travel || z.order || z.kind==='hex' && !z.bit
-      seal(c,z,explosive?hot:lilac,z.bite&&!z.bit?z.age/z.bite:k)
-      if(explosive) ring(c,z,Math.max(3,z.r*(1-(z.bite?z.age/z.bite:k))),hot)
-      if(z.order) {
-        c.fillStyle=bone
-        for(let j=0;j<z.order;j++) c.fillRect(z.x+(j-(z.order-1)/2)*8-2,z.y-7,4,14)
+      const heat=z.bite&&!z.bit?z.age/z.bite:k
+      fumes(c,z,heat,explosive?hot:lilac)
+      if(explosive) {
+        const q=z.travel?z.body:z
+        G.LiveArt.flame(c,q,7+14*heat,G.Settings.get('reduceMotion')?0:z.age*11)
       }
     }
     for(const z of s.returns) {
-      seal(c,{...z,r:z.spec.r},z.spec.hex?lilac:lime,z.age/z.spec.life)
+      fumes(c,{...z,r:z.spec.r},z.age/z.spec.life,z.spec.hex?lilac:lime)
       bones(c,z)
       for(const e of G.EnemyMgr.list)
         if(!e.dead && e.horn && Math.hypot(e.x-z.x,e.y-z.y)<=e.horn.r) line(c,e,z,bone)
     }
-    for(const e of G.EnemyMgr.list) if(!e.dead && e.horn) {
-      c.save();c.setLineDash([4,14]);ring(c,e,e.horn.r,'#ffd485');c.restore()
-    }
+    for(const e of G.EnemyMgr.list) if(!e.dead && e.horn) wisp(c,e.x,e.y-e.bodyH*.7)
     for(const z of s.vents) vent(c,z)
     c.restore()
   }
-  return {tick,light,ground,warning}
+  return {tick,light,ground,cast}
 })()

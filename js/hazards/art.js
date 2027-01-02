@@ -247,8 +247,6 @@ G.HazardArt = (() => {
   }
   function meteor(r,k,t) {
     if(t<0) {
-      oval('#381522',0,0,r,r)
-      cracks(r,k,'#ec5132')
       // Keep the falling rock's shadow without a growing red outline.
       oval('#120b17',0,0,4+k*16,3+k*9)
       const h=round(100*(1-k*k)), x=round(-h*.37),y=-h
@@ -318,7 +316,7 @@ G.HazardArt = (() => {
     begin()
     const radius=Math.floor(z.r/2)-2
     if(z.kind==='pull') whirlpool(radius,hit?4+t*5:k*4,k)
-    else painters[z.key](radius,k,t)
+    else (painters[z.key]||meteor)(radius,k,t)
     blit(c,z.x,z.y,fade)
   }
   function bind(c,pl) {
@@ -335,40 +333,15 @@ G.HazardArt = (() => {
     }
     blit(c,pl.x,pl.y,1)
   }
-  // Only hostile attacks and active sand use a hit-circle overlay.
+  // Only the persistent, active quicksand has a rim.
   function rim(c,z) {
-    const {x,y,r,theme,planeHazard}=z
-    const {crimson,violet,amber}=G.Danger,col=planeHazard?violet:amber
-    const active=z.elapsed!=null
-    const k=active?1-z.elapsed/theme.life:z.wind?z.age/z.wind:1
+    const {x,y,r,theme}=z
     c.save()
     c.translate(x,y)
     c.beginPath(); c.arc(0,0,r,0,tau)
-    c.fillStyle=planeHazard?violet+'1a':crimson+'38'; c.fill()
-    G.Danger.outline(c,col,4)
-    if(!planeHazard) {
-      c.beginPath(); c.arc(0,0,r*k,0,tau)
-      c.fillStyle=crimson+'50'; c.fill()
-      c.strokeStyle=crimson; c.lineWidth=2; c.stroke()
-    }
-    c.beginPath(); c.arc(0,0,r-6,-tau/4,tau*(k-.25))
+    G.Danger.outline(c,G.Danger.violet,4)
+    c.beginPath(); c.arc(0,0,r-6,-tau/4,tau*(.75-z.elapsed/theme.life))
     G.Danger.outline(c,light,2)
-    if(!active) for(let i=0;i<12;i++) {
-      c.rotate(tau/12)
-      c.fillStyle=col; c.fillRect(-1,r-3,2,6)
-      if(i%3===0) {
-        c.beginPath()
-        c.moveTo(-6,r+9); c.lineTo(6,r+9); c.lineTo(0,r-2)
-        c.closePath()
-        c.strokeStyle=ink; c.lineWidth=3; c.stroke(); c.fill()
-      }
-    }
-    if(!planeHazard) {
-      c.beginPath(); c.arc(0,0,15,0,tau)
-      G.Danger.outline(c,col)
-      c.fillStyle=col
-      c.fillRect(-10,-2,20,4); c.fillRect(-2,-10,4,20)
-    }
     c.restore()
   }
   return {paint,rim,bind}

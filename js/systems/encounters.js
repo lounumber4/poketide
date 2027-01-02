@@ -15,7 +15,7 @@ G.Encounters=(()=>{
   // to a status from a weapon, item or proc goes straight to the owner.
   function linked(owner,p) {
     const body={...pos(p),owner,anim:new G.Sprites.Animator(G.Sprites.bossKey(owner.dex),owner.scale),
-      roleBadge:'',trailPoints:[],hurt:(...args)=>owner.hurt(...args),die:(...args)=>owner.die(...args)}
+      trailPoints:[],hurt:(...args)=>owner.hurt(...args),die:(...args)=>owner.die(...args)}
     return new Proxy(body,{
       get:(b,k)=>Object.hasOwn(b,k)?b[k]:owner[k],
       set(b,k,v){(Object.hasOwn(b,k)?b:owner)[k]=v;return true}

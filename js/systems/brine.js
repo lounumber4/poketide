@@ -161,83 +161,58 @@ G.Brine=(()=>{
     c.beginPath();c.arc(0,0,s.r+3,0,tau)
     c.strokeStyle=s.bounced?'#eac4ff':'#8ef9ff';c.lineWidth=2;c.stroke()
   }
-  function stripe(c,f,col,width) {
-    c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.to.x,f.to.y)
-    G.Danger.outline(c,col,width)
+  // Wind-torn streaks converge into the current. The moving wall only
+  // paints its foam lip at the current collision sample.
+  function current(c,z,k,time,trench=false) {
+    const n=dist(z,z.to),r=z.r
+    const t=G.Settings.get('reduceMotion')?0:time*(z.pull?-1:1)
+    c.save();c.translate(z.x,z.y);c.rotate(aim(z,z.to))
+    for(let i=0;i<n/4;i++) {
+      const x=((i*59+t*(k===1?140:37))%n+n)%n
+      const y=r*.85*Math.sin(i*73.1+t*.8)
+      const h=(trench?10:6)*(.6+k*.6)
+      c.fillStyle=trench?'#151a51':z.pull?'#432891bb':'#147ac3ad'
+      c.fillRect(x-12,y-h,27,h*2)
+      c.fillStyle=i%4?(z.pull?'#b9a4ff':'#69ebff'):'#f4ffff'
+      c.fillRect(x-8,y,10+i%12,2)
+      c.fillRect(x+6,y-3,4,3)
+    }
+    c.restore()
   }
-  function warning(c,f,k,warn) {
-    if(f.pools) {
-      for(const z of f.pools) warn(c,{...z,age:f.age,wind:f.wind})
-      return true
-    }
-    if(f.from) {
-      c.beginPath();c.ellipse(f.from.x,f.from.y,36,13,0,0,tau)
-      c.fillStyle='#08898ac7';c.fill();G.Danger.outline(c,'#adffff',2)
-      c.save();c.setLineDash([6,11]);stripe(c,{...f.from,to:f},'#baffff',2);c.restore()
-    }
-    if(f.lure) {
-      c.beginPath();c.arc(f.x,f.y,10,0,tau)
-      c.fillStyle='#fff297';c.fill();G.Danger.outline(c,'#ffbd42',3)
-    }
-    if(f.pool) warn(c,{...f.pool,age:f.age,wind:f.wind})
-    if(f.bank) {
-      c.save();c.setLineDash([5,10])
-      stripe(c,{...f.origin,to:f.bank},'#b5fdff',2)
-      c.restore()
-    }
-    if(f.trench) {
-      c.save();c.lineCap='round'
-      stripe(c,f.trench,'#67faff59',2*f.trench.r)
-      stripe(c,f.trench,'#67faff',4)
-      c.restore()
-    }
-    if(f.kind==='wall') {
-      c.save();c.translate(f.x,f.y);c.rotate(f.a)
-      c.beginPath();c.roundRect(-f.r,-f.width-f.r,f.length+2*f.r,2*(f.width+f.r),f.r)
-      c.fillStyle='#397edb39';c.fill();G.Danger.outline(c,'#93cfff',2)
-      for(let x=38;x<f.length;x+=60) {
-        c.beginPath();c.moveTo(x,-7);c.lineTo(x+9,0);c.lineTo(x,7);G.Danger.outline(c,'#fff6be',2)
+  function cast(c,e,f,k) {
+    const still=G.Settings.get('reduceMotion')
+    for(const q of f.pools||[f.pool]) if(q)
+      G.HazardArt.paint(c,{...q,age:f.age,wind:f.wind,key:'u'},still)
+    if(f.banks) for(const b of f.banks) mirror(c,b)
+    if(f.kind==='surface'||e.submerged) {
+      const q=f.kind==='surface'?f:e
+      for(let i=0;i<17;i++) {
+        const p=point(q,i*2.4,(8+i)*(.45+k))
+        c.fillStyle=i%3?'#49c4ff':'#ddffff'
+        c.fillRect(p.x,p.y-13*k*Math.abs(Math.sin(i)),5,4+i%4)
       }
-      // A scalloped foam lip moves with the same centre line as the sweep.
-      c.translate(f.length*(f.progress||0),0)
-      c.beginPath();c.roundRect(-f.r,-f.width-f.r,f.r*2,2*(f.width+f.r),f.r)
-      c.fillStyle='#1747a1';c.fill();G.Danger.outline(c,'#91e6ff',2)
-      c.clip()
-      const phase=G.Settings.get('reduceMotion')?0:(f.progress??k)*tau
-      for(let y=-f.width-f.r;y<=f.width+f.r;y+=3) {
-        const x=Math.round(7*Math.sin(y*.13+phase)+3*Math.sin(y*.51))
-        c.fillStyle='#197fd9';c.fillRect(x-21,y,24,3)
-        c.fillStyle='#29e1eb';c.fillRect(x-8,y,15,3)
-        c.fillStyle='#e8ffff';c.fillRect(x+2,y,4+4*k,3)
-        if(y%5===0) c.fillRect(x+12,y,3,3)
-      }
-      c.restore()
-      return true
     }
-    if(f.banks) {
-      for(const b of f.banks) {
-        c.save();c.setLineDash([5,10])
-        stripe(c,{...f,to:b},'#83ebff',1.5)
-        if(f.target) stripe(c,{...b,to:f.target},'#dfbaff',1.5)
-        c.restore()
-        mirror(c,b)
-      }
-      if(f.kind==='brine') return true
+    if(f.kind!=='wall') return
+    c.save();c.translate(f.x,f.y);c.rotate(f.a)
+    c.translate(f.length*(f.progress||0),0)
+    const phase=still?0:(f.progress??k)*tau
+    for(let y=-f.width-f.r;y<=f.width+f.r;y+=3) {
+      const x=Math.round(7*Math.sin(y*.13+phase)+3*Math.sin(y*.51))
+      const size=f.r*(.42+.58*k)
+      c.fillStyle='#1747a1';c.fillRect(x-size,y,1.7*size,3)
+      c.fillStyle='#29e1eb';c.fillRect(x-8,y,15,3)
+      c.fillStyle='#e8ffff';c.fillRect(x+2,y,4+4*k,3)
+      if(y%5===0) c.fillRect(x+12,y,3,3)
     }
-    if(f.kind==='surface' || f.kind==='leap') {
-      c.beginPath();c.arc(f.x,f.y,Math.max(4,f.r*(1-k)),0,tau)
-      G.Danger.outline(c,'#ffb379',3)
-    }
-    return false
+    c.restore()
   }
   function draw(c,st) {
     if(!st.shoals) return
     for(const e of G.EnemyMgr.list) {
       if(e.dead) continue
       if(e.combo?.banks && !e.intent) for(const b of e.combo.banks) mirror(c,b)
-      if(e.submerged) G.FXMarker(c,e.x,e.y,24,'#99edff')
     }
     for(const s of G.Projectiles.all()) if(s.brine && !s.bounced) mirror(c,s.bank)
   }
-  return {plan,begin,leap,coversWall:(f,p)=>covers(front(f),p),release,advance,sweep,hit,shot,draw,warning}
+  return {plan,begin,leap,coversWall:(f,p)=>covers(front(f),p),release,advance,sweep,hit,shot,draw,cast,current}
 })()

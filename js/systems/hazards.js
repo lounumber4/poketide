@@ -21,9 +21,11 @@ G.Hazards = (() => {
     nextDodge=0
   }
   function zone(pl,x,y,r,dmg,key,wind=1.3,types,sourceName) {
-    zones.push({x,y,r,dmg,key,wind,types,sourceName,age:0,theme:themes[key]||hostile,planeHazard:!!key,
-      entered:G.U.dist2(x,y,pl.x,pl.y)<=r*r})
+    const z={x,y,r,dmg,key,wind,types,sourceName,age:0,theme:themes[key]||hostile,planeHazard:!!key,
+      entered:G.U.dist2(x,y,pl.x,pl.y)<=r*r}
+    zones.push(z)
     G.Audio.warning()
+    return z
   }
   function detonate(z,pl,hit) {
     const {x,y,r,theme,key,dmg}=z, dx=pl.x-x,dy=pl.y-y
@@ -148,22 +150,6 @@ G.Hazards = (() => {
     if(pl.snag && escapeNeeded(pl)) release(pl)
   }
 
-  function lane(c,x,y,a,length,width,k) {
-    const {crimson,light}=G.Danger,r=width/2
-    c.save()
-    c.translate(x,y); c.rotate(a)
-    c.beginPath(); c.roundRect(-r,-r,length+width,width,r)
-    c.fillStyle=crimson+'36'; c.fill()
-    G.Danger.outline(c)
-    c.clip()
-    c.fillStyle=crimson+'55'; c.fillRect(-r,-r,(length+width)*k,width)
-    c.beginPath()
-    for(let i=length-10;i>0;i-=40) {
-      c.moveTo(i-6,-5); c.lineTo(i,0); c.lineTo(i-6,5)
-    }
-    G.Danger.outline(c,light,2)
-    c.restore()
-  }
   function ground(c) {
     const reduced=G.Settings.get('reduceMotion')
     for(const z of aftermath) G.HazardArt.paint(c,z,reduced)
@@ -171,7 +157,7 @@ G.Hazards = (() => {
   }
   function draw(c) {
     for(const z of aftermath) if(z.key==='w') G.HazardArt.rim(c,z)
-    for(const z of zones) if(!z.planeHazard) G.HazardArt.rim(c,z)
+    for(const z of zones) if(!z.planeHazard) G.HazardArt.paint(c,z,G.Settings.get('reduceMotion'))
   }
-  return {clear,update,zone,ground,draw,lane,movement,themes,zones,aftermath,get campTime(){return campTime}}
+  return {clear,update,zone,ground,draw,movement,themes,zones,aftermath,get campTime(){return campTime}}
 })()

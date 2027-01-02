@@ -51,15 +51,20 @@ async function layers() {
     for(const opacity of [1,.1]) {
       G.Settings.set('effectOpacity',opacity)
       const log=[],restore=[]
+      let pose
       let pass=''
       function observe(obj,key,fn) {
         const old=obj[key]
         restore.push(()=>obj[key]=old)
         obj[key]=function(...args) {return fn(old.bind(this),args)}
       }
+      observe(foe.anim,'draw',(draw,args)=>{
+        pose=args[3].pose
+        draw(...args)
+      })
       for(const [obj,key,tag] of [
         [FX,'draw','proc'],[Combat,'drawTrails','trail'],[Combat,'drawWeapon','weapon'],
-        [foe,'draw','foe'],[boss,'draw','boss'],[p,'draw','player'],[foe,'drawWarning','charge'],
+        [foe,'draw','foe'],[boss,'draw','boss'],[p,'draw','player'],
         [Combat,'drawDanger','area'],[Hazards,'draw','hazard'],
         [Combat,'drawHostileShots','shot'],[FX,'drawLabels','feedback']
       ]) observe(obj,key,(draw,args)=>{
@@ -77,15 +82,17 @@ async function layers() {
         t===tag && k===op && Math.abs(a-alpha)<1e-6 && (!color || s===color))
       const order=[...new Set(log.map(row=>row[0]))].join()
       check(!BossCombat.draw&&!BossCombat.warning&&!G.PlainsArt.ground,'boss floor overlay')
-      check(order==='trail,proc,extra,main,foe,boss,player,charge,area,hazard,shot,feedback',order)
+      check(order==='trail,proc,extra,main,foe,boss,player,area,hazard,shot,feedback',order)
       check(has('proc','stroke',opacity*.45,'#73cfa1') && has('proc','fillRect',opacity*.45,'#61cafe'),'procs')
       check(has('trail','drawImage',opacity*.45) && has('extra','drawImage',opacity*.7),'trail and orbit')
       check(has('main','stroke',opacity,'#77bedf'),'main attack')
       for(const actor of ['foe','boss','player']) check(has(actor,'drawImage',1),actor+' opacity')
       check(has('foe','fillRect',1,'#fff3ce') && has('foe','fillRect',1,'#f34c65'),'wound and trail')
-      for(const tag of ['charge','area','hazard','shot'])
-        check(has(tag,'stroke',1,'#ffb020') && has(tag,'stroke',1,'#180b21'),tag+' border on '+plane.id)
-      check(has('hazard','stroke',1,'#c84bff') && has('shot','fill',1,'#ff3b4f'),'hostile palette')
+      check(pose?.state==='windup' && pose.sample!=null && pose.heat>0,'missing creature windup')
+      check(has('area','drawImage',1) && has('area','fill',1,'#ff9c33'),'falling payload and beam emitter')
+      check(has('hazard','drawImage',1) && has('hazard','stroke',1,'#c84bff'),'meteor and active sand')
+      check(has('shot','stroke',1,'#ffb020') && has('shot','stroke',1,'#180b21') &&
+        has('shot','fill',1,'#ff3b4f'),'hostile projectile')
       check(has('feedback','fillText',1) && document.querySelector('.xp-bank').innerText.includes('40'),'feedback')
       frames.push(JSON.stringify(log.slice(log.findIndex(row=>row[0]==='foe'))))
     }

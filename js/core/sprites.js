@@ -402,9 +402,10 @@ G.Sprites = (() => {
         return;
       }
       // Direction zero and four preserve the last horizontal facing.
-      if (this.dir !== 0 && this.dir !== 4) this.lastFlip = this.dir > 4;
+      const dir = opts.pose?.dir ?? this.dir;
+      if (dir !== 0 && dir !== 4) this.lastFlip = dir > 4;
       const flipX = m.r === 1 && meta(this.dex).fl !== 0 && this.lastFlip;
-      const row = Math.min(this.dir, m.r - 1);
+      const row = Math.min(dir, m.r - 1);
       const alpha = opts.alpha == null ? 1 : opts.alpha;
       if (alpha <= 0) return;
       const sx = Math.min(frame, m.n - 1) * m.w, sy = row * m.h;
@@ -448,6 +449,12 @@ G.Sprites = (() => {
         // fallback pose while an action is loading or has been interrupted.
         const flash = opts.flash && s.name !== 'Hurt' && s.name !== 'Faint' && !G.Settings.get('reduceMotion');
         if (!flash || opts.softFlash) ctx.drawImage(s.img, sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
+        // A rising cast tint follows the exact sprite alpha, including the
+        // waterline clip. Reuse the elite and water masks on crowded frames.
+        if (opts.pose?.heat && !flash) {
+          ctx.globalAlpha = prev * alpha * opts.pose.heat;
+          ctx.drawImage(white(s.img, opts.pose.cold ? brine : golds), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);
+        }
         if (flash) {
           if (opts.softFlash) ctx.globalAlpha = prev * alpha * (opts.pose ? 0.28 : 0.55);
           ctx.drawImage(white(s.img), sx, sy, m.w, m.h, dx, dy, m.w * k, m.h * k);

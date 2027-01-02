@@ -76,7 +76,7 @@ G.ShoalsArt=(()=>{
     const h=b.bodyH,t=time(d),side=b.anim.lastFlip?-1:1
     const open=b.exposed,k=G.Settings.get('reduceMotion')?1:d.k
     const col=open?mint:d.second?gold:ice
-    c.save();c.globalAlpha*=G.Settings.get('effectOpacity')
+    c.save();c.globalAlpha*=G.Settings.get('dangerOpacity')
     c.translate(b.x,b.y-rise-h*(open?.26:.57));c.scale(side,1)
     if(open) c.rotate(.64)
     switch(d.dex) {
@@ -111,7 +111,8 @@ G.ShoalsArt=(()=>{
         if(!open) crystal(c,{x:0,y:0},10,col)
         break
       case 226:
-        c.translate(0,-h*.36)
+        c.translate((p.recoil+Math.sin(p.lean)*h*p.sy)*side,h*(.57-.93*p.sy))
+        c.rotate(p.lean*side)
         c.beginPath();c.moveTo(-21,8);c.lineTo(-25,-13);c.lineTo(-10,-4)
         c.lineTo(0,-22);c.lineTo(10,-4);c.lineTo(25,-13);c.lineTo(21,8);c.closePath()
         c.fillStyle=ink;c.fill();edge(c,gold,4)

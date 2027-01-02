@@ -571,7 +571,7 @@ G.UI = (() => {
     }
     toggle('sound','Master sound')
     for(const [key,name] of [['sfxVolume','SFX volume'],['musicVolume','Music volume'],
-      ['dangerOpacity','Danger Zones opacity'],['effectOpacity','Attacks opacity']]){
+      ['dangerOpacity','Hostile effects opacity'],['effectOpacity','Attacks opacity']]){
       const opacity=key.endsWith('Opacity')
       const label=element('label',group,name)
       const range=element('input',label)
@@ -590,7 +590,7 @@ G.UI = (() => {
       }
       range.onchange=()=>G.Audio.ui('click')
       if(key==='effectOpacity') {
-        const hint=element('div',group,'Set hostile warnings and your own spell effects separately.','effect-hint')
+        const hint=element('div',group,'Adjust hostile effects and your own spells separately.','effect-hint')
         hint.id='effect-hint'
         range.setAttribute('aria-describedby',hint.id)
         element('span',hint,'Adjust Attacks during play with [ and ].')
@@ -809,6 +809,10 @@ G.UI = (() => {
     const {box,badge,health,cue}=bossPanel,phone=innerWidth<=580
     box.style.setProperty('--accent',G.BossEffects.hue(focus))
     box.classList.toggle('countdown',!!site)
+    // Give a high approach room to animate beneath the desktop meter.
+    const view=game.viewport()
+    box.classList.toggle('overhead',!site && Math.abs(focus.x-game.player.x)<view.w*.3 &&
+      focus.y-game.player.y-focus.bodyH < -view.h*.34)
     box.classList.toggle('enraged',focus.phase===2)
     box.classList.toggle('exposed',!!focus.exposed)
     const rite=G.BossRites.cue(focus)

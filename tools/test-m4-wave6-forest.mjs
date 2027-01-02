@@ -480,11 +480,13 @@ for(const id of [197,198,199,200,203,205,206,208,211,212,213]) {
       return o[k]??(()=>{})
     }})
     G.Grove.ground(c,st)
-    G.Grove.warning(c,e.intent,.5)
+    G.Grove.sprout(c,e,e.intent,.5)
     return paths
   }
   const full=geometry(false)
-  assert(full.filter(([op])=>op==='roundRect').length>=3)
+  assert(!full.some(([op])=>op==='roundRect'),'capsule overlay')
+  assert(full.filter(([op])=>op==='lineTo').length>30,'missing physical terrain')
+  assert.equal(G.Tactics.pose(e).state,'windup')
   assert.deepEqual(geometry(true),full)
   G.Settings.set('reduceMotion',false)
   for(const level of [8,5,2,5,8,12]) {

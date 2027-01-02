@@ -61,19 +61,6 @@ G.MiniBoss=(()=>{
     // Lock the tier to the depth at which the hunt began, even across an edge.
     if(e.depth>=G.Realm.threshold && Math.random()<.5) G.Wilderness.grantWard(st)
   }
-  function ring(c,e) {
-    c.save()
-    c.translate(e.x,e.y)
-    c.beginPath()
-    c.ellipse(0,0,e.r+9,(e.r+9)*.66,0,0,Math.PI*2)
-    c.fillStyle=e.c.tint+'32';c.fill()
-    G.Danger.outline(c,e.c.tint,3)
-    c.setLineDash([5,8])
-    c.beginPath()
-    c.ellipse(0,0,e.r+15,(e.r+15)*.66,0,0,Math.PI*2)
-    c.stroke()
-    c.restore()
-  }
   function labels(c,x,y,w,h,st) {
     const phone=w<h,placed=[]
     if(!G.EnemyMgr.list.some(live)) return
@@ -86,28 +73,19 @@ G.MiniBoss=(()=>{
     const locked=G.BossEncounter.locked(st)
     for(const e of G.EnemyMgr.list) {
       if(!live(e)) continue
-      const color=e.c.tint,entering=st.time-e.arrival<2.6
+      const color=e.c.tint
       const dx=e.x-x-w/2,dy=e.y-e.bodyH*.4-y-h/2
       const top=phone || dx<0 || locked?hud:85
       const edge=Math.abs(dx)>w/2-18 || dy<top-h/2 || dy>h/2-bottom
       c.save()
-      if(edge || entering) {
+      if(edge) {
         const k=Math.min((w/2-28)/Math.abs(dx||.01),(h/2-(dy<0?top:bottom))/Math.abs(dy||.01))
         c.save()
         c.translate(x+w/2+k*dx,y+h/2+k*dy)
         c.rotate(Math.atan2(dy,dx))
-        if(entering) {
-          c.beginPath();c.arc(0,0,23,0,Math.PI*2)
-          c.fillStyle='#140f21db';c.fill()
-          c.strokeStyle=color;c.lineWidth=2;c.stroke()
-        }
         c.beginPath()
         c.moveTo(16,0);c.lineTo(-9,-13);c.lineTo(-3,0);c.lineTo(-9,13);c.closePath()
         c.fillStyle=color;c.fill();G.Danger.outline(c,color,2)
-        if(entering) {
-          c.beginPath();c.moveTo(-21,-11);c.lineTo(-14,0);c.lineTo(-21,11)
-          G.Danger.outline(c,G.Danger.light,3)
-        }
         c.restore()
       }
       if(!edge && !e.submerged) {
@@ -141,5 +119,5 @@ G.MiniBoss=(()=>{
       c.restore()
     }
   }
-  return {cap,spawn,update,reward,ring,labels}
+  return {cap,spawn,update,reward,labels}
 })()

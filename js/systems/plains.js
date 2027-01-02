@@ -52,13 +52,6 @@ G.Plains=(()=>{
     for(const path of sky.paths) {
       const lit=path.segments.filter(s=>s.light<=path.age && path.age<=s.wind+.42)
       if(!lit.length) continue
-      // One uninterrupted border around the union of the active capsules.
-      c.beginPath();c.moveTo(lit[0].x,lit[0].y)
-      for(const s of lit) c.lineTo(s.to.x,s.to.y)
-      const width=2*lit[0].r
-      c.strokeStyle='#260e27';c.lineWidth=width+3;c.stroke()
-      c.strokeStyle='#ffd060';c.lineWidth=width;c.stroke()
-      c.strokeStyle='#56232e';c.lineWidth=width-4;c.stroke()
       for(const [i,s] of lit.entries()) {
         const dx=s.to.x-s.x,dy=s.to.y-s.y
         c.save()
@@ -69,6 +62,7 @@ G.Plains=(()=>{
         c.lineTo(23,side);c.lineTo(35,-3*side);c.lineTo(d,0)
         c.moveTo(20,-5*side);c.lineTo(14,-9*side)
         c.moveTo(23,side);c.lineTo(30,8*side);c.lineTo(35,7*side)
+        c.strokeStyle='#371d2c';c.lineWidth=s.fired?17:6+k*7;c.stroke()
         c.strokeStyle=s.fired?'#fff6a9':'#f56b23';c.lineWidth=s.fired?13:3+k*6;c.stroke()
         c.strokeStyle=s.fired?'#200e2a':'#fff7b7';c.lineWidth=s.fired?7:1+k*3;c.stroke()
         c.restore()

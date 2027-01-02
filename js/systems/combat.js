@@ -181,7 +181,9 @@ G.Combat = (() => {
   }
   function danger(x,y,r,dmg,origin) {
     const wind=G.Tactics.windup(.85)
-    fields.push({x,y,r,dmg,origin,wind,life:wind,age:0})
+    const beam={x,y,r,dmg,origin,wind,life:wind,age:0}
+    fields.push(beam)
+    return beam
   }
   function tickFields(pl,dt,attackDt) {
     for(let i=fields.length-1;i>=0;i--){
@@ -343,8 +345,13 @@ G.Combat = (() => {
   function drawDanger(c) {
     for(const f of fields) if(!f.m) {
       if(f.origin) {
-        G.Hazards.lane(c,f.origin.x,f.origin.y,angle(f.origin,f),distance(f.origin,f),f.r,f.age/f.wind)
-      } else G.HazardArt.rim(c,f)
+        // Charge only the emitter. The beam itself appears on release.
+        const k=G.Settings.get('reduceMotion')?.8:f.age/f.wind
+        c.save();c.translate(f.origin.x,f.origin.y);c.rotate(angle(f.origin,f))
+        c.translate(16,0)
+        G.StrikeArt.spark(c,5+10*k,'#ff9c33')
+        c.restore()
+      } else G.HazardArt.paint(c,f,G.Settings.get('reduceMotion'))
     }
   }
   function drawHostileShots(c) {

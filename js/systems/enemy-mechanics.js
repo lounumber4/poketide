@@ -29,7 +29,7 @@ G.EnemyMechanics=(()=>{
     return {x:start.x,y:start.y,a,length,r,to:offset(start,a,length)}
   }
   // Each track is a list of consecutive legs. A bend, a projected rider
-  // and the real mount all use the same swept capsules as their warnings.
+  // and the real mount share the same locked geometry.
   function tracks(e,p,f) {
     const {a,length,r,pattern}=f
     const side=(o,d)=>offset(o,a+tau/4,d)
@@ -356,69 +356,16 @@ G.EnemyMechanics=(()=>{
   function arc(c,f,r,k=1) {
     c.beginPath();c.arc(f.x,f.y,r,-tau/4,tau*(k-.25))
   }
-  function warning(c,f) {
-    const k=G.U.clamp(f.age/f.wind,0,1)
-    if(f.woodland) return G.Grove.warning(c,f,k)
-    if(f.fen && G.Bog.warning(c,f,k)) return
-    if(f.volcanic && G.Caldera.warning(c,f,k)) return
-    if(f.tidal && G.Brine.warning(c,f,k,warning)) return
-    if(f.fans) {
-      for(const l of f.fans) warning(c,{...l,age:f.age})
-      return
-    }
-    if(f.tracks) {
-      for(const track of f.tracks) for(const l of track)
-        G.Hazards.lane(c,l.x,l.y,l.a,l.length,2*l.r,k)
-      if(f.beacon) {
-        arc(c,f.beacon,14);G.Danger.outline(c,'#ffe065',4)
-        arc(c,f.beacon,6);c.fillStyle='#fffada';c.fill()
-      }
-      return
-    }
-    if(f.shape==='lane') {
-      G.Hazards.lane(c,f.x,f.y,f.a,f.length,2*f.r,k)
-      if(f.kind==='snare') {
-        c.save();c.translate(f.x,f.y);c.rotate(f.a)
-        for(let x=18;x<f.length;x+=32) for(const side of [-1,1]) {
-          c.beginPath();c.moveTo(x-5,side*f.r);c.lineTo(x+3,side*(f.r-9));c.lineTo(x+5,side*f.r)
-          G.Danger.outline(c,f.tint,2)
-        }
-        c.restore()
-      }
-      return
-    }
-    const col=f.tint
-    if(f.shape==='sector') {
-      c.beginPath();c.moveTo(f.x,f.y)
-      c.arc(f.x,f.y,f.r,f.a-f.arc/2,f.a+f.arc/2);c.closePath()
-      if(f.safe) {
-        c.fillStyle='#41ffd123';c.fill();G.Danger.outline(c,'#70ffcf',2)
-        return
-      }
-      c.fillStyle=G.Danger.crimson+'32';c.fill();G.Danger.outline(c,col)
-      c.beginPath();c.arc(f.x,f.y,f.r*k,f.a-f.arc/2,f.a+f.arc/2)
-      G.Danger.outline(c,G.Danger.light,2)
-      return
-    }
-    if(f.kind==='guard' || f.kind==='link' || f.kind==='rally' || f.kind==='plant') {
-      arc(c,f,f.r,k);G.Danger.outline(c,col,2)
-      return
-    }
-    if(f.shape==='annulus') {
-      arc(c,f,f.r)
-      c.strokeStyle=G.Danger.crimson+'65';c.lineWidth=f.width;c.stroke()
-      for(const r of [f.r-f.width/2,f.r+f.width/2]) {
-        arc(c,f,r);G.Danger.outline(c,col)
-      }
-    } else {
-      arc(c,f,f.r)
-      c.fillStyle=col+'25';c.fill();G.Danger.outline(c,col)
-      if(['dive','reflection','landing'].includes(f.kind)) {
-        arc(c,f,Math.max(3,f.r*(1-k)));G.Danger.outline(c,G.Danger.crimson,3)
-      }
-      for(const site of f.sites||[]) {arc(c,site,22);G.Danger.outline(c,G.Danger.light)}
-    }
-    arc(c,f,f.r-5,k);G.Danger.outline(c,G.Danger.light,3)
+  // Only independent payloads need their own drawing. The attack pose
+  // and any afterimages are painted with the actual creature in Enemy.draw.
+  function payload(c,e,f) {
+    const k=f.wind?Math.min(1,f.age/f.wind):1
+    if(f.woodland) G.Grove.sprout(c,e,f,k)
+    else if(f.fen) G.Bog.cast(c,f,k)
+    else if(f.volcanic) G.Caldera.cast(c,f,k)
+    else if(f.tidal) G.Brine.cast(c,e,f,k)
+    else if(f.kind==='blast' || f.kind==='dive' && !f.bird)
+      G.StrikeArt.drop(c,f,k,'stone',G.Settings.get('reduceMotion')?0:f.age)
   }
   function tether(c,a,b,col) {
     c.beginPath();c.moveTo(a.x,a.y-12);c.lineTo(b.x,b.y-12)
@@ -440,7 +387,8 @@ G.EnemyMechanics=(()=>{
         G.Danger.outline(c,'#ffd982',2);c.restore()
       }
       const cast=e.intent
-      if(cast?.kind==='dive' && cast.bird && !reduced) {
+      if(cast) payload(c,e,cast)
+      if(cast?.kind==='dive' && cast.bird) {
         const k=G.U.clamp(2*cast.age/cast.wind-1,0,1)
         const hawk=cast.anim??=new G.Sprites.Animator(119,.58)
         hawk.dir=G.Sprites.dirFromAngle(cast.a)
@@ -455,7 +403,9 @@ G.EnemyMechanics=(()=>{
           const rider=leg.anim??=new G.Sprites.Animator(cast.pattern==='lit'?e.anim.dex:126,
             cast.pattern==='lit'?e.scale:1.2)
           rider.dir=G.Sprites.dirFromAngle(leg.a)
-          rider.draw(c,pos.x,pos.y)
+          const pose=leg.rider?G.Tactics.charge(leg.a,dist(leg,pos)):
+            G.Tactics.coil(leg.a,cast.age/cast.wind,true)
+          rider.draw(c,pos.x,pos.y,{pose})
           c.restore()
         }
       }
@@ -467,31 +417,10 @@ G.EnemyMechanics=(()=>{
       }
     }
     for(const z of st.foeZones||[]) {
-      if(z.kind==='trench') {
-        c.save();c.lineCap='round'
-        c.beginPath();c.moveTo(z.x,z.y);c.lineTo(z.to.x,z.to.y)
-        for(const [width,col] of [[2*z.r+4,'#82ffff'],[2*z.r,'#151a51'],[5,'#5674f4']]) {
-          c.strokeStyle=col;c.lineWidth=width;c.stroke()
-        }
-        c.restore()
-      } else if(z.kind==='fissure') {
-        c.save()
-        c.translate(z.x,z.y);c.rotate(Math.atan2(z.to.y-z.y,z.to.x-z.x))
-        const d=dist(z,z.to)
-        c.lineCap='round'
-        c.beginPath();c.moveTo(0,0);c.lineTo(d,0)
-        c.strokeStyle='#ff481562';c.lineWidth=z.r*2;c.stroke()
-        c.beginPath();c.moveTo(0,0)
-        for(let i=12;i<d;i+=12) c.lineTo(i,i%24?6:-5)
-        c.lineTo(d,0);G.Danger.outline(c,'#ff5424',8)
-        c.lineWidth=3;c.strokeStyle='#ffdd62';c.stroke()
-        c.restore()
-      } else {
-        paint(z)
-        if(st.shoals || st.fen) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
-      }
+      if(z.kind==='trench') G.Brine.current(c,z,1,z.elapsed,true)
+      else if(z.kind==='fissure') G.Caldera.seam(c,z,1,true)
+      else paint(z)
     }
-    // Keep aiming lines above active pools, below heads and markers.
     if(st.fen) G.Bog.ground(c,st)
     if(st.forest) {
       G.Grove.ground(c,st)
@@ -501,19 +430,15 @@ G.EnemyMechanics=(()=>{
       G.Caldera.ground(c,st)
       draw(c,st)
     }
-    if(st.shoals || st.fen) for(const e of G.EnemyMgr.list) {
-      if(!e.dead && e.intent) warning(c,e.intent)
-    }
   }
   function draw(c,st) {
     c.save()
     G.Plains.cracks(c,st.plains)
     G.Brine.draw(c,st)
-    for(const f of st.reflections||[]) warning(c,f)
-    for(const z of st.foeZones||[]) if(!z.to && !st.shoals && !st.fen) {arc(c,z,z.r);G.Danger.outline(c,z.tint,2)}
+    for(const f of st.reflections||[])
+      G.StrikeArt.drop(c,f,f.age/f.wind,'thunder',G.Settings.get('reduceMotion')?0:f.age)
     for(const e of G.EnemyMgr.list) {
       if(e.dead) continue
-      if(e.intent && !st.shoals && !st.fen) warning(c,e.intent)
       if(e.guard) {
         const {facing,arc}=e.guard
         c.beginPath();c.arc(e.x,e.y-9,e.r+13,facing-arc/2,facing+arc/2)

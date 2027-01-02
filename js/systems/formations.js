@@ -50,23 +50,19 @@ G.Formations=(()=>{
   }
   function draw(c,f) {
     if(!f) return
-    c.save()
-    c.font='bold 17px Pixel';c.textAlign='center'
-    c.lineWidth=5;c.strokeStyle=G.Danger.ink;c.fillStyle=G.Danger.amber
-    c.strokeText(f.name.toUpperCase(),f.x,f.y-105)
-    c.fillText(f.name.toUpperCase(),f.x,f.y-105)
+    // Species are only rolled on spawn. Show the incoming footfalls in
+    // the meantime without consuming a random draw or spawning early.
+    const k=G.Settings.get('reduceMotion')?.75:1-f.left/1.4
     for(const at of f.entries) {
-      c.save();c.translate(at.x,at.y);c.rotate(Math.atan2(at.dy,at.dx))
-      c.beginPath();c.arc(0,0,16,0,Math.PI*2)
-      c.fillStyle=G.Danger.crimson+'88';c.fill()
-      G.Danger.outline(c,G.Danger.amber,2)
-      for(const x of [0,36-14*f.left]) {
-        c.beginPath();c.moveTo(x-6,-8);c.lineTo(x+4,0);c.lineTo(x-6,8)
-        G.Danger.outline(c,G.Danger.light,3)
+      c.save()
+      c.translate(at.x,at.y);c.rotate(Math.atan2(at.dy,at.dx))
+      for(let i=0;i<14;i++) {
+        const t=(k*2+i*.31)%1
+        c.fillStyle=i%3?'#a66848':'#ffd790'
+        c.fillRect(-36*(1-k)-19*t,(i%2?1:-1)*(4+11*t),3+i%5,4)
       }
       c.restore()
     }
-    c.restore()
   }
   return {plan,update,draw}
 })()

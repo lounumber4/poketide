@@ -1,5 +1,4 @@
-// Simulation and foreground warnings share the same locked lanes. Only the
-// atmosphere and surface animation interpolate. Combat samples the feet now.
+// Riptide foam follows the same world-space currents that move the player.
 G.Shoals=(()=>{
   const tau=Math.PI*2
   const swimmers=new Set([25,26,27,31,32,36,80,81,135,136,137,139,141,143,144,145,147,150,151,152,154])
@@ -98,35 +97,7 @@ G.Shoals=(()=>{
   }
   function channels(c,sky) {
     if(!sky) return
-    for(const f of sky.lanes) {
-      const active=f.age>=f.wind, sign=f.pull?-1:1, col=f.pull?'#baabff':'#8efaff'
-      const r=f.r,n=f.span*2
-      c.save();c.translate(f.x,f.y);c.rotate(f.a)
-      c.beginPath();c.roundRect(-r,-r,n+2*r,2*r,r)
-      c.fillStyle=active?(f.pull?'#352278bd':'#087f9cba'):'#06173661';c.fill()
-      G.Danger.outline(c,col,active?3:2)
-      c.clip()
-      if(!active) {
-        const width=(n+2*r)*f.age/f.wind
-        c.fillStyle=col+'35'
-        c.fillRect(f.pull?n+r-width:-r,-r,width,2*r)
-      }
-      const t=G.Settings.get('reduceMotion')?0:sign*f.age*(active?120:28)
-      // Short broken foam streaks flow in the same direction as the impulse.
-      for(let j=0;j<48;j++) {
-        const x=(j*149+10000*(n+2*r)+t*(.5+j%3*.33))%(n+2*r)-r
-        const y=(j%2?1:-1)*(11+(j*23)%(r-12))
-        c.fillStyle=j%4?col+'72':'#fcffffbd'
-        c.fillRect(x,y,6+j*23%31,2)
-        if(j%3===0) c.fillRect(x+8,y-3,4,2)
-      }
-      for(let i=-1;i<=n/81+1;i++) {
-        const x=i*81+t%81
-        c.beginPath();c.moveTo(x-sign*8,-6);c.lineTo(x,0);c.lineTo(x-sign*8,6)
-        G.Danger.outline(c,active?'#fffde2':col,2)
-      }
-      c.restore()
-    }
+    for(const f of sky.lanes) G.Brine.current(c,f,Math.min(1,f.age/f.wind),f.age)
   }
   function light(c,st,x,y,w,h) {
     const {weights:[sun,mist,storm,abyss],direction}=st.shoals

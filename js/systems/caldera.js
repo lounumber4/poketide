@@ -1,5 +1,4 @@
-// Terrain-only light and ash. Every hazard and cast uses opaque keylines
-// above the terrain wash, underneath feet and character art.
+// The caldera's vents, flying rocks and molten seams share their simulation clocks.
 G.Caldera=(()=>{
   const tau=Math.PI*2,period=[0,13,9,6.5]
   const gold='#ffcc53',ivory='#fff8ce',hot='#ff652c',ice='#8eeaff'
@@ -101,51 +100,33 @@ G.Caldera=(()=>{
     }
     c.restore()
   }
-  function circle(c,q,r,col,width=2,k=1) {
-    c.beginPath();c.arc(q.x,q.y,r,-tau/4,tau*(k-.25))
-    G.Danger.outline(c,col,width)
-  }
   function pool(c,q,k,lit=false) {
-    const r=q.r
-    c.beginPath();c.arc(q.x,q.y,r,0,tau)
-    c.fillStyle=lit?'#e3370cb3':'#240f2280';c.fill()
-    G.Danger.outline(c,lit?gold:hot,3)
-    circle(c,q,r-5,ivory,2,k)
-    if(q.kind==='print') {
-      c.fillStyle=lit?ivory:gold
-      for(const i of [-1,0,1]) c.fillRect(q.x+6*i-2,q.y+(i?-6:-9),4,5)
-      c.fillRect(q.x-4,q.y,8,7);c.fillRect(q.x-6,q.y+3,12,4)
-    } else if(lit) {
-      for(const [dx,dy,h] of [[-.4,.16,8],[0,0,13],[.38,.23,10]]) {
-        const x=Math.round(q.x+dx*r),y=Math.round(q.y+dy*r)
-        c.fillStyle=hot;c.fillRect(x-7,y-4,14,9)
-        c.fillStyle=gold;c.fillRect(x-5,y-5,10,6);c.fillRect(x-2,y-h,5,h)
-        c.fillStyle=ivory;c.fillRect(x-2,y-3,4,3);c.fillRect(x+1,y-h-5,3,3)
-      }
-    } else {
-      c.beginPath()
-      for(let i=0;i<4;i++) {
-        const a=offset(q,i*tau/4,r-9),b=offset(q,i*tau/4,r-15)
-        c.moveTo(a.x,a.y);c.lineTo(b.x,b.y)
-      }
-      G.Danger.outline(c,gold,2)
+    const r=q.r,t=G.Settings.get('reduceMotion')?0:q.age
+    // Basalt chunks split apart to reveal the molten core.
+    for(let i=0;i<16;i++) {
+      const v=offset(q,i*2.4,r*Math.sqrt(i/19))
+      const h=3+r*.16*(.6+k*.5)
+      c.fillStyle=i%3?'#482332':'#241828'
+      c.fillRect(v.x-h,v.y-h*.7,2*h,1.4*h)
+      c.fillStyle=lit?hot:'#cb4522'
+      c.fillRect(v.x-h*.7,v.y-h*.4,h*(.6+k),h*.8)
+      const lift=(lit?1:k*.52)*(6+4*Math.sin(i*5+t*9))
+      c.fillStyle=i%3?gold:ivory
+      c.fillRect(v.x,v.y-lift,3,lit?lift:3)
     }
   }
   function seam(c,z,k,lit) {
     const d=Math.hypot(z.to.x-z.x,z.to.y-z.y),r=z.r
     c.save();c.translate(z.x,z.y);c.rotate(Math.atan2(z.to.y-z.y,z.to.x-z.x))
-    c.beginPath();c.roundRect(-r,-r,d+2*r,2*r,r)
-    c.fillStyle=lit?'#da260bb8':'#310c2185';c.fill()
-    G.Danger.outline(c,lit?gold:'#ff9361',2)
-    c.beginPath();c.moveTo(0,0)
-    for(let x=12;x<d;x+=12) c.lineTo(x,x%24?5:-5)
+    c.lineJoin='round';c.beginPath();c.moveTo(0,0)
+    for(let x=9;x<d;x+=9) c.lineTo(x,r*.45*Math.sin(x*1.65))
     c.lineTo(d,0)
-    G.Danger.outline(c,lit?hot:'#cd5130',lit?9:4)
-    if(lit) {c.strokeStyle=ivory;c.lineWidth=2;c.stroke()}
-    else {
-      c.beginPath()
-      for(const y of [4-r,r-4]) {c.moveTo(0,y);c.lineTo(d*k,y)}
-      G.Danger.outline(c,ivory,2)
+    c.strokeStyle='#381632';c.lineWidth=4+r*(lit?.92:.52);c.stroke()
+    c.strokeStyle=lit?hot:'#cf5128';c.lineWidth=2+r*.63*k;c.stroke()
+    c.strokeStyle=lit?ivory:gold;c.lineWidth=1+3*k;c.stroke()
+    for(let x=0;x<=d;x+=17) {
+      const y=Math.sin(x+1)*r*.86
+      c.fillStyle=x%2?hot:gold;c.fillRect(x,y,4,3+k*4)
     }
     c.restore()
   }
@@ -196,55 +177,22 @@ G.Caldera=(()=>{
     c.strokeStyle='#316480';c.strokeRect(-n,-n,2*n,2*n)
     c.restore()
   }
-  function warning(c,f,k) {
-    if(f.pools) {
-      for(const q of f.pools) {pool(c,q,k);stone(c,f,q,k)}
-      return true
+  function cast(c,f,k) {
+    if(f.pools) for(const q of f.pools) {
+      c.beginPath();c.ellipse(q.x,q.y,5+10*k,2+5*k,0,0,tau)
+      c.fillStyle='#160d2480';c.fill()
+      stone(c,f,q,k)
     }
     if(f.arc) shield(c,f,f,k,false)
-    if(f.sites) for(const q of f.sites) circle(c,q,18,gold,2,k)
-    if(f.kind==='powder') {
-      circle(c,f,38,gold,3,k)
-      if(f.ally && !f.ally.dead) circle(c,f.ally,31,gold,2,k)
-    }
-    if(f.tracks) {
-      // One unbroken swept stroke, without overlapping end caps at bends.
-      c.save();c.lineJoin=c.lineCap='round'
-      c.beginPath();c.moveTo(f.x,f.y)
-      for(const l of f.tracks[0]) c.lineTo(l.to.x,l.to.y)
-      for(const [width,col] of [[2*f.r+7,'#180e23'],[2*f.r+4,gold],[2*f.r,'#60212c']]) {
-        c.strokeStyle=col;c.lineWidth=width;c.stroke()
-      }
-      c.setLineDash([9,9]);c.strokeStyle=ivory;c.lineWidth=2;c.stroke();c.restore()
-      circle(c,f.to,f.r-4,ivory,3,k)
-      if(f.center || f.kind==='roll') circle(c,f.center||f.to,f.blast,hot,2)
-    }
-    return f.kind!=='charge'
   }
   function ground(c,st) {
     const s=st.peaks
-    const curves=new Map()
-    for(const z of s.fields) if(z.curve) {
-      if(!curves.has(z.curve)) curves.set(z.curve,[z])
-      curves.get(z.curve).push(z.to)
-    }
-    // Contiguous live segments share a border as the wheel rolls and cools.
-    for(const [start,...ends] of curves.values()) {
-      c.save();c.lineJoin=c.lineCap='round'
-      c.beginPath();c.moveTo(start.x,start.y)
-      for(const q of ends) c.lineTo(q.x,q.y)
-      for(const [width,col] of [[2*start.r+6,'#180e23'],[2*start.r+3,gold],[2*start.r,'#b62d17'],[8,hot],[2,ivory]]) {
-        c.strokeStyle=col;c.lineWidth=width;c.stroke()
-      }
-      c.restore()
-    }
     for(const z of [...s.fields,...s.vents]) {
-      if(z.curve) continue
       const lit=z.age>=z.wind,k=lit?1:z.age/z.wind
       if(z.to) seam(c,z,k,lit)
       else {
-        pool(c,z,k,lit)
         if(z.origin && !lit) stone(c,z,z,k)
+        else pool(c,z,k,lit)
       }
     }
     for(const e of G.EnemyMgr.list) {
@@ -256,9 +204,8 @@ G.Caldera=(()=>{
           c.fillStyle=ice;c.fillRect(x+i*10+1,y+1,7,5)
         }
       }
-      if(e.fuse) pool(c,{x:e.x,y:e.y,r:e.fuse.r},e.fuse.age/e.fuse.wind)
     }
     for(const e of G.EnemyMgr.list) if(!e.dead && e.shell) shield(c,e,e.shell,1,true)
   }
-  return {tick,light,ground,warning}
+  return {tick,light,ground,cast,pool,seam}
 })()
