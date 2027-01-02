@@ -74,9 +74,9 @@ function trials(G,render=false) {
   function draw() {
     if(!render) return
     g.draw()
-    const info=G.Audio.inspect(),deck=info.decks.at(-1),music=d.profile.musicProfile
-    check(deck?.bpm===music.bpm+(d.phase>1?music.phase2.bpmDelta:0),'tempo')
-    check(deck.root===music.rootMidi+(d.phase>1?music.phase2.transpose:0),'root')
+    const info=G.Audio.inspect(),deck=info.decks.at(-1),music=G.Audio.themes[st.plane.music]
+    check(deck?.bpm===30/music.step,'tempo')
+    check(deck.root===music.rootMidi&&deck.phase===d.phase,'root and stage')
     check(info.voices<=48 && info.musicVoices<=24,'mix budget')
     const bar=document.querySelector('.boss-hud,.arena-foe .arena-bar')
     const e=d.owner.bodies?d.health():d.owner

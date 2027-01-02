@@ -231,8 +231,14 @@ function fixture() {
   }
 
   // Observe the live Web Audio nodes while the browser output stays muted.
-  function graph() {
+  async function graph() {
     Audio.unlock()
+    const frame=game.frameStep
+    game.frameStep=()=>{}
+    async function scheduled(count) {
+      for(let i=0;i<60&&notes.length<count;i++) await new Promise(resolve=>setTimeout(resolve,50))
+      check(notes.length>=count,'music clock stalled')
+    }
     const proto=AudioContext.prototype,osc=proto.createOscillator,buffer=proto.createBufferSource
     const notes=[],rows=[]
     proto.createOscillator=function(){const o=osc.call(this);notes.push(o);return o}
@@ -243,7 +249,8 @@ function fixture() {
         const theme=Audio.themes[plane.music]
         check(theme && plane.music!=='field','track key')
         const begin=notes.length
-        for(let i=0;i<8;i++) {st.time=i*(theme.step+.001);Audio.update(plane,st)}
+        Audio.update(plane,st)
+        await scheduled(begin+7)
         check(st.score===theme && notes.length>begin+6,'scheduled music')
         const voices=notes.length-begin
         for(const sound of [plane.sound,plane.ambientSound]) {
@@ -268,12 +275,13 @@ function fixture() {
         st.falls=[]
         const n=notes.length
         Audio.update(plane,st)
+        await scheduled(n+1)
         check(st.score===theme && notes.length>n,'return to plane')
         rows.push({key:plane.music,mode:theme.mode.join(),step:theme.step,bass:theme.bass.join(),
           tune:theme.tune.join(),sound:plane.sound,ambient:plane.ambientSound,voices})
       }
     } finally {
-      proto.createOscillator=osc;proto.createBufferSource=buffer;game.active=false
+      proto.createOscillator=osc;proto.createBufferSource=buffer;game.active=false;game.frameStep=frame
     }
     return rows
   }

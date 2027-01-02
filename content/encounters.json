@@ -14,58 +14,16 @@
     ],
     "exposed": 2.1,
     "musicProfile": {
-      "bpm": 92,
-      "keyMode": "E Phrygian",
-      "rootMidi": 64,
-      "scale": [
-        0,
-        1,
-        3,
-        5,
-        7,
-        8,
-        10
-      ],
-      "stepsPerBar": 8,
+      "theme": "sunroad",
       "bassPattern": [
         0,
-        1,
-        0,
-        5
-      ],
-      "motifSequence": [
-        0,
-        1,
-        null,
-        1,
-        null,
-        null,
         4,
-        0
-      ],
-      "arp": [
-        0,
-        3,
+        7,
         4
       ],
-      "drumPattern": "K.T.hT.S",
-      "synth": {
-        "lead": "square",
-        "bass": "triangle",
-        "lowpassHz": 1200,
-        "detuneCents": 9
-      },
-      "sting": [
-        0,
-        4,
-        7
-      ],
-      "phase2": {
-        "bpmDelta": 14,
-        "transpose": -1,
-        "layer": "fifth",
-        "doubleTime": "hats"
-      }
+      "harmony": -2,
+      "drums": "K.h.S.T.",
+      "drive": "KThKShTT"
     },
     "sfxProfile": {
       "enter": {

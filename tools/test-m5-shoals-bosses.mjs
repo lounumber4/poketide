@@ -6,7 +6,7 @@ import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
 const specs=[
-  [226,102,'Bb Mixolydian',11,-2,'breaker','breach']
+  [226,'blueCurrent','breaker','breach']
 ]
 const {G,start}=harness()
 const {Game:g,Encounters:E,Spawner:S,EnemyMgr:M,Projectiles:P}=G
@@ -74,12 +74,12 @@ function shift(d) {
 const put=(p,q)=>Object.assign(p,E.pos(q))
 const profiles=JSON.parse(readFileSync('content/boss-encounters.json')).filter(p=>specs.some(([id])=>id===p.dex))
 assert.equal(profiles.length,1)
-assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,1)
+assert.equal(new Set(profiles.map(b=>b.musicProfile.theme)).size,1)
 assert.equal(new Set(profiles.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,4)
-for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
+for(const [id,theme,a,b] of specs) {
   const data=E.profile(id),m=data.musicProfile
   assert.deepEqual(data,profiles.find(q=>q.dex===id))
-  assert.deepEqual([m.bpm,m.keyMode,m.phase2.bpmDelta,m.phase2.transpose],[bpm,mode,delta,transpose])
+  assert.equal(m.theme,theme)
   for(const practice of [false,true]) {
     let foe,wall
     const d=enter(id,practice,(p,st)=>{
@@ -254,9 +254,9 @@ function scenes() {
     if(s==='surge'||s==='volley') check(d.lanes.every(l=>l.head),'flying shards')
     if(s==='crash') check(d.stage.weapons.shots.length>8,'clock fragments')
     if(s==='blades') check(d.blades.every(l=>l.tip),'flying blades')
-    const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
-    check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
-    check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
+    const info=A.inspect(),m=A.themes[d.st.plane.music],deck=info.decks.at(-1)
+    check(info.music>0&&deck?.bpm===30/m.step,'tempo')
+    check(deck.root===m.rootMidi,'pitch')
     check(!d.owner||info.pumping,'music clock')
     check(info.voices<=48&&info.musicVoices<=24,'voice budget')
     return true
@@ -314,7 +314,7 @@ await browser(async({send,evaluate:ev})=>{
   await ev('G.Sprites.preload([1001,...[226].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390})
-    for(const practice of [false,true]) for(const [id,,,,,a,b] of specs) {
+    for(const practice of [false,true]) for(const [id,,a,b] of specs) {
       await ev('shoals.open('+id+','+practice+')')
       const shot=async name=>{
         if(!capture) return

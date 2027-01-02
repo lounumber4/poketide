@@ -196,7 +196,8 @@ function fixture() {
     try {game.draw()} finally {ctx.drawImage=draw;ctx.fillRect=pixels}
     check($('.run-notice').hidden && $('.run-points').hidden,'clear banner')
     check(alpha>0 && gems>15,'boss sprite and victory FX at frame '+frame)
-    if(frame>=48) check(!EnemyMgr.list.includes(boss) && music()>atDeath,'fall outlives enemy and coda plays')
+    if(frame>=48) check(!EnemyMgr.list.includes(boss) && Audio.inspect().pumping &&
+      Audio.inspect().musicVoices>0,'fall outlives enemy and coda plays')
     if(frame>=75) check(alpha<.8,'late fade')
     return boss.anim.frame
   }
@@ -271,7 +272,8 @@ function fixture() {
       check(st.score==='coda' && music()>=before+13,'Titan fanfare')
       frames(85)
       check(!G.FX.offset().some(Boolean) && !G.FX.flash && !st.panX && !st.panY &&
-        st.firstClear && st.falls.length && music()>before+13,'reduced Titan aftermath')
+        st.firstClear && st.falls.length && Audio.inspect().pumping &&
+        Audio.inspect().fade===2*Audio.themes[st.plane.music].step,'reduced Titan aftermath')
       UI.pause()
       check(!Audio.inspect().music,'pause')
       UI.resume()
@@ -293,7 +295,7 @@ function fixture() {
     check(!Audio.inspect().music,'mute')
     Settings.set('sound',true)
     frames(1)
-    check(st.score==='coda' && music()>before+19,'resume coda')
+    check(st.score==='coda' && music()>before+13 && Audio.inspect().pumping,'resume coda')
     fresh(7)
     st.echo={index:7,at:st.time+4}
     boss.die(null,true)

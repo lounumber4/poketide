@@ -9,7 +9,7 @@ const {G,start}=harness()
 const {Game:g,Spawner:S,EnemyMgr:M,Encounters:E,Audio:A}=G
 G.Input={reset(){}}
 const specs=[
-  [220,'Nine Teeth Close',2.4,1,92,'E Phrygian','keys','blast'],
+  [220,'Nine Teeth Close',2.4,1,'sunroad','keys','blast'],
 ]
 const idle=[0,0],dt=1/60
 const frames=(n,axis=idle)=>{for(let i=0;i<n;i++) g.tick(dt,axis)}
@@ -58,13 +58,12 @@ const generated=JSON.parse(readFileSync('content/encounters.json'))
 assert.equal(Object.keys(G.Bosses).length,6)
 assert.deepEqual(Object.keys(G.EncounterProfiles),Object.keys(G.Bosses))
 for(const [id,b] of Object.entries(G.Bosses)) assert.equal(E.profile(+id).plan,b.encounter)
-assert.equal(new Set(generated.map(b=>b.musicProfile.motifSequence.join())).size,1)
-for(const [id,name,time,n,bpm,key,a,b] of specs) {
+assert.equal(new Set(generated.map(b=>b.musicProfile.theme)).size,1)
+for(const [id,name,time,n,key,a,b] of specs) {
   const profile=E.profile(id)
   assert.deepEqual(profile,generated.find(v=>v.dex===id))
   assert.equal(profile.sfxProfile.enter.action,name)
-  assert.equal(profile.musicProfile.bpm,bpm)
-  assert.equal(profile.musicProfile.keyMode,key)
+  assert.equal(profile.musicProfile.theme,key)
   for(const practice of [false,true]) {
     const d=arrive(id,practice),{p,st,site}=d
     close(site.duration,time)
@@ -318,14 +317,14 @@ function audioChecks() {
   G.Settings.set('sound',true)
   A.unlock()
   try {
-    for(const [id,,,n,bpm] of specs) {
+    for(const [id,,,,key] of specs) {
       const d=arrive(id),{st}=d
-      const m=d.profile.musicProfile
+      const m=A.themes[key],bpm=30/m.step
       assert.equal(A.inspect().lastCue.cue,'enter')
       assert.equal(A.inspect().lastCue.bossId,id)
       assert(st.score.endsWith('-enter'))
-      const fan=sources.filter(s=>s.envelope).slice(-3)
-      close(fan[1].t-fan[0].t,.11);close(fan[2].t-fan[0].t,.23)
+      const fan=sources.filter(s=>s.envelope&&s.type==='triangle').slice(-3)
+      close(fan[1].t-fan[0].t,m.step/2);close(fan[2].t-fan[0].t,m.step)
       advance(.35)
       land(d)
       const current=()=>A.inspect().decks.at(-1)
@@ -354,12 +353,12 @@ function audioChecks() {
       phase(d)
       assert.equal(A.inspect().lastCue.cue,'phase2')
       A.update(st.plane,st)
-      assert(current().generation>gen)
-      assert.equal(A.inspect().decks.length,2)
-      assert.equal(current().bpm,bpm+m.phase2.bpmDelta)
-      assert.equal(current().root,m.rootMidi+m.phase2.transpose)
-      assert.equal(A.inspect().fade,.16)
-      assert(ramps.some(([v,w,t])=>v===0&&w===1&&Math.abs(t-.16)<.0001))
+      assert.equal(current().generation,gen)
+      assert.equal(current().phase,2)
+      assert.equal(current().bpm,bpm)
+      assert.equal(current().root,m.rootMidi)
+      assert.equal(A.inspect().fade,m.step)
+      assert(ramps.some(([,w,t])=>w===1&&Math.abs(t-m.step)<.0001))
       for(let i=0;i<400;i++) {
         advance(.025)
         pump()
@@ -368,23 +367,31 @@ function audioChecks() {
       }
       assert.equal(A.inspect().decks.length,1)
       assert(sources.some(s=>s.buffer&&s.envelope))
-      assert(current().step>=0&&current().step<32)
+      assert(current().step>=0&&current().step<m.tune.length)
+      const cursor=current().step
       g.active=false
       assert.equal(A.inspect().voices+A.inspect().musicVoices,0)
       assert(!A.inspect().pumping)
       g.active=true;advance(1);A.update(st.plane,st)
       assert(A.inspect().pumping)
+      assert.equal(current().step,(cursor+1)%m.tune.length)
+      const volume=G.Settings.get('musicVolume')
+      G.Settings.set('musicVolume',0)
+      assert(!A.inspect().pumping&&!A.inspect().musicVoices)
+      G.Settings.set('musicVolume',volume)
+      advance(.5);A.update(st.plane,st)
+      assert.equal(current().step,(cursor+2)%m.tune.length)
+      assert.equal(current().phase,2)
       d.owner.die(null,true)
       assert.equal(st.score,'coda')
       advance(3);frames(165)
       assert.equal(st.score,A.themes.sunroad)
-      for(const screen of ['level','chest','relic-swap']) {
+      for(const screen of ['levelup','relics','relic-swap']) {
         G.UI.screen=screen;G.UI.choosingReward=true;g.active=false
         const count=sources.length,now=st.time
-        for(let i=0;i<60;i++) A.update(st.plane,st,1/60)
+        for(let i=0;i<60;i++) {advance(1/60);A.update(st.plane,st)}
         assert(sources.length>count&&A.inspect().music>0)
         close(st.time,now)
-        advance(1)
         G.UI.choosingReward=false;g.active=true
       }
     }
@@ -493,7 +500,7 @@ await browser(async({evaluate:ev,send})=>{
     const height=width===1280?800:844
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390})
     const seen=new Set()
-    for(const practice of [false,true]) for(const [id,,,,,,a,b] of specs) {
+    for(const practice of [false,true]) for(const [id,,,,,a,b] of specs) {
       const shot=async name=>{
         if(!capture) return
         const {data}=await send('Page.captureScreenshot',{format:'png'})

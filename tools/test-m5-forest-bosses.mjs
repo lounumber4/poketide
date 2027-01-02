@@ -6,7 +6,7 @@ import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
 const specs=[
-  [69,144,'E Dorian',8,2,'pounce','bite','leap',1.65],
+  [69,'leafsong','pounce','bite','leap',1.65],
 ]
 const {G,start}=harness()
 const {Game:g,Encounters:E,Spawner:S,EnemyMgr:M,Projectiles:P}=G
@@ -77,12 +77,12 @@ const put=(p,q)=>Object.assign(p,E.pos(q))
 const profiles=JSON.parse(readFileSync('content/boss-encounters.json'))
 const forest=profiles.filter(p=>specs.some(([id])=>id===p.dex))
 assert.equal(forest.length,1)
-assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,profiles.length)
+assert.equal(new Set(profiles.map(b=>b.musicProfile.theme)).size,profiles.length)
 assert.equal(new Set(forest.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,4)
-for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
+for(const [id,theme,a,b,next,exposed] of specs) {
   const profile=E.profile(id),m=profile.musicProfile
   assert.deepEqual(profile,forest.find(p=>p.dex===id))
-  assert.deepEqual([m.bpm,m.keyMode,m.phase2.bpmDelta,m.phase2.transpose],[bpm,key,delta,transpose])
+  assert.equal(m.theme,theme)
   close(profile.exposed,exposed)
   assert.equal(profile.tags.includes('friendly-fire'),false)
   assert.equal(profile.tags.includes('spawn-lock'),false)
@@ -317,11 +317,11 @@ function scenes() {
     if(s==='rake') check(d.stage.weapons.blades.length===1,'stone rake')
     if(s==='seed'||s==='bloom') check(d.stage.weapons.drops.length>0,'descending payload')
     if(s==='afterstep') check(d.prints.some(q=>!q.spent),'falling rocks')
-    const info=A.inspect(),m=d.profile.musicProfile,deck=info.decks.at(-1)
-    check(info.music>0&&deck?.bpm===m.bpm+(d.second?m.phase2.bpmDelta:0),'tempo')
-    check(deck.root===m.rootMidi+(d.second?m.phase2.transpose:0),'pitch')
+    const info=A.inspect(),m=A.themes[d.st.plane.music],deck=info.decks.at(-1)
+    check(info.music>0&&deck?.bpm===30/m.step,'tempo')
+    check(deck.root===m.rootMidi,'pitch')
     if(d.owner&&!d.second) firstDeck=deck.generation
-    if(d.second) check(deck.generation>firstDeck,'missing phase handoff')
+    if(d.second) check(deck.generation===firstDeck&&deck.phase===2,'phase interrupted the phrase')
     check(!d.owner||info.pumping,'music clock')
     check(info.voices<=48&&info.musicVoices<=24,'voice budget')
     return true
@@ -399,7 +399,7 @@ await browser(async({send,evaluate:ev})=>{
   await ev('G.Sprites.preload([1001,67,...[69].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390})
-    for(const practice of [false,true]) for(const [id,,,,,a,b] of specs) {
+    for(const practice of [false,true]) for(const [id,,a,b] of specs) {
       await ev('forest.open('+id+','+practice+')')
       const shot=async name=>{
         if(!capture) return
@@ -417,7 +417,7 @@ await browser(async({send,evaluate:ev})=>{
         await shot(s)
       }
       await ev('forest.seek("phase2_burst",.38,true)')
-      const next=specs.find(row=>row[0]===id)[7]
+      const next=specs.find(row=>row[0]===id)[4]
       await ev('forest.seek("'+next+'",'+.56+')')
       await shot(next+'-phase2')
       await ev('forest.finish()')

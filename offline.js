@@ -1,5 +1,5 @@
 // Generated offline distribution list.
-self.contentVersion="ed4ee9ec205f3127"
+self.contentVersion="8a800b10a41acf2f"
 self.gameFiles=[
   "./",
   "assets/creatures/1/Attack.png",
@@ -1435,7 +1435,7 @@ self.gameFiles=[
   "favicon.ico",
   "index.html",
   "js/bestiary-ui.js?v=m43",
-  "js/core/audio.js?v=m42",
+  "js/core/audio.js?v=m51",
   "js/core/auth.js?v=m3",
   "js/core/catalog.js?v=m2p4",
   "js/core/db.js?v=m3",
@@ -1449,7 +1449,7 @@ self.gameFiles=[
   "js/data/champions.js?v=m41",
   "js/data/changelog.js",
   "js/data/creatures.js?v=m42",
-  "js/data/encounters.js?v=m50",
+  "js/data/encounters.js?v=m51",
   "js/data/enemies.js?v=m42",
   "js/data/evolutions.js?v=m42",
   "js/data/guilds.js",

@@ -13,7 +13,7 @@ for(const table of [G.Bosses,G.EncounterProfiles,G.BossItems.items,clock.figures
   assert.deepEqual(Object.keys(table).map(Number),ids)
 assert.deepEqual(G.DEX.filter(c=>c.boss).map(c=>c.dex),ids)
 assert.equal(new Set(Object.values(G.BossItems.items).map(it=>it.key)).size,6)
-assert.equal(new Set(Object.values(G.EncounterProfiles).map(p=>p.musicProfile.motifSequence.join())).size,6)
+assert.equal(new Set(Object.values(G.EncounterProfiles).map(p=>p.musicProfile.theme)).size,6)
 for(const c of G.DEX) assert(c.ascension.every(G.getCreature))
 assert.equal(E.BOSS_SLOTS.length,5)
 assert.deepEqual(G.Regions.ALL.map(p=>p.id),Object.keys(homes))

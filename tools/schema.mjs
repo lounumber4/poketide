@@ -216,20 +216,25 @@ export function load(){
     check(b.phase2.some(id=>!b.phase1.includes(id)),'phase change')
   })
   require(unique(encounters.map(p=>p.dex)),'encounters','root','unique dex')
+  const tracks=encounters.map(p=>p.musicProfile.theme)
+  require(unique(tracks)&&planes.every(p=>tracks.includes(p.music))&&tracks.includes('current'),
+    'encounters','root','one arrangement per plane and one wandering motif')
   for(const p of encounters) {
     const check=(ok,key)=>require(ok,profiles.includes(p)?'boss-encounters':'encounters',p.dex,key)
     check(slug(p.plan)&&bosses.some(b=>b.dex===p.dex && b.encounter===p.plan),'owner')
     check(int(p.bodyCount,1,3)&&list(p.tags,slug)&&positive(p.warning)&&positive(p.exposed)&&list(p.gaps,positive)&&p.gaps.length===2,'timeline')
-    const m=p.musicProfile,s=m.synth,shift=m.phase2
-    const degrees=(a,n,rest=false)=>list(a,x=>int(x,0,24)||(rest&&x===null))&&a.length===n
-    check(positive(m.bpm)&&text(m.keyMode)&&int(m.rootMidi,48,84)&&m.stepsPerBar===8&&
-      list(m.scale,x=>int(x,0,11))&&m.scale.every((x,i)=>i?x>m.scale[i-1]:!x),'pitch')
-    check(degrees(m.motifSequence,8,true)&&degrees(m.bassPattern,4)&&degrees(m.sting,3)&&
-      degrees(m.arp,3)&&/^[KTS.hH]{8}$/.test(m.drumPattern),'score')
-    check([s.lead,s.bass].every(t=>['square','triangle','sine','sawtooth','pulse'].includes(t))&&
-      positive(s.lowpassHz)&&Number.isFinite(s.detuneCents),'synth')
-    check(['third','fifth','octave'].includes(shift.layer)&&shift.doubleTime==='hats'&&
-      int(shift.transpose,-12,12)&&positive(shift.bpmDelta),'phase two')
+    const m=p.musicProfile
+    if(m.theme==='current') {
+      check(p.plan==='last-sky'&&list(m.motifSequence,x=>x===null||int(x,0,14))&&
+        m.motifSequence.length===8&&m.motifSequence.some(x=>x!==null),'wandering motif')
+    } else {
+      const beats={sunroad:4,blueCurrent:6,hollowBell:4,ironRain:4,leafsong:5}[m.theme]
+      const pattern=s=>text(s)&&s.length===2*beats&&/^[KTSh.]+$/.test(s)
+      check(list(m.bassPattern,n=>int(n,0,7))&&m.bassPattern.length===beats&&
+        int(m.harmony,-4,4)&&m.harmony!==0,'accompaniment')
+      check(pattern(m.drums)&&pattern(m.drive)&&m.drive!==m.drums,'percussion')
+      if(p.plan==='solar-forge') check(pattern(m.finale)&&m.finale!==m.drive,'final flight')
+    }
     for(const cue of ['enter','a','b','phase2']) {
       const v=p.sfxProfile[cue]
       check(text(v?.action)&&text(v.label)&&v.recipe.split(' + ').every(r=>

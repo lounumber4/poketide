@@ -1,6 +1,6 @@
 // Notes are scheduled on the audio clock. Nothing loads or plays before a gesture.
 G.Audio = (() => {
-  let ctx,sfxGain,musicGain,filter,score,beat=0,next=0,pick=0
+  let ctx,sfxGain,musicGain,score,pick=0
   const get=key=>G.Settings.get(key)
   const last=new Map(),bed=new Set(),effects=new Set(),paws=new Map()
   let pressure
@@ -14,10 +14,7 @@ G.Audio = (() => {
     const music=sound && !globalThis.document?.hidden && (G.Game?.active || G.UI?.choosingReward) ? get('musicVolume') : 0
     sfxGain.gain.value=sound?get('sfxVolume'):0
     musicGain.gain.value=music
-    if(!music) {
-      stopDecks()
-      beat=next=0
-    }
+    if(!music) stopMusic()
     if(!sfxGain.gain.value || !G.Game?.active || globalThis.document?.hidden) silence(effects)
     const d=G.Game?.st?.encounter
     if(G.Game?.active && d && !d.owner && !d.announced) {d.announced=true;d.sound('enter')}
@@ -37,7 +34,7 @@ G.Audio = (() => {
       sfxGain.connect(master)
       musicGain.connect(master)
       ctx.addEventListener?.('statechange',()=>{
-        if(ctx.state==='suspended') {stopDecks();silence(effects)}
+        if(ctx.state==='suspended') {stopMusic();silence(effects)}
         else sync()
       })
       sync()
@@ -53,24 +50,22 @@ G.Audio = (() => {
     last.set(kind,ctx.currentTime)
     return true
   }
-  // Sources carry their routing and generation. A cancelled delayed note must
+  // Sources carry their routing and priority. A cancelled delayed note must
   // never become audible when the user unmutes or resumes the game.
-  const scores=new Map(),gates=new Map()
-  let deck,tail,pumpId,generation=0,lastCue,peak=0
-  const fade=.16
-  function cancel(source,at=ctx.currentTime) {
+  const gates=new Map(),positions=new WeakMap()
+  let deck,pumpId,generation=0,lastCue,peak=0
+  function cancel(source) {
     if(source.cancelled) return
     source.cancelled=true
-    source.stop(at)
-    if(at<=ctx.currentTime) source.onended?.()
+    source.stop(ctx.currentTime)
+    source.onended?.()
   }
-  function voice({kind='sfx',bus=sfxGain,owner,deck:d,pan,priority=0},t,hz,end,length,volume,type,attack,band) {
+  function voice({kind='sfx',bus=sfxGain,owner,sustain,pan,priority=0},t,hz,end,length,volume,type,attack,band) {
     const music=kind==='music',voices=music?bed:effects
     if(!ctx||!(volume>0&&length>0)||(!music&&!sfxGain.gain.value)) return
-    const max=music?(tail?24:16):limit
+    const max=music?(score==='coda'?24:16):limit
     if(voices.size>=max) {
-      const victim=[...voices].find(v=>v.priority<priority)||
-        (music && !d?.music && voices.values().next().value)
+      const victim=[...voices].find(v=>v.priority<priority)
       if(!victim) return
       cancel(victim)
     }
@@ -90,6 +85,7 @@ G.Audio = (() => {
     }
     env.gain.setValueAtTime(0,t)
     env.gain.linearRampToValueAtTime(volume,t+Math.min(attack,length*.4))
+    if(sustain) env.gain.exponentialRampToValueAtTime(volume*.16,t+length*.68)
     env.gain.exponentialRampToValueAtTime(.0001,t+length)
     if(pan && ctx.createStereoPanner) {
       const stereo=ctx.createStereoPanner()
@@ -97,14 +93,13 @@ G.Audio = (() => {
       nodes.push(stereo)
       env.connect(stereo).connect(bus)
     } else env.connect(bus)
-    Object.assign(source,{priority,owner,starts:t,generation:d?.generation})
+    Object.assign(source,{priority,owner})
     if(music) source.envelope=env.gain
     voices.add(source)
     source.onended=()=>{
       voices.delete(source)
       for(const n of nodes) n.disconnect()
       source.onended=null
-      if(d?.retired && ![...bed].some(v=>v.generation===d.generation)) disconnect(d)
     }
     source.start(t)
     source.stop(t+length+.005)
@@ -113,7 +108,7 @@ G.Audio = (() => {
   }
   function note(hz,length,volume,type='sine',delay=0,end=hz,attack=.009,route=sfxGain) {
     if(!ctx||hz<=0) return
-    return voice(route?.kind==='music'?route:{bus:route},ctx.currentTime+delay,hz,end,length,volume,type,attack)
+    return voice({bus:route},ctx.currentTime+delay,hz,end,length,volume,type,attack)
   }
   function cancelBoss(owner) {
     for(const source of effects) if(source.owner===owner) cancel(source)
@@ -154,134 +149,86 @@ G.Audio = (() => {
     }
     return lastCue={bossId,cue,owner,impact:!!impact,recipe}
   }
-  function compile(dex,phase) {
-    const key=dex+'-'+phase
-    if(scores.has(key)) return scores.get(key)
-    const m=G.EncounterProfiles[dex].musicProfile,{scale,synth,stepsPerBar:n}=m
-    const shift=phase>=2?m.phase2:null,L=scale.length
-    const root=m.rootMidi+(shift?.transpose||0),bpm=m.bpm+(shift?.bpmDelta||0)
-    const pitch=(i,o=0)=>440*2**((root+12*(o+Math.floor(i/L))+scale[(i%L+L)%L]-69)/12)
-    const layer={octave:L,third:2,fifth:4}[shift?.layer]
-    const steps=Array.from({length:4*n},(_,i)=>{
-      const j=i%n,bar=Math.floor(i/n),bass=m.bassPattern[bar]
-      const a=m.motifSequence[(j+(bar===1?2:0))%n]
-      const lead=a!=null&&!(bar===3&&j>=6)
-      const arp=bar===3?(j===6?m.arp:[]):[1,3,6].includes(j)?[m.arp[[1,3,6].indexOf(j)]]:[]
-      return {lead:lead&&pitch(a),harmony:lead&&layer&&pitch(a+layer),
-        bass:j%4===0&&pitch(bass,j?-1:-2),bounce:!!j,arp:arp.map(v=>pitch(bass+v,-1)),stab:bar===3,
-        drum:m.drumPattern[j]}
-    })
-    const result={bpm,root,step:30/bpm,synth,steps,sting:m.sting.map(i=>pitch(i)),
-      cut:synth.lowpassHz*(shift?1.25:1),hats:!!shift?.doubleTime,kit:pitch(0)/330}
-    scores.set(key,result)
-    return result
-  }
-  function disconnect(d) {
-    for(const n of d.nodes) n.disconnect()
-    d.nodes.length=0
-    if(tail===d) tail=null
-  }
-  function retire(d,t,fast=false) {
-    const now=ctx.currentTime,until=t+(fast?.012:fade)
-    const a=d.gain.gain
-    d.retired=true
-    if(a.cancelAndHoldAtTime) a.cancelAndHoldAtTime(t)
-    else {
-      a.cancelScheduledValues(t)
-      a.setValueAtTime(Math.min(1,Math.max(0,(t-d.start)/fade)),t)
-    }
-    a.linearRampToValueAtTime(0,until)
-    for(const s of bed) if(s.generation===d.generation) {
-      if(s.starts>=t) cancel(s,now)
-      else s.stop(until+.005)
-    }
-    if(![...bed].some(v=>v.generation===d.generation)) disconnect(d)
-  }
-  function stopDecks() {
+  // The plane owns the transport, including during warnings, combat and loot.
+  // Only the accompaniment has a fader. Notes already ringing on the plane
+  // bus never need to be copied, stopped, or restarted at a transition.
+  function stopMusic() {
     clearInterval(pumpId)
     pumpId=null
-    if(deck?.d && !deck.sting) deck.d.musicStep=deck.index
+    if(deck?.layer && !deck.layer.until) {
+      const {boss,offset}=deck.layer
+      positions.set(boss,{index:deck.index,offset})
+    }
     silence(bed)
-    if(deck) disconnect(deck)
-    if(tail) disconnect(tail)
-    deck=tail=filter=score=null
+    if(deck) for(const n of [deck.low,deck.duck,deck.extra]) n.disconnect()
+    deck=score=null
   }
-  function handoff(key,t,cut,d,arriving=false) {
-    const now=ctx.currentTime
-    if(tail) retire(tail,now,true)
-    tail=deck
-    if(tail) retire(tail,t)
-    const gain=ctx.createGain(),duck=ctx.createGain(),low=ctx.createBiquadFilter()
-    gain.gain.setValueAtTime(0,t)
-    gain.gain.linearRampToValueAtTime(1,t+fade)
+  function openPlane(key) {
+    stopMusic()
+    const theme=themes[key],start=ctx.currentTime+.015
+    const low=ctx.createBiquadFilter(),duck=ctx.createGain(),extra=ctx.createGain()
     low.type='lowpass'
     low.Q.value=.55
-    low.frequency.value=Math.min(cut,ctx.sampleRate*.45)
-    low.connect(duck).connect(gain).connect(musicGain)
-    deck={key,d,sting:arriving,generation:++generation,start:t,next:t,index:d?.musicStep||0,
-      gain,duck,low,nodes:[low,gain,duck],lanes:{}}
-    filter={kind:'music',bus:low,deck,priority:3}
-    for(const lane of ['lead','bass','arp','kit','noise']) {
-      const node=ctx.createGain()
-      deck.lanes[lane]=node
-      deck.nodes.push(node)
-      node.connect(lane==='noise'?duck:low)
-    }
+    low.frequency.value=Math.min(theme.cut,ctx.sampleRate*.45)
+    extra.gain.value=0
+    extra.connect(low).connect(duck).connect(musicGain)
+    const arrangement=Object.values(G.EncounterProfiles).find(p=>p.musicProfile.theme===key).musicProfile
+    deck={key,theme,arrangement,start,next:start,index:0,generation:++generation,low,duck,extra}
+    pumpId=setInterval(pump,25)
   }
-  function pulse(b,t) {
-    const m=b.music,{step,synth}=m
-    const {lead,harmony,bass,bounce,arp,stab,drum}=m.steps[b.index%32]
-    function sound(lane,priority,type,f,vol,len,attack,end=f,delay=0,band=0) {
-      voice({kind:'music',bus:b.lanes[lane],deck:b,owner:b.d.id,priority},t+delay,f,end,len,vol,type,attack,band)
+  function ramp(target,t,duration) {
+    const a=deck.extra.gain
+    if(deck.change==null || t>=deck.change+deck.fade-1e-6) {
+      // Anchor the new ramp here, not at the previous phase's last event.
+      a.setValueAtTime(deck.target??0,t)
+    } else if(a.cancelAndHoldAtTime) a.cancelAndHoldAtTime(t)
+    else {
+      a.cancelScheduledValues(t)
+      a.setValueAtTime(a.value,t)
     }
-    if(lead) {
-      sound('lead',4,synth.lead,lead,.04,1.6*step,.005)
-      if(harmony) sound('lead',3,synth.lead,harmony,.018,1.6*step,.005)
-      sound('lead',0,synth.lead,lead*2**(synth.detuneCents/1200),.012,1.6*step,.005)
+    a.linearRampToValueAtTime(target,t+duration)
+    deck.target=target
+    deck.change=t
+    deck.fade=duration
+  }
+  function setScore(key,st,boss,phase) {
+    if(st) st.score=key
+    if(score===key) return
+    score=key
+    const b=deck,t=b.next,{step}=b.theme
+    if(boss) {
+      const motif=G.EncounterProfiles[boss.dex]?.musicProfile.motifSequence
+      // Only a true pause or mute tears down the clock. Resume both the
+      // plane and the Titan call together, never across a practice rematch.
+      const saved=b.index===0 && positions.get(boss)
+      if(saved) {
+        b.index=saved.index
+        b.start=t-b.index*step
+        positions.delete(boss)
+      }
+      const offset=b.layer?.boss===boss?b.layer.offset:saved?.offset??b.index
+      b.layer={boss,phase,motif,offset}
+      ramp([.65,1,1.16,1.32][phase],t,step)
+    } else if(b.layer && !b.layer.until) {
+      b.layer.until=t+2*step
+      ramp(0,t,2*step)
     }
-    if(bass) sound('bass',4,synth.bass,bass,.054,(bounce?1.5:3.7)*step,.012)
-    for(const f of arp) sound('arp',2,synth.lead,f,.018,(stab?1.2:.9)*step,.003)
-    const band=Math.max(.65,Math.min(1.35,m.cut/2200))
-    const hiss=(hz,len,delay=0)=>sound('noise',delay?1:3,null,0,.065,len,.003,0,delay,hz*band)
-    if(drum==='K') sound('kit',3,'sine',142*m.kit,.065,.18,.003,42*m.kit)
-    if(drum==='T') sound('kit',3,'triangle',185*m.kit,.065,.14,.003,76*m.kit)
-    if(drum==='S') {hiss(1900,.105);sound('kit',3,'sine',174*m.kit,.065,.06,.003)}
-    if(drum==='h'||drum==='H') hiss(6400,drum==='h'?.042:.125)
-    if(m.hats) hiss(6400,.042,step/2)
   }
   function pump() {
-    if(!deck?.music||deck.sting) return
-    if(ctx.state==='suspended'||!musicGain.gain.value||(!G.Game.active&&!G.UI?.choosingReward)) return stopDecks()
-    const now=ctx.currentTime,b=deck,step=b.music.step
+    if(!deck) return
+    if(ctx.state==='suspended'||!musicGain.gain.value||(!G.Game.active&&!G.UI?.choosingReward)) return stopMusic()
+    const now=ctx.currentTime,b=deck,{step}=b.theme
+    // Keep the original grid across long frames without replaying a backlog.
     if(now-b.next>step) {
       const skip=Math.ceil((now-b.next)/step)
       b.index+=skip
       b.next+=skip*step
     }
     while(b.next<now+.1) {
-      pulse(b,b.next)
-      b.next+=step
-      b.d.musicStep=b.index=(b.index+1)%32
-    }
-  }
-  function bossScore(d) {
-    const arriving=!d.owner,phase=d.phase
-    const key='boss-'+d.dex+'-'+d.id+'-'+(arriving?'enter':phase)
-    if(deck?.key===key && deck.d===d) return
-    const m=compile(d.dex,phase)
-    const same=deck?.d===d && !deck.sting
-    const at=same?Math.max(ctx.currentTime,deck.next):ctx.currentTime+.03
-    handoff(key,at,m.cut,d,arriving)
-    deck.music=m
-    d.st.score=score=key
-    if(arriving) {
-      if(!d.stingPlayed) {
-        d.stingPlayed=true
-        m.sting.forEach((hz,i)=>voice(filter,at+[0,.11,.23][i],hz,hz,.22,.048,m.synth.lead,.005))
-      }
-    } else {
-      pump()
-      pumpId??=setInterval(pump,25)
+      if(b.layer?.until<=b.next+1e-6) b.layer=null
+      phraseStep(b,b.index,b.next)
+      b.index++
+      b.next=b.start+b.index*step
     }
   }
   function tone(hz,length=.16,volume=.035,type='sine') {
@@ -369,8 +316,9 @@ G.Audio = (() => {
   function cue(event) {return play('c',event)}
   function inspect() {
     return {last:latest && {...latest},voices:effects.size,limit,lastCue,musicVoices:bed.size,peak,
-      decks:[tail,deck].filter(Boolean).map(b=>({key:b.key,bpm:b.music?.bpm,root:b.music?.root,
-        step:b.index,generation:b.generation,start:b.start,retired:!!b.retired})),fade,pumping:pumpId!=null,
+      decks:deck?[{key:score,theme:deck.key,bpm:30/deck.theme.step,root:deck.theme.rootMidi,
+        step:deck.index%deck.theme.tune.length,generation:deck.generation,start:deck.start,next:deck.next,
+        phase:deck.layer?.phase,change:deck.change}]:[],fade:deck?.fade,pumping:pumpId!=null,
       sfx:sfxGain?.gain.value||0,music:musicGain?.gain.value||0}
   }
   const cues={ward:[440,660],frost:[988,1319],burn:[247,147],
@@ -543,136 +491,141 @@ G.Audio = (() => {
   // Each phrase pairs a modal melody with one bass degree per measure.
   // Negative entries are rests. Instrument envelopes share the music bus.
   const themes={
-    sunroad:{root:147,mode:[0,2,4,5,7,9,11],step:.34,cut:1860,bar:4,bass:[0,3,5,4],
+    sunroad:{keyMode:'D major',rootMidi:50,lead:'triangle',attack:.005,tom:186,
+      root:147,mode:[0,2,4,5,7,9,11],step:.34,cut:1860,bar:4,bass:[0,3,5,4],
       tune:[7,9,11,-1,10,9,7,5,4,7,9,11,8,-1,4,-1]},
-    blueCurrent:{root:196,mode:[0,2,4,6,7,9,11],step:.41,cut:2400,bar:6,bass:[0,1,4,0],
+    blueCurrent:{keyMode:'G Lydian',rootMidi:55,lead:'sine',attack:.01,tom:224,
+      root:196,mode:[0,2,4,6,7,9,11],step:.41,cut:2400,bar:6,bass:[0,1,4,0],
       tune:[4,-1,7,10,-1,11,12,8,-1,5,4,-1,8,-1,11,12,11,-1,10,9,7,-1,4,-1]},
-    hollowBell:{root:82.4,mode:[0,1,3,5,7,8,10],step:.55,cut:830,bar:4,bass:[0,1,0,6],
+    hollowBell:{keyMode:'E Phrygian',rootMidi:40,lead:'triangle',attack:.16,tom:124,
+      root:82.4,mode:[0,1,3,5,7,8,10],step:.55,cut:830,bar:4,bass:[0,1,0,6],
       tune:[7,-1,-1,8,9,-1,8,-1,4,5,-1,4,1,-1,0,-1]},
-    ironRain:{root:110,mode:[0,2,3,5,7,8,10],step:.23,cut:1580,bar:4,bass:[0,0,5,6],
+    ironRain:{keyMode:'A Aeolian',rootMidi:45,lead:'sawtooth',attack:.05,tom:192,
+      root:110,mode:[0,2,3,5,7,8,10],step:.23,cut:1580,bar:4,bass:[0,0,5,6],
       tune:[7,7,-1,11,10,-1,7,4,5,5,7,-1,6,8,6,4]},
-    leafsong:{root:165,mode:[0,2,4,5,7,9,10],step:.365,cut:1480,bar:5,bass:[0,6,3,0],
+    leafsong:{keyMode:'E Mixolydian',rootMidi:52,lead:'sine',attack:.084,tom:138,
+      root:165,mode:[0,2,4,5,7,9,10],step:.365,cut:1480,bar:5,bass:[0,6,3,0],
       tune:[11,12,14,-1,13,11,10,-1,8,-1,10,11,12,14,15,14,-1,11,7,-1]}
   }
-  function phraseStep(key,i,boss=false) {
-    const {root,mode,step,tune,bar,bass}=themes[key]
-    const degree=tune[i%tune.length],beat=i%bar
-    const pitch=n=>root*2**(mode[n%7]/12+Math.floor(n/7))
-    const low=pitch(bass[Math.floor(i/bar)%bass.length])/2
-    function voice(hz,beats,vol,type='sine',attack=.01,end=hz) {
-      note(hz,beats*step,vol*(boss?.46:1),type,0,end,attack,filter)
+  // One tune index is an eighth note. Keep the plane's actual oscillator
+  // tuning (including rounded Hz) for the bass, harmony and wandering call.
+  function pitch(theme,n) {
+    return theme.root*2**(theme.mode[(n%7+7)%7]/12+Math.floor(n/7))
+  }
+  function phraseStep(b,i,t) {
+    const {theme,key}=b,{step,tune,bar,bass,lead,attack}=theme
+    const degree=tune[i%tune.length],beat=i%bar,base=bass[Math.floor(i/bar)%bass.length]
+    const low=pitch(theme,base)/2
+    const route={kind:'music',bus:b.low,priority:4}
+    function play(hz,beats,vol,type='sine',attack=.01,end=hz) {
+      voice(route,t,hz,end,beats*step,vol,type,attack)
     }
-    if(!beat && !boss) voice(low,bar*1.32,.062,'sine',.14)
-    if(key==='ironRain' && beat%2===0) voice(153,1.25,.104,'sine',.003,44)
-    if(key==='leafsong' && (beat===0 || beat===3)) voice(138,.66,.062,'sine',.004,69)
-    if(degree<0) return
-    const f=pitch(degree)
-    switch(key) {
-      case 'sunroad': // Picked strings, with a soft horn on the downbeat.
-        voice(f,2.6,.052,'triangle',.005)
-        voice(f*2.01,1.2,.017)
-        if(!beat) voice(low*3,4,.021,'sawtooth',.19)
-        break
-      case 'blueCurrent': // Marimba partial and ringing harp.
-        voice(f,1.46,.052)
-        voice(f*3.99,.46,.019)
-        if(beat%3===0) voice(f*.5,4.5,.037,'triangle',.04)
-        break
-      case 'hollowBell': // Reed and a long, slightly inharmonic bell.
-        voice(f,2.6,.058,'triangle',.16)
-        if(!beat) for(const k of [2,3.01,4.16]) voice(f*k,4,.044/k)
-        break
-      case 'ironRain': // Short brass calls and an offbeat anvil.
-        voice(f,1.64,.036,'sawtooth',.05)
-        if(beat===1) for(const k of [5,7.74]) voice(f*k,1.45,.019,'sine',.002)
-        break
-      case 'leafsong': // Breath attack over a softly detuned choir.
-        voice(f,2,.049,'sine',.084,f*1.004)
-        if(!beat) for(const k of [2,3.01]) voice(low*k,6,.024,'triangle',.34)
+    if(!beat) voice({...route,sustain:true},t,low,low,bar*1.32*step,.062,'sine',.14)
+    if(key==='ironRain' && beat%2===0) play(153,1.25,.104,'sine',.003,44)
+    if(key==='leafsong' && (beat===0 || beat===3)) play(138,.66,.062,'sine',.004,69)
+    if(degree>=0) {
+      const f=pitch(theme,degree)
+      switch(key) {
+        case 'sunroad': // Picked strings, with a soft horn on the downbeat.
+          play(f,2.6,.052,lead,attack)
+          play(f*2.01,1.2,.017)
+          if(!beat) play(low*3,4,.021,'sawtooth',.19)
+          break
+        case 'blueCurrent': // Marimba partial and ringing harp.
+          play(f,1.46,.052,lead,attack)
+          play(f*3.99,.46,.019)
+          if(beat%3===0) play(f*.5,4.5,.037,'triangle',.04)
+          break
+        case 'hollowBell': // Reed and a long, slightly inharmonic bell.
+          play(f,2.6,.058,lead,attack)
+          if(!beat) for(const k of [2,3.01,4.16]) play(f*k,4,.044/k)
+          break
+        case 'ironRain': // Short brass calls and an offbeat anvil.
+          play(f,1.64,.036,lead,attack)
+          if(beat===1) for(const k of [5,7.74]) play(f*k,1.45,.019,'sine',.002)
+          break
+        case 'leafsong': // Breath attack over a softly detuned choir.
+          play(f,2,.049,lead,attack,f*1.004)
+          if(!beat) for(const k of [2,3.01]) play(low*k,6,.024,'triangle',.34)
+      }
+    }
+    if(b.layer) accompany(b,i,t,beat,base,degree)
+  }
+  function accompany(b,i,t,beat,base,degree) {
+    const {theme,arrangement:m,layer}=b,{step,lead,attack}=theme
+    const {phase,motif,offset}=layer,elapsed=i-offset
+    const route={kind:'music',bus:b.extra,priority:2}
+    function part(hz,beats,volume,type=lead,delay=0,onset=attack,priority=2) {
+      voice({...route,priority},t+delay*step,hz,hz,beats*step,volume,type,onset)
+    }
+    // Octave and modal fifth pulses follow the same four bass changes.
+    const low=pitch(theme,base+m.bassPattern[beat])/2
+    part(low,1.52,.062,'sine',0,.012,3)
+    if(phase>=2 && beat%2===0) part(low*2,.62,.04,'sine',.5,.005)
+    if(degree>=0) {
+      part(pitch(theme,degree+m.harmony),1.9,lead==='sawtooth'?.018:.031)
+      if(phase===3) part(pitch(theme,degree+7),1.3,.017,'sawtooth',.5,.024)
+    }
+    // The Titan's rising five-note call crosses the local bar lines. Leave
+    // the following eight steps open for the plane melody to answer.
+    if(motif) {
+      const n=motif[elapsed%(2*motif.length)]
+      if(n!=null) {
+        const f=pitch(theme,n+7)
+        part(f,2.8,.047,'triangle',0,.05,3)
+        if(phase>=2) part(f*2,2,.024,'sine',0,.07)
+      }
+    } else if(!elapsed && !phase) {
+      theme.tune.filter(n=>n>=0).slice(0,3).forEach((n,j)=>part(pitch(theme,n),1.4,.035,lead,j/2))
+    }
+    const drums=phase===3&&m.finale?m.finale:phase>=2?m.drive:m.drums
+    for(let j=0;j<2;j++) {
+      const hit=drums[2*beat+j],at=t+j*step/2
+      const drum=(hz,end,len,vol,type='sine',band)=>voice(route,at,hz,end,len,vol,type,.004,band)
+      if(hit==='K') drum(152,41,.24,.107)
+      if(hit==='T') drum(theme.tom,theme.tom*.44,.21,.078,'triangle')
+      if(hit==='S') {
+        drum(theme.tom,theme.tom*.74,.105,.071)
+        drum(0,0,.14,.133,null,1860)
+      }
+      if(hit==='h') drum(0,0,.07,.103,null,theme.cut*1.25)
     }
   }
-  // Eight-beat march in D minor. The low strings double in the second
-  // phase. The Titans add a descending answer over the brass.
-  function march(i,rage,final) {
-    const step=rage ? .184 : .232,bar=i>>3&3,pulse=i%8
-    const hz=n=>73.416*2**(n/12)
-    const bass=[0,-4,-2,-5][bar]
-    function play(n,duration,gain,type='triangle',attack=.014) {
-      note(hz(n),duration*step,gain,type,0,hz(n),attack,filter)
-    }
-    if(pulse===0 || pulse===4 || (rage && pulse===7))
-      note(144,.36,.16,'sine',0,39,.005,filter)
-    if(!(pulse%2) || rage) play(bass+[0,12,7,12,0,12,7,19][pulse],1.7,.082)
-    if(!pulse) {
-      play(bass+12,8,.052,'sawtooth',.11)
-      play(bass+19,8,.039,'triangle',.14)
-    }
-    const call=[24,31,29,27,27,26,22,24,29,31,34,33,31,26,25,21]
-    if(pulse%2===0) play(call[i%32>>1],pulse%4?2:4,.063,'triangle',.055)
-    if(final && pulse%4===0) {
-      const high=[43,41,39,38,41,39,37,33][i%32>>2]
-      play(high,7,.04,'sine',.13)
-      play(high-12,6,.034,'triangle',.08)
-    }
-    return step
-  }
-  function switchTheme(theme,st,rage=false) {
-    if(score===theme && (!st || st.score===theme)) return
-    clearInterval(pumpId)
-    pumpId=null
-    handoff(theme,ctx.currentTime,theme.cut??(rage?1700:1100))
-    if(st) st.score=theme
-    score=theme
-    beat=next=0
-  }
-  // Route the game's victory phrases through the score, independent of the
-  // combat voice cap. Simultaneous kills share a sting and one Titan layer.
-  const victory=[196,294,392,494,587,784]
+  // Resolve the existing victory figures in the local mode over the fading
+  // rhythm. Simultaneous kills share one cadence and one Titan answer.
   function bossDefeat(final) {
     if(!ctx || !musicGain.gain.value) return
     const st=G.Game.st,hits=st.falls.filter(f=>f.age===0)
-    switchTheme('coda',st)
-    if(hits.length===1) {
-      phrase(victory,.105,1.25,.065,'triangle',filter)
-      next=st.time+.64
+    if(deck?.key!==st.plane.music) openPlane(st.plane.music)
+    setScore('coda',st)
+    const b=deck,theme=b.theme
+    function cadence(notes,spacing,volume,type) {
+      notes.forEach((n,j)=>{
+        const hz=pitch(theme,n)
+        voice({kind:'music',bus:b.low,priority:3},b.next+j*spacing*theme.step,hz,hz,
+          3*theme.step,volume,type,.009)
+      })
     }
-    if(final && hits.filter(f=>f.boss.slot===4).length===1) {
-      phrase([392,494,587,784,988,1175,1568],.18,1.7,.055,'sine',filter)
-      next=st.time+1.16
-    }
+    if(hits.length===1) cadence([0,4,7,9,11,14],.5,.043,'triangle')
+    if(final && hits.filter(f=>f.boss.slot===4).length===1)
+      cadence([7,9,11,14,16,18,21],.75,.032,'sine')
   }
-  function update(plane,st,pausedDt=0) {
-    if(!ctx || !musicGain.gain.value || !plane?.music) return
-    if(st?.encounter && (st.landing || !st.falls.length || score!=='coda' ||
-        st.falls.every(f=>f.age>=.64))) return bossScore(st.encounter)
-    const live=st && G.EnemyMgr.list.filter(e=>e.boss&&!e.dead&&!e.encounter?.parked)
-    const final=live?.some(e=>e.slot===4),rage=live?.some(e=>e.phase===2)
-    const theme=st?.falls.some(f=>!f.boss?.encounter?.parked)?'coda':st?.landing?'omen':
-      live?.length?(final?'titan':'march')+(rage?2:1):st?.echo?'omen':themes[plane.music]
-    if(!theme) return
-    switchTheme(theme,st,rage)
-    const now=st?.time??ctx.currentTime
-    // Only the music clock advances while choosing a reward.
-    next-=pausedDt
-    if(now<next) return
-    if(theme==='coda') {
-      phrase(victory,.32,1.25,.034,'sine',filter)
-      next=now+victory.length*.32
-      return
+  function update(plane,st) {
+    if(!ctx || !musicGain.gain.value || !themes[plane?.music] || ctx.state==='suspended') return
+    if(deck?.key!==plane.music) openPlane(plane.music)
+    const d=st?.encounter
+    if(d && (st.landing || !st.falls.length || score!=='coda' || st.falls.every(f=>f.age>=.64))) {
+      const phase=d.owner?d.phase:0
+      setScore('boss-'+d.dex+'-'+d.id+'-'+(phase||'enter'),st,d,phase)
+    } else {
+      const live=st && G.EnemyMgr.list.filter(e=>e.boss&&!e.dead&&!e.encounter?.parked)
+      const final=live?.find(e=>e.slot===4),phase=live?.some(e=>e.phase===2)?2:1
+      if(st?.falls.some(f=>!f.boss?.encounter?.parked)) setScore('coda',st)
+      else if(st?.landing) setScore('omen',st)
+      else if(live?.length) setScore((final?'titan':'march')+phase,st,final||live[0],phase)
+      else setScore(st?.echo?'omen':deck.theme,st)
     }
-    if(theme==='omen') {
-      note(110,.88,.09,'triangle',0,55,.02,filter)
-      note(36.7,1.25,.1,'sine',0,41,.18,filter)
-      next=now+1
-      return
-    }
-    if(live?.length) {
-      if(beat%4===0) phraseStep(plane.music,beat>>2,true)
-      next=now+march(beat++,rage,final)
-      return
-    }
-    phraseStep(plane.music,beat++)
-    next=now+score.step
+    pump()
   }
   return {unlock,sync,tone,update,playBossSfx,cancelBoss,environment,themes,sounds,cast,hit,keyword,pickup,ascend,ui,bossEntrance,bossPhase,rite,
     warning,detonate,compass,locked,cue,inspect,profile,unleash,
