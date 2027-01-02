@@ -164,7 +164,7 @@ function scenarios() {
       check(close(st.spawn,1/(1.8*z.spawnRateMult)),'player spawn rate '+d)
       // The boss can enter a different ring from the player.
       pl.x=pl.y=0
-      const slot=G.Enemies.BOSS_SLOTS[0],boss=G.Spawner.boss(G.getCreature(30),x,y,0)
+      const slot=G.Enemies.BOSS_SLOTS[0],boss=G.Spawner.boss(G.getCreature(226),x,y,0)
       check(!boss.elite && boss.hp===boss.maxHp && close(boss.hp,slot.hp*z.bossHpMult) &&
         close(boss.damage,slot.dmg*z.bossDmgMult*1.15) && close(boss.xp,slot.xp*z.bossXpMult) &&
         close(boss.goldDrop,50*z.bossGoldMult),'boss stats '+d)

@@ -82,7 +82,7 @@ function probe(){
   p.hurt(e.damage,e)
   const loss=1000-p.hp
   p.invuln=0
-  const b=G.Spawner.boss(G.getCreature(10),0,0,0)
+  const b=G.Spawner.boss(G.getCreature(114),0,0,0)
   G.BossCombat.strike(b,p,b.damage*.86)
   b.die(null,true)
   let hits=0

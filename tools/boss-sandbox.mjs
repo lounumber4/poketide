@@ -18,7 +18,7 @@ export async function challenge(batch,expected={}) {
         g.st.spawn=999
         $('#dev-toggle').click()
         const menu=$('#dev-challenge')
-        if(menu.hidden || menu.disabled || menu.options.length!==31) throw Error('disabled challenge')
+        if(menu.hidden || menu.disabled || menu.options.length!==Object.keys(G.Bosses).length+1) throw Error('disabled challenge')
         menu.value=dex
         menu.dispatchEvent(new Event('change'))
         if(g.st.landing?.dex!==dex || !g.active) throw Error('challenge '+dex)
@@ -34,10 +34,7 @@ export async function challenge(batch,expected={}) {
         {
           // Encounter plans use the canvas instead of a HUD caption.
           // Running east through the landing can force a formation reset.
-          const first=({227:'gales',220:'keys',223:'ranks',216:'cleave',219:'lunge',226:'breaker',215:'pall',224:'cauldron',
-            225:'whirl',217:'cross',229:'bracket',230:'hammer',69:'pounce',218:'bloom',
-            10:'bite',63:'trample',222:'rake',228:'skewer',221:'thunder',113:'rail',
-            114:'hailfire',231:'belt'})[dex]
+          const first=({220:'keys',226:'breaker',225:'whirl',69:'pounce',114:'hailfire'})[dex]
           if(first) for(let j=0;j<240 && d.stage.name!==first;j++) g.frameStep(1/60,[0,0])
           const stats=window.attacks,prev=stats.frames
           g.draw()
@@ -45,22 +42,14 @@ export async function challenge(batch,expected={}) {
           const action=(${JSON.stringify(expected)})[dex]
           if(action && (d.stage.name!==action[0]||(d.stage.marks?.length??Number(!!d.belt))!==action[1]||d.lock))
             throw Error('phase II attack '+dex+' '+d.stage.name)
-          const valid=dex===223 ? d.lanes.length===2&&d.bodies.length===3 :
-            dex===220 ? d.plates.length===3&&d.order[0]===3 :
-            dex===216 ? d.sweep.width===92 :
-            dex===219 ? d.lanes.length===2 :
+          const valid=dex===220 ? d.plates.length===3&&d.order[0]===3 :
             dex===226 ? Number.isFinite(d.wallY)&&!d.flood :
-            dex===224 ? d.wall.length===12&&d.wall.some(q=>q.weak) :
             dex===225 ? !d.cage&&d.struck :
             dex===69 ? d.wolves.length===3&&d.bodies.length===1&&Number.isFinite(d.aim) :
-            dex===63 ? d.course.length>=1&&d.course.length<=3 :
-            dex===114 ? !d.lock&&d.meteors.some(q=>q.age<q.fall) :
-            dex===231 ? d.belt.gaps.length===2 :
-            d.stage.weapons && d.stage.marks.length
+            dex===114 && !d.lock&&d.meteors.some(q=>q.age<q.fall)
           if($('.boss-cue').textContent || !valid || d.stage.name!==first)
             throw Error('missing physical attack '+dex+' '+d.stage.name)
         }
-        if(d.wall) d.wall.find(q=>q.weak).hurt(10000)
         b.die(null,true)
         for(let j=0;j<52;j++) g.frameStep(1/60,[0,0])
         g.draw()

@@ -30,9 +30,9 @@ function fixture() {
   }
   // A staged encounter clears the hazards this legacy warning fixture measures.
   function landing() {
-    G.Encounters.disabled.add(10)
-    try {return G.BossCombat.warn(G.getCreature(10),0,p,st.time)}
-    finally {G.Encounters.disabled.delete(10)}
+    G.Encounters.disabled.add(114)
+    try {return G.BossCombat.warn(G.getCreature(114),0,p,st.time)}
+    finally {G.Encounters.disabled.delete(114)}
   }
   function hazards() {
     const c=document.createElement('canvas').getContext('2d')
@@ -269,7 +269,7 @@ function fixture() {
       h.zones[0].age=.92
     }
     if(name==='hud') {
-      const b=G.Spawner.boss(G.getCreature(50),127,337,0)
+      const b=G.Spawner.boss(G.getCreature(56),127,337,0)
       Object.assign(b,{age:9,hp:b.maxHp*.64,trail:.72})
       EnemyMgr.list.push(b)
       st.bankedXp=38

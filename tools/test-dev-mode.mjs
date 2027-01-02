@@ -7,7 +7,7 @@ function simulation(tuned) {
   const {Game:game,DevMode:dev,Spawner:spawn,Chests:ch,BossEncounter:enc,BossCombat:boss}=G
   const eq=(a,b,label)=>{if(a!==b) throw Error(label+' | '+a+' !== '+b)}
   const set=changes=>{if(tuned) dev.set(changes)}
-  const idle=[0,0],creature=G.getCreature(12),hydra=G.getCreature(10)
+  const idle=[0,0],creature=G.getCreature(12),firmament=G.getCreature(114)
   const wave={hp:54,dmg:10,xp:7,spd:66}
   const reset=()=>dev.set(dev.defaults)
   function start() {
@@ -54,7 +54,7 @@ function simulation(tuned) {
   eq(elite.damage,10*1.15*((.85+(3.13-.85)*.95)*1.2),'elite damage')
   eq(elite.xp,7*.25*((.72+(3.66-.72)*1.3)*2*(1+.65*bonus)),'elite XP')
   p=start()
-  const grunt=foe(0),titan=spawn.boss(hydra,0,0,0)
+  const grunt=foe(0),titan=spawn.boss(firmament,0,0,0)
   eq(grunt.maxHp,54*.85*.7,'regular HP')
   eq(grunt.damage,10*1.15*.85,'regular damage')
   eq(grunt.xp,7*.25*.72,'regular XP')
@@ -68,7 +68,7 @@ function simulation(tuned) {
   eq(foe(0).hp,54*.85*.7*(tuned?2:1),'spawn HP')
   eq(titan.hp,2350,'boss HP excluded')
   set({depthStats:0,depthXp:2})
-  const far=ch.scaleForDistance(40000),farBoss=spawn.boss(hydra,40000,0,0)
+  const far=ch.scaleForDistance(40000),farBoss=spawn.boss(firmament,40000,0,0)
   eq(far.hpMult,tuned?.85:.85+(4.09-.85)*.95,'stat slope HP')
   eq(far.dmgMult,tuned?.85:.85+(3.13-.85)*.95,'stat slope damage')
   eq(farBoss.damage,60.5*1.15*(tuned?1:1.475),'stat slope boss')
@@ -90,7 +90,7 @@ function simulation(tuned) {
   eq(p.xp,xp,'payout at collection')
 
   p=start()
-  const enemy=foe(0),e=spawn.boss(hydra,0,0,0)
+  const enemy=foe(0),e=spawn.boss(firmament,0,0,0)
   function hit(amount,label,action) {
     p.invuln=0
     p.hp=p.maxHp=1024
@@ -109,9 +109,9 @@ function simulation(tuned) {
   hit(10,'plane hazard excluded',()=>p.hurt(10,null,{planeHazard:true,x:0,y:0}))
   const k=tuned?.45:.9,D=60.5*1.15
   // This multiplier check exercises the original 60% crater landing.
-  G.Encounters.disabled.add(hydra.dex)
-  try {hit(1024*.6*k,'landing',()=>boss.land(boss.warn(hydra,0,p,0),e,p))}
-  finally {G.Encounters.disabled.delete(hydra.dex)}
+  G.Encounters.disabled.add(firmament.dex)
+  try {hit(1024*.6*k,'landing',()=>boss.land(boss.warn(firmament,0,p,0),e,p))}
+  finally {G.Encounters.disabled.delete(firmament.dex)}
   hit(D*.86*k,'signature',()=>{boss.cast(e,p);boss.update(e,p,1.8)})
   hit(D*k*.85,'boss contact',()=>p.hurt(e.damage,e))
   G.Projectiles.spawn({friendly:false,boss:e,dmg:e.damage*.63})

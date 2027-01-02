@@ -8,9 +8,8 @@ const {G,start,seed}=harness()
 const {EnemyMgr,MiniBoss:H,Spawner:S,BossEncounter:enc}=G
 const close=(a,b)=>assert(Math.abs(a-b)<1e-9,a+' != '+b)
 // Species adjustments compound with the unchanged slot and Depth curves.
-const health={37:1.8,43:3,217:1.1,220:.9,227:.94}
-const damage={37:.86,63:.72,69:.95,217:.88,224:.87,225:.78}
-const pursuit={11:1.3,215:1.65,218:1.55,219:1.5,221:1.55,222:1.6,223:1.7,227:1.5,229:1.65,230:1.6}
+const health={220:.9}
+const damage={69:.95,225:.78}
 // Recorded on 8dd52b8b at 40s, hero level 1, x=(depth-.5)*2500, y=0.
 // Counts are one hour each with open windows, scheduled duels, then slow kills.
 const baseline=[
@@ -70,7 +69,7 @@ for(const [i,plane] of G.Regions.ALL.entries()) {
       const boss=S.boss(G.getCreature(id),p.x,0,slot)
       close(boss.hp,[2350,5400,11000,19000,22500][slot]*b.bossHp*(health[id]??1))
       close(boss.damage,[69.575,91.7125,113.85,135.9875,158.125][slot]*b.bossDamage*(damage[id]??1))
-      close(G.BossCombat.speed(boss,80,200),80*(pursuit[id]??1))
+      close(G.BossCombat.speed(boss,80,200),80)
     }
     const clear=simulate(i,b.depth,false,12)
     assert.equal(clear[0],40*.8)
@@ -87,12 +86,12 @@ console.log('PASS all 25 hunters at 1.4x HP, unchanged hunter damage and regular
 // Check the boundaries separately from the averages in the encounter study.
 {
   const {p}=start(0,1)
-  const angel=S.boss(G.getCreature(11),p.x+200,p.y,3)
-  const echo=S.boss(angel.c,angel.x,angel.y,5)
+  const resident=S.boss(G.getCreature(220),p.x+200,p.y,3)
+  const echo=S.boss(resident.c,resident.x,resident.y,5)
   const combat=G.BossCombat
-  close(combat.speed(angel,80,500),345)
-  angel.lock=1
-  close(combat.speed(angel,80,200),0)
+  close(combat.speed(resident,80,500),345)
+  resident.lock=1
+  close(combat.speed(resident,80,200),0)
   p.S.dodge=0
   const hit=(attacker,n,body=false)=>{
     p.invuln=0
@@ -100,9 +99,9 @@ console.log('PASS all 25 hunters at 1.4x HP, unchanged hunter damage and regular
     assert(p.hurt(n,body?attacker:null,attacker))
     return (p.maxHp-p.hp)/p.maxHp
   }
-  close(hit(angel,10),10*.9*G.Stats.taken(p.S)/p.maxHp)
-  close(hit(angel,1e4),.62)
-  close(hit(angel,1e4,true),.45)
+  close(hit(resident,10),10*.9*G.Stats.taken(p.S)/p.maxHp)
+  close(hit(resident,1e4),.62)
+  close(hit(resident,1e4,true),.45)
   assert(hit(echo,1e4)>.62)
 }
 console.log('PASS local pursuit, windup lock, scripted strike ceiling, contact and endless damage')
@@ -113,8 +112,8 @@ console.log('PASS local pursuit, windup lock, scripted strike ceiling, contact a
     seed(177)
     return S.summon(boss,67,p.x,p.y)
   }
-  const control=summon(10)
-  for(const id of [37,69]) {
+  const control=summon(226)
+  for(const id of [69]) {
     const add=summon(id)
     close(add.hp,control.hp*.75)
     close(add.damage,control.damage*.68)
@@ -153,7 +152,7 @@ function fixture() {
     p.moves[0].t=60
     p.S.xp=1
     G.FX.clear()
-    boss=Spawner.boss(G.getCreature(slot>=4?113:17),160,12,slot)
+    boss=Spawner.boss(G.getCreature(slot>=4?114:69),160,12,slot)
     boss.age=5
     EnemyMgr.list.push(boss)
     frames(1)
@@ -282,7 +281,7 @@ function fixture() {
     Settings.set('reduceMotion',false)
     Settings.set('sfxVolume',.75)
     fresh(4)
-    const early=Spawner.boss(G.getCreature(17),-180,0,1)
+    const early=Spawner.boss(G.getCreature(69),-180,0,1)
     EnemyMgr.list.push(early)
     const before=music()
     boss.die(null,true)
@@ -307,7 +306,7 @@ function fixture() {
     game.surrender()
     check(!st.rewards.length && !st.bankedXp && !Audio.inspect().music,'quit cancels')
     fresh()
-    const other=Spawner.boss(G.getCreature(30),-235,0,1)
+    const other=Spawner.boss(G.getCreature(226),-235,0,1)
     EnemyMgr.list.push(other)
     boss.die(null,true)
     frames(123)

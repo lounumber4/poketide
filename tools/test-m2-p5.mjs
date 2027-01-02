@@ -246,7 +246,7 @@ function fixture() {
         Audio.update(plane,st)
         check(st.score==='omen','omen')
         st.landing=null
-        const boss=G.Spawner.boss(G.getCreature(10),0,0,0)
+        const boss=G.Spawner.boss(G.getCreature(114),0,0,0)
         EnemyMgr.list.push(boss)
         Audio.update(plane,st)
         check(st.score==='march1','march')

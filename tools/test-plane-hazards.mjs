@@ -139,7 +139,7 @@ function scenarios() {
 
     // Exercise the legacy Plains landing, which retains sand and both world
     // bars. The normal-run encounters also retain hazards.
-    for(const dex of [17,30,223]) G.Encounters.disabled.add(dex)
+    for(const dex of [220]) G.Encounters.disabled.add(dex)
     // Trigger the real encounter clock mid-grab, then try another grab.
     for(const key of ['g','b']) {
       p=start()
@@ -175,7 +175,7 @@ function scenarios() {
     const bar=(color,x,y,w)=>bars.some(([c,u,v,n])=>c===color && u===x && v===y && n===w)
     const x=Math.round(foe.x)-23,y=foe.barY(),w=Math.round(boss.r*2.4)
     check(bar('#fff3ce',x,y,46) && bar('#f34c65',x,y,23),'regular HP and cream trail')
-    check(bar(G.BossEffects.hue(boss),Math.round(boss.x-w/2),Math.round(boss.y+boss.r+7),
+    check(bar(G.BossEffects.hue(boss),Math.round(boss.x-w/2),Math.round(boss.y+(boss.wheel?171:boss.r+7)),
       Math.round(w*boss.hp/boss.maxHp)),'boss world HP')
     const panel=document.querySelector('.boss-hud:not(.countdown)')
     check(panel?.querySelector('.boss-track').offsetWidth>0,'missing boss HUD')
@@ -204,7 +204,7 @@ function scenarios() {
     frames(65)
     frames(1,east)
     check(game.st.landing && p.sandTime>0 && h.aftermath[0].elapsed>1,'left the patch during countdown')
-    for(const dex of [17,30,223]) G.Encounters.disabled.delete(dex)
+    for(const dex of [220]) G.Encounters.disabled.delete(dex)
     close(p.motion.x,speed*.8-14)
     p=start()
     hit(p,'w')

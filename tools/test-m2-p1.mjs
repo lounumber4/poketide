@@ -24,7 +24,7 @@ function rules() {
     return p
   }
   const addBoss=(slot=0)=>{
-    const boss=Spawner.boss(G.getCreature(10),180,0,slot)
+    const boss=Spawner.boss(G.getCreature(114),180,0,slot)
     EnemyMgr.list.push(boss)
     return boss
   }
@@ -170,7 +170,7 @@ async function scene(duel) {
   p.S.xp=1
   p.moves[0].t=30
   if(duel) {
-    const site=G.BossCombat.warn(G.getCreature(30),0,p,st.time-3)
+    const site=G.BossCombat.warn(G.getCreature(226),0,p,st.time-3)
     st.landing={...site,x:p.x+244,y:p.y+40}
     game.tick(0,[0,0])
     const boss=EnemyMgr.list.find(e=>e.boss)

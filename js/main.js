@@ -509,7 +509,8 @@ G.UI = (() => {
     const p=page('archiveView','Relic archive',sanctum)
     balance(p)
     const cap=G.Upgrades.perks(save.levels).archive
-    element('p',p,'Exclude relics from your runs · '+save.archive.length+' / '+cap+' slots')
+    const archived=G.Items.LIST.filter(it=>save.archive.includes(it.id)).length
+    element('p',p,'Exclude relics from your runs · '+archived+' / '+cap+' slots')
     const grid=element('div',p,null,'grid')
     for(const it of G.Items.LIST){
       const l=it.locked, locked=!G.RunItems.unlocked(save,it), held=save.archive.includes(it.id)
@@ -529,7 +530,7 @@ G.UI = (() => {
       element('em',b,it.flavor)
       const counter=locked?({runs:'Runs',orbsOpened:'Orbs',totalKills:'Foes',bestTime:'Seconds',bestLevel:'Level',ascensions:'Ascensions',burned:'Burns',slowed:'Slows',bossesTotal:'Bosses',wins:'Wins'})[l.stat]:''
       element('small',b,locked?counter+' ' +Math.floor(save.stats[l.stat]||0)+'/'+l.n+' · '+l.shards+' shards':held?'Restore':'Archive')
-      b.disabled=locked?!(save.stats[l.stat]>=l.n && save.shards>=l.shards):!held&&save.archive.length>=cap
+      b.disabled=locked?!(save.stats[l.stat]>=l.n && save.shards>=l.shards):!held&&archived>=cap
     }
   }
   function missions() {
@@ -837,7 +838,7 @@ G.UI = (() => {
     const title=p.creature.name+' · Lv '+p.level
     const souls=p.moves[0]?.kind==='scythe' && p.moves[0].lvl>=2?p.wisps.length:p.souls
     const extra=souls?' · '+souls+(souls===1?' soul':' souls'):''
-    const stats=G.U.mmss(game.st.time)+' · '+p.kills+(p.kills===1?' foe':' foes')+extra
+    const stats=G.U.mmss(game.st.time)+' · '+p.kills+(p.kills===1?' kill':' kills')+extra
     if(box.firstChild.textContent!==title) box.firstChild.textContent=title
     if(box.children[1].textContent!==stats) box.children[1].textContent=stats
     const hp=$('.run-dock .hp'),life=Math.max(0,Math.ceil(p.hp))

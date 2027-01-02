@@ -22,7 +22,7 @@ function scenarios() {
   }
   try {
     // Keep the legacy three-second crater scenarios on their original clock.
-    const shoals=[24,30,37,43,216,219,226,228]
+    const shoals=[226]
     for(const id of shoals) G.Encounters.disabled.add(id)
     let p=start()
     p.moves=[G.Moves.instance('rimewake')]
@@ -58,7 +58,7 @@ function scenarios() {
 
     p=start(1)
     frames(1)
-    const old=Spawner.boss(G.getCreature(30),0,90,0)
+    const old=Spawner.boss(G.getCreature(226),0,90,0)
     enemies.list.push(old)
     const normal=Spawner.spawn(75,0,0,true),elite=Spawner.spawn(-75,0,0,true)
     elite.elite=true
@@ -135,10 +135,9 @@ function scenarios() {
       const warning=game.st.landing
       check(warning.slot===i && !game.st.victory,'pending slot '+i)
       const seconds=warning.duration
-      const escape=warning.dex===11?()=>p.x<76?east:idle:east
-      for(let j=1;j<Math.round(seconds*60);j++) frames(1,typeof escape==='function'?escape():escape)
+      frames(Math.round(seconds*60)-1,east)
       check(!live().length && !game.st.victory && game.st.landing===warning,'pending win')
-      frames(1,warning.dex===11?idle:east)
+      frames(1,east)
       const [e]=live()
       const anchor=e.encounter?.anchor??e
       check(e.slot===i && anchor.x===0 && anchor.y===0 && !game.st.victory &&
@@ -183,7 +182,7 @@ function scenarios() {
     close(largest.r,17.952)
     const tallest=Math.max(...regular.map(o=>o.bodyH))
     const bosses=G.DEX.filter(c=>c.boss)
-    check(bosses.length===30,'roster size')
+    check(bosses.length===6,'roster size')
     for(const c of bosses) {
       const e=Spawner.boss(c,0,0,0)
       check(e.scale===3 && e.anim.scale===e.scale && e.bodyH>G.Sprites.bodyHeight(c.dex,1.65) &&
@@ -197,16 +196,16 @@ function scenarios() {
       p.x-=.2;e.update(0,p)
       check(touches===1,'missed contact')
     }
-    const caster=Spawner.boss(G.getCreature(24),0,0,2)
-    BossCombat.patterns.runes(caster,p,0)
+    const caster=Spawner.boss(G.getCreature(226),0,0,2)
+    BossCombat.patterns.matrix(caster,p,0)
     for(const f of caster.marks) close(Math.hypot(f.x,f.y),caster.r)
     caster.marks.length=0
-    BossCombat.patterns.frostNova(caster)
+    BossCombat.patterns.fangs(caster,p,0)
     BossCombat.update(caster,p,1.1)
-    check(G.Projectiles.all().length===9,'frost volley')
+    check(G.Projectiles.all().length===11,'fang volley')
     for(const shot of G.Projectiles.all()) close(Math.hypot(shot.x,shot.y),caster.r)
-    const diver=Spawner.boss(G.getCreature(17),0,0,0)
-    BossCombat.patterns.dive(diver,p)
+    const diver=Spawner.boss(G.getCreature(69),0,0,0)
+    BossCombat.patterns.leap(diver,p)
     close(diver.marks[0].r,diver.r)
 
     // Find a real pocket of walkable terrain with no long cardinal exit.
@@ -216,7 +215,7 @@ function scenarios() {
     for(let x=0;x<100 && !found;x++) for(let y=8;y<100;y++){
       p.x=x*32+16;p.y=y*32+16
       if(!G.World.floor(p.x,p.y)) continue
-      const spot=BossCombat.warn(G.getCreature(30),0,p,game.st.time)
+      const spot=BossCombat.warn(G.getCreature(226),0,p,game.st.time)
       if(spot.x!==p.x || spot.y!==p.y) {found=true;break}
     }
     check(found && !p.hover,'grounded pocket')
@@ -251,7 +250,7 @@ function escapeAtSize() {
 await browser(async({evaluate,send})=>{
   await evaluate('('+scenarios.toString()+')()')
   console.log('PASS landing | timing, targeting, impact, defences, kill credit, menus, five planes, overlap and timeout')
-  console.log('PASS size | 30 bosses, hit and contact radii, beam, dive and volley geometry')
+  console.log('PASS size | 6 bosses, hit and contact radii, beam, dive and volley geometry')
   for(const [width,height] of [[1280,720],[390,844],[844,390]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<1000})
     const r=await evaluate('('+escapeAtSize.toString()+')()')

@@ -169,20 +169,20 @@ async function test({send,evaluate:ev,wait,origin}) {
     tab('Bosses')
     for(const plane of ['wilds','peaks']) {
       $('[data-plane='+plane+']').click()
-      const card=$('.arena-list button')
+      const card=$('.arena-list button[aria-pressed=true]')
       if(card.ariaPressed!=='true' || !G.getCreature(+card.dataset.monster).boss ||
          !$('.arena-summary').textContent.includes(card.querySelector('b').textContent)) return false
     }
-    const id=+$('.arena-list button').dataset.monster
+    const id=+$('.arena-list button[aria-pressed=true]').dataset.monster
     $('#enter-arena').click()
     if(G.Game.st.arena.target.dex!==id) return false
     G.UI.pause()
     if($('#resume').textContent!=='Resume') return false
     tab('Wandering')
-    $('[data-monster="231"]').click()
+    $('[data-monster="114"]').click()
     if($('#resume').textContent!=='Start duel') return false
     $('#resume').click()
-    const ok=G.Game.st.arena.target.dex===231
+    const ok=G.Game.st.arena.target.dex===114
     G.UI.menu()
     return ok
   })()`))
@@ -206,7 +206,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   assert.equal(await ev('document.querySelectorAll(".locked").length'),total)
   await shot('bestiary')
   await fit()
-  assert(await ev('document.images.length===131 && [...document.images].every(i=>i.naturalWidth===40)'))
+  assert(await ev('document.images.length===107 && [...document.images].every(i=>i.naturalWidth===40)'))
   assert(await ev(`[...document.querySelector('select').options].every(({value})=>{
     const select=document.querySelector('select')
     select.value=value
@@ -266,10 +266,10 @@ async function test({send,evaluate:ev,wait,origin}) {
     const guild=G.DEX.find(c=>c.guild && c.dex!==owned.dex)
     const expected=G.DEX.filter(c=>c.guild===guild.guild && c.role===guild.role && c.dex!==owned.dex)
     if(filter(guild.guild,guild.role,'locked').join()!==expected.map(c=>c.dex).join()) return false
-    if(filter('','','locked').length!==130) return false
-    return filter('','','all').length===131
+    if(filter('','','locked').length!==106) return false
+    return filter('','','all').length===107
   })()`))
-  await until('document.images.length===131 && [...document.images].every(i=>i.naturalWidth===40)')
+  await until('document.images.length===107 && [...document.images].every(i=>i.naturalWidth===40)')
   await click('#back')
   console.log('PASS menu | credit bytes + links, Esc + click, '+total+' portraits, filters, unlock, Sanctum, 70 icons, settings, missions, summon')
   console.log('Colour | Starter           | Move/flip | Spawn/hit | XP/Faint | Choice | Pause | Timer/menu')
@@ -395,7 +395,7 @@ async function test({send,evaluate:ev,wait,origin}) {
   }
   await ev('G.Game.start(G.FIRST_PARTNER[0],G.Regions.ALL[0]); G.Game.st.spawn=30; G.Game.player.gold=50; G.Game.grantLevels(7)')
   for(let i=0;i<7;i++){await screen('levelup'); await click('.choice')}
-  await until('G.Game.player.dex===G.Game.player.chain[2] && G.Game.player.chain.slice(1).every(d=>G.DB.save.owned.includes(d))')
+  await until('G.Game.player.dex===G.Game.player.chain.at(-1) && G.Game.player.chain.slice(1).every(d=>G.DB.save.owned.includes(d))')
   await ping()
   await ev(`(()=>{
     const pl=G.Game.player,ch=G.Chests.nearest(pl)

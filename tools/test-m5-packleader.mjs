@@ -69,10 +69,10 @@ function run() {
     G.Combat.tick(0,p)
     check(aura.t>0&&radius>60&&!M.queryCircle(p.x,p.y,radius).length,'aura collision')
     p.moves.pop()
-    p.heldBossItem=B.items[17]
-    check(B.activate(),'Galewing Plume')
+    p.heldBossItem=B.items[226]
+    check(B.activate(),'Whitecap Keel')
     B.tick(p,dt)
-    check(p.burst.pulse===1&&!p.burst.art.length,'boss item acquired a wolf')
+    check(p.burst.art.length===1&&d.wolves.every(w=>!w.vx&&!w.vy),'boss item acquired a wolf')
     B.clear(p)
     const nearest=P.nearest(M.list,p.x,p.y,420)
     check(nearest===o&&P.nearest(M.list,p.x,p.y,77)===null,'nearest enemy')

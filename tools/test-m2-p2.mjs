@@ -18,7 +18,7 @@ async function layers() {
     game.active=false
     const p=game.player,st=game.st
     const foe=Spawner.foe(G.getCreature(13),-190,44,G.Enemies.TIERS[4])
-    const boss=Spawner.boss(G.getCreature(11),238,62,2)
+    const boss=Spawner.boss(G.getCreature(220),238,62,2)
     EnemyMgr.list.push(foe,boss)
     boss.age=4
     boss.hp*=.75
@@ -35,9 +35,9 @@ async function layers() {
     Combat.danger(200,-100,22,10,{x:-100,y:-100})
     // Even a forced legacy arrival must not paint a warning over the
     // ordinary foe and plane hazard passes.
-    G.Encounters.disabled.add(10)
-    try {st.landing=BossCombat.warn(G.getCreature(10),3,{x:-300,y:0,hover:true},st.time-1)}
-    finally {G.Encounters.disabled.delete(10)}
+    G.Encounters.disabled.add(114)
+    try {st.landing=BossCombat.warn(G.getCreature(114),3,{x:-300,y:0,hover:true},st.time-1)}
+    finally {G.Encounters.disabled.delete(114)}
     st.bankedXp=40
     p.moves.push(G.Moves.instance('skyshells'),G.Moves.instance('inkfoot'))
     Combat.tick(0,p,st.time)
@@ -148,7 +148,7 @@ function steering() {
   const {Game:game,DevMode:dev,Spawner}=G
   const x=game.player.x+250,y=game.player.y
   const foe=()=>Spawner.foe(G.getCreature(12),x,y,G.Enemies.TIERS[2])
-  const boss=Spawner.boss(G.getCreature(10),x,y,2)
+  const boss=Spawner.boss(G.getCreature(114),x,y,2)
   const elite=foe()
   elite.elite=true
   for(const e of [foe(),elite,boss]) {
@@ -190,7 +190,7 @@ async function encounter() {
     return m
   })
   for(const id of ['scholar-coil','thorn-helm','still-hammer']) G.RunItems.add(p,id)
-  const boss=Spawner.boss(G.getCreature(30),p.x+229,p.y+26,3)
+  const boss=Spawner.boss(G.getCreature(114),p.x+229,p.y+26,3)
   Object.assign(boss,{age:15,trail:.69,hp:boss.maxHp*.64})
   EnemyMgr.list.push(boss)
   const foes=[]
@@ -223,7 +223,7 @@ async function encounter() {
   }
   G.Hazards.zone(p,p.x-155,p.y+96,60,28,'u')
   G.Hazards.update(.73,p,st)
-  BossCombat.patterns.lightning(boss,{x:p.x+102,y:p.y+69,motion:{x:30,y:-230}})
+  BossCombat.patterns.pillars(boss,{x:p.x+102,y:p.y+69},0)
   BossCombat.update(boss,p,.51)
   boss.anim.play('Attack')
   p.anim.dir=6

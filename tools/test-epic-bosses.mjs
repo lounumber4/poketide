@@ -32,7 +32,7 @@ function scenarios() {
   }
   G.Audio.unlock()
   // This fixture checks the legacy crater, music and overlapping figure rules.
-  for(const id of [24,30,37,43,216,219,226]) G.Encounters.disabled.add(id)
+  G.Encounters.disabled.add(226)
   let p=start()
   frames(1)
   const site=game.st.landing
@@ -80,7 +80,7 @@ function scenarios() {
   frames(181,east)
   start()
 
-  // All 30 patterns in both phases, at different bearings and backed up
+  // All six patterns in both phases, at different bearings and backed up
   // against solid tiles. Actually move the slowest chilled starter along
   // the advertised path, with a 400 ms reaction time.
   const floor=G.World.floor
@@ -98,7 +98,7 @@ function scenarios() {
       names.add(name)
       check(e.marks.length>0 && e.marks.every(f=>f.t===-wind && f.power===.86),'telegraph '+name)
       const locked=e.marks.map(f=>[f.x,f.y,f.to?.x,f.to?.y])
-      close(wind,[24,30].includes(c.dex)?(phase===1?1.4:1.25):(phase===1?1.8:1.45))
+      close(wind,phase===1?1.8:1.45)
       check(Math.hypot(exit.x,exit.y)<=96 && !e.marks.some(f=>enc.covers(f,exit)),'exit '+name)
       p.chill=2
       p.invuln=0
@@ -120,11 +120,10 @@ function scenarios() {
       G.World.floor=floor
     }
   } finally {G.World.floor=floor}
-  check(names.size===30,'distinct signatures')
+  check(names.size===6,'distinct signatures')
 
   // Multiple deaths in one tick must not lose or duplicate either reward.
-  // The final slot can draw either Titan. Both suspend the older caster,
-  // but Firmament needs live spawns to feed its inhale.
+  // Firmament suspends the older caster while live spawns feed its inhale.
   function overlap(id) {
     const player=start(4),st=game.st
     const older=Spawner.boss(G.getCreature(69),-185,0,3)
@@ -137,8 +136,7 @@ function scenarios() {
     check(st.spawnPace===1 && !st.spawnLocks?.size,'crowd '+id)
     return {player,st,older,duel}
   }
-  overlap(114)
-  const {player,st,older,duel}=overlap(113)
+  const {player,st,older,duel}=overlap(114)
   p=player
   frames(Math.round(st.landing.duration*60),east)
   const titan=live()[1]
@@ -208,7 +206,7 @@ function spawns() {
   game.start(9,G.Regions.BY.plains)
   const st=game.st,p=game.player
   const spawn=Spawner.spawn
-  const boss=Spawner.boss(G.getCreature(37),300,0,0)
+  const boss=Spawner.boss(G.getCreature(225),300,0,0)
   boss.update=()=>{}
   const times=[]
   Spawner.spawn=()=>times.push(st.time)
@@ -240,7 +238,7 @@ function spawns() {
       G.BossCombat.update(boss,p,2)
     }
     check(foes.list.filter(e=>e.leader===boss).length===4,'uncapped summons')
-    const other=Spawner.boss(G.getCreature(10),180,0,1)
+    const other=Spawner.boss(G.getCreature(114),180,0,1)
     other.update=()=>{}
     foes.list=[other]
     run(360)

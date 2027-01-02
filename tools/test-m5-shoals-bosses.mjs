@@ -6,10 +6,6 @@ import {browser} from './browser.mjs'
 import {evade} from './trial-steering.mjs'
 
 const specs=[
-  [30,134,'F Lydian',9,2,'squall','bolt'],
-  [216,112,'C# Dorian',14,-2,'cleave','surge'],
-  [219,158,'G harmonic minor',6,1,'lunge','exchange'],
-  [24,96,'Eb whole tone',12,2,'arcane','volley'],
   [226,102,'Bb Mixolydian',11,-2,'breaker','breach']
 ]
 const {G,start}=harness()
@@ -64,8 +60,7 @@ function land(d) {
   assert(!M.list.some(e=>e.boss))
   step()
   assert.equal(M.list.filter(e=>e.boss).length,1)
-  assert.equal(d.bodies.length,d.dex===219?2:1)
-  if([24,30].includes(d.dex)) close(d.remaining,1.05)
+  assert.equal(d.bodies.length,1)
 }
 function shift(d) {
   d.owner.hp=d.owner.maxHp*.5
@@ -78,9 +73,9 @@ function shift(d) {
 }
 const put=(p,q)=>Object.assign(p,E.pos(q))
 const profiles=JSON.parse(readFileSync('content/boss-encounters.json')).filter(p=>specs.some(([id])=>id===p.dex))
-assert.equal(profiles.length,5)
-assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,5)
-assert.equal(new Set(profiles.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,20)
+assert.equal(profiles.length,1)
+assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,1)
+assert.equal(new Set(profiles.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,4)
 for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
   const data=E.profile(id),m=data.musicProfile
   assert.deepEqual(data,profiles.find(q=>q.dex===id))
@@ -102,20 +97,10 @@ for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
     g.active=false;frames(10);close(d.remaining,remaining);g.active=true
     land(d)
     until(d,a)
-    if(id===30) close(d.remaining,.84)
-    if(id===24) close(d.remaining,1.4)
     until(d,b)
-    if(id===30) close(d.remaining,.84)
-    if(id===24) close(d.remaining,1.15)
-    if(id===219) close(d.remaining,.6)
     shift(d)
     assert.equal(stage(d),a)
-    if(id===30) close(d.remaining,.8)
-    if(id===24) close(d.remaining,1.25)
     until(d,b)
-    if(id===30) close(d.remaining,.8)
-    if(id===24) close(d.remaining,1)
-    if(id===219) close(d.remaining,.6)
     assert(!st.spawnLocks?.size && st.spawnPace===1)
     if(practice) assert(!G.Hazards.zones.length && !G.Hazards.campTime)
     const e=d.owner,f=d.bodies.at(-1)
@@ -143,191 +128,37 @@ for(const [id,bpm,mode,delta,transpose,a,b] of specs) {
     }
   }
 }
-console.log('PASS Shoals | 5 scheduled runs and 5 practice rematches, live terrain, timing, resets and single rewards')
+console.log('PASS Shoals | Rillovar run and practice rematch, live terrain, timing, resets and single rewards')
 
-// Let the first attack land without defenses. Overlapping rays, touching
-// blades and a sweeping wave must not charge for the same strike twice.
+// The entire passing wave must only charge once.
 for(const [id] of specs) {
   const d=enter(id),p=d.p
   land(d)
   p.invuln=0
   for(let i=0;i<600&&p.hp===p.maxHp;i++) step()
   const loss=(p.maxHp-p.hp)/p.maxHp
-  assert(loss>.1&&loss<=(id===30?.16:.32)+1e-8,id+' idle damage '+loss)
+  assert(loss>.1&&loss<=.32+1e-8,id+' idle damage '+loss)
   const hp=p.hp
   frames(35)
   close(p.hp,hp)
 }
 
-// Park a sweep under the twin fight. No stale stage can survive a handoff.
+// Park a wave under another visit. The old stage must not resume mid-attack.
 {
-  const d=enter(24,false),{p,st}=d
-  land(d);until(d,'sweep')
+  const d=enter(226,false),{p,st}=d
+  land(d);until(d,'wave')
   const hp=d.owner.hp
-  st.landing=G.BossCombat.warn(G.getCreature(219),1,p,st.time)
-  const twins=st.encounter
+  st.landing=G.BossCombat.warn(G.getCreature(226),1,p,st.time)
+  const second=st.encounter
   assert(d.parked&&!d.stage&&!st.spawnLocks?.size)
-  until(twins,'exchange')
-  twins.bodies[1].die(null,true)
+  until(second,'breaker')
+  second.owner.die(null,true)
   step()
   assert(st.encounter===d&&stage(d)==='relocate'&&!st.spawnLocks?.size)
   close(d.owner.hp,hp)
-  until(d,'arcane')
+  until(d,'breaker')
   g.surrender()
   assert(!st.encounter&&!st.spawnLocks?.size)
-}
-console.log('PASS punishment and handoff | five bounded strikes, no duplicate payment, parked sweep resumes cleanly')
-
-// Use input on the live step for pickups and deflections. No cast can
-// retroactively track a position after the warning has locked.
-{
-  const d=enter(30),p=d.p
-  land(d)
-  close(E.dist(p,d.anchor),0)
-  until(d,'squall')
-  const l=d.gust
-  p.invuln=0
-  put(p,E.at(l.from,Math.PI/2,82))
-  until(d,'gap')
-  assert(d.feather);put(p,d.feather);step(east)
-  assert(d.gustUntil>d.clock)
-  until(d,'bolt')
-  until(d,'spark')
-  assert(!d.bent)
-  frames(38)
-  assert(d.bent&&!d.gustUntil)
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
-  close(d.stage.duration,1.45)
-  const neutral=enter(30)
-  frames(75,east);frames(24)
-  assert(!neutral.push)
-  const x=neutral.p.x
-  frames(90)
-  close(neutral.p.x-x,48*neutral.st.crosswind)
-  const v=enter(30)
-  frames(72);frames(27,east)
-  assert(v.owner&&v.push)
-  close(v.history.at(-1).x-v.p.x,60)
-  shift(v)
-  until(v,'gust')
-  v.p.invuln=0
-  put(v.p,v.head);step()
-  assert(v.p.hp<v.p.maxHp&&E.dist(v.head,v.p)>36)
-  until(v,'spark')
-  put(v.p,E.at(v.owner,E.angle(v.owner,v.p)+Math.PI/2,96))
-  until(v,'return')
-  const dir=E.angle(v.owner,v.p)
-  put(v.p,E.at(v.owner,dir+(Math.cos(dir)>0?1:-1)*Math.PI/2,95))
-  const hp=v.p.hp
-  until(v,'gap')
-  close(v.p.hp,hp)
-}
-{
-  const d=enter(216),p=d.p
-  land(d);until(d,'cleave')
-  const line=structuredClone(d.sweep),start=E.pos(d.owner)
-  p.invuln=0
-  frames(24,east)
-  assert.deepEqual(d.sweep,line)
-  until(d,'surge')
-  assert(E.dist(start,d.owner)>100&&!d.history&&!d.thread)
-  assert.equal(d.lanes.length,2)
-  const [a,b]=d.lanes
-  put(p,E.mix(E.mix(a.from,a.to,.5),E.mix(b.from,b.to,.5),.5))
-  until(d,'crash')
-  put(p,E.at(d.wave,0,d.wave.inner-p.r-1))
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
-  until(d,'recover');shift(d)
-  until(d,'surge')
-  assert.equal(d.lanes.length,3)
-  p.invuln=500
-  until(d,'crash')
-  put(p,E.at(d.wave,0,d.wave.outer+p.r-1))
-  p.invuln=0
-  until(d,'gap')
-  assert(p.hp<p.maxHp)
-}
-{
-  const d=enter(219),p=d.p
-  land(d)
-  const [left,right]=d.bodies
-  function shoot(b) {
-    return P.spawn({...E.pos(b),life:2,r:5,pierce:4,hits:new Set(),
-      m:{dmg:9,kind:'projectile',type:'w',burn:1,knock:0}})
-  }
-  const parried=shoot(right)
-  G.Combat.tick(0,p)
-  assert(!P.all().includes(parried)&&left.hp===left.maxHp)
-  until(d,'ready');frames(12)
-  const q=shoot(left)
-  G.Combat.tick(0,p)
-  const {hp,pressure,scorch}=left
-  assert(hp<left.maxHp&&pressure>0&&scorch===1)
-  put(q,right);G.Combat.tick(0,p)
-  assert.deepEqual([right.hp,right.pressure,right.scorch,q.hits.size],[hp,pressure,scorch,1])
-  close(d.health().hp,hp)
-  shoot(right);G.Combat.tick(0,p)
-  assert(left.hp<hp&&right.scorch===2)
-  until(d,'lunge');close(d.remaining,.64)
-  shift(d)
-  close(d.remaining,.68)
-  const lanes=structuredClone(d.lanes),lead=d.lead
-  frames(40)
-  assert.deepEqual(d.lanes,lanes)
-  assert.notEqual(lead,d.lead)
-  until(d,'thrust');frames(22)
-  assert(d.lanes[0].done&&!d.lanes[1].done)
-  until(d,'gap')
-  close(d.remaining,.22)
-  until(d,'exchange')
-  close(d.remaining,.6)
-  assert(!d.rail&&!d.pearl&&d.blades.length===3)
-  const blades=structuredClone(d.blades)
-  const l=blades[1]
-  put(p,E.at(l.from,E.angle(l.from,l.to)+Math.PI,72))
-  p.invuln=0
-  until(d,'blades')
-  assert.deepEqual(d.blades,blades)
-  close(d.remaining,.74)
-  until(d,'exposed');assert(right.exposed&&left.exposed)
-  close(p.hp,p.maxHp)
-}
-for(const orbit of [false,true]) {
-  const d=enter(24,false,p=>{
-    for(let i=1;i<=8;i++) P.spawn({x:p.x+100+i*10,y:p.y,friendly:false,life:10})
-  })
-  land(d)
-  assert.equal(P.all().filter(q=>!q.friendly).length,8)
-  if(orbit) for(let i=0;i<8;i++) P.spawnOrb({owner:d.p,oa:i*Math.PI/4,ospeed:2,orad:86,r:9,
-    m:{dmg:.1,kind:'orbit',type:'u',knock:0}})
-  until(d,'arcane')
-  const home=E.pos(d.owner),l=structuredClone(d.sweep)
-  d.p.signature.t=1
-  frames(22,[0,1])
-  assert(!d.patch&&!d.truce&&!d.history&&d.p.signature.t<=1-22*dt*.64+1e-8)
-  d.p.signature.t=500
-  until(d,'sweep')
-  assert.deepEqual(d.sweep,l)
-  d.p.invuln=0
-  until(d,'volley')
-  const lanes=structuredClone(d.lanes)
-  assert.equal(lanes.length,2)
-  frames(22,east)
-  assert.deepEqual(d.lanes.map(({from,to,width})=>({from,to,width})),lanes)
-  assert(d.lanes.every(l=>l.head&&E.dist(l.head,l.from)>0))
-  until(d,'exposed')
-  close(E.dist(home,d.owner),0)
-  close(d.paid,0) // Isolate the sweep from normal water damage.
-  until(d,'recover');shift(d)
-  d.p.invuln=500
-  until(d,'volley')
-  assert.equal(d.lanes.length,3)
-  d.p.invuln=0
-  until(d,'gap')
-  assert(d.p.hp<d.p.maxHp)
-  assert(P.all().every(q=>q.friendly))
 }
 // Both the body and the splash travel to the locked breach. Moving
 // away from it avoids the impact without a flooded floor or breath tax.
@@ -366,9 +197,8 @@ for(const sign of [-1,1]) {
   until(d,'exposed')
   close(p.hp,p.maxHp)
 }
-assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
-  'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS counterplay | gust catch, sweeps, flying shards, piercing, parry, crossing volleys, breach in both modes, both chilled gates, 12 poses')
+for(const pose of ['enter','windup','charge','phase2_burst']) assert(poses.has(pose),pose)
+console.log('PASS counterplay | both chilled gates, breach, single hit and handoff')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -383,7 +213,7 @@ console.log('PASS counterplay | gust catch, sweeps, flying shards, piercing, par
     g.leavePractice()
   }
 }
-console.log('PASS 25/25 movement-only practice wins')
+console.log('PASS 5/5 movement-only practice wins')
 
 // Real Canvas and Web Audio. browser.mjs launches Chrome headless and muted
 // and fails the test on page errors, console warnings and network failures.
@@ -457,8 +287,6 @@ function scenes() {
         return render()
       }
       let axis=[0,0]
-      if(d.dex===30&&s==='squall'&&d.k<.44) axis=[0,1]
-      if(d.dex===219&&s==='lunge'&&d.k<.4) axis=[1,0]
       if(d.dex===226&&s==='breaker'&&d.k<.36) axis=[0,1]
       if(d.dex===226&&s==='wave'&&!d.second&&d.p.x<d.anchor.x+92) axis=[1,0]
       g.tick(1/60,axis)
@@ -483,7 +311,7 @@ if(capture) mkdirSync('artifacts/shoals',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
   await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.shoals=('+scenes.toString()+')()')
-  await ev('G.Sprites.preload([1001,...[30,216,219,24,226].map(id=>G.Sprites.bossKey(id))])')
+  await ev('G.Sprites.preload([1001,...[226].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390})
     for(const practice of [false,true]) for(const [id,,,,,a,b] of specs) {
@@ -496,22 +324,18 @@ await browser(async({send,evaluate:ev})=>{
         assert.equal(png.readUInt32BE(20),height)
         writeFileSync('artifacts/shoals/'+[width,practice?'practice':'run',id,name].join('-')+'.png',png)
       }
-      const stages=id===30?[a,'gust',b,'spark']:id===216?[a,'sweep',b,'crash']:id===226?[a,'wave',b,'submerge']:id===219?[a,b,'blades']:[a,b]
+      const stages=[a,'wave',b,'submerge']
       for(const s of stages) {
         await ev('shoals.seek("'+s+'")')
-        if(s!==a||id===24||id===219) await shot(s)
+        if(s!==a) await shot(s)
       }
       await ev('shoals.seek("phase2_burst",.38,true)')
-      const next=({216:'surge',226:'undertow'})[id]??a
+      const next='undertow'
       await ev('shoals.seek("'+next+'",.68)')
       await shot(next+'-phase2')
-      if(id===30) {
-        await ev('shoals.seek("return")')
-        await shot('return-phase2')
-      }
       await ev('shoals.finish()')
     }
-    console.log('PASS',width+'x'+height,'| 10 run/practice renders, two phases, 20 synthesized cues, weapon art and single HP bar')
+    console.log('PASS',width+'x'+height,'| 2 run/practice renders, two phases, 4 synthesized cues, weapon art and single HP bar')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

@@ -26,7 +26,7 @@ async function encounter() {
     for(let i=0;i<373;i++) game.tick(1/60,[-1,0])
     const x=pl.x-80,y=pl.y+134
     for(const [dex,dx,dy] of [[33,-395,-104],[26,-334,37],[32,-355,199],[25,-196,231],
-        [28,-95,244],[27,118,235],[34,342,214],[30,378,-52],[31,215,-133],[29,32,-141]]) {
+        [28,-95,244],[27,118,235],[34,342,214],[35,378,-52],[31,215,-133],[29,32,-141]]) {
       const e=G.Spawner.foe(G.getCreature(dex),x+dx,y+dy,G.Enemies.TIERS[4])
       e.cool=3
       G.EnemyMgr.list.push(e)

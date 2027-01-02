@@ -28,30 +28,6 @@ G.BossEncounter = (() => {
   // Each figure is one simultaneous strike, even where its strokes intersect.
   // Two strokes define each home terrain. Frenzy closes a third approach.
   const figures={
-    228:['Thorn Waltz',({lane,orb,rage})=>{
-      lane(-149,-73,147,33,17,'briar')
-      orb(-40,84,39,'ice')
-      if(rage) orb(116,-85,38,'briar')
-    }],
-    229:['Ember Spoor',({lane,orb,rage})=>{
-      for(const s of [-1,1]) lane(-141,s*100,109,s*26,16,'push')
-      if(rage) orb(-73,0,38,'magma')
-    }],
-    230:['Anvil Stroke',({lane,orb,rage})=>{
-      lane(-112,0,150,0,20,'fissure')
-      lane(106,-96,106,96,25,'magma')
-      if(rage) orb(-91,92,45,'push')
-    }],
-    231:['Starless Meridian',({ray,orb,rage,turn})=>{
-      ray(turn,-166,166,19,'pull')
-      orb(78,-89,48,'pull')
-      if(rage) orb(-78,89,48,'pull')
-    }],
-    224:['Copper Spill',({orb,lane,rage})=>{
-      orb(0,0,47,'poison')
-      lane(-134,95,142,65,17,'poison')
-      if(rage) orb(74,-95,42,'poison')
-    }],
     225:['Debt of Dust',({lane,orb,rage})=>{
       lane(-135,-103,118,42,18,'grasp')
       lane(-135,103,118,-42,18,'grasp')
@@ -62,102 +38,18 @@ G.BossEncounter = (() => {
       orb(28,48,44,'flood')
       if(rage) orb(-90,108,36,'flood')
     }],
-    227:['Brass Verdict',({ray,orb,rage})=>{
-      ray(tau/8,-166,166,17)
-      ray(-tau/8,-166,166,17)
-      if(rage) orb(125,0,38)
-    }],
-    219:['Silver Salute',({lane,orb,rage})=>{
-      lane(-165,0,145,0,18,'ice')
-      orb(44,112,35,'frost')
-      if(rage) orb(-44,-112,35,'frost')
-    }],
     220:['Vault Seal',({lane,orb,rage})=>{
       orb(0,0,42,'push')
       lane(-95,112,95,112,18,'push')
       if(rage) lane(-95,-112,95,-112,18,'push')
     }],
-    221:['Sky Stitch',({lane,orb,rage})=>{
-      lane(-166,72,91,-47,16,'frost')
-      orb(132,-66,39,'magma')
-      if(rage) orb(-150,-100,42,'flood')
-    }],
-    222:['Broken Summit',({lane,orb,rage})=>{
-      for(const v of [-1,1]) lane(-173,v*90,92,v*8,18,'fissure')
-      if(rage) orb(158,0,47,'push')
-    }],
-    223:['Sunlit Salute',({lane,orb,rage})=>{
-      lane(-125,-44,144,51,21,'push')
-      orb(-85,103,45,'push')
-      if(rage) orb(95,-106,45,'push')
-    }],
-    215:['Bell of Ash',({orb,lane,rage})=>{
-      orb(0,0,45,'grasp')
-      lane(-122,-105,115,-83,19,'pull')
-      if(rage) orb(124,70,40,'grasp')
-    }],
-    216:['Hourglass Cut',({lane,rage})=>{
-      for(const v of [-1,1]) lane(-160,85*v,160,-85*v,16,'ice')
-      if(rage) lane(145,-86,145,86,18,'frost')
-    }],
-    217:['The Red Tithe',({orb,lane,rage})=>{
-      lane(-155,-55,122,40,20,'magma')
-      orb(106,-83,47,'meteor')
-      if(rage) orb(-102,89,47,'magma')
-    }],
-    218:['Sickle Bloom',({lane,orb,rage})=>{
-      for(const v of [-1,1]) lane(-138,110*v,66,0,18,'briar')
-      if(rage) orb(144,0,48,'briar')
-    }],
-    10:['Briar Crown',({lane,orb,rage})=>{
-      orb(0,0,42,'briar')
-      for(const s of rage?[-1,1]:[1]) lane(-85,s*108,120,s*72,22,'briar')
-    }],
-    11:['Halo of Judgment',({ray,orb,rage})=>{
-      ray(0,-174,174,19)
-      ray(tau/4,-174,174,19)
-      if(rage) orb(86,-86,46)
-    }],
-    17:['Gale Talons',({lane,rage})=>{
-      for(let i=-1;i<=(rage?1:0);i++) lane(-215,i*144,215,i*78,20,'push')
-    }],
-    24:['Glass Labyrinth',({lane,orb,rage})=>{
-      for(const s of [-1,1]) lane(-145,0,24,s*128,18,'ice')
-      if(rage) orb(42,0,44,'ice')
-    }],
-    30:['Forked Thunder',({lane,orb,rage})=>{
-      for(const s of [-1,1]) lane(-148,s*87,140,0,24,'flood')
-      if(rage) orb(0,0,47,'flood')
-    }],
-    37:['Sunken Court',({orb,rage})=>{
-      orb(0,0,49,'grasp')
-      orb(-95,85,46,'grasp')
-      if(rage) orb(95,-85,46,'grasp')
-    }],
-    43:['Lantern Vigil',({ray,orb,rage})=>{
-      orb(120,0,40,'ambush')
-      ray(0,-92,120,16,'drain')
-      if(rage) ray(1.13,-174,174,16,'drain')
-    }],
-    50:['Caldera Fall',({orb,rage})=>{
-      orb(0,0,55,'magma')
-      orb(109,42,44,'magma')
-      if(rage) orb(-98,-68,44,'magma')
-    }],
     56:['Solar Wings',({orb,rage})=>{
       for(const s of [-1,1]) orb(45,s*68,48,'meteor')
       if(rage) orb(-46,0,54,'meteor')
     }],
-    63:['Worldsplitter',({lane,orb,rage})=>{
-      for(const s of [-1,1]) lane(0,0,91,s*209,24,'fissure')
-      if(rage) orb(0,0,55,'push')
-    }],
     69:['Hunting Pack',({lane,orb,rage})=>{
       for(const s of [-1,1]) lane(-192,s*150,50,s*34,20,'pack')
       if(rage) orb(0,0,48,'briar')
-    }],
-    113:['Axis of Stars',({ray,rage,turn})=>{
-      for(let i=0;i<(rage?3:2);i++) ray(turn+i*tau/(rage?6:4),-292,292,15,'pull')
     }],
     114:['Skyfall',({orb,lane,rage,turn})=>{
       // Cycle a pair of different plane hazards even in the first phase.

@@ -2,26 +2,22 @@
 export function pools({creatures,foes,world:{waves,planes}}){
   const ids=list=>list.map(c=>c.dex)
   const cast=creatures.concat(foes)
-  const bosses=waves.BOSS_SLOTS.map(({bst:[lo,hi]},i)=>creatures.filter(c=>
-    c.boss && (c.bossSlots?c.bossSlots.includes(i+1):c.bst>=lo && c.bst<=hi)))
-  const byPlane=fn=>Object.fromEntries(planes.map((p,i)=>[p.id,fn(p,i)]))
+  // The last slot of each cycle is the wandering finale. Every other
+  // slot belongs to the resident of this plane, regardless of its BST.
+  const bosses=creatures.filter(c=>c.boss)
+  const byPlane=fn=>Object.fromEntries(planes.map(p=>[p.id,fn(p)]))
   const regions=byPlane(p=>ids(cast.filter(c=>!c.enemyOnly&&c.planes.includes(p.id))))
-  const enemies=byPlane((p,i)=>{
-    // Scripted bosses keep their legacy eligibility and slot fallback.
-    function bossSlot(list){
-      const home=list.filter(c=>c.planes.includes(p.id)||c.colors.includes(p.color))
-      if(home.length) return ids(home)
-      for(let d=1;d<=Math.floor(planes.length/2);d++){
-        const neighbours=[planes[(i+d)%planes.length],planes[(i-d+planes.length)%planes.length]]
-        const nearby=list.filter(c=>neighbours.some(n=>c.planes.includes(n.id)||c.colors.includes(n.color)))
-        if(nearby.length) return ids(nearby)
-      }
-      return []
-    }
+  const enemies=byPlane(p=>{
+    const slots=waves.BOSS_SLOTS.map((_,i)=>{
+      const color=i===waves.BOSS_SLOTS.length-1?'C':p.color
+      const pool=ids(bosses.filter(c=>c.colors[0]===color))
+      if(pool.length!==1) throw Error('Expected one boss for '+color)
+      return pool
+    })
     const home=cast.filter(c=>!c.boss && c.planes[0]===p.id)
     const rings=waves.RINGS.map(({tiers},i)=>ids(home.filter(c=>!c.miniBoss &&
       (c.enemyOnly?c.ring===i:tiers.includes(c.tier)))))
-    return {rings,hunters:ids(home.filter(c=>c.miniBoss)),bosses:bosses.map(bossSlot)}
+    return {rings,hunters:ids(home.filter(c=>c.miniBoss)),bosses:slots}
   })
   return {regions,enemies}
 }

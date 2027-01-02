@@ -5,15 +5,8 @@ import {browser} from './browser.mjs'
 
 const catalog=JSON.parse(readFileSync('content/bosses.json'))
 const drops=[
-  [10,'Briarheart Ward',7],[11,'Shattered Halo',6],[17,'Galewing Plume',8],
-  [24,'Mirrortide Prism',7],[30,'Stormcaller Bell',6],[37,'Sunken Signet',8],
-  [43,'Wick of Dusk',7],[50,'Cinder Crucible',6],[56,'Solar Core',6],
-  [63,'Tremor Idol',7],[69,'Alpha Fang',8],[113,'Compass of Shifting Ley',8],[114,'Astral Crown',8],
-  [215,'Ashbell Clapper',7],[216,'Minute Feather',6],[217,'Tollfire Ruby',8],[218,'Orchard Diadem',9],
-  [219,'Shoreglass Foil',7],[220,'Ninth Keywheel',8],[221,'Squallweft Cuff',6],
-  [222,'Cairnrunner Heel',8],[223,'Vane of the Dawnroad',9],
-  [224,'Cork of Last Spring',7],[225,"Ferryman's Notch",6],[226,'Whitecap Keel',8],[227,'Seal of Reprieve',7],
-  [228,'Guestleaf Mask',8],[229,'Cindertrail Spur',6],[230,'Last Rivet',10],[231,'Kernel of Noonless Sky',8]
+  [56,'Solar Core',6],[69,'Alpha Fang',8],[114,'Astral Crown',8],
+  [220,'Ninth Keywheel',8],[225,"Ferryman's Notch",6],[226,'Whitecap Keel',8]
 ]
 assert.deepEqual(catalog.map(b=>b.dex),drops.map(d=>d[0]))
 const dir=resolve(process.env.MANATIDE_ARTIFACTS||'artifacts','screenshots')
@@ -104,7 +97,7 @@ function fixture() {
     close(hunter.hp,hunter.summonHp*1.4)
     close(st.nextHunt,67.2)
     fresh(full)
-    const e=boss(10)
+    const e=boss(69)
     st.grants=1
     frames(1)
     check(st.score==='march1','battle music')
@@ -113,7 +106,7 @@ function fixture() {
     check(st.falls[0].boss===e && st.score==='coda' && !st.rewards.length,'fall and music')
     frames(125)
     check(st.score===G.Audio.themes[st.plane.music] && $('.boss-loot .prize') && names()==='Soul Orb Cache,Vitality Surge,Leyline Tome,Wrath Nova' &&
-      st.grants===1 && p.heldBossItem.name==='Briarheart Ward','free loot before level')
+      st.grants===1 && p.heldBossItem.name==='Alpha Fang','free loot before level')
     key('KeyE')
     check(!p.burst,'key through loot')
     leave().click()
@@ -236,59 +229,36 @@ function fixture() {
       key('KeyE')
       check(!p.heldBossItem && p.burst?.left===duration && duration>=5 && duration<=10,'duration '+name)
       const e=foe(56),other=foe(92,20)
-      const hostile=G.Projectiles.spawn({friendly:false,x:92,y:0,vx:70})
       const t=p.signature.t
       p.hp-=30
       const hp=p.hp
-      if([24,56,69].includes(dex)) G.Projectiles.spawn({x:e.x,y:e.y,hits:new Set(),m:p.signature})
-      if(dex===17) {
-        st.drops.push({x:510,y:0,value:1})
-        st.hearts.push({x:510,y:0,size:0,expires:50})
-      }
-      frames(1,dex===63?[1,0]:[0,0])
+      if([56,69].includes(dex)) G.Projectiles.spawn({x:e.x,y:e.y,hits:new Set(),m:p.signature})
+      frames(1)
       game.draw()
       const hurt=e.hp<e.maxHp
-      if(dex===10) check(hurt && e.vx>0,'thorn damage and push')
-      if(dex===11) {
-        p.invuln=0
-        check(hurt && !p.hurt(50) && p.hp===hp && p.burst.blocks===2,'beam and absorption')
-      }
-      if(dex===17) {
-        close(p.S.spd,before.spd*1.55)
-        check(st.hearts[0].x<510 && st.drops[0].x<510 && hurt,'slipstream')
-      }
-      if(dex===24) check(p.S.proj===before.proj+1 && hurt && other.hp<other.maxHp && p.burst.echoAt>0,'mirror volley')
-      if(dex===30) check(hurt && other.hp<other.maxHp && p.burst.art.length===2,'chain')
-      if(dex===37) {
-        G.Hazards.aftermath.push({x:p.x,y:p.y,r:80,key:'w',theme:G.Hazards.themes.w,elapsed:0})
-        check(hurt && !G.Hazards.movement(p,1/60) && !G.Shoals.safe(st),'pressure and sand immunity only')
-      }
-      if(dex===43) {
-        close(p.S.crit,before.crit+.35)
-        e.die(null,true)
-        check(p.S.critDmg>before.critDmg && p.hp>hp,'wick drain')
-      }
-      if(dex===50) check(hurt && p.burst.burns.has(e),'slag damage')
       if(dex===56) {
         close(t-p.signature.t,1.6/60)
         check(other.hp<other.maxHp,'flare splash')
       }
-      if(dex===63) check(hurt && e.vx>0 && !G.Projectiles.all().includes(hostile),'quake')
       if(dex===69) {
         close(p.atk,atk*1.45);close(p.S.spd,before.spd*1.45)
         check(p.hp>hp && other.hp<other.maxHp,'fang leech and slash')
       }
-      if(dex===113) {
-        close(t-p.signature.t,2/60);close(hostile.t,.5/60);close(e.stun,20-.5/60)
-        close(p.S.pickup,before.pickup*2)
-      }
       if(dex===114) check(hurt && p.S.reduce<before.reduce,'starfall and ward')
+      if(dex===220) check(p.burst.teeth.length===3,'three shield teeth')
+      if(dex===225) {
+        other.die(null,true)
+        check(p.burst.notches===1,'kill charges the notch')
+        frames(48)
+        check(e.hp<e.maxHp && !p.burst.notches,'reaping consumes a notch')
+      }
+      if(dex===226) check(e.vx>0 && other.vx>0,'keel repels nearby foes')
       const left=p.burst.left
       UI.pause();frames(3);key('KeyE')
       check(p.burst.left===left,'pause')
       UI.resume()
       foes.list=[];G.Projectiles.clear()
-      frames(duration*60-2)
+      frames(Math.round(left*60)-1)
       check(p.burst?.left>0,'early expiry '+name)
       frames(1)
       game.draw()
@@ -300,20 +270,8 @@ function fixture() {
     }
   }
   function guards() {
-    fresh({},G.Regions.BY.tides)
-    const water=G.Routes.water
-    G.Routes.water=()=>'deep'
-    try {
-      p.drowning=.6
-      B.give(p,{dex:37})
-      key('KeyE')
-      frames(1)
-      check(p.attackRate===1 && G.Environment.speed(p)===1 && p.drowning<.6 && !p.submersion,'no self-sink')
-      frames(480)
-      check(p.attackRate<1 && G.Environment.speed(p)<1 && p.drowning>0 && p.submersion>0,'tide expired')
-    } finally {G.Routes.water=water}
     fresh()
-    drop(10,6)
+    drop(225,6)
     st.echo={index:7,at:st.time}
     frames(185)
     const echo=foes.list.find(e=>e.ascended && !e.dead)
@@ -340,9 +298,9 @@ function fixture() {
     const old=p
     fresh()
     check(!old.burst && !old.heldBossItem && !old.mods.bossItem && !p.burst && !p.heldBossItem,'restart')
-    drop(17)
+    drop(69)
     key('KeyE')
-    boss(30).die(null,true)
+    boss(226).die(null,true)
     game.surrender()
     key('KeyE')
     check(!p.burst && !p.heldBossItem && !p.mods.bossItem && st.over,'death')
@@ -356,7 +314,7 @@ function fixture() {
     G.Hazards.clear()
     G.FX.clear()
     p.x=p.y=0
-    const sentinel=boss(11,1)
+    const sentinel=boss(220,1)
     sentinel.x=218;sentinel.y=56;sentinel.freeze=6
     for(const [x,y] of [[-180,42],[-102,155],[40,164],[-138,-102],[18,-122],[-260,140],[118,-91]]) foe(x,y)
     p.signature.t=80
@@ -442,7 +400,7 @@ await browser(async({evaluate:ev,send})=>{
   console.log('PASS frontier, I–IV and boss swaps, stale/double guards, cancel, burn, stats, pair and evolution')
   await ev('test41.effects('+JSON.stringify(drops)+')')
   await ev('test41.guards()')
-  console.log('PASS 30 boss drops, effects, clocks, cleanup, echo, input guards, reduced motion, restart and death')
+  console.log('PASS 6 boss drops, effects, clocks, cleanup, echo, input guards, reduced motion, restart and death')
   for(const screen of screens) {
     const [device]=screen
     await resize(send,screen)
@@ -456,11 +414,11 @@ await browser(async({evaluate:ev,send})=>{
     await shot('chest')
     await ev('document.querySelector("#swap-relic").click()')
     await shot('picker')
-    await ev('test41.sixCards();test41.open(4);test41.layout();test41.showcase(113);test41.layout()')
+    await ev('test41.sixCards();test41.open(4);test41.layout();test41.showcase(220);test41.layout()')
     const point=await ev('(()=>{const r=document.querySelector("#boss-item").getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2}})()')
     if(device==='desktop') {
       for(const type of ['mousePressed','mouseReleased']) await send('Input.dispatchMouseEvent',{type,...point,button:'left',clickCount:1})
-      assert(await ev('G.Game.player.burst.item.key==="axis"'))
+      assert(await ev('G.Game.player.burst.item.key==="keywheel"'))
     }
     await ev('test41.showcase();G.Game.player.heldBossItem=null;G.Game.draw();test41.layout();test41.showcase()')
     await shot('held')
@@ -482,7 +440,7 @@ await browser(async({evaluate:ev,send})=>{
   await ev(init)
   for(const screen of screens) {
     await resize(send,screen)
-    await ev('test41.showcase(113);test41.layout();document.querySelector("#dev-toggle").click()')
+    await ev('test41.showcase(220);test41.layout();document.querySelector("#dev-toggle").click()')
     assert(await ev('!document.querySelector("#dev-panel").hidden && !document.querySelector("#boss-item").getBoundingClientRect().width'))
     assert(await ev('test41.key("KeyE");!!G.Game.player.heldBossItem'))
     await ev('document.querySelector("#dev-toggle").click();test41.layout()')

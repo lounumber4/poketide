@@ -6,11 +6,11 @@ import {browser} from './browser.mjs'
 
 async function showcase(){
   const art=[
-    [716,[[17,70,-145],[12,-14,24],[22,61,284]]],
-    [5228,[[30,66,-139],[25,-61,48],[32,66,284]]],
-    [46253,[[37,-55,-22],[41,76,58],[38,-63,240]]],
-    [26352,[[50,64,-91],[51,-63,60],[54,62,290]]],
-    [7033,[[63,65,-119],[64,-61,69],[67,72,292]]]
+    [716,[[220,70,-145],[12,-14,24],[22,61,284]]],
+    [5228,[[226,66,-139],[25,-61,48],[32,66,284]]],
+    [46253,[[225,-55,-22],[41,76,58],[38,-63,240]]],
+    [26352,[[56,64,-91],[51,-63,60],[54,62,290]]],
+    [7033,[[69,65,-119],[64,-61,69],[67,72,292]]]
   ]
   await G.Sprites.preload(art.flatMap(([,cast])=>cast.map(([id])=>id)))
   await document.fonts.load('700 38px Pixel')
@@ -80,7 +80,7 @@ async function encounter(){
       G.EnemyMgr.list.push(e)
       return e
     }
-    const boss=spawn(50,216,12,true)
+    const boss=spawn(56,216,12,true)
     G.BossCombat.enter(boss)
     boss.age=7.1;boss.trail=.59;boss.hp=boss.maxHp*.41
     boss.hurt(90)

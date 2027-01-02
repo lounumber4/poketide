@@ -21,7 +21,7 @@ const credit=read('LICENSE').split('\n').find(l=>l.includes('by Mnilax (')).trim
 assert(read('README.md').split(/\r?\n/).includes(credit))
 
 const bosses=JSON.parse(read('content/bosses.json')),G={},self={}
-assert.equal(bosses.length,30)
+assert.equal(bosses.length,6)
 runInNewContext(read('js/data/sprites-meta.js'),{G})
 runInNewContext(read('offline.js'),{self})
 const inventory=new Set(self.gameFiles)
@@ -33,7 +33,7 @@ for(const {dex} of bosses) {
   for(const name of [...actions,'portrait']) assert(inventory.has('assets/creatures/'+key+'/'+name+'.png'))
 }
 assert(!self.gameFiles.some(f=>f.startsWith('art-raw/')))
-console.log('PASS notices, README, 150 RGBA strips, 30 portraits and offline inventory')
+console.log('PASS notices, README, 30 RGBA strips, 6 portraits and offline inventory')
 
 // In the page, measure the source pixels, actual destination rectangles and
 // visible idle silhouette separately. A cache alias can otherwise look valid.
@@ -94,7 +94,7 @@ async function inspect(bosses,actions) {
 
 async function roster(bosses) {
   const cv=document.createElement('canvas')
-  cv.width=1620;cv.height=2540
+  cv.width=1620;cv.height=940
   const ctx=cv.getContext('2d')
   ctx.imageSmoothingEnabled=false
   await Promise.all([document.fonts.load('700 52px Pixel'),document.fonts.load('800 21px Text')])
@@ -107,7 +107,7 @@ async function roster(bosses) {
   function diamond(x,y,r,color) {
     ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);rect(-r,-r,r*2,r*2,color);ctx.restore()
   }
-  rect(0,0,1620,2540,'#100f1c')
+  rect(0,0,1620,940,'#100f1c')
   label('M A N A T I D E    /    4 . 2',810,50,'800 19px Text',gold)
   label('Boss Roster',810,112,'700 60px Pixel','#fff1d4')
   for(const dir of [-1,1]) {
@@ -115,7 +115,7 @@ async function roster(bosses) {
     diamond(810+dir*222,89,5,gold)
   }
   let index=0
-  for(const [row,n] of [4,5,4,4,5,4,4].entries()) {
+  for(const [row,n] of [3,3].entries()) {
     for(let j=0;j<n;j++) {
       const {dex,name,color}=bosses[index++]
       const cx=810+(j-(n-1)/2)*308,y=148+row*330,ink=inks[color]
@@ -144,7 +144,7 @@ async function roster(bosses) {
       label(name,cx,y+296,'800 19px Text','#fff1d4')
     }
   }
-  label('30 BOSSES     /     96 × 96 PX     /     IDLE FRAME   ·   3×',810,2503,'700 21px Pixel',gold)
+  label('6 BOSSES     /     96 × 96 PX     /     IDLE FRAME   ·   3×',810,903,'700 21px Pixel',gold)
   return cv.toDataURL().split(',')[1]
 }
 
@@ -164,7 +164,7 @@ async function combat(phone) {
   G.FX.clear()
   Object.assign(p,{gold:36,kills:228,xp:68,hp:p.maxHp-27})
   Object.assign(st,{time:318,boss:3,bankedXp:115,spawn:999,nextFormation:360})
-  const boss=Spawner.boss(G.getCreature(50),phone?44:152,phone?46:112,2)
+  const boss=Spawner.boss(G.getCreature(56),phone?44:152,phone?46:112,2)
   Object.assign(boss,{age:15,hp:boss.maxHp/2,trail:.57})
   EnemyMgr.list.push(boss)
   for(const [dex,x,y] of [[44,-242,-40],[58,-175,147],[54,-329,67],[51,phone?-272:-109,phone?205:-115]]) {
@@ -181,7 +181,7 @@ async function combat(phone) {
   const ctx=document.querySelector('#field').getContext('2d'),draw=ctx.drawImage
   let painted=false,top=0
   ctx.drawImage=function(img,...a) {
-    if(img.src?.includes('/boss-50/')) {
+    if(img.src?.includes('/boss-56/')) {
       const [,,w,h,x,y,dw,dh]=a
       const m=ctx.getTransform(),cx=m.e+m.a*x,cy=m.f+m.d*y
       const field=ctx.canvas.getBoundingClientRect()
@@ -206,7 +206,7 @@ async function combat(phone) {
   if(!painted || boss.phase!==2 || !boss.marks.some(f=>!f.fired) ||
      !hud?.innerText.includes('PHASE II') || !hud.innerText.includes('FRENZY') ||
      top<hud.getBoundingClientRect().bottom ||
-     !hud.querySelector('img').src.endsWith('/boss-50/portrait.png'))
+     !hud.querySelector('img').src.endsWith('/boss-56/portrait.png'))
     throw Error('Combat render '+JSON.stringify({painted,top,phase:boss.phase,marks:boss.marks.length,hud:hud?.innerText}))
 }
 
@@ -252,8 +252,8 @@ await browser(async({evaluate:ev,send,origin,wait})=>{
   assert.equal(await ev("document.querySelector('nav button#credits').click();document.querySelector('dialog#credits[open] p').innerText"),credit)
   await ev("document.querySelector('dialog#credits').close()")
   console.log('PASS normal mode hides DEV and displays exact Credits text')
-  assert.equal(await run(inspect,bosses,actions),720)
-  console.log('PASS 30 bosses, 720 frames, 1.5x draw scale, identical idle bounds and 63.36 radius')
+  assert.equal(await run(inspect,bosses,actions),144)
+  console.log('PASS 6 bosses, 144 frames, 1.5x draw scale, identical idle bounds and 63.36 radius')
   if(output) writeFileSync(join(output,'boss-96px-roster.png'),Buffer.from(await run(roster,bosses),'base64'))
   await run(combat,false)
   await capture('desktop-boss-96px-combat',1280,800)

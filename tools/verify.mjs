@@ -57,7 +57,7 @@ for(const a of 'wubrg'){
 }
 assert.equal(Types.mult('w',['u','b']),2.4)
 assert.equal(Types.mult('w',['r','g']),.36)
-assert.equal(G.DEX.length,131)
+assert.equal(G.DEX.length,107)
 for(const c of G.DEX){
   const pool=G.Moves.poolFor(c)
   assert(pool.some(s=>s.id===c.starterSpell))
@@ -69,7 +69,7 @@ assert(Enemies.tiers.every(t=>t.length))
 const sparse={...G,Creatures:[G.Creatures[0]]}
 new Script(read('js/core/catalog.js')).runInNewContext({G:sparse})
 assert(sparse.Enemies.tiers.every(t=>t[0].dex===G.Creatures[0].dex))
-const first=G.FIRST_PARTNER[0]
+const first=G.LEGACY_STARTERS.find(c=>c.ascension.length===3).dex
 const chain=G.EVOLUTIONS[first]
 for(const ids of [[first],chain.slice(0,2),chain]){
   G.EVOLUTIONS[first]=ids

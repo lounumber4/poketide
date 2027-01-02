@@ -22,7 +22,7 @@ for(const [index,plane] of planes.entries()) {
   assert(groups.Regulars.every(c=>c.planes[0]===plane.id && !c.boss && !c.miniBoss))
   assert(groups['Mini-Bosses'].every(c=>c.planes[0]===plane.id && c.miniBoss && !c.boss))
   assert(groups.Bosses.every(c=>c.boss && c.planes.includes(plane.id) && c.planes.length<5))
-  assert.deepEqual(groups.Wandering.map(c=>c.dex).sort((a,b)=>a-b),[113,114,221,228,231])
+  assert.deepEqual(groups.Wandering.map(c=>c.dex).sort((a,b)=>a-b),[114])
   const ids=Object.values(groups).flat().map(c=>c.dex)
   assert.equal(new Set(ids).size,ids.length)
   const pool=G.Enemies.enemies[plane.id]
@@ -57,7 +57,7 @@ for(const [index,plane] of planes.entries()) {
 }
 assert.deepEqual(roster,new Set(G.Creatures.map(c=>c.dex)))
 assert.throws(()=>g.practice(planes[0],heroes[0],G.getCreature(175)))
-console.log('PASS Bestiary |',matchups,'local matchups, 231 distinct monsters, all visiting bosses')
+console.log('PASS Bestiary |',matchups,'local matchups, 207 distinct monsters, all visiting bosses')
 
 for(const hero of heroes) {
   const a=B.create(planes[0],hero,G.getCreature(1))
@@ -134,8 +134,7 @@ for(const [i,plane] of planes.entries()) {
 }
 console.log('PASS Bestiary | bounded dry floor, no ambient hazards, depth, waves, landings or chests past 11 minutes')
 
-for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,222],
-  [1,228],[1,221],[1,113],[1,114],[1,231],[4,231]]) {
+for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[0,220],[1,226],[2,225],[1,114],[4,114]]) {
   const c=G.getCreature(dex),plane=planes[index]
   g.practice(plane,heroes[1],c)
   const a=g.st.arena,base=a.target,fullHp=base.maxHp
@@ -220,14 +219,9 @@ for(const [index,dex] of [[3,51],[3,175],[3,56],[4,69],[4,218],[4,10],[4,63],[4,
 assert.deepEqual(G.DB.snapshot(),initial)
 assert.deepEqual([...storage.keys()],[B.key])
 const loaded=harness().G.Bestiary
-assert.equal(loaded.total(231),6)
-for(const id of [228,221,113,114]) assert.equal(loaded.total(id),3)
-assert.equal(loaded.planeTotal(planes[1]),15)
-assert.equal(loaded.total(175),3)
-for(const id of [69,218,10,63,222]) assert.equal(loaded.total(id),3)
-assert.equal(loaded.planeTotal(planes[4]),18)
-assert.equal(loaded.planeTotal(planes[3]),9)
-assert.equal(loaded.planeTotal(planes[0]),0)
+assert.equal(loaded.total(114),6)
+for(const id of [51,175,56,69,220,225,226]) assert.equal(loaded.total(id),3)
+assert.deepEqual(planes.map(loaded.planeTotal),[3,6,3,9,6])
 console.log('PASS Bestiary | 1.2s rematches, +10% additive HP and damage, death, cleanup, isolated persistent tallies')
 
 g.practice(planes[2],heroes[0],G.getCreature(159))

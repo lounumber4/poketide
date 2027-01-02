@@ -4,7 +4,7 @@ import assert from 'node:assert/strict'
 import {browser} from './browser.mjs'
 
 async function grimoire(){
-  G.DB.save.owned=[1,2,3,5,7,9,15,24,32,45,51,64,77]
+  G.DB.save.owned=[1,2,3,5,7,9,15,226,32,45,51,64,77]
   G.DB.save.shards=785
   document.querySelector('#best').click()
   await document.fonts.ready
@@ -34,10 +34,10 @@ async function encounter(){
       e.cool=5
       return e
     }
-    const dragon=spawn(50,237,28,true)
-    dragon.age=8;dragon.hp=dragon.maxHp*.45;dragon.trail=.64
-    G.BossCombat.enter(dragon)
-    dragon.hurt(25)
+    const phoenix=spawn(56,237,28,true)
+    phoenix.age=8;phoenix.hp=phoenix.maxHp*.45;phoenix.trail=.64
+    G.BossCombat.enter(phoenix)
+    phoenix.hurt(25)
     for(const row of [[57,-406,-78],[58,-319,99],[54,-191,-32],[51,-358,208],
         [59,-204,251],[55,372,-90],[52,342,190],[8,165,274],[61,-257,-134],
         [46,32,260],[87,397,70]]) spawn(...row)
@@ -68,7 +68,7 @@ async function encounter(){
     await document.fonts.ready
     if(!document.querySelector('.boss-hud.enraged') || !document.querySelector('#mute')) throw Error('Missing HUD')
     if([...document.querySelectorAll('#hud,#hud > *,.boss-title')].some(e=>e.scrollWidth>e.clientWidth)) throw Error('HUD overflow')
-    return {boss:dragon.c.name,phase:dragon.phase,labels:G.FX.callouts,damage:pl.dmgDealt,
+    return {boss:phoenix.c.name,phase:phoenix.phase,labels:G.FX.callouts,damage:pl.dmgDealt,
       trails:st.drops.filter(d=>d.prevX!=null).length,shots:G.Projectiles.all().length}
   } finally {Math.random=original}
 }

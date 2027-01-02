@@ -198,16 +198,19 @@ function mechanics() {
   tick()
   g.finish(true)
   check(g.active && !st.over,'overtime never ends')
-  let hp=0,damage=0,points=0,xp=0,gold=0
+  // Compare each boss with its own previous appearance.
+  const stats=new Map()
   for(let i=5;i<20;i++) {
     st.time=G.BossEncounter.dueAt(st,i)
     tick()
     check(st.landing?.wave===i+1 && Number.isFinite(st.landing.at),'infinite schedule')
     st.time=st.landing.at;tick()
     const boss=G.EnemyMgr.list.find(e=>e.wave===i+1)
-    check(boss?.ascended && boss.hp>hp && boss.damage>damage && boss.points>points &&
-      boss.xp>xp && boss.goldDrop>gold && boss.speed<=160,'ascending boss')
-    ;({hp,damage,points,xp,goldDrop:gold}=boss)
+    check(boss?.ascended && boss.speed<=160,'ascending boss '+(i+1))
+    const previous=stats.get(boss.dex)
+    for(const key of ['maxHp','damage','points','xp','goldDrop'])
+      check(boss[key]>(previous?.[key]??0),'ascending '+key+' for '+boss.dex+' at wave '+(i+1))
+    stats.set(boss.dex,boss)
     G.BossCombat.mitigate(boss,10)
     check(Number.isFinite(boss.pressure) && G.EnemyMgr.list.filter(e=>e.boss).length<=6,'finite overlap')
     if(st.echo) {
@@ -242,7 +245,7 @@ await browser(async({evaluate:ev,wait,api,send})=>{
   assert(await ev("!G.Auth.isSignedIn()"))
   await ev("document.querySelector('dialog').close();G.Auth.register({email:'run@private.test',password:'fixture123'}).then(G.UI.menu)")
   assert.deepEqual(await ev("[...document.querySelectorAll('.menu-actions button')].filter(b=>b.offsetWidth).map(b=>b.textContent)"),
-    ['Begin a run','Bestiary','Leaderboards','Mastery','Settings','Credits'])
+    ['Begin a run','Bestiary1v1 Practice','Leaderboards','Mastery','Settings','Credits'])
   assert.equal(await ev("document.querySelectorAll('.cast canvas').length"),5)
   console.log('PASS menu | 5 portraits, public Credits, no legacy navigation')
   await ev('('+mechanics+')()')

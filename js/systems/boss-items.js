@@ -2,35 +2,11 @@
 // never the persistent save, relic pool, or boss chest queue.
 G.BossItems=(()=>{
   const items={
-    228:{key:'mask',name:'Guestleaf Mask',label:'Lure a volley',seconds:8,period:1.5,color:'#76ffcf',hz:785},
-    229:{key:'spur',name:'Cindertrail Spur',label:'Turn to blaze',seconds:6,color:'#ff8958',hz:145},
-    230:{key:'rivet',name:'Last Rivet',label:'Forge a bolt',seconds:10,color:'#ff6957',hz:332},
-    231:{key:'kernel',name:'Kernel of Noonless Sky',label:'Moons & vacuum',seconds:8,color:'#fff4d2',hz:658,stats:{pickup:2.5}},
-    224:{key:'cork',name:'Cork of Last Spring',label:'Purge & mend',seconds:7,period:1,color:'#95ff9b',hz:614},
     225:{key:'notch',name:"Ferryman's Notch",label:'Reap & heal',seconds:6,period:.8,color:'#dfafff',hz:203},
     226:{key:'keel',name:'Whitecap Keel',label:'Resist & repel',seconds:8,period:.4,color:'#99faff',hz:153},
-    227:{key:'seal',name:'Seal of Reprieve',label:'Turn to block',seconds:7,color:'#ffdf88',hz:484},
-    219:{key:'foil',name:'Shoreglass Foil',label:'Echo a strike',seconds:7,color:'#80f5ff',hz:924},
     220:{key:'keywheel',name:'Ninth Keywheel',label:'3 shield teeth',seconds:8,color:'#ffce65',hz:282},
-    221:{key:'cuff',name:'Squallweft Cuff',label:'Every third hit',seconds:6,color:'#92caff',hz:639},
-    222:{key:'heel',name:'Cairnrunner Heel',label:'Leave stone cover',seconds:8,color:'#abf477',hz:103},
-    223:{key:'vane',name:'Vane of the Dawnroad',label:'Haste & one ward',seconds:9,color:'#ffdf81',hz:449},
-    215:{key:'clapper',name:'Ashbell Clapper',label:'Echo slain foes',seconds:7,color:'#8dffce',period:.35,radius:110,hz:174},
-    216:{key:'minute',name:'Minute Feather',label:'Return shots',seconds:6,color:'#70eeff',period:.23,radius:174,hz:812,haste:1.35},
-    217:{key:'toll',name:'Tollfire Ruby',label:'Gold at the rim',seconds:8,color:'#ffac4a',period:.6,radius:152,hz:126},
-    218:{key:'orchard',name:'Orchard Diadem',label:'Speed, ward & mend',seconds:9,color:'#cafa7e',period:1,hz:366,stats:{spd:.28,reduce:.24}},
-    10:{key:'briar',name:'Briarheart Ward',label:'Snare & repel',seconds:7,color:'#8af7a0',period:.5,radius:155,snare:.52,hz:181},
-    11:{key:'halo',name:'Shattered Halo',label:'3 blocks & rays',seconds:6,color:'#ffda74',period:.6,hz:515},
-    17:{key:'gale',name:'Galewing Plume',label:'Speed & vacuum',seconds:8,color:'#a4ffe9',period:.22,radius:66,hz:387,stats:{spd:.55,pickup:2.5}},
-    24:{key:'prism',name:'Mirrortide Prism',label:'Mirror volleys',seconds:7,color:'#8fe5ff',period:.65,hz:685,stats:{proj:1}},
-    30:{key:'storm',name:'Stormcaller Bell',label:'Chain lightning',seconds:6,color:'#bac2ff',period:.4,hz:236},
-    37:{key:'tide',name:'Sunken Signet',label:'Tidal snare',seconds:8,color:'#62d5ff',period:.8,radius:195,snare:.78,hz:112},
-    43:{key:'wick',name:'Wick of Dusk',label:'Crit & drain',seconds:7,color:'#eaadff',hz:414,stats:{crit:.35,critDmg:.5}},
-    50:{key:'cinder',name:'Cinder Crucible',label:'Molten rain',seconds:6,color:'#ff9652',period:.52,radius:118,hz:141},
     56:{key:'solar',name:'Solar Core',label:'Haste & flares',seconds:6,color:'#ffcd51',hz:330,haste:1.6},
-    63:{key:'quake',name:'Tremor Idol',label:'Stomp & shatter',seconds:7,color:'#ffb973',period:.46,radius:225,hz:84},
     69:{key:'fang',name:'Alpha Fang',label:'Hunt & leech',seconds:8,color:'#c2fa72',hz:195,stats:{spd:.45,dmg:.45}},
-    113:{key:'axis',name:'Compass of Shifting Ley',label:'Time warp',seconds:8,color:'#9af7f5',hz:274,haste:2,stats:{spd:.3,pickup:1}},
     114:{key:'crown',name:'Astral Crown',label:'Starfall & ward',seconds:8,color:'#e9c5ff',period:.42,hz:567,stats:{reduce:.35}}
   }
   for(const item of Object.values(items)) item.rarity='rare'

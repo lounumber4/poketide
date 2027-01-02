@@ -8,7 +8,7 @@ G.Input={reset(){}}
 const test=trials(G)
 for(const mode of [false,true]) {
   const rates=test.exercise(mode)
-  console.log('PASS seeded',mode?'practice':'run','| rebirth, storms, gap, Sunburst, cauldron, cleave and inhale | Titan counts',rates)
+  console.log('PASS seeded',mode?'practice':'run','| rebirth, storms, gap, Sunburst, cleave and inhale | Titan counts',rates)
 }
 
 // A line of travel is never a hit. The projectile must get there first,
@@ -53,7 +53,7 @@ function trials(G,render=false) {
   }
   function open(id,practice=false,preview=false) {
     const planes=G.Regions.ALL
-    const index=({56:3,224:2,225:2,114:4,30:1,17:0,69:4,43:2,231:4})[id]
+    const index=id===114?4:undefined
     const plane=planes[index]??planes.find(o=>G.Enemies.enemies[o.id].bosses.flat().includes(id))
     const c=G.getCreature(id)
     const slot=G.Enemies.enemies[plane.id].bosses.findIndex(a=>a.includes(id))
@@ -166,38 +166,6 @@ function trials(G,render=false) {
     check(p.hp<health && !G.BossItems.special(),'live ring')
     finish()
   }
-  function mire(practice) {
-    open(224,practice)
-    const e=d.owner,weak=d.wall.find(o=>o.weak),normal=d.wall.find(o=>!o.weak)
-    check(!d.lock && d.cage && !e.hurt(9999),'sealed')
-    step(54);const low=d.fill
-    p.invuln=0
-    const losses=[]
-    for(let i=0;i<3;i++) {
-      const hp=p.hp
-      step(60)
-      losses.push(hp-p.hp)
-    }
-    check(d.fill>low && losses[0]>0 && losses[0]<losses[1] && losses[1]<losses[2],'drowning '+losses)
-    draw()
-    G.World.move(p,360*Math.cos(weak.a),360*Math.sin(weak.a))
-    check(E.dist(d.anchor,p)<=d.cage-p.r+.001,'containment')
-    check(G.Projectiles.nearest(m.list,p.x,p.y,300)===weak,'aim at crack')
-    check(weak.hurt(9)===normal.hurt(9)*3,'weak side')
-    p.invuln=999
-    p.signature.t=0
-    until(()=>!d.cage)
-    check(weak.hp===0 && normal.hp>0 && e.exposed && e.hurt(10)>0,'auto attack breakout')
-    draw()
-    p.signature.t=999
-    step(355)
-    check(!d.cage && e.exposed,'damage window')
-    e.hp=e.maxHp*.49;e.hurt(1)
-    step(7)
-    check(d.cage && !e.exposed && !e.hurt(99) && d.second,'retrap')
-    d.wall[0].hurt(10000)
-    finish()
-  }
   function reaper(practice) {
     open(225,practice)
     const e=d.owner
@@ -275,7 +243,7 @@ function trials(G,render=false) {
     return [slow,fast]
   }
   function exercise(practice) {
-    phoenix(practice);mire(practice);reaper(practice)
+    phoenix(practice);reaper(practice)
     return titan(practice)
   }
   return {open,step,until,exercise,get d(){return d}}
@@ -283,7 +251,7 @@ function trials(G,render=false) {
 
 // Preserve scheduled arrivals, reward isolation, and the five unmodified
 // starter matchups for every plan moved out of the fixed-sequence suites.
-const cases=[[56,3],[224,2],[225,2],[114,4]]
+const cases=[[56,3],[225,2],[114,4]]
 for(const [id,index] of cases) {
   const {p,st}=start(index,5,0,0)
   const slot=G.Enemies.enemies[st.plane.id].bosses.findIndex(pool=>pool.includes(id))
@@ -303,8 +271,9 @@ for(const [id,index] of cases) {
   assert.equal(paused,d.remaining)
   G.Game.active=true
   assert(!mob.yielding && !st.spawnLocks?.size)
-  const full=G.Spawner.boss(d.site.c,d.site.x,d.site.y,slot).maxHp
+  // Endless pressure starts at the final due time, even during its landing.
   while(st.landing) G.Game.tick(1/60,[0,0])
+  const full=G.Spawner.boss(d.site.c,d.site.x,d.site.y,slot).maxHp
   assert.equal(d.owner.maxHp,id===56?full*.2:full)
   assert(!d.lock)
   const n=G.EnemyMgr.list.length
@@ -316,7 +285,7 @@ for(const [id,index] of cases) {
   G.Game.surrender()
   assert(!st.encounter && !st.spawnLocks?.size && !mob.yielding)
 }
-console.log('PASS all four scheduled landings, scaling, pause, crowd policy and cleanup')
+console.log('PASS all three scheduled landings, scaling, pause, crowd policy and cleanup')
 
 {
   const {G}=harness(),g=G.Game
@@ -324,13 +293,16 @@ console.log('PASS all four scheduled landings, scaling, pause, crowd policy and 
   for(const [id,index] of cases) for(const hero of G.STARTERS) {
     g.practice(G.Regions.ALL[index],hero,G.getCreature(id))
     const {st,player:p}=g
-    for(let i=0;!st.arena.result && i<960*60;i++) g.tick(1/60,evade(G,p,st,[0,0]))
+    // Titan now uses the fifth slot's HP in practice. Allow time for
+    // a level-one melee champion to close between sweeps.
+    const seconds=id===114?1440:960
+    for(let i=0;!st.arena.result && i<seconds*60;i++) g.tick(1/60,evade(G,p,st,[0,0]))
     assert.equal(st.arena.result,'win',id+' vs '+hero.name+' after '+st.time)
     assert.equal(st.arena.streak,1)
     g.leavePractice()
   }
 }
-console.log('PASS 20/20 movement-only practice wins')
+console.log('PASS 15/15 movement-only practice wins')
 
 // Compare the same lit terrain, camera and instant before and after the
 // complete combat pass. Sampling the outer band separately catches fades
@@ -393,13 +365,13 @@ await browser(async({evaluate:ev,send})=>{
     const rows=await ev('('+terrain.toString()+')()')
     const minima=[2,3,4,5].map(i=>Math.min(...rows.map(r=>r[i])))
     console.log('Terrain % |',width,'| intro center/edge, combat center/edge',minima)
-    assert.equal(rows.length,30)
+    assert.equal(rows.length,6)
     assert.equal(new Set(rows.map(r=>r[1])).size,5)
     for(const row of rows) {
       assert(row[2]>50 && row[3]>80 && row[4]>50 && row[5]>80,'obscured terrain '+row)
     }
     const carried=await ev(`(()=>{
-      const {p}=qa.open(17)
+      const {p}=qa.open(220)
       const items=Object.values(G.BossItems.items)
       for(const item of items) {
         p.heldBossItem=item
@@ -410,11 +382,11 @@ await browser(async({evaluate:ev,send})=>{
       }
       return items.length
     })()`)
-    assert.equal(carried,30)
-    console.log('PASS',width,'| all 30 carried boss items render during combat without floor zones')
+    assert.equal(carried,6)
+    console.log('PASS',width,'| all 6 carried boss items render during combat without floor zones')
     for(const practice of [false,true]) {
       const rates=await ev('qa.exercise('+practice+')')
-      console.log('PASS',width+'x'+height,practice?'practice':'run','| four combat plans, HP, music, Titan counts',rates)
+      console.log('PASS',width+'x'+height,practice?'practice':'run','| three combat plans, HP, music, Titan counts',rates)
       const item=await ev(`(()=>{
         const d=qa.open(56,${practice})
         qa.step(10)

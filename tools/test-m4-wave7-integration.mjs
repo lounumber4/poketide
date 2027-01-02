@@ -23,6 +23,7 @@ for(const file of gameFiles) {
 assert.equal(hash.digest('hex').slice(0,16),contentVersion)
 const expected=['./','index.html','manifest.webmanifest','favicon.ico','assets/fonts/PixelifyPS-700.ttf','assets/fonts/Nunito.ttf',
   ...[...read('index.html').matchAll(/(?:<script defer src|<link rel="stylesheet" href)="([^"]+)"/g)].map(m=>m[1])]
+const {G,start}=harness()
 for(const dir of ['creatures','regions','icons','items','vfx']) {
   for(const f of readdirSync('assets/'+dir,{recursive:true}))
     if(f.endsWith('.png')) expected.push('assets/'+dir+'/'+f.replaceAll('\\','/'))
@@ -30,9 +31,10 @@ for(const dir of ['creatures','regions','icons','items','vfx']) {
 assert.deepEqual(files,new Set(expected))
 const records=JSON.parse(read('assets/provenance-bespoke.json'))
 const paths=new Set(records.map(r=>r.path))
-assert.equal(paths.size,2128)
-assert.equal(records.length,2128)
 for(const f of readdirSync('art-raw')) if(/\.(png|prompt\.txt)$/.test(f)) assert(paths.has('art-raw/'+f),f)
+assert.equal(paths.size,1744)
+assert.equal(records.length,1744)
+assert.equal(Object.keys(G.SPRITE_META).length,218)
 for(const path of files) if(path.startsWith('assets/creatures/')) assert(paths.has(path),path)
 for(const {path,sha256} of records) {
   assert.equal(createHash('sha256').update(readFileSync(path)).digest('hex'),sha256,path)
@@ -42,8 +44,8 @@ for(const {path,sha256} of records) {
     if(path.endsWith('.png')) assert(paths.has(path.replace(/\.png$/,'.prompt.txt')))
   }
 }
-for(const [pattern,n] of [[/^art-raw\/.*\.png$/,266],[/\.prompt\.txt$/,266],[/\/portrait\.png$/,266],
-  [/\/(Idle|Walk|Attack|Hurt|Faint)\.png$/,1330]]) assert.equal(records.filter(r=>pattern.test(r.path)).length,n)
+for(const [pattern,n] of [[/^art-raw\/.*\.png$/,218],[/\.prompt\.txt$/,218],[/\/portrait\.png$/,218],
+  [/\/(Idle|Walk|Attack|Hurt|Faint)\.png$/,1090]]) assert.equal(records.filter(r=>pattern.test(r.path)).length,n)
 const base='d0e995c65514cde2e66b451c614f4568d27e5c21'
 const protectedPaths=['README.md','LICENSE','NOTICE','CREDITS.md','THIRD_PARTY','assets/fonts']
 const git=(...args)=>execFileSync('git',['--no-optional-locks',...args,'--',...protectedPaths],{encoding:'utf8',windowsHide:true})
@@ -54,10 +56,9 @@ for(const path of protectedFiles) {
   assert(original.equals(readFileSync(path)),path+' changed on disk')
 }
 assert.equal(git('diff','--name-only',base),'')
-console.log('PASS',files.size,'offline URLs,',bytes,'bytes,',contentVersion,'| 2,128 hashes | 43 protected files')
+console.log('PASS',files.size,'offline URLs,',bytes,'bytes,',contentVersion,'| 1,744 hashes | 43 protected files')
 
-const {G,start}=harness()
-assert.deepEqual([41,42,43].map(d=>G.getCreature(d).name),['Veilbound Shade','Veilbound Mender','Veilbound Oracle'])
+assert.deepEqual([41,42].map(d=>G.getCreature(d).name),['Veilbound Shade','Veilbound Mender'])
 for(let dex=115;dex<=214;dex++) assert.equal(G.getCreature(dex).enemyOnly,true)
 assert.equal(G.Realm.threshold,10)
 assert.equal(G.Realm.label,'Lv. 11+')
@@ -289,7 +290,7 @@ function fixture() {
     const old=$('.choice')
     $('.tree-actions button').click()
     check(p.rerolls===0 && !old.isConnected,'reroll')
-    const b=G.Spawner.boss(G.getCreature(10),0,170,0)
+    const b=G.Spawner.boss(G.getCreature(69),0,170,0)
     EnemyMgr.list.push(b)
     const current=$('.choice')
     current.click()

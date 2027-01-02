@@ -141,7 +141,6 @@ export function load(){
       if(!c.starter) for(const [k,v] of Object.entries(expected.stats)) check(c.stats[k]===v,'budget stats.'+k+' (expected '+v+')')
       check(c.bst===expected.bst,'budget bst (expected '+expected.bst+')')
     }
-    if(c.bossSlots) check(c.boss && list(c.bossSlots,n=>int(n,1,waves.BOSS_SLOTS.length)) && unique(c.bossSlots),'boss slots')
     check(list(c.planes,affinity)&&unique(c.planes),'planes')
     const identity=c.colors.join('')
     check(c.colors.length===2?pairs.includes(identity)&&c.guild===identity:c.guild===undefined,'guild')
@@ -153,7 +152,7 @@ export function load(){
     check(list(chain,Number.isInteger)&&unique(chain)&&chain.length<=3&&chain.includes(c.dex)&&
       chain.every(id=>JSON.stringify(creatures.find(x=>x.dex===id)?.ascension)===JSON.stringify(chain)),'reciprocal ascension chain')
     check(chain.every(id=>creatures.find(x=>x.dex===id).colors.join('')===identity),'ascension colors')
-    check(!c.starter||(chain.length===3&&chain[0]===c.dex&&identity.length===1&&identity!=='C'),'first-stage mono starter')
+    check(!c.starter||(chain[0]===c.dex&&identity.length===1&&identity!=='C'),'first-stage mono starter')
     check(['placeholder','bespoke'].includes(c.art?.source),'art.source')
     if(c.art.source==='placeholder'){
       check(c.art.palette===c.colors[0],'art.palette')
@@ -211,7 +210,7 @@ export function load(){
       check(t.wind[1]>=.8&&t.figure[1]>=.8,'minimum telegraph')
     }
     for(const key of ['hpMult','damageMult','pursuitMult'])
-      if(b[key]!==undefined) check(range(b[key],.5,key==='hpMult'&&b.dex===43?3:2),key)
+      if(b[key]!==undefined) check(range(b[key],.5,2),key)
     check(b.threshold===.5,'threshold')
     for(const k of ['phase1','phase2']) check(list(b[k],text)&&new Set(b[k]).size>=2,k)
     check(b.phase2.some(id=>!b.phase1.includes(id)),'phase change')

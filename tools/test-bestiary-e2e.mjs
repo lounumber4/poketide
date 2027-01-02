@@ -1,6 +1,5 @@
-// Optional browser test. Install Playwright locally without downloading a
-// browser. Use the installed Chrome and a loopback-only account fixture.
-import {chromium} from 'playwright'
+// Run against the installed Chrome and a loopback-only account fixture.
+import {chromium} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {resolve} from 'node:path'
 import {mkdirSync} from 'node:fs'
@@ -132,11 +131,11 @@ try {
   const chosen=await build()
   await tab('Wandering')
   await ready()
-  assert.equal(await page.locator('[data-monster]').count(),5)
-  await click('[data-monster="231"]')
+  assert.equal(await page.locator('[data-monster]').count(),1)
+  await click('[data-monster="114"]')
   await page.keyboard.press('p')
   await wait(()=>G.Game.active && G.Game.st.time>.3 && G.Game.st.arena.target.boss)
-  assert.equal((await duel()).dex,231)
+  assert.equal((await duel()).dex,114)
   await ev(()=>{
     const e=G.Game.st.arena.target
     G.Spawner.minion(e,0,0)
@@ -217,6 +216,15 @@ try {
   assert.equal(await page.locator('[data-plane=peaks] span').innerText(),'2 killed')
   assert.equal(await page.locator('[data-monster="51"] .arena-kills').innerText(),'1')
   await page.tap('[data-champion="1001"]')
+  await tab('Bosses')
+  await fit()
+  assert.equal(await page.locator('[data-monster]').count(),6)
+  assert(await ev(()=>{
+    const list=document.querySelector('.arena-list')
+    return list.scrollHeight<=list.clientHeight
+  }))
+  await page.tap('[data-monster="114"]')
+  assert.equal(await page.locator('.arena-summary b').innerText(),'Sylvara vs Firmament Titan')
   await tab('Mini-Bosses')
   await ready()
   assert.equal(await page.locator('[data-monster="175"] .arena-kills').innerText(),'1')

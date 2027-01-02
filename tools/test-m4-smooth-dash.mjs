@@ -107,7 +107,7 @@ for(const id of ['flashstride','pennon-rush']) for(const [levels,radius] of [[0,
   close(p.bank,0)
 }
 // Boss mitigation and the marching immunity still apply even with bonus knock.
-for(const [dex,marching,force] of [[12,false,720],[115,false,720*.32],[17,false,60*.18],[17,true,0]]) {
+for(const [dex,marching,force] of [[12,false,720],[115,false,720*.32],[69,false,60*.18],[69,true,0]]) {
   const {p}=run()
   p.S.knock=2
   const e=foe(30,0,dex)

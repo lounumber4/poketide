@@ -61,14 +61,13 @@ for(const [d,l] of hunts) for(const depth of [l-1,l]) {
   }
   assert.equal(seen.has(d),depth===l)
 }
-// Freeze combat and progression data from the Wave 3 worktree, including
-// the complete Wight Lord recipe. Display names and art may change.
+// Pin surviving legacy stats and ascension chains after the six-boss cut.
 const baseline=JSON.parse(readFileSync('content/creatures.json')).filter(c=>c.dex<=114).map(c=>[
   c.dex,c.role,c.stats,c.planes,c.rarity,c.tier,c.ascension,c.starter,c.starterSpell,c.colors,c.shadow,c.hovering])
 baseline.push(JSON.parse(readFileSync('content/foes.json')).find(c=>c.dex===155))
 assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),
-  'cbe3e74025f6cef6a1ff3fd48c094db70f56d9945a698c1282e45782a0a10568')
-console.log('PASS 19 enemy-only foes, thresholds, 21 home regulars, 114 stat records, #155 and',files.length,'hashes')
+  'd13e0c937ede59888c5b8da391544f032708986f35d9980a73b5f719bb5b1fa5')
+console.log('PASS 19 enemy-only foes, thresholds, 21 home regulars, 104 stat records, #155 and',files.length,'hashes')
 
 function fight(d,distance=100,level=12) {
   const {p,st}=start(2,level,1)

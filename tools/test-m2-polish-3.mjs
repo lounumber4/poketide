@@ -111,7 +111,7 @@ function fixture() {
     const siphon=Moves.instance('murk-siphon')
     for(let i=0;i<5;i++) Moves.levelUp(siphon)
     p.moves.push(siphon)
-    EnemyMgr.list.push(G.Spawner.boss(G.getCreature(10),60,0,0))
+    EnemyMgr.list.push(G.Spawner.boss(G.getCreature(114),60,0,0))
     p.hp=10
     Combat.tick(0,p,0)
     close(p.hp,10+siphon.drain*Math.sqrt(p.atk)*.4*p.healFactor())
@@ -313,10 +313,10 @@ function fixture() {
     p.ultimate.charge=.68
     Object.assign(st,{time:arrival?98.6:111,boss:1,bankedXp:27})
     if(arrival) {
-      st.landing=G.BossCombat.warn(G.getCreature(11),0,p,97.3)
+      st.landing=G.BossCombat.warn(G.getCreature(220),0,p,97.3)
       p.y=132
     } else {
-      const b=G.Spawner.boss(G.getCreature(11),54,-180,0)
+      const b=G.Spawner.boss(G.getCreature(220),54,-180,0)
       Object.assign(b,{age:9,hp:b.maxHp*.64,trail:.72,nextFigure:0})
       EnemyMgr.list.push(b)
       G.BossCombat.cast(b,p)
@@ -409,6 +409,6 @@ await browser(async({send,evaluate:ev,wait})=>{
   }
   if(!baseline) {
     await ev('test.cues()')
-    console.log('PASS 30 bosses, attack names, exposed and frenzy at 390x844')
+    console.log('PASS 6 bosses, attack names, exposed and frenzy at 390x844')
   }
 })

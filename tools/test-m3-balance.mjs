@@ -75,14 +75,15 @@ for(const [i,plane] of planes.entries()){
 assert.equal(names.size,5);assert.equal(types.size,16)
 console.log('PASS planes | 16 landmarks, 10 ambient effects, 5 active blessings, seeded placement & contrast')
 
-assert.equal(G.DEX.length,131)
+assert.equal(G.DEX.length,107)
 assert.equal(G.LEGACY_STARTERS.length,15)
 assert.equal(new Set(G.LEGACY_STARTERS.map(c=>[c.hp,c.spd,c.atk].join('/'))).size,15)
 assert.equal(new Set(G.LEGACY_STARTERS.map(c=>[...c.keywords,c.starterSpell,c.role].join('/'))).size,15)
 const used=new Set(G.DEX.flatMap(c=>c.keywords))
-assert.equal(used.size,25)
-assert.deepEqual(used,new Set(Object.keys(G.Keywords.traits)))
-for(const k of used){
+assert.equal(used.size,24)
+for(const k of used) assert(G.Keywords.traits[k])
+assert.equal(Object.keys(G.Keywords.traits).length,25)
+for(const k of Object.keys(G.Keywords.traits)){
   const {summary,stats}=G.Keywords.traits[k]
   assert(summary && Object.keys(stats).length)
   for(const key of Object.keys(stats)) {
@@ -93,7 +94,7 @@ for(const k of used){
 for(const c of G.LEGACY_STARTERS){
   const p=start(c.dex)
   for(let i=0;i<7;i++) p.levelUp()
-  assert.equal(p.dex,c.ascension[2])
+  assert.equal(p.dex,c.ascension.at(-1))
   assert.deepEqual(p.mods.keywords,G.Keywords.bonuses(p.creature))
   assert.equal(p.mods.plane,planes[0].blessing.stats)
   finite(p,'hp maxHp atk')
@@ -198,7 +199,7 @@ console.log('PASS pacing | whole-level gap damage, retreat, catch-up, plane haza
   fixed=0
   const elite=G.Spawner.spawn(d,0,0,true)
   fixed=.99
-  const boss=G.Spawner.boss(G.getCreature(30),d,0,0)
+  const boss=G.Spawner.boss(G.getCreature(226),d,0,0)
   assert(!normal.elite && elite.elite && boss.boss)
   const base=G.Enemies.TIERS[0].dmg*z.dmgMult,bossBase=slots[0].dmg*z.bossDmgMult
   const mult=1.15*G.Chests.underlevelMult(d,p.level)
@@ -266,7 +267,7 @@ console.log('PASS playtest | Plume odds and run cap, fractional Soul Orbs, enemy
   fixed=.01
   G.Combat.tick(.016,p,.016)
   assert(e.dead && p.bank>0)
-  const boss=unit(37)
+  const boss=unit(225)
   p.moves[0].t=0
   G.Combat.tick(.016,p,.032)
   assert(!boss.dead && boss.poison>0)
@@ -277,7 +278,7 @@ console.log('PASS playtest | Plume odds and run cap, fractional Soul Orbs, enemy
   close(foe.hurt(10),11)
 }
 fixed=.99
-console.log('PASS traits | 25 keywords, 131 creatures, 15 distinct starters & replaced traits after ascension')
+console.log('PASS traits | 25 keywords, 107 creatures, 15 distinct starters & replaced traits after ascension')
 
 // Exercise each intermediate ladder as well as the final spell, with real targets.
 assert.equal(G.Spells.length,45)
@@ -357,7 +358,7 @@ for(const it of G.Items.LIST){
     case 'sash':
       fixed=0;hit();assert.equal(p.hp,1);p.invuln=0;hit();assert(p.dead);fixed=.99;break
     case 'unripe':
-      assert(p.S.hpPct>1 && p.armorK>1);p.form(11);close(p.S.hpPct,1);close(p.armorK,1);break
+      assert(p.S.hpPct>1 && p.armorK>1);p.form(p.chain.at(-1));close(p.S.hpPct,1);close(p.armorK,1);break
     case 'burnBlast': case 'slowBlast': {
       const other=unit()
       e[it.hook==='burnBlast'?'burn':'slow']=1
@@ -375,11 +376,11 @@ assert.equal(hooks.size,13)
 console.log('PASS relics | 70 artifacts, all 13 hooks triggered, cooldowns, damage credit & revival')
 
 const bosses=G.DEX.filter(c=>c.boss)
-assert.equal(bosses.length,30)
-assert.equal(Object.keys(G.Bosses).length,30)
+assert.equal(bosses.length,6)
+assert.equal(Object.keys(G.Bosses).length,6)
 assert.equal(slots.length,5)
-assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].name)).size,30)
-assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].phase1.join('/'))).size,30)
+assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].name)).size,6)
+assert.equal(new Set(bosses.map(c=>G.Bosses[c.dex].phase1.join('/'))).size,6)
 const attacks=new Set()
 for(const c of bosses){
   const b=G.Bosses[c.dex]
@@ -423,8 +424,8 @@ for(const c of bosses){
   e.hp=e.maxHp
   e.hurt(1);assert.equal(e.phase,2)
 }
-assert.deepEqual(attacks,new Set(Object.keys(G.BossCombat.patterns)))
-console.log('PASS bosses | 30 signatures, '+attacks.size+' distinct attacks resolved, one-way half-health transitions')
+assert.deepEqual([...attacks].sort(),[...new Set(data.bosses.flatMap(b=>[...b.phase1,...b.phase2]))].sort())
+console.log('PASS bosses | 6 signatures, '+attacks.size+' distinct attacks resolved, one-way half-health transitions')
 
 // Fixed-step run from starter through natural XP, ascension, first boss and loot.
 fixed=undefined
@@ -448,7 +449,7 @@ seed=12345
   assert.equal(chests[0],first.c.name)
   // The earlier boss now supplies the XP for the last form after the relic.
   for(let i=0;i<16 && p.level<8;i++) game.tick(1/60,[1,0])
-  assert(offers>=7 && p.dex===p.chain[2] && p.kills>50)
+  assert(offers>=7 && p.dex===p.chain.at(-1) && p.kills>50)
   assert(burst && !game.st.drops.some(d=>d.bonus),'bonus drops fly home before the chest')
   console.log('PASS progression | '+p.kills+' kills, level '+p.level+', '+first.c.name+' in '+first.age.toFixed(2)+' s, chest awarded')
 }
@@ -529,7 +530,7 @@ console.log('PASS rewards | 5 slots, gold & crystal bursts, rare-or-better chest
   const elite=G.Spawner.spawn(d,0,1,true)
   close(elite.hp,normal.hp*1.35)
   close(elite.xp,normal.xp*2)
-  const boss=G.Spawner.boss(G.getCreature(30),d,0,0)
+  const boss=G.Spawner.boss(G.getCreature(226),d,0,0)
   close(boss.hp,slots[0].hp*z.bossHpMult)
   fixed=.99
   const original=normal.hp

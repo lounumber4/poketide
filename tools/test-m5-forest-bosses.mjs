@@ -7,10 +7,6 @@ import {evade} from './trial-steering.mjs'
 
 const specs=[
   [69,144,'E Dorian',8,2,'pounce','bite','leap',1.65],
-  [218,136,'B Mixolydian',13,1,'bloom','sickle','harvest',1.6],
-  [10,106,'G Phrygian',16,-1,'bite','seed','bite',2],
-  [63,120,'D Aeolian',14,2,'trample','afterstep','trample',1.7],
-  [222,82,'F Ionian',15,-2,'rake','roll','avalanche',2.25]
 ]
 const {G,start}=harness()
 const {Game:g,Encounters:E,Spawner:S,EnemyMgr:M,Projectiles:P}=G
@@ -55,7 +51,7 @@ function enter(id,practice=true,setup=()=>{}) {
   const d=st.encounter
   assert(d&&st.landing.encounterId===d.id&&d.dex===id)
   assert(!st.spawnLocks?.size && !d.lock)
-  assert.equal(!!d.plan.clearNearby,id===63)
+  assert.equal(!!d.plan.clearNearby,false)
   return d
 }
 function land(d) {
@@ -64,7 +60,7 @@ function land(d) {
   assert(!M.list.some(e=>e.boss))
   step()
   assert.equal(M.list.filter(e=>e.boss).length,1)
-  assert.equal(d.bodies.length,d.dex===10?3:1)
+  assert.equal(d.bodies.length,1)
   if(d.dex===69) assert.equal(d.wolves.length,3)
 }
 function shift(d) {
@@ -80,15 +76,15 @@ const put=(p,q)=>Object.assign(p,E.pos(q))
 
 const profiles=JSON.parse(readFileSync('content/boss-encounters.json'))
 const forest=profiles.filter(p=>specs.some(([id])=>id===p.dex))
-assert.equal(forest.length,5)
+assert.equal(forest.length,1)
 assert.equal(new Set(profiles.map(b=>b.musicProfile.motifSequence.join())).size,profiles.length)
-assert.equal(new Set(forest.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,20)
+assert.equal(new Set(forest.flatMap(b=>Object.values(b.sfxProfile).map(s=>s.recipe))).size,4)
 for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
   const profile=E.profile(id),m=profile.musicProfile
   assert.deepEqual(profile,forest.find(p=>p.dex===id))
   assert.deepEqual([m.bpm,m.keyMode,m.phase2.bpmDelta,m.phase2.transpose],[bpm,key,delta,transpose])
   close(profile.exposed,exposed)
-  assert.equal(profile.tags.includes('friendly-fire'),id===63)
+  assert.equal(profile.tags.includes('friendly-fire'),false)
   assert.equal(profile.tags.includes('spawn-lock'),false)
   for(const practice of [false,true]) {
     let foe,wall,trap,lash
@@ -161,7 +157,7 @@ for(const [id,bpm,key,delta,transpose,a,b,next,exposed] of specs) {
     }
   }
 }
-console.log('PASS Forest | 5 scheduled runs + 5 rematches, live terrain and hazards, bounded hits, single rewards')
+console.log('PASS Forest | Packlord run + rematch, live terrain and hazards, bounded hits, single rewards')
 
 function ordinary(q) {
   const e=new G.Enemy(G.getCreature(38),q.x,q.y,{hp:100,spd:100,dmg:6,xp:80})
@@ -170,21 +166,21 @@ function ordinary(q) {
   M.list.push(e)
   return e
 }
-// Only the Monarch impact clears ordinary creatures at its feet.
-for(const id of [69,63]) {
+// Landing beside ordinary enemies must leave them alive.
+{
+  const id=69
   let prey,elite,safe
   const d=enter(id,false,p=>{
-    const q=id===69?E.at(p,-.32,154):E.at(p,Math.PI,140)
+    const q=E.at(p,-.32,154)
     prey=ordinary(q)
     elite=ordinary(q);elite.elite=true
     safe=ordinary(E.at(p,0,92))
     P.spawn({source:prey,life:20,friendly:false,x:p.x+60,y:p.y})
   })
   const {p,st}=d,gold=p.gold
-  if(id===63) put(p,d.columns[0].from)
   p.hp=1;p.invuln=0
   land(d);frames(8)
-  assert(!p.dead&&p.hp===1&&!!prey.dead===(id===63)&&!elite.dead&&!safe.dead)
+  assert(!p.dead&&p.hp===1&&!prey.dead&&!elite.dead&&!safe.dead)
   assert(!p.kills&&!st.drops.length&&!st.remains.length&&P.all().some(q=>!q.friendly))
   close(p.gold,gold)
 }
@@ -261,149 +257,8 @@ for(const resist of [false,true]) {
   }
   g.leavePractice()
 }
-// No pollen, healing or shield. Blades keep their locked crossing as the
-// player sidesteps and grant the full opening on either side.
-for(const second of [false,true]) {
-  const d=enter(218),p=d.p
-  land(d)
-  if(second) shift(d)
-  until(d,'bloom')
-  assert.equal(d.stage.marks.length,second?3:2)
-  const from=E.pos(d.owner),hp=d.owner.hp
-  until(d,'sickle')
-  assert(E.dist(from,d.owner)>10&&!d.owner.shield&&!d.pollen)
-  const blades=d.stage.marks
-  for(const l of blades) close(E.dist(E.mix(l.from,l.to,.5),p),0)
-  const a=E.angle(blades[0].from,blades[0].to)+.62+Math.PI/2
-  put(p,E.at(p,a,94))
-  p.invuln=0
-  until(d,'harvest')
-  frames(15)
-  assert(blades.every(l=>E.dist(l.head,l.from)>110))
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
-  close(d.owner.hp,hp)
-  close(d.remaining,1.6)
-  step()
-  assert(d.owner.exposed)
-}
-// Interrupt the two-head snap. The very same actors regroup into the
-// rotated three-way bite. No junction, hedge or automatic heal survives.
-{
-  const d=enter(10),{p}=d
-  land(d);until(d,'bite')
-  assert.equal(d.stage.marks.length,2)
-  const retired=d.stage.marks,actors=[...d.bodies]
-  shift(d)
-  const hp=d.owner.hp
-  until(d,'bite')
-  const lanes=d.stage.marks
-  assert(lanes.length===3&&lanes!==retired)
-  assert(d.bodies.every((b,i)=>b===actors[i]&&E.dist(b,d.points[i])<.01))
-  const q=E.pos(p)
-  put(p,E.at(q,0,130))
-  until(d,'snap')
-  until(d,'gap')
-  for(const l of lanes) close(E.dist(l.body,q),0)
-  until(d,'seed')
-  assert.equal(d.stage.marks.length,3)
-  close(d.owner.hp,hp)
-  put(p,E.at(d.anchor,Math.PI,300));E.contain(p)
-  close(E.dist(p,d.anchor),d.cage-p.r)
-  p.invuln=0
-  until(d,'exposed')
-  close(p.hp,p.maxHp)
-  close(d.remaining,2)
-}
-// An obstructed fork cancels in place. Even on an empty court, dodging
-// the rolling footprints grants a break and brings the monarch in reach.
-{
-  const d=enter(63),{p}=d
-  land(d);until(d,'trample');shift(d)
-  const [main,heavy,echo]=d.course
-  const prey=ordinary(E.mix(main.from,main.to,.5))
-  const floor=G.World.floor
-  G.World.floor=(x,y)=>E.dist({x,y},echo.to)>14&&floor(x,y)
-  try {until(d,'rush')} finally {G.World.floor=floor}
-  assert(d.course.length===2&&d.course[1]===heavy)
-  until(d,'afterstep')
-  assert(!prey.dead&&!p.kills&&d.prints.length===4&&!d.pad)
-  close(E.dist(d.owner,heavy.to),0)
-  const q=E.at(d.anchor,-Math.PI/2,144)
-  assert(d.prints.every(v=>E.dist(q,v)>52+p.r))
-  put(p,q)
-  p.invuln=0
-  until(d,'bogged')
-  assert(d.prints.every(v=>v.spent))
-  until(d,'exposed')
-  assert(E.dist(d.owner,p)<95)
-  close(p.hp,p.maxHp)
-  close(d.remaining,1.7)
-}
-{
-  const d=enter(63),{p,st}=d
-  land(d);until(d,'ready')
-  const edge=st.arena.bounds
-  put(d.owner,{x:-46,y:48-edge.y})
-  put(p,{x:14,y:22-edge.y})
-  until(d,'trample')
-  assert(d.course.every(l=>Math.abs(l.to.y)+45<=edge.y&&Math.abs(l.to.x)+45<=edge.x))
-  until(d,'afterstep')
-  put(p,d.prints[0])
-  p.invuln=0
-  frames(Math.floor(d.wind/dt)-1)
-  close(p.hp,p.maxHp)
-  frames(2)
-  assert(p.hp<p.maxHp)
-  until(d,'gap')
-}
-// The outer cage stays solid, the interior is open. The old roller and
-// slabs cannot block movement or be used to cancel the sweep.
-for(const second of [false,true]) {
-  const d=enter(222),{p,st}=d
-  land(d)
-  if(second) shift(d)
-  until(d,'rake')
-  const [arc]=d.stage.marks
-  assert(G.EncounterActions.covers(arc,p)&&!d.rock&&!d.walls)
-  put(p,E.at(d.anchor,0,134));assert(!E.contain(p))
-  put(p,d.anchor)
-  until(d,'roll')
-  assert.equal(d.stage.marks.length,second?3:2)
-  put(p,E.at(d.anchor,0,66))
-  p.invuln=0
-  until(d,'avalanche')
-  frames(15)
-  assert(d.stage.marks.every(l=>E.dist(l.head,l.from)>100))
-  until(d,'exposed')
-  close(d.remaining,2.25)
-  close(p.hp,p.maxHp)
-  g.leavePractice()
-  assert(!d.stage&&!d.cage&&!st.spawnLocks?.size)
-}
-// An incoming wave invalidates all callbacks, then returns the forest
-// encounter with new geometry and the original health.
-{
-  const d=enter(222,false),{p,st}=d
-  land(d);until(d,'avalanche')
-  const hp=d.owner.hp
-  st.landing=G.BossCombat.warn(G.getCreature(69),1,p,st.time)
-  const next=st.encounter
-  assert(d.parked&&!d.stage&&!d.cage)
-  until(next,'pounce')
-  next.owner.die(null,true)
-  assert(!next.wolves.length)
-  step()
-  assert(st.encounter===d&&stage(d)==='relocate'&&!st.spawnLocks?.size)
-  close(d.owner.hp,hp)
-  until(d,'rake')
-  assert(d.cage&&d.stage.marks.length===1)
-  g.surrender()
-  assert(!st.encounter&&!st.spawnLocks?.size)
-}
-assert.deepEqual([...poses].sort(),['enter','idle','hover','windup','cast','charge','teleport_out',
-  'teleport_in','channel','exposed','phase2_burst','split'].sort())
-console.log('PASS Forest counterplay | pounce and bite, sickles, triple bite, blocked fork, boulders, handoff, 12 poses')
+for(const pose of ['enter','windup','charge','phase2_burst']) assert(poses.has(pose),pose)
+console.log('PASS Packlord | pounce, bite, shove and flanking wolves')
 
 // Use the ordinary starting build and only movement input to finish each duel.
 {
@@ -418,7 +273,7 @@ console.log('PASS Forest counterplay | pounce and bite, sickles, triple bite, bl
     g.leavePractice()
   }
 }
-console.log('PASS 25/25 movement-only practice wins')
+console.log('PASS 5/5 movement-only practice wins')
 
 // Real Canvas and Web Audio. browser.mjs launches Chrome headless and muted
 // and fails the test on page errors, console warnings and network failures.
@@ -541,7 +396,7 @@ if(capture) mkdirSync('artifacts/m5-forest',{recursive:true})
 await browser(async({send,evaluate:ev})=>{
   await ev('window.attacks=('+watchBossArt.toString()+')();true')
   await ev('window.forest=('+scenes.toString()+')()')
-  await ev('G.Sprites.preload([1001,67,...[69,218,10,63,222].map(id=>G.Sprites.bossKey(id))])')
+  await ev('G.Sprites.preload([1001,67,...[69].map(id=>G.Sprites.bossKey(id))])')
   for(const [width,height] of [[1280,800],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390})
     for(const practice of [false,true]) for(const [id,,,,,a,b] of specs) {
@@ -563,11 +418,11 @@ await browser(async({send,evaluate:ev})=>{
       }
       await ev('forest.seek("phase2_burst",.38,true)')
       const next=specs.find(row=>row[0]===id)[7]
-      await ev('forest.seek("'+next+'",'+(id===222?.36:.56)+')')
+      await ev('forest.seek("'+next+'",'+.56+')')
       await shot(next+'-phase2')
       await ev('forest.finish()')
     }
-    console.log('PASS',width+'x'+height,'| 10 run/practice renders, both phases, 20 SFX, chest/swap/level music, weapon art, single HP bar')
+    console.log('PASS',width+'x'+height,'| 2 run/practice renders, both phases, 4 SFX, chest/swap/level music, weapon art, single HP bar')
   }
   assert(!await ev("performance.getEntriesByType('resource').some(r=>/\\.(wav|mp3|ogg|flac|m4a)(\\?|$)/i.test(r.name))"))
 })

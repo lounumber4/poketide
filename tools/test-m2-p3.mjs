@@ -220,7 +220,7 @@ await browser(async({evaluate:ev,send,wait})=>{
   await size(1280,800)
   assert(await ev(`G.LEGACY_STARTERS.every(c=>{
     const p=new G.Player(c.dex)
-    return p.creature===c && p.moves[0].id===c.starterSpell && p.chain.length===3
+    return p.creature===c && p.moves[0].id===c.starterSpell && p.chain.join()===c.ascension.join() && p.chain.every(G.getCreature)
   }) && G.DB.save.foil.includes(9)`))
   console.log('PASS Phase 3 | muted headless browser, five profiles, 96px portraits and legacy IDs')
   await ev(`G.Sprites.preload([...G.STARTERS.map(c=>c.dex),12,13,15,20,68,70])`)

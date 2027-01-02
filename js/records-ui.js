@@ -44,6 +44,11 @@ G.RecordsUI = ({element,button,page,color,portrait,menu}) => {
         entries=G.Records.local(plane,metric)
       }
       if(token!==version || !panel.isConnected) return
+      // Old records can refer to retired actors. Keep the published ranks
+      // on valid rows and show the empty state when none can be displayed.
+      if(ownBest && !G.getCreature(ownBest.championId)) ownBest=null
+      if(ownBest && ownBest.rank>entries.length) entries=entries.concat(ownBest)
+      entries=entries.filter(entry=>G.getCreature(entry.championId))
       status.textContent=offline?'Leaderboards offline — showing local records':
         (ownBest?'Your best · #'+ownBest.rank+'   /   ':'')+planes[plane]+' · '+metrics[metric]
       if(!entries.length) {
@@ -52,7 +57,6 @@ G.RecordsUI = ({element,button,page,color,portrait,menu}) => {
       }
       const head=element('div',grid,null,'board-row board-head')
       for(const label of ['Rank','Champion','Plane','Depth','Score','Time','Bosses']) element('span',head,label)
-      if(ownBest && ownBest.rank>entries.length) entries.push(ownBest)
       const column=Object.keys(metrics).indexOf(metric)+3
       for(const entry of entries) {
         const c=G.getCreature(entry.championId)

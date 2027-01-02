@@ -154,6 +154,9 @@ body:has(#dev-dock) :is(.arena-picker,.arena-pause) section{max-height:max(635px
  .arena-champs .arena-info span{display:none}
  .arena-tabs button[aria-pressed]{font-size:clamp(.72rem,3.28vw,.93rem)}
  .arena-list{grid-template-columns:1fr}
+ .arena-picker .arena-bosses{row-gap:4px}
+ .arena-picker .arena-bosses button{padding-block:2px;min-height:48px}
+ .arena-picker .arena-bosses img{width:40px}
  .arena-summary{font-size:.87rem}
  .arena-summary span,.arena-note{font-size:.78rem}
  .arena-picker footer .primary{min-width:0;padding:13px 12px;font-size:1.14rem;white-space:nowrap}

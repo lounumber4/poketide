@@ -11,7 +11,6 @@ export function evade(G,p,st,axis) {
     const toward=(q,r=9)=>dist(p,q)<=r?[0,0]:G.U.norm(q.x-p.x,q.y-p.y)
     if(duel.owner) {
       const o=duel.owner
-      if(duel.dex===224) return toward(duel.wall?.find(b=>b.weak)??o,26)
       if(duel.dex===56) {
         const ring=duel.storms.find(f=>f.gap!=null)
         if(ring && dist(p,ring)<ring.r+20) return toward(at(ring,ring.gap,ring.r+38))
@@ -77,10 +76,6 @@ export function evade(G,p,st,axis) {
         return goal?toward(goal,2):[0,0]
       }
     }
-    if(duel.dex===231&&duel.belt) {
-      const a=duel.belt.gaps.slice().sort((a,b)=>Math.cos(angle(duel.anchor,p)-b)-Math.cos(angle(duel.anchor,p)-a))[0]
-      return toward(at(duel.anchor,a,dist(duel.anchor,p)<52?0:116),3)
-    }
     if(duel.dex===69&&duel.owner) {
       const o=duel.owner
       if(duel.aim!=null) {
@@ -91,105 +86,40 @@ export function evade(G,p,st,axis) {
       }
       return toward(o,78)
     }
-    if(duel.dex===229&&s==='enter')
-      return toward(at(duel.anchor,angle(duel.stride.from,duel.stride.to)+Math.PI/2,78))
-    // Take a short step clear of the current swing or shot.
-    // Favor a pocket near the boss so melee builds can punish the dodge.
-    if([11,227].includes(duel.dex)&&duel.stage.weapons?.shots.length) return toward(duel.owner,2)
     if(duel.dex===220&&['blast','deadbolts'].includes(s)) {
       const plate=duel.plates.filter(f=>f.pressed).sort((a,b)=>dist(p,a)-dist(p,b))[0]
       if(plate) return toward(at(plate,angle(duel.owner,plate),26),3)
     }
-    if((duel.stage.marks||[24,216,219,37,50,63].includes(duel.dex))&&duel.owner) {
+    if(duel.stage.marks && duel.owner) {
       const d=duel,o=d.owner,pi=Math.PI
-      const on=(l,q)=>G.Combat.segment(l.from,l.to,q,l.width)
-      const outside=(q,l)=>!on(l,q)
-      const band=q=>dist(q,d.wave)<d.wave.inner-q.r||dist(q,d.wave)>d.wave.outer+q.r
-      const cone=(q,r)=>dist(q,o)>r+q.r||dist(q,o)>q.r&&
-        Math.cos(angle(o,q)-(d.aim??d.arc))<Math.cos(d.half+Math.asin(q.r/dist(q,o)))
-      let safe
-      if(d.stage.marks) safe=q=>!d.stage.marks.some(m=>G.EncounterActions.covers(m,q))
-      if(d.dex===63) {
-        if(['trample','rush','fork'].includes(s)) safe=q=>d.course.every(l=>outside(q,l))
-        if(s==='afterstep') safe=q=>d.prints.every(v=>v.spent||v.at-d.elapsed>d.wind||dist(q,v)>52+q.r)
-        if(s==='gap'&&d.cue==='a') return [0,0]
-      }
-      if(s==='arcane'||s==='cleave'&&d.dex===216||s==='sweep'&&!d.stage.marks) safe=q=>outside(q,d.sweep)
-      if(['volley','surge','lances','tendrils'].includes(s)||d.dex===219&&['lunge','thrust'].includes(s))
-        safe=q=>d.lanes.every(l=>outside(q,l))
-      if(['exchange','swap','blades'].includes(s)) safe=q=>d.blades.every(l=>outside(q,l))
-      if(s==='crash'||s==='shockwave') safe=band
-      if(s==='slam') safe=q=>dist(q,d.slam)>d.slam.r+q.r
-      if(s==='pulse') safe=q=>d.pulses.every(v=>dist(q,v)>v.r+q.r)
-      if(d.dex===37&&(s==='raise'||s==='rush')) safe=q=>d.rushes.every(l=>l.body.dead||outside(q,l))
-      if(s==='nova') safe=q=>dist(q,d.nova)>d.nova.r+q.r
-      if(s==='breath'||s==='blaze') safe=q=>cone(q,d.range)
-      if(d.dex===50&&d.trail) safe=q=>outside(q,d.trail)&&d.embers.every(v=>dist(q,v)>v.r+q.r)
-      if(d.dex===50) {
-        const clear=safe
-        if(d.heat.length) safe=q=>(!clear||clear(q))&&d.heat.every(v=>dist(q,v)>v.r+q.r)
-        else if(!safe&&s!=='shock') return toward(o,23)
-      }
-      if(safe) {
-        // Browser trials serialize evade by itself. Store the destination
-        // on the pilot so it commits to one side for each fixed tell.
-        const dodgeGoals=evade.goals??=new WeakMap()
-        const chosen=dodgeGoals.get(d.stage)
-        if(chosen&&safe(chosen)) return toward(chosen,2)
-        const bounds=st.arena?.bounds
-        let best=Infinity,goal
-        for(const r of [0,44,72,96,120,144,176,204]) {
-          if(r>best) break
-          for(let i=0;i<(r?24:1);i++) {
-            const q={...at(p,i*pi/12,r),r:p.r+6}
-            if(bounds&&(Math.abs(q.x)>bounds.x-p.r||Math.abs(q.y)>bounds.y-p.r)) continue
-            if(d.dex===228&&(Math.abs(q.x-d.anchor.x)>d.half-p.r||Math.abs(q.y-d.anchor.y)>150-p.r)) continue
-            if(d.cage&&dist(q,d.anchor)>d.cage-p.r||!safe(q)) continue
-            const target=d.dex===50&&d.trail?d.trail.to:d.stage.marks?closest(o,q.x,q.y):o
-            const score=r+Math.max(0,dist(q,target)-50)*(s==='breath'||s==='strafe'||s==='afterburn'?1.35:.76)
-            if(score<best) {best=score;goal=q}
-          }
+      const safe=q=>!d.stage.marks.some(m=>G.EncounterActions.covers(m,q))
+      // Browser trials serialize evade by itself. Store the destination
+      // on the pilot so it commits to one side for each fixed tell.
+      const dodgeGoals=evade.goals??=new WeakMap()
+      const chosen=dodgeGoals.get(d.stage)
+      if(chosen&&safe(chosen)) return toward(chosen,2)
+      const bounds=st.arena?.bounds
+      let best=Infinity,goal
+      for(const r of [0,44,72,96,120,144,176,204]) {
+        if(r>best) break
+        for(let i=0;i<(r?24:1);i++) {
+          const q={...at(p,i*pi/12,r),r:p.r+6}
+          if(bounds&&(Math.abs(q.x)>bounds.x-p.r||Math.abs(q.y)>bounds.y-p.r)) continue
+          if(d.cage&&dist(q,d.anchor)>d.cage-p.r||!safe(q)) continue
+          const target=closest(o,q.x,q.y)
+          const score=r+Math.max(0,dist(q,target)-50)*.76
+          if(score<best) {best=score;goal=q}
         }
-        if(goal) dodgeGoals.set(d.stage,goal)
-        return goal?toward(goal,2):[0,0]
       }
-    }
-    if(duel.dex===43) {
-      if(['enter','split','ready','wick'].includes(s)&&!duel.lamp) return toward(duel.knot)
-      if(s==='siphon'||s==='procession') {
-        const l=duel.ray,q=mix(l.from,l.to,.5)
-        if(duel.lamp) return toward(q)
-        const a=angle(l.from,l.to)+Math.PI/2
-        return toward([at(q,a,87),at(q,a,-87)].sort((a,b)=>dist(a,p)-dist(b,p))[0])
-      }
+      if(goal) dodgeGoals.set(d.stage,goal)
+      return goal?toward(goal,2):[0,0]
     }
     if(s==='enter') return duel.plan.wordless?[0,0]:axis
-    if(duel.dex===30) {
-      // Use the reflected spark window to line up orbiting weapons.
-      // Standing directly on the Djinn sends every moon past the target.
-      const orbit=p.moves.find(m=>m.version?.kind==='orbit')?.version
-      if(orbit && (duel.bent || duel.gustUntil>duel.clock) && ['bolt','spark','exposed','recover'].includes(s))
-        return toward(at(duel.owner,angle(duel.owner,p),orbit.radius),4)
-      if(s==='squall'||s==='gust') {
-        const l=duel.gust,mid=mix(l.from,l.to,.5)
-        if(s==='gust'&&duel.feather&&dist(l.from,duel.head)>156) return toward(duel.feather)
-        return toward({x:mid.x,y:mid.y+(mid.y>duel.anchor.y?-84:84)})
-      }
-      if(s==='gap'&&duel.feather) return toward(duel.feather)
-      if(['bolt','spark'].includes(s)&&!duel.bent) {
-        if(duel.gustUntil>duel.clock) return toward(duel.owner)
-        return toward(at(mix(duel.bolt.from,duel.bolt.to,.5),angle(duel.bolt.from,duel.bolt.to)+Math.PI/2,81))
-      }
-    }
     if(duel.dex===226) {
       if(['breaker','wave','undertow'].includes(s)) return toward({x:duel.gapX,y:duel.anchor.y-duel.wallSign*46})
       if(s==='breach'||s==='submerge') return toward(at(duel.breach,angle(duel.breach,duel.anchor),94))
     }
     if(s==='keys') return toward(duel.plates[duel.order[duel.progress]-1])
-    if(s==='lance'||s==='charge') return toward(at(duel.lance.to,Math.PI/2,duel.lance.to.y>duel.anchor.y?-85:85))
-    if(s==='ranks'||s==='ribbons') return toward(mix(duel.center.from,duel.center.to,.5))
-    if(s==='swoop'||s==='dive') return toward(at(duel.cross,0,duel.cross.x>duel.anchor.x?-116:116))
-    if(s==='eye'||s==='gust') return toward(duel.eye)
     if(duel.owner) return toward(closest(duel.owner,p.x,p.y),55)
   }
   // Steer using visible bodies and telegraphs. Stay within weapon range,

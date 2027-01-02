@@ -60,20 +60,21 @@ function distance(a,b) {
   }
   return row.at(-1)
 }
-assert.deepEqual(cast.map(c=>c.dex),[...Array.from({length:114},(_,i)=>i+1),215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231])
+const dex=cast.map(c=>c.dex)
+assert.equal(new Set(dex).size,107)
+assert.deepEqual(dex,dex.toSorted((a,b)=>a-b))
 assert.deepEqual(cast.filter(c=>c.starter).map(c=>c.ascension),[
-  [1,2,11],[3,4,24],[5,6,37],[7,8,50],[9,10,63],[12,13,14],[15,16,17],[25,26,27],
-  [28,29,30],[38,39,40],[41,42,43],[51,52,53],[54,55,56],[64,65,66],[67,68,69]
+  [1,2],[3,4],[5,6],[7,8],[9],[12,13,14],[15,16],[25,26,27],
+  [28,29],[38,39,40],[41,42],[51,52,53],[54,55,56],[64,65,66],[67,68,69]
 ])
 assert.equal(spells.length,45)
-assert.equal(cast.filter(c=>c.boss).length,30)
+assert.equal(cast.filter(c=>c.boss).length,6)
 // Every collectible has both art and a unique numeric ID.
-assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),
-  [...Array.from({length:114},(_,i)=>i+1),215,216,217,218,219,220,221,222,223,224,225,226,227,228,229,230,231])
+assert.deepEqual(cast.filter(c=>c.art.source==='bespoke').map(c=>c.dex),dex)
 for(const [keys,field,totals] of [
-  [[1,2,3,4,5],'rarity',[18,22,27,34,30]],
-  [[0,1,2,3,4,5],'tier',[17,22,16,12,32,32]],
-  [roles,'role',[15,14,10,12,8,9,7,13,11,13,10,9]]
+  [[1,2,3,4,5],'rarity',[18,22,27,34,6]],
+  [[0,1,2,3,4,5],'tier',[17,22,16,12,23,17]],
+  [roles,'role',[15,11,10,9,8,8,6,8,5,10,8,9]]
 ]) assert.deepEqual(keys.map(k=>cast.filter(c=>c[field]===k).length),totals,field)
 const canonical=name=>name.toLowerCase().replace(/[^a-z]/g,'').replace(/ies$/,'y')
   .replace(/(s|x|ch|sh)es$/,'$1').replace(/s$/,'')
@@ -82,12 +83,12 @@ assert.equal(new Set(all.map(c=>canonical(c.name))).size,all.length,'spacing or 
 for(const [i,a] of all.entries()) for(const b of all.slice(i+1))
   assert(distance(a.name.toLowerCase(),b.name.toLowerCase())>2,a.name+' too close to '+b.name)
 console.log('Catalog | '+cast.length+' | '+byColor(cast,[...mono,'C']))
-assert.equal(group(cast,'C').length,6,'colorless')
-assert.equal(cast.filter(c=>c.guild).length,36,'guild total')
+assert.equal(group(cast,'C').length,4,'colorless')
+assert.equal(cast.filter(c=>c.guild).length,34,'guild total')
 for(const id of mono){
   const members=group(cast,id)
-  assert.equal(members.length,({W:18,U:18,B:18,R:18,G:17})[id],id)
-  assert.equal(members.filter(c=>c.boss).length,({W:5,U:5,B:5,R:5,G:5})[id],id+' bosses')
+  assert.equal(members.length,({W:14,U:14,B:14,R:14,G:13})[id],id)
+  assert.equal(members.filter(c=>c.boss).length,1,id+' bosses')
   for(const r of [1,2,3,4,5]) assert(members.some(c=>c.rarity===r),id+' missing rarity '+r)
   assert(members.some(c=>c.rarity===1&&c.role==='chase'),id+' needs swarmers')
   assert(group(spells,id).length>=6,id+' spells')

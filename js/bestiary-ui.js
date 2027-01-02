@@ -41,15 +41,16 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
     return bar
   }
   const groupFor=(groups,c)=>Object.keys(groups).find(name=>groups[name].includes(c))
-  function roster(panel,groups,selected,choose,category=groupFor(groups,selected)) {
+  function roster(panel,groups,selected,choose,category=groupFor(groups,selected),resident) {
     panel.replaceChildren()
     const categories=Object.keys(groups)
     tabs(panel,categories,category,show)
     const list=div(panel,'arena-list')
     function show(name) {
       list.replaceChildren()
+      list.classList.toggle('arena-bosses',name==='Bosses')
       if(!groups[name].includes(selected)) {
-        selected=groups[name][0]
+        selected=name==='Bosses' && resident?resident:groups[name][0]
         choose(selected,name)
       }
       for(const c of groups[name]) {
@@ -63,7 +64,9 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
         portrait(b,c)
         const info=div(b,'arena-info')
         el('b',info,c.name)
-        el('span',info,tag(c))
+        const home=c.boss && (c.planes.length===1?G.Regions.BY[c.planes[0]].name:'Wandering')
+        el('span',info,home||tag(c))
+        if(home) b.title=tag(c)
         const tally=el('span',b,B.total(c.dex),'arena-kills')
         tally.title='Total killed across all planes'
         icon(tally,'skull')
@@ -97,17 +100,28 @@ G.BestiaryUI=({element:el,button,icon,page,hud,menu,color,pause,resume})=>{
       el('span',summary,'Practice kills stay on this device.')
     }
     button(footer,'Enter arena',()=>game.practice(plane,hero,monster),'enter-arena','primary')
-    function selectPlane(r) {
+    // Show the whole boss roster together. A resident selects its home
+    // plane, while the wanderer can be practised on the current plane.
+    const bosses=G.Regions.ALL.flatMap(r=>B.roster(r).Bosses).concat(B.roster(plane).Wandering)
+    function selectPlane(r,opponent) {
       plane=r
       ink(panel,r.color)
       for(const card of maps.children) pressed(card,card.dataset.plane===r.id)
       const groups=B.roster(r)
+      const resident=groups.Bosses[0]
+      if(category==='Bosses') {
+        monster=opponent??resident
+        describe()
+      }
+      groups.Bosses=bosses
+      delete groups.Wandering
       category??=groupFor(groups,monster)??'Regulars'
       roster(ledger,groups,monster,(c,name)=>{
-        monster=c
         category=name
+        if(c.boss && !c.planes.includes(r.id)) return selectPlane(G.Regions.BY[c.planes[0]],c)
+        monster=c
         describe()
-      },category)
+      },category,resident)
     }
     for(const r of G.Regions.ALL) {
       const b=button(maps,null,()=>selectPlane(r))

@@ -207,7 +207,7 @@ function fixture() {
     p.x=p.y=0
     m.t=30
     st.time=G.Enemies.BOSS_SLOTS[0].at+33;st.boss=1;st.nextFormation=st.time+10
-    const boss=G.Spawner.boss(G.getCreature(10),243,0,0)
+    const boss=G.Spawner.boss(G.getCreature(114),243,0,0)
     foes.list.push(boss)
     UI.shop(true)
     UI.level()
@@ -325,7 +325,7 @@ function fixture() {
     const pair=p.creature.relics[0]
     RunItems.add(p,pair.id)
     m.t=30
-    const bosses=[10,11].map((dex,j)=>G.Spawner.boss(G.getCreature(dex),350,j*160,j))
+    const bosses=[220,114].map((dex,j)=>G.Spawner.boss(G.getCreature(dex),350,j*160,j))
     foes.list.push(...bosses)
     bosses[0].die(null,true)
     st.drops=[{x:0,y:0,value:p.need}]
@@ -344,7 +344,7 @@ function fixture() {
     check(UI.screen==='levelup' && !m.evolved,'banked level after chests')
     $('[data-category="MILESTONE"]').click()
     // The milestone now qualifies the next kill, never a chest already claimed.
-    const next=G.Spawner.boss(G.getCreature(17),350,0,2)
+    const next=G.Spawner.boss(G.getCreature(69),350,0,2)
     foes.list.push(next)
     next.die(null,true)
     for(let j=0;j<130 && game.active;j++) game.tick(1/60,[0,0])

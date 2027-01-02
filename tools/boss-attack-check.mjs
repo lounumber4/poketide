@@ -56,22 +56,19 @@ export function watchBossArt() {
     if(active) {
       stats.paints++
       strokes++
+      // fill(path) and stroke(path) paint the supplied icon, not the
+      // previous beginPath() geometry still held by the canvas.
+      if(x instanceof Path2D) return run()
       const stroke=key.startsWith('stroke')
       const style=stroke?c.strokeStyle:c.fillStyle
       if(key.endsWith('Rect')) {
         check(!(size(Math.abs(w),Math.abs(h))&&unsafeColor(style)),'tinted rectangle '+style)
       } else {
-        const s=active.stage
         for(const [u,v] of rects) check(!size(u,v)||hud&&v===34&&['#100c24','#ffcf54'].includes(style),'lane '+u+' x '+v)
         for(const a of arcs) {
           // Only specific actors at their actual sizes can use large arcs.
           if(a.r<28||a.span<.55) continue
-          const clock=active.dex===216&&active.head&&a.r===46&&a.x===active.head.x&&a.y===active.head.y
-          const pot=active.dex===224&&active.wall&&a.r===active.cage&&stroke
-          const vortex=active.dex===30&&['squall','gust'].includes(s?.name)&&a.r===34&&a.span<1.4
-          const orb=[113,231,37].includes(active.dex)&&a.r<=44&&['mass','eclipse','nova'].includes(s?.name)
-          if(!clock&&!pot&&!vortex&&!orb)
-            check(!unsafeColor(style)&&a.r<54,'floor arc '+a.r+' '+style)
+          check(!unsafeColor(style)&&a.r<54,'floor arc '+a.r+' '+style)
         }
         if(!item&&points.length>=2&&unsafeColor(style)) {
           const dx=points.map(p=>p[0]),dy=points.map(p=>p[1])

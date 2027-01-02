@@ -37,7 +37,7 @@ function probe(root,old) {
     Object.assign(p,{x,hp:1e6,maxHp:1e6,moves:[],need:1e6,level:3,hover:true})
     Object.assign(p.S,{armor:0,reduce:1,dodge:0,regen:0,contactLess:1,xp:1.25})
     const foe=G.Spawner.foe(G.getCreature(12),x,0,G.Enemies.TIERS[0])
-    const boss=G.Spawner.boss(G.getCreature(10),x,0,0)
+    const boss=G.Spawner.boss(G.getCreature(114),x,0,0)
     const hit=(source,origin=source)=>{
       p.invuln=0;p.hp=p.maxHp
       p.hurt(8,source,origin)
@@ -113,14 +113,14 @@ function fixture() {
     foes.list.push(e)
     return e
   }
-  function boss(dex=10,x=150,y=0,slot=0) {
+  function boss(dex=114,x=150,y=0,slot=0) {
     const e=Spawner.boss(G.getCreature(dex),x,y,slot)
     foes.list.push(e)
     return e
   }
   function healing() {
     const roster=G.DEX.filter(c=>c.boss)
-    check(roster.length===30,'boss roster')
+    check(roster.length===6,'boss roster')
     for(const [i,c] of roster.entries()) {
       start()
       p.maxHp=201;p.hp=20;p.S.heal=3
@@ -182,7 +182,7 @@ function fixture() {
     close(sig.breathAim(p,m),0)
     elite.elite=true
     close(sig.breathAim(p,m),Math.PI)
-    const priority=boss(10,140)
+    const priority=boss(114,140)
     priority.r=15
     close(sig.breathAim(p,m),0)
     check(!first.dead,'aim is read-only')
@@ -301,7 +301,7 @@ function fixture() {
     const widths=[]
     for(const size of [0,1,2]) {
       start()
-      const b=boss(10,290)
+      const b=boss(114,290)
       m.t=10
       p.maxHp=p.hp=200;p.S.heal=3;p.S.pickup=1.5
       const h=heart(size,280,0)
@@ -363,7 +363,7 @@ function fixture() {
       for(const e of foes.list) {e.anim.update(.11);e.flash=0}
       G.FX.tick(.18)
     } else if(heal) {
-      const b=boss(50,206,65)
+      const b=boss(56,206,65)
       b.age=29;b.hp=1;b.anim.dir=6
       p.maxHp=240;p.hp=71
       b.hurt(999)
@@ -392,7 +392,7 @@ function fixture() {
       foes.list=[]
       for(const [x,y,dex] of [[-242,-41,68],[225,72,51],[phone?248:159,-91,25],[-205,phone?286:135,13]]) foe(x,y,dex)
       if(phone) {
-        const b=boss(50,130,350)
+        const b=boss(56,130,350)
         b.age=8;b.anim.dir=6
         st.bankedXp=48
       }

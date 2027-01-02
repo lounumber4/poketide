@@ -70,7 +70,7 @@ for(const [d,l] of hunts) for(const depth of [l-1,l]) {
 const baseline=JSON.parse(readFileSync('content/creatures.json')).filter(c=>c.dex<=114).map(({art,...c})=>c)
 baseline.push(JSON.parse(readFileSync('content/foes.json')).find(c=>c.dex===195))
 assert.equal(createHash('sha256').update(JSON.stringify(baseline)).digest('hex'),
-  'c1edb06ac547be06032f207c652e2f243acdfb8abf63aa5f12ce2e10971a32b4')
+  '0a6251bedc245816eb708836098894d9691ae6de2bbf51140cef23705d997700')
 console.log('PASS 19 enemy-only foes, thresholds, 18 home regulars, 114 unchanged records, #195 and',files.length,'hashes')
 
 function fight(d,distance=100,level=12) {

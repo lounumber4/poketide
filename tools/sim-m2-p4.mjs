@@ -6,7 +6,7 @@ import {evade} from './trial-steering.mjs'
 // Headless simulation of the game loop. No rendering, audio device or server.
 const read=file=>readFileSync(file,'utf8')
 const G={},math=Object.create(Math),canvas={getContext:()=>({})}
-const doc={documentElement:{lang:'en'},querySelector:()=>canvas}
+const doc={documentElement:{lang:'en'},querySelector:s=>s==='#field'?canvas:null}
 for(const [,file] of read('index.html').matchAll(/<script defer src="(js\/[^"?]+)/g)) {
   if(['js/core/input.js','js/main.js','js/core/auth.js'].includes(file)) continue
   compileFunction(read(file),['G','Math','document'],{filename:file})(G,math,doc)
@@ -22,7 +22,7 @@ function trial(c,veteran) {
   const log=[]
   let evolved,atWarning
   G.UI={
-    resume(){game.active=true},end(){},
+    screen:'run',resume(){game.active=true},end(){},
     level(){
       assert(!G.BossEncounter.locked(game.st))
       const card=G.LevelUp.offer(game.player)[0]
@@ -46,6 +46,8 @@ function trial(c,veteran) {
     const aim=c.signature.kind==='breath' && G.Projectiles.nearest(G.EnemyMgr.list,p.x,p.y,120)
     let steer=aim && (p.cast || p.moves[0].t<=.02)?[0,0]:[Math.cos(a),Math.sin(a)]
     if(boss) {
+      // Carry the first Keywheel into the repeat encounter.
+      if(p.heldBossItem && st.encounter?.stage.name==='blast') G.BossItems.activate()
       const dx=boss.x-p.x,dy=boss.y-p.y
       const breath=c.signature.kind==='breath'
       const range=breath?165:veteran && c.signature.kind==='longbow'?180:110
@@ -54,7 +56,16 @@ function trial(c,veteran) {
       steer=breath && p.cast && p.cast.time>=.39 && p.cast.time<=.8 ?
         (p.cast.time<.43?G.U.norm(dx,dy):[0,0]) : G.U.norm(k*dx-dy,k*dy+dx)
     }
-    game.tick(1/60,evade(G,p,st,steer))
+    // Against a second Bronnekar the melee pilot was running into the
+    // perimeter and getting pinned by the crowd. Stay within sword range
+    // and keep moving until it is time to take cover from the bolts.
+    const d=st.encounter
+    if(d?.dex===220 && st.bossChests && c.signature.kind==='sword' &&
+        ['enter','keys','ready','exposed'].includes(d.stage.name)) {
+      const q=G.Encounters.at(d.anchor,G.Encounters.angle(d.anchor,p)+.55,90)
+      steer=G.U.norm(q.x-p.x,q.y-p.y)
+    } else steer=evade(G,p,st,steer)
+    game.tick(1/60,steer)
     if(st.landing && !atWarning) atWarning=p.kills
     assert([p.x,p.y,p.hp,p.dmgDealt,st.time].every(Number.isFinite))
     assert(p.moves.length<=4 && Object.keys(p.items).length<=4)

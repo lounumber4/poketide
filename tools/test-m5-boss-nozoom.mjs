@@ -58,8 +58,7 @@ function run(id) {
   try {frames(1)} finally {S.drawBoss=draw}
   const d=st.encounter
   check(d.dex===id && !d.profile.tags.includes('spawn-lock'),'wrong preview')
-  const clear=d.plan.clearNearby
-  check(!!clear===[37,50,63].includes(id),'entrance policy')
+  check(!d.plan.clearNearby,'entrance policy')
   frames(16,[1,0])
   sample('warning')
   check(p.x>0 && crowd[0].x>-180,'movement frozen or reversed')
@@ -67,38 +66,19 @@ function run(id) {
   frames(Math.round(d.remaining/dt)-1)
   check(st.landing && !d.owner && st.formation===formation && formation.left<3,'formation interrupted')
   const before=m.list.filter(e=>!e.boss && !e.dead)
-  const rings=[],ring=G.FX.impact.ring
-  let edge,outside,elite,hunter
-  if(clear) {
-    const {x,y}=d.points[0],r=clear.radius
-    check(r>0 && r<=150,'unbounded clear')
-    edge=foe(x+r,y)
-    outside=foe(x-r-1,y)
-    elite=foe(x,y-40)
-    elite.elite=true
-    hunter=G.MiniBoss.spawn(G.getCreature(G.Enemies.enemies[plane.id].hunters[0]),x,y+46,0,3)
-    // Keep the two boundary probes exactly one world unit apart in radius.
-    for(const e of [edge,outside,elite,hunter]) e.freeze=1
-    G.FX.impact.ring=(...args)=>{rings.push(args);ring(...args)}
-  }
-  try {frames(1)} finally {G.FX.impact.ring=ring}
+  frames(1)
   const boss=d.owner
   check(boss && !st.landing,'landing')
   check(st.enemyFields.includes(trap) && trap.age>1 && G.Hazards.zones.includes(zone) &&
     zone.age>1 && G.Projectiles.all().includes(shot) && shot.t>1 && shot.life===20,'frozen or cleared hazards')
-  if(clear) {
-    check(edge.dead && !outside.dead && !elite.dead && !hunter.dead,'radius or exemptions')
-    check(rings.some(([x,y,,r,color])=>x===boss.x && y===boss.y &&
-      r===clear.radius && color===clear.color),'missing impact')
-    check(!p.kills && !st.drops.length,'entrance paid out')
-  } else check(before.every(e=>m.list.includes(e) && !e.dead && !e.yielding),'lost enemies')
+  check(before.every(e=>m.list.includes(e) && !e.dead && !e.yielding),'lost enemies')
   sample('landed')
   function spawns(stage) {
     const old=new Set(m.list)
     st.spawn=.12
     frames(12,[0,1])
     check(m.list.some(e=>!old.has(e) && !e.boss && !e.dead && !e.yielding),stage+' spawn')
-    check(crowd.every(e=>!e.yielding && (clear || (!e.dead && m.list.includes(e)))),stage+' held crowd')
+    check(crowd.every(e=>!e.yielding && !e.dead && m.list.includes(e)),stage+' held crowd')
     sample(stage)
   }
   spawns('fight')
@@ -124,7 +104,7 @@ function run(id) {
   boss.die(null,true)
   check(!st.encounter && boss.dead,'release')
   spawns('after')
-  return {id,name:boss.c.name,plane:plane.id,radius:clear?.radius??0,samples}
+  return {id,name:boss.c.name,plane:plane.id,samples}
 }
 
 await browser(async({evaluate,send})=>{
@@ -135,13 +115,13 @@ await browser(async({evaluate,send})=>{
     G.Settings.set('reduceMotion',false)
     G.Sprites.preload([1,1001,...G.DEX.filter(c=>c.boss).map(c=>G.Sprites.bossKey(c.dex))])`)
   const ids=await evaluate('G.DEX.filter(c=>c.boss).map(c=>c.dex)')
-  assert.equal(new Set(ids).size,30)
+  assert.equal(new Set(ids).size,6)
   for(const [width,height] of [[1280,800],[390,844]]) {
     await send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width===390})
     for(const id of ids) {
       const row=await evaluate('('+run+')('+id+')')
       console.log('Camera',width,height,JSON.stringify(row))
     }
-    console.log('PASS',width+'x'+height,'| 30 normal runs, follow, phases, rebirths, spawns, pickups, 3 local impacts')
+    console.log('PASS',width+'x'+height,'| 6 normal runs, follow, phases, rebirths, spawns, pickups, no entrance clears')
   }
 })

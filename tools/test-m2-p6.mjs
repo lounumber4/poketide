@@ -238,9 +238,9 @@ function fixture() {
         }
       }
     }
-    check(names.size===30 && attacks.size===Object.keys(boss.patterns).length,'all boss patterns')
+    check(names.size===6 && attacks.size===new Set(Object.values(G.Bosses).flatMap(b=>[...b.phase1,...b.phase2])).size,'all boss patterns')
     // Crossing half health must preserve the rest of a committed recovery.
-    const mid=make(24)
+    const mid=make(226)
     mid.nextFigure=0
     boss.cast(mid,p)
     for(let i=0;i<150 && !mid.exposed;i++) mid.update(dt,p)
@@ -255,16 +255,16 @@ function fixture() {
     check(mid.exposed && !mid.marks.length,'full cross-phase window')
     mid.update(dt,p)
     check(!mid.exposed && mid.marks.length && mid.marks.every(f=>f.wind>=.8),'frenzy after recovery')
-    const a=make(24),b=Spawner.boss(G.getCreature(114),-130,0,4)
+    const a=make(226),b=Spawner.boss(G.getCreature(114),-130,0,4)
     foes.list.push(b)
     boss.cast(a,p);boss.cast(b,p)
-    st.landing=boss.warn(G.getCreature(30),1,p,0)
+    st.landing=boss.warn(G.getCreature(226),1,p,0)
     check(boss.zones()<=3,'shared landing cap')
     for(let i=0;i<660;i++) {
       a.update(dt,p);b.update(dt,p)
       check(boss.zones()<=3,'shared overlap cap')
     }
-    const e=make(30)
+    const e=make(220)
     e.hp=e.maxHp*.501
     shots.spawn({boss:e,friendly:false,x:90,y:0})
     shots.spawn({x:e.x,y:e.y,m:p.moves[0],hits:new Set()})
@@ -286,7 +286,7 @@ function fixture() {
     st.time=duel?318:84
     st.nextFormation=140
     if(duel) {
-      const e=Spawner.boss(G.getCreature(50),phone?156:220,46,2)
+      const e=Spawner.boss(G.getCreature(56),phone?156:220,46,2)
       foes.list.push(e)
       Object.assign(e,{age:15,hp:e.maxHp/2,trail:.57})
       e.anim.dir=6

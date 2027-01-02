@@ -11,16 +11,6 @@ G.Encounters=(()=>{
   const ordinary=e=>!e.dead && !e.submerged && !e.boss && !e.miniBoss && !e.elite &&
     !e.leader && !e.caller && !e.recruit && !e.returned && !e.fixture && !e.standard &&
     !e.carrier && !e.grave && !e.outrider && !e.summon
-  // Resolve at touchdown only. Relocation, handoffs and rebirth never replay it.
-  function clearNearby(boss,{radius,color}) {
-    const {x,y}=boss
-    G.FX.impact.ring(x,y,18,radius,color,.45,9)
-    G.FX.impact.ring(x,y,10,radius-8,'#fff4d5',.45,3)
-    G.FX.sparks(x,y,color,16,radius*3)
-    for(const e of G.EnemyMgr.list) {
-      if(ordinary(e) && dist(e,boss)<=radius) e.die(color,false)
-    }
-  }
   // Actor-local geometry and art, owner-local combat properties. Every write
   // to a status from a weapon, item or proc goes straight to the owner.
   function linked(owner,p) {
@@ -176,7 +166,6 @@ G.Encounters=(()=>{
       this.place()
       this.paid=0;this.hitAt=-Infinity
       this.plan.enter(this)
-      if(this.plan.clearNearby && !this.st.arena) clearNearby(e,this.plan.clearNearby)
       if(!this.stage || this.stage.name==='enter') this.ready()
     }
     ready() {

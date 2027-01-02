@@ -37,8 +37,7 @@ function play(c,slot,depth,hero) {
   const scale=S.scale(Math.hypot(b.x,b.y),st,p,slot+1)
   const expected=G.Enemies.BOSS_SLOTS[slot].hp*(scale.bossHpMult*(G.Bosses[c.dex].hpMult??1))
   assert.equal(b.hp,expected,id)
-  const boost=c.dex===43?3:c.dex===37?1.8:1
-  assert(b.maxHp>0 && b.maxHp<=G.Enemies.BOSS_SLOTS[slot].hp*2*boost,id)
+  assert(b.maxHp>0 && b.maxHp<=G.Enemies.BOSS_SLOTS[slot].hp*2,id)
   let peak=0
   const hurt=p.hurt
   p.hurt=function(...args) {
@@ -50,7 +49,7 @@ function play(c,slot,depth,hero) {
   }
   C.land(site,b,p)
   M.list.push(b)
-  for(let i=0;i<120*boost/dt && !b.dead && !p.dead;i++) {
+  for(let i=0;i<120/dt && !b.dead && !p.dead;i++) {
     const a=Math.atan2(p.y-b.y,p.x-b.x)
     const d=Math.hypot(b.x-p.x,b.y-p.y)
     const dir=a+Math.PI/2+G.U.clamp((d-Math.min(185,p.signature.range*.76))/55,-1.15,1.15)
@@ -70,10 +69,6 @@ function play(c,slot,depth,hero) {
           if(m.head) assert(G.Combat.segment(m.from,m.to,{...m.head,r:.001},0),id)
         } else assert(m.r>m.inner&&m.inner>=0&&Number.isFinite(m.x+m.y+m.r),id)
       }
-    }
-    if(c.dex===50&&st.encounter?.heat) {
-      const d=st.encounter
-      assert(d.heat.length+(d.rain?1:0)<=3&&d.heat.every(q=>Number.isFinite(q.x+q.y+q.r+q.until)),id)
     }
     g.tick(dt,st.encounter?evade(G,p,st,orbit):orbit)
     assert(C.zones()<=3,id)
@@ -95,10 +90,10 @@ function play(c,slot,depth,hero) {
   }
   results.push({dex:c.dex,slot,depth,hero,seconds:b.age,hp:b.maxHp,peak,win:!!b.dead})
 }
-assert.equal(roster.length,30)
+assert.equal(roster.length,6)
 for(const [slot,[depth,hero]] of profiles.entries()) for(const c of roster) play(c,slot,depth,hero)
-for(const [name,lo,hi] of [['Original',10,114],['Batch 1',215,218],['Batch 2',219,223],['Batch 3',224,227],['Batch 4',228,231],['All new',215,231]]) {
-  const rows=results.filter(r=>r.dex>=lo && r.dex<=hi),wins=rows.filter(r=>r.win)
+for(const {dex,name} of roster) {
+  const rows=results.filter(r=>r.dex===dex),wins=rows.filter(r=>r.win)
   const times=wins.map(r=>r.seconds).sort((a,b)=>a-b)
   const median=(times[Math.floor(times.length/2)]+times[Math.ceil(times.length/2)-1])/2
   console.log(name,wins.length+'/'+rows.length,'reward chains | median',median.toFixed(1),'s | max hit',
@@ -106,4 +101,4 @@ for(const [name,lo,hi] of [['Original',10,114],['Batch 1',215,218],['Batch 2',21
 }
 if(process.argv.includes('--detail')) console.table(results)
 for(const c of roster) assert(results.some(r=>r.dex===c.dex && r.win),'no clear #'+c.dex)
-console.log('PASS 30/30 reward paths, 5 champions and depths, no non-finite values, timeouts or one-shots')
+console.log('PASS 6/6 reward paths, 5 champions and depths, no non-finite values, timeouts or one-shots')
